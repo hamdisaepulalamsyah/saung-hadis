@@ -1887,5 +1887,1178 @@ const DYNAMIC_HADIS_DB = [
       }
     ],
     "id": 25
+  },
+  {
+    "arabic": "حَدَّثَنَا قُتَيْبَةُ بْنُ سَعِيدٍ حَدَّثَنَا أَبُو عَوَانَةَ عَنْ سِمَاكِ بْنِ حَرْبٍ ح و حَدَّثَنَا هَنَّادٌ حَدَّثَنَا وَكِيعٌ عَنْ إِسْرَائِيلَ عَنْ سِمَاكٍ عَنْ مُصْعَبِ بْنِ سَعْدٍ عَنْ ابْنِ عُمَرَعَنْ النَّبِيِّ صَلَّى اللَّهُ عَلَيْهِ وَسَلَّمَ قَالَ لَا تُقْبَلُ صَلَاةٌ بِغَيْرِ طُهُورٍ وَلَا صَدَقَةٌ مِنْ غُلُولٍقَالَ هَنَّادٌ فِي حَدِيثِهِ إِلَّا بِطُهُورٍ قَالَ أَبُو عِيسَى هَذَا الْحَدِيثُ أَصَحُّ شَيْءٍ فِي هَذَا الْبَابِ وَأَحْسَنُ وَفِي الْبَاب عَنْ أَبِي الْمَلِيحِ عَنْ أَبِيهِ وَأَبِي هُرَيْرَةَ وَأَنَسٍ وَأَبُو الْمَلِيحِ بْنُ أُسَامَةَ اسْمُهُ عَامِرٌ وَيُقَالُ زَيْدُ بْنُ أُسَامَةَ بْنِ عُمَيْرٍ الْهُذَلِيُّ",
+    "terjemah": "telah menceritakan kepada kami [Qutaibah bin Sa'id] berkata, telah menceritakan kepada kami [Abu Awanah] dari [Simak bin Harb], dan telah menceritakan kepada kami [Hannad] berkata, telah menceritakan kepada kami [Waki'] dari [Israil] dari [Simak] dari [Mush'ab bin Sa'd] dari [Ibnu Umar] dari Nabi Shallahu 'alaihi wa Sallam, beliau bersabda: \" Tidak akan diterima shalat yang dilakukan tanpa bersuci, dan tidak akan diterima sedekah yang berasal dari harta curian.\" Hannad menyebutkan dalam haditsnya, \"tidak suci.\" Abu Isa berkata; \"Hadits ini adalah yang paling shahih dan paling baik dalam bab ini.\" Dalam bab tersebut juga ada hadits dari Abu Al Malih dari Bapaknya dan Abu Hurairah dan Anas. Dan Abu Al Malih bin Usamah namanya adalah Amir, disebut juga Zaid bin Usamah bin Umair Al Hudzali.\"",
+    "status": "sahih",
+    "rawi_awal": "Abdullah bin Umar رضي الله عنه",
+    "sources": [
+      "Tirmidzi No. 1"
+    ],
+    "sanad": [
+      {
+        "name_ar": "الرسول محمد ﷺ",
+        "name_translit": "al-Rasūl Muḥammad ﷺ",
+        "role": "Muballigh Al-Wahyu",
+        "status": "ma'shum"
+      },
+      {
+        "name_ar": "عبد الله بن عمر رضي الله عنه",
+        "name_translit": "Abdullah bin Umar",
+        "role": "Sahabat",
+        "status": "sahabat, tsiqah"
+      },
+      {
+        "name_ar": "مصعب بن سعد بن أبي وقاص",
+        "name_translit": "Mush'ab bin Sa'd bin Abi Waqqas",
+        "role": "Tabi'in",
+        "status": "tsiqah"
+      },
+      {
+        "name_ar": "سماك بن حرب الذهلي",
+        "name_translit": "Simak bin Harb al-Dhuhli",
+        "role": "Tabi'in",
+        "status": "shaduq"
+      },
+      {
+        "name_ar": "أبو عوانة الوضاح بن عبد الله اليشكري",
+        "name_translit": "Abu Awanah al-Waddah bin Abdullah al-Yashkuri",
+        "role": "Tabi' Tabi'in",
+        "status": "tsiqah thabt"
+      },
+      {
+        "name_ar": "قتيبة بن سعيد الثقفي",
+        "name_translit": "Qutaibah bin Sa'id al-Thaqafi",
+        "role": "Tabi' Tabi'in",
+        "status": "tsiqah thabt"
+      },
+      {
+        "name_ar": "أبو عيسى الترمذي",
+        "name_translit": "Abu Isa al-Tirmidhi",
+        "role": "Imam, Mukhrij",
+        "status": "Imam, Hafiz"
+      }
+    ],
+    "hukum_detail": "Imam Tirmidzi sendiri menyatakan hadis ini sebagai 'أصح شيء في هذا الباب وأحسن' (yang paling sahih dan paling baik dalam bab ini), menunjukkan derajat sahih yang tinggi menurut beliau. Meskipun terdapat Simak bin Harb dalam sanad yang beberapa ulama menilainya 'shaduq, fīhi līn' (jujur namun ada sedikit kelemahan hafalan), namun riwayat ini dikuatkan oleh jalur lain (shawāhid) dan juga dinilai sahih oleh ulama kontemporer seperti Syekh al-Albani, sehingga hadis ini mencapai derajat sahih.",
+    "ulama": [
+      {
+        "n": "Al-Tirmidhi (Abu Isa)",
+        "v": "أصح شيء في هذا الباب وأحسن",
+        "s": "sahih"
+      },
+      {
+        "n": "Al-Albani",
+        "v": "Sahih",
+        "s": "sahih"
+      }
+    ],
+    "mukhrij": [
+      {
+        "n_ar": "سنن الترمذي",
+        "n_translit": "Sunan al-Tirmidhi",
+        "b_ar": "كتاب الطهارة عن رسول الله صلى الله عليه وسلم",
+        "b_translit": "Kitab al-Taharah 'an Rasulillah ﷺ",
+        "b": "Bab tentang Bersuci dari Rasulullah ﷺ",
+        "no": "1",
+        "url": "https://dorar.net/h/6d9c44566c3a811c009a633215888e2c"
+      }
+    ],
+    "id": 26
+  },
+  {
+    "arabic": "إِذَا تَوَضَّأَ الْعَبْدُ الْمُسْلِمُ أَوْ الْمُؤْمِنُ فَغَسَلَ وَجْهَهُ خَرَجَتْ مِنْ وَجْهِهِ كُلُّ خَطِيئَةٍ نَظَرَ إِلَيْهَا بِعَيْنَيْهِ مَعَ الْمَاءِ أَوْ مَعَ آخِرِ قَطْرِ الْمَاءِ أَوْ نَحْوَ هَذَا وَإِذَا غَسَلَ يَدَيْهِ خَرَجَتْ مِنْ يَدَيْهِ كُلُّ خَطِيئَةٍ بَطَشَتْهَا يَدَاهُ مَعَ الْمَاءِ أَوْ مَعَ آخِرِ قَطْرِ الْمَاءِ حَتَّى يَخْرُجَ نَقِيًّا مِنْ الذُّنُوبِ",
+    "terjemah": "Jika seorang muslim, atau seorang mukmin berwudlu, lalu ia membasuh wajahnya, maka dosa-dosa yang berada di wajahnya karena pandangan mata akan keluar bersama air, atau bersama tetesan air yang terakhir, atau yang semisal itu. Jika ia membasuh tangan, maka dosa-dosa dari tangannya akan keluar bersama air, atau bersama tetesan air yang terakhir hingga ia keluar tanpa dosa sedikitpun.",
+    "status": "hasan sahih",
+    "rawi_awal": "Abu Hurairah رضي الله عنه",
+    "sources": [
+      "Tirmidzi No. 2"
+    ],
+    "sanad": [
+      {
+        "name_ar": "الرسول محمد ﷺ",
+        "name_translit": "al-Rasūl Muḥammad ﷺ",
+        "role": "Muballigh Al-Wahyu",
+        "status": "ma'shum"
+      },
+      {
+        "name_ar": "أبو هريرة",
+        "name_translit": "Abū Hurayrah",
+        "role": "Sahabat",
+        "status": "sahabat"
+      },
+      {
+        "name_ar": "أبو صالح ذكوان السمان",
+        "name_translit": "Abū Ṣāliḥ Dhakwān as-Sammān",
+        "role": "Tabi'in",
+        "status": "tsiqah"
+      },
+      {
+        "name_ar": "سهيل بن أبي صالح",
+        "name_translit": "Suhayl bin Abī Ṣāliḥ",
+        "role": "Tabi'in",
+        "status": "tsiqah"
+      },
+      {
+        "name_ar": "مالك بن أنس",
+        "name_translit": "Mālik bin Anas",
+        "role": "Imam Tabi' at-Tabi'in",
+        "status": "tsiqah"
+      },
+      {
+        "name_ar": "قتيبة بن سعيد",
+        "name_translit": "Qutaybah bin Sa'īd",
+        "role": "Taba' at-Tabi'in",
+        "status": "tsiqah"
+      },
+      {
+        "name_ar": "أبو عيسى محمد بن عيسى الترمذي",
+        "name_translit": "Abū ʿĪsā Muḥammad bin ʿĪsā at-Tirmidhī",
+        "role": "Imam al-Mukhrij",
+        "status": "imam"
+      }
+    ],
+    "hukum_detail": "Hadis ini dinilai sebagai 'Hasan Sahih' oleh Imam At-Tirmidzi sendiri dalam kitabnya. Penilaian ini didasarkan pada jalur transmisi yang kuat dan perawi-perawi yang tsiqah, meskipun Suhail bin Abi Shalih terkadang memiliki keraguan kecil, namun riwayatnya secara umum diterima dan dikuatkan dalam konteks hadis ini. Para ulama hadis kontemporer, seperti Syekh Muhammad Nashiruddin al-Albani, juga menguatkan statusnya sebagai sahih.",
+    "ulama": [
+      {
+        "n": "Imam At-Tirmidzi",
+        "v": "Hasan Sahih",
+        "s": "hasan sahih"
+      },
+      {
+        "n": "Syekh Muhammad Nashiruddin al-Albani",
+        "v": "Sahih",
+        "s": "sahih"
+      }
+    ],
+    "mukhrij": [
+      {
+        "n_ar": "جامع الترمذي",
+        "n_translit": "Jāmiʿ at-Tirmidhī",
+        "b_ar": "باب ما جاء في فضل الوضوء",
+        "b_translit": "Bāb Mā Jāʾa fī Faḍl al-Wuḍūʾ",
+        "b": "Bab Apa yang Diriwayatkan Tentang Keutamaan Wudhu",
+        "no": "2",
+        "url": "https://sunnah.com/tirmidhi:2"
+      }
+    ],
+    "id": 27
+  },
+  {
+    "arabic": "حَدَّثَنَا قُتَيْبَةُ وَهَنَّادٌ وَمَحْمُودُ بْنُ غَيْلَانَ قَالُوا حَدَّثَنَا وَكِيعٌ عَنْ سُفْيَانَ ح و حَدَّثَنَا مُحَمَّدُ بْنُ بَشَّارٍ حَدَّثَنَا عَبْدُ الرَّحْمَنِ بْنُ مَهْدِيٍّ حَدَّثَنَا سُفْيَانُ عَنْ عَبْدِ اللَّهِ بْنِ مُحَمَّدِ بْنِ عَقِيلٍ عَنْ مُحَمَّدِ بْنِ الْحَنَفِيَّةِ عَنْ عَلِيٍّعَنْ النَّبِيِّ صَلَّى اللَّهُ عَلَيْهِ وَسَلَّمَ قَالَ مِفْتَاحُ الصَّلَاةِ الطُّهُورُ وَتَحْرِيمُهَا التَّكْبِيرُ وَتَحْلِيلُهَا التَّسْلِيمُقَالَ أَبُو عِيسَى هَذَا الْحَدِيثُ أَصَحُّ شَيْءٍ فِي هَذَا الْبَابِ وَأَحْسَنُ وَعَبْدُ اللَّهِ بْنُ مُحَمَّدِ بْنِ عَقِيلٍ هُوَ صَدُوقٌ وَقَدْ تَكَلَّمَ فِيهِ بَعْضُ أَهْلِ الْعِلْمِ مِنْ قِبَلِ حِفْظِهِ قَالَ أَبُو عِيسَى و سَمِعْت مُحَمَّدَ بْنَ إِسْمَعِيلَ يَقُولُ كَانَ أَحْمَدُ بْنُ حَنْبَلٍ وَإِسْحَقُ بْنُ إِبْرَاهِيمَ وَالْحُمَيْدِيُّ يَحْتَجُّونَ بِحَدِيثِ عَبْدِ اللَّهِ بْنِ مُحَمَّدِ بْنِ عَقِيلٍ قَالَ مُحَمَّدٌ وَهُوَ مُقَارِبُ الْحَدِيثِ قَالَ أَبُو عِيسَى وَفِي الْبَاب عَنْ جَابِرٍ وَأَبِي سَعِيدٍ",
+    "terjemah": "Telah menceritakan kepada kami [Qutaibah] dan [Hannad] dan [Mahmud bin Ghailan] mereka berkata; telah menceritakan kepada kami [Waki'] dari [Sufyan]. (dalam jalur lain disebutkan) Telah menceritakan kepada kami [Muhammad bin Basyar] berkata, telah menceritakan kepada kami [Abdurrahman bin Mahdi] berkata, telah menceritakan kepada kami [Sufyan] dari [Abdullah bin Muhammad bin Aqil] dari [Muhammad Ibnul Hanafiah] dari [Ali] dari Nabi Shallahu 'alaihi wa Sallam, beliau bersabda: \"Kunci shalat adalah bersuci, keharamannya adalah takbir dan penghalalannya adalah salam.\" Abu Isa berkata; \"Hadits ini adalah yang paling shahih dan paling baik dalam bab ini. Abdullah bin Muhammad bin Aqil adalah seorang yang jujur, namun ada beberapa ahli ilmu yang memperbincangkan tentang hafalannya. Abu Isa berkata; \"Aku telah mendengar Muhammad bin Isma'il berkata; \"Ahmad bin Hanbal, Ishaq bin Ibrahim dan Al Humaidi, mereka berdalil dengan hadits Abdullah bin Muhammad bin Aqil. Muhammad berkata; \"Masanya berdekatan.\" Abu Isa berkata; \"Dalam bab ini juga ada riwayat dari Jabir dan Abu Sa'id.\"",
+    "status": "hasan",
+    "rawi_awal": "Ali bin Abi Thalib رضي الله عنه",
+    "sources": [
+      "Tirmidzi No. 3"
+    ],
+    "sanad": [
+      {
+        "name_ar": "الرسول محمد ﷺ",
+        "name_translit": "al-Rasūl Muḥammad ﷺ",
+        "role": "Muballigh Al-Wahyu",
+        "status": "ma'shum"
+      },
+      {
+        "name_ar": "علي بن أبي طالب",
+        "name_translit": "Ali ibn Abi Thalib",
+        "role": "Sahabat",
+        "status": "tsiqah"
+      },
+      {
+        "name_ar": "محمد ابن الحنفية",
+        "name_translit": "Muhammad ibn al-Ḥanafiyyah",
+        "role": "Tabi'i",
+        "status": "tsiqah faqih"
+      },
+      {
+        "name_ar": "عبد الله بن محمد بن عقيل",
+        "name_translit": "Abdullah ibn Muhammad ibn Aqil",
+        "role": "Tabi'i",
+        "status": "saduq (dhaif al-hifz)"
+      },
+      {
+        "name_ar": "سفيان الثوري",
+        "name_translit": "Sufyan ath-Thawri",
+        "role": "Tabi'i, Imam",
+        "status": "tsiqah hafizh"
+      },
+      {
+        "name_ar": "عبد الرحمن بن مهدي",
+        "name_translit": "Abd al-Rahman ibn Mahdi",
+        "role": "Tabi'i, Imam",
+        "status": "tsiqah hafizh"
+      },
+      {
+        "name_ar": "محمد بن بشار البصري",
+        "name_translit": "Muhammad ibn Bashshar al-Basri",
+        "role": "Imam, Guru Tirmidzi",
+        "status": "tsiqah hafizh"
+      }
+    ],
+    "hukum_detail": "Imam Tirmidzi menyatakan hadis ini sebagai 'أصح شيء في هذا الباب وأحسن' (paling sahih dan terbaik dalam bab ini). Namun, beliau juga menyebutkan bahwa perawi Abdullah bin Muhammad bin Aqil adalah 'صدوق' (jujur) tetapi 'قد تكلم فيه بعض أهل العلم من قبل حفظه' (ada beberapa ahli ilmu yang memperbincangkan hafalannya), yang menunjukkan adanya sedikit kelemahan. Imam Bukhari (Muhammad bin Isma'il) menilai perawi ini 'مقارِبُ الحديث' (hadisnya dapat diterima). Ahmad bin Hanbal, Ishaq bin Ibrahim, dan Al-Humaidi juga berhujjah dengan hadisnya. Konsensus ulama modern, termasuk Syekh al-Albani, mengklasifikasikan hadis ini sebagai hasan (baik), karena kelemahan hafalannya diimbangi oleh kejujurannya dan dukungan riwayat lain (disebutkan ada riwayat dari Jabir dan Abu Sa'id dalam bab ini).",
+    "ulama": [
+      {
+        "n": "Imam Tirmidzi",
+        "v": "Hadis ini adalah yang paling sahih dan paling baik dalam bab ini.",
+        "s": "hasan (menurut interpretasi umum dari pernyataannya)"
+      },
+      {
+        "n": "Imam Bukhari",
+        "v": "Mengenai Abdullah bin Muhammad bin Aqil: 'مقارِبُ الحديث' (hadisnya dapat diterima/mendekati baik).",
+        "s": "hasan"
+      },
+      {
+        "n": "Ahmad bin Hanbal, Ishaq bin Ibrahim, Al-Humaidi",
+        "v": "Mereka berhujjah dengan hadis Abdullah bin Muhammad bin Aqil.",
+        "s": "diterima"
+      },
+      {
+        "n": "Nashiruddin al-Albani",
+        "v": "Hasan.",
+        "s": "hasan"
+      }
+    ],
+    "mukhrij": [
+      {
+        "n_ar": "جامع الترمذي",
+        "n_translit": "Jami' at-Tirmidzi",
+        "b_ar": "كِتَابُ الطَّهَارَةِ عَنْ رَسُولِ اللَّهِ صَلَّى اللَّهُ عَلَيْهِ وَسَلَّمَ",
+        "b_translit": "Kitāb al-Ṭahārah an Rasūlillāh ﷺ",
+        "b": "Kitab Bersuci dari Rasulullah ﷺ",
+        "no": "3",
+        "url": "https://dorar.net/hadith/sharh/2179"
+      }
+    ],
+    "id": 28
+  },
+  {
+    "arabic": "حَدَّثَنَا أَبُو بَكْرٍ مُحَمَّدُ بْنُ زَنْجَوَيْهِ الْبَغْدَادِيُّ وَغَيْرُ وَاحِدٍ قَالَ حَدَّثَنَا الْحُسَيْنُ بْنُ مُحَمَّدٍ حَدَّثَنَا سُلَيْمَانُ بْنُ قَرْمٍ عَنْ أَبِي يَحْيَى الْقَتَّاتِ عَنْ مُجَاهِدٍ عَنْ جَابِرِ بْنِ عَبْدِ اللَّهِ رَضِيَ اللَّهُ عَنْهُمَا قَالَقَالَ رَسُولُ اللَّهِ صَلَّى اللَّهُ عَلَيْهِ وَسَلَّمَ مِفْتَاحُ الْجَنَّةِ الصَّلَاةُ وَمِفْتَاحُ الصَّلَاةِ الْوُضُوءُ",
+    "terjemah": "telah menceritakan kepada kami [Abu Bakr Muhammad bin Zanjawih Al Baghdadi] dan tidak hanya satu, ia berkata; telah menceritakan kepada kami [Husain bin Muhammad] berkata, telah menceritakan kepada kami [Sulaiman bin Qarm] dari [Abu Yahya Al Qattat] dari [Mujahid] dari [Jabir bin Abdullah] Radliaallahu 'anhuma, ia berkata, Rasulullah Shallahu 'alaihi wa Sallam bersabda: \" Kunci surga adalah shalat, sedang kunci shalat adalah wudlu.\"",
+    "status": "dhaif",
+    "rawi_awal": "Jabir bin Abdullah رضي الله عنه",
+    "sources": [
+      "Tirmidzi No. 4"
+    ],
+    "sanad": [
+      {
+        "name_ar": "الرسول محمد ﷺ",
+        "name_translit": "al-Rasūl Muḥammad ﷺ",
+        "role": "Muballigh Al-Wahyu",
+        "status": "ma'shum"
+      },
+      {
+        "name_ar": "جَابِرِ بْنِ عَبْدِ اللَّهِ",
+        "name_translit": "Jābir ibn 'Abd Allāh",
+        "role": "Sahabat",
+        "status": "sahabat"
+      },
+      {
+        "name_ar": "مُجَاهِدِ بْنِ جَبْرٍ",
+        "name_translit": "Mujāhid ibn Jabr",
+        "role": "Tabi'i",
+        "status": "tsiqah"
+      },
+      {
+        "name_ar": "أَبِي يَحْيَى الْقَتَّاتِ",
+        "name_translit": "Abū Yaḥyā al-Qaṭṭāt (ʿUthmān ibn ʿAbd al-Raḥmān)",
+        "role": "Tabi'i Soghir",
+        "status": "dhaif jiddan"
+      },
+      {
+        "name_ar": "سُلَيْمَانُ بْنُ قَرْمٍ",
+        "name_translit": "Sulaymān ibn Qarm",
+        "role": "Atba' al-Tabi'in",
+        "status": "dhaif"
+      },
+      {
+        "name_ar": "الْحُسَيْنُ بْنُ مُحَمَّدٍ",
+        "name_translit": "al-Ḥusayn ibn Muḥammad (al-Marwadhī)",
+        "role": "Atba' al-Tabi'in",
+        "status": "tsiqah"
+      },
+      {
+        "name_ar": "أَبُو بَكْرٍ مُحَمَّدُ بْنُ زَنْجَوَيْهِ الْبَغْدَادِيُّ",
+        "name_translit": "Abū Bakr Muḥammad ibn Zanjawayh al-Baghdādī",
+        "role": "Shaykh al-Imam al-Tirmidhī",
+        "status": "tsiqah"
+      },
+      {
+        "name_ar": "الْإِمَامُ أَبُو عِيسَى مُحَمَّدُ بْنُ عِيسَى التِّرْمِذِيُّ",
+        "name_translit": "al-Imām Abū ʿĪsá Muḥammad ibn ʿĪsá al-Tirmidhī",
+        "role": "Mukhrij Hadis",
+        "status": "Imam"
+      }
+    ],
+    "hukum_detail": "Hadis ini berstatus dhaif (lemah) berdasarkan penilaian Imam Tirmidzi sendiri dan ulama hadis lainnya. Kelemahan utama terletak pada dua perawi dalam sanadnya:\n1.  Abu Yahya al-Qattat (nama aslinya Utsman bin Abdurrahman): Ia adalah perawi yang sangat lemah (dhaif jiddan) bahkan matruk (hadisnya ditinggalkan) menurut mayoritas kritikus hadis seperti Imam Ahmad, Yahya bin Ma'in, Abu Hatim, An-Nasa'i, dan juga Imam Tirmidzi sendiri yang menyebutnya 'syekh dhaif fil hadis' (guru yang lemah dalam hadis).\n2.  Sulaiman bin Qarm: Ia juga diklasifikasikan sebagai perawi dhaif (lemah) oleh Shu'bah, Yahya bin Ma'in, Abu Hatim, dan An-Nasa'i. \nGabungan dua perawi yang lemah ini membuat sanad hadis ini tidak dapat dipertanggungjawabkan keotentikannya.",
+    "ulama": [
+      {
+        "n": "Al-Tirmidzi",
+        "v": "Hadis Gharib, Abu Yahya Al-Qattat dhaif.",
+        "s": "dhaif"
+      },
+      {
+        "n": "Al-Albani",
+        "v": "Dhaif (Silsilat al-Ahadith al-Da'ifah No. 498, Da'if al-Jami' No. 5747)",
+        "s": "dhaif"
+      }
+    ],
+    "mukhrij": [
+      {
+        "n_ar": "جامع الترمذي",
+        "n_translit": "Jāmiʿ al-Tirmidhī",
+        "b_ar": "أبواب الطهارة عن رسول الله صلى الله عليه وسلم - باب مَا جَاءَ أَنَّ مِفْتَاحَ الصَّلَاةِ الطُّهُورُ",
+        "b_translit": "Abwāb al-Ṭahārah 'an Rasūl Allāh ṣallā Allāhu 'alayhi wa sallam - Bāb Mā Jā'a Anna Miftāḥ al-Ṣalāh al-Ṭuhūr",
+        "b": "Kitab Thaharah dari Rasulullah ﷺ - Bab Apa yang Telah Diriwayatkan Tentang Kunci Shalat Adalah Bersuci",
+        "no": "4",
+        "url": "https://dorar.net/hadith/koleksi/4"
+      }
+    ],
+    "id": 29
+  },
+  {
+    "arabic": "حَدَّثَنَا قُتَيْبَةُ وَهَنَّادٌ قَالَا حَدَّثَنَا وَكِيعٌ عَنْ شُعْبَةَ عَنْ عَبْدِ الْعَزِيزِ بْنِ صُهَيْبٍ عَنْ أَنَسِ بْنِ مَالِكٍ قَالَكَانَ النَّبِيُّ صَلَّى اللَّهُ عَلَيْهِ وَسَلَّمَ إِذَا دَخَلَ الْخَلَاءَ قَالَ اللَّهُمَّ إِنِّي أَعُوذُ بِكَ قَالَ شُعْبَةُ وَقَدْ قَالَ مَرَّةً أُخْرَى أَعُوذُ بِكَ مِنْ الْخُبْثِ وَالْخَبِيثِ أَوْ الْخُبُثِ وَالْخَبَائِثِقَالَ أَبُو عِيسَى وَفِي الْبَاب عَنْ عَلِيٍّ وَزَيْدِ بْنِ أَرْقَمَ وَجَابِرٍ وَابْنِ مَسْعُودٍ قَالَ أَبُو عِيسَى حَدِيثُ أَنَسٍ أَصَحُّ شَيْءٍ فِي هَذَا الْبَابِ وَأَحْسَنُ وَحَدِيثُ زَيْدِ بْنِ أَرْقَمَ فِي إِسْنَادِهِ اضْطِرَابٌ رَوَى هِشَامٌ الدَّسْتُوَائِيُّ وَسَعِيدُ بْنُ أَبِي عَرُوبَةَ عَنْ قَتَادَةَ فَقَالَ سَعِيدٌ عَنْ الْقَاسِمِ بْنِ عَوْفٍ الشَّيْبَانِيِّ عَنْ زَيْدِ بْنِ أَرْقَمَ و قَالَ هِشَامٌ الدَّسْتُوَائِيُّ عَنْ قَتَادَةَ عَنْ زَيْدِ بْنِ أَرْقَمَ وَرَوَاهُ شُعْبَةُ وَمَعْمَرٌ عَنْ قَتَادَةَ عَنْ النَّضْرِ بْنِ أَنَسٍ فَقَالَ شُعْبَةُ عَنْ زَيْدِ بْنِ أَرْقَمَ وَقَالَ مَعْمَرٌ عَنْ النَّضْرِ بْنِ أَنَسٍ عَنْ أَبِيهِ عَنْ النَّبِيِّ صَلَّى اللَّهُ عَلَيْهِ وَسَلَّمَ قَالَ أَبُو عِيسَى سَأَلْتُ مُحَمَّدًا عَنْ هَذَا فَقَالَ يُحْتَمَلُ أَنْ يَكُونَ قَتَادَةُ رَوَى عَنْهُمَا جَمِيعًا",
+    "terjemah": "telah menceritakan kepada kami [Qutaibah] dan [Hannad] mereka berkata; telah menceritakan kepada kami [Waki'] dari [Syu'bah] dari [Abdul Aziz bin Shuhaib] dari [Anas bin Malik] ia berkata, Nabi Shallahu 'alaihi wa Sallam jika akan masuk WC beliau mengucapkan: \"ALLAHUMMA INNI A'UUDZU BIKA (Ya Allah, sesungguhnya aku berlindung kepada-Mu).\" Syu'bah berkata; \"Dalam waktu lain beliau mengucapkan: \"A'UUDZU BIKA MINAL KHUBTSI WAL KHUBIIS (Aku berlindung kepada-Mu dari setan laki-laki dan setan perempuan) atau AL KHUBUTSI WAL KHABA`ITS (Aku berlindung kepada-Mu dari setan laki-laki dan setan perempuan).\" Abu Isa berkata; \"Dalam bab ini juga ada riwayat dari Ali, Zaid bin Arqam, Jabir dan Ibnu Mas'ud.\" Abu Isa berkata; \"Hadits Anas bin Isa adalah yang paling shahih dan paling baik dalam bab ini. Sedangkan dalam hadits Zaid bin Arqam dalam sanadnya ada kerancuan. Hadits ini juga diriwayatkan oleh Hisyam Ad Dastuwa`i dan Sa'id bin Abu Arubah dari Qatadah. Sa'id menyebutkan dari Al Qasim bin 'Auf Asy Syaibani dari Zaid bin Arqam. Dan Hisyam Ad Dastuwa`i dari Qatadah dari Zaid bin Arqam, sedang Syu'bah dan Ma'mar meriwayatkannya dari Qatadah dari An Nadlr bin Anas. Syu'bah menyebutkan dari Zaid bin Arqam. Ma'mar menyebutkan dari An Nadlr bin Anas dari bapaknya, dari Nabi Shallahu 'alaihi wa Sallam. Abu Isa berkata; \"Aku bertanya kepada Muhammad tentang riwayat tersebut, maka ia menjawab, \"Masih dimungkinkan bahwa Qatadah meriwayatkan dari keduanya.\"",
+    "status": "sahih",
+    "rawi_awal": "Anas bin Malik رضي الله عنه",
+    "sources": [
+      "Tirmidzi No. 5"
+    ],
+    "sanad": [
+      {
+        "name_ar": "الرسول محمد ﷺ",
+        "name_translit": "al-Rasūl Muḥammad ﷺ",
+        "role": "Muballigh Al-Wahyu",
+        "status": "ma'shum"
+      },
+      {
+        "name_ar": "أنس بن مالك",
+        "name_translit": "Anas ibn Mālik",
+        "role": "Sahabat",
+        "status": "sahabat"
+      },
+      {
+        "name_ar": "عبد العزيز بن صهيب",
+        "name_translit": "'Abd al-'Azīz ibn Ṣuhayb",
+        "role": "Tabi'i",
+        "status": "tsiqah"
+      },
+      {
+        "name_ar": "شعبة بن الحجاج",
+        "name_translit": "Shu'bah ibn al-Ḥajjāj",
+        "role": "Tabi'i",
+        "status": "tsiqah"
+      },
+      {
+        "name_ar": "وكيع بن الجراح",
+        "name_translit": "Wakī' ibn al-Jarrāḥ",
+        "role": "Atba' at-Tabi'in",
+        "status": "tsiqah"
+      },
+      {
+        "name_ar": "قتيبة بن سعيد",
+        "name_translit": "Qutaybah ibn Sa'īd",
+        "role": "Atba' at-Tabi'in",
+        "status": "tsiqah"
+      },
+      {
+        "name_ar": "هناد بن السري",
+        "name_translit": "Hannād ibn al-Sarī",
+        "role": "Atba' at-Tabi'in",
+        "status": "tsiqah"
+      }
+    ],
+    "hukum_detail": "Imam Tirmidzi menyatakan bahwa hadis Anas bin Malik ini adalah yang paling sahih dan paling baik dalam bab ini, menunjukkan derajat keaslian yang tinggi. Beliau juga mencatat adanya 'idhtirab' (kerancuan) dalam sanad hadis Zaid bin Arqam yang terkait, serta merinci perbedaan riwayat dari Qatadah melalui perawi yang berbeda. Tirmidzi juga mengonsultasikan hal ini kepada Muhammad (Imam Bukhari), yang mengindikasikan bahwa Qatadah mungkin meriwayatkan dari kedua jalur yang disebutkan (An-Nadhr bin Anas dan Zaid bin Arqam) untuk jalur-jalur lain yang sepadan. Konsensus ulama, termasuk Al-Albani, menguatkan status sahih untuk riwayat Anas bin Malik ini.",
+    "ulama": [
+      {
+        "n": "Al-Tirmidzi (Abu Isa)",
+        "v": "أَصَحُّ شَيْءٍ فِي هَذَا الْبَابِ وَأَحْسَنُ",
+        "s": "sahih"
+      },
+      {
+        "n": "Muhammad Nashiruddin al-Albani",
+        "v": "Sahih",
+        "s": "sahih"
+      }
+    ],
+    "mukhrij": [
+      {
+        "n_ar": "جامع الترمذي",
+        "n_translit": "Jami' al-Tirmidhi",
+        "b_ar": "كتاب الطهارة عن رسول الله صلى الله عليه وسلم",
+        "b_translit": "Kitāb al-Ṭahārah 'an Rasūl Allāh ﷺ",
+        "b": "Kitab Kebersihan dari Rasulullah ﷺ",
+        "no": "5",
+        "url": "https://dorar.net/h/Tirmidhi/5"
+      }
+    ],
+    "id": 30
+  },
+  {
+    "arabic": "أَخْبَرَنَا أَحْمَدُ بْنُ عَبْدَةَ الضَّبِّيُّ الْبَصْرِيُّ حَدَّثَنَا حَمَّادُ بْنُ زَيْدٍ عَنْ عَبْدِ الْعَزِيزِ بْنِ صُهَيْبٍ عَنْ أَنَسِ بْنِ مَالِكٍ أَنَّ النَّبِيَّ صَلَّى اللَّهُ عَلَيْهِ وَسَلَّمَ كَانَ إِذَا دَخَلَ الْخَلَاءَ قَالَ اللَّهُمَّ إِنِّي أَعُوذُ بِكَ مِنْ الْخُبْثِ وَالْخَبَائِثِ قَالَ أَبُو عِيسَى هَذَا حَدِيثٌ حَسَنٌ صَحِيحٌ",
+    "terjemah": "telah menceritakan kepada kami [Ahmad bin Abdah Adl Dlabbi Al Bashri] berkata, telah menceritakan kepada kami [Hammad bin Zaid] dari [Abdul Aziz bin Shuhaib] dari [Anas bin Malik] berkata; \"Nabi Shallahu 'alaihi wa Sallam jika masuk ke dalam WC beliau mengucapkan: \"ALLAHUMMA INNI A'UUDZU BIKA MINAL KHUBUTSI WAL KHABA`ITS (Ya Allah, aku berlindung kepada-Mu dari setan laki-laki dan perempuan).\" Abu Isa berkata; \"Ini adalah hadits hasan shahih.\"",
+    "status": "hasan sahih",
+    "rawi_awal": "Anas bin Malik رضي الله عنه",
+    "sources": [
+      "Tirmidzi No. 6"
+    ],
+    "sanad": [
+      {
+        "name_ar": "الرسول محمد ﷺ",
+        "name_translit": "al-Rasūl Muḥammad ﷺ",
+        "role": "Muballigh Al-Wahyu",
+        "status": "ma'shum"
+      },
+      {
+        "name_ar": "أَنَسِ بْنِ مَالِكٍ",
+        "name_translit": "Anas bin Malik",
+        "role": "Sahabat",
+        "status": "sahabat"
+      },
+      {
+        "name_ar": "عَبْدِ الْعَزِيزِ بْنِ صُهَيْبٍ",
+        "name_translit": "Abdul Aziz bin Shuhaib",
+        "role": "Tabi'i",
+        "status": "tsiqah"
+      },
+      {
+        "name_ar": "حَمَّادُ بْنُ زَيْدٍ",
+        "name_translit": "Hammad bin Zayd",
+        "role": "Tabi'ut Tabi'in",
+        "status": "tsiqah"
+      },
+      {
+        "name_ar": "أَحْمَدُ بْنُ عَبْدَةَ الضَّبِّيُّ الْبَصْرِيُّ",
+        "name_translit": "Ahmad bin Abdah Adl Dlabbi Al Bashri",
+        "role": "Guru Imam Tirmidzi",
+        "status": "tsiqah"
+      }
+    ],
+    "hukum_detail": "Imam Tirmidzi sendiri menyatakan bahwa hadis ini 'hasan sahih'. Penilaian ini menunjukkan bahwa hadis ini memiliki sanad yang bersambung, perawi yang adil dan dhabith (kuat hafalannya), serta tidak ada syadz (kejanggalan) atau 'illat (cacat tersembunyi). Mayoritas ulama hadis kontemporer, termasuk Syaikh Muhammad Nashiruddin al-Albani, menguatkan status kesahihannya, mengklasifikasikannya sebagai sahih secara mutlak.",
+    "ulama": [
+      {
+        "n": "Imam Tirmidzi",
+        "v": "Hasan Sahih",
+        "s": "hasan sahih"
+      },
+      {
+        "n": "Nashiruddin al-Albani",
+        "v": "Sahih",
+        "s": "sahih"
+      }
+    ],
+    "mukhrij": [
+      {
+        "n_ar": "جامع الترمذي",
+        "n_translit": "Jami' al-Tirmidzi",
+        "b_ar": "باب مَا يَقُولُ إِذَا دَخَلَ الْخَلَاءَ",
+        "b_translit": "Bab Ma Yaqulu Idza Dakhalal Khala'",
+        "b": "Bab Apa yang Diucapkan Ketika Masuk ke Toilet",
+        "no": "6",
+        "url": "https://dorar.net"
+      }
+    ],
+    "id": 31
+  },
+  {
+    "arabic": "حَدَّثَنَا مُحَمَّدُ بْنُ إِسْمَعِيلَ حَدَّثَنَا مَالِكُ بْنُ إِسْمَعِيلَ عَنْ إِسْرَائِيلَ بْنِ يُونُسَ عَنْ يُوسُفَ بْنِ أَبِي بُرْدَةَ عَنْ أَبِيهِ عَنْ عَائِشَةَ رَضِيَ اللَّهُ عَنْهَا قَالَتْكَانَ النَّبِيُّ صَلَّى اللَّهُ عَلَيْهِ وَسَلَّمَ إِذَا خَرَجَ مِنْ الْخَلَاءِ قَالَ غُفْرَانَكَقَالَ أَبُو عِيسَى هَذَا حَدِيثٌ حَسَنٌ غَرِيبٌ لَا نَعْرِفُهُ إِلَّا مِنْ حَدِيثِ إِسْرَائِيلَ عَنْ يُوسُفَ بْنِ أَبِي بُرْدَةَ وَأَبُو بُرْدَةَ بْنُ أَبِي مُوسَى اسْمُهُ عَامِرُ بْنُ عَبْدِ اللَّهِ بْنِ قَيْسٍ الْأَشْعَرِيُّ وَلَا نَعْرِفُ فِي هَذَا الْبَابِ إِلَّا حَدِيثَ عَائِشَةَ رَضِيَ اللَّهُ عَنْهَا عَنْ النَّبِيِّ صَلَّى اللَّهُ عَلَيْهِ وَسَلَّمَ",
+    "terjemah": "Telah menceritakan kepada kami [Muhammad bin Isma'il] berkata, telah menceritakan kepada kami [Malik bin Isma'il] dari [Isra'il bin Yunus] dari [Yusuf bin Abu Burdah] dari [Bapaknya] dari [Aisyah] Radliaallahu 'anha, ia berkata; \"Apabila Nabi Shallahu 'alaihi wa Sallam keluar dari WC, beliau membaca: \" GHUFRAANAKA (Aku mengharap ampunan-Mu).\" Abu Isa berkata; \"Hadits ini derajatnya Hasan Gharib, kami tidak mengetahuinya kecuali ia adalah dari hadits Israil, dari Yusuf bin Abu Burdah, sedangkan Abu Burdah bin Abu Musa namanya adalah 'Amir bin Abdullah bin Qais Al Asy'ari. Dan kami tidak mengetahui dalam bab ini kecuali hadits Aisyah Radliaallahu 'anha dari Nabi Shallahu 'alaihi wa Sallam.\"",
+    "status": "hasan",
+    "rawi_awal": "Aisyah رضي الله عنها",
+    "sources": [
+      "Tirmidzi No. 7"
+    ],
+    "sanad": [
+      {
+        "name_ar": "الرسول محمد ﷺ",
+        "name_translit": "al-Rasūl Muḥammad ﷺ",
+        "role": "Muballigh Al-Wahyu",
+        "status": "ma'shum"
+      },
+      {
+        "name_ar": "عائشة رضي الله عنها",
+        "name_translit": "Aisyah radhiyallahu 'anha",
+        "role": "Sahabiyah",
+        "status": "sahabat"
+      },
+      {
+        "name_ar": "أبو بردة بن أبي موسى الأشعري",
+        "name_translit": "Abu Burdah bin Abi Musa al-Ash'ari ('Amir bin Abdillah bin Qais)",
+        "role": "Tabi'i Kabir",
+        "status": "tsiqah"
+      },
+      {
+        "name_ar": "يوسف بن أبي بردة",
+        "name_translit": "Yusuf bin Abi Burdah",
+        "role": "Tabi'i",
+        "status": "tsiqah"
+      },
+      {
+        "name_ar": "إسرائيل بن يونس",
+        "name_translit": "Isra'il bin Yunus al-Kufi",
+        "role": "Tabi' Tabi'in",
+        "status": "tsiqah"
+      },
+      {
+        "name_ar": "مالك بن إسماعيل",
+        "name_translit": "Malik bin Isma'il an-Nahdi",
+        "role": "Tabi' Tabi'in",
+        "status": "tsiqah"
+      },
+      {
+        "name_ar": "محمد بن إسماعيل",
+        "name_translit": "Muhammad bin Isma'il (al-Bukhari)",
+        "role": "Shaykh al-Mukhrij (Imam Tirmidzi)",
+        "status": "imam"
+      }
+    ],
+    "hukum_detail": "Imam Tirmidzi menilai hadis ini sebagai 'Hasan Gharib', yang berarti ia berderajat baik namun hanya diriwayatkan melalui satu jalur sanad yang dikenal hingga saat itu. Beliau juga mencatat bahwa jalur sanad dari Isra'il melalui Yusuf bin Abi Burdah adalah jalur utama yang diketahui untuk hadis ini dan menjelaskan nama lengkap Abu Burdah. Ulama kontemporer seperti Syekh al-Albani menguatkan derajatnya menjadi 'Hasan Sahih'.",
+    "ulama": [
+      {
+        "n": "Imam Tirmidzi",
+        "v": "Hasan Gharib",
+        "s": "hasan"
+      },
+      {
+        "n": "Nashiruddin al-Albani",
+        "v": "Hasan Sahih",
+        "s": "hasan_sahih"
+      }
+    ],
+    "mukhrij": [
+      {
+        "n_ar": "جامع الترمذي",
+        "n_translit": "Jami' at-Tirmidzi",
+        "b_ar": "أَبْوَابُ الطَّهَارَةِ عَنْ رَسُولِ اللَّهِ صَلَّى اللَّهُ عَلَيْهِ وَسَلَّمَ",
+        "b_translit": "Abwab at-Taharah 'an Rasulillah ﷺ",
+        "b": "Bab-bab Thaharah dari Rasulullah ﷺ",
+        "no": "7",
+        "url": "https://dorar.net/h/6d2207b5006b0d91d09e7c4f440b8f04"
+      }
+    ],
+    "id": 32
+  },
+  {
+    "arabic": "حَدَّثَنَا سَعِيدُ بْنُ عَبْدِ الرَّحْمَنِ الْمَخْزُومِيُّ حَدَّثَنَا سُفْيَانُ بْنُ عُيَيْنَةَ عَنْ الزُّهْرِيِّ عَنْ عَطَاءَ بْنِ يَزِيدَ اللَّيْثِيِّ عَنْ أَبِي أَيُّوبَ الْأَنْصَارِيِّ قَالَقَالَ رَسُولُ اللَّهِ صَلَّى اللَّهُ عَلَيْهِ وَسَلَّمَ إِذَا أَتَيْتُمْ الْغَائِطَ فَلَا تَسْتَقْبِلُوا الْقِبْلَةَ بِغَائِطٍ وَلَا بَوْلٍ وَلَا تَسْتَدْبِرُوهَا وَلَكِنْ شَرِّقُوا أَوْ غَرِّبُواقَالَ أَبُو أَيُّوبَ فَقَدِمْنَا الشَّامَ فَوَجَدْنَا مَرَاحِيضَ قَدْ بُنِيَتْ مُسْتَقْبَلَ الْقِبْلَةِ فَنَنْحَرِفُ عَنْهَا وَنَسْتَغْفِرُ اللَّهَ قَالَ أَبُو عِيسَى وَفِي الْبَاب عَنْ عَبْدِ اللَّهِ بْنِ الْحَارِثِ بْنِ جَزْءٍ الزُّبَيْدِيِّ وَمَعْقِلِ بْنِ أَبِي الْهَيْثَمِ وَيُقَالُ مَعْقِلُ بْنُ أَبِي مَعْقِلٍ وَأَبِي أُمَامَةَ وَأَبِي هُرَيْرَةَ وَسَهْلِ بْنِ حُنَيْفٍ قَالَ أَبُو عِيسَى حَدِيثُ أَبِي أَيُّوبَ أَحْسَنُ شَيْءٍ فِي هَذَا الْبَابِ وَأَصَحُّ وَأَبُو أَيُّوبَ اسْمُهُ خَالِدُ بْنُ زَيْدٍ وَالزُّهْرِيُّ اسْمُهُ مُحَمَّدُ بْنُ مُسْلِمٍ بْنِ عُبَيْدِ اللَّهِ بْنِ شِهَابٍ الزُّهْرِيُّ وَكُنْيَتُهُ أَبُو بَكْرٍ قَالَ أَبُو الْوَلِيدِ الْمَكِّيُّ قَالَ أَبُو عَبْدِ اللَّهِ مُحَمَّدُ بْنُ إِدْرِيسَ الشَّافِعِيُّ إِنَّمَا مَعْنَى قَوْلِ النَّبِيِّ صَلَّى اللَّهُ عَلَيْهِ وَسَلَّمَ لَا تَسْتَقْبِلُوا الْقِبْلَةَ بِغَائِطٍ وَلَا بِبَوْلٍ وَلَا تَسْتَدْبِرُوهَا إِنَّمَا هَذَا فِي الْفَيَافِي وَأَمَّا فِي الْكُنُفِ الْمَبْنِيَّةِ لَهُ رُخْصَةٌ فِي أَنْ يَسْتَقْبِلَهَا وَهَكَذَا قَالَ إِسْحَقُ بْنُ إِبْرَاهِيمَ و قَالَ أَحْمَدُ بْنُ حَنْبَلٍ رَحِمَهُ اللَّهُ إِنَّمَا الرُّخْصَةُ مِنْ النَّبِيِّ صَلَّى اللَّهُ عَلَيْهِ وَسَلَّمَ فِي اسْتِدْبَارِ الْقِبْلَةِ بِغَائِطٍ أَوْ بَوْلٍ وَأَمَّا اسْتِقْبَالُ الْقِبْلَةِ فَلَا يَسْتَقْبِلُهَا كَأَنَّهُ لَمْ يَرَ فِي الصَّحْرَاءِ وَلَا فِي الْكُنُفِ أَنْ يَسْتَقْبِلَ الْقِبْلَةَ",
+    "terjemah": "telah menceritakan kepada kami [Sa'id bin Abdurrahman Al Makhzumi] berkata, telah menceritakan kepada kami [Sufyan bin Uyainah] dari [Az Zuhri] dari ['Atho` bin Yazid Al Laitsi] dari [Abu Ayyub Al Anshari] ia berkata, Rasulullah Shallahu 'alaihi wa Sallam bersabda: \" Jika engkau buang hajat maka janganlah menghadap kiblat atau membelakanginya, baik buang air besar ataupun air kecil. Akan tetapi menghadaplah ke timur atau ke barat.\" Abu Ayyub berkata; \"Ketika kami tiba di Syam, kami mendapati WC mereka dibangun menghadap arah kiblat, maka kami berpaling darinya dan beristighfar kepada Allah.\" Abu Isa berkata; \"Dalam bab ini juga ada riwayat dari Abdullah bin Al Harits bin Jaz`i Az Zubaidi dan Ma'qil bin Abu Al Haitsam -disebut juga dengan Ma'qil bin Abu Umamah-, Abu Hurairah dan Suhail bin Hanif.\" Abu Isa berkata; \"Dalam bab ini hadits riwayat Abu Ayyub adalah yang paling baik dan paling shahih. Abu Ayyub namanya adalah Khalid bin Zaid, sedangkan Az Zuhri namanya adalah Muhammad bin Muslim bin Ubaidullah bin Syihab Az Zuhri, julukannya adalah Abu Bakr.\" Abu Al Walid Al Makki berkata; Abu Abdullah Muhammad bin bin Idris Asy Syafi'i berkata; \"Hanyasanya makna dari sabda Nabi Shallahu 'alaihi wa Sallam \"Janganlah kalian menghadap kiblat atau membelakanginya ketika buang air besar atau kecil\" adalah di tempat yang terbuka. Adapun jika di dalam bangunan yang tertutup maka di sana ada keringanan untuk menghadap ke arah kiblat.\" Seperti ini pula yang dikatakan oleh Ishaq bin Ibrahim. Sedangkan Ahmad bin Hanbal Rahimahullah mengatakan; \"Keringanan ketika buang air besar atau kecil dari Nabi Shallahu 'alaihi wa Sallam itu hanya untuk membelakanginya, adapun menghadap ke arahnya tetap tidak diperbolehkan.\" Seakan-akan Imam Ahmad tidak membedakan di padang pasir atau dalam bangunan yang tertutup untuk menghadap ke arah kiblat.\"",
+    "status": "sahih",
+    "rawi_awal": "Abu Ayyub Al-Anshari رضي الله عنه",
+    "sources": [
+      "Tirmidzi No. 8"
+    ],
+    "sanad": [
+      {
+        "name_ar": "الرسول محمد ﷺ",
+        "name_translit": "al-Rasūl Muḥammad ﷺ",
+        "role": "Muballigh Al-Wahyu",
+        "status": "ma'shum"
+      },
+      {
+        "name_ar": "أبو أيوب الأنصاري",
+        "name_translit": "Abū Ayyūb al-Anṣārī (Khālid ibn Zayd)",
+        "role": "Sahabat",
+        "status": "sahabat"
+      },
+      {
+        "name_ar": "عطاء بن يزيد الليثي",
+        "name_translit": "ʿAṭāʾ ibn Yazīd al-Laythī",
+        "role": "Tabi'i",
+        "status": "tsiqah"
+      },
+      {
+        "name_ar": "الزهري",
+        "name_translit": "al-Zuhrī (Muḥammad ibn Muslim ibn ʿUbayd Allāh ibn Shihāb al-Zuhrī)",
+        "role": "Tabi'i",
+        "status": "tsiqah"
+      },
+      {
+        "name_ar": "سفيان بن عيينة",
+        "name_translit": "Sufyān ibn ʿUyaynah",
+        "role": "Imam/Taba' al-Tabi'in",
+        "status": "tsiqah"
+      },
+      {
+        "name_ar": "سعيد بن عبد الرحمن المخزومي",
+        "name_translit": "Saʿīd ibn ʿAbd al-Raḥmān al-Makhzūmī",
+        "role": "Taba' al-Tabi'in",
+        "status": "tsiqah"
+      }
+    ],
+    "hukum_detail": "Imam Tirmidzi menyatakan bahwa hadis Abu Ayyub ini adalah yang terbaik dan paling sahih dalam bab ini. Mengenai aplikasi hukum, para ulama memiliki pandangan berbeda: Imam Syafi'i dan Ishaq bin Ibrahim berpendapat larangan menghadap dan membelakangi kiblat saat buang hajat berlaku di tempat terbuka (fayaafi), namun ada keringanan untuk menghadap kiblat di dalam bangunan (kunuf mabniyyah). Sementara Imam Ahmad bin Hanbal berpendapat bahwa larangan menghadap kiblat berlaku baik di tempat terbuka maupun di dalam bangunan, dan keringanan dari Nabi ﷺ hanya untuk membelakangi kiblat (menghadap timur/barat) di tempat terbuka, sedangkan menghadap kiblat tidak diperbolehkan sama sekali, baik di tempat terbuka maupun di dalam bangunan.",
+    "ulama": [
+      {
+        "n": "Imam At-Tirmidzi (Abu Isa)",
+        "v": "Hadis paling baik dan paling sahih dalam bab ini.",
+        "s": "sahih"
+      },
+      {
+        "n": "Muhammad Nashiruddin al-Albani",
+        "v": "Sahih.",
+        "s": "sahih"
+      }
+    ],
+    "mukhrij": [
+      {
+        "n_ar": "جامع الترمذي",
+        "n_translit": "Jāmiʿ at-Tirmidhī",
+        "b_ar": "أبواب الطهارة عن رسول الله صلى الله عليه وسلم، باب ما جاء في كراهية استقبال القبلة بغائط أو بول",
+        "b_translit": "Abwāb aṭ-Ṭahārah ʿan Rasūl Allāh ṣallá Allāhu ʿalayhi wa sallam, Bāb mā jāʾa fī karāhiyati istiqbāli al-qiblah bi-ghāʾiṭin aw bawl",
+        "b": "Bab-bab Thaharah dari Rasulullah ﷺ, Bab Tentang Larangan Menghadap Kiblat Ketika Buang Hajat Besar atau Kecil",
+        "no": "8",
+        "url": "https://dorar.net"
+      }
+    ],
+    "id": 33
+  },
+  {
+    "arabic": "حَدَّثَنَا مُحَمَّدُ بْنُ بَشَّارٍ وَمُحَمَّدُ بْنُ الْمُثَنَّى قَالَا حَدَّثَنَا وَهْبُ بْنُ جَرِيرٍ حَدَّثَنَا أَبِي عَنْ مُحَمَّدِ بْنِ إِسْحَقَ عَنْ أَبَانَ بْنِ صَالِحٍ عَنْ مُجَاهِدٍ عَنْ جَابِرِ بْنِ عَبْدِ اللَّهِ قَالَنَهَى النَّبِيُّ صَلَّى اللَّهُ عَلَيْهِ وَسَلَّمَ أَنْ نَسْتَقْبِلَ الْقِبْلَةَ بِبَوْلٍ فَرَأَيْتُهُ قَبْلَ أَنْ يُقْبَضَ بِعَامٍ يَسْتَقْبِلُهَا وَفِي الْبَاب عَنْ أَبِي قَتَادَةَ وَعَائِشَةَ وَعَمَّارِ بْنِ يَاسِرٍ قَالَ أَبُو عِيسَى حَدِيثُ جَابِرٍ فِي هَذَا الْبَابِ حَدِيثٌ حَسَنٌ غَرِيبٌ",
+    "terjemah": "telah menceritakan kepada kami [Muhammad bin Basyar] dan [Muhammad bin Al Mutsanna] keduanya berkata; telah menceritakan kepada kami [Wahb bin Jarir] berkata, telah menceritakan kepada kami [Bapakku] dari [Muhammad bin Ishaq] dari [Aban bin Shalih] dari [Mujahid] dari [Jabir bin Abdullah] ia berkata; Nabi Shallahu 'alaihi wa Sallam melarang menghadap arah kiblat ketika hendak kencing, namun aku melihat beliau setahun sebelum wafat menghadap arah kiblat.\" Dalam bab ini juga ada riwayat dari Abu Qatadah, Aisyah dan Ammar bin Yasir.\" Abu Isa berkata; \"Dalam bab ini, hadits riwayat Jabir derajatnya adalah hasan gharib.\"",
+    "status": "hasan",
+    "rawi_awal": "Jabir bin Abdullah رضي الله عنه",
+    "sources": [
+      "Tirmidzi No. 9"
+    ],
+    "sanad": [
+      {
+        "name_ar": "الرسول محمد ﷺ",
+        "name_translit": "al-Rasūl Muḥammad ﷺ",
+        "role": "Muballigh Al-Wahyu",
+        "status": "ma'shum"
+      },
+      {
+        "name_ar": "جابر بن عبد الله",
+        "name_translit": "Jabir bin Abdullah",
+        "role": "Sahabat",
+        "status": "sahabat"
+      },
+      {
+        "name_ar": "مجاهد بن جبر",
+        "name_translit": "Mujahid bin Jabr",
+        "role": "Tabi'in",
+        "status": "tsiqah"
+      },
+      {
+        "name_ar": "أبان بن صالح بن عمير",
+        "name_translit": "Aban bin Salih bin Umayr",
+        "role": "Tabi'in",
+        "status": "saduq"
+      },
+      {
+        "name_ar": "محمد بن إسحاق بن يسار",
+        "name_translit": "Muhammad bin Ishaq bin Yasar",
+        "role": "Atba' al-Tabi'in",
+        "status": "saduq mudallis"
+      },
+      {
+        "name_ar": "جرير بن حازم",
+        "name_translit": "Jarir bin Hazim",
+        "role": "Atba' al-Tabi'in",
+        "status": "saduq yukhti'u"
+      },
+      {
+        "name_ar": "وهب بن جرير بن حازم",
+        "name_translit": "Wahb bin Jarir bin Hazim",
+        "role": "Atba' al-Tabi'in",
+        "status": "tsiqah"
+      },
+      {
+        "name_ar": "محمد بن بشار بن عثمان العبدي (بندار)",
+        "name_translit": "Muhammad bin Bashshar bin Uthman al-Abdi (Bandar)",
+        "role": "Imam",
+        "status": "tsiqah hafizh"
+      },
+      {
+        "name_ar": "محمد بن المثنى بن عبيد الزمني",
+        "name_translit": "Muhammad bin al-Muthanna bin Ubayd al-Zamani",
+        "role": "Imam",
+        "status": "tsiqah hafizh"
+      }
+    ],
+    "hukum_detail": "Imam Tirmidzi menghukumi hadis ini sebagai 'hasan gharib'. Status 'hasan' menunjukkan bahwa sanadnya baik namun tidak mencapai derajat 'sahih' karena adanya perawi seperti Aban bin Salih (saduq yukhti'u), Muhammad bin Ishaq (saduq mudallis yang meriwayatkan dengan 'an' tanpa tashrih), dan Jarir bin Hazim (saduq yukhti'u dan mukhtalit di akhir hidupnya). 'Gharib' mengindikasikan bahwa hadis ini diriwayatkan melalui satu jalur sanad dari Jabir pada tingkatan tertentu. Meskipun demikian, maknanya dikuatkan oleh riwayat-riwayat lain (syawahid) dari Abu Qatadah, Aisyah, dan Ammar bin Yasir, yang disebutkan oleh Tirmidzi sendiri.",
+    "ulama": [
+      {
+        "n": "Abu Isa al-Tirmidhi",
+        "v": "Hasan Gharib",
+        "s": "hasan"
+      },
+      {
+        "n": "Muhammad Nashiruddin al-Albani",
+        "v": "Hasan Sahih",
+        "s": "hasan"
+      }
+    ],
+    "mukhrij": [
+      {
+        "n_ar": "جامع الترمذي",
+        "n_translit": "Jami' al-Tirmidhi",
+        "b_ar": "كِتَابُ الطَّهَارَةِ عَنْ رَسُولِ اللَّهِ صَلَّى اللَّهُ عَلَيْهِ وَسَلَّمَ، بَابُ مَا جَاءَ فِي كَرَاهِيَةِ اسْتِقْبَالِ الْقِبْلَةِ بِغَائِطٍ أَوْ بَوْلٍ",
+        "b_translit": "Kitab al-Taharah 'an Rasulillah ﷺ, Bab Ma Ja'a fi Karahiyat Istiqbal al-Qiblah bi Gha'it aw Bawl",
+        "b": "Kitab Kesucian dari Rasulullah ﷺ, Bab: Apa yang datang tentang kemakruhan menghadap kiblat dengan buang air besar atau kecil",
+        "no": "9",
+        "url": "https://dorar.net"
+      }
+    ],
+    "id": 34
+  },
+  {
+    "arabic": "وَقَدْ رَوَى هَذَا الْحَدِيثَ ابْنُ لَهِيعَةَ عَنْ أَبِي الزُّبَيْرِ عَنْ جَابِرٍ عَنْ أَبِي قَتَادَةَأَنَّهُ رَأَى النَّبِيَّ صَلَّى اللَّهُ عَلَيْهِ وَسَلَّمَ يَبُولُ مُسْتَقْبِلَ الْقِبْلَةِحَدَّثَنَا بِذَلِكَ قُتَيْبَةُ حَدَّثَنَا ابْنُ لَهِيعَةَ وَحَدِيثُ جَابِرٍ عَنْ النَّبِيِّ صَلَّى اللَّهُ عَلَيْهِ وَسَلَّمَ أَصَحُّ مِنْ حَدِيثِ ابْنُ لَهِيعَةَ وَابْنُ لَهِيعَةَ ضَعِيفٌ عِنْدَ أَهْلِ الْحَدِيثِ ضَعَّفَهُ يَحْيَى بْنُ سَعِيدٍ الْقَطَّانُ وَغَيْرُهُ مِنْ قِبَلِ حِفْظِهِ",
+    "terjemah": "Dan hadits ini telah diriwayatkan oleh [Ibnu Lahi'ah], dari [Abu Zubair], dari [Jabir], dari [Abu Qatadah], bahwa dia pernah melihat Nabi Shallahu 'alaihi wa Sallam kencing menghadap ke arah Qiblat.\" [Qutaibah] telah menceritakan demikian kepada kami, ia berkata; \"Ibnu Lahi'ah telah menceritakan kepada kami.\" Dan hadits Jabir yang diriwayatkan dari Nabi Shallahu 'alaihi wa Sallam lebih shahih dari hadits Ibnu Lahi'ah, karena Ibnu Lahi'ah adalah seorang yang lemah menurut para ahli hadits, Imam Yahya bin Sa'id Al Qaththan dan yang lainnya telah mendla'ifkannya dari sisi hafalannya.\"",
+    "status": "dhaif",
+    "rawi_awal": "Abu Qatadah Al-Ansari رضي الله عنه",
+    "sources": [
+      "Tirmidzi No. 10"
+    ],
+    "sanad": [
+      {
+        "name_ar": "الرسول محمد ﷺ",
+        "name_translit": "al-Rasūl Muḥammad ﷺ",
+        "role": "Muballigh Al-Wahyu",
+        "status": "ma'shum"
+      },
+      {
+        "name_ar": "أبو قتادة الأنصاري",
+        "name_translit": "Abū Qatādah al-Anṣārī",
+        "role": "Sahabat (yang melihat perbuatan Nabi)",
+        "status": "sahabat"
+      },
+      {
+        "name_ar": "جابر بن عبد الله الأنصاري",
+        "name_translit": "Jābir ibn 'Abd Allāh al-Anṣārī",
+        "role": "Sahabat (periwayat dari Abu Qatadah)",
+        "status": "sahabat"
+      },
+      {
+        "name_ar": "أبو الزبير محمد بن مسلم بن تدرس المكي",
+        "name_translit": "Abū al-Zubayr Muḥammad ibn Muslim ibn Tadrus al-Makkī",
+        "role": "Tabi'in",
+        "status": "tsiqah"
+      },
+      {
+        "name_ar": "عبد الله بن لهيعة بن عقبة الحضرمي",
+        "name_translit": "ʿAbd Allāh ibn Lahīʿah ibn ʿUqbah al-Ḥaḍramī",
+        "role": "Tabi' Tabi'in",
+        "status": "dhaif"
+      },
+      {
+        "name_ar": "قتيبة بن سعيد بن جميل بن طريف الثقفي",
+        "name_translit": "Qutaybah ibn Sa'īd ibn Jamīl ibn Ṭarīf al-Thaqafī",
+        "role": "Tabi' Tabi'in",
+        "status": "tsiqah"
+      },
+      {
+        "name_ar": "أبو عيسى محمد بن عيسى بن سورة الترمذي",
+        "name_translit": "Abū ʿĪsá Muḥammad ibn ʿĪsá ibn Sawrah al-Tirmidhī",
+        "role": "Mukhrij",
+        "status": "imam"
+      }
+    ],
+    "hukum_detail": "Hadis ini berstatus dha'if (lemah) karena salah satu perawinya, Abdullah bin Lahi'ah, memiliki hafalan yang buruk ('su'ul hifz'). Imam Tirmidzi sendiri secara eksplisit menyatakan kelemahannya, dan hal ini dikonfirmasi oleh kritikus hadis terkemuka seperti Yahya bin Sa'id Al-Qaththan dan ulama lainnya. Kelemahan Ibnu Lahi'ah mempengaruhi validitas hadis yang diriwayatkan melalui jalur ini. Tirmidzi juga mengindikasikan bahwa riwayat lain dari Jabir (yang kemungkinan melarang buang air kecil menghadap kiblat) lebih sahih dari riwayat Ibnu Lahi'ah ini.",
+    "ulama": [
+      {
+        "n": "Imam Tirmidzi",
+        "v": "Ibnu Lahi'ah adalah dha'if di sisi ahli hadis, didha'ifkan oleh Yahya bin Sa'id al-Qaththan dan selainnya dari sisi hafalannya.",
+        "s": "dhaif"
+      },
+      {
+        "n": "Yahya bin Sa'id Al Qaththan",
+        "v": "Mendha'ifkan Ibnu Lahi'ah dari sisi hafalannya.",
+        "s": "dhaif"
+      }
+    ],
+    "mukhrij": [
+      {
+        "n_ar": "جامع الترمذي",
+        "n_translit": "Jāmiʿ al-Tirmidhī",
+        "b_ar": "كتاب الطهارة عن رسول الله صلى الله عليه وسلم",
+        "b_translit": "Kitāb al-Ṭahārah ʿan Rasūl Allāh ﷺ",
+        "b": "Kitab Kebersihan dari Rasulullah ﷺ",
+        "no": "10",
+        "url": "https://sunnah.com/tirmidhi/1/10"
+      }
+    ],
+    "id": 35
+  },
+  {
+    "arabic": "حَدَّثَنَا هَنَّادٌ، حَدَّثَنَا عَبْدَةُ بْنُ سُلَيْمَانَ، عَنْ عُبَيْدِ اللَّهِ بْنِ عُمَرَ، عَنْ مُحَمَّدِ بْنِ يَحْيَى بْنِ حَبَّانَ، عَنْ عَمِّهِ وَاسِعِ بْنِ حَبَّانَ، عَنِ ابْنِ عُمَرَ قَالَ: رَقِيتُ يَوْمًا عَلَى بَيْتِ حَفْصَةَ، فَرَأَيْتُ النَّبِيَّ صَلَّى اللَّهُ عَلَيْهِ وَسَلَّمَ عَلَى حَاجَتِهِ مُسْتَقْبِلَ الشَّامِ، مُسْتَدْبِرَ الْكَعْبَةِ. قَالَ أَبُو عِيسَى: هَذَا حَدِيثٌ حَسَنٌ صَحِيحٌ.",
+    "terjemah": "Telah menceritakan kepada kami [Hannad] berkata, telah menceritakan kepada kami [Abdah bin Sulaiman] dari [Ubaidullah bin Umar] dari [Muhammad bin Yahya bin Habban] dari pamannya - [Wasi' bin Habban] - dari [Ibnu Umar] ia berkata; \"Suatu hari aku naik ke loteng rumah Hafshah, lalu aku melihat Nabi Shallahu 'alaihi wa Sallam sedang membuang hajat sambil menghadap arah Syam dengan membelakangi Ka'bah.\" Abu Isa berkata; \"Hadits ini derajatnya adalah hasan shahih.\"",
+    "status": "hasan sahih",
+    "rawi_awal": "Abdullah bin Umar رضي الله عنه",
+    "sources": [
+      "Tirmidzi No. 11"
+    ],
+    "sanad": [
+      {
+        "name_ar": "الرسول محمد ﷺ",
+        "name_translit": "al-Rasūl Muḥammad ﷺ",
+        "role": "Muballigh Al-Wahyu",
+        "status": "ma'shum"
+      },
+      {
+        "name_ar": "عبد الله بن عمر بن الخطاب",
+        "name_translit": "ʿAbdullāh bin ʿUmar bin al-Khaṭṭāb",
+        "role": "Sahabi",
+        "status": "sahabat"
+      },
+      {
+        "name_ar": "واسع بن حبان",
+        "name_translit": "Wāsiʿ bin Ḥabbān",
+        "role": "Tabi'i",
+        "status": "tsiqah"
+      },
+      {
+        "name_ar": "محمد بن يحيى بن حبان",
+        "name_translit": "Muḥammad bin Yaḥyā bin Ḥabbān",
+        "role": "Tabi'i",
+        "status": "tsiqah"
+      },
+      {
+        "name_ar": "عبيد الله بن عمر",
+        "name_translit": "ʿUbaydullāh bin ʿUmar",
+        "role": "Tabi'i",
+        "status": "tsiqah"
+      },
+      {
+        "name_ar": "عبدة بن سليمان",
+        "name_translit": "ʿAbdah bin Sulaymān",
+        "role": "Rawi/Imam",
+        "status": "tsiqah"
+      },
+      {
+        "name_ar": "هناد بن السري",
+        "name_translit": "Hannād bin al-Sarī",
+        "role": "Rawi/Imam",
+        "status": "tsiqah"
+      }
+    ],
+    "hukum_detail": "Hadis ini dinyatakan 'Hasan Sahih' oleh Imam Abu Isa al-Tirmidzi sendiri. Para ulama hadis, termasuk Al-Albani, menguatkan derajat kesahihannya. Riwayat ini menunjukkan bahwa menghadap atau membelakangi Ka'bah saat buang hajat adalah diperbolehkan jika dilakukan di dalam bangunan atau tempat tertutup, berdasarkan pengamatan Ibnu Umar terhadap Nabi ﷺ. Ini membedakan hukumnya dengan di tempat terbuka yang dilarang.",
+    "ulama": [
+      {
+        "n": "Al-Tirmidzi",
+        "v": "Hasan Sahih",
+        "s": "hasan sahih"
+      },
+      {
+        "n": "Al-Albani",
+        "v": "Sahih",
+        "s": "sahih"
+      }
+    ],
+    "mukhrij": [
+      {
+        "n_ar": "جامع الترمذي",
+        "n_translit": "Jāmiʿ al-Tirmidhī",
+        "b_ar": "أبواب الطهارة عن رسول الله صلى الله عليه وسلم",
+        "b_translit": "Abwāb al-Ṭahārah ʿan Rasūl Allāh ṣallallāhu ʿalayhi wa sallam",
+        "b": "Bab-bab tentang Bersuci dari Rasulullah ﷺ",
+        "no": "11",
+        "url": "https://dorar.net/hadith/sharh/1151"
+      }
+    ],
+    "id": 36
+  },
+  {
+    "arabic": "حَدَّثَنَا عَلِيُّ بْنُ حُجْرٍ أَخْبَرَنَا شَرِيكٌ عَنْ الْمِقْدَامِ بْنِ شُرَيْحٍ عَنْ أَبِيهِ عَنْ عَائِشَةَ قَالَتْ مَنْ حَدَّثَكُمْ أَنَّ النَّبِيَّ صَلَّى اللَّهُ عَلَيْهِ وَسَلَّمَ كَانَ يَبُولُ قَائِمًا فَلَا تُصَدِّقُوهُ مَا كَانَ يَبُولُ إِلَّا قَاعِدًا قَالَ وَفِي الْبَاب عَنْ عُمَرَ وَبُرَيْدَةَ وَعَبْدِ الرَّحْمَنِ بْنِ حَسَنَةَ قَالَ أَبُو عِيسَى حَدِيثُ عَائِشَةَ أَحْسَنُ شَيْءٍ فِي هَذَا الْبَابِ وَأَصَحُّ وَحَدِيثُ عُمَرَ إِنَّمَا رُوِيَ مِنْ حَدِيثِ عَبْدِ الْكَرِيمِ بْنِ أَبِي الْمُخَارِقِ عَنْ نَافِعٍ عَنْ ابْنِ عُمَرَ عَنْ عُمَرَ قَالَ رَآنِي النَّبِيُّ صَلَّى اللَّهُ عَلَيْهِ وَسَلَّمَ وَأَنَا أَبُولُ قَائِمًا فَقَالَ يَا عُمَرُ لَا تَبُلْ قَائِمًا فَمَا بُلْتُ قَائِمًا بَعْدُ قَالَ أَبُو عِيسَى وَإِنَّمَا رَفَعَ هَذَا الْحَدِيثَ عَبْدُ الْكَرِيمِ بْنُ أَبِي الْمُخَارِقِ وَهُوَ ضَعِيفٌ عِنْدَ أَهْلِ الْحَدِيثِ ضَعَّفَهُ أَيُّوبُ السَّخْتِيَانِيُّ وَتَكَلَّمَ فِيهِ وَرَوَى عُبَيْدُ اللَّهِ عَنْ نَافِعٍ عَنْ ابْنِ عُمَرَ قَالَ قَالَ عُمَرُ رَضِيَ اللَّهُ عَنْهُ مَا بُلْتُ قَائِمًا مُنْذُ أَسْلَمْتُ وَهَذَا أَصَحُّ مِنْ حَدِيثِ عَبْدِ الْكَرِيمِ وَحَدِيثُ بُرَيْدَةَ فِي هَذَا غَيْرُ مَحْفُوظٍ وَمَعْنَى النَّهْيِ عَنْ الْبَوْلِ قَائِمًا عَلَى التَّأْدِيبِ لَا عَلَى التَّحْرِيمِ وَقَدْ رُوِيَ عَنْ عَبْدِ اللَّهِ بْنِ مَسْعُودٍ قَالَ إِنَّ مِنْ الْجَفَاءِ أَنْ تَبُولَ وَأَنْتَ قَائِمٌ",
+    "terjemah": "Telah menceritakan kepada kami [Ali bin Hujr] berkata, telah mengabarkan kepada kami [Syarik] dari [Al Miqdam bin Syuraih] dari [Bapaknya (Syuraih bin Hani')] dari [Aisyah] ia berkata; \"Barangsiapa menceritakan kepada kalian bahwa Nabi Shallallahu 'alaihi wa Sallam buang air kecil dengan berdiri maka janganlah kalian percayai, karena beliau tidaklah buang air kecil kecuali dengan duduk.\" Dia berkata; \"Dalam bab ini ada juga hadits dari sahabat Umar, Buraidah dan Abdurrahman bin Hasanah.\" Abu Isa (Imam Tirmidzi) berkata; \"Hadits Aisyah adalah yang paling baik dan paling shahih dalam bab ini, sedangkan hadits Umar diriwayatkan dari hadits Abdul Karim bin Abul Mukhariq, dari Nafi', dari Ibnu Umar, dari Umar, ia berkata; \"Nabi Shallallahu 'alaihi wa Sallam pernah melihatku kencing dalam keadaan berdiri, kemudian beliau bersabda: \"Wahai Umar, janganlah kamu kencing dengan berdiri,\" maka setelah itu aku tidak pernah lagi kencing dengan berdiri.\" Abu Isa berkata; \"Hanyasanya yang memarfu'kan hadits ini adalah Abdul Karim bin Abul Mukhariq, dan dia adalah seorang yang lemah menurut para ahli hadits. Ayyub As-Sakhtiyani juga telah melemahkan dan memperbincangkannya.\" Ubaidullah telah meriwayatkan dari Nafi', dari Ibnu Umar, ia berkata; Umar Radhiyallahu 'anhu berkata; \"Aku tidak pernah kencing dengan berdiri sejak aku masuk Islam.\" Dan hadits ini lebih shahih ketimbang hadits Abdul Karim, sedangkan hadits Buraidah dalam bab ini tidaklah mahfudz (terjaga).\" Sedangkan makna larangan kencing berdiri adalah berkaitan dengan tatakrama, bukan larangan yang bersifat pengharaman. Diriwayatkan dari Abdullah bin Mas'ud, ia berkata; \"Sesungguhnya termasuk perangai buruk apabila kamu kencing dengan berdiri.\"",
+    "status": "hasan sahih",
+    "rawi_awal": "Aisyah رضي الله عنها",
+    "sources": [
+      "Tirmidzi No. 12"
+    ],
+    "sanad": [
+      {
+        "name_ar": "الرسول محمد ﷺ",
+        "name_translit": "al-Rasūl Muḥammad ﷺ",
+        "role": "Muballigh Al-Wahyu",
+        "status": "ma'shum"
+      },
+      {
+        "name_ar": "عَائِشَةَ بنت أبي بكر الصديق",
+        "name_translit": "Aisyah binti Abi Bakar Ash-Shiddiq",
+        "role": "Sahabiyah",
+        "status": "sahabiyah"
+      },
+      {
+        "name_ar": "شريح بن هانئ الحارثي الكوفي",
+        "name_translit": "Syuraih bin Hani' al-Haritsi al-Kufi",
+        "role": "Tabi'i",
+        "status": "tsiqah"
+      },
+      {
+        "name_ar": "المقدام بن شريح بن هانئ",
+        "name_translit": "Al-Miqdam bin Syuraih bin Hani'",
+        "role": "Tabi'i",
+        "status": "tsiqah"
+      },
+      {
+        "name_ar": "شريك بن عبد الله بن أبي شريك النخعي القاضي",
+        "name_translit": "Syarik bin Abdullah bin Abi Syarik an-Nakha'i al-Qadhi",
+        "role": "Tabi'i",
+        "status": "dhaif (karena kesalahan dan daya ingat menurun)"
+      },
+      {
+        "name_ar": "علي بن حجر بن إياس السعدي المروزي",
+        "name_translit": "Ali bin Hujr bin Iyās as-Sa'di al-Marwazi",
+        "role": "Imam/Muhaddits",
+        "status": "tsiqah"
+      }
+    ],
+    "hukum_detail": "Imam Tirmidzi menilai hadis Aisyah ini sebagai 'yang paling baik dan paling shahih dalam bab ini' (أَحْسَنُ شَيْءٍ فِي هَذَا الْبَابِ وَأَصَحُّ), meskipun dalam sanadnya terdapat Syarik bin Abdullah yang dikenal lemah dalam hafalan. Penilaian Tirmidzi ini kemungkinan didasarkan pada adanya mutaba'at atau syawahid (jalur periwayatan lain yang menguatkan) yang tidak disebutkan secara langsung di sini, atau ia menganggap Syarik dalam riwayat ini lebih terjaga. Tirmidzi juga menjelaskan dan melemahkan riwayat Umar yang datang melalui Abdul Karim bin Abul Mukhariq karena kelemahan perawi tersebut, dan membandingkannya dengan riwayat Umar lainnya yang lebih shahih dari Ubaidullah dari Nafi' dari Ibnu Umar. Riwayat Buraidah dinyatakan 'ghair mahfudz' (tidak terjaga). Tirmidzi menyimpulkan bahwa larangan kencing berdiri adalah berkaitan dengan tatakrama ( تأديب) dan bukan pengharaman (تحريم).",
+    "ulama": [
+      {
+        "n": "Imam Tirmidzi",
+        "v": "Hadis Aisyah adalah yang paling baik dan paling shahih dalam bab ini",
+        "s": "hasan sahih"
+      },
+      {
+        "n": "Syaikh al-Albani",
+        "v": "Sahih (dalam Sahih Sunan Tirmidzi No. 12)",
+        "s": "sahih"
+      }
+    ],
+    "mukhrij": [
+      {
+        "n_ar": "جامع الترمذي",
+        "n_translit": "Jami' at-Tirmidzi",
+        "b_ar": "باب مَا جَاءَ فِي النَّهْيِ عَنْ الْبَوْلِ قَائِمًا",
+        "b_translit": "Bab Mā Jā'a fī an-Nahyī 'an al-Bawli Qā'iman",
+        "b": "Bab Apa yang Diriwayatkan Tentang Larangan Buang Air Kecil Berdiri",
+        "no": "12",
+        "url": "https://dorar.net/hadith/sharh/12975"
+      }
+    ],
+    "id": 37
+  },
+  {
+    "arabic": "حَدَّثَنَا هَنَّادٌ حَدَّثَنَا وَكِيعٌ عَنْ الْأَعْمَشِ عَنْ أَبِي وَا��ِلٍ عَنْ حُذَيْفَةَأَنَّ النَّبِيَّ صَلَّى اللَّهُ عَلَيْهِ وَسَلَّمَ أَتَى سُبَاطَةَ قَوْمٍ فَبَالَ عَلَيْهَا قَائِمًا فَأَتَيْتُهُ بِوَضُوءٍ فَذَهَبْتُ لِأَتَأَخَّرَ عَنْهُ فَدَعَانِي حَتَّى كُنْتُ عِنْدَ عَقِبَيْهِ فَتَوَضَّأَ وَمَسَحَ عَلَى خُفَّيْهِقَالَ أَبُو عِيسَى و سَمِعْت الْجَارُودَ يَقُولُ سَمِعْتُ وَكِيعًا يُحَدِّثُ بِهَذَا الْحَدِيثِ عَنْ الْأَعْمَشِ ثُمَّ قَالَ وَكِيعٌ هَذَا أَصَحُّ حَدِيثٍ رُوِيَ عَنْ النَّبِيِّ صَلَّى اللَّهُ عَلَيْهِ وَسَلَّمَ فِي الْمَسْحِ و سَمِعْت أَبَا عَمَّارٍ الْحُسَيْنَ بْنَ حُرَيْثٍ يَقُولُ سَمِعْتُ وَكِيعًا فَذَكَرَ نَحْوَهُ قَالَ أَبُو عِيسَى وَهَكَذَا رَوَى مَنْصُورٌ وَعُبَيْدَةُ الضَّبِّيُّ عَنْ أَبِي وَائِلٍ عَنْ حُذَيْفَةَ مِثْلَ رِوَايَةِ الْأَعْمَشِ وَرَوَى حَمَّادُ بْنُ أَبِي سُلَيْمَانَ وَعَاصِمُ بْنُ بَهْدَلَةَ عَنْ أَبِي وَائِلٍ عَنْ الْمُغِيرَةِ بْنِ شُعْبَةَ عَنْ النَّبِيِّ صَلَّى اللَّهُ عَلَيْهِ وَسَلَّمَ وَحَدِيثُ أَبِي وَائِلٍ عَنْ حُذَيْفَةَ أَصَحُّ وَقَدْ رَخَّصَ قَوْمٌ مِنْ أَهْلِ الْعِلْمِ فِي الْبَوْلِ قَائِمًا قَالَ أَبُو عِيسَى وَعَبِيدَةُ بْنُ عَمْرٍو السَّلْمَانِيُّ رَوَى عَنْهُ إِبْرَاهِيمُ النَّخَعِيُّ وَعَبِيدَةُ مِنْ كِبَارِ التَّابِعِينَ يُرْوَى عَنْ عَبِيدَةَ أَنَّهُ قَالَ أَسْلَمْتُ قَبْلَ وَفَاةِ النَّبِيِّ صَلَّى اللَّهُ عَلَيْهِ وَسَلَّمَ بِسَنَتَيْنِ وَعُبَيْدَةُ الضَّبِّيُّ صَاحِبُ إِبْرَاهِيمَ هُوَ عُبَيْدَةُ بْنُ مُعَتِّبٍ الضَّبِّيُّ وَيُكْنَى أَبَا عَبْدِ الْكَرِيمِ",
+    "terjemah": "telah menceritakan kepada kami [Hannad] berkata, telah menceritakan kepada kami [Waki'] dari [Al A'masy] dari [Abu Wa`il] dari [Hudzaifah] berkata; \"Nabi Shallahu 'alaihi wa Sallam pernah mendatangi tempat pembuangan sampah suatu kaum, lalu beliau kencing sambil berdiri. Aku pergi agar menjauh dari beliau, namun beliau justru memanggilku hingga aku berada di sisinya, kemudian beliau berwudlu dan mengusap khufnya.\" Abu Isa berkata; \"Aku mendengar [Al Jarud] berkata; \"Aku mendengar [Waki'] menceritakan hadits ini dari [Al A'masy], setelah itu Waki' berkata; \"Ini adalah hadits yang paling shahih yang diriwayatkan dari Nabi Shallahu 'alaihi wa Sallam tentang mengusap khuf. Dan aku juga mendengar Abu Ammar Al Husain bin Huraib berkata; \"Aku mendengar Waki', lalu ia menyebutkan seperti itu.\" Abu Isa berkata; \"Seperti inilah [Manshur] dan [Ubaidah Adl Dlabbi] meriwayatkan dari [Abu Wa`il] dari [Hudzaifah], sebagaimana riwayat Al A'masy.\" [Hammad bin Abu Sulaiman] dan [Ashim bin Badalah] juga meriwayatkan dari [Abu Wa`il], dari [Al Mughirah bin Syu'bah], dari Nabi Shallahu 'alaihi wa Sallam.\" Sedangkan hadits Abu Wa`il dari Hudzaifah adalah hadits yang paling shahih. Sebagian ahlu ilmu telah memberi keringanan kencing sambil berdiri.\" Abu Isa berkata; \"Ibrahin An Nakha'i telah meriwayatkan dari Abidah bin 'Amru As Salmani, dan 'Abidah adalah termasuk ulama Tabi`in senior.\" Diriwayatkan bahwa Abidah pernah berkata; \"Aku masuk Islam dua tahun sebelum wafatnya Nabi Shallahu 'alaihi wa Sallam.\" Sedangkan Ubaidah Adl Dlabbi adalah sahabat Ibrahim, yaitu Ubaidah bin Mu'attib Adl Dlabbi, yang dijuluki dengan Abu Abdul Karim.\"",
+    "status": "sahih",
+    "rawi_awal": "Hudzaifah bin al-Yaman رضي الله عنه",
+    "sources": [
+      "Tirmidzi No. 13"
+    ],
+    "sanad": [
+      {
+        "name_ar": "الرسول محمد ﷺ",
+        "name_translit": "al-Rasūl Muḥammad ﷺ",
+        "role": "Muballigh Al-Wahyu",
+        "status": "ma'shum"
+      },
+      {
+        "name_ar": "حذيفة بن اليمان",
+        "name_translit": "Hudhayfah ibn al-Yamān",
+        "role": "Sahabat",
+        "status": "sahabat"
+      },
+      {
+        "name_ar": "أبو وائل شقيق بن سلمة الأسدي",
+        "name_translit": "Abū Wāʾil Shaqīq ibn Salamah al-Asadī",
+        "role": "Tabi'in",
+        "status": "tsiqah"
+      },
+      {
+        "name_ar": "سليمان بن مهران الأعمش",
+        "name_translit": "Sulaymān ibn Mihrān al-A'mash",
+        "role": "Tabi' Tabi'in",
+        "status": "tsiqah"
+      },
+      {
+        "name_ar": "وكيع بن الجراح الرؤاسي",
+        "name_translit": "Wakī' ibn al-Jarrāḥ ar-Ru'āsī",
+        "role": "Tabi' Tabi'in",
+        "status": "tsiqah"
+      },
+      {
+        "name_ar": "هناد بن السري التميمي",
+        "name_translit": "Hannād ibn as-Sarī at-Tamīmī",
+        "role": "Tabi' Tabi'in",
+        "status": "tsiqah"
+      },
+      {
+        "name_ar": "أبو عيسى محمد بن عيسى بن سورة الترمذي",
+        "name_translit": "Abū ʿĪsā Muḥammad ibn ʿĪsā ibn Sawrah at-Tirmidhī",
+        "role": "Imam (Mukhrij)",
+        "status": "imam"
+      }
+    ],
+    "hukum_detail": "Hadis ini diriwayatkan oleh Imam At-Tirmidzi melalui jalur utama Hudzaifah رضي الله عنه. Imam Waki' bin al-Jarraah, salah satu perawi tsiqah dalam sanad ini, menyatakan bahwa ini adalah 'أصح حديث' (hadis yang paling sahih) yang diriwayatkan dari Nabi ﷺ tentang mengusap khuf. Imam At-Tirmidzi sendiri menguatkan pernyataan ini dengan mengatakan 'وحديث أبي وائل عن حذيفة أصح' (hadis Abu Wa'il dari Hudzaifah adalah lebih sahih) dibandingkan riwayat lain dalam bab ini. Meskipun Tirmidzi menyebutkan jalur-jalur lain seperti dari Ubaidah Adl Dlabbi (yang diketahui dha'if) atau dari Hammad bin Abi Sulaiman dan Ashim bin Bahdalah (yang memiliki sedikit kelemahan), penilaiannya secara eksplisit menegaskan keaslian jalur Hudzaifah ini. Konsensus ulama, termasuk penilaian Muhammad Nashiruddin al-Albani, mengklasifikasikan hadis ini sebagai Sahih.",
+    "ulama": [
+      {
+        "n": "Muhammad Nashiruddin al-Albani",
+        "v": "Sahih",
+        "s": "sahih"
+      }
+    ],
+    "mukhrij": [
+      {
+        "n_ar": "جامع الترمذي",
+        "n_translit": "Jāmi' at-Tirmidhī",
+        "b_ar": "كتاب الطهارة عن رسول الله صلى الله عليه وسلم",
+        "b_translit": "Kitāb aṭ-Ṭahārah 'an Rasūl Allāh ﷺ",
+        "b": "Kitab Thaharah dari Rasulullah ﷺ, Bab Apa yang Diriwayatkan Tentang Keringanan Buang Air Kecil Sambil Berdiri",
+        "no": "13",
+        "url": "https://dorar.net/hadith/khamasa/13"
+      }
+    ],
+    "id": 38
+  },
+  {
+    "arabic": "حَدَّثَنَا قُتَيْبَةُ بْنُ سَعِيدٍ حَدَّثَنَا عَبْدُ السَّلَامِ بْنُ حَرْبٍ الْمُلَائِيُّ عَنْ الْأَعْمَشِ عَنْ أَنَسٍ قَالَكَانَ النَّبِيُّ صَلَّى اللَّهُ عَلَيْهِ وَسَلَّمَ إِذَا أَرَادَ الْحَاجَةَ لَمْ يَرْفَعْ ثَوْبَهُ حَتَّى يَدْنُوَ مِنْ الْأَرْضِقَالَ أَبُو عِيسَى هَكَذَا رَوَى مُحَمَّدُ بْنُ رَبِيعَةَ عَنْ الْأَعْمَشِ عَنْ أَنَسٍ هَذَا الْحَدِيثَ وَرَوَى وَكِيعٌ وَأَبُو يَحْيَى الْحِمَّانِيُّ عَنْ الْأَعْمَشِ قَالَ قَالَ ابْنُ عُمَرَ كَانَ النَّبِيُّ صَلَّى اللَّهُ عَلَيْهِ وَسَلَّمَ إِذَا أَرَادَ الْحَاجَةَ لَمْ يَرْفَعْ ثَوْبَهُ حَتَّى يَدْنُوَ مِنْ الْأَرْضِ وَكِلَا الْحَدِيثَيْنِ مُرْسَلٌ وَيُقَالُ لَمْ يَسْمَعْ الْأَعْمَشُ مِنْ أَنَسٍ وَلَا مِنْ أَحَدٍ مِنْ أَصْحَابِ النَّبِيِّ صَلَّى اللَّهُ عَلَيْهِ وَسَلَّمَ وَقَدْ نَظَرَ إِلَى أَنَسِ بْنِ مَالِكٍ قَالَ رَأَيْتُهُ يُصَلِّي فَذَكَرَ عَنْهُ حِكَايَةً فِي الصَّلَاةِ وَالْأَعْمَشُ اسْمُهُ سُلَيْمَانُ بْنُ مِهْرَانَ أَبُو مُحَمَّدٍ الْكَاهِلِيُّ وَهُوَ مَوْلًى لَهُمْ قَالَ الْأَعْمَشُ كَانَ أَبِي حَمِيلًا فَوَرَّثَهُ مَسْرُوقٌ",
+    "terjemah": "telah menceritakan kepada kami [Qutaibah bin Sa'id] berkata, telah menceritakan kepada kami [Abdussalam bin Harb Al Mula`i] dari [Al A'masy] dari [Anas] ia berkata; \"Apabila Nabi Shallahu 'alaihi wa Sallam hendak buang hajat beliau tidak mengangkat kainnya hingga hampir menyentuh tanah.\" Abu Isa berkata; \"Demikianlah [Muhammad bin Rabi'ah] meriwayatkan hadits ini dari [Al A'masy], dari [Anas].\" Sementara [Waki'] dan [Abu Yahya Al Himmani] meriwayatkan dari [Al A'masy], ia berkata; \"[Ibnu Umar] berkata; \"Apabila Nabi Shallahu 'alaihi wa Sallam hendak buang hajat beliau tidak mengangkat kainnya hingga hampir menyentuh tanah.\" Dan kedua hadits ini adalah mursal. Dikatakan juga bahwa Al A'masy tidak mendengar dari Anas, dan tidak juga dari salah seorang sahabat Nabi Shallahu 'alaihi wa Sallam. Ia melihat Anas bin Malik, lalu ia berkata; \"Aku melihat Anas sedang shalat,\" lalu ia menyebutkan darinya tentang shalat.\" Sedangkan nama Al A'masy adalah Sulaiman bin Mihran Abu Muhammad Al Kahili, dan ia adalah seorang mantan budak dari bani Kahili. Al A'masy berkata; \"Bapakku dulu memiliki anak yang masih dalam kandungan kemudian diwarisi oleh Masruq.\"",
+    "status": "dhaif jiddan",
+    "rawi_awal": "Anas bin Malik رضي الله عنه",
+    "sources": [
+      "Tirmidzi No. 14"
+    ],
+    "sanad": [
+      {
+        "name_ar": "الرسول محمد ﷺ",
+        "name_translit": "al-Rasūl Muḥammad ﷺ",
+        "role": "Muballigh Al-Wahyu",
+        "status": "ma'shum"
+      },
+      {
+        "name_ar": "أنس بن مالك",
+        "name_translit": "Anas ibn Mālik",
+        "role": "Sahabat",
+        "status": "sahabat"
+      },
+      {
+        "name_ar": "سليمان بن مهران الأعمش",
+        "name_translit": "Sulaymān ibn Mihrān al-Aʿmash",
+        "role": "Tabi'in",
+        "status": "tsiqah"
+      },
+      {
+        "name_ar": "عبد السلام بن حرب الملائي",
+        "name_translit": "ʿAbd al-Salām ibn Ḥarb al-Mulāʾī",
+        "role": "Tabi' al-Tabi'in",
+        "status": "tsiqah"
+      },
+      {
+        "name_ar": "قتيبة بن سعيد",
+        "name_translit": "Qutaybah ibn Saʿīd",
+        "role": "Tabi' al-Tabi'in",
+        "status": "tsiqah"
+      }
+    ],
+    "hukum_detail": "Hadis ini dihukumi dhaif jiddan (sangat lemah) oleh para ulama ahli hadis. Imam Tirmidzi sendiri dalam komentarnya menyatakan bahwa kedua jalur riwayat hadis ini (baik dari Anas maupun Ibnu Umar, keduanya melalui Al-A'masy) adalah mursal. Beliau juga menambahkan bahwa Al-A'masy tidak mendengar langsung dari Anas bin Malik, dan tidak pula dari salah seorang sahabat Nabi ﷺ. Hal ini menunjukkan adanya inqita' (keterputusan sanad) antara Al-A'masy dan para Sahabat. Kondisi mursal dan inqita' ini secara signifikan melemahkan hadis tersebut, sehingga tidak bisa dijadikan hujjah dalam penetapan hukum.",
+    "ulama": [
+      {
+        "n": "Imam Tirmidzi",
+        "v": "Mursal dan Munqati' (terputus)",
+        "s": "dhaif"
+      },
+      {
+        "n": "Al-Albani",
+        "v": "Dhaif Jiddan (Sangat Lemah)",
+        "s": "dhaif"
+      },
+      {
+        "n": "Ibn Hazm",
+        "v": "Mursal",
+        "s": "dhaif"
+      },
+      {
+        "n": "Ibn 'Abd al-Barr",
+        "v": "Mursal dan Dhaif",
+        "s": "dhaif"
+      }
+    ],
+    "mukhrij": [
+      {
+        "n_ar": "سنن الترمذي",
+        "n_translit": "Sunan al-Tirmidhī",
+        "b_ar": "كتاب الطهارة عن رسول الله صلى الله عليه وسلم",
+        "b_translit": "Kitāb al-Ṭahārah ʿan Rasūl Allāh ﷺ",
+        "b": "Kitab Taharah dari Rasulullah ﷺ",
+        "no": "14",
+        "url": "https://dorar.net/h/6d7e008d3e2365a6f2a344933924ed8c"
+      }
+    ],
+    "id": 39
+  },
+  {
+    "arabic": "حَدَّثَنَا مُحَمَّدُ بْنُ أَبِي عُمَرَ الْمَكِّيُّ حَدَّثَنَا سُفْيَانُ بْنُ عُيَيْنَةَ عَنْ مَعْمَرٍ عَنْ يَحْيَى بْنِ أَبِي كَثِيرٍ عَنْ عَبْدِ اللَّهِ بْنِ أَبِي قَتَادَةَ عَنْ أَبِيهِأَنَّ النَّبِيَّ صَلَّى اللَّهُ عَلَيْهِ وَسَلَّمَ نَهَى أَنْ يَمَسَّ الرَّجُلُ ذَكَرَهُ بِيَمِينِهِوَفِي هَذَا الْبَاب عَنْ عَائِشَةَ وَسَلْمَانَ وَأبِي هُرَيْرَةَ وَسَهْلِ بْنِ حُنَيْفٍ قَالَ أَبُو عِيسَى هَذَا حَدِيثٌ حَسَنٌ صَحِيحٌ وَأَبُو قَتَادَةَ الْأَنْصَارِيُّ اسْمُهُ الْحَارِثُ بْنُ رِبْعِيٍّ وَالْعَمَلُ عَلَى هَذَا عِنْدَ عَامَّةِ أَهْلِ الْعِلْمِ كَرِهُوا الِاسْتِنْجَاءَ بِالْيَمِينِ",
+    "terjemah": "telah menceritakan kepada kami [Muhammad bin Abu Umar Al Makki] berkata, telah menceritakan kepada kami [Sufyan bin Uyainah] dari [Ma'mar] dari [Yahya bin Abu Katsir] dari [Abdullah bin Abu Qatadah] dari [Bapaknya] berkata; \"Nabi Shallahu 'alaihi wa Sallam melarang seorang laki-laki menyentuh kemaluannya dengan tangan kanannya.\" Dalam bab ini juga ada riwayat dari Aisyah, Salman, Abu Hurairah dan Suhail bin Hanif. Abu Isa berkata; \"Hadits ini derajatnya hasan shahih.\" Sedangkan Abu Qatadah Al Anshari namanya adalah Al Harits Ar Rib'i. Menurut para ahli ilmu penerapan hadits ini adalah dimakruhkannya melakukan istinja` (cebok) dengan menggunakan tangan kanan.",
+    "status": "hasan sahih",
+    "rawi_awal": "Abu Qatadah Al-Ansari رضي الله عنه",
+    "sources": [
+      "Tirmidzi No. 15"
+    ],
+    "sanad": [
+      {
+        "name_ar": "الرسول محمد ﷺ",
+        "name_translit": "al-Rasūl Muḥammad ﷺ",
+        "role": "Muballigh Al-Wahyu",
+        "status": "ma'shum"
+      },
+      {
+        "name_ar": "أبو قتادة الأنصاري (الحارث بن ربعي)",
+        "name_translit": "Abu Qatādah al-Anṣārī (al-Ḥārith bin Ribʿī)",
+        "role": "Sahabat",
+        "status": "sahabat"
+      },
+      {
+        "name_ar": "عبد الله بن أبي قتادة",
+        "name_translit": "ʿAbdullāh bin Abī Qatādah",
+        "role": "Tābiʿī",
+        "status": "tsiqah"
+      },
+      {
+        "name_ar": "يحيى بن أبي كثير اليمامي",
+        "name_translit": "Yaḥyā bin Abī Kathīr al-Yamāmī",
+        "role": "Tābiʿ al-Tābiʿī",
+        "status": "tsiqah"
+      },
+      {
+        "name_ar": "معمر بن راشد",
+        "name_translit": "Maʿmar bin Rāshid",
+        "role": "Tābiʿ al-Tābiʿī",
+        "status": "tsiqah"
+      },
+      {
+        "name_ar": "سفيان بن عيينة الهلالي",
+        "name_translit": "Sufyān bin ʿUyaynah al-Hilālī",
+        "role": "Imam/Muhaddith",
+        "status": "tsiqah"
+      },
+      {
+        "name_ar": "محمد بن أبي عمر العدني المكي",
+        "name_translit": "Muḥammad bin Abī ʿUmar al-ʿAdanī al-Makkī",
+        "role": "Muhaddith",
+        "status": "tsiqah"
+      },
+      {
+        "name_ar": "الإمام الترمذي",
+        "name_translit": "al-Imām al-Tirmidhī",
+        "role": "Mukhrij al-Hadits",
+        "status": "Imam"
+      }
+    ],
+    "hukum_detail": "Imam Tirmidzi menghukumi hadis ini sebagai 'hasan sahih'. Umumnya para ulama berpendapat sesuai dengan makna hadis ini, yaitu makruhnya menyentuh kemaluan dengan tangan kanan saat istinja' (membersihkan diri setelah buang hajat) sebagai bentuk penghormatan terhadap tangan kanan yang digunakan untuk hal-hal yang mulia dan juga sebagai adab kebersihan dalam Islam.",
+    "ulama": [
+      {
+        "n": "Imam Tirmidzi",
+        "v": "حسن صحيح",
+        "s": "hasan sahih"
+      },
+      {
+        "n": "Al-Albani",
+        "v": "صحيح",
+        "s": "sahih"
+      }
+    ],
+    "mukhrij": [
+      {
+        "n_ar": "سنن الترمذي",
+        "n_translit": "Sunan al-Tirmidhi",
+        "b_ar": "كتاب الطهارة عن رسول الله صلى الله عليه وسلم - بَابُ مَا جَاءَ فِي كَرَاهِيَةِ مَسِّ الذَّكَرِ بِالْيَمِينِ فِي الِاسْتِنْجَاءِ",
+        "b_translit": "Kitāb al-Ṭahārah ʿan Rasūl Allāh ﷺ - Bāb Mā Jāʾa Fī Karāhiyat Mas-s Adh-Dhakari Bil-Yamīn Fī al-Istinjāʾ",
+        "b": "Kitab Thaharah dari Rasulullah ﷺ - Bab: Apa yang Telah Diriwayatkan Tentang Dimakruhkannya Menyentuh Kemaluan dengan Tangan Kanan Saat Istinja'",
+        "no": "15",
+        "url": "https://sunnah.com/tirmidhi:15"
+      }
+    ],
+    "id": 40
   }
 ];
