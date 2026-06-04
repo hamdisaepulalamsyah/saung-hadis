@@ -4,6 +4,7 @@ import urllib.request
 import urllib.parse
 import time
 import google.generativeai as genai
+import subprocess
 
 # 1. Konfigurasi Kunci API Gemini Anda
 # Dapatkan API Key gratis di Google AI Studio (https://aistudio.google.com)
@@ -165,6 +166,29 @@ def main():
         
     print(f"\nSelesai! Berhasil mengimpor {success_count} hadis baru ke '{db_file}'.")
     print(f"Total data hadis di database saat ini: {len(database)}")
+
+    # Sinkronisasi otomatis ke GitHub jika ada hadis baru yang diimpor
+    if success_count > 0:
+        print("\n[OTOMATIS] Mendeteksi data hadis baru. Melakukan sinkronisasi ke GitHub...")
+        try:
+            # 1. git add hadis_db.json hadis_db.js
+            print("Staging data...")
+            subprocess.run(["git", "add", "hadis_db.json", "hadis_db.js"], check=True)
+            
+            # 2. git commit
+            commit_msg = f"data: auto-import {success_count} new hadiths ({book_title} No. {start_num}-{end_num})"
+            print(f"Membuat commit: {commit_msg}")
+            subprocess.run(["git", "commit", "-m", commit_msg], check=True)
+            
+            # 3. git push origin main
+            print("Mengunggah (push) data ke GitHub...")
+            subprocess.run(["git", "push", "origin", "main"], check=True)
+            
+            print("[OTOMATIS] Sinkronisasi GitHub berhasil! Web daring akan terupdate dalam 1-2 menit.")
+        except subprocess.CalledProcessError as e:
+            print(f"[OTOMATIS] Gagal melakukan sinkronisasi Git otomatis: {e}")
+        except Exception as e:
+            print(f"[OTOMATIS] Terjadi error: {e}")
 
 if __name__ == "__main__":
     main()
