@@ -1,0 +1,24 @@
+{
+  "name": "saung-hadis",
+  "version": "1.0.0",
+  "description": "",
+  "main": "hadis_db.js",
+  "scripts": {
+    "test": "echo \"Error: no test specified\" && exit 1"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/hamdisaepulalamsyah-web/saung-hadis.git"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC",
+  "type": "commonjs",
+  "bugs": {
+    "url": "https://github.com/hamdisaepulalamsyah-web/saung-hadis/issues"
+  },
+  "homepage": "https://github.com/hamdisaepulalamsyah-web/saung-hadis#readme",
+  "dependencies": {
+    "@heyputer/puter.js": "^2.5.1"
+  }
+}
