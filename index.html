@@ -1584,6 +1584,9 @@
       body {
         padding-bottom: 72px;
       }
+      .main {
+        padding: 1.5rem 1rem !important;
+      }
       .hero {
         padding: 3rem 1rem 2rem;
       }
@@ -1596,6 +1599,14 @@
       .hero p {
         font-size: 14.5px;
         margin-bottom: 2rem;
+      }
+      .sticky-search-container {
+        top: 56px !important;
+        padding: 1rem 0 !important;
+        margin-bottom: 1.5rem !important;
+      }
+      .sticky-search-container > div {
+        padding: 0 1rem !important;
       }
       .search-box {
         padding: 4px 6px 4px 12px !important;
@@ -1618,6 +1629,31 @@
       .kb-trigger-btn {
         margin-right: 2px !important;
         padding: 4px !important;
+      }
+      .filter-row {
+        flex-wrap: nowrap !important;
+        justify-content: flex-start !important;
+        overflow-x: auto;
+        padding: 4px 1rem !important;
+        margin-left: -1rem !important;
+        margin-right: -1rem !important;
+        -ms-overflow-style: none;
+        scrollbar-width: none;
+      }
+      .filter-row::-webkit-scrollbar {
+        display: none;
+      }
+      .filter-row .chip {
+        flex-shrink: 0;
+      }
+      .stats-row {
+        display: grid !important;
+        grid-template-columns: repeat(2, 1fr) !important;
+        gap: 16px !important;
+        margin-top: 2rem !important;
+      }
+      .stat:not(:last-child)::after {
+        display: none;
       }
       .quick-grid {
         grid-template-columns: repeat(2, 1fr) !important;
@@ -1672,10 +1708,25 @@
       .method-grid {
         margin: 1rem 0 !important;
         gap: 12px !important;
+        grid-template-columns: 1fr !important;
+      }
+      .method-card {
+        padding: 1rem !important;
+      }
+      .istilah-grid {
+        grid-template-columns: 1fr !important;
+        gap: 10px !important;
+      }
+      .istilah-box {
+        padding: 12px !important;
       }
       .card-header {
-        padding: 1rem 1.25rem !important;
+        padding: 0.75rem 1rem !important;
         gap: 12px !important;
+      }
+      .card-actions {
+        gap: 8px !important;
+        padding-top: 2px !important;
       }
       .hadis-text {
         font-size: 19px !important;
@@ -1730,20 +1781,33 @@
       .kb-key-space {
         flex: 3 !important;
       }
+      .hide-mobile {
+        display: none !important;
+      }
+      .pg-btn {
+        padding: 6px 12px !important;
+        font-size: 12px !important;
+      }
     }
 
     @media (max-width: 480px) {
       .rawi-node {
-        display: grid !important;
-        grid-template-columns: 1fr auto !important;
-        grid-template-rows: auto auto !important;
-        gap: 4px 8px !important;
-        align-items: center !important;
+        display: flex !important;
+        flex-direction: column !important;
+        align-items: stretch !important;
+        gap: 6px !important;
         padding: 10px 14px !important;
       }
+      .rawi-title-ar {
+        order: 1;
+        text-align: right;
+        font-size: 18px !important;
+        margin-bottom: 2px;
+      }
       .rawi-details {
-        grid-column: 1;
-        grid-row: 1;
+        order: 2;
+        border-top: 1px solid rgba(0, 0, 0, 0.03);
+        padding-top: 4px;
       }
       .rawi-title-id {
         font-size: 13.5px !important;
@@ -1751,19 +1815,13 @@
       .rawi-role {
         font-size: 9.5px !important;
       }
-      .rawi-title-ar {
-        grid-column: 2;
-        grid-row: 1;
-        font-size: 17px !important;
-        text-align: right;
-      }
       .rawi-cred {
-        grid-column: 1 / span 2;
-        grid-row: 2;
-        justify-self: end;
+        order: 3;
+        align-self: flex-start;
+        margin-top: 2px;
         font-size: 9px !important;
-        min-width: 55px !important;
-        padding: 2px 6px !important;
+        min-width: auto !important;
+        padding: 2px 8px !important;
       }
       .mukhrij-item {
         display: grid !important;
@@ -2701,7 +2759,7 @@ function buildCard(h, q = "") {
           <div class="hadis-text arabic">${highlightedArabic}</div>
           <div class="hadis-trans">"${highlightedShortTerjemah}"</div>
         </div>
-        <div style="display: flex; flex-direction: column; align-items: center; gap: 12px; align-self: stretch; justify-content: space-between; padding-top: 4px;">
+        <div class="card-actions" style="display: flex; flex-direction: column; align-items: center; gap: 12px; align-self: stretch; justify-content: space-between; padding-top: 4px;">
           <button class="bookmark-btn ${bookmarkActive}" data-id="${h.id}" onclick="toggleBookmark(${h.id}, event)" title="${bookmarkLabel}" aria-label="${bookmarkLabel}">
             <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
               <path d="M19 21l-7-5-7 5V5a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2z"></path>
@@ -2714,10 +2772,10 @@ function buildCard(h, q = "") {
       <div class="card-detail" style="display: none;">
         <div style="display: flex; justify-content: space-between; align-items: center; gap: 12px; margin-bottom: 2rem; flex-wrap: wrap;">
           <div class="tab-row" style="margin-bottom: 0;">
-            <button class="tab-btn active" onclick="switchTab('matan', this)">Matan & Terjemah</button>
-            <button class="tab-btn" onclick="switchTab('sanad', this)">Silsilah Sanad</button>
-            <button class="tab-btn" onclick="switchTab('hukum', this)">Status Hukum</button>
-            <button class="tab-btn" onclick="switchTab('mukhrij', this)">Katalog Mukhrij</button>
+            <button class="tab-btn active" onclick="switchTab('matan', this)">Matan <span class="hide-mobile">& Terjemah</span></button>
+            <button class="tab-btn" onclick="switchTab('sanad', this)"><span class="hide-mobile">Silsilah </span>Sanad</button>
+            <button class="tab-btn" onclick="switchTab('hukum', this)"><span class="hide-mobile">Status </span>Hukum</button>
+            <button class="tab-btn" onclick="switchTab('mukhrij', this)"><span class="hide-mobile">Katalog </span>Mukhrij</button>
           </div>
           <button class="export-btn" onclick="copyTakhrijReport(${h.id})" title="Salin Laporan Takhrij Lengkap">
             <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" style="margin-right: 6px;">
