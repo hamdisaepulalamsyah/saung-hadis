@@ -1558,5 +1558,334 @@
       }
     ],
     "id": 21
+  },
+  {
+    "arabic": "حَدَّثَنَا مُحَمَّدُ بْنُ عُبَيْدِ اللَّهِ قَالَ حَدَّثَنَا إِبْرَاهِيمُ بْنُ سَعْدٍ عَنْ صَالِحٍ عَنْ ابْنِ شِهَابٍ عَنْ أَبِي أُمَامَةَ بْنِ سَهْلِ بْنِ حُنَيْفٍ أَنَّهُ سَمِعَ أَبَا سَعِيدٍ الْخُدْرِيَّ يَقُولُ قَالَ رَسُولُ اللَّهِ صَلَّى اللَّهُ عَلَيْهِ وَسَلَّمَ بَيْنَا أَنَا نَائِمٌ رَأَيْتُ النَّاسَ يُعْرَضُونَ عَلَيَّ وَعَلَيْهِمْ قُمُصٌ مِنْهَا مَا يَبْلُغُ الثُّدِيَّ وَمِنْهَا مَا دُونَ ذَلِكَ وَعُرِضَ عَلَيَّ عُمَرُ بْنُ الْخَطَّابِ وَعَلَيْهِ قَمِيصٌ يَجُرُّهُ قَالُوا فَمَا أَوَّلْتَ ذَلِكَ يَا رَسُولَ اللَّهِ قَالَ الدِّينَ",
+    "terjemah": "Telah menceritakan kepada kami [Muhammad bin Ubaidillah] berkata, telah menceritakan kepada kami [Ibrahim bin Sa'd] dari [Shalih] dari [Ibnu Syihab] dari [Abu Umamah bin Sahal bin Hunaif] bahwasanya dia mendengar [Abu Said Al Khudri] berkata, Rasulullah shallallahu 'alaihi wasallam bersabda: \"Ketika aku tidur, aku bermimpi melihat orang-orang dihadapkan kepadaku. Mereka mengenakan baju, diantaranya ada yang sampai kepada buah dada dan ada yang kurang dari itu. Dan dihadapkan pula kepadaku Umar bin Al Khaththab dan dia mengenakan baju dan menyeretnya. Para sahabat bertanya: \"Apa maksudnya hal demikian menurut engkau, ya Rasulullah?\" Beliau shallallahu 'alaihi wasallam menjawab: \"Ad-Din (agama)\".",
+    "status": "sahih",
+    "rawi_awal": "Abu Sa'id al-Khudri رضي الله عنه",
+    "sources": [
+      "Bukhari No. 22"
+    ],
+    "sanad": [
+      {
+        "name_ar": "الرسول محمد ﷺ",
+        "name_translit": "al-Rasūl Muḥammad ﷺ",
+        "role": "Muballigh Al-Wahyu",
+        "status": "ma'shum"
+      },
+      {
+        "name_ar": "أبو سعيد الخدري",
+        "name_translit": "Abū Saʿīd al-Khudrī",
+        "role": "Sahabat",
+        "status": "sahabat"
+      },
+      {
+        "name_ar": "أبو أمامة بن سهل بن حنيف",
+        "name_translit": "Abū Umāmah ibn Sahl ibn Ḥunayf",
+        "role": "Tabi'in",
+        "status": "tsiqah"
+      },
+      {
+        "name_ar": "محمد بن مسلم بن شهاب الزهري",
+        "name_translit": "Muḥammad ibn Muslim ibn Shihāb al-Zuhrī",
+        "role": "Tabi'in",
+        "status": "tsiqah"
+      },
+      {
+        "name_ar": "صالح بن كيسان",
+        "name_translit": "Ṣāliḥ ibn Kaysān",
+        "role": "Tabi' al-Tabi'in",
+        "status": "tsiqah"
+      },
+      {
+        "name_ar": "إبراهيم بن سعد بن إبراهيم الزهري",
+        "name_translit": "Ibrāhīm ibn Saʿd ibn Ibrāhīm al-Zuhrī",
+        "role": "Tabi' al-Tabi'in",
+        "status": "tsiqah"
+      },
+      {
+        "name_ar": "محمد بن عبيد الله المدني",
+        "name_translit": "Muḥammad ibn ʿUbaydillāh al-Madanī",
+        "role": "Guru Imam Bukhari",
+        "status": "tsiqah"
+      },
+      {
+        "name_ar": "الإمام البخاري",
+        "name_translit": "al-Imām al-Bukhārī",
+        "role": "Mukhrij",
+        "status": "imam"
+      }
+    ],
+    "hukum_detail": "Hadis ini diriwayatkan dalam Shahih Bukhari, yang merupakan kitab paling sahih setelah Al-Quran menurut ijma' (konsensus) ulama. Semua hadis di dalamnya dianggap sahih secara mutawatir (konsensus) oleh para ulama hadis, sehingga tidak perlu penilaian status terpisah oleh kritikus individual.",
+    "ulama": [
+      {
+        "n": "Ijma' Ulama",
+        "v": "Konsensus",
+        "s": "sahih"
+      }
+    ],
+    "mukhrij": [
+      {
+        "n_ar": "صحيح البخاري",
+        "n_translit": "Ṣaḥīḥ al-Bukhārī",
+        "b_ar": "كتاب الإيمان - باب تَفَاضُلِ أَهْلِ الإِيمَانِ فِي الإِيمَانِ",
+        "b_translit": "Kitāb al-Īmān - Bāb Tafāḍuli Ahl al-Īmān fī al-Īmān",
+        "b": "Kitab Keimanan - Bab Keutamaan Ahli Iman dalam Keimanan",
+        "no": "22",
+        "url": "https://dorar.net/hadith/sharh/129"
+      }
+    ],
+    "id": 22
+  },
+  {
+    "arabic": "حَدَّثَنَا عَبْدُ اللَّهِ بْنُ يُوسُفَ قَالَ أَخْبَرَنَا مَالِكُ بْنُ أَنَسٍ عَنْ ابْنِ شِهَابٍ عَنْ سَالِمِ بْنِ عَبْدِ اللَّهِ عَنْ أَبِيهِأَنَّ رَسُولَ اللَّهِ صَلَّى اللَّهُ عَلَيْهِ وَسَلَّمَ مَرَّ عَلَى رَجُلٍ مِنْ الْأَنْصَارِ وَهُوَ يَعِظُ أَخَاهُ فِي الْحَيَاءِ فَقَالَ رَسُولُ اللَّهِ صَلَّى اللَّهُ عَلَيْهِ وَسَلَّمَ دَعْهُ فَإِنَّ الْحَيَاءَ مِنْ الْإِيمَانِ",
+    "terjemah": "Telah menceritakan kepada kami [Abdullah bin Yusuf] berkata, telah mengabarkan kepada kami [Malik bin Anas] dari [Ibnu Syihab] dari [Salim bin Abdullah] dari [bapaknya], bahwa Rasulullah shallallahu 'alaihi wasallam berjalan melewati seorang sahabat Anshar yang saat itu sedang memberi pengarahan saudaranya tentang malu. Maka Rasulullah shallallahu 'alaihi wasallam bersabda: \"Tinggalkanlah dia, karena sesungguhnya malu adalah bagian dari iman\".",
+    "status": "sahih",
+    "rawi_awal": "Abdullah bin Umar رضي الله عنه",
+    "sources": [
+      "Bukhari No. 23"
+    ],
+    "sanad": [
+      {
+        "name_ar": "الرسول محمد ﷺ",
+        "name_translit": "al-Rasūl Muḥammad ﷺ",
+        "role": "Muballigh Al-Wahyu",
+        "status": "ma'shum"
+      },
+      {
+        "name_ar": "عبد الله بن عمر بن الخطاب رضي الله عنه",
+        "name_translit": "Abdullah ibn Umar ibn al-Khaṭṭāb raḍiyallahu anhu",
+        "role": "Sahabat",
+        "status": "sahabat"
+      },
+      {
+        "name_ar": "سالم بن عبد الله بن عمر",
+        "name_translit": "Salim ibn Abdullah ibn Umar",
+        "role": "Tabi'in",
+        "status": "tsiqah"
+      },
+      {
+        "name_ar": "محمد بن مسلم بن عبيد الله بن عبد الله بن شهاب الزهري",
+        "name_translit": "Muhammad ibn Muslim ibn Ubaidullah ibn Abdullah ibn Shihab az-Zuhri",
+        "role": "Tabi'in (Ibnu Syihab)",
+        "status": "tsiqah"
+      },
+      {
+        "name_ar": "مالك بن أنس بن مالك بن أبي عامر الأصبحي",
+        "name_translit": "Malik ibn Anas ibn Malik ibn Abi Amir al-Asbahi",
+        "role": "Imam (Malik bin Anas)",
+        "status": "tsiqah"
+      },
+      {
+        "name_ar": "عبد الله بن يوسف التنيسي",
+        "name_translit": "Abdullah ibn Yusuf at-Tinnisi",
+        "role": "Syekh Al-Bukhari",
+        "status": "tsiqah"
+      },
+      {
+        "name_ar": "محمد بن إسماعيل البخاري",
+        "name_translit": "Muhammad ibn Isma'il al-Bukhari",
+        "role": "Mukhrij (Imam Al-Bukhari)",
+        "status": "imam"
+      }
+    ],
+    "hukum_detail": "Hadis ini diriwayatkan dalam Shahih Al-Bukhari, yang secara ijma' (konsensus) ulama Ahlus Sunnah wal Jama'ah dianggap sebagai kitab hadis paling sahih setelah Al-Qur'an. Kesahihan hadis ini didukung oleh sanadnya yang muttasil (bersambung), perawi yang tsiqah (terpercaya), dan matan yang tidak syadz (janggal) maupun mu'allal (cacat tersembunyi).",
+    "ulama": [
+      {
+        "n": "Imam Al-Bukhari",
+        "v": "Shahih (sebagaimana kompilasinya)",
+        "s": "sahih"
+      },
+      {
+        "n": "Al-Hafiz Ibn Hajar Al-Asqalani",
+        "v": "Shahih (dikonfirmasi dalam Fathul Bari)",
+        "s": "sahih"
+      },
+      {
+        "n": "Imam Al-Nawawi",
+        "v": "Shahih (berdasarkan konsensus ulama atas Shahih Al-Bukhari)",
+        "s": "sahih"
+      },
+      {
+        "n": "Muhammad Nashiruddin al-Albani",
+        "v": "Shahih",
+        "s": "sahih"
+      }
+    ],
+    "mukhrij": [
+      {
+        "n_ar": "صحيح البخاري",
+        "n_translit": "Sahih al-Bukhari",
+        "b_ar": "كتاب الإيمان",
+        "b_translit": "Kitab Al-Iman",
+        "b": "Bab Iman",
+        "no": "23",
+        "url": "https://dorar.net/hadith/sharh/12964"
+      }
+    ],
+    "id": 23
+  },
+  {
+    "arabic": "حَدَّثَنَا عَبْدُ اللَّهِ بْنُ مُحَمَّدٍ الْمُسْنَدِيُّ قَالَ حَدَّثَنَا أَبُو رَوْحٍ الْحَرَمِيُّ بْنُ عُمَارَةَ قَالَ حَدَّثَنَا شُعْبَةُ عَنْ وَاقِدِ بْنِ مُحَمَّدٍ قَالَ سَمِعْتُ أَبِي يُحَدِّثُ عَنْ ابْنِ عُمَرَأَنَّ رَسُولَ اللَّهِ صَلَّى اللَّهُ عَلَيْهِ وَسَلَّمَ قَالَ أُمِرْتُ أَنْ أُقَاتِلَ النَّاسَ حَتَّى يَشْهَدُوا أَنْ لَا إِلَهَ إِلَّا اللَّهُ وَأَنَّ مُحَمَّدًا رَسُولُ اللَّهِ وَيُقِيمُوا الصَّلَاةَ وَيُؤْتُوا الزَّكَاةَ فَإِذَا فَعَلُوا ذَلِكَ عَصَمُوا مِنِّي دِمَاءَهُمْ وَأَمْوَالَهُمْ إِلَّا بِحَقِّ الْإِسْلَامِ وَحِسَابُهُمْ عَلَى اللَّهِ",
+    "terjemah": "Telah menceritakan kepada kami [Abdullah bin Muhammad Al Musnadi] dia berkata, Telah menceritakan kepada kami [Abu Rauh Al Harami bin Umarah] berkata, telah menceritakan kepada kami [Syu'bah] dari [Waqid bin Muhammad] berkata; aku mendengar [bapakku] menceritakan dari [Ibnu Umar], bahwa Rasulullah shallallahu 'alaihi wa sallam telah bersabda: \"Aku diperintahkan untuk memerangi manusia hingga mereka bersaksi; tidak ada ilah kecuali Allah dan bahwa sesungguhnya Muhammad adalah utusan Allah, menegakkan shalat, menunaikan zakat. Jika mereka lakukan yang demikian maka mereka telah memelihara darah dan harta mereka dariku kecuali dengan haq Islam dan perhitungan mereka ada pada Allah\"",
+    "status": "sahih",
+    "rawi_awal": "Abdullah bin Umar bin al-Khattab رضي الله عنه",
+    "sources": [
+      "Bukhari No. 24"
+    ],
+    "sanad": [
+      {
+        "name_ar": "الرسول محمد ﷺ",
+        "name_translit": "al-Rasūl Muḥammad ﷺ",
+        "role": "Muballigh Al-Wahyu",
+        "status": "ma'shum"
+      },
+      {
+        "name_ar": "عبد الله بن عمر بن الخطاب",
+        "name_translit": "Abdullah bin Umar bin al-Khaṭṭāb",
+        "role": "Sahabat",
+        "status": "sahabat"
+      },
+      {
+        "name_ar": "محمد بن زيد بن عبد الله بن عمر",
+        "name_translit": "Muḥammad bin Zayd bin Abdullah bin Umar",
+        "role": "Tabi'in",
+        "status": "tsiqah"
+      },
+      {
+        "name_ar": "واقد بن محمد بن زيد بن عبد الله بن عمر",
+        "name_translit": "Wāqid bin Muḥammad bin Zayd bin Abdullah bin Umar",
+        "role": "Tabi'in",
+        "status": "tsiqah"
+      },
+      {
+        "name_ar": "شعبة بن الحجاج",
+        "name_translit": "Shu'bah bin al-Ḥajjāj",
+        "role": "Tabi'in, Imam, Amir al-Mu'minin fil Hadith",
+        "status": "tsiqah"
+      },
+      {
+        "name_ar": "الحرمي بن عمارة بن أبي حريم (أبو روح)",
+        "name_translit": "al-Ḥaramī bin Umārah bin Abī Ḥarīm (Abū Rauḥ)",
+        "role": "Tabi'i al-Tabi'in",
+        "status": "tsiqah"
+      },
+      {
+        "name_ar": "عبد الله بن محمد المسندي",
+        "name_translit": "Abdullah bin Muḥammad al-Musnadī",
+        "role": "Tabi'i al-Tabi'in, Syekh Imam Bukhari",
+        "status": "tsiqah"
+      }
+    ],
+    "hukum_detail": "Hadis ini merupakan salah satu hadis yang paling fundamental dalam Islam dan disepakati keshahihannya (muttafaq 'alaih) oleh para ulama hadis. Diriwayatkan secara shahih dalam Sahih Bukhari dan Sahih Muslim. Hadis ini menjelaskan landasan syariat dalam berinteraksi dengan non-Muslim terkait hak-hak kemanusiaan di dunia, menegaskan bahwa orang yang telah bersyahadat, mendirikan salat, dan menunaikan zakat, maka darah dan hartanya terlindungi dari peperangan, kecuali dengan hak Islam yang sah. Ini menunjukkan bahwa tindakan eksternal adalah ukuran keislaman di dunia, sementara keimanan batin dan perhitungan amalnya sepenuhnya diserahkan kepada Allah SWT. Hadis ini menjadi pilar dalam fikih jihad, muamalat, dan definisi minimum seorang Muslim.",
+    "ulama": [
+      {
+        "n": "Imam Bukhari",
+        "v": "Diriwayatkan dalam kitab Sahihnya",
+        "s": "sahih"
+      },
+      {
+        "n": "Imam Muslim",
+        "v": "Diriwayatkan dalam kitab Sahihnya (muttafaq 'alaih)",
+        "s": "sahih"
+      },
+      {
+        "n": "Nashiruddin al-Albani",
+        "v": "Shahih",
+        "s": "sahih"
+      }
+    ],
+    "mukhrij": [
+      {
+        "n_ar": "صحيح البخاري",
+        "n_translit": "Ṣaḥīḥ al-Bukhārī",
+        "b_ar": "كتاب الإيمان",
+        "b_translit": "Kitāb al-Īmān",
+        "b": "Kitab Iman",
+        "no": "24",
+        "url": "https://sunnah.com/bukhari:24"
+      }
+    ],
+    "id": 24
+  },
+  {
+    "arabic": "حَدَّثَنَا أَحْمَدُ بْنُ يُونُسَ وَمُوسَى بْنُ إِسْمَاعِيلَ قَالَا حَدَّثَنَا إِبْرَاهِيمُ بْنُ سَعْدٍ قَالَ حَدَّثَنَا ابْنُ شِهَابٍ عَنْ سَعِيدِ بْنِ الْمُسَيَّبِ عَنْ أَبِي هُرَيْرَةَ أَنَّ رَسُولَ اللَّهِ صَلَّى اللَّهُ عَلَيْهِ وَسَلَّمَ سُئِلَ أَيُّ الْعَمَلِ أَفْضَلُ فَقَالَ إِيمَانٌ بِاللَّهِ وَرَسُولِهِ قِيلَ ثُمَّ مَاذَا قَالَ الْجِهَادُ فِي سَبِيلِ اللَّهِ قِيلَ ثُمَّ مَاذَا قَالَ حَجٌّ مَبْرُورٌ",
+    "terjemah": "Telah menceritakan kepada kami [Ahmad bin Yunus] dan [Musa bin Isma'il] keduanya berkata, telah menceritakan kepada kami [Ibrahim bin Sa'd] berkata, telah menceritakan kepada kami [Ibnu Syihab] dari [Sa'id bin Al Musayyab] dari [Abu Hurairah], bahwa Rasulullah shallallahu 'alaihi wasallam ditanya tentang Islam, manakah yang paling utama? Maka Rasulullah shallallahu 'alaihi wasallam menjawab: \"Iman kepada Allah dan Rasul-Nya\". Lalu ditanya lagi: \"Lalu apa?\" Beliau menjawab: \"Al Jihad fi sabilillah (berperang di jalan Allah). Lalu ditanya lagi: \"Kemudian apa lagi?\" Jawab Beliau shallallahu 'alaihi wasallam: \"haji mabrur\".",
+    "status": "sahih",
+    "rawi_awal": "Abu Hurairah رضي الله عنه",
+    "sources": [
+      "Bukhari No. 25"
+    ],
+    "sanad": [
+      {
+        "name_ar": "الرسول محمد ﷺ",
+        "name_translit": "al-Rasūl Muḥammad ﷺ",
+        "role": "Muballigh Al-Wahyu",
+        "status": "ma'shum"
+      },
+      {
+        "name_ar": "أَبُو هُرَيْرَةَ الدَّوْسِيُّ رَضِيَ اللَّهُ عَنْهُ",
+        "name_translit": "Abū Hurayrah al-Dawsī raḍiyallāhu 'anhu",
+        "role": "Sahabat Nabi",
+        "status": "sahabat"
+      },
+      {
+        "name_ar": "سَعِيدُ بْنُ الْمُسَيَّبِ بْنِ حَزْنٍ الْمَخْزُومِيُّ",
+        "name_translit": "Sa'īd bin al-Musayyab bin Ḥazn al-Makhzūmī",
+        "role": "Tabi'in",
+        "status": "tsiqah, faqih"
+      },
+      {
+        "name_ar": "مُحَمَّدُ بْنُ مُسْلِمِ بْنِ شِهَابٍ الزُّهْرِيُّ",
+        "name_translit": "Muḥammad bin Muslim bin Shihāb al-Zuhrī",
+        "role": "Tabi'in",
+        "status": "tsiqah, hafiz, faqih"
+      },
+      {
+        "name_ar": "إِبْرَاهِيمُ بْنُ سَعْدِ بْنِ إِبْرَاهِيمَ بْنِ عَبْدِ الرَّحْمَنِ بْنِ عَوْفٍ",
+        "name_translit": "Ibrāhīm bin Saʿd bin Ibrāhīm bin ʿAbd al-Raḥmān bin ʿAwf",
+        "role": "Tabi' al-Tabi'in",
+        "status": "tsiqah"
+      },
+      {
+        "name_ar": "أَحْمَدُ بْنُ يُونُسَ بْنِ الْمِسْكِينِ التَّمِيمِيُّ الْيَرْبُوعِيُّ",
+        "name_translit": "Aḥmad bin Yūnus bin al-Miskīn al-Tamīmī al-Yarbū'ī",
+        "role": "Tabi' al-Tabi'in",
+        "status": "tsiqah, hafiz"
+      },
+      {
+        "name_ar": "مُوسَى بْنُ إِسْمَاعِيلَ التَّبُوذَكِيُّ",
+        "name_translit": "Mūsā bin Ismāʿīl al-Tabūdhakī",
+        "role": "Tabi' al-Tabi'in",
+        "status": "tsiqah, hafiz"
+      },
+      {
+        "name_ar": "الإمام أبو عبد الله محمد بن إسماعيل البخاري",
+        "name_translit": "al-Imām Abū 'Abdillāh Muḥammad bin Ismāʿīl al-Bukhārī",
+        "role": "Mukhrij",
+        "status": "imam, amir al-mu'minin fil hadith"
+      }
+    ],
+    "hukum_detail": "Hadis ini diriwayatkan dalam Shahih al-Bukhari, yang secara ijma' (konsensus) ulama Ahlus Sunnah wal Jama'ah diakui sebagai kitab hadis paling sahih setelah Al-Qur'an. Oleh karena itu, hadis ini memiliki derajat sahih mutawatir dari segi penerimaan dan kesahihan sanad serta matannya tidak diragukan lagi.",
+    "ulama": [
+      {
+        "n": "Ijma' Ulama",
+        "v": "Konsensus bahwa hadis dalam Shahih Bukhari adalah sahih",
+        "s": "sahih"
+      }
+    ],
+    "mukhrij": [
+      {
+        "n_ar": "صحيح البخاري",
+        "n_translit": "Ṣaḥīḥ al-Bukhārī",
+        "b_ar": "كتاب الإيمان",
+        "b_translit": "Kitāb al-Īmān",
+        "b": "The Book of Faith",
+        "no": "25",
+        "url": "https://dorar.net/hadith/sharh/26"
+      }
+    ],
+    "id": 25
   }
 ]
