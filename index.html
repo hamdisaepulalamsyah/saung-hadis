@@ -1975,7 +1975,99 @@
         padding: 6px 12px !important;
         font-size: 12px !important;
       }
-    }    @media (max-width: 480px) {
+    }
+
+    /* ==========================================================================
+       PENJELAJAH KITAB (Book Explorer) STYLES
+       ========================================================================== */
+    .book-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+      gap: 20px;
+      margin-bottom: 2.5rem;
+    }
+    .book-card {
+      background: var(--apple-white);
+      border: 1px solid var(--apple-border);
+      border-radius: var(--radius-lg);
+      padding: 1.75rem;
+      box-shadow: var(--shadow-sm);
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+      transition: all 0.3s cubic-bezier(0.25, 1, 0.5, 1);
+    }
+    .book-card:hover {
+      border-color: var(--apple-grey);
+      box-shadow: var(--shadow-md);
+      transform: translateY(-4px);
+    }
+    .book-header-row {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+    .book-icon {
+      font-size: 24px;
+      width: 46px;
+      height: 46px;
+      background: var(--apple-light-grey);
+      border-radius: var(--radius-md);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+    body.dark-theme .book-icon {
+      background: #2c2c2e;
+    }
+    .book-meta {
+      display: flex;
+      flex-direction: column;
+    }
+    .book-title {
+      font-size: 15.5px;
+      font-weight: 700;
+      color: var(--apple-dark);
+      letter-spacing: -0.01em;
+    }
+    .book-count {
+      font-size: 11.5px;
+      color: var(--apple-grey);
+      font-weight: 500;
+      margin-top: 1px;
+    }
+    .hadith-num-grid {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-top: 8px;
+      padding-top: 12px;
+      border-top: 1px dashed var(--apple-border);
+    }
+    .hadith-num-btn {
+      padding: 5px 11px;
+      background: var(--apple-bg);
+      border: 1px solid var(--apple-border);
+      border-radius: var(--radius-pill);
+      font-size: 11px;
+      font-weight: 600;
+      color: var(--apple-dark);
+      cursor: pointer;
+      transition: all 0.2s ease;
+    }
+    .hadith-num-btn:hover {
+      background: var(--apple-dark);
+      color: var(--apple-white);
+      border-color: var(--apple-dark);
+      transform: scale(1.05);
+    }
+    .hadith-num-btn:active {
+      transform: scale(0.95);
+    }
+  </style>
+  <style>
+    @media (max-width: 480px) {
       .rawi-node {
         padding: 10px 12px !important;
         gap: 10px !important;
@@ -2058,6 +2150,7 @@
     <nav class="nav" id="main-nav">
       <a href="#" class="active" onclick="showPage('beranda'); return false;">Beranda</a>
       <a href="#" onclick="showPage('cari'); return false;">Pencarian</a>
+      <a href="#" onclick="showPage('jelajah'); return false;">Jelajah</a>
       <a href="#" onclick="showPage('favorit'); return false;">Daftar Kajian</a>
       <a href="#" onclick="showPage('tentang'); return false;">Tentang Kami</a>
     </nav>
@@ -2169,6 +2262,22 @@
         <div class="src-item"><div class="src-dot"></div><div class="src-text"><strong>Dorar.net (الدرر السنية)</strong> — Portal ensiklopedia terlengkap yang memuat penilaian otentisitas dari ulama terdahulu dan kontemporer.</div></div>
         <div class="src-item"><div class="src-dot"></div><div class="src-text"><strong>HadeethEnc.com (موسوعة الحديث)</strong> — Pusat transliterasi dan penjelasan hadis yang didukung oleh penerjemah bahasa internasional resmi.</div></div>
         <div class="src-item"><div class="src-dot"></div><div class="src-text"><strong>Maktabah al-Shamilah</strong> — Perpustakaan klasik digital terlengkap berisi ribuan jilid kitab ulama hadis.</div></div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ===== PAGE: JELAJAH ===== -->
+<div class="page" id="pg-jelajah">
+  <div class="about-wrap" style="padding-top: 4rem;">
+    <div class="about-header" style="margin-bottom: 2.5rem;">
+      <h1>Penjelajah Kitab Hadis</h1>
+      <p>Telusuri koleksi bab dan nomor hadis yang telah terindeks secara visual di database kami.</p>
+    </div>
+    
+    <div class="main" style="padding: 0;">
+      <div id="jelajah-container">
+        <!-- Will be filled dynamically by JavaScript -->
       </div>
     </div>
   </div>
@@ -2727,7 +2836,7 @@ function showPage(id) {
   const mobileNavLinks = document.querySelectorAll('.mobile-bottom-nav a');
   mobileNavLinks.forEach(link => link.classList.remove('active'));
   
-  const map = { beranda: 0, cari: 1, favorit: 2, tentang: 3 };
+  const map = { beranda: 0, cari: 1, jelajah: 2, favorit: 3, tentang: 4 };
   if (navLinks[map[id]]) {
     navLinks[map[id]].classList.add('active');
   }
@@ -2737,6 +2846,9 @@ function showPage(id) {
   
   if (id === 'favorit') {
     renderBookmarks();
+  }
+  if (id === 'jelajah') {
+    renderJelajah();
   }
   
   activePage = id;
@@ -3525,6 +3637,102 @@ function renderBookmarks() {
   resolveTransliterationPlaceholders();
 }
 
+function renderJelajah() {
+  const container = document.getElementById('jelajah-container');
+  if (!container) return;
+  
+  if (HADIS_DB.length === 0) {
+    container.innerHTML = `
+      <div class="empty">
+        <div class="empty-icon">📚</div>
+        <h3>Database Hadis Kosong</h3>
+        <p>Belum ada data hadis terindeks. Gunakan script python importer untuk memasukkan hadis secara otomatis.</p>
+      </div>`;
+    return;
+  }
+  
+  // Group hadiths by compiler/book
+  const books = {};
+  HADIS_DB.forEach(h => {
+    if (h.mukhrij && Array.isArray(h.mukhrij)) {
+      h.mukhrij.forEach(m => {
+        const bookName = m.n_translit || "Lainnya";
+        if (!books[bookName]) {
+          books[bookName] = [];
+        }
+        if (!books[bookName].some(x => x.no === m.no)) {
+          books[bookName].push({
+            id: h.id,
+            no: m.no,
+            hadis: h
+          });
+        }
+      });
+    }
+  });
+  
+  // Sort numbers in ascending order for each book
+  Object.keys(books).forEach(bookName => {
+    books[bookName].sort((a, b) => parseInt(a.no) - intOrZero(b.no));
+  });
+  
+  let html = '<div class="book-grid">';
+  Object.keys(books).forEach(bookName => {
+    const list = books[bookName];
+    const numGrid = list.map(item => `
+      <button class="hadith-num-btn" onclick="openHadithFromJelajah(${item.id})">No. ${item.no}</button>
+    `).join('');
+    
+    html += `
+      <div class="book-card">
+        <div class="book-header-row">
+          <div class="book-icon">📚</div>
+          <div class="book-meta">
+            <div class="book-title">${bookName}</div>
+            <div class="book-count">${list.length} Hadis Terindeks</div>
+          </div>
+        </div>
+        <div class="hadith-num-grid">
+          ${numGrid}
+        </div>
+      </div>
+    `;
+  });
+  html += '</div>';
+  
+  container.innerHTML = html;
+}
+
+function intOrZero(val) {
+  const parsed = parseInt(val);
+  return isNaN(parsed) ? 0 : parsed;
+}
+
+function openHadithFromJelajah(id) {
+  showPage('cari');
+  const container = document.getElementById('results-container');
+  const hadis = HADIS_DB.find(h => h.id === id);
+  if (hadis) {
+    const notice = `<div class="api-notice">⚠️ Mode Demo Interaktif — Menampilkan basis data transliterasi terkelola. Hubungkan API Dorar untuk verifikasi penuh pada layar mobile.</div>`;
+    const header = `<div class="section-label">Menampilkan Detail Hadis Pilihan</div>`;
+    const cardHtml = buildCard(hadis);
+    container.innerHTML = notice + header + cardHtml;
+    
+    resolveTransliterationPlaceholders();
+    
+    const card = container.querySelector('.result-card');
+    if (card) {
+      const det = card.querySelector('.card-detail');
+      const tog = card.querySelector('.card-toggle');
+      if (det && tog) {
+        det.style.display = 'block';
+        det.classList.add('open');
+        tog.classList.add('open');
+      }
+    }
+  }
+}
+
 function showToast(message) {
   const container = document.getElementById('toast-container');
   if (!container) return;
@@ -3669,6 +3877,13 @@ document.addEventListener('DOMContentLoaded', () => {
       <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
     </svg>
     <span>Cari</span>
+  </a>
+  <a href="#" onclick="showPage('jelajah'); return false;">
+    <svg width="20" height="20" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24">
+      <path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"></path>
+      <path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"></path>
+    </svg>
+    <span>Jelajah</span>
   </a>
   <a href="#" onclick="showPage('favorit'); return false;">
     <svg width="20" height="20" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24">
