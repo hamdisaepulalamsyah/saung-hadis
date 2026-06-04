@@ -2286,7 +2286,7 @@
     </div>
     <div>
       <div class="logo-name">Saung Hadis</div>
-      <div class="logo-tagline">Dorar · HadeethEnc · Shamela</div>
+      <div class="logo-tagline">Platform Takhrij & Silsilah Sanad Hadis</div>
     </div>
   </a>
   <div style="display: flex; align-items: center; gap: 16px;">
@@ -2357,34 +2357,15 @@
     <div class="stats-row">
       <div class="stat"><div class="stat-num" id="stat-hadis-count">10K+</div><div class="stat-label">Hadis Terindeks</div></div>
       <div class="stat"><div class="stat-num" id="stat-kitab-count">40+</div><div class="stat-label">Kitab Rujukan</div></div>
-      <div class="stat"><div class="stat-num">3</div><div class="stat-label">API Terintegrasi</div></div>
+      <div class="stat"><div class="stat-num">Instan</div><div class="stat-label">Visualisasi Sanad</div></div>
       <div class="stat"><div class="stat-num" id="stat-ulama-count">1K+</div><div class="stat-label">Penilaian Ulama</div></div>
     </div>
   </div>
 
   <div class="main">
     <div class="section-label">Pencarian Hadis Populer</div>
-    <div class="quick-grid">
-      <div class="quick-card" onclick="quickSearch('إنما الأعمال بالنيات')">
-        <div class="qc-icon">📖</div>
-        <div class="qc-title">Hadis tentang Niat</div>
-        <div class="qc-arabic">إنما الأعمال بالنيات</div>
-      </div>
-      <div class="quick-card" onclick="quickSearch('الدين النصيحة')">
-        <div class="qc-icon">🤝</div>
-        <div class="qc-title">Hadis tentang Nasihat</div>
-        <div class="qc-arabic">الدين النصيحة</div>
-      </div>
-      <div class="quick-card" onclick="quickSearch('طلب العلم فريضة')">
-        <div class="qc-icon">✏️</div>
-        <div class="qc-title">Hadis Menuntut Ilmu</div>
-        <div class="qc-arabic">طلب العلم فريضة</div>
-      </div>
-      <div class="quick-card" onclick="quickSearch('من حسن إسلام المرء')">
-        <div class="qc-icon">🍃</div>
-        <div class="qc-title">Hadis Islam Seseorang</div>
-        <div class="qc-arabic">من حسن إسلام المرء</div>
-      </div>
+    <div class="quick-grid" id="popular-hadiths-grid">
+      <!-- Filled dynamically by JavaScript -->
     </div>
 
     <!-- POJOK ILMU TRIVIA WIDGET -->
@@ -2509,7 +2490,7 @@
     <div class="about-section">
       <h2>Filosofi Nama Saung Hadis</h2>
       <p>Kata <strong>Saung</strong> diambil dari bahasa Sunda yang merujuk pada gubuk atau paviliun tradisional sederhana di area persawahan, melambangkan tempat bernaung, beristirahat, dan bertukar ilmu dengan suasana sejuk dan ramah untuk siapa saja.</p>
-      <p>Sementara <strong>Takhrij</strong> (تخريج الحديث) adalah metodologi ilmiah keilmuan Islam klasik untuk meneliti, melacak, dan merunut sebuah hadis kembali ke kitab aslinya beserta penilaian kekuatan sanadnya.</p>
+      <p>Sementara <strong>Hadis</strong> (حديث) merujuk pada segala sabda, perbuatan, ketetapan, maupun persetujuan dari Nabi Muhammad ﷺ yang menjadi pedoman utama umat Islam setelah Al-Qur'an.</p>
       <p>Dengan demikian, <strong>Saung Hadis</strong> didirikan sebagai "tempat bernaung digital" yang nyaman, elegan, dan presisi bagi umat Islam untuk memperdalam keilmuan hadis, memilah ucapan yang orisinal dari Rasulullah ﷺ dengan antarmuka yang bersih layaknya filosofi desain modern.</p>
     </div>
 
@@ -3044,6 +3025,18 @@ function getBadgeTranslitLabel(status) {
   return 'Mawḍū‘';
 }
 
+function getCredLabel(status) {
+  if (!status) return '';
+  const norm = status.toLowerCase().trim();
+  if (norm === 'ma\'shum' || norm === 'mashum') return 'Ma‘ṣūm';
+  if (norm === 'sahabat') return 'Ṣaḥābah';
+  if (norm === 'tsiqah') return 'Thiqah';
+  if (norm === 'shaduq') return 'Ṣadūq';
+  if (norm === 'dhaif') return 'Ḍa‘īf';
+  if (norm === 'imam') return 'Imām';
+  return status.charAt(0).toUpperCase() + status.slice(1);
+}
+
 function doSearch() {
   const q = document.getElementById('q-home').value.trim();
   document.getElementById('q-search').value = q;
@@ -3112,7 +3105,7 @@ function renderResults(data, q, container) {
     return;
   }
 
-  const notice = `<div class="api-notice">⚠️ Mode Demo Interaktif — Menampilkan basis data transliterasi terkelola. Hubungkan API Dorar untuk versi komersial penuh.</div>`;
+  const notice = `<div class="api-notice">✦ Saung Hadis — Menampilkan visualisasi silsilah transmisi sanad dan derajat keotentikan hadis terkelola.</div>`;
   const header = `<div class="section-label">${data.length} Hadis Ditemukan untuk: "${q}"</div>`;
   const cards = data.map(h => buildCard(h, q)).join('');
   container.innerHTML = notice + header + cards;
@@ -3207,7 +3200,7 @@ function buildCard(h, q = "") {
         </div>
         <div class="rawi-meta-ar">
           <div class="rawi-title-ar arabic">${r.name_ar}</div>
-          <div class="rawi-cred ${getCredNodeClass(r.status)}">${getBadgeTranslitLabel(r.status) || r.status}</div>
+          <div class="rawi-cred ${getCredNodeClass(r.status)}">${getCredLabel(r.status)}</div>
         </div>
       </div>
     `;
@@ -3999,7 +3992,7 @@ function openHadithFromJelajah(id) {
   const container = document.getElementById('results-container');
   const hadis = HADIS_DB.find(h => h.id === id);
   if (hadis) {
-    const notice = `<div class="api-notice">⚠️ Mode Demo Interaktif — Menampilkan basis data transliterasi terkelola. Hubungkan API Dorar untuk verifikasi penuh pada layar mobile.</div>`;
+    const notice = `<div class="api-notice">✦ Saung Hadis — Menampilkan visualisasi silsilah transmisi sanad dan derajat keotentikan hadis terkelola.</div>`;
     
     // Add back button to the active book in Jelajah
     let backBtnHtml = "";
@@ -4131,14 +4124,29 @@ function initTheme() {
 // DYNAMIC DATABASE LOADING HANDLERS
 // ==========================================================================
 async function loadHadisDatabase() {
+  // Render stats and popular hadiths immediately from DYNAMIC_HADIS_DB (sync-loaded in head via hadis_db.js)
+  updateHomeStats();
+  renderPopularHadiths();
+  if (activePage === 'jelajah') {
+    renderJelajah();
+  }
+
   try {
     const response = await fetch('hadis_db.json?_=' + new Date().getTime());
     if (response.ok) {
       const data = await response.json();
       if (Array.isArray(data) && data.length > 0) {
-        HADIS_DB = data;
-        isDatabaseLoaded = true;
-        console.log("Database hadis berhasil dimuat dari hadis_db.json. Jumlah:", HADIS_DB.length);
+        // Only trigger UI updates if the fetched data is actually different
+        if (HADIS_DB.length !== data.length || JSON.stringify(HADIS_DB) !== JSON.stringify(data)) {
+          HADIS_DB = data;
+          isDatabaseLoaded = true;
+          console.log("Database hadis berhasil diperbarui dari hadis_db.json. Jumlah:", HADIS_DB.length);
+          updateHomeStats();
+          renderPopularHadiths();
+          if (activePage === 'jelajah') {
+            renderJelajah();
+          }
+        }
       }
     } else {
       console.warn("Gagal memuat hadis_db.json (CORS atau file tidak ditemukan). Menggunakan data fallback.");
@@ -4146,20 +4154,9 @@ async function loadHadisDatabase() {
   } catch (error) {
     console.error("Error memuat database hadis:", error);
   }
-  
-  // Update UI components that rely on the loaded database
-  updateHomeStats();
-  
-  // Re-render Jelajah if the page is currently active
-  if (activePage === 'jelajah') {
-    renderJelajah();
-  }
 }
 
 function updateHomeStats() {
-  if (!isDatabaseLoaded) {
-    return; // Keep default premium design stats (10K+, etc.) in fallback/demo mode
-  }
   const hadisCountEl = document.getElementById('stat-hadis-count');
   const kitabCountEl = document.getElementById('stat-kitab-count');
   const ulamaCountEl = document.getElementById('stat-ulama-count');
@@ -4175,7 +4172,7 @@ function updateHomeStats() {
   HADIS_DB.forEach(h => {
     if (h.mukhrij && Array.isArray(h.mukhrij)) {
       h.mukhrij.forEach(m => {
-        const bookName = m.n_translit || m.n || "Lainnya";
+        const bookName = standardizeBookName(m.n_translit || m.n || "Lainnya");
         uniqueBooks.add(bookName);
       });
     }
@@ -4190,6 +4187,54 @@ function updateHomeStats() {
   if (ulamaCountEl) {
     ulamaCountEl.textContent = totalUlamaVerdicts > 0 ? totalUlamaVerdicts.toLocaleString('id-ID') : "0";
   }
+}
+
+function renderPopularHadiths() {
+  const grid = document.getElementById('popular-hadiths-grid');
+  if (!grid) return;
+  
+  if (HADIS_DB.length === 0) {
+    grid.innerHTML = '<div style="grid-column: 1/-1; text-align: center; color: var(--apple-grey);">Belum ada data hadis terindeks.</div>';
+    return;
+  }
+  
+  // Take up to 4 hadiths from the active database to populate popular search cards
+  const populars = HADIS_DB.slice(0, 4);
+  
+  grid.innerHTML = populars.map((h, index) => {
+    let title = "Hadis Pilihan";
+    if (h.mukhrij && h.mukhrij.length > 0 && h.mukhrij[0].b) {
+      title = "Tema: " + h.mukhrij[0].b;
+    } else if (h.sources && h.sources.length > 0) {
+      title = h.sources[0];
+    }
+    
+    // Get brief translation snippet
+    let transSnippet = h.terjemah || "";
+    if (transSnippet.length > 65) {
+      transSnippet = transSnippet.substring(0, 62) + '...';
+    }
+    
+    // Get brief Arabic snippet (first 5 words)
+    let arWords = h.arabic.trim().split(/\s+/);
+    let arSnippet = arWords.slice(0, 5).join(' ');
+    if (arWords.length > 5) arSnippet += '...';
+    
+    const icons = ['📖', '✨', '✦', '📜'];
+    const icon = icons[index % icons.length];
+    
+    const searchVal = h.sources && h.sources.length > 0 ? h.sources[0] : h.arabic.split(' ').slice(0, 3).join(' ');
+    const escapedSearchVal = escapeJsString(searchVal);
+    
+    return `
+      <div class="quick-card" onclick="quickSearch('${escapedSearchVal}')">
+        <div class="qc-icon">${icon}</div>
+        <div class="qc-title">${title}</div>
+        <div class="qc-desc" style="font-size: 11px; color: var(--apple-grey); margin-top: 4px; line-height: 1.45; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden;">${transSnippet}</div>
+        <div class="qc-arabic" style="margin-top: auto; padding-top: 8px; font-size: 12.5px; font-weight: 500; opacity: 0.8; letter-spacing: -0.01em;">${arSnippet}</div>
+      </div>
+    `;
+  }).join('');
 }
 
 // ==========================================================================
