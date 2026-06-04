@@ -271,6 +271,12 @@ async function main() {
       console.error("[OTOMATIS] Gagal melakukan sinkronisasi Git otomatis:", err.message);
     }
   }
+  
+  // Force process exit to close any open persistent sockets/connections held by Puter SDK
+  process.exit(0);
 }
 
-main().catch(console.error);
+main().catch(err => {
+  console.error(err);
+  process.exit(1);
+});
