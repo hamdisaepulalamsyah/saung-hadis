@@ -6,8 +6,12 @@
   <title>Saung Hadis — Ensiklopedia & Verifikasi Hadis</title>
   <meta name="description" content="Pencarian, takhrij, dan visualisasi silsilah sanad hadis dari sumber terpercaya: Dorar, HadeethEnc, dan Shamela.">
   
-  <!-- Google Fonts: Inter for Latin, Scheherazade New for Arabic -->
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Scheherazade+New:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <!-- Google Fonts Preconnect and Resource Hints -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  
+  <!-- Google Fonts: Optimized weights (Inter & Scheherazade New) -->
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Scheherazade+New:wght@400;500;600&display=swap" rel="stylesheet">
   
   <style>
     /* ==========================================================================
@@ -2319,6 +2323,18 @@ let activePage = 'beranda';
 let currentTriviaIndex = 0;
 let triviaTimer = null;
 
+// Caching layer for API Romanization
+const TRANSLIT_CACHE_KEY = 'saung_hadis_translit_cache';
+let TRANSLIT_CACHE = {};
+try {
+  const stored = localStorage.getItem(TRANSLIT_CACHE_KEY);
+  if (stored) {
+    TRANSLIT_CACHE = JSON.parse(stored);
+  }
+} catch (e) {
+  console.warn("Gagal memuat cache transliterasi dari localStorage:", e);
+}
+
 // ==========================================================================
 // LOCAL RULE-BASED TRANSLITERATOR (Fallback & Verification Helper)
 // ==========================================================================
@@ -2404,8 +2420,12 @@ function transliterateArabic(text) {
 async function getRomanization(arabicText, fallbackText) {
   if (!arabicText) return "";
   
+  // Return from local cache if hit (Instant load, 0 network request)
+  if (TRANSLIT_CACHE[arabicText]) {
+    return TRANSLIT_CACHE[arabicText];
+  }
+  
   try {
-    // API Request to CAMeL Lab Romanize service with 1500ms timeout controller
     const controller = new AbortController();
     const timeoutId = setTimeout(() => controller.abort(), 1500);
     
@@ -2421,8 +2441,13 @@ async function getRomanization(arabicText, fallbackText) {
         const trimmed = data.trim();
         // Prevent raw character-based errors like 'Ṣḥyḥ' by validating vowels
         if (trimmed.toLowerCase().includes('ḥyḥ') || trimmed.toLowerCase().includes('bkhary')) {
-          return fallbackText || transliterateArabic(arabicText);
+          const fb = fallbackText || transliterateArabic(arabicText);
+          TRANSLIT_CACHE[arabicText] = fb;
+          saveTranslitCacheToStorage();
+          return fb;
         }
+        TRANSLIT_CACHE[arabicText] = trimmed;
+        saveTranslitCacheToStorage();
         return trimmed;
       }
     }
@@ -2430,7 +2455,16 @@ async function getRomanization(arabicText, fallbackText) {
     console.warn("CAMeL Lab API fetch failed or blocked by CORS. Using local fallback.", err);
   }
   
-  return fallbackText || transliterateArabic(arabicText);
+  const fb = fallbackText || transliterateArabic(arabicText);
+  TRANSLIT_CACHE[arabicText] = fb;
+  saveTranslitCacheToStorage();
+  return fb;
+}
+
+function saveTranslitCacheToStorage() {
+  try {
+    localStorage.setItem(TRANSLIT_CACHE_KEY, JSON.stringify(TRANSLIT_CACHE));
+  } catch (e) {}
 }
 
 // ==========================================================================
@@ -2604,7 +2638,7 @@ function runSearch(q) {
     // Hide Shimmer & Reveal Beautiful Rendered Cards
     loadingView.style.display = 'none';
     container.style.display = 'block';
-  }, 750);
+  }, 250);
 }
 
 // ==========================================================================
