@@ -753,16 +753,18 @@
     .rawi-details {
       display: flex;
       flex-direction: column;
-      flex: 1;
+      flex: 1.2;
       text-align: left;
       min-width: 0;
     }
     
     .rawi-title-id {
-      font-size: 14.5px;
+      font-size: 13.5px;
       font-weight: 600;
       color: var(--apple-dark);
-      margin-bottom: 2px;
+      margin-bottom: 3px;
+      line-height: 1.35;
+      word-break: break-word;
     }
     
     .rawi-role {
@@ -777,17 +779,19 @@
       flex-direction: column;
       align-items: flex-end;
       gap: 6px;
-      flex-shrink: 0;
+      flex: 1;
+      min-width: 0;
       text-align: right;
     }
     
     .rawi-title-ar {
       font-family: var(--font-arabic);
-      font-size: 20px;
+      font-size: 18px;
       color: var(--accent-green);
       direction: rtl;
       text-align: right;
-      line-height: 1.2;
+      line-height: 1.3;
+      word-break: break-word;
     }
     
     /* Credibility Badges on Rawi Nodes */
@@ -2216,16 +2220,18 @@
         gap: 10px !important;
       }
       .rawi-title-id {
-        font-size: 13px !important;
+        font-size: 12px !important;
+        line-height: 1.3 !important;
       }
       .rawi-role {
-        font-size: 9.5px !important;
+        font-size: 9px !important;
       }
       .rawi-meta-ar {
         gap: 4px !important;
       }
       .rawi-title-ar {
-        font-size: 17px !important;
+        font-size: 15px !important;
+        line-height: 1.25 !important;
       }
       .rawi-cred {
         font-size: 9px !important;
