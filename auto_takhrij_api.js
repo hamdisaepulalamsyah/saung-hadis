@@ -36,6 +36,11 @@ async function getGeminiApiKey() {
     console.log('limit kuota gratis Puter.js, silakan buat API Key');
     console.log('Google Gemini resmi Anda secara GRATIS di:');
     console.log(' 👉 https://aistudio.google.com/');
+    console.log('------------------------------------------------------');
+    console.log('TIPS CMD WINDOWS: Jika Anda kesulitan melakukan paste di');
+    console.log('terminal CMD/PowerShell, silakan buat berkas/file baru');
+    console.log('bernama \'.gemini_key\' di folder ini dan tempel kunci');
+    console.log('API Anda langsung di sana, lalu jalankan ulang script.');
     console.log('======================================================\n');
     
     const ans = await askQuestion('Masukkan Google Gemini API Key (Tekan ENTER untuk pakai Puter.js): ');
@@ -258,33 +263,59 @@ async function main() {
   
   // Prompt user inputs
   const book = (await askQuestion("Masukkan nama buku (contoh: bukhari): ")).trim().toLowerCase();
-  const start = (await askQuestion("Masukkan nomor awal hadis (contoh: 1): ")).trim();
-  const end = (await askQuestion("Masukkan nomor akhir hadis (contoh: 5): ")).trim();
   
-  if (!book || !start || !end) {
-    console.error("Error: Input tidak boleh kosong.");
+  if (!book) {
+    console.error("Error: Input buku tidak boleh kosong.");
     process.exit(1);
   }
-  
-  const startNum = parseInt(start);
-  const endNum = parseInt(end);
-  
-  if (isNaN(startNum) || isNaN(endNum)) {
-    console.error("Error: Nomor awal dan akhir harus berupa angka.");
+
+  // Fetch book metadata to get total available hadiths
+  console.log(`Mengambil metadata kitab untuk ${book}...`);
+  const metaUrl = `https://api.hadith.gading.dev/books/${book}?range=1-1`;
+  const metaData = await new Promise((resolve) => {
+    const options = { headers: { 'User-Agent': 'Mozilla/5.0' } };
+    https.get(metaUrl, options, (res) => {
+      let data = '';
+      res.on('data', (chunk) => { data += chunk; });
+      res.on('end', () => {
+        try {
+          const parsed = JSON.parse(data);
+          resolve(parsed.code === 200 ? parsed.data : null);
+        } catch {
+          resolve(null);
+        }
+      });
+    }).on('error', () => resolve(null));
+  });
+
+  if (!metaData) {
+    console.error("Error: Kitab tidak ditemukan atau API Gading offline.");
     process.exit(1);
+  }
+
+  const totalAvailable = metaData.available;
+  const bookNameAr = metaData.name;
+  console.log(`Kitab ${bookNameAr} (${book}) memiliki total ${totalAvailable} hadis.`);
+
+  const mode = (await askQuestion(`Pilih mode impor:\n 1. Impor rentang tertentu (manual)\n 2. Impor otomatis seluruh kitab dari awal (skip hadis yang sudah diimpor)\nPilihan (1/2): `)).trim();
+
+  let startNum = 1;
+  let endNum = totalAvailable;
+  if (mode === '2') {
+    console.log(`\nMode Otomatis Seluruh Kitab Aktif: Akan memproses dari No. 1 sampai No. ${totalAvailable}.`);
+  } else {
+    const start = (await askQuestion("Masukkan nomor awal hadis (contoh: 1): ")).trim();
+    const end = (await askQuestion("Masukkan nomor akhir hadis (contoh: 5): ")).trim();
+    startNum = parseInt(start);
+    endNum = parseInt(end);
+    if (isNaN(startNum) || isNaN(endNum)) {
+      console.error("Error: Rentang harus berupa angka.");
+      process.exit(1);
+    }
   }
   
   // Load or prompt for Gemini API Key
   const geminiApiKey = await getGeminiApiKey();
-  
-  // Fetch Gading API
-  const rawHadiths = await fetchHadithsFromApi(book, startNum, endNum);
-  if (!rawHadiths || rawHadiths.length === 0) {
-    console.error("Gagal mengambil data hadis atau data kosong.");
-    process.exit(1);
-  }
-  
-  console.log(`Berhasil mengunduh ${rawHadiths.length} hadis mentah.`);
   
   // Load existing database
   const dbFile = "hadis_db.json";
@@ -302,43 +333,63 @@ async function main() {
   let successCount = 0;
   const bookTitle = book.charAt(0).toUpperCase() + book.slice(1);
   
-  // Process hadiths
-  for (const item of rawHadiths) {
-    const num = item.number;
-    const arabText = item.arab;
-    const idText = item.id;
+  // Process hadiths in batches of 100 to avoid overloading the Gading API
+  const chunkSize = 100;
+  for (let currentStart = startNum; currentStart <= endNum; currentStart += chunkSize) {
+    const currentEnd = Math.min(currentStart + chunkSize - 1, endNum);
+    console.log(`\n[API Gading] Mengunduh hadis rentang ${currentStart} - ${currentEnd}...`);
     
-    // Check duplication
-    const sourceKey = `${bookTitle} No. ${num}`;
-    const exists = database.some(h => h.sources && h.sources.includes(sourceKey));
-    if (exists) {
-      console.log(`Skip: Hadis ${sourceKey} sudah ada di database.`);
+    const rawHadiths = await fetchHadithsFromApi(book, currentStart, currentEnd);
+    if (!rawHadiths || rawHadiths.length === 0) {
+      console.warn(`[Peringatan] Gagal mengambil data hadis untuk rentang ${currentStart}-${currentEnd}. Melanjutkan batch berikutnya...`);
       continue;
     }
     
-    console.log(`\nMemproses ${sourceKey}...`);
-    try {
-      const hadisJson = await prosesHadisDenganAI(geminiApiKey, bookTitle, num, arabText, idText);
-      hadisJson.id = nextId;
-      database.append ? database.append(hadisJson) : database.push(hadisJson);
-      nextId++;
-      successCount++;
-      console.log("Sukses!");
-      // 2 seconds sleep delay
-      await new Promise(r => setTimeout(r, 2000));
-    } catch (err) {
-      console.error(`Gagal memproses ${sourceKey}. Error:`, err.message || err);
+    for (const item of rawHadiths) {
+      const num = item.number;
+      const arabText = item.arab;
+      const idText = item.id;
+      
+      // Check duplication
+      const sourceKey = `${bookTitle} No. ${num}`;
+      const exists = database.some(h => h.sources && h.sources.includes(sourceKey));
+      if (exists) {
+        continue;
+      }
+      
+      console.log(`\nMemproses ${sourceKey}...`);
+      const requestStart = Date.now();
+      try {
+        const hadisJson = await prosesHadisDenganAI(geminiApiKey, bookTitle, num, arabText, idText);
+        hadisJson.id = nextId;
+        database.push(hadisJson);
+        nextId++;
+        successCount++;
+        console.log("Sukses!");
+        
+        // Auto-save database immediately after every successful import to prevent data loss!
+        fs.writeFileSync(dbFile, JSON.stringify(database, null, 2), 'utf8');
+        
+        // Apply strict 15 RPM rate limit if using Gemini API Key to prevent 429
+        const elapsed = Date.now() - requestStart;
+        const minTime = geminiApiKey ? 4200 : 2000;
+        if (elapsed < minTime) {
+          const delay = minTime - elapsed;
+          await new Promise(r => setTimeout(r, delay));
+        }
+      } catch (err) {
+        console.error(`Gagal memproses ${sourceKey}. Error:`, err.message || err);
+        // Cooldown delay on error
+        await new Promise(r => setTimeout(r, 5000));
+      }
     }
   }
-  
-  // Save final results
-  fs.writeFileSync(dbFile, JSON.stringify(database, null, 2), 'utf8');
   
   // Synchronize js_file
   const jsFile = "hadis_db.js";
   try {
     fs.writeFileSync(jsFile, `const DYNAMIC_HADIS_DB = ${JSON.stringify(database, null, 2)};`, 'utf8');
-    console.log(`Berhasil menyinkronkan data ke berkas '${jsFile}' untuk akses lokal.`);
+    console.log(`\nBerhasil menyinkronkan data ke berkas '${jsFile}' untuk akses lokal.`);
   } catch (err) {
     console.error(`Gagal menyinkronkan data ke berkas '${jsFile}'. Error:`, err.message);
   }
@@ -353,7 +404,7 @@ async function main() {
       console.log("Staging data...");
       execSync("git add hadis_db.json hadis_db.js", { stdio: 'inherit' });
       
-      const commitMsg = `data: auto-import ${successCount} new hadiths via Puter (${bookTitle} No. ${startNum}-${endNum})`;
+      const commitMsg = `data: auto-import ${successCount} new hadiths via Google Gemini (${bookTitle} No. ${startNum}-${endNum})`;
       console.log(`Membuat commit: ${commitMsg}`);
       execSync(`git commit -m "${commitMsg}"`, { stdio: 'inherit' });
       
@@ -366,7 +417,7 @@ async function main() {
     }
   }
   
-  // Force process exit to close any open persistent sockets/connections held by Puter SDK
+  // Force process exit to close any open connections
   process.exit(0);
 }
 
