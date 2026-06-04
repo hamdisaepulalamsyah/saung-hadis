@@ -2068,6 +2068,146 @@
     .hadith-num-btn:active {
       transform: scale(0.95);
     }
+
+    /* Klikabilitas Kartu Kitab & Hover effects */
+    .book-card.clickable {
+      cursor: pointer;
+    }
+    .book-card.clickable:hover {
+      border-color: var(--apple-grey);
+      box-shadow: var(--shadow-md);
+      transform: translateY(-4px);
+    }
+    .book-card-action {
+      margin-top: auto;
+      font-size: 12px;
+      font-weight: 600;
+      color: var(--apple-blue);
+      display: flex;
+      align-items: center;
+      gap: 4px;
+      transition: gap 0.2s ease;
+    }
+    .book-card.clickable:hover .book-card-action {
+      gap: 8px;
+    }
+    
+    /* Detail Panel & Header */
+    .book-detail-header {
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+      margin-bottom: 2rem;
+    }
+    .book-detail-meta {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      margin-top: 0.5rem;
+    }
+    .book-detail-title {
+      font-size: 24px;
+      font-weight: 800;
+      color: var(--apple-dark);
+      letter-spacing: -0.02em;
+    }
+    .book-detail-count {
+      font-size: 13px;
+      color: var(--apple-grey);
+      font-weight: 500;
+      background: var(--apple-light-grey);
+      padding: 4px 10px;
+      border-radius: var(--radius-pill);
+    }
+    body.dark-theme .book-detail-count {
+      background: #2c2c2e;
+    }
+    
+    /* Tombol Kembali */
+    .back-btn-container {
+      display: flex;
+      margin-bottom: 0.5rem;
+    }
+    .back-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 8px 16px;
+      background: var(--apple-white);
+      border: 1px solid var(--apple-border);
+      border-radius: var(--radius-md);
+      font-size: 13px;
+      font-weight: 600;
+      color: var(--apple-grey);
+      cursor: pointer;
+      transition: all 0.2s ease;
+    }
+    .back-btn:hover {
+      background: var(--apple-bg);
+      color: var(--apple-dark);
+      border-color: var(--apple-grey);
+      transform: translateX(-2px);
+    }
+    .back-btn:active {
+      transform: translateX(0) scale(0.98);
+    }
+    
+    /* Kolom Pencarian Detail Kitab */
+    .book-search-container {
+      position: relative;
+      margin-bottom: 1.5rem;
+      max-width: 480px;
+    }
+    .book-search-input {
+      width: 100%;
+      padding: 12px 16px 12px 42px;
+      background: var(--apple-white);
+      border: 1px solid var(--apple-border);
+      border-radius: var(--radius-md);
+      font-size: 14px;
+      color: var(--apple-dark);
+      font-family: inherit;
+      outline: none;
+      transition: all 0.2s ease;
+    }
+    .book-search-input:focus {
+      border-color: var(--apple-blue);
+      box-shadow: 0 0 0 4px rgba(0, 125, 250, 0.1);
+    }
+    .book-search-icon {
+      position: absolute;
+      left: 14px;
+      top: 50%;
+      transform: translateY(-50%);
+      font-size: 16px;
+      color: var(--apple-grey);
+      pointer-events: none;
+    }
+    
+    /* State Kosong untuk Pencarian */
+    .empty-search-state {
+      padding: 3rem 1.5rem;
+      text-align: center;
+      background: var(--apple-white);
+      border: 1px dashed var(--apple-border);
+      border-radius: var(--radius-lg);
+      margin-top: 1rem;
+    }
+    .empty-search-icon {
+      font-size: 32px;
+      margin-bottom: 0.75rem;
+    }
+    .empty-search-state h4 {
+      font-size: 16px;
+      font-weight: 700;
+      color: var(--apple-dark);
+      margin: 0 0 6px 0;
+    }
+    .empty-search-state p {
+      font-size: 13px;
+      color: var(--apple-grey);
+      margin: 0;
+    }
   </style>
   <style>
     @media (max-width: 480px) {
@@ -2630,6 +2770,8 @@ let activeFilter = 'all';
 let activePage = 'beranda';
 let currentTriviaIndex = 0;
 let triviaTimer = null;
+let selectedBookName = null;
+let bookSearchQuery = "";
 
 // Caching layer for API Romanization
 const TRANSLIT_CACHE_KEY = 'saung_hadis_translit_cache';
@@ -2860,6 +3002,8 @@ function showPage(id) {
     renderBookmarks();
   }
   if (id === 'jelajah') {
+    selectedBookName = null;
+    bookSearchQuery = "";
     renderJelajah();
   }
   
@@ -3702,32 +3846,145 @@ function renderJelajah() {
   Object.keys(books).forEach(bookName => {
     books[bookName].sort((a, b) => parseInt(a.no) - intOrZero(b.no));
   });
-  
-  let html = '<div class="book-grid">';
-  Object.keys(books).forEach(bookName => {
-    const list = books[bookName];
-    const numGrid = list.map(item => `
-      <button class="hadith-num-btn" onclick="openHadithFromJelajah(${item.id})">No. ${item.no}</button>
-    `).join('');
-    
-    html += `
-      <div class="book-card">
-        <div class="book-header-row">
-          <div class="book-icon">📚</div>
-          <div class="book-meta">
-            <div class="book-title">${bookName}</div>
-            <div class="book-count">${list.length} Hadis Terindeks</div>
+
+  if (selectedBookName === null) {
+    // Render Book Grid (Daftar Kitab)
+    let html = '<div class="book-grid">';
+    Object.keys(books).forEach(bookName => {
+      const list = books[bookName];
+      const escapedBookName = escapeJsString(bookName);
+      
+      html += `
+        <div class="book-card clickable" onclick="selectBook('${escapedBookName}')">
+          <div class="book-header-row">
+            <div class="book-icon">📚</div>
+            <div class="book-meta">
+              <div class="book-title">${bookName}</div>
+              <div class="book-count">${list.length} Hadis Terindeks</div>
+            </div>
+          </div>
+          <div class="book-card-action">
+            Buka Kitab 
+            <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" style="margin-left: 2px;"><line x1="5" y1="12" x2="19" y2="12"></line><polyline points="12 5 19 12 12 19"></polyline></svg>
           </div>
         </div>
-        <div class="hadith-num-grid">
-          ${numGrid}
+      `;
+    });
+    html += '</div>';
+    container.innerHTML = html;
+  } else {
+    // Render Book Detail View
+    const list = books[selectedBookName] || [];
+    
+    container.innerHTML = `
+      <div class="back-btn-container">
+        <button class="back-btn" onclick="backToBookGrid()">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" style="margin-right:2px"><line x1="19" y1="12" x2="5" y2="12"></line><polyline points="12 19 5 12 12 5"></polyline></svg>
+          Kembali
+        </button>
+      </div>
+      <div class="book-detail-header">
+        <div class="book-detail-meta">
+          <span class="book-detail-title">${selectedBookName}</span>
+          <span class="book-detail-count" id="book-filtered-count">${list.length} Hadis Terindeks</span>
         </div>
       </div>
+      <div class="book-search-container">
+        <span class="book-search-icon">🔍</span>
+        <input type="text" id="book-search-input" class="book-search-input" placeholder="Cari nomor hadis atau kata kunci..." value="${bookSearchQuery}" oninput="filterBookHadiths(this.value)">
+      </div>
+      <div class="hadith-num-grid" id="book-hadith-num-grid" style="border-top: none; padding-top: 0; margin-top: 0;">
+        <!-- Filled dynamically by filterBookHadiths -->
+      </div>
     `;
-  });
-  html += '</div>';
+    
+    // Initial filter execution to populate the grid
+    filterBookHadiths(bookSearchQuery, true);
+  }
+}
+
+function escapeJsString(str) {
+  return str.replace(/'/g, "\\'").replace(/"/g, '\\"');
+}
+
+function selectBook(bookName) {
+  selectedBookName = bookName;
+  bookSearchQuery = "";
+  renderJelajah();
+}
+
+function backToBookGrid() {
+  selectedBookName = null;
+  bookSearchQuery = "";
+  renderJelajah();
+}
+
+function filterBookHadiths(value, forceUpdate = false) {
+  bookSearchQuery = value;
+  const grid = document.getElementById('book-hadith-num-grid');
+  const countLabel = document.getElementById('book-filtered-count');
+  if (!grid) return;
   
-  container.innerHTML = html;
+  // Re-group and find the book list
+  const books = {};
+  HADIS_DB.forEach(h => {
+    if (h.mukhrij && Array.isArray(h.mukhrij)) {
+      h.mukhrij.forEach(m => {
+        const bookName = standardizeBookName(m.n_translit || m.n || "Lainnya");
+        if (!books[bookName]) {
+          books[bookName] = [];
+        }
+        if (!books[bookName].some(x => x.no === m.no)) {
+          books[bookName].push({
+            id: h.id,
+            no: m.no,
+            hadis: h
+          });
+        }
+      });
+    }
+  });
+  
+  const list = books[selectedBookName] || [];
+  list.sort((a, b) => parseInt(a.no) - intOrZero(b.no));
+  
+  const query = value.toLowerCase().trim();
+  const filteredList = list.filter(item => {
+    if (!query) return true;
+    
+    // Check number
+    if (item.no.toString().includes(query)) return true;
+    
+    // Check translation
+    if (item.hadis && item.hadis.terjemah && item.hadis.terjemah.toLowerCase().includes(query)) return true;
+    
+    // Check Arabic text (matan)
+    if (item.hadis && item.hadis.matan && item.hadis.matan.toLowerCase().includes(query)) return true;
+    
+    return false;
+  });
+  
+  if (filteredList.length === 0) {
+    grid.innerHTML = `
+      <div class="empty-search-state" style="grid-column: 1 / -1; width: 100%;">
+        <div class="empty-search-icon">🔍</div>
+        <h4>Tidak ada hadis yang cocok</h4>
+        <p>Coba gunakan kata kunci lain atau periksa kembali nomor hadis yang dicari.</p>
+      </div>
+    `;
+  } else {
+    grid.innerHTML = filteredList.map(item => `
+      <button class="hadith-num-btn" onclick="openHadithFromJelajah(${item.id})">No. ${item.no}</button>
+    `).join('');
+  }
+  
+  if (countLabel) {
+    if (query) {
+      countLabel.textContent = `${filteredList.length} dari ${list.length} Hadis Cocok`;
+    } else {
+      countLabel.textContent = `${list.length} Hadis Terindeks`;
+    }
+  }
 }
 
 function intOrZero(val) {
