@@ -40,6 +40,10 @@
       --accent-blue: #0066cc;
       --accent-blue-light: #f0f7ff;
       
+      /* Dynamic Backgrounds */
+      --header-bg: rgba(255, 255, 255, 0.72);
+      --card-detail-bg: #fafafb;
+      
       /* Border Radii */
       --radius-sm: 8px;
       --radius-md: 12px;
@@ -54,6 +58,31 @@
       /* Fonts */
       --font-latin: 'Inter', -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
       --font-arabic: 'Scheherazade New', serif;
+    }
+
+    body.dark-theme {
+      --apple-bg: #121214;
+      --apple-white: #1d1d1f;
+      --apple-dark: #f5f5f7;
+      --apple-grey: #98989d;
+      --apple-light-grey: #2c2c2e;
+      --apple-border: rgba(255, 255, 255, 0.1);
+      
+      /* Accents (Adjusted for Dark Mode Contrast) */
+      --accent-gold: #e5b842;
+      --accent-gold-light: #2c2516;
+      --accent-green: #48a06a;
+      --accent-green-light: #162a1c;
+      --accent-blue: #4da3ff;
+      --accent-blue-light: #12253a;
+      
+      --header-bg: rgba(29, 29, 31, 0.72);
+      --card-detail-bg: #151517;
+      
+      /* Shadows (Softer for dark surfaces) */
+      --shadow-sm: 0 2px 8px rgba(0, 0, 0, 0.2);
+      --shadow-md: 0 8px 30px rgba(0, 0, 0, 0.4);
+      --shadow-lg: 0 12px 40px rgba(0, 0, 0, 0.5);
     }
 
     body { 
@@ -97,7 +126,7 @@
        HEADER (Glassmorphism & Sticky Nav)
        ========================================================================== */
     .header {
-      background: rgba(255, 255, 255, 0.72);
+      background: var(--header-bg);
       backdrop-filter: saturate(180%) blur(20px);
       -webkit-backdrop-filter: saturate(180%) blur(20px);
       border-bottom: 1px solid var(--apple-border);
@@ -553,7 +582,7 @@
       border-top: 1px solid var(--apple-border); 
       padding: 2rem; 
       display: none; 
-      background: #fafafb;
+      background: var(--card-detail-bg);
     }
     .card-detail.open { 
       display: block; 
@@ -676,6 +705,14 @@
       position: relative;
       transition: all 0.3s cubic-bezier(0.25, 1, 0.5, 1);
     }
+    
+    /* Credibility Border Indicators for Rawi Nodes */
+    .rawi-node.rc-mashum-border { border-left: 4px solid #f0a500 !important; }
+    .rawi-node.rc-sahabat-border { border-left: 4px solid var(--accent-gold) !important; }
+    .rawi-node.rc-tsiqah-border { border-left: 4px solid var(--accent-green) !important; }
+    .rawi-node.rc-shaduq-border { border-left: 4px solid var(--accent-blue) !important; }
+    .rawi-node.rc-dhaif-border { border-left: 4px solid #dc3545 !important; }
+    .rawi-node.rc-imam-border { border-left: 4px solid #7048e8 !important; }
     
     .rawi-node:hover {
       transform: translateY(-3px);
@@ -1458,6 +1495,75 @@
       color: var(--apple-grey);
     }
 
+    /* Theme Toggle Button Styles */
+    .theme-toggle-btn {
+      background: none;
+      border: none;
+      color: var(--apple-grey);
+      cursor: pointer;
+      width: 38px;
+      height: 38px;
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      transition: all 0.25s cubic-bezier(0.25, 1, 0.5, 1);
+    }
+    .theme-toggle-btn:hover {
+      background: rgba(0, 0, 0, 0.05);
+      color: var(--apple-dark);
+    }
+    body.dark-theme .theme-toggle-btn:hover {
+      background: rgba(255, 255, 255, 0.05);
+      color: var(--apple-dark);
+    }
+    .sun-icon { stroke: var(--apple-dark); }
+    .moon-icon { stroke: var(--apple-grey); }
+    
+    body.dark-theme .sun-icon { display: block; }
+    body.dark-theme .moon-icon { display: none; }
+    body:not(.dark-theme) .sun-icon { display: none; }
+    body:not(.dark-theme) .moon-icon { display: block; }
+
+    /* Dark Mode Badge Overrides */
+    body.dark-theme .b-sahih { background: #162f1c !important; color: #51c472 !important; border-color: rgba(81, 196, 114, 0.2) !important; }
+    body.dark-theme .b-hasan { background: #2f2816 !important; color: #ecc448 !important; border-color: rgba(236, 196, 72, 0.2) !important; }
+    body.dark-theme .b-dhaif { background: #3c1e1e !important; color: #ff6b6b !important; border-color: rgba(255, 107, 107, 0.2) !important; }
+    body.dark-theme .b-maudu { background: #242426 !important; color: #a1a1a6 !important; border-color: rgba(161, 161, 166, 0.2) !important; }
+    body.dark-theme .api-notice { background: #2c2516 !important; color: #e5b842 !important; border-color: rgba(229, 184, 66, 0.2) !important; }
+
+    /* Dark Mode Virtual Keyboard Overrides */
+    body.dark-theme .arabic-keyboard-panel {
+      background: rgba(29, 29, 31, 0.88);
+      border-color: rgba(255, 255, 255, 0.1);
+    }
+    body.dark-theme .kb-key {
+      background: #2c2c2e;
+      border-color: rgba(255, 255, 255, 0.05);
+      color: #ffffff;
+    }
+    body.dark-theme .kb-key:hover {
+      background: #3a3a3c;
+    }
+    body.dark-theme .kb-key:active {
+      background: #48484a;
+    }
+    body.dark-theme .kb-key-space {
+      background: #2c2c2e;
+    }
+    body.dark-theme .kb-key-backspace {
+      background: #4a1d1d;
+      color: #ff6b6b;
+    }
+    body.dark-theme .kb-key-clear {
+      background: #3a3a3c;
+      color: #aeaeb2;
+    }
+    body.dark-theme .kb-key-close {
+      background: #ffffff;
+      color: #121214;
+    }
+
     .mobile-bottom-nav {
       display: none;
     }
@@ -1544,6 +1650,11 @@
       .header .nav {
         display: none !important;
       }
+      .theme-toggle-btn {
+        position: absolute !important;
+        right: 12px !important;
+        top: 9px !important;
+      }
       .mobile-bottom-nav {
         display: flex;
         position: fixed;
@@ -1599,7 +1710,10 @@
         font-size: 28px;
       }
       .hero-arabic {
-        font-size: 24px;
+        font-size: 21px !important;
+        line-height: 1.5 !important;
+        margin-bottom: 1rem !important;
+        direction: rtl !important;
       }
       .hero p {
         font-size: 14.5px;
@@ -1885,12 +1999,32 @@
       <div class="logo-tagline">Dorar · HadeethEnc · Shamela</div>
     </div>
   </a>
-  <nav class="nav" id="main-nav">
-    <a href="#" class="active" onclick="showPage('beranda'); return false;">Beranda</a>
-    <a href="#" onclick="showPage('cari'); return false;">Pencarian</a>
-    <a href="#" onclick="showPage('favorit'); return false;">Daftar Kajian</a>
-    <a href="#" onclick="showPage('tentang'); return false;">Tentang Kami</a>
-  </nav>
+  <div style="display: flex; align-items: center; gap: 16px;">
+    <nav class="nav" id="main-nav">
+      <a href="#" class="active" onclick="showPage('beranda'); return false;">Beranda</a>
+      <a href="#" onclick="showPage('cari'); return false;">Pencarian</a>
+      <a href="#" onclick="showPage('favorit'); return false;">Daftar Kajian</a>
+      <a href="#" onclick="showPage('tentang'); return false;">Tentang Kami</a>
+    </nav>
+    <button class="theme-toggle-btn" onclick="toggleTheme()" aria-label="Ubah Tema" title="Ubah Tema">
+      <!-- Sun Icon (visible in dark mode) -->
+      <svg class="sun-icon" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24">
+        <circle cx="12" cy="12" r="5"></circle>
+        <line x1="12" y1="1" x2="12" y2="3"></line>
+        <line x1="12" y1="21" x2="12" y2="23"></line>
+        <line x1="4.22" y1="4.22" x2="5.64" y2="5.64"></line>
+        <line x1="18.36" y1="18.36" x2="19.78" y2="19.78"></line>
+        <line x1="1" y1="12" x2="3" y2="12"></line>
+        <line x1="21" y1="12" x2="23" y2="12"></line>
+        <line x1="4.22" y1="19.78" x2="5.64" y2="18.36"></line>
+        <line x1="18.36" y1="5.64" x2="19.78" y2="4.22"></line>
+      </svg>
+      <!-- Moon Icon (visible in light mode) -->
+      <svg class="moon-icon" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24">
+        <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path>
+      </svg>
+    </button>
+  </div>
 </header>
 
 <!-- ===== PAGE: BERANDA ===== -->
@@ -2132,10 +2266,9 @@
 </div>
 
 <footer class="footer">
-  <div style="max-width: 900px; margin: 0 auto; display: flex; flex-direction: column; gap: 12px; align-items: center;">
+  <div style="max-width: 900px; margin: 0 auto; display: flex; flex-direction: column; gap: 8px; align-items: center;">
     <div><strong>Saung Hadis</strong> — Sistem Verifikasi & Pohon Transmisi Digital</div>
-    <div>Sistem menggunakan data terkelola lokal untuk demo interaktif. Desain tipografi disetel presisi untuk perangkat retina dan layar mobile.</div>
-    <div style="margin-top: 10px; color: var(--apple-grey); font-size: 11px;">
+    <div style="margin-top: 4px; color: var(--apple-grey); font-size: 11px;">
       &copy; 2026 Saung Hadis. Created by <strong>hamdipyxis</strong>.
     </div>
   </div>
@@ -2743,7 +2876,7 @@ function buildCard(h, q = "") {
 
     // Add rawi node with dynamic CAMeL Lab placeholders
     sanadTreeHtml += `
-      <div class="rawi-node">
+      <div class="rawi-node ${getCredNodeClass(r.status)}-border">
         <div class="rawi-details">
           <div class="rawi-title-id"><span class="translit-placeholder" data-arabic="${r.name_ar}" data-fallback="${r.name_translit}">${r.name_translit}</span></div>
           <div class="rawi-role">${r.role}</div>
@@ -3416,9 +3549,25 @@ Diunduh dari Saung Hadis. Created by hamdipyxis.
 }
 
 // ==========================================================================
+// THEME SWITCHER (Dark Mode Toggle & System Preference Sync)
+// ==========================================================================
+function toggleTheme() {
+  const isDark = document.body.classList.toggle('dark-theme');
+  localStorage.setItem('saung_hadis_theme', isDark ? 'dark' : 'light');
+}
+
+function initTheme() {
+  const savedTheme = localStorage.getItem('saung_hadis_theme');
+  if (savedTheme === 'dark' || (!savedTheme && window.matchMedia('(prefers-color-scheme: dark)').matches)) {
+    document.body.classList.add('dark-theme');
+  }
+}
+
+// ==========================================================================
 // INPUT CONTROLLERS & KEYBOARD EVENTS
 // ==========================================================================
 document.addEventListener('DOMContentLoaded', () => {
+  initTheme();
   ['q-home', 'q-search'].forEach(id => {
     const el = document.getElementById(id);
     if (el) {
