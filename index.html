@@ -2212,10 +2212,10 @@
     </div>
     
     <div class="stats-row">
-      <div class="stat"><div class="stat-num">10K+</div><div class="stat-label">Hadis Terindeks</div></div>
-      <div class="stat"><div class="stat-num">40+</div><div class="stat-label">Kitab Rujukan</div></div>
+      <div class="stat"><div class="stat-num" id="stat-hadis-count">10K+</div><div class="stat-label">Hadis Terindeks</div></div>
+      <div class="stat"><div class="stat-num" id="stat-kitab-count">40+</div><div class="stat-label">Kitab Rujukan</div></div>
       <div class="stat"><div class="stat-num">3</div><div class="stat-label">API Terintegrasi</div></div>
-      <div class="stat"><div class="stat-num">1K+</div><div class="stat-label">Penilaian Ulama</div></div>
+      <div class="stat"><div class="stat-num" id="stat-ulama-count">1K+</div><div class="stat-label">Penilaian Ulama</div></div>
     </div>
   </div>
 
@@ -2441,7 +2441,7 @@
 // ==========================================================================
 // ENRICHED HADIS DATABASE (with academic ALA-LC transliterations)
 // ==========================================================================
-const HADIS_DB = [
+const FALLBACK_HADIS_DB = [
   {
     id: 1,
     arabic: "إِنَّمَا الأَعْمَالُ بِالنِّيَّاتِ، وَإِنَّمَا لِكُلِّ امْرِئٍ مَا نَوَى، فَمَنْ كَانَتْ هِجْرَتُهُ إِلَى اللَّهِ وَرَسُولِهِ فَهِجْرَتُهُ إِلَى اللَّهِ وَرَسُولِهِ",
@@ -2580,6 +2580,8 @@ const HADIS_DB = [
     ]
   }
 ];
+
+let HADIS_DB = [...FALLBACK_HADIS_DB];
 
 // ==========================================================================
 // POJOK ILMU DATABASE (Verified Hadith trivia facts)
@@ -3828,6 +3830,73 @@ function initTheme() {
 }
 
 // ==========================================================================
+// DYNAMIC DATABASE LOADING HANDLERS
+// ==========================================================================
+let isDatabaseLoaded = false;
+
+async function loadHadisDatabase() {
+  try {
+    const response = await fetch('hadis_db.json');
+    if (response.ok) {
+      const data = await response.json();
+      if (Array.isArray(data) && data.length > 0) {
+        HADIS_DB = data;
+        isDatabaseLoaded = true;
+        console.log("Database hadis berhasil dimuat dari hadis_db.json. Jumlah:", HADIS_DB.length);
+      }
+    } else {
+      console.warn("Gagal memuat hadis_db.json (CORS atau file tidak ditemukan). Menggunakan data fallback.");
+    }
+  } catch (error) {
+    console.error("Error memuat database hadis:", error);
+  }
+  
+  // Update UI components that rely on the loaded database
+  updateHomeStats();
+  
+  // Re-render Jelajah if the page is currently active
+  if (activePage === 'jelajah') {
+    renderJelajah();
+  }
+}
+
+function updateHomeStats() {
+  if (!isDatabaseLoaded) {
+    return; // Keep default premium design stats (10K+, etc.) in fallback/demo mode
+  }
+  const hadisCountEl = document.getElementById('stat-hadis-count');
+  const kitabCountEl = document.getElementById('stat-kitab-count');
+  const ulamaCountEl = document.getElementById('stat-ulama-count');
+  
+  if (hadisCountEl) {
+    hadisCountEl.textContent = HADIS_DB.length > 0 ? HADIS_DB.length.toLocaleString('id-ID') : "0";
+  }
+  
+  // Calculate unique books and total ulama verdicts
+  const uniqueBooks = new Set();
+  let totalUlamaVerdicts = 0;
+  
+  HADIS_DB.forEach(h => {
+    if (h.mukhrij && Array.isArray(h.mukhrij)) {
+      h.mukhrij.forEach(m => {
+        const bookName = m.n_translit || m.n || "Lainnya";
+        uniqueBooks.add(bookName);
+      });
+    }
+    if (h.ulama && Array.isArray(h.ulama)) {
+      totalUlamaVerdicts += h.ulama.length;
+    }
+  });
+  
+  if (kitabCountEl) {
+    kitabCountEl.textContent = uniqueBooks.size > 0 ? uniqueBooks.size.toLocaleString('id-ID') : "0";
+  }
+  if (ulamaCountEl) {
+    ulamaCountEl.textContent = totalUlamaVerdicts > 0 ? totalUlamaVerdicts.toLocaleString('id-ID') : "0";
+  }
+}
+
+// ==========================================================================
 // INPUT CONTROLLERS & KEYBOARD EVENTS
 // ==========================================================================
 document.addEventListener('DOMContentLoaded', () => {
@@ -3859,7 +3928,11 @@ document.addEventListener('DOMContentLoaded', () => {
   // Initialize Trivia System
   shuffleTrivia();
   startTriviaRotation();
+  
+  // Load local hadis database
+  loadHadisDatabase();
 });
+
 </script>
 
 <!-- Mobile Bottom Navigation -->
