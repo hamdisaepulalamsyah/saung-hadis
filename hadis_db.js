@@ -1,0 +1,1562 @@
+const DYNAMIC_HADIS_DB = [
+  {
+    "arabic": "حَدَّثَنَا الْحُمَيْدِيُّ عَبْدُ اللَّهِ بْنُ الزُّبَيْرِ قَالَ حَدَّثَنَا سُفْيَانُ قَالَ حَدَّثَنَا يَحْيَى بْنُ سَعِيدٍ الْأَنْصَارِيُّ قَالَ أَخْبَرَنِي مُحَمَّدُ بْنُ إِبْرَاهِيمَ التَّيْمِيُّ أَنَّهُ سَمِعَ عَلْقَمَةَ بْنَ وَقَّاصٍ اللَّيْثِيَّ يَقُولُ سَمِعْتُ عُمَرَ بْنَ الْخَطَّابِ رَضِيَ اللَّهُ عَنْهُ عَلَى الْمِنْبَرِقَالَ سَمِعْتُ رَسُولَ اللَّهِ صَلَّى اللَّهُ عَلَيْهِ وَسَلَّمَ يَقُولُ إِنَّمَا الْأَعْمَالُ بِالنِّيَّاتِ وَإِنَّمَا لِكُلِّ امْرِئٍ مَا نَوَى فَمَنْ كَانَتْ هِجْرَتُهُ إِلَى دُنْيَا يُصِيبُهَا أَوْ إِلَى امْرَأَةٍ يَنْكِحُهَا فَهِجْرَتُهُ إِلَى مَا هَاجَرَ إِلَيْهِ",
+    "terjemah": "Telah menceritakan kepada kami [Al Humaidi Abdullah bin Az Zubair] dia berkata, Telah menceritakan kepada kami [Sufyan] yang berkata, bahwa Telah menceritakan kepada kami [Yahya bin Sa'id Al Anshari] berkata, telah mengabarkan kepada kami [Muhammad bin Ibrahim At Taimi], bahwa dia pernah mendengar [Alqamah bin Waqash Al Laitsi] berkata; saya pernah mendengar [Umar bin Al Khaththab] diatas mimbar berkata; saya mendengar Rasulullah shallallahu 'alaihi wa sallam bersabda: \"Semua perbuatan tergantung niatnya, dan (balasan) bagi tiap-tiap orang (tergantung) apa yang diniatkan; Barangsiapa niat hijrahnya karena dunia yang ingin digapainya atau karena seorang perempuan yang ingin dinikahinya, maka hijrahnya adalah kepada apa dia diniatkan\"",
+    "status": "sahih",
+    "rawi_awal": "Umar bin Al-Khattab رضي الله عنه",
+    "sources": [
+      "Bukhari No. 1"
+    ],
+    "sanad": [
+      {
+        "name_ar": "الرسول محمد ﷺ",
+        "name_translit": "al-Rasūl Muḥammad ﷺ",
+        "role": "Muballigh Al-Wahyu",
+        "status": "ma'shum"
+      },
+      {
+        "name_ar": "عمر بن الخطاب رضي الله عنه",
+        "name_translit": "Umar ibn al-Khaṭṭāb raḍiya Allāhu ʿanhu",
+        "role": "Sahabat",
+        "status": "sahabat"
+      },
+      {
+        "name_ar": "علقمة بن وقاص الليثي",
+        "name_translit": "ʿAlqamah ibn Waqqāṣ al-Laythī",
+        "role": "Tabi'in",
+        "status": "tsiqah"
+      },
+      {
+        "name_ar": "محمد بن إبراهيم التيمي",
+        "name_translit": "Muḥammad ibn Ibrāhīm al-Taymī",
+        "role": "Tabi'in",
+        "status": "tsiqah"
+      },
+      {
+        "name_ar": "يحيى بن سعيد الأنصاري",
+        "name_translit": "Yaḥyā ibn Saʿīd al-Anṣārī",
+        "role": "Tabi'in",
+        "status": "tsiqah"
+      },
+      {
+        "name_ar": "سفيان بن عيينة",
+        "name_translit": "Sufyān ibn ʿUyaynah",
+        "role": "Tabi'ut Tabi'in",
+        "status": "tsiqah"
+      },
+      {
+        "name_ar": "عبد الله بن الزبير الحميدي",
+        "name_translit": "ʿAbd Allāh ibn al-Zubayr al-Ḥumaydī",
+        "role": "Tabi'ut Tabi'in",
+        "status": "tsiqah"
+      },
+      {
+        "name_ar": "محمد بن إسماعيل البخاري",
+        "name_translit": "Muḥammad ibn Ismāʿīl al-Bukhārī",
+        "role": "Mukharrij",
+        "status": "imam"
+      }
+    ],
+    "hukum_detail": "Hadis ini merupakan hadis pertama dalam Sahih al-Bukhari dan salah satu hadis paling fundamental dalam Islam, dikenal luas sebagai 'Hadis al-Niyat' atau 'Hadis Niat'. Para ulama hadis dan fikih secara bulat sepakat atas kesahihan dan urgensinya. Imam Asy-Syafi'i menyatakan bahwa hadis ini mencakup sepertiga ilmu. Imam Ahmad bin Hanbal berpendapat bahwa dasar Islam ada pada tiga hadis, salah satunya adalah hadis ini. Kesepakatan ulama (ijma') menyatakan hadis ini sahih dan mutawatir maknawi, yaitu maknanya telah diriwayatkan oleh banyak jalur sehingga tidak mungkin bersepakat untuk berbohong. Hadis ini juga merupakan salah satu dari empat puluh hadis Nawawi yang populer.",
+    "ulama": [
+      {
+        "n": "Konsensus Ulama",
+        "v": "Kesepakatan ijma' atas kesahihan",
+        "s": "sahih"
+      },
+      {
+        "n": "Muhammad Nashiruddin al-Albani",
+        "v": "Dinilai sahih dalam berbagai karyanya seperti Sahih al-Bukhari (no. 1), Sahih Sunan at-Tirmidzi (no. 1647), Sahih Sunan Abi Dawud (no. 2201), dan Irwa' al-Ghalil (no. 18).",
+        "s": "sahih"
+      }
+    ],
+    "mukhrij": [
+      {
+        "n_ar": "صحيح البخاري",
+        "n_translit": "Ṣaḥīḥ al-Bukhārī",
+        "b_ar": "كتاب بدء الوحي - باب كيف كان بدء الوحي إلى رسول الله صلى الله عليه وسلم",
+        "b_translit": "Kitāb Badʾ al-Waḥy - Bāb Kayfa Kāna Badʾ al-Waḥy ilā Rasūl Allāh ṣallā Allāhu ʿalayhi wa-sallam",
+        "b": "Kitab Permulaan Wahyu - Bab Bagaimana Permulaan Wahyu Kepada Rasulullah ﷺ",
+        "no": "1",
+        "url": "https://dorar.net/h/6d9c6c5847e3d8f28d88e0018f91ce42"
+      }
+    ],
+    "id": 1
+  },
+  {
+    "arabic": "حَدَّثَنَا عَبْدُ اللَّهِ بْنُ يُوسُفَ قَالَ أَخْبَرَنَا مَالِكٌ عَنْ هِشَامِ بْنِ عُرْوَةَ عَنْ أَبِيهِ عَنْ عَائِشَةَ أُمِّ الْمُؤْمِنِينَ رَضِيَ اللَّهُ عَنْهَا أَنَّ الْحَارِثَ بْنَ هِشَامٍ رَضِيَ اللَّهُ عَنْهُ سَأَلَ رَسُولَ اللَّهِ صَلَّى اللَّهُ عَلَيْهِ وَسَلَّمَ فَقَالَ يَا رَسُولَ اللَّهِ كَيْفَ يَأْتِيكَ الْوَحْيُ فَقَالَ رَسُولُ اللَّهِ صَلَّى اللَّهُ عَلَيْهِ وَسَلَّمَ أَحْيَانًا يَأْتِينِي مِثْلَ صَلْصَلَةِ الْجَرَسِ وَهُوَ أَشَدُّهُ عَلَيَّ فَيُفْصَمُ عَنِّي وَقَدْ وَعَيْتُ عَنْهُ مَا قَالَ وَأَحْيَانًا يَتَمَثَّلُ لِي الْمَلَكُ رَجُلًا فَيُكَلِّمُنِي فَأَعِي مَا يَقُولُ قَالَتْ عَائِشَةُ رَضِيَ اللَّهُ عَنْهَا وَلَقَدْ رَأَيْتُهُ يَنْزِلُ عَلَيْهِ الْوَحْيُ فِي الْيَوْمِ الشَّدِيدِ الْبَرْدِ فَيَفْصِمُ عَنْهُ وَإِنَّ جَبِينَهُ لَيَتَفَصَّدُ عَرَقًا",
+    "terjemah": "Telah menceritakan kepada kami [Abdullah bin Yusuf] berkata, telah mengabarkan kepada kami [Malik] dari [Hisyam bin 'Urwah] dari [bapaknya] dari [Aisyah] Ibu Kaum Mu'minin, bahwa Al Harits bin Hisyam bertanya kepada Rasulullah shallallahu 'alaihi wasallam: \"Wahai Rasulullah, bagaimana caranya wahyu turun kepada engkau?\" Maka Rasulullah shallallahu 'alaihi wasallam menjawab: \"Terkadang datang kepadaku seperti suara gemerincing lonceng dan cara ini yang paling berat buatku, lalu terhenti sehingga aku dapat mengerti apa yang disampaikan. Dan terkadang datang Malaikat menyerupai seorang laki-laki lalu berbicara kepadaku maka aku ikuti apa yang diucapkannya\". Aisyah berkata: \"Sungguh aku pernah melihat turunnya wahyu kepada Beliau shallallahu 'alaihi wasallam pada suatu hari yang sangat dingin lalu terhenti, dan aku lihat dahi Beliau mengucurkan keringat.\"",
+    "status": "sahih",
+    "rawi_awal": "Aisyah binti Abi Bakar Ash-Shiddiq رضي الله عنها",
+    "sources": [
+      "Bukhari No. 2"
+    ],
+    "sanad": [
+      {
+        "name_ar": "الرسول محمد ﷺ",
+        "name_translit": "al-Rasūl Muḥammad ﷺ",
+        "role": "Muballigh Al-Wahyu",
+        "status": "ma'shum"
+      },
+      {
+        "name_ar": "عائشة بنت أبي بكر الصديق رضي الله عنها",
+        "name_translit": "ʿĀʾisha bint Abī Bakr al-Ṣiddīq raḍiya Allāhu ʿanhā",
+        "role": "Sahabiyyah, Umm al-Mu'minin",
+        "status": "sahabat"
+      },
+      {
+        "name_ar": "عروة بن الزبير بن العوام",
+        "name_translit": "ʿUrwah ibn az-Zubayr ibn al-ʿAwwām",
+        "role": "Tabi'i, Faqih al-Madinah",
+        "status": "tsiqah"
+      },
+      {
+        "name_ar": "هشام بن عروة بن الزبير",
+        "name_translit": "Hishām ibn ʿUrwah ibn az-Zubayr",
+        "role": "Tabi'i",
+        "status": "tsiqah"
+      },
+      {
+        "name_ar": "مالك بن أنس",
+        "name_translit": "Mālik ibn Anas",
+        "role": "Imam Madzhab, Tabi'i Tabi'in, Muhaddits",
+        "status": "imam"
+      },
+      {
+        "name_ar": "عبد الله بن يوسف التنيسي",
+        "name_translit": "ʿAbd Allāh ibn Yūsuf al-Tinnīsī",
+        "role": "Shaykh al-Bukhari, Tabi'i Tabi'in",
+        "status": "tsiqah"
+      },
+      {
+        "name_ar": "الإمام محمد بن إسماعيل البخاري",
+        "name_translit": "al-Imām Muḥammad ibn Ismāʿīl al-Bukhārī",
+        "role": "Mukhrij, Muhaddits",
+        "status": "imam"
+      }
+    ],
+    "hukum_detail": "Hadis ini diriwayatkan oleh Imam Al-Bukhari dalam kitab Shahihnya, yang merupakan kitab hadis paling sahih setelah Al-Qur'an menurut konsensus mayoritas ulama Ahlussunnah wal Jama'ah. Seluruh perawi dalam sanad ini adalah tsiqah (terpercaya) dan adil, memenuhi kriteria kesahihan hadis yang sangat ketat. Oleh karena itu, status hadis ini adalah sahih mutlak dan tidak ada keraguan mengenai keaslian dan ketersambungan sanadnya.",
+    "ulama": [
+      {
+        "n": "Ahlussunnah wal Jama'ah",
+        "v": "Sahih Muttafaq Alaih",
+        "s": "sahih"
+      }
+    ],
+    "mukhrij": [
+      {
+        "n_ar": "صحيح البخاري",
+        "n_translit": "Ṣaḥīḥ al-Bukhārī",
+        "b_ar": "كتاب بدء الوحي",
+        "b_translit": "Kitāb Badʾ al-Waḥy",
+        "b": "Kitab Permulaan Wahyu",
+        "no": "2",
+        "url": "https://dorar.net/hadith/k/4156"
+      }
+    ],
+    "id": 2
+  },
+  {
+    "arabic": "حَدَّثَنَا يَحْيَى بْنُ بُكَيْرٍ قَالَ حَدَّثَنَا اللَّيْثُ عَنْ عُقَيْلٍ عَنْ ابْنِ شِهَابٍ عَنْ عُرْوَةَ بْنِ الزُّبَيْرِ عَنْ عَائِشَةَ أُمِّ الْمُؤْمِنِينَ أَنَّهَا قَالَتْأَوَّلُ مَا بُدِئَ بِهِ رَسُولُ اللَّهِ صَلَّى اللَّهُ عَلَيْهِ وَسَلَّمَ مِنْ الْوَحْيِ الرُّؤْيَا الصَّالِحَةُ فِي النَّوْمِ فَكَانَ لَا يَرَى رُؤْيَا إِلَّا جَاءَتْ مِثْلَ فَلَقِ الصُّبْحِ ثُمَّ حُبِّبَ إِلَيْهِ الْخَلَاءُ وَكَانَ يَخْلُو بِغَارِ حِرَاءٍ فَيَتَحَنَّثُ فِيهِ وَهُوَ التَّعَبُّدُ اللَّيَالِيَ ذَوَاتِ الْعَدَدِ قَبْلَ أَنْ يَنْزِعَ إِلَى أَهْلِهِ وَيَتَزَوَّدُ لِذَلِكَ ثُمَّ يَرْجِعُ إِلَى خَدِيجَةَ فَيَتَزَوَّدُ لِمِثْلِهَا حَتَّى جَاءَهُ الْحَقُّ وَهُوَ فِي غَارِ حِرَاءٍ فَجَاءَهُ الْمَلَكُ فَقَالَ اقْرَأْ قَالَ مَا أَنَا بِقَارِئٍ قَالَ فَأَخَذَنِي فَغَطَّنِي حَتَّى بَلَغَ مِنِّي الْجَهْدَ ثُمَّ أَرْسَلَنِي فَقَالَ اقْرَأْ قُلْتُ مَا أَنَا بِقَارِئٍ فَأَخَذَنِي فَغَطَّنِي الثَّانِيَةَ حَتَّى بَلَغَ مِنِّي الْجَهْدَ ثُمَّ أَرْسَلَنِي فَقَالَ اقْرَأْ فَقُلْتُ مَا أَنَا بِقَارِئٍ فَأَخَذَنِي فَغَطَّنِي الثَّالِثَةَ ثُمَّ أَرْسَلَنِي فَقَالَ{ اقْرَأْ بِاسْمِ رَبِّكَ الَّذِي خَلَقَ خَلَقَ الْإِنْسَانَ مِنْ عَلَقٍ اقْرَأْ وَرَبُّكَ الْأَكْرَمُ }فَرَجَعَ بِهَا رَسُولُ اللَّهِ صَلَّى اللَّهُ عَلَيْهِ وَسَلَّمَ يَرْجُفُ فُؤَادُهُ فَدَخَلَ عَلَى خَدِيجَةَ بِنْتِ خُوَيْلِدٍ رَضِيَ اللَّهُ عَنْهَا فَقَالَ زَمِّلُونِي زَمِّلُونِي فَزَمَّلُوهُ حَتَّى ذَهَبَ عَنْهُ الرَّوْعُ فَقَالَ لِخَدِيجَةَ وَأَخْبَرَهَا الْخَبَرَ لَقَدْ خَشِيتُ عَلَى نَفْسِي فَقَالَتْ خَدِيجَةُ كَلَّا وَاللَّهِ مَا يُخْزِيكَ اللَّهُ أَبَدًا إِنَّكَ لَتَصِلُ الرَّحِمَ وَتَحْمِلُ الْكَلَّ وَتَكْسِبُ الْمَعْدُومَ وَتَقْرِي الضَّيْفَ وَتُعِينُ عَلَى نَوَائِبِ الْحَقِّ فَانْطَلَقَتْ بِهِ خَدِيجَةُ حَتَّى أَتَتْ بِهِ وَرَقَةَ بْنَ نَوْفَلِ بْنِ أَسَدِ بْنِ عَبْدِ الْعُزَّى ابْنَ عَمِّ خَدِيجَةَ وَكَانَ امْرَأً قَدْ تَنَصَّرَ فِي الْجَاهِلِيَّةِ وَكَانَ يَكْتُبُ الْكِتَابَ الْعِبْرَانِيَّ فَيَكْتُبُ مِنْ الْإِنْجِيلِ بِالْعِبْرَانِيَّةِ مَا شَاءَ اللَّهُ أَنْ يَكْتُبَ وَكَانَ شَيْخًا كَبِيرًا قَدْ عَمِيَ فَقَالَتْ لَهُ خَدِيجَةُ يَا ابْنَ عَمِّ اسْمَعْ مِنْ ابْنِ أَخِيكَ فَقَالَ لَهُ وَرَقَةُ يَا ابْنَ أَخِي مَاذَا تَرَى فَأَخْبَرَهُ رَسُولُ اللَّهِ صَلَّى اللَّهُ عَلَيْهِ وَسَلَّمَ خَبَرَ مَا رَأَى فَقَالَ لَهُ وَرَقَةُ هَذَا النَّامُوسُ الَّذِي نَزَّلَ اللَّهُ عَلَى مُوسَى يَا لَيْتَنِي فِيهَا جَذَعًا لَيْتَنِي أَكُونُ حَيًّا إِذْ يُخْرِجُكَ قَوْمُكَ فَقَالَ رَسُولُ اللَّهِ صَلَّى اللَّهُ عَلَيْهِ وَسَلَّمَ أَوَمُخْرِجِيَّ هُمْ قَالَ نَعَمْ لَمْ يَأْتِ رَجُلٌ قَطُّ بِمِثْلِ مَا جِئْتَ بِهِ إِلَّا عُودِيَ وَإِنْ يُدْرِكْنِي يَوْمُكَ أَنْصُرْكَ نَصْرًا مُؤَزَّرًا ثُمَّ لَمْ يَنْشَبْ وَرَقَةُ أَنْ تُوُفِّيَ وَفَتَرَ الْوَحْيُقَالَ ابْنُ شِهَابٍ وَأَخْبَرَنِي أَبُو سَلَمَةَ بْنُ عَبْدِ الرَّحْمَنِ أَنَّ جَابِرَ بْنَ عَبْدِ اللَّهِ الْأَنْصَارِيَّ قَالَ وَهُوَ يُحَدِّثُ عَنْ فَتْرَةِ الْوَحْيِ فَقَالَ فِي حَدِيثِهِ بَيْنَا أَنَا أَمْشِي إِذْ سَمِعْتُ صَوْتًا مِنْ السَّمَاءِ فَرَفَعْتُ بَصَرِي فَإِذَا الْمَلَكُ الَّذِي جَاءَنِي بِحِرَاءٍ جَالِسٌ عَلَى كُرْسِيٍّ بَيْنَ السَّمَاءِ وَالْأَرْضِ فَرُعِبْتُ مِنْهُ فَرَجَعْتُ فَقُلْتُ زَمِّلُونِي زَمِّلُونِي فَأَنْزَلَ اللَّهُ تَعَالَى{ يَا أَيُّهَا الْمُدَّثِّرُ قُمْ فَأَنْذِرْ إِلَى قَوْلِهِ وَالرُّجْزَ فَاهْجُرْ }فَحَمِيَ الْوَحْيُ وَتَتَابَعَ تَابَعَهُ عَبْدُ اللَّهِ بْنُ يُوسُفَ وَأَبُو صَالِحٍ وَتَابَعَهُ هِلَالُ بْنُ رَدَّادٍ عَنْ الزُّهْرِيِّ وَقَالَ يُونُسُ وَمَعْمَرٌ بَوَادِرُهُ",
+    "terjemah": "Telah menceritakan kepada kami [Yahya bin Bukair] berkata, Telah menceritakan kepada kami dari [Al Laits] dari ['Uqail] dari [Ibnu Syihab] dari ['Urwah bin Az Zubair] dari [Aisyah] -Ibu Kaum Mu'minin-, bahwasanya dia berkata: \"Permulaaan wahyu yang datang kepada Rasulullah shallallahu 'alaihi wasallam adalah dengan mimpi yang benar dalam tidur. Dan tidaklah Beliau bermimpi kecuali datang seperti cahaya subuh. Kemudian Beliau dianugerahi kecintaan untuk menyendiri, lalu Beliau memilih gua Hiro dan bertahannuts yaitu 'ibadah di malam hari dalam beberapa waktu lamanya sebelum kemudian kembali kepada keluarganya guna mempersiapkan bekal untuk bertahannuts kembali. Kemudian Beliau menemui Khadijah mempersiapkan bekal. Sampai akhirnya datang Al Haq saat Beliau di gua Hiro, Malaikat datang seraya berkata: \"Bacalah?\" Beliau menjawab: \"Aku tidak bisa baca\". Nabi shallallahu 'alaihi wasallam menjelaskan: Maka Malaikat itu memegangku dan memelukku sangat kuat kemudian melepaskanku dan berkata lagi: \"Bacalah!\" Beliau menjawab: \"Aku tidak bisa baca\". Maka Malaikat itu memegangku dan memelukku sangat kuat kemudian melepaskanku dan berkata lagi: \"Bacalah!\". Beliau menjawab: \"Aku tidak bisa baca\". Malaikat itu memegangku kembali dan memelukku untuk ketiga kalinya dengan sangat kuat lalu melepaskanku, dan berkata lagi: (Bacalah dengan (menyebut) nama Tuhanmu yang Menciptakan, Dia Telah menciptakan manusia dari segumpal darah. Bacalah, dan Tuhanmulah yang Maha Pemurah).\" Nabi shallallahu 'alaihi wasallam kembali kepada keluarganya dengan membawa kalimat wahyu tadi dalam keadaan gelisah. Beliau menemui Khadijah binti Khawailidh seraya berkata: \"Selimuti aku, selimuti aku!\". Beliau pun diselimuti hingga hilang ketakutannya. Lalu Beliau menceritakan peristiwa yang terjadi kepada Khadijah: \"Aku mengkhawatirkan diriku\". Maka Khadijah berkata: \"Demi Allah, Allah tidak akan mencelakakanmu selamanya, karena engkau adalah orang yang menyambung silaturrahim.\" Khadijah kemudian mengajak Beliau untuk bertemu dengan Waroqoh bin Naufal bin Asad bin Abdul 'Uzza, putra paman Khadijah, yang beragama Nasrani di masa Jahiliyyah, dia juga menulis buku dalam bahasa Ibrani, juga menulis Kitab Injil dalam Bahasa Ibrani dengan izin Allah. Saat itu Waroqoh sudah tua dan matanya buta. Khadijah berkata: \"Wahai putra pamanku, dengarkanlah apa yang akan disampaikan oleh putra saudaramu ini\". Waroqoh berkata: \"Wahai putra saudaraku, apa yang sudah kamu alami\". Maka Rasulullah shallallahu 'alaihi wasallam menuturkan peristiwa yang dialaminya. Waroqoh berkata: \"Ini adalah Namus, seperti yang pernah Allah turunkan kepada Musa. Duhai seandainya aku masih muda dan aku masih hidup saat kamu nanti diusir oleh kaummu\". Rasulullah shallallahu 'alaihi wasallam bertanya: \"Apakah aku akan diusir mereka?\" Waroqoh menjawab: \"Iya. Karena tidak ada satu orang pun yang datang dengan membawa seperti apa yang kamu bawa ini kecuali akan disakiti (dimusuhi). Seandainya aku ada saat kejadian itu, pasti aku akan menolongmu dengan sekemampuanku\". Waroqoh tidak mengalami peristiwa yang diyakininya tersebut karena lebih dahulu meninggal dunia pada masa fatroh (kekosongan) wahyu. [Ibnu Syihab] berkata; telah mengabarkan kepadaku [Abu Salamah bin Abdurrahman] bahwa [Jabir bin Abdullah Al Anshari] bertutur tentang kekosongan wahyu, sebagaimana yang Rasulullah shallallahu 'alaihi wasallam ceritakan: \"Ketika sedang berjalan aku mendengar suara dari langit, aku memandang ke arahnya dan ternyata Malaikat yang pernah datang kepadaku di gua Hiro, duduk di atas kursi antara langit dan bumi. Aku pun ketakutan dan pulang, dan berkata: \"Selimuti aku. Selimuti aku\". Maka Allah Ta'ala menurunkan wahyu: (Wahai orang yang berselimut) sampai firman Allah (dan berhala-berhala tinggalkanlah). Sejak saat itu wahyu terus turun berkesinambungan.\" Hadits ini juga diriwayatkan oleh [Abdullah bin Yusuf] dan [Abu Shalih] juga oleh [Hilal bin Raddad] dari [Az Zuhri]. Dan [Yunus] berkata; dan [Ma'mar] menyepakati bahwa dia mendapatkannya dari Az Zuhri.",
+    "status": "sahih",
+    "rawi_awal": "Aisyah binti Abu Bakar Ash-Shiddiq رضي الله عنها",
+    "sources": [
+      "Bukhari No. 3"
+    ],
+    "sanad": [
+      {
+        "name_ar": "الرسول محمد ﷺ",
+        "name_translit": "al-Rasūl Muḥammad ﷺ",
+        "role": "Muballigh Al-Wahyu",
+        "status": "ma'shum"
+      },
+      {
+        "name_ar": "عائشة بنت أبي بكر الصديق",
+        "name_translit": "ʿĀʾishah bint Abī Bakr al-Ṣiddīq",
+        "role": "Sahabat (Ummul Mu'minin)",
+        "status": "sahabat"
+      },
+      {
+        "name_ar": "عروة بن الزبير بن العوام",
+        "name_translit": "ʿUrwah ibn az-Zubayr ibn al-ʿAwwām",
+        "role": "Tabi'i",
+        "status": "tsiqah"
+      },
+      {
+        "name_ar": "محمد بن مسلم بن عبيد الله الزهري",
+        "name_translit": "Muḥammad ibn Muslim ibn ʿUbayd Allāh az-Zuhrī",
+        "role": "Tabi' at-Tabi'in (Imam, Faqih)",
+        "status": "tsiqah"
+      },
+      {
+        "name_ar": "عقيل بن خالد الأيلي",
+        "name_translit": "ʿUqayl ibn Khālid al-Aylī",
+        "role": "Tabi' at-Tabi'in",
+        "status": "tsiqah"
+      },
+      {
+        "name_ar": "الليث بن سعد",
+        "name_translit": "al-Layth ibn Saʿd",
+        "role": "Tabi' at-Tabi'in (Imam, Faqih)",
+        "status": "tsiqah"
+      },
+      {
+        "name_ar": "يحيى بن عبد الله بن بكير المصري",
+        "name_translit": "Yaḥyā ibn ʿAbd Allāh ibn Bukayr al-Miṣrī",
+        "role": "Tabi' at-Tabi'in",
+        "status": "tsiqah"
+      },
+      {
+        "name_ar": "محمد بن إسماعيل البخاري",
+        "name_translit": "Muḥammad ibn Ismāʿīl al-Bukhārī",
+        "role": "Mukhrij (Imam)",
+        "status": "imam"
+      }
+    ],
+    "hukum_detail": "Hadis ini adalah hadis sahih yang disepakati (muttafaq 'alaih) oleh para ulama hadis. Diriwayatkan oleh Imam Bukhari dalam permulaan kitabnya, menjelaskan permulaan wahyu kepada Nabi Muhammad ﷺ, dan dianggap sebagai salah satu hadis fundamental dalam Islam. Seluruh perawi dalam sanadnya adalah tsiqah atau sahabat, sehingga sanadnya sahih tanpa keraguan.",
+    "ulama": [
+      {
+        "n": "Imam Bukhari",
+        "v": "Sahih",
+        "s": "sahih"
+      },
+      {
+        "n": "Umat Islam (Konsensus)",
+        "v": "Muttafaq 'alaih (disepakati keabsahannya)",
+        "s": "sahih"
+      }
+    ],
+    "mukhrij": [
+      {
+        "n_ar": "صحيح البخاري",
+        "n_translit": "Ṣaḥīḥ al-Bukhārī",
+        "b_ar": "كيف كان بدء الوحي إلى رسول الله صلى الله عليه وسلم",
+        "b_translit": "Kayfa kānā badʾu al-waḥy ilā Rasūl Allāh ṣallá Allāhu ʿalayhi wa-sallam",
+        "b": "Bagaimana Permulaan Wahyu kepada Rasulullah ﷺ",
+        "no": "3",
+        "url": "https://dorar.net/hadith/sharh/2916"
+      }
+    ],
+    "id": 3
+  },
+  {
+    "arabic": "حَدَّثَنَا مُوسَى بْنُ إِسْمَاعِيلَ قَالَ حَدَّثَنَا أَبُو عَوَانَةَ قَالَ حَدَّثَنَا مُوسَى بْنُ أَبِي عَائِشَةَ قَالَ حَدَّثَنَا سَعِيدُ بْنُ جُبَيْرٍ عَنْ ابْنِ عَبَّاسٍفِي قَوْلِهِ تَعَالَى{ لَا تُحَرِّكْ بِهِ لِسَانَكَ لِتَعْجَلَ بِهِ }قَالَ كَانَ رَسُولُ اللَّهِ صَلَّى اللَّهُ عَلَيْهِ وَسَلَّمَ يُعَالِجُ مِنْ التَّنْزِيلِ شِدَّةً وَكَانَ مِمَّا يُحَرِّكُ شَفَتَيْهِ فَقَالَ ابْنُ عَبَّاسٍ فَأَنَا أُحَرِّكُهُمَا لَكُمْ كَمَا كَانَ رَسُولُ اللَّهِ صَلَّى اللَّهُ عَلَيْهِ وَسَلَّمَ يُحَرِّكُهُمَا وَقَالَ سَعِيدٌ أَنَا أُحَرِّكُهُمَا كَمَا رَأَيْتُ ابْنَ عَبَّاسٍ يُحَرِّكُهُمَا فَحَرَّكَ شَفَتَيْهِ فَأَنْزَلَ اللَّهُ تَعَالَى{ لَا تُحَرِّكْ بِهِ لِسَانَكَ لِتَعْجَلَ بِهِ إِنَّ عَلَيْنَا جَمْعَهُ وَقُرْآنَهُ }قَالَ جَمْعُهُ لَكَ فِي صَدْرِكَ وَتَقْرَأَهُ{ فَإِذَا قَرَأْنَاهُ فَاتَّبِعْ قُرْآنَهُ }قَالَ فَاسْتَمِعْ لَهُ وَأَنْصِتْ{ ثُمَّ إِنَّ عَلَيْنَا بَيَانَهُ }ثُمَّ إِنَّ عَلَيْنَا أَنْ تَقْرَأَهُ فَكَانَ رَسُولُ اللَّهِ صَلَّى اللَّهُ عَلَيْهِ وَسَلَّمَ بَعْدَ ذَلِكَ إِذَا أَتَاهُ جِبْرِيلُ اسْتَمَعَ فَإِذَا انْطَلَقَ جِبْرِيلُ قَرَأَهُ النَّبِيُّ صَلَّى اللَّهُ عَلَيْهِ وَسَلَّمَ كَمَا قَرَأَهُ",
+    "terjemah": "Telah menceritakan kepada kami [Musa bin Isma'il] dia berkata, Telah menceritakan kepada kami [Abu 'Awanah] berkata, bahwa Telah menceritakan kepada kami [Musa bin Abu Aisyah] berkata, Telah menceritakan kepada kami [Sa'id bin Jubair] dari [Ibnu 'Abbas] tentang firman Allah Ta'ala: (Janganlah kamu gerakkan lidahmu untuk (membaca) Al Quran karena hendak cepat-cepat ingin (menguasainya).\" Berkata Ibnu 'Abbas: \"Rasulullah shallallahu 'alaihi wasallam sangat kuat keinginannya untuk menghafalkan apa yang diturunkan (Al Qur'an) dan menggerak-gerakkan kedua bibir Beliau.\" Berkata Ibnu 'Abbas: \"aku akan menggerakkan kedua bibirku (untuk membacakannya) kepada kalian sebagaimana Rasulullah shallallahu 'alaihi wasallam melakukannya kepadaku\". Berkata Sa'id: \"Dan aku akan menggerakkan kedua bibirku (untuk membacakannya) kepada kalian sebagaimana aku melihat Ibnu 'Abbas melakukannya. Maka Nabi shallallahu 'alaihi wasallam menggerakkan kedua bibirnya, Kemudian turunlah firman Allah Ta'ala: Janganlah kamu gerakkan lidahmu untuk (membaca) Al Quran karena hendak cepat-cepat (menguasai) nya. Sesungguhnya atas tanggungan Kamilah mengumpulkannya (di dadamu) dan (membuatmu pandai) membacanya\". Maksudnya Allah mengumpulkannya di dalam dadamu (untuk dihafalkan) dan kemudian kamu membacanya: \"Apabila Kami telah selesai membacakannya, maka ikutilah bacaannya itu\". Maksudnya: \"Dengarkanlah dan diamlah\". Kemudian Allah Ta'ala berfirman: \"Kemudian, sesungguhnya atas tanggungan Kamilah penjelasannya. Maksudnya: \"Dan Kewajiban Kamilah untuk membacakannya\" Dan Rasulullah shallallahu 'alaihi wa sallam sejak saat itu bila Jibril 'Alaihis Salam datang kepadanya, Beliau mendengarkannya. Dan bila Jibril 'Alaihis Salam sudah pergi, maka Nabi shallallahu 'alaihi wa sallam membacakannya (kepada para sahabat) sebagaimana Jibril 'Alaihis Salam membacakannya kepada Beliau shallallahu 'alaihi wa sallam",
+    "status": "sahih",
+    "rawi_awal": "Abdullah bin Abbas رضي الله عنه",
+    "sources": [
+      "Bukhari No. 4"
+    ],
+    "sanad": [
+      {
+        "name_ar": "الرسول محمد ﷺ",
+        "name_translit": "al-Rasūl Muḥammad ﷺ",
+        "role": "Muballigh Al-Wahyu",
+        "status": "ma'shum"
+      },
+      {
+        "name_ar": "عبد الله بن عباس",
+        "name_translit": "Abdullah ibn Abbas",
+        "role": "Sahabat",
+        "status": "sahabat"
+      },
+      {
+        "name_ar": "سعيد بن جبير",
+        "name_translit": "Sa'īd bin Jubayr",
+        "role": "Tabi'in",
+        "status": "tsiqah"
+      },
+      {
+        "name_ar": "موسى بن أبي عائشة",
+        "name_translit": "Mūsā bin Abī 'Ā'ishah",
+        "role": "Tabi'in",
+        "status": "tsiqah"
+      },
+      {
+        "name_ar": "أبو عوانة الوضاح بن عبد الله اليشكري",
+        "name_translit": "Abū 'Awānah al-Waḍḍāḥ bin Abdillāh al-Yashkurī",
+        "role": "Tabi' Tabi'in",
+        "status": "tsiqah"
+      },
+      {
+        "name_ar": "موسى بن إسماعيل التبوذكي",
+        "name_translit": "Mūsā bin Ismā'īl al-Tabūd̲hakī",
+        "role": "Tabi' Tabi'in",
+        "status": "tsiqah"
+      }
+    ],
+    "hukum_detail": "Hadis ini diriwayatkan dalam Shahih al-Bukhari, yang secara ijma' (konsensus) ulama dianggap sebagai kitab hadis paling sahih setelah Al-Qur'an. Seluruh sanadnya terdiri dari perawi yang tsiqah (terpercaya) dan hafidz (penghafal), memenuhi kriteria ketat Imam Bukhari dalam menerima hadis. Matan hadis ini menjelaskan tentang tata cara penerimaan wahyu oleh Nabi Muhammad ﷺ, khususnya dalam hubungannya dengan Surah Al-Qiyamah ayat 16-19, dan merupakan hadis tafsir yang diterima. Keberadaannya dalam Shahih Bukhari menjamin keabsahan dan otentisitasnya tanpa keraguan.",
+    "ulama": [
+      {
+        "n": "Imam al-Bukhari",
+        "v": "Shahih",
+        "s": "sahih"
+      },
+      {
+        "n": "Al-Albani",
+        "v": "Shahih",
+        "s": "sahih"
+      }
+    ],
+    "mukhrij": [
+      {
+        "n_ar": "صحيح البخاري",
+        "n_translit": "Sahih al-Bukhari",
+        "b_ar": "كتاب بَدْءُ الْوَحْيِ",
+        "b_translit": "Kitāb Bad'u al-Waḥyī",
+        "b": "Kitab Permulaan Wahyu",
+        "no": "4",
+        "url": "https://dorar.net/hadith/kno/4"
+      }
+    ],
+    "id": 4
+  },
+  {
+    "arabic": "حَدَّثَنَا عَبْدَانُ قَالَ أَخْبَرَنَا عَبْدُ اللَّهِ قَالَ أَخْبَرَنَا يُونُسُ عَنْ الزُّهْرِيِّ ح و حَدَّثَنَا بِشْرُ بْنُ مُحَمَّدٍ قَالَ أَخْبَرَنَا عَبْدُ اللَّهِ قَالَ أَخْبَرَنَا يُونُسُ وَمَعْمَرٌ عَنْ الزُّهْرِيِّ نَحْوَهُ قَالَ أَخْبَرَنِي عُبَيْدُ اللَّهِ بْنُ عَبْدِ اللَّهِ عَنْ ابْنِ عَبَّاسٍ قَالَكَانَ رَسُولُ اللَّهِ صَلَّى اللَّهُ عَلَيْهِ وَسَلَّمَ أَجْوَدَ النَّاسِ وَكَانَ أَجْوَدُ مَا يَكُونُ فِي رَمَضَانَ حِينَ يَلْقَاهُ جِبْرِيلُ وَكَانَ يَلْقَاهُ فِي كُلِّ لَيْلَةٍ مِنْ رَمَضَانَ فَيُدَارِسُهُ الْقُرْآنَ فَلَرَسُولُ اللَّهِ صَلَّى اللَّهُ عَلَيْهِ وَسَلَّمَ أَجْوَدُ بِالْخَيْرِ مِنْ الرِّيحِ الْمُرْسَلَةِ",
+    "terjemah": "Telah menceritakan kepada kami [Abdan] dia berkata, telah mengabarkan kepada kami [Abdullah] telah mengabarkan kepada kami [Yunus] dari [Az Zuhri] dan dengan riwayat yang sama, telah menceritakan pula kepada kami [Bisyir bin Muhammad] berkata, telah mengabarkan kepada kami [Abdullah] berkata, telah mengabarkan kepada kami [Yunus] dan [Ma'mar] dari [Az Zuhri] seperti lainnya berkata, telah mengabarkan kepada kami [Ubaidullah bin Abdullah] dari [Ibnu 'Abbas] berkata, bahwa Rasulullah shallallahu 'alaihi wasallam adalah manusia yang paling lembut terutama pada bulan Ramadlan ketika malaikat Jibril 'Alaihis Salam menemuinya, dan adalah Jibril 'Alaihis Salam mendatanginya setiap malam di bulan Ramadlan, dimana Jibril 'Alaihis Salam mengajarkan Al Qur'an. Sungguh Rasulullah shallallahu 'alaihi wasallam jauh lebih lembut daripada angin yang berhembus.",
+    "status": "sahih",
+    "rawi_awal": "Abdullah bin Abbas رضي الله عنه",
+    "sources": [
+      "Bukhari No. 5"
+    ],
+    "sanad": [
+      {
+        "name_ar": "الرسول محمد ﷺ",
+        "name_translit": "al-Rasūl Muḥammad ﷺ",
+        "role": "Muballigh Al-Wahyu",
+        "status": "ma'shum"
+      },
+      {
+        "name_ar": "عبد الله بن عباس رضي الله عنه",
+        "name_translit": "Abdullah bin Abbas",
+        "role": "Sahabat",
+        "status": "sahabat"
+      },
+      {
+        "name_ar": "عبيد الله بن عبد الله بن عتبة",
+        "name_translit": "Ubaidullah bin Abdullah bin Utbah",
+        "role": "Tabi'in",
+        "status": "tsiqah"
+      },
+      {
+        "name_ar": "محمد بن مسلم بن عبيد الله الزهري",
+        "name_translit": "Muhammad bin Muslim bin Ubaidullah az-Zuhri",
+        "role": "Tabi'in",
+        "status": "tsiqah"
+      },
+      {
+        "name_ar": "يونس بن يزيد الأيلي",
+        "name_translit": "Yunus bin Yazid al-Ayli",
+        "role": "Tabi'in",
+        "status": "tsiqah"
+      },
+      {
+        "name_ar": "عبد الله بن المبارك",
+        "name_translit": "Abdullah bin al-Mubarak",
+        "role": "Muhaddith",
+        "status": "tsiqah"
+      },
+      {
+        "name_ar": "عبدان بن عثمان المروزي",
+        "name_translit": "Abdan bin Uthman al-Marwazi",
+        "role": "Muhaddith",
+        "status": "tsiqah"
+      }
+    ],
+    "hukum_detail": "Hadis ini diriwayatkan dalam Shahih Bukhari, kitab hadis paling sahih setelah Al-Qur'an menurut konsensus ulama Ahlussunnah wal Jama'ah. Seluruh perawi dalam sanadnya adalah tsiqah dan hujjah, yang menjamin keabsahan dan akurasi riwayat. Kehadiran jalur sanad kedua (melalui Bisyr bin Muhammad dari Ma'mar dan Yunus) yang bertemu dengan jalur pertama pada Az-Zuhri, memperkuat status kesahihan hadis ini melalui metode mutaba'ah (jalur pendukung).",
+    "ulama": [
+      {
+        "n": "Imam al-Bukhari",
+        "v": "Shahih",
+        "s": "sahih"
+      },
+      {
+        "n": "Syaikh al-Albani",
+        "v": "Shahih (dalam Silsilah al-Ahadits ash-Shahihah No. 2090)",
+        "s": "sahih"
+      }
+    ],
+    "mukhrij": [
+      {
+        "n_ar": "صحيح البخاري",
+        "n_translit": "Sahih al-Bukhari",
+        "b_ar": "كتاب بَدْءُ الْوَحْيِ",
+        "b_translit": "Kitab Bad'u al-Wahyi",
+        "b": "Kitab Permulaan Wahyu",
+        "no": "5",
+        "url": "https://dorar.net/hadith/sharh/77405"
+      }
+    ],
+    "id": 5
+  },
+  {
+    "arabic": "حَدَّثَنَا أَبُو الْيَمَانِ الْحَكَمُ بْنُ نَافِعٍ قَالَ أَخْبَرَنَا شُعَيْبٌ عَنْ الزُّهْرِيِّ قَالَ أَخْبَرَنِي عُبَيْدُ اللَّهِ بْنُ عَبْدِ اللَّهِ بْنِ عُتْبَةَ بْنِ مَسْعُودٍ أَنَّ عَبْدَ اللَّهِ بْنَ عَبَّاسٍ أَخْبَرَهُ أَنَّ أَبَا سُفْيَانَ بْنَ حَرْبٍ أَخْبَرَهُأَنَّ هِرَقْلَ أَرْسَلَ إِلَيْهِ فِي رَكْبٍ مِنْ قُرَيْشٍ وَكَانُوا تِجَارًا بِالشَّأْمِ فِي الْمُدَّةِ الَّتِي كَانَ رَسُولُ اللَّهِ صَلَّى اللَّهُ عَلَيْهِ وَسَلَّمَ مَادَّ فِيهَا أَبَا سُفْيَانَ وَكُفَّارَ قُرَيْشٍ فَأَتَوْهُ وَهُمْ بِإِيلِيَاءَ فَدَعَاهُمْ فِي مَجْلِسِهِ وَحَوْلَهُ عُظَمَاءُ الرُّومِ ثُمَّ دَعَاهُمْ وَدَعَا بِتَرْجُمَانِهِ فَقَالَ أَيُّكُمْ أَقْرَبُ نَسَبًا بِهَذَا الرَّجُلِ الَّذِي يَزْعُمُ أَنَّهُ نَبِيٌّ فَقَالَ أَبُو سُفْيَانَ فَقُلْتُ أَنَا أَقْرَبُهُمْ نَسَبًا فَقَالَ أَدْنُوهُ مِنِّي وَقَرِّبُوا أَصْحَابَهُ فَاجْعَلُوهُمْ عِنْدَ ظَهْرِهِ ثُمَّ قَالَ لِتَرْجُمَانِهِ قُلْ لَهُمْ إِنِّي سَائِلٌ هَذَا عَنْ هَذَا الرَّجُلِ فَإِنْ كَذَبَنِي فَكَذِّبُوهُ فَوَاللَّهِ لَوْلَا الْحَيَاءُ مِنْ أَنْ يَأْثِرُوا عَلَيَّ كَذِبًا لَكَذَبْتُ عَنْهُ ثُمَّ كَانَ أَوَّلَ مَا سَأَلَنِي عَنْهُ أَنْ قَالَ كَيْفَ نَسَبُهُ فِيكُمْ قُلْتُ هُوَ فِينَا ذُو نَسَبٍ قَالَ فَهَلْ قَالَ هَذَا الْقَوْلَ مِنْكُمْ أَحَدٌ قَطُّ قَبْلَهُ قُلْتُ لَا قَالَ فَهَلْ كَانَ مِنْ آبَائِهِ مِنْ مَلِكٍ قُلْتُ لَا قَالَ فَأَشْرَافُ النَّاسِ يَتَّبِعُونَهُ أَمْ ضُعَفَاؤُهُمْ فَقُلْتُ بَلْ ضُعَفَاؤُهُمْ قَالَ أَيَزِيدُونَ أَمْ يَنْقُصُونَ قُلْتُ بَلْ يَزِيدُونَ قَالَ فَهَلْ يَرْتَدُّ أَحَدٌ مِنْهُمْ سَخْطَةً لِدِينِهِ بَعْدَ أَنْ يَدْخُلَ فِيهِ قُلْتُ لَا قَالَ فَهَلْ كُنْتُمْ تَتَّهِمُونَهُ بِالْكَذِبِ قَبْلَ أَنْ يَقُولَ مَا قَالَ قُلْتُ لَا قَالَ فَهَلْ يَغْدِرُ قُلْتُ لَا وَنَحْنُ مِنْهُ فِي مُدَّةٍ لَا نَدْرِي مَا هُوَ فَاعِلٌ فِيهَا قَالَ وَلَمْ تُمْكِنِّي كَلِمَةٌ أُدْخِلُ فِيهَا شَيْئًا غَيْرُ هَذِهِ الْكَلِمَةِ قَالَ فَهَلْ قَاتَلْتُمُوهُ قُلْتُ نَعَمْ قَالَ فَكَيْفَ كَانَ قِتَالُكُمْ إِيَّاهُ قُلْتُ الْحَرْبُ بَيْنَنَا وَبَيْنَهُ سِجَالٌ يَنَالُ مِنَّا وَنَنَالُ مِنْهُ قَالَ مَاذَا يَأْمُرُكُمْ قُلْتُ يَقُولُ اعْبُدُوا اللَّهَ وَحْدَهُ وَلَا تُشْرِكُوا بِهِ شَيْئًا وَاتْرُكُوا مَا يَقُولُ آبَاؤُكُمْ وَيَأْمُرُنَا بِالصَّلَاةِ وَالزَّكَاةِ وَالصِّدْقِ وَالْعَفَافِ وَالصِّلَةِ فَقَالَ لِلتَّرْجُمَانِ قُلْ لَهُ سَأَلْتُكَ عَنْ نَسَبِهِ فَذَكَرْتَ أَنَّهُ فِيكُمْ ذُو نَسَبٍ فَكَذَلِكَ الرُّسُلُ تُبْعَثُ فِي نَسَبِ قَوْمِهَا وَسَأَلْتُكَ هَلْ قَالَ أَحَدٌ مِنْكُمْ هَذَا الْقَوْلَ فَذَكَرْتَ أَنْ لَا فَقُلْتُ لَوْ كَانَ أَحَدٌ قَالَ هَذَا الْقَوْلَ قَبْلَهُ لَقُلْتُ رَجُلٌ يَأْتَسِي بِقَوْلٍ قِيلَ قَبْلَهُ وَسَأَلْتُكَ هَلْ كَانَ مِنْ آبَائِهِ مِنْ مَلِكٍ فَذَكَرْتَ أَنْ لَا فَقُلْتُ فَلَوْ كَانَ مِنْ آبَائِهِ مِنْ مَلِكٍ قُلْتُ رَجُلٌ يَطْلُبُ مُلْكَ أَبِيهِ وَسَأَلْتُكَ هَلْ كُنْتُمْ تَتَّهِمُونَهُ بِالْكَذِبِ قَبْلَ أَنْ يَقُولَ مَا قَالَ فَذَكَرْتَ أَنْ لَا فَقَدْ أَعْرِفُ أَنَّهُ لَمْ يَكُنْ لِيَذَرَ الْكَذِبَ عَلَى النَّاسِ وَيَكْذِبَ عَلَى اللَّهِ وَسَأَلْتُكَ أَشْرَافُ النَّاسِ اتَّبَعُوهُ أَمْ ضُعَفَاؤُهُمْ فَذَكَرْتَ أَنَّ ضُعَفَاءَهُمْ اتَّبَعُوهُ وَهُمْ أَتْبَاعُ الرُّسُلِ وَسَأَلْتُكَ أَيَزِيدُونَ أَمْ يَنْقُصُونَ فَذَكَرْتَ أَنَّهُمْ يَزِيدُونَ وَكَذَلِكَ أَمْرُ الْإِيمَانِ حَتَّى يَتِمَّ وَسَأَلْتُكَ أَيَرْتَدُّ أَحَدٌ سَخْطَةً لِدِينِهِ بَعْدَ أَنْ يَدْخُلَ فِيهِ فَذَكَرْتَ أَنْ لَا وَكَذَلِكَ الْإِيمَانُ حِينَ تُخَالِطُ بَشَاشَتُهُ الْقُلُوبَ وَسَأَلْتُكَ هَلْ يَغْدِرُ فَذَكَرْتَ أَنَّهُ لَا وَكَذَلِكَ الرُّسُلُ لَا تَغْدِرُ وَسَأَلْتُكَ بِمَا يَأْمُرُكُمْ فَذَكَرْتَ أَنَّهُ يَأْمُرُكُمْ أَنْ تَعْبُدُوا اللَّهَ وَلَا تُشْرِكُوا بِهِ شَيْئًا وَيَنْهَاكُمْ عَنْ عِبَادَةِ الْأَوْثَانِ وَيَأْمُرُكُمْ بِالصَّلَاةِ وَالصِّدْقِ وَالْعَفَافِ فَإِنْ كَانَ مَا تَقُولُ حَقًّا فَسَيَمْلِكُ مَوْضِعَ قَدَمَيَّ هَاتَيْنِ وَقَدْ كُنْتُ أَعْلَمُ أَنَّهُ خَارِجٌ لَمْ أَكُنْ أَظُنُّ أَنَّهُ مِنْكُمْ فَلَوْ أَنِّي أَعْلَمُ أَنِّي أَخْلُصُ إِلَيْهِ لَتَجَشَّمْتُ لِقَاءَهُ وَلَوْ كُنْتُ عِنْدَهُ لَغَسَلْتُ عَنْ قَدَمِهِ ثُمَّ دَعَا بِكِتَابِ رَسُولِ اللَّهِ صَلَّى اللَّهُ عَلَيْهِ وَسَلَّمَ الَّذِي بَعَثَ بِهِ دِحْيَةُ إِلَى عَظِيمِ بُصْرَى فَدَفَعَهُ إِلَى هِرَقْلَ فَقَرَأَهُ فَإِذَا فِيهِ بِسْمِ اللَّهِ الرَّحْمَنِ الرَّحِيمِ مِنْ مُحَمَّدٍ عَبْدِ اللَّهِ وَرَسُولِهِ إِلَى هِرَقْلَ عَظِيمِ الرُّومِ سَلَامٌ عَلَى مَنْ اتَّبَعَ الْهُدَى أَمَّا بَعْدُ فَإِنِّي أَدْعُوكَ بِدِعَايَةِ الْإِسْلَامِ أَسْلِمْ تَسْلَمْ يُؤْتِكَ اللَّهُ أَجْرَكَ مَرَّتَيْنِ فَإِنْ تَوَلَّيْتَ فَإِنَّ عَلَيْكَ إِثْمَ الْأَرِيسِيِّينَ وَ{ يَا أَهْلَ الْكِتَابِ تَعَالَوْا إِلَى كَلِمَةٍ سَوَاءٍ بَيْنَنَا وَبَيْنَكُمْ أَنْ لَا نَعْبُدَ إِلَّا اللَّهَ وَلَا نُشْرِكَ بِهِ شَيْئًا وَلَا يَتَّخِذَ بَعْضُنَا بَعْضًا أَرْبَابًا مِنْ دُونِ اللَّهِ فَإِنْ تَوَلَّوْا فَقُولُوا اشْهَدُوا بِأَنَّا مُسْلِمُونَ }قَالَ أَبُو سُفْيَانَ فَلَمَّا قَالَ مَا قَالَ وَفَرَغَ مِنْ قِرَاءَةِ الْكِتَابِ كَثُرَ عِنْدَهُ الصَّخَبُ وَارْتَفَعَتْ الْأَصْوَاتُ وَأُخْرِجْنَا فَقُلْتُ لِأَصْحَابِي حِينَ أُخْرِجْنَا لَقَدْ أَمِرَ أَمْرُ ابْنِ أَبِي كَبْشَةَ إِنَّهُ يَخَافُهُ مَلِكُ بَنِي الْأَصْفَرِ فَمَا زِلْتُ مُوقِنًا أَنَّهُ سَيَظْهَرُ حَتَّى أَدْخَلَ اللَّهُ عَلَيَّ الْإِسْلَامَ وَكَانَ ابْنُ النَّاظُورِ صَاحِبُ إِيلِيَاءَ وَهِرَقْلَ سُقُفًّا عَلَى نَصَارَى الشَّأْمِ يُحَدِّثُ أَنَّ هِرَقْلَ حِينَ قَدِمَ إِيلِيَاءَ أَصْبَحَ يَوْمًا خَبِيثَ النَّفْسِ فَقَالَ بَعْضُ بَطَارِقَتِهِ قَدْ اسْتَنْكَرْنَا هَيْئَتَكَ قَالَ ابْنُ النَّاظُورِ وَكَانَ هِرَقْلُ حَزَّاءً يَنْظُرُ فِي النُّجُومِ فَقَالَ لَهُمْ حِينَ سَأَلُوهُ إِنِّي رَأَيْتُ اللَّيْلَةَ حِينَ نَظَرْتُ فِي النُّجُومِ مَلِكَ الْخِتَانِ قَدْ ظَهَرَ فَمَنْ يَخْتَتِنُ مِنْ هَذِهِ الْأُمَّةِ قَالُوا لَيْسَ يَخْتَتِنُ إِلَّا الْيَهُودُ فَلَا يُهِمَّنَّكَ شَأْنُهُمْ وَاكْتُبْ إِلَى مَدَايِنِ مُلْكِكَ فَيَقْتُلُوا مَنْ فِيهِمْ مِنْ الْيَهُودِ فَبَيْنَمَا هُمْ عَلَى أَمْرِهِمْ أُتِيَ هِرَقْلُ بِرَجُلٍ أَرْسَلَ بِهِ مَلِكُ غَسَّانَ يُخْبِرُ عَنْ خَبَرِ رَسُولِ اللَّهِ صَلَّى اللَّهُ عَلَيْهِ وَسَلَّمَ فَلَمَّا اسْتَخْبَرَهُ هِرَقْلُ قَالَ اذْهَبُوا فَانْظُرُوا أَمُخْتَتِنٌ هُوَ أَمْ لَا فَنَظَرُوا إِلَيْهِ فَحَدَّثُوهُ أَنَّهُ مُخْتَتِنٌ وَسَأَلَهُ عَنْ الْعَرَبِ فَقَالَ هُمْ يَخْتَتِنُونَ فَقَالَ هِرَقْلُ هَذَا مُلْكُ هَذِهِ الْأُمَّةِ قَدْ ظَهَرَ ثُمَّ كَتَبَ هِرَقْلُ إِلَى صَاحِبٍ لَهُ بِرُومِيَةَ وَكَانَ نَظِيرَهُ فِي الْعِلْمِ وَسَارَ هِرَقْلُ إِلَى حِمْصَ فَلَمْ يَرِمْ حِمْصَ حَتَّى أَتَاهُ كِتَابٌ مِنْ صَاحِبِهِ يُوَافِقُ رَأْيَ هِرَقْلَ عَلَى خُرُوجِ النَّبِيِّ صَلَّى اللَّهُ عَلَيْهِ وَسَلَّمَ وَأَنَّهُ نَبِيٌّ فَأَذِنَ هِرَقْلُ لِعُظَمَاءِ الرُّومِ فِي دَسْكَرَةٍ لَهُ بِحِمْصَ ثُمَّ أَمَرَ بِأَبْوَابِهَا فَغُلِّقَتْ ثُمَّ اطَّلَعَ فَقَالَ يَا مَعْشَرَ الرُّومِ هَلْ لَكُمْ فِي الْفَلَاحِ وَالرُّشْدِ وَأَنْ يَثْبُتَ مُلْكُكُمْ فَتُبَايِعُوا هَذَا النَّبِيَّ فَحَاصُوا حَيْصَةَ حُمُرِ الْوَحْشِ إِلَى الْأَبْوَابِ فَوَجَدُوهَا قَدْ غُلِّقَتْ فَلَمَّا رَأَى هِرَقْلُ نَفْرَتَهُمْ وَأَيِسَ مِنْ الْإِيمَانِ قَالَ رُدُّوهُمْ عَلَيَّ وَقَالَ إِنِّي قُلْتُ مَقَالَتِي آنِفًا أَخْتَبِرُ بِهَا شِدَّتَكُمْ عَلَى دِينِكُمْ فَقَدْ رَأَيْتُ فَسَجَدُوا لَهُ وَرَضُوا عَنْهُ فَكَانَ ذَلِكَ آخِرَ شَأْنِ هِرَقْلَرَوَاهُ صَالِحُ بْنُ كَيْسَانَ وَيُونُسُ وَمَعْمَرٌ عَنْ الزُّهْرِيِّ",
+    "terjemah": "Telah menceritakan kepada kami [Abu Al Yaman Al Hakam bin Nafi'] dia berkata, telah mengabarkan kepada kami [Syu'aib] dari [Az Zuhri] telah mengabarkan kepadaku [Ubaidullah bin Abdullah bin 'Utbah bin Mas'ud] bahwa [Abdullah bin 'Abbas] telah mengabarkan kepadanya bahwa [Abu Sufyan bin Harb] telah mengabarkan kepadanya; bahwa Heraclius menerima rombongan dagang Quraisy, yang sedang mengadakan ekspedisi dagang ke Negeri Syam pada saat berlakunya perjanjian antara Nabi shallallahu 'alaihi wasallam dengan Abu Sufyan dan orang-orang kafir Quraisy. Saat singgah di Iliya' mereka menemui Heraclius atas undangan Heraclius untuk di diajak dialog di majelisnya, yang saat itu Heraclius bersama dengan para pembesar-pembesar Negeri Romawi. Heraclius berbicara dengan mereka melalui penerjemah. Heraclius berkata; \"Siapa diantara kalian yang paling dekat hubungan keluarganya dengan orang yang mengaku sebagai Nabi itu?.\" Abu Sufyan berkata; maka aku menjawab; \"Akulah yang paling dekat hubungan kekeluargaannya dengan dia\". Heraclius berkata; \"Dekatkanlah dia denganku dan juga sahabat-sahabatnya.\" Maka mereka meletakkan orang-orang Quraisy berada di belakang Abu Sufyan. Lalu Heraclius berkata melalui penerjemahnya: \"Katakan kepadanya, bahwa aku bertanya kepadanya tentang lelaki yang mengaku sebagai Nabi. Jika ia berdusta kepadaku maka kalian harus mendustakannya.\"Demi Allah, kalau bukan rasa malu akibat tudingan pendusta yang akan mereka lontarkan kepadaku niscaya aku berdusta kepadanya.\" Abu Sufyan berkata; Maka yang pertama ditanyakannya kepadaku tentangnya (Nabi shallallahu 'alaihi wasallam) adalah: \"bagaimana kedudukan nasabnya ditengah-tengah kalian?\" Aku jawab: \"Dia adalah dari keturunan baik-baik (bangsawan) \". Tanyanya lagi: \"Apakah ada orang lain yang pernah mengatakannya sebelum dia?\" Aku jawab: \"Tidak ada\". Tanyanya lagi: \"Apakah bapaknya seorang raja?\" Jawabku: \"Bukan\". Apakah yang mengikuti dia orang-orang yang terpandang atau orang-orang yang rendah?\" Jawabku: \"Bahkan yang mengikutinya adalah orang-orang yang rendah\". Dia bertanya lagi: \"Apakah bertambah pengikutnya atau berkurang?\" Aku jawab: \"Bertambah\". Dia bertanya lagi: \"Apakah ada yang murtad disebabkan dongkol terhadap agamanya?\" Aku jawab: \"Tidak ada\". Dia bertanya lagi: \"Apakah kalian pernah mendapatkannya dia berdusta sebelum dia menyampaikan apa yang dikatakannya itu?\" Aku jawab: \"Tidak pernah\". Dia bertanya lagi: \"Apakah dia pernah berlaku curang?\" Aku jawab: \"Tidak pernah. Ketika kami bergaul dengannya, dia tidak pernah melakukan itu\". Berkata Abu Sufyan: \"Aku tidak mungkin menyampaikan selain ucapan seperti ini\". Dia bertanya lagi: \"Apakah kalian memeranginya?\" Aku jawab: \"Iya\". Dia bertanya lagi: \"Bagaimana kesudahan perang tersebut?\" Aku jawab: \"Perang antara kami dan dia sangat banyak. Terkadang dia mengalahkan kami terkadang kami yang mengalahkan dia\". Dia bertanya lagi: \"Apa yang diperintahkannya kepada kalian?\" Aku jawab: \"Dia menyuruh kami; 'Sembahlah Allah dengan tidak menyekutukannya dengan sesuatu apapun, dan tinggalkan apa yang dikatakan oleh nenek moyang kalian. ' Dia juga memerintahkan kami untuk menegakkan shalat, menunaikan zakat, berkata jujur, saling memaafkan dan menyambung silaturrahim\". Maka Heraclius berkata kepada penerjemahnya: \"Katakan kepadanya, bahwa aku telah bertanya kepadamu tentang keturunan orang itu, kamu ceritakan bahwa orang itu dari keturunan bangsawan. Begitu juga laki-laki itu dibangkitkan di tengah keturunan kaumnya. Dan aku tanya kepadamu apakah pernah ada orang sebelumnya yang mengatakan seperti yang dikatakannya, kamu jawab tidak. Seandainya dikatakan ada orang sebelumnya yang mengatakannya tentu kuanggap orang ini meniru orang sebelumnya yang pernah mengatakan hal serupa. Aku tanyakan juga kepadamu apakah bapaknya ada yang dari keturunan raja, maka kamu jawab tidak. Aku katakan seandainya bapaknya dari keturunan raja, tentu orang ini sedang menuntut kerajaan bapaknya. Dan aku tanyakan juga kepadamu apakah kalian pernah mendapatkan dia berdusta sebelum dia menyampaikan apa yang dikatakannya, kamu menjawabnya tidak. Sungguh aku memahami, kalau kepada manusia saja dia tidak berani berdusta apalagi berdusta kepada Allah. Dan aku juga telah bertanya kepadamu, apakah yang mengikuti dia orang-orang yang terpandang atau orang-orang yang rendah?\" Kamu menjawab orang-orang yang rendah yang mengikutinya. Memang mereka itulah yang menjadi para pengikut Rasul. Aku juga sudah bertanya kepadamu apakah bertambah pengikutnya atau berkurang, kamu menjawabnya bertambah. Dan memang begitulah perkara iman hingga menjadi sempurna. Aku juga sudah bertanya kepadamu apakah ada yang murtad disebabkan marah terhadap agamanya. Kamu menjawab tidak ada. Dan memang begitulah iman bila telah masuk tumbuh bersemi di dalam hati. Aku juga sudah bertanya kepadamu apakah dia pernah berlaku curang, kamu jawab tidak pernah. Dan memang begitulah para Rasul tidak mungkin curang. Dan aku juga sudah bertanya kepadamu apa yang diperintahkannya kepada kalian, kamu jawab dia memerintahkan kalian untuk menyembah Allah dengan tidak menyekutukannya dengan sesuatu apapun, dan melarang kalian menyembah berhala, dia juga memerintahkan kalian untuk menegakkan shalat, menunaikan zakat, berkata jujur, saling memaafkan dan menyambung silaturrahim. Seandainya semua apa yang kamu katakan ini benar, pasti dia akan menguasai kerajaan yang ada di bawah kakiku ini. Sungguh aku telah menduga bahwa dia tidak ada diantara kalian sekarang ini, seandainya aku tahu jalan untuk bisa menemuinya, tentu aku akan berusaha keras menemuinya hingga bila aku sudah berada di sisinya pasti aku akan basuh kedua kakinya. Kemudian Heraclius meminta surat Rasulullah shallallahu 'alaihi wasallam yang dibawa oleh Dihyah untuk para Penguasa Negeri Bashrah, Maka diberikannya surat itu kepada Heraclius, maka dibacanya dan isinya berbunyi: \"Bismillahir rahmanir rahim. Dari Muhammad, hamba Allah dan Rasul-Nya untuk Heraclius. Penguasa Romawi, Keselamatan bagi siapa yang mengikuti petunjuk. Kemudian daripada itu, aku mengajakmu dengan seruan Islam; masuk Islamlah kamu, maka kamu akan selamat, Allah akan memberi pahala kepadamu dua kali. Namun jika kamu berpaling, maka kamu menanggung dosa rakyat kamu, dan: Hai ahli kitab, marilah (berpegang) kepada suatu kalimat (ketetapan) yang tidak ada perselisihan antara kami dan kamu, bahwa tidak kita sembah kecuali Allah dan tidak kita persekutukan dia dengan sesuatupun dan tidak (pula) sebagian kita menjadikan sebagian yang lain sebagai Rabb selain Allah\". Jika mereka berpaling, maka katakanlah kepada mereka: \"Saksikanlah, bahwa kami adalah orang-orang yang berserah diri (kepada Allah).\" Abu Sufyan menuturkan: \"Setelah Heraclius menyampaikan apa yang dikatakannya dan selesai membaca surat tersebut, terjadilah hiruk pikuk dan suara-suara ribut, sehingga mengusir kami. Aku berkata kepada teman-temanku setelah kami diusir keluar; \"sungguh dia telah diajak kepada urusan Anak Abu Kabsyah. Heraclius mengkhawatirkan kerajaan Romawi.\"Pada masa itupun aku juga khawatir bahwa Muhammad akan berjaya, sampai akhirnya (perasaan itu hilang setelah) Allah memasukkan aku ke dalam Islam. Dan adalah Ibnu An Nazhur, seorang Pembesar Iliya' dan Heraclius adalah seorang uskup agama Nashrani, dia menceritakan bahwa pada suatu hari ketika Heraclius mengunjungi Iliya' dia sangat gelisah, berkata sebagian komandan perangnya: \"Sungguh kami mengingkari keadaanmu. Selanjutnya kata Ibnu Nazhhur, \"Heraclius adalah seorang ahli nujum yang selalu memperhatikan perjalanan bintang-bintang. Dia pernah menjawab pertanyaan para pendeta yang bertanya kepadanya; \"Pada suatu malam ketika saya mengamati perjalanan bintang-bintang, saya melihat raja Khitan telah lahir, siapakah di antara ummat ini yang di khitan?\" Jawab para pendeta; \"Yang berkhitan hanyalah orang-orang Yahudi, janganlah anda risau karena orang-orang Yahudi itu. Perintahkan saja keseluruh negeri dalam kerajaan anda, supaya orang-orang Yahudi di negeri tersebut di bunuh.\" Ketika itu di hadapakan kepada Heraclius seorang utusan raja Bani Ghasssan untuk menceritakan perihal Rasulullah shallallahu 'alaihi wasallam, setelah orang itu selesai bercerita, lalu Heraclius memerintahkan agar dia diperiksa, apakah dia berkhitan ataukah tidak. Seusai di periksa, ternyata memang dia berkhitam. Lalu di beritahukan orang kepada Heraclius. Heraclius bertanya kepada orang tersebut tentang orang-orang Arab yang lainnya, di khitankah mereka ataukah tidak?\" Dia menjawab; \"Orang Arab itu di khitan semuanya.\" Heraclius berkata; 'inilah raja ummat, sesungguhnya dia telah terlahir.\" Kemudian heraclisu berkirim surat kepada seorang sahabatnya di Roma yang ilmunya setarf dengan Heraclisu (untuk menceritakan perihal kelahiran Nabi Muhammad shallallahu 'alaihi wasallam). Sementara itu, ia meneruskan perjalanannya ke negeri Himsha, tetapi sebelum tiba di Himsha, balasan surat dari sahabatnya itu telah tiba terlebih dahulu. Sahabatnya itu menyetujui pendapat Heraclius bahwa Muhammad telah lahir dan bahwa beliau memang seorang Nabi. Heraclius lalu mengundang para pembesar Roma supaya datang ke tempatnya di Himsha, setelah semuanya hadir dalam majlisnya, Heraclius memerintahkan supaya mengunci semua pintu. Kemudian dia berkata; 'Wahai bangsa rum, maukah anda semua beroleh kemenangan dan kemajuan yang gilang gemilang, sedangkan kerajaan tetap utuh di tangan kita? Kalau mau, akuilah Muhammad sebagai Nabi!.\" Mendengar ucapan itu, mereka lari bagaikan keledai liar, padahal semua pintu telah terkunci. Melihat keadaan yang demikian, Heraclius jadi putus harapan yang mereka akan beriman (percaya kepada kenabian Muhammad). Lalu di perintahkannya semuanya untuk kembali ke tempatnya masing-masing seraya berkata; \"Sesungguhnya saya mengucapkan perkataan saya tadi hanyalah sekedar menguji keteguhan hati anda semua. Kini saya telah melihat keteguhan itu.\" Lalu mereka sujud di hadapan Heraclius dan mereka senang kepadanya. Demikianlah akhir kisah Heraclius. Telah di riwayatkan oleh [Shalih bin Kaisan] dan [Yunus] dan [Ma'mar] dari [Az Zuhri].",
+    "status": "sahih",
+    "rawi_awal": "Abu Sufyan bin Harb رضي الله عنه",
+    "sources": [
+      "Bukhari No. 6"
+    ],
+    "sanad": [
+      {
+        "name_ar": "الرسول محمد ﷺ",
+        "name_translit": "al-Rasūl Muḥammad ﷺ",
+        "role": "Muballigh Al-Wahyu",
+        "status": "ma'shum"
+      },
+      {
+        "name_ar": "أبو سفيان بن حرب رضي الله عنه",
+        "name_translit": "Abū Sufyān ibn Ḥarb raḍiallāhu 'anhu",
+        "role": "Sahabat",
+        "status": "sahabat"
+      },
+      {
+        "name_ar": "عبد الله بن عباس رضي الله عنه",
+        "name_translit": "ʿAbd Allāh ibn ʿAbbās raḍiallāhu 'anhu",
+        "role": "Sahabat",
+        "status": "sahabat"
+      },
+      {
+        "name_ar": "عبيد الله بن عبد الله بن عتبة بن مسعود",
+        "name_translit": "ʿUbaydullāh ibn ʿAbdillāh ibn ʿUtbah ibn Masʿūd",
+        "role": "Tabi'in",
+        "status": "tsiqah"
+      },
+      {
+        "name_ar": "محمد بن مسلم بن شهاب الزهري",
+        "name_translit": "Muḥammad ibn Muslim ibn Shihāb al-Zuhrī",
+        "role": "Tabi'in",
+        "status": "tsiqah"
+      },
+      {
+        "name_ar": "شعيب بن أبي حمزة",
+        "name_translit": "Shuʿayb ibn Abī Ḥamzah",
+        "role": "Tabi'ut Tabi'in",
+        "status": "tsiqah"
+      },
+      {
+        "name_ar": "أبو اليمان الحكم بن نافع",
+        "name_translit": "Abū al-Yamān al-Ḥakam ibn Nāfiʿ",
+        "role": "Shaykh Imam al-Bukhārī",
+        "status": "tsiqah"
+      }
+    ],
+    "hukum_detail": "Hadis ini adalah salah satu hadis yang paling shahih dan fundamental dalam literatur Islam, diriwayatkan oleh Imam al-Bukhari dalam kitab 'Shahih'-nya. Hadis ini juga diriwayatkan oleh Imam Muslim, sehingga berstatus 'Muttafaq 'Alaih' (disepakati keshahihannya oleh al-Bukhari dan Muslim). Seluruh perawi dalam jalur sanad hadis ini dikenal sebagai tsiqah (terpercaya), adil, dan dhābiṭ (kuat hafalannya), menjadikan hadis ini sebagai sumber hukum dan pengetahuan yang sahih secara mutlak.",
+    "ulama": [
+      {
+        "n": "Imam Bukhari",
+        "v": "Shahih",
+        "s": "sahih"
+      },
+      {
+        "n": "Imam Muslim",
+        "v": "Shahih",
+        "s": "sahih"
+      },
+      {
+        "n": "Al-Albani",
+        "v": "Shahih",
+        "s": "sahih"
+      }
+    ],
+    "mukhrij": [
+      {
+        "n_ar": "صحيح البخاري",
+        "n_translit": "Ṣaḥīḥ al-Bukhārī",
+        "b_ar": "كتاب بَدْءِ الْوَحْيِ",
+        "b_translit": "Kitāb Badʾi al-Waḥyī",
+        "b": "Kitab Permulaan Wahyu",
+        "no": "6",
+        "url": "https://dorar.net/hadith/sharh/269"
+      }
+    ],
+    "id": 6
+  },
+  {
+    "arabic": "حَدَّثَنَا عُبَيْدُ اللَّهِ بْنُ مُوسَى قَالَ أَخْبَرَنَا حَنْظَلَةُ بْنُ أَبِي سُفْيَانَ عَنْ عِكْرِمَةَ بْنِ خَالِدٍ عَنْ ابْنِ عُمَرَ رَضِيَ اللَّهُ عَنْهُمَاقَالَ قَالَ رَسُولُ اللَّهِ صَلَّى اللَّهُ عَلَيْهِ وَسَلَّمَ بُنِيَ الْإِسْلَامُ عَلَى خَمْسٍ شَهَادَةِ أَنْ لَا إِلَهَ إِلَّا اللَّهُ وَأَنَّ مُحَمَّدًا رَسُولُ اللَّهِ وَإِقَامِ الصَّلَاةِ وَإِيتَاءِ الزَّكَاةِ وَالْحَجِّ وَصَوْمِ رَمَضَانَ",
+    "terjemah": "Telah menceritakan kepada kami Abdullah bin Musa dia berkata, telah mengabarkan kepada kami Hanzhalah bin Abu Sufyan dari Ikrimah bin Khalid dari Ibnu Umar berkata: Rasulullah shallallahu 'alaihi wasallam bersabda: \"Islam dibangun diatas lima (landasan); persaksian tidak ada ilah selain Allah dan sesungguhnya Muhammad utusan Allah, mendirikan shalat, menunaikan zakat, haji dan puasa Ramadlan\".",
+    "status": "sahih",
+    "rawi_awal": "Abdullah bin Umar رضي الله عنهما",
+    "sources": [
+      "Bukhari No. 7"
+    ],
+    "sanad": [
+      {
+        "name_ar": "الرسول محمد ﷺ",
+        "name_translit": "al-Rasūl Muḥammad ﷺ",
+        "role": "Muballigh Al-Wahyu",
+        "status": "ma'shum"
+      },
+      {
+        "name_ar": "عبد الله بن عمر",
+        "name_translit": "Abdullah bin Umar",
+        "role": "Sahabat",
+        "status": "sahabat"
+      },
+      {
+        "name_ar": "عكرمة بن خالد",
+        "name_translit": "Ikrimah bin Khalid",
+        "role": "Tabi'in",
+        "status": "tsiqah"
+      },
+      {
+        "name_ar": "حنظلة بن أبي سفيان",
+        "name_translit": "Hanzhalah bin Abi Sufyan",
+        "role": "Tabi' Tabi'in",
+        "status": "tsiqah"
+      },
+      {
+        "name_ar": "عبيد الله بن موسى",
+        "name_translit": "Ubaydullah bin Musa",
+        "role": "Tabi' Tabi'in",
+        "status": "tsiqah"
+      },
+      {
+        "name_ar": "الإمام البخاري",
+        "name_translit": "al-Imam al-Bukhari",
+        "role": "Mukhrij",
+        "status": "imam"
+      }
+    ],
+    "hukum_detail": "Hadis ini merupakan salah satu hadis fundamental dalam Islam yang menjelaskan rukun-rukun Islam. Ia diriwayatkan melalui banyak jalur yang sahih dan dianggap sebagai hadis mutawatir maknawi. Imam Bukhari dan Imam Muslim menyepakati kesahihannya (muttafaq 'alayh), dan para ulama hadis dari berbagai mazhab telah sepakat akan keautentikan dan kedudukannya sebagai hujjah syar'iyah yang kuat.",
+    "ulama": [
+      {
+        "n": "Al-Bukhari",
+        "v": "Shahih",
+        "s": "sahih"
+      },
+      {
+        "n": "Muslim",
+        "v": "Shahih",
+        "s": "sahih"
+      },
+      {
+        "n": "Al-Albani",
+        "v": "Shahih",
+        "s": "sahih"
+      }
+    ],
+    "mukhrij": [
+      {
+        "n_ar": "صحيح البخاري",
+        "n_translit": "Sahih al-Bukhari",
+        "b_ar": "كتاب الإيمان",
+        "b_translit": "Kitab al-Iman",
+        "b": "Kitab Iman",
+        "no": "7",
+        "url": "https://dorar.net/h/b0e5170d18063a92120e2e5055b85e05"
+      }
+    ],
+    "id": 7
+  },
+  {
+    "arabic": "حَدَّثَنَا عَبْدُ اللَّهِ بْنُ مُحَمَّدٍ الْجُعْفِيُّ قَالَ حَدَّثَنَا أَبُو عَامِرٍ الْعَقَدِيُّ قَالَ حَدَّثَنَا سُلَيْمَانُ بْنُ بِلَالٍ عَنْ عَبْدِ اللَّهِ بْنِ دِينَارٍ عَنْ أَبِي صَالِحٍ عَنْ أَبِي هُرَيْرَةَ رَضِيَ اللَّهُ عَنْهُ عَنْ النَّبِيِّ صَلَّى اللَّهُ عَلَيْهِ وَسَلَّمَ قَالَ الْإِيمَانُ بِضْعٌ وَسِتُّونَ شُعْبَةً وَالْحَيَاءُ شُعْبَةٌ مِنْ الْإِيمَانِ",
+    "terjemah": "Telah menceritakan kepada kami [Abdullah bin Muhammad Al Ju'fi] dia berkata, Telah menceritakan kepada kami [Abu 'Amir Al 'Aqadi] yang berkata, bahwa Telah menceritakan kepada kami [Sulaiman bin Bilal] dari [Abdullah bin Dinar] dari [Abu Shalih] dari [Abu Hurairah] dari Nabi shallallahu 'alaihi wasallam, beliau bersabda: \"Iman memiliki lebih dari enam puluh cabang, dan malu adalah bagian dari iman\".",
+    "status": "sahih",
+    "rawi_awal": "Abu Hurairah رضي الله عنه",
+    "sources": [
+      "Bukhari No. 8"
+    ],
+    "sanad": [
+      {
+        "name_ar": "الرسول محمد ﷺ",
+        "name_translit": "al-Rasūl Muḥammad ﷺ",
+        "role": "Muballigh Al-Wahyu",
+        "status": "ma'shum"
+      },
+      {
+        "name_ar": "أَبُو هُرَيْرَةَ",
+        "name_translit": "Abū Hurayrah",
+        "role": "Sahabat",
+        "status": "sahabat"
+      },
+      {
+        "name_ar": "أَبُو صَالِحٍ",
+        "name_translit": "Abū Ṣāliḥ (Dhakwān al-Sammān)",
+        "role": "Tabi'i",
+        "status": "tsiqah"
+      },
+      {
+        "name_ar": "عَبْدُ اللَّهِ بْنُ دِينَارٍ",
+        "name_translit": "ʿAbdullāh ibn Dīnār",
+        "role": "Tabi'i",
+        "status": "tsiqah"
+      },
+      {
+        "name_ar": "سُلَيْمَانُ بْنُ بِلَالٍ",
+        "name_translit": "Sulaymān ibn Bilāl",
+        "role": "Tabi' al-Tabi'in",
+        "status": "tsiqah"
+      },
+      {
+        "name_ar": "أَبُو عَامِرٍ الْعَقَدِيُّ",
+        "name_translit": "Abū ʿĀmir al-ʿAqadī (ʿAbd al-Malik ibn ʿAmr)",
+        "role": "Tabi' al-Tabi'in",
+        "status": "tsiqah"
+      },
+      {
+        "name_ar": "عَبْدُ اللَّهِ بْنُ مُحَمَّدٍ الْجُعْفِيُّ",
+        "name_translit": "ʿAbdullāh ibn Muḥammad al-Juʿfī",
+        "role": "Shaykh al-Bukhari",
+        "status": "tsiqah"
+      }
+    ],
+    "hukum_detail": "Hadis ini sahih secara mutlak karena tercantum dalam Shahih al-Bukhari, yang merupakan kitab paling sahih setelah Al-Qur'an menurut ijma' ulama Ahlussunnah wal Jama'ah. Imam al-Bukhari sangat ketat dalam mensyaratkan keshahihan hadis, dan seluruh perawi dalam sanad ini adalah tsiqat (terpercaya) berdasarkan konsensus kritikus hadis.",
+    "ulama": [
+      {
+        "n": "Imam al-Bukhari",
+        "v": "Sahih",
+        "s": "sahih"
+      },
+      {
+        "n": "al-Albani",
+        "v": "Sahih",
+        "s": "sahih"
+      }
+    ],
+    "mukhrij": [
+      {
+        "n_ar": "صحيح البخاري",
+        "n_translit": "Sahīḥ al-Bukhārī",
+        "b_ar": "كتاب الإيمان",
+        "b_translit": "Kitāb al-Īmān",
+        "b": "The Book of Faith",
+        "no": "8",
+        "url": "https://sunnah.com/bukhari/1/8"
+      }
+    ],
+    "id": 8
+  },
+  {
+    "arabic": "حَدَّثَنَا آدَمُ بْنُ أَبِي إِيَاسٍ قَالَ حَدَّثَنَا شُعْبَةُ عَنْ عَبْدِ اللَّهِ بْنِ أَبِي السَّفَرِ وَإِسْمَاعِيلَ بْنِ أَبِي خَالِدٍ عَنْ الشَّعْبِيِّ عَنْ عَبْدِ اللَّهِ بْنِ عَمْرٍو رَضِيَ اللَّهُ عَنْهُمَاعَنْ النَّبِيِّ صَلَّى اللَّهُ عَلَيْهِ وَسَلَّمَ قَالَ الْمُسْلِمُ مَنْ سَلِمَ الْمُسْلِمُونَ مِنْ لِسَانِهِ وَيَدِهِ وَالْمُهَاجِرُ مَنْ هَجَرَ مَا نَهَى اللَّهُ عَنْهُقَالَ أَبُو عَبْد اللَّهِ وَقَالَ أَبُو مُعَاوِيَةَ حَدَّثَنَا دَاوُدُ هُوَ ابْنُ أَبِي هِنْدٍ عَنْ عَامِرٍ قَالَ سَمِعْتُ عَبْدَ اللَّهِ يَعْنِي ابْنَ عَمْرٍو عَنْ النَّبِيِّ صَلَّى اللَّهُ عَلَيْهِ وَسَلَّمَ وَقَالَ عَبْدُ الْأَعْلَى عَنْ دَاوُدَ عَنْ عَامِرٍ عَنْ عَبْدِ اللَّهِ عَنْ النَّبِيِّ صَلَّى اللَّهُ عَلَيْهِ وَسَلَّمَ",
+    "terjemah": "Telah menceritakan kepada kami [Adam bin Abu Iyas] berkata, Telah menceritakan kepada kami [Syu'bah] dari [Abdullah bin Abu As Safar] dan [Isma'il bin Abu Khalid] dari [Asy Sya'bi] dari [Abdullah bin 'Amru] dari Nabi shallallahu 'alaihi wasallam, bersabda: \"Seorang muslim adalah orang yang Kaum Muslimin selamat dari lisan dan tangannya, dan seorang Muhajir adalah orang yang meninggalkan apa yang dilarang oleh Allah \" Abu Abdullah berkata; dan [Abu Mu'awiyyah] berkata; Telah menceritakan kepada kami [Daud], dia adalah anak Ibnu Hind, dari ['Amir] berkata; aku mendengar [Abdullah], maksudnya ibnu 'Amru, dari Nabi shallallahu 'alaihi wasallam Dan berkata [Abdul A'laa] dari [Daud] dari ['Amir] dari [Abdullah] dari Nabi shallallahu 'alaihi wasallam",
+    "status": "sahih",
+    "rawi_awal": "Abdullah bin 'Amr رضي الله عنهما",
+    "sources": [
+      "Bukhari No. 9"
+    ],
+    "sanad": [
+      {
+        "name_ar": "الرسول محمد ﷺ",
+        "name_translit": "al-Rasūl Muḥammad ﷺ",
+        "role": "Muballigh Al-Wahyu",
+        "status": "ma'shum"
+      },
+      {
+        "name_ar": "عبد الله بن عمرو بن العاص",
+        "name_translit": "Abdullāh ibn 'Amr ibn al-'Āṣ",
+        "role": "Sahabat",
+        "status": "sahabat"
+      },
+      {
+        "name_ar": "عامر بن شراحيل الشعبي",
+        "name_translit": "Āmir ibn Sharāḥīl ash-Sha'bī",
+        "role": "Tabi'i Faqih",
+        "status": "tsiqah"
+      },
+      {
+        "name_ar": "عبد الله بن أبي السفر الهمداني",
+        "name_translit": "Abdullāh ibn Abī As-Safar al-Hamdānī",
+        "role": "Tabi' Tabi'in",
+        "status": "tsiqah"
+      },
+      {
+        "name_ar": "إسماعيل بن أبي خالد الأحمسي البجلي",
+        "name_translit": "Ismā'īl ibn Abī Khālid al-Aḥmasī al-Bajalī",
+        "role": "Tabi' Tabi'in",
+        "status": "tsiqah"
+      },
+      {
+        "name_ar": "شعبة بن الحجاج",
+        "name_translit": "Shu'bah ibn al-Ḥajjāj",
+        "role": "Imam Hadis",
+        "status": "tsiqah"
+      },
+      {
+        "name_ar": "آدم بن أبي إياس العسقلاني",
+        "name_translit": "Ādam ibn Abī Iyās al-'Asqalānī",
+        "role": "Syaikh Imam Bukhari",
+        "status": "tsiqah"
+      }
+    ],
+    "hukum_detail": "Hadis ini berderajat sahih dan termasuk hadis yang disepakati oleh Imam Bukhari dan Imam Muslim (Muttafaqun 'Alaih) karena kesahihan sanadnya yang terdiri dari perawi-perawi tsiqah (terpercaya) dan hafidz (penghafal). Jalur sanad utama dari Adam bin Abi Iyas melalui Syu'bah yang menerima dari Abdullah bin Abi As-Safar dan Isma'il bin Abi Khalid, keduanya dari Asy-Sya'bi, dari Abdullah bin 'Amr, hingga Nabi ﷺ, adalah sanad yang kuat. Imam Bukhari juga mencantumkan jalur-jalur pendukung (mutaba'at) dari Abu Mu'awiyah dan Abdul A'laa yang keduanya meriwayatkan dari Dawud (yakni Dawud bin Abi Hind), dari Amir (Asy-Sya'bi), dari Abdullah (bin 'Amr) dari Nabi ﷺ, yang semakin menguatkan dan menegaskan kesahihan matan hadis ini.",
+    "ulama": [
+      {
+        "n": "Al-Bukhari & Muslim",
+        "v": "Muttafaqun 'Alaih (Disepakati)",
+        "s": "sahih"
+      },
+      {
+        "n": "Al-Albani",
+        "v": "Sahih",
+        "s": "sahih"
+      },
+      {
+        "n": "Ibn Hajar al-'Asqalani",
+        "v": "Sanad Sahih",
+        "s": "sahih"
+      }
+    ],
+    "mukhrij": [
+      {
+        "n_ar": "صحيح البخاري",
+        "n_translit": "Ṣaḥīḥ al-Bukhārī",
+        "b_ar": "كتاب الإيمان",
+        "b_translit": "Kitāb al-Īmān",
+        "b": "Kitab Iman",
+        "no": "9",
+        "url": "https://dorar.net/hadith/sharh/9"
+      }
+    ],
+    "id": 9
+  },
+  {
+    "arabic": "حَدَّثَنَا سَعِيدُ بْنُ يَحْيَى بْنِ سَعِيدٍ الْقُرَشِيُّ قَالَ حَدَّثَنَا أَبِي قَالَ حَدَّثَنَا أَبُو بُرْدَةَ بْنُ عَبْدِ اللَّهِ بْنِ أَبِي بُرْدَةَ عَنْ أَبِي بُرْدَةَ عَنْ أَبِي مُوسَى رَضِيَ اللَّهُ عَنْهُ قَالَقَالُوا يَا رَسُولَ اللَّهِ أَيُّ الْإِسْلَامِ أَفْضَلُ قَالَ مَنْ سَلِمَ الْمُسْلِمُونَ مِنْ لِسَانِهِ وَيَدِهِ",
+    "terjemah": "Telah menceritakan kepada kami [Sa'id bin Yahya bin Sa'id Al Qurasyi] dia berkata, Telah menceritakan kepada kami [bapakku] berkata, bahwa Telah menceritakan kepada kami [Abu Burdah bin Abdullah bin Abu Burdah] dari [Abu Burdah] dari [Abu Musa] berkata: 'Wahai Rasulullah, Islam manakah yang paling utama?\" Rasulullah shallallahu 'alaihi wa sallam menjawab: \"Siapa yang Kaum Muslimin selamat dari lisan dan tangannya\".",
+    "status": "sahih",
+    "rawi_awal": "Abu Musa al-Ash'ari رضي الله عنه",
+    "sources": [
+      "Bukhari No. 10"
+    ],
+    "sanad": [
+      {
+        "name_ar": "الرسول محمد ﷺ",
+        "name_translit": "al-Rasūl Muḥammad ﷺ",
+        "role": "Muballigh Al-Wahyu",
+        "status": "ma'shum"
+      },
+      {
+        "name_ar": "أَبُو مُوسَى الْأَشْعَرِيُّ",
+        "name_translit": "Abu Musa al-Ash'ari (Abdullah bin Qays bin Sulaym al-Ash'ari)",
+        "role": "Sahabat",
+        "status": "sahabat"
+      },
+      {
+        "name_ar": "أَبُو بُرْدَةَ",
+        "name_translit": "Abu Burdah (Amir bin Abdullah bin Qays al-Ash'ari)",
+        "role": "Tabi'in",
+        "status": "tsiqah"
+      },
+      {
+        "name_ar": "أَبُو بُرْدَةَ بْنُ عَبْدِ اللَّهِ بْنِ أَبِي بُرْدَةَ",
+        "name_translit": "Abu Burdah bin Abdullah bin Abi Burdah (al-Burayd bin Abdullah bin Abi Burdah al-Ash'ari)",
+        "role": "Tabi' al-Tabi'in",
+        "status": "tsiqah"
+      },
+      {
+        "name_ar": "يَحْيَى بْنُ سَعِيدٍ الْقُرَشِيُّ",
+        "name_translit": "Yahya bin Sa'id al-Qurashi (Yahya bin Sa'id bin Aban al-Qurashi)",
+        "role": "Tabi' al-Tabi'in",
+        "status": "tsiqah"
+      },
+      {
+        "name_ar": "سَعِيدُ بْنُ يَحْيَى بْنِ سَعِيدٍ الْقُرَشِيُّ",
+        "name_translit": "Sa'id bin Yahya bin Sa'id al-Qurashi (Sa'id bin Yahya bin Sa'id bin Aban al-Umawi al-Qurashi)",
+        "role": "Perawi Imam Bukhari",
+        "status": "tsiqah"
+      }
+    ],
+    "hukum_detail": "Hadis ini diriwayatkan dalam Sahih al-Bukhari, yang secara ijma' (konsensus) ulama Ahlus Sunnah wal Jama'ah adalah kitab paling sahih setelah Al-Qur'an. Oleh karena itu, derajat kesahihannya adalah mutawatir maknawi dan tidak diragukan lagi.",
+    "ulama": [
+      {
+        "n": "Imam al-Bukhari",
+        "v": "Sahih (dengan penempatan dalam kitabnya)",
+        "s": "sahih"
+      },
+      {
+        "n": "Para Muhadditsin (Konsensus Umum)",
+        "v": "Diterima secara luas sebagai sahih",
+        "s": "sahih"
+      }
+    ],
+    "mukhrij": [
+      {
+        "n_ar": "صحيح البخاري",
+        "n_translit": "Sahih al-Bukhari",
+        "b_ar": "كتاب الإيمان",
+        "b_translit": "Kitab al-Iman",
+        "b": "Bab Iman",
+        "no": "10",
+        "url": "https://dorar.net/h/6d33f0eb340d25687794356a88b83dd4"
+      }
+    ],
+    "id": 10
+  },
+  {
+    "arabic": "حَدَّثَنَا عَمْرُو بْنُ خَالِدٍ قَالَ حَدَّثَنَا اللَّيْثُ عَنْ يَزِيدَ عَنْ أَبِي الْخَيْرِ عَنْ عَبْدِ اللَّهِ بْنِ عَمْرٍو رَضِيَ اللَّهُ عَنْهُمَا أَنَّ رَجُلًا سَأَلَ النَّبِيَّ صَلَّى اللَّهُ عَلَيْهِ وَسَلَّمَ أَيُّ الْإِسْلَامِ خَيْرٌ قَالَ تُطْعِمُ الطَّعَامَ وَتَقْرَأُ السَّلَامَ عَلَى مَنْ عَرَفْتَ وَمَنْ لَمْ تَعْرِفْ.",
+    "terjemah": "Telah menceritakan kepada kami ['Amru bin Khalid] berkata, Telah menceritakan kepada kami [Al Laits] dari [Yazid] dari [Abu Al Khair] dari [Abdullah bin 'Amru]; Ada seseorang yang bertanya kepada Nabi shallallahu 'alaihi wasallam; \"Islam manakah yang paling baik?\" Nabi shallallahu 'alaihi wasallam menjawab: \"Kamu memberi makan, mengucapkan salam kepada orang yang kamu kenal dan yang tidak kamu kenal\".",
+    "status": "sahih",
+    "rawi_awal": "Abdullah bin 'Amr bin al-'As رضي الله عنهما",
+    "sources": [
+      "Bukhari No. 11"
+    ],
+    "sanad": [
+      {
+        "name_ar": "الرسول محمد ﷺ",
+        "name_translit": "al-Rasūl Muḥammad ﷺ",
+        "role": "Muballigh Al-Wahyu",
+        "status": "ma'shum"
+      },
+      {
+        "name_ar": "عبد الله بن عمرو بن العاص",
+        "name_translit": "Abdullah bin 'Amr bin al-'As",
+        "role": "Sahabat",
+        "status": "sahabat"
+      },
+      {
+        "name_ar": "أبو الخير مرثد بن عبد الله اليزني",
+        "name_translit": "Abū al-Khayr Marthad bin 'Abdullāh al-Yazanī",
+        "role": "Tabi'i",
+        "status": "tsiqah"
+      },
+      {
+        "name_ar": "يزيد بن أبي حبيب المصري",
+        "name_translit": "Yazīd bin Abī Ḥabīb al-Miṣrī",
+        "role": "Tabi'i Tabi'in",
+        "status": "tsiqah"
+      },
+      {
+        "name_ar": "الليث بن سعد الفهمي",
+        "name_translit": "al-Layth bin Sa'd al-Fahmī",
+        "role": "Imam/Faqih",
+        "status": "tsiqah"
+      },
+      {
+        "name_ar": "عمرو بن خالد الحراني",
+        "name_translit": "'Amrū bin Khālid al-Ḥarrānī",
+        "role": "Muhaddith",
+        "status": "tsiqah"
+      }
+    ],
+    "hukum_detail": "Hadis ini diriwayatkan oleh Imam Bukhari dalam kitab Shahihnya, yang secara mutlak diakui sebagai kitab paling shahih setelah Al-Qur'an menurut konsensus mayoritas ulama Ahlussunnah wal Jama'ah. Oleh karena itu, semua hadis yang termuat di dalamnya, termasuk hadis ini, dinilai sahih dan diterima secara universal.",
+    "ulama": [
+      {
+        "n": "Al-Imam Muhammad bin Ismail Al-Bukhari",
+        "v": "Shahih",
+        "s": "sahih"
+      }
+    ],
+    "mukhrij": [
+      {
+        "n_ar": "صحيح البخاري",
+        "n_translit": "Sahih al-Bukhari",
+        "b_ar": "كتاب الإيمان - باب إطعام الطعام من الإسلام",
+        "b_translit": "Kitāb al-Īmān - Bāb Iṭʿām aṭ-Ṭaʿām min al-Islām",
+        "b": "Kitab Iman - Bab: Memberi Makan adalah Bagian dari Islam",
+        "no": "11",
+        "url": "https://dorar.net/hadith/sharh/10188"
+      }
+    ],
+    "id": 11
+  },
+  {
+    "arabic": "حَدَّثَنَا مُسَدَّدٌ قَالَ حَدَّثَنَا يَحْيَى عَنْ شُعْبَةَ عَنْ قَتَادَةَ عَنْ أَنَسٍ رَضِيَ اللَّهُ عَنْهُ عَنْ النَّبِيِّ صَلَّى اللَّهُ عَلَيْهِ وَسَلَّمَ وَعَنْ حُسَيْنٍ الْمُعَلِّمِ قَالَ حَدَّثَنَا قَتَادَةُ عَنْ أَنَسٍ عَنْ النَّبِيِّ صَلَّى اللَّهُ عَلَىهِ وَسَلَّمَ قَالَ لَا يُؤْمِنُ أَحَدُكُمْ حَتَّى يُحِبَّ لِأَخِيهِ مَا يُحِبُّ لِنَفْسِهِ",
+    "terjemah": "Telah menceritakan kepada kami [Musaddad] berkata, telah menceritakan kepada kami [Yahya] dari [Syu'bah] dari [Qotadah] dari [Anas] dari Nabi shallallahu 'alaihi wasallam Dan dari [Husain Al Mu'alim] berkata, telah menceritakan kepada kami [Qotadah] dari [Anas] dari Nabi shallallahu 'alaihi wasallam, beliau bersabda: \"Tidaklah beriman seseorang dari kalian sehingga dia mencintai untuk saudaranya sebagaimana dia mencintai untuk dirinya sendiri\".",
+    "status": "sahih",
+    "rawi_awal": "Anas bin Malik رضي الله عنه",
+    "sources": [
+      "Bukhari No. 12"
+    ],
+    "sanad": [
+      {
+        "name_ar": "الرسول محمد ﷺ",
+        "name_translit": "al-Rasūl Muḥammad ﷺ",
+        "role": "Muballigh Al-Wahyu",
+        "status": "ma'shum"
+      },
+      {
+        "name_ar": "أنس بن مالك",
+        "name_translit": "Anas ibn Mālik",
+        "role": "Sahabat",
+        "status": "sahabat"
+      },
+      {
+        "name_ar": "قتادة بن دعامة",
+        "name_translit": "Qatādah ibn Di'āmah",
+        "role": "Tabi'in",
+        "status": "tsiqah"
+      },
+      {
+        "name_ar": "شعبة بن الحجاج",
+        "name_translit": "Shu'bah ibn al-Ḥajjāj",
+        "role": "Tabi'in al-Tabi'in",
+        "status": "tsiqah"
+      },
+      {
+        "name_ar": "يحيى بن سعيد القطان",
+        "name_translit": "Yaḥyā ibn Sa'īd al-Qaṭṭān",
+        "role": "Tabi'in al-Tabi'in",
+        "status": "tsiqah"
+      },
+      {
+        "name_ar": "مسدد بن مسرهد",
+        "name_translit": "Musaddad ibn Musarhad",
+        "role": "Atba' al-Tabi'in",
+        "status": "tsiqah"
+      }
+    ],
+    "hukum_detail": "Hadis ini diriwayatkan oleh Imam al-Bukhari dalam kitab Shahihnya, yang secara konsensus ulama dianggap sebagai kitab paling sahih setelah Al-Qur'an. Sanadnya kuat dan memenuhi standar tertinggi keaslian. Imam al-Bukhari meriwayatkan melalui dua jalur dari gurunya, Musaddad: jalur pertama dari Yahya bin Sa'id al-Qattan dari Syu'bah (seperti yang dicantumkan dalam sanad utama di atas), dan jalur kedua dari Husain al-Mu'allim. Kedua jalur ini bertemu pada Qatadah bin Di'amah, yang meriwayatkan dari Anas bin Malik, dari Nabi ﷺ. Semua perawi dalam kedua jalur ini adalah tsiqah (terpercaya) dan memiliki hafalan yang kuat. Hadis ini juga merupakan salah satu dari 'Arba'in Nawawiyah' dan dianggap sebagai dasar akhlak dalam Islam, mengukuhkan status sahihnya tanpa keraguan.",
+    "ulama": [
+      {
+        "n": "Imam al-Bukhari",
+        "v": "Shahih (dengan periwayatannya)",
+        "s": "sahih"
+      },
+      {
+        "n": "al-Albani",
+        "v": "Shahih",
+        "s": "sahih"
+      }
+    ],
+    "mukhrij": [
+      {
+        "n_ar": "صحيح البخاري",
+        "n_translit": "Sahih al-Bukhari",
+        "b_ar": "بَابٌ: مِنَ الإِيمَانِ أَنْ يُحِبَّ لأَخِيهِ مَا يُحِبُّ لِنَفْسِهِ",
+        "b_translit": "Bāb: Min al-Īmān an Yuḥibba li-Akhīhi mā Yuḥibbu li-Nafsihi",
+        "b": "Bab: Termasuk Iman adalah Mencintai untuk Saudaranya Apa yang Dicintainya untuk Dirinya Sendiri",
+        "no": "12",
+        "url": "https://sunnah.com/bukhari:12"
+      }
+    ],
+    "id": 12
+  },
+  {
+    "arabic": "حَدَّثَنَا أَبُو الْيَمَانِ قَالَ أَخْبَرَنَا شُعَيْبٌ قَالَ حَدَّثَنَا أَبُو الزِّنَادِ عَنْ الْأَعْرَجِ عَنْ أَبِي هُرَيْرَةَ رَضِيَ اللَّهُ عَنْهُأَنَّ رَسُولَ اللَّهِ صَلَّى اللَّهُ عَلَيْهِ وَسَلَّمَ قَالَ فَوَالَّذِي نَفْسِي بِيَدِهِ لَا يُؤْمِنُ أَحَدُكُمْ حَتَّى أَكُونَ أَحَبَّ إِلَيْهِ مِنْ وَالِدِهِ وَوَلَدِهِ",
+    "terjemah": "Telah menceritakan kepada kami [Abu Al Yaman] berkata, telah mengabarkan kepada kami [Syu'aib] berkata, telah menceritakan kepada kami [Abu Az Zanad] dari [Al A'raj] dari [Abu Hurairah], bahwa Rasulullah shallallahu 'alaihi wasallam bersabda: \"Maka demi Zat yang jiwaku di tangan-Nya, tidaklah beriman seorang dari kalian hingga aku lebih dicintainya daripada orang tuanya dan anaknya\".",
+    "status": "sahih",
+    "rawi_awal": "Abu Hurairah رضي الله عنه",
+    "sources": [
+      "Bukhari No. 13"
+    ],
+    "sanad": [
+      {
+        "name_ar": "الرسول محمد ﷺ",
+        "name_translit": "al-Rasūl Muḥammad ﷺ",
+        "role": "Muballigh Al-Wahyu",
+        "status": "ma'shum"
+      },
+      {
+        "name_ar": "أَبِي هُرَيْرَةَ رَضِيَ اللَّهُ عَنْهُ",
+        "name_translit": "Abū Hurairah Raḍiyallāhu 'anhu",
+        "role": "Sahabat",
+        "status": "sahabat"
+      },
+      {
+        "name_ar": "الْأَعْرَجِ",
+        "name_translit": "al-A'raj (Abdurrahman ibn Hurmuz)",
+        "role": "Tabi'in",
+        "status": "tsiqah"
+      },
+      {
+        "name_ar": "أَبُو الزِّنَادِ",
+        "name_translit": "Abū al-Zinād (Abdullah ibn Dhakwan)",
+        "role": "Tabi'ut Tabi'in",
+        "status": "tsiqah"
+      },
+      {
+        "name_ar": "شُعَيْبٌ",
+        "name_translit": "Shu'ayb (Shu'ayb ibn Abī Ḥamzah)",
+        "role": "Tabi'ut Tabi'in",
+        "status": "tsiqah"
+      },
+      {
+        "name_ar": "أَبُو الْيَمَانِ",
+        "name_translit": "Abū al-Yamān (al-Ḥakam ibn Nāfiʻ)",
+        "role": "Atba'ut Tabi'in",
+        "status": "tsiqah"
+      }
+    ],
+    "hukum_detail": "Hadis ini diriwayatkan dalam Shahih al-Bukhari, yang merupakan kitab hadis paling sahih setelah Al-Qur'an menurut ijma' ulama. Sanadnya muttasil (bersambung), semua perawinya tsiqah (terpercaya), adil, dan dhabith (kuat hafalannya), serta tidak ada syadz (kejanggalan) maupun 'illah (cacat tersembunyi). Oleh karena itu, hadis ini berderajat sahih secara mutlak.",
+    "ulama": [
+      {
+        "n": "Al-Albani",
+        "v": "Sahih",
+        "s": "sahih"
+      }
+    ],
+    "mukhrij": [
+      {
+        "n_ar": "صحيح البخاري",
+        "n_translit": "Ṣaḥīḥ al-Bukhārī",
+        "b_ar": "كِتَابُ الإِيمَانِ",
+        "b_translit": "Kitāb al-Īmān",
+        "b": "Kitab Iman (Book of Faith)",
+        "no": "13",
+        "url": "https://dorar.net/h/b0d77e4810f645a2775a4306385a4282"
+      }
+    ],
+    "id": 13
+  },
+  {
+    "arabic": "حَدَّثَنَا يَعْقُوبُ بْنُ إِبْرَاهِيمَ قَالَ حَدَّثَنَا ابْنُ عُلَيَّةَ عَنْ عَبْدِ الْعَزِيزِ بْنِ صُهَيْبٍ عَنْ أَنَسٍ عَنْ النَّبِيِّ صَلَّى اللَّهُ عَلَيْهِ وَسَلَّمَ ح و حَدَّثَنَا آدَمُ قَالَ حَدَّثَنَا شُعْبَةُ عَنْ قَتَادَةَ عَنْ أَنَسٍ قَالَ قَالَ النَّبِيُّ صَلَّى اللَّهُ عَلَيْهِ وَسَلَّمَ: \"لَا يُؤْمِنُ أَحَدُكُمْ حَتَّى أَكُونَ أَحَبَّ إِلَيْهِ مِنْ وَالِدِهِ وَوَلَدِهِ وَالنَّاسِ أَجْمَعِينَ\"",
+    "terjemah": "Telah menceritakan kepada kami [Ya'qub bin Ibrahim] berkata, telah menceritakan kepada kami [Ibnu 'Ulayyah] dari [Abdul 'Aziz bin Shuhaib] dari [Anas] dari Nabi shallallahu 'alaihi wasallam Dan telah menceritakan pula kepada kami [Adam] berkata, telah menceritakan kepada kami [Syu'bah] dari [Qotadah] dari [Anas] berkata, Nabi shallallahu 'alaihi wasallam bersabda: \"Tidaklah beriman seorang dari kalian hingga aku lebih dicintainya daripada orang tuanya, anaknya dan dari manusia seluruhnya\".",
+    "status": "sahih",
+    "rawi_awal": "Anas bin Malik رضي الله عنه",
+    "sources": [
+      "Bukhari No. 14"
+    ],
+    "sanad": [
+      {
+        "name_ar": "الرسول محمد ﷺ",
+        "name_translit": "al-Rasūl Muḥammad ﷺ",
+        "role": "Muballigh Al-Wahyu",
+        "status": "ma'shum"
+      },
+      {
+        "name_ar": "أنس بن مالك رضي الله عنه",
+        "name_translit": "Anas bin Malik radiyallahu anhu",
+        "role": "Sahabat",
+        "status": "sahabat"
+      },
+      {
+        "name_ar": "عبد العزيز بن صهيب",
+        "name_translit": "Abdul 'Aziz bin Shuhaib",
+        "role": "Tabi'i",
+        "status": "tsiqah"
+      },
+      {
+        "name_ar": "إسماعيل بن إبراهيم (ابن علية)",
+        "name_translit": "Isma'il bin Ibrahim (Ibn 'Ulayyah)",
+        "role": "Tabi' at-Tabi'in",
+        "status": "tsiqah"
+      },
+      {
+        "name_ar": "يعقوب بن إبراهيم الدورقي",
+        "name_translit": "Ya'qub bin Ibrahim ad-Dawraqi",
+        "role": "Tabi' at-Tabi'in",
+        "status": "tsiqah"
+      },
+      {
+        "name_ar": "محمد بن إسماعيل البخاري",
+        "name_translit": "Muḥammad bin Ismā'īl al-Bukhārī",
+        "role": "Imam Mukhrij",
+        "status": "imam"
+      }
+    ],
+    "hukum_detail": "Hadis ini diriwayatkan oleh Imam Bukhari dalam Sahihnya, yang merupakan kitab paling sahih setelah Al-Qur'an. Konsensus ulama telah menetapkan bahwa seluruh hadis dalam Sahih Bukhari adalah sahih. Hadis ini memiliki dua jalur sanad (rantai perawi) yang berbeda namun bertemu pada sahabat Anas bin Malik radhiyallahu anhu. Jalur pertama melalui Abdul 'Aziz bin Shuhaib, Ibnu 'Ulayyah, dan Ya'qub bin Ibrahim. Jalur kedua (ditandai dengan 'ح و') melalui Qatadah, Syu'bah, dan Adam bin Abi Iyas. Kedua jalur ini mengandung perawi-perawi tsiqah (terpercaya) dan mutqin (kuat hafalan), sehingga menguatkan keaslian hadis ini. Bahkan Qatadah yang dikenal sebagai mudallis, riwayatnya dalam Bukhari dari Anas dianggap telah terjamin kebersambungannya dan kesahihannya.",
+    "ulama": [
+      {
+        "n": "Konsensus Ulama",
+        "v": "Seluruh hadis dalam Sahih al-Bukhari diterima sebagai sahih secara mutawatir ma'nawi oleh umat Islam.",
+        "s": "sahih"
+      },
+      {
+        "n": "Muhammad Nashiruddin al-Albani",
+        "v": "Sahih",
+        "s": "sahih"
+      }
+    ],
+    "mukhrij": [
+      {
+        "n_ar": "صحيح البخاري",
+        "n_translit": "Sahih al-Bukhari",
+        "b_ar": "كتاب الإيمان",
+        "b_translit": "Kitab al-Iman",
+        "b": "Bab Iman",
+        "no": "14",
+        "url": "https://dorar.net/h/6ad9991316b2cfd350993952f10b7132"
+      }
+    ],
+    "id": 14
+  },
+  {
+    "arabic": "حَدَّثَنَا مُحَمَّدُ بْنُ الْمُثَنَّى قَالَ حَدَّثَنَا عَبْدُ الْوَهَّابِ الثَّقَفِيُّ قَالَ حَدَّثَنَا أَيُّوبُ عَنْ أَبِي قِلَابَةَ عَنْ أَنَسِ بْنِ مَالِكٍ رَضِيَ اللَّهُ عَنْهُعَنْ النَّبِيِّ صَلَّى اللَّهُ عَلَيْهِ وَسَلَّمَ قَالَ ثَلَاثٌ مَنْ كُنَّ فِيهِ وَجَدَ حَلَاوَةَ الْإِيمَانِ أَنْ يَكُونَ اللَّهُ وَرَسُولُهُ أَحَبَّ إِلَيْهِ مِمَّا سِوَاهُمَا وَأَنْ يُحِبَّ الْمَرْءَ لَا يُحِبُّهُ إِلَّا لِلَّهِ وَأَنْ يَكْرَهَ أَنْ يَعُودَ فِي الْكُفْرِ كَمَا يَكْرَهُ أَنْ يُقْذَفَ فِي النَّارِ",
+    "terjemah": "Telah menceritakan kepada kami [Muhammad bin Al Mutsanna] berkata, telah menceritakan kepada kami [Abdul Wahhab Ats Tsaqafi] berkata, telah menceritakan kepada kami [Ayyub] dari [Abu Qilabah] dari [Anas bin Malik] dari Nabi shallallahu 'alaihi wa sallam, beliau bersabda: \"Tiga perkara yang apabila ada pada diri seseorang, ia akan mendapatkan manisnya iman: Dijadikannya Allah dan Rasul-Nya lebih dicintainya dari selain keduanya. Jika ia mencintai seseorang, dia tidak mencintainya kecuali karena Allah. Dan dia benci kembali kepada kekufuran seperti dia benci bila dilempar ke neraka\"",
+    "status": "sahih",
+    "rawi_awal": "Anas bin Malik رضي الله عنه",
+    "sources": [
+      "Bukhari No. 15"
+    ],
+    "sanad": [
+      {
+        "name_ar": "الرسول محمد ﷺ",
+        "name_translit": "al-Rasūl Muḥammad ﷺ",
+        "role": "Muballigh Al-Wahyu",
+        "status": "ma'shum"
+      },
+      {
+        "name_ar": "أنس بن مالك",
+        "name_translit": "Anas ibn Mālik",
+        "role": "Sahabat",
+        "status": "sahabat"
+      },
+      {
+        "name_ar": "أبو قلابة عبد الله بن زيد الجرمي",
+        "name_translit": "Abū Qilābah Abdullāh ibn Zayd al-Jarmi",
+        "role": "Tabi'in",
+        "status": "tsiqah"
+      },
+      {
+        "name_ar": "أيوب السختياني",
+        "name_translit": "Ayyūb as-Sakhtiyānī",
+        "role": "Tabi'in",
+        "status": "tsiqah"
+      },
+      {
+        "name_ar": "عبد الوهاب الثقفي",
+        "name_translit": "Abd al-Wahhāb ath-Thaqafī",
+        "role": "Atba' al-Tabi'in",
+        "status": "tsiqah"
+      },
+      {
+        "name_ar": "محمد بن المثنى أبو موسى الزمن",
+        "name_translit": "Muḥammad ibn al-Muthannā Abū Mūsā al-Zamani",
+        "role": "Atba' al-Tabi'in / Guru Imam Bukhari",
+        "status": "tsiqah"
+      }
+    ],
+    "hukum_detail": "Hadis ini berstatus sahih secara mutlak. Ia diriwayatkan oleh Imam Bukhari dalam kitab Shahihnya, yang merupakan kitab paling sahih setelah Al-Qur'an menurut konsensus para ulama Islam. Rantai sanadnya terdiri dari para perawi yang tsiqah (terpercaya dan kuat hafalannya) dari kalangan Sahabat, Tabi'in, hingga Atba' al-Tabi'in, sehingga memenuhi syarat-syarat kesahihan yang tertinggi.",
+    "ulama": [
+      {
+        "n": "Al-Bukhari",
+        "v": "Shahih",
+        "s": "sahih"
+      },
+      {
+        "n": "Muslim",
+        "v": "Shahih",
+        "s": "sahih"
+      },
+      {
+        "n": "Ibnu Hajar al-Asqalani",
+        "v": "Shahih",
+        "s": "sahih"
+      },
+      {
+        "n": "Al-Albani",
+        "v": "Shahih",
+        "s": "sahih"
+      }
+    ],
+    "mukhrij": [
+      {
+        "n_ar": "صحيح البخاري",
+        "n_translit": "Ṣaḥīḥ al-Bukhārī",
+        "b_ar": "كتاب الإيمان، باب حلاوة الإيمان",
+        "b_translit": "Kitāb al-Īmān, Bāb Ḥalāwat al-Īmān",
+        "b": "Kitab Iman, Bab Manisnya Iman",
+        "no": "15",
+        "url": "https://dorar.net/h/b0d778d91b869f37c449c25367b66a5c"
+      }
+    ],
+    "id": 15
+  },
+  {
+    "arabic": "حَدَّثَنَا أَبُو الْوَلِيدِ قَالَ حَدَّثَنَا شُعْبَةُ قَالَ أَخْبَرَنِي عَبْدُ اللَّهِ بْنُ عَبْدِ اللَّهِ بْنِ جَبْرٍ قَالَ سَمِعْتُ أَنَسًاعَنْ النَّبِيِّ صَلَّى اللَّهُ عَلَيْهِ وَسَلَّمَ قَالَ آيَةُ الْإِيمَانِ حُبُّ الْأَنْصَارِ وَآيَةُ النِّفَاقِ بُغْضُ الْأَنْصَارِ",
+    "terjemah": "Telah menceritakan kepada kami [Abu Al Walid] berkata, telah menceritakan kepada kami [Syu'bah] telah mengabarkan kepadaku [Abdullah bin Abdullah bin Jabar], berkata; aku mendengar [Anas] dari Nabi shallallahu 'alaihi wasallam, beliau bersabda: \"Tanda iman adalah mencintai (kaum) Anshar dan tanda nifaq adalah membenci (kaum) Anshar\".",
+    "status": "sahih",
+    "rawi_awal": "Anas bin Malik رضي الله عنه",
+    "sources": [
+      "Bukhari No. 16"
+    ],
+    "sanad": [
+      {
+        "name_ar": "الرسول محمد ﷺ",
+        "name_translit": "al-Rasūl Muḥammad ﷺ",
+        "role": "Muballigh Al-Wahyu",
+        "status": "ma'shum"
+      },
+      {
+        "name_ar": "أنس بن مالك",
+        "name_translit": "Anas bin Malik",
+        "role": "Sahabat",
+        "status": "sahabat"
+      },
+      {
+        "name_ar": "عبد الله بن عبد الله بن جبر",
+        "name_translit": "Abdullah bin Abdullah bin Jabr",
+        "role": "Tabi'in",
+        "status": "tsiqah"
+      },
+      {
+        "name_ar": "شعبة بن الحجاج",
+        "name_translit": "Shu'bah bin al-Hajjaj",
+        "role": "Tabi' at-Tabi'in, Imam",
+        "status": "tsiqah"
+      },
+      {
+        "name_ar": "أبو الوليد هشام بن عبد الملك الطيالسي",
+        "name_translit": "Abu al-Walid Hisham bin Abdul Malik at-Tayalisi",
+        "role": "Tabi' at-Tabi'in, Imam",
+        "status": "tsiqah"
+      }
+    ],
+    "hukum_detail": "Hadis ini diriwayatkan dalam Sahih al-Bukhari, yang secara ijma' (konsensus) ulama Ahlus Sunnah wal Jama'ah adalah kitab paling sahih setelah Al-Qur'an. Seluruh sanadnya terdiri dari perawi yang tsiqah (terpercaya) dan muttasil (bersambung), sehingga derajatnya adalah sahih tanpa keraguan.",
+    "ulama": [
+      {
+        "n": "Imam al-Bukhari",
+        "v": "Shahih",
+        "s": "sahih"
+      },
+      {
+        "n": "Ibnu Hajar al-Asqalani",
+        "v": "Shahih",
+        "s": "sahih"
+      },
+      {
+        "n": "al-Albani",
+        "v": "Shahih",
+        "s": "sahih"
+      }
+    ],
+    "mukhrij": [
+      {
+        "n_ar": "صحيح البخاري",
+        "n_translit": "Sahih al-Bukhari",
+        "b_ar": "كتاب الإيمان، باب علامة الإيمان حب الأنصار",
+        "b_translit": "Kitab al-Iman, Bab 'Alamatu al-Iman Hubbu al-Ansar",
+        "b": "Kitab Iman, Bab Tanda Iman adalah Mencintai Anshar",
+        "no": "16",
+        "url": "https://dorar.net"
+      }
+    ],
+    "id": 16
+  },
+  {
+    "arabic": "حَدَّثَنَا أَبُو الْيَمَانِ قَالَ أَخْبَرَنَا شُعَيْبٌ عَنْ الزُّهْرِيِّ قَالَ أَخْبَرَنِي أَبُو إِدْرِيسَ عَائِذُ اللَّهِ بْنُ عَبْدِ اللَّهِ أَنَّ عُبَادَةَ بْنَ الصَّامِتِ رَضِيَ اللَّهُ عَنْهُ وَكَانَ شَهِدَ بَدْرًا وَهُوَ أَحَدُ النُّقَبَاءِ لَيْلَةَ الْعَقَبَةِ أَنَّ رَسُولَ اللَّهِ صَلَّى اللَّهُ عَلَيْهِ وَسَلَّمَ قَالَ وَحَوْلَهُ عِصَابَةٌ مِنْ أَصْحَابِهِ بَايِعُونِي عَلَى أَنْ لَا تُشْرِكُوا بِاللَّهِ شَيْئًا وَلَا تَسْرِقُوا وَلَا تَزْنُوا وَلَا تَقْتُلُوا أَوْلَادَكُمْ وَلَا تَأْتُوا بِبُهْتَانٍ تَفْتَرُونَهُ بَيْنَ أَيْدِيكُمْ وَأَرْجُلِكُمْ وَلَا تَعْصُوا فِي مَعْرُوفٍ فَمَنْ وَفَى مِنْكُمْ فَأَجْرُهُ عَلَى اللَّهِ وَمَنْ أَصَابَ مِنْ ذَلِكَ شَيْئًا فَعُوقِبَ فِي الدُّنْيَا فَهُوَ كَفَّارَةٌ لَهُ وَمَنْ أَصَابَ مِنْ ذَلِكَ شَيْئًا ثُمَّ سَتَرَهُ اللَّهُ فَهُوَ إِلَى اللَّهِ إِنْ شَاءَ عَفَا عَنْهُ وَإِنْ شَاءَ عَاقَبَهُ فَبَايَعْنَاهُ عَلَى ذَلِك",
+    "terjemah": "Telah menceritakan kepada kami [Abu Al Yaman] berkata, telah mengabarkan kepada kami [Syu'aib] dari [Az Zuhri] berkata, telah mengabarkan kepada kami [Abu Idris 'Aidzullah bin Abdullah], bahwa ['Ubadah bin Ash Shamit] adalah sahabat yang ikut perang Badar dan juga salah seorang yang ikut bersumpah pada malam Aqobah, dia berkata; bahwa Rasulullah shallallahu 'alaihi wasallam bersabda ketika berada ditengah-tengah sebagian sahabat: \"Berbai'atlah kalian kepadaku untuk tidak menyekutukan Allah dengan sesuatu apapun, tidak mencuri, tidak berzina, tidak membunuh anak-anak kalian, tidak membuat kebohongan yang kalian ada-adakan antara tangan dan kaki kalian, tidak bermaksiat dalam perkara yang ma'ruf. Barangsiapa diantara kalian yang memenuhinya maka pahalanya ada pada Allah dan barangsiapa yang melanggar dari hal tersebut lalu Allah menghukumnya di dunia maka itu adalah kafarat baginya, dan barangsiapa yang melanggar dari hal-hal tersebut kemudian Allah menutupinya (tidak menghukumnya di dunia) maka urusannya kembali kepada Allah, jika Dia mau, dimaafkannya atau disiksanya\". Maka kami membai'at Beliau untuk perkara-perkara tersebut.",
+    "status": "sahih",
+    "rawi_awal": "Ubadah bin Ash Shamit رضي الله عنه",
+    "sources": [
+      "Bukhari No. 17"
+    ],
+    "sanad": [
+      {
+        "name_ar": "الرسول محمد ﷺ",
+        "name_translit": "al-Rasūl Muḥammad ﷺ",
+        "role": "Muballigh Al-Wahyu",
+        "status": "ma'shum"
+      },
+      {
+        "name_ar": "عُبَادَةَ بْنَ الصَّامِتِ",
+        "name_translit": "ʿUbādah ibn al-Ṣāmit",
+        "role": "Sahabat",
+        "status": "sahabat"
+      },
+      {
+        "name_ar": "أَبُو إِدْرِيسَ عَائِذُ اللَّهِ بْنُ عَبْدِ اللَّهِ",
+        "name_translit": "Abū Idrīs ʿĀ'idhullāh ibn ʿAbdillāh",
+        "role": "Tabi'in",
+        "status": "tsiqah"
+      },
+      {
+        "name_ar": "الزُّهْرِيِّ",
+        "name_translit": "az-Zuhri",
+        "role": "Imam Tabi'in",
+        "status": "tsiqah"
+      },
+      {
+        "name_ar": "شُعَيْبٌ",
+        "name_translit": "Shuʿayb ibn Abī Ḥamzah",
+        "role": "Tabi' al-Tabi'in",
+        "status": "tsiqah"
+      },
+      {
+        "name_ar": "أَبُو الْيَمَانِ",
+        "name_translit": "Abū al-Yamān al-Ḥakam ibn Nāfiʿ",
+        "role": "Tabi' al-Tabi'in (Guru Imam Bukhari)",
+        "status": "tsiqah"
+      }
+    ],
+    "hukum_detail": "Hadis ini diriwayatkan dalam Sahih al-Bukhari, yang secara konsensus ulama Muslim dari berbagai mazhab dan generasi diakui sebagai kitab paling sahih setelah Al-Qur'an. Keotentikannya telah diterima secara universal (muttafaq 'alayh), menjadikannya salah satu hadis dengan derajat sahih tertinggi dan tidak ada perselisihan mengenai validitas sanad maupun matannya.",
+    "ulama": [
+      {
+        "n": "Ijma' Ulama",
+        "v": "Konsensus Mutlak",
+        "s": "sahih"
+      }
+    ],
+    "mukhrij": [
+      {
+        "n_ar": "صحيح البخاري",
+        "n_translit": "Sahih al-Bukhari",
+        "b_ar": "كتاب الإيمان، باب أَدَاءُ الْخُمُسِ مِنَ الإِيمَانِ",
+        "b_translit": "Kitāb al-Īmān, Bāb Adā' al-Khumus min al-Īmān",
+        "b": "Kitab Iman, Bab Pembayaran Khumus Adalah Bagian dari Iman",
+        "no": "17",
+        "url": "https://dorar.net/hadith/book/1"
+      }
+    ],
+    "id": 17
+  },
+  {
+    "arabic": "حَدَّثَنَا عَبْدُ اللَّهِ بْنُ مَسْلَمَةَ عَنْ مَالِكٍ عَنْ عَبْدِ الرَّحْمَنِ بْنِ عَبْدِ اللَّهِ بْنِ عَبْدِ الرَّحْمَنِ بْنِ أَبِي صَعْصَعَةَ عَنْ أَبِيهِ عَنْ أَبِي سَعِيدٍ الْخُدْرِيِّ رَضِيَ اللَّهُ عَنْهُ أَنَّهُ قَالَقَالَ رَسُولُ اللَّهِ صَلَّى اللَّهُ عَلَيْهِ وَسَلَّمَ يُوشِكُ أَنْ يَكُونَ خَيْرَ مَالِ الْمُسْلِمِ غَنَمٌ يَتْبَعُ بِهَا شَعَفَ الْجِبَالِ وَمَوَاقِعَ الْقَطْرِ يَفِرُّ بِدِينِهِ مِنْ الْفِتَنِ",
+    "terjemah": "Telah menceritakan kepada kami [Abdullah bin Maslamah] dari [Malik] dari [Abdurrahman bin Abdullah bin Abdurrahman bin Abu Sha'Sha'ah] dari [bapaknya] dari [Abu Sa'id Al Khudri] bahwa dia berkata, Rasulullah shallallahu 'alaihi wasallam bersabda: \"Hampir saja terjadi (suatu zaman) harta seorang muslim yang paling baik adalah kambing yang digembalakannya di puncak gunung dan tempat-tempat terpencil, dia pergi menghindar dengan membawa agamanya disebabkan takut terkena fitnah\".",
+    "status": "sahih",
+    "rawi_awal": "Abu Sa'id Al Khudri رضي الله عنه",
+    "sources": [
+      "Bukhari (7088)"
+    ],
+    "sanad": [
+      {
+        "name_ar": "الرسول محمد ﷺ",
+        "name_translit": "al-Rasūl Muḥammad ﷺ",
+        "role": "Muballigh Al-Wahyu",
+        "status": "ma'shum"
+      },
+      {
+        "name_ar": "أبو سعيد الخدري",
+        "name_translit": "Abū Saʿīd al-Khudrī",
+        "role": "Sahabat",
+        "status": "sahabat"
+      },
+      {
+        "name_ar": "عبد الله بن عبد الرحمن بن أبي صعصعة",
+        "name_translit": "ʿAbdullāh ibn ʿAbd ar-Raḥmān ibn Abī Saʿṣaʿah",
+        "role": "Tabi'i",
+        "status": "tsiqah"
+      },
+      {
+        "name_ar": "عبد الرحمن بن عبد الله بن عبد الرحمن بن أبي صعصعة",
+        "name_translit": "ʿAbd ar-Raḥmān ibn ʿAbdullāh ibn ʿAbd ar-Raḥmān ibn Abī Saʿṣaʿah",
+        "role": "Tabi'in",
+        "status": "tsiqah"
+      },
+      {
+        "name_ar": "مالك بن أنس",
+        "name_translit": "Mālik ibn Anas",
+        "role": "Imam Tabi'it Tabi'in",
+        "status": "imam"
+      },
+      {
+        "name_ar": "عبد الله بن مسلمة القعنبي",
+        "name_translit": "ʿAbdullāh ibn Maslamah al-Qaʿnabī",
+        "role": "Imam Tabi'it Tabi'in",
+        "status": "tsiqah"
+      }
+    ],
+    "hukum_detail": "Hadis ini diriwayatkan oleh Imam Bukhari dalam Sahihnya. Hadis yang ada dalam Sahih Bukhari secara konsensus ulama ahli hadis hukumnya sahih, sehingga tidak memerlukan penilaian derajat tambahan. Berdasarkan matan dan sanad yang diberikan, hadis ini adalah Hadis Bukhari No. 7088 (dalam Kitab Al-Fitan), bukan No. 18. Hadis No. 18 dalam Sahih Bukhari memiliki matan dan sanad yang berbeda.",
+    "ulama": [
+      {
+        "n": "Kesepakatan Ulama",
+        "v": "Sahih Li Dhatih (karena ada di Sahih Bukhari)",
+        "s": "sahih"
+      },
+      {
+        "n": "Al-Albani",
+        "v": "Sahih",
+        "s": "sahih"
+      }
+    ],
+    "mukhrij": [
+      {
+        "n_ar": "صحيح البخاري",
+        "n_translit": "Ṣaḥīḥ al-Bukhārī",
+        "b_ar": "كتاب الفتن",
+        "b_translit": "Kitāb al-Fitan",
+        "b": "Kitab Fitnah-fitnah",
+        "no": "7088",
+        "url": "https://dorar.net/hadith/sharh/12911"
+      }
+    ],
+    "id": 18
+  },
+  {
+    "arabic": "حَدَّثَنَا مُحَمَّدُ بْنُ سَلَامٍ قَالَ أَخْبَرَنَا عَبْدَةُ عَنْ هِشَامٍ عَنْ أَبِيهِ عَنْ عَائِشَةَ قَالَتْكَانَ رَسُولُ اللَّهِ صَلَّى اللَّهُ عَلَيْهِ وَسَلَّمَ إِذَا أَمَرَهُمْ أَمَرَهُمْ مِنْ الْأَعْمَالِ بِمَا يُطِيقُونَ قَالُوا إِنَّا لَسْنَا كَهَيْئَتِكَ يَا رَسُولَ اللَّهِ إِنَّ اللَّهَ قَدْ غَفَرَ لَكَ مَا تَقَدَّمَ مِنْ ذَنْبِكَ وَمَا تَأَخَّرَ فَيَغْضَبُ حَتَّى يُعْرَفَ الْغَضَبُ فِي وَجْهِهِ ثُمَّ يَقُولُ إِنَّ أَتْقَاكُمْ وَأَعْلَمَكُمْ بِاللَّهِ أَنَا",
+    "terjemah": "Telah menceritakan kepada kami [Muhammad bin Salam] berkata, telah mengabarkan kepada kami ['Abdah] dari [Hisyam] dari [bapaknya] dari [Aisyah] berkata: \"Rasulullah shallallahu 'alaihi wasallam bila memerintahkan kepada para sahabat, Beliau memerintahkan untuk melakukan amalan yang mampu mereka kerjakan, kemudian para sahabat berkata; \"Kami tidaklah seperti engkau, ya Rasulullah, karena engkau sudah diampuni dosa-dosa yang lalu dan yang akan datang\". Maka Beliau shallallahu 'alaihi wasallam menjadi marah yang dapat terlihat dari wajahnya, kemudian bersabda: \"Sesungguhnya yang paling taqwa dan paling mengerti tentang Allah diantara kalian adalah aku\".",
+    "status": "sahih",
+    "rawi_awal": "Aisyah رضي الله عنها",
+    "sources": [
+      "Bukhari No. 19"
+    ],
+    "sanad": [
+      {
+        "name_ar": "الرسول محمد ﷺ",
+        "name_translit": "al-Rasūl Muḥammad ﷺ",
+        "role": "Muballigh Al-Wahyu",
+        "status": "ma'shum"
+      },
+      {
+        "name_ar": "عائشة بنت أبي بكر الصديق",
+        "name_translit": "ʿĀʾishah bint Abī Bakr al-Ṣiddīq",
+        "role": "Sahabiyah, Umm al-Mu'minin",
+        "status": "sahabiyah"
+      },
+      {
+        "name_ar": "عروة بن الزبير بن العوام",
+        "name_translit": "ʿUrwah ibn al-Zubayr ibn al-ʿAwwām",
+        "role": "Tabi'i, Faqih",
+        "status": "tsiqah"
+      },
+      {
+        "name_ar": "هشام بن عروة بن الزبير",
+        "name_translit": "Hishām ibn ʿUrwah ibn al-Zubayr",
+        "role": "Tabi'i",
+        "status": "tsiqah"
+      },
+      {
+        "name_ar": "عبدة بن سليمان الكلابي",
+        "name_translit": "ʿAbdah ibn Sulaymān al-Kilābī",
+        "role": "Imam, Muhaddith",
+        "status": "tsiqah"
+      },
+      {
+        "name_ar": "محمد بن سلام البيكندي",
+        "name_translit": "Muḥammad ibn Salām al-Baykandī",
+        "role": "Imam, Muhaddith, Syaikh al-Bukhari",
+        "status": "tsiqah"
+      }
+    ],
+    "hukum_detail": "Hadis ini diriwayatkan oleh Imam Al-Bukhari dalam kitab Shahihnya, yang merupakan kitab paling sahih setelah Al-Qur'an. Hadis-hadis dalam Shahih Al-Bukhari secara ijma' (konsensus) ulama disepakati kesahihannya, sehingga tidak ada keraguan sedikit pun mengenai status hadis ini.",
+    "ulama": [
+      {
+        "n": "إجماع الأمة",
+        "v": "صحيح",
+        "s": "sahih"
+      }
+    ],
+    "mukhrij": [
+      {
+        "n_ar": "صحيح البخاري",
+        "n_translit": "Ṣaḥīḥ al-Bukhārī",
+        "b_ar": "كتاب الإيمان - باب: قَوْلِ النَّبِيِّ صَلَّى اللَّهُ عَلَيْهِ وَسَلَّمَ: أَنَا أَعْلَمُكُمْ بِاللَّهِ، وَأَنَّ الْمَعْرِفَةَ فِعْلُ الْقَلْبِ",
+        "b_translit": "Kitāb al-Īmān - Bāb: Qawl al-Nabī ṣallá Allāhu ʿalayhi wa-sallam: Anā Aʿlamukum bi-Allāhi, wa anna al-Maʿrifatu fiʿl al-Qalb",
+        "b": "Kitab Iman - Bab: Sabda Nabi ﷺ: Aku adalah orang yang paling tahu tentang Allah di antara kalian, dan bahwa pengetahuan adalah perbuatan hati",
+        "no": "19",
+        "url": "https://dorar.net/hadith/sharh/3847"
+      }
+    ],
+    "id": 19
+  },
+  {
+    "arabic": "حَدَّثَنَا سُلَيْمَانُ بْنُ حَرْبٍ قَالَ حَدَّثَنَا شُعْبَةُ عَنْ قَتَادَةَ عَنْ أَنَسِ بْنِ مَالِكٍ رَضِيَ اللَّهُ عَنْهُ عَنِ النَّبِيِّ صَلَّى اللَّهُ عَلَيْهِ وَسَلَّمَ قَالَ: \"ثَلَاثٌ مَنْ كُنَّ فِيهِ وَجَدَ حَلَاوَةَ الْإِيمَانِ: مَنْ كَانَ اللَّهُ وَرَسُولُهُ أَحَبَّ إِلَيْهِ مِمَّا سِوَاهُمَا، وَمَنْ أَحَبَّ عَبْدًا لَا يُحِبُّهُ إِلَّا لِلَّهِ عَزَّ وَجَلَّ، وَمَنْ يَكْرَهُ أَنْ يَعُودَ فِي الْكُفْرِ بَعْدَ إِذْ أَنْقَذَهُ اللَّهُ مِنْهُ كَمَا يَكْرَهُ أَنْ يُلْقَى فِي النَّارِ.\"",
+    "terjemah": "Telah menceritakan kepada kami [Sulaiman bin Harb] berkata, telah menceritakan kepada kami [Syu'bah] dari [Qotadah] dari [Anas bin Malik] dari Nabi shallallahu 'alaihi wasallam, beliau bersabda: \"Tiga (perkara) yang apabila ada pada diri seseorang, ia akan mendapatkan manisnya iman: Allah dan Rasul-Nya lebih dicintainya dari selain keduanya. Dan siapa yang bila mencintai seseorang, dia tidak mencintai orang itu kecuali karena Allah 'azza wajalla. Dan siapa yang benci kembali kepada kekufuran seperti dia benci bila dilempar ke neraka\".",
+    "status": "sahih",
+    "rawi_awal": "Anas bin Malik رضي الله عنه",
+    "sources": [
+      "Bukhari No. 20"
+    ],
+    "sanad": [
+      {
+        "name_ar": "الرسول محمد ﷺ",
+        "name_translit": "al-Rasūl Muḥammad ﷺ",
+        "role": "Muballigh Al-Wahyu",
+        "status": "ma'shum"
+      },
+      {
+        "name_ar": "أنس بن مالك",
+        "name_translit": "Anas ibn Malik",
+        "role": "Sahabat",
+        "status": "sahabat"
+      },
+      {
+        "name_ar": "قتادة بن دعامة السدوسي",
+        "name_translit": "Qatadah ibn Di'amah as-Sadusi",
+        "role": "Tabi'in",
+        "status": "tsiqah"
+      },
+      {
+        "name_ar": "شعبة بن الحجاج",
+        "name_translit": "Shu'bah ibn al-Hajjaj",
+        "role": "Imam Muhaddith",
+        "status": "tsiqah, imam"
+      },
+      {
+        "name_ar": "سليمان بن حرب الأزدي",
+        "name_translit": "Sulayman ibn Harb al-Azdi",
+        "role": "Imam Muhaddith",
+        "status": "tsiqah, imam"
+      },
+      {
+        "name_ar": "محمد بن إسماعيل البخاري",
+        "name_translit": "Muhammad ibn Isma'il al-Bukhari",
+        "role": "Mukhrij / Imam",
+        "status": "tsiqah, imam"
+      }
+    ],
+    "hukum_detail": "Hadis ini berderajat sahih secara mutlak (ijma' ulama) karena diriwayatkan oleh Imam Bukhari dalam kitab Shahihnya. Seluruh perawi dalam sanad ini dari Nabi Muhammad ﷺ hingga Imam Bukhari adalah perawi yang sangat tsiqah (terpercaya) dan hafidz (penghafal), memenuhi syarat kesahihan hadis tertinggi. Tidak ada illat (cacat tersembunyi) maupun syadz (kejanggalan) yang ditemukan pada sanad atau matannya. Keberadaan hadis ini di Sahih al-Bukhari sudah menjadi jaminan keautentikannya.",
+    "ulama": [
+      {
+        "n": "Konsensus Ulama Ahlus Sunnah Wal Jama'ah",
+        "v": "Sahih",
+        "s": "sahih"
+      }
+    ],
+    "mukhrij": [
+      {
+        "n_ar": "صحيح البخاري",
+        "n_translit": "Sahih al-Bukhari",
+        "b_ar": "كتاب الإيمان",
+        "b_translit": "Kitāb al-Īmān",
+        "b": "Kitab Iman",
+        "no": "20",
+        "url": "https://dorar.net"
+      }
+    ],
+    "id": 20
+  },
+  {
+    "arabic": "حَدَّثَنَا إِسْمَاعِيلُ قَالَ حَدَّثَنِي مَالِكٌ عَنْ عَمْرِو بْنِ يَحْيَى الْمَازِنِيِّ عَنْ أَبِيهِ عَنْ أَبِي سَعِيدٍ الْخُدْرِيِّ رَضِيَ اللَّهُ عَنْهُ عَنِ النَّبِيِّ صَلَّى اللَّهُ عَلَيْهِ وَسَلَّمَ قَالَ: يَدْخُلُ أَهْلُ الْجَنَّةِ الْجَنَّةَ وَأَهْلُ النَّارِ النَّارَ، ثُمَّ يَقُولُ اللَّهُ تَعَالَى: أَخْرِجُوا مِنَ النَّارِ مَنْ كَانَ فِي قَلْبِهِ مِثْقَالُ حَبَّةٍ مِنْ خَرْدَلٍ مِنْ إِيمَانٍ فَيُخْرَجُونَ مِنْهَا قَدِ اسْوَدُّوا، فَيُلْقَوْنَ فِي نَهَرِ الْحَيَا أَوْ الْحَيَاةِ – شَكَّ مَالِكٌ – فَيَنْبُتُونَ كَمَا تَنْبُتُ الْحِبَّةُ فِي جَانِبِ السَّيْلِ، أَلَمْ تَرَ أَنَّهَا تَخْرُجُ صَفْرَاءَ مُلْتَوِيَةً. قَالَ وُهَيْبٌ حَدَّثَنَا عَمْرٌو: \"الْحَيَاةِ\"، وَقَالَ: \"خَرْدَلٍ مِنْ خَيْرٍ\".",
+    "terjemah": "Telah menceritakan kepada kami [Isma'il] berkata, telah menceritakan kepada kami [Malik] dari ['Amru bin Yahya Al-Mazani] dari [ayahnya] dari [Abu Sa'id Al-Khudri] dari Nabi shallallahu 'alaihi wasallam, beliau bersabda: \"Ahli surga telah masuk ke surga dan ahli neraka telah masuk neraka. Lalu Allah Ta'ala berfirman: 'Keluarkan dari neraka siapa yang di dalam hatinya ada iman sebesar biji sawi.' Maka mereka keluar dari neraka dalam kondisi yang telah menghitam gosong, kemudian dimasukkan ke dalam sungai Al-Haya atau Al-Hayah.\" -Malik ragu. - \"Lalu mereka tumbuh bersemi seperti tumbuhnya benih di tepi aliran sungai. Tidakkah kamu perhatikan bagaimana ia keluar dengan warna kekuningan.\" Berkata [Wuhaib], telah menceritakan kepada kami ['Amru]: \"(Sungai) Kehidupan.\" Dan berkata: \"Seberat biji sawi dari kebaikan.\"",
+    "status": "sahih",
+    "rawi_awal": "Abu Sa'id al-Khudri رضي الله عنه",
+    "sources": [
+      "Bukhari No. 21"
+    ],
+    "sanad": [
+      {
+        "name_ar": "الرسول محمد ﷺ",
+        "name_translit": "al-Rasūl Muḥammad ﷺ",
+        "role": "Muballigh Al-Wahyu",
+        "status": "ma'shum"
+      },
+      {
+        "name_ar": "أبو سعيد الخدري",
+        "name_translit": "Abu Sa'id al-Khudri",
+        "role": "Sahabat",
+        "status": "sahabat"
+      },
+      {
+        "name_ar": "يحيى بن عمارة المازني",
+        "name_translit": "Yahya bin Umarah al-Mazini",
+        "role": "Tabi'in",
+        "status": "tsiqah"
+      },
+      {
+        "name_ar": "عمرو بن يحيى المازني",
+        "name_translit": "'Amr bin Yahya al-Mazini",
+        "role": "Tabi'in",
+        "status": "tsiqah"
+      },
+      {
+        "name_ar": "مالك بن أنس",
+        "name_translit": "Malik bin Anas",
+        "role": "Imam Taba' Tabi'in",
+        "status": "imam"
+      },
+      {
+        "name_ar": "إسماعيل بن أبي أويس",
+        "name_translit": "Isma'il bin Abi Uwais",
+        "role": "Taba' Tabi'in",
+        "status": "tsiqah"
+      }
+    ],
+    "hukum_detail": "Hadis ini diriwayatkan oleh Imam Bukhari dalam kitab Shahihnya. Seluruh ulama ahlussunnah wal jama'ah secara ijma' (konsensus) sepakat akan keabsahan dan keshahihan hadis-hadis yang terdapat dalam Shahih Bukhari dan Muslim, dan menganggapnya sebagai kitab paling sahih setelah Al-Qur'an.",
+    "ulama": [
+      {
+        "n": "Imam al-Bukhari",
+        "v": "Diriwayatkan dalam Shahihnya",
+        "s": "sahih"
+      },
+      {
+        "n": "Imam an-Nawawi",
+        "v": "Diriwayatkan dalam dua kitab sahih (Bukhari dan Muslim) yang disepakati kesahihannya",
+        "s": "sahih"
+      }
+    ],
+    "mukhrij": [
+      {
+        "n_ar": "صحيح البخاري",
+        "n_translit": "Sahih al-Bukhari",
+        "b_ar": "كتاب الإيمان",
+        "b_translit": "Kitab al-Iman",
+        "b": "Bab Iman",
+        "no": "21",
+        "url": "https://dorar.net/hadith/sharh/21"
+      }
+    ],
+    "id": 21
+  }
+];
