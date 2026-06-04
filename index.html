@@ -6,6 +6,9 @@
   <title>Saung Hadis — Ensiklopedia & Verifikasi Hadis</title>
   <meta name="description" content="Pencarian, takhrij, dan visualisasi silsilah sanad hadis dari sumber terpercaya: Dorar, HadeethEnc, dan Shamela.">
   
+  <!-- Dynamic Database Script for CORS-free local loading -->
+  <script src="hadis_db.js"></script>
+  
   <!-- Google Fonts Preconnect and Resource Hints -->
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -2581,7 +2584,14 @@ const FALLBACK_HADIS_DB = [
   }
 ];
 
+let isDatabaseLoaded = false;
 let HADIS_DB = [...FALLBACK_HADIS_DB];
+
+if (typeof DYNAMIC_HADIS_DB !== 'undefined' && Array.isArray(DYNAMIC_HADIS_DB) && DYNAMIC_HADIS_DB.length > 0) {
+  HADIS_DB = DYNAMIC_HADIS_DB;
+  isDatabaseLoaded = true;
+  console.log("Database hadis berhasil dimuat secara luring via hadis_db.js. Jumlah:", HADIS_DB.length);
+}
 
 // ==========================================================================
 // POJOK ILMU DATABASE (Verified Hadith trivia facts)
@@ -3832,11 +3842,9 @@ function initTheme() {
 // ==========================================================================
 // DYNAMIC DATABASE LOADING HANDLERS
 // ==========================================================================
-let isDatabaseLoaded = false;
-
 async function loadHadisDatabase() {
   try {
-    const response = await fetch('hadis_db.json');
+    const response = await fetch('hadis_db.json?_=' + new Date().getTime());
     if (response.ok) {
       const data = await response.json();
       if (Array.isArray(data) && data.length > 0) {

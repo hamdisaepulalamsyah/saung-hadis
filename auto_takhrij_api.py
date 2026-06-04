@@ -150,9 +150,18 @@ def main():
         except Exception as e:
             print(f"Gagal memproses {source_key}. Error: {e}")
 
-    # Simpan hasil akhir
+    # Simpan hasil akhir ke json
     with open(db_file, "w", encoding="utf-8") as f:
         json.dump(database, f, indent=2, ensure_ascii=False)
+        
+    # Simpan juga ke js untuk bypass CORS di file:// protocol
+    js_file = "hadis_db.js"
+    try:
+        with open(js_file, "w", encoding="utf-8") as f:
+            f.write(f"const DYNAMIC_HADIS_DB = {json.dumps(database, indent=2, ensure_ascii=False)};")
+        print(f"Berhasil menyinkronkan data ke berkas '{js_file}' untuk akses lokal.")
+    except Exception as e:
+        print(f"Gagal menyinkronkan data ke berkas '{js_file}'. Error: {e}")
         
     print(f"\nSelesai! Berhasil mengimpor {success_count} hadis baru ke '{db_file}'.")
     print(f"Total data hadis di database saat ini: {len(database)}")
