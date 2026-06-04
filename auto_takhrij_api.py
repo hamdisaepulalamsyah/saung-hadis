@@ -1,0 +1,161 @@
+import json
+import os
+import urllib.request
+import urllib.parse
+import time
+import google.generativeai as genai
+
+# 1. Konfigurasi Kunci API Gemini Anda
+# Dapatkan API Key gratis di Google AI Studio (https://aistudio.google.com)
+GOOGLE_API_KEY = "AQ.Ab8RN6Jc0Q7efVV1JFG_dFsa5UhKMmZWATOlyX-T10cczn3P6w"
+genai.configure(api_key=GOOGLE_API_KEY)
+
+def fetch_hadiths_from_api(book, start, end):
+    url = f"https://api.hadith.gading.dev/books/{book}?range={start}-{end}"
+    print(f"Mengunduh data hadis dari API: {url}")
+    
+    headers = {
+        'User-Agent': 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36'
+    }
+    req = urllib.request.Request(url, headers=headers)
+    
+    try:
+        with urllib.request.urlopen(req) as response:
+            if response.status == 200:
+                raw_data = json.loads(response.read().decode('utf-8'))
+                if raw_data.get("code") == 200:
+                    return raw_data["data"]["hadiths"]
+                else:
+                    print(f"API Error: {raw_data.get('message')}")
+            else:
+                print(f"HTTP Error: Status {response.status}")
+    except Exception as e:
+        print(f"Gagal menghubungi API Hadis: {e}")
+    return None
+
+def proses_hadis_dengan_ai(book_title, num, arab_text, id_text):
+    prompt = f"""
+    Kamu adalah seorang pakar Ilmu Takhrij Hadis dan ahli arsitektur data.
+    Tugasmu adalah menganalisis teks hadis mentah dari kitab {book_title} No. {num} di bawah ini, lalu mengubahnya menjadi objek JSON dengan tingkat keakuratan ilmiah 100%.
+
+    Aturan Analisis & Validasi:
+    1. Ekstrak jalur transmisi sanad (narrator chain) secara lengkap dari matan/hadis tersebut. Urutkan dari Nabi Muhammad ﷺ (ma'shum) hingga ke Mukhrij terakhir (imam).
+    2. Tentukan status Jarh wa Ta'dil untuk setiap perawi (ma'shum/sahabat/tsiqah/shaduq/dhaif/imam) berdasarkan konsensus ulama klasik.
+    3. Cantumkan nama kitab dan nomor hadis yang divalidasi langsung ke pangkalan data takhrij.
+    4. Format hasil harus berupa JSON murni sesuai schema contoh berikut tanpa backticks (```) atau teks tambahan lain:
+
+    SCHEMA CONTOH JSON:
+    {{
+      "arabic": "Teks Arab lengkap dengan syakal/harakat...",
+      "terjemah": "Terjemahan bahasa Indonesia resmi...",
+      "status": "sahih atau hasan atau dhaif atau maudu",
+      "rawi_awal": "Nama Sahabat periwayat pertama (misal: Anas bin Malik رضي الله عنه)...",
+      "sources": ["{book_title} No. {num}"],
+      "sanad": [
+        {{ "name_ar": "الرسول محمد ﷺ", "name_translit": "al-Rasūl Muḥammad ﷺ", "role": "Muballigh Al-Wahyu", "status": "ma'shum" }},
+        {{ "name_ar": "Nama Arab perawi...", "name_translit": "Transliterasi nama...", "role": "Tabi'in/Sahabat/dll...", "status": "tsiqah/sahabat/dll..." }}
+      ],
+      "hukum_detail": "Penjelasan detail kesepakatan ulama tentang status hadis ini...",
+      "ulama": [
+        {{ "n": "Nama Kritikus Ulama (misal: al-Albani)", "v": "Penilaian derajat...", "s": "sahih/hasan/dhaif" }}
+      ],
+      "mukhrij": [
+        {{ "n_ar": "Nama kitab mukhrij Arab", "n_translit": "Translit kitab mukhrij", "b_ar": "Bab Arab", "b_translit": "Translit Bab", "b": "Terjemah Bab", "no": "{num}", "url": "https://dorar.net" }}
+      ]
+    }}
+
+    DATA HADIS YANG HARUS DIPROSES:
+    Teks Arab: {arab_text}
+    Teks Terjemah: {id_text}
+    """
+    
+    model = genai.GenerativeModel('gemini-2.5-flash')
+    response = model.generate_content(prompt)
+    
+    text_result = response.text.strip()
+    if text_result.startswith("```"):
+        text_result = text_result.split("```")[1]
+        if text_result.startswith("json"):
+            text_result = text_result[4:]
+    
+    return json.loads(text_result.strip())
+
+def main():
+    print("=== AUTO TAKHRIJ HADIS API ===")
+    print("Buku yang tersedia: bukhari, muslim, tirmidzi, nasai, abudaud, ibnumajah, ahmad, darimi, malik\n")
+    
+    book = input("Masukkan nama buku (contoh: bukhari): ").strip().lower()
+    start = input("Masukkan nomor awal hadis (contoh: 1): ").strip()
+    end = input("Masukkan nomor akhir hadis (contoh: 5): ").strip()
+    
+    if not book or not start or not end:
+        print("Error: Input tidak boleh kosong.")
+        return
+        
+    try:
+        start_num = int(start)
+        end_num = int(end)
+    except ValueError:
+        print("Error: Nomor awal dan akhir harus berupa angka.")
+        return
+
+    # Tarik data dari API
+    raw_hadiths = fetch_hadiths_from_api(book, start_num, end_num)
+    if not raw_hadiths:
+        print("Gagal mengambil data dari API. Periksa nama buku atau nomor range.")
+        return
+
+    print(f"Berhasil mengunduh {len(raw_hadiths)} hadis mentah.")
+
+    # Load database lama jika ada
+    db_file = "hadis_db.json"
+    if os.path.exists(db_file):
+        with open(db_file, "r", encoding="utf-8") as f:
+            try:
+                database = json.load(f)
+            except:
+                database = []
+    else:
+        database = []
+
+    # Tentukan ID terakhir
+    next_id = max([h["id"] for h in database]) + 1 if database else 1
+
+    success_count = 0
+    book_title = book.capitalize()
+    
+    # Loop untuk proses secara otomatis
+    for item in raw_hadiths:
+        num = item["number"]
+        arab_text = item["arab"]
+        id_text = item["id"]
+        
+        # Cek jika hadis dari buku & nomor yang sama sudah ada di database untuk mencegah duplikasi
+        source_key = f"{book_title} No. {num}"
+        exists = any(source_key in h.get("sources", []) for h in database)
+        if exists:
+            print(f"Skip: Hadis {source_key} sudah ada di database.")
+            continue
+            
+        print(f"\nMemproses {source_key}...")
+        try:
+            hadis_json = proses_hadis_dengan_ai(book_title, num, arab_text, id_text)
+            hadis_json["id"] = next_id
+            database.append(hadis_json)
+            next_id += 1
+            success_count += 1
+            print("Sukses!")
+            # Tambahkan delay kecil agar mematuhi batas kuota API Gemini gratis
+            time.sleep(2)
+        except Exception as e:
+            print(f"Gagal memproses {source_key}. Error: {e}")
+
+    # Simpan hasil akhir
+    with open(db_file, "w", encoding="utf-8") as f:
+        json.dump(database, f, indent=2, ensure_ascii=False)
+        
+    print(f"\nSelesai! Berhasil mengimpor {success_count} hadis baru ke '{db_file}'.")
+    print(f"Total data hadis di database saat ini: {len(database)}")
+
+if __name__ == "__main__":
+    main()
