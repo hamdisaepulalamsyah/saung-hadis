@@ -558,6 +558,7 @@
     .b-hasan { background: #fffbe6; color: #d39e00; border-color: rgba(211, 158, 0, 0.15); }
     .b-dhaif { background: #fdf2f2; color: #dc3545; border-color: rgba(220, 53, 69, 0.15); }
     .b-maudu { background: #f2f2f5; color: #6c757d; border-color: rgba(108, 117, 125, 0.15); }
+    .b-hasan-sahih { background: linear-gradient(135deg, #fffbe6, #eafbee); color: #8e7806; border-color: rgba(142, 120, 6, 0.2); }
     .b-src { background: var(--apple-bg); color: var(--apple-grey); border-color: var(--apple-light-grey); }
     
     .hadis-text {
@@ -1576,6 +1577,7 @@
     body.dark-theme .b-hasan { background: #2f2816 !important; color: #ecc448 !important; border-color: rgba(236, 196, 72, 0.2) !important; }
     body.dark-theme .b-dhaif { background: #3c1e1e !important; color: #ff6b6b !important; border-color: rgba(255, 107, 107, 0.2) !important; }
     body.dark-theme .b-maudu { background: #242426 !important; color: #a1a1a6 !important; border-color: rgba(161, 161, 166, 0.2) !important; }
+    body.dark-theme .b-hasan-sahih { background: linear-gradient(135deg, #2f2816, #162f1c) !important; color: #dfbe59 !important; border-color: rgba(223, 190, 89, 0.2) !important; }
     body.dark-theme .api-notice { background: #2c2516 !important; color: #e5b842 !important; border-color: rgba(229, 184, 66, 0.2) !important; }
 
     /* Dark Mode Rawi Node Background overrides */
@@ -1718,16 +1720,25 @@
 
     @media (max-width: 576px) {
       .header {
-        justify-content: center;
+        justify-content: space-between !important;
+        padding: 0 16px !important;
         height: 56px;
       }
       .header .nav {
         display: none !important;
       }
       .theme-toggle-btn {
-        position: absolute !important;
-        right: 12px !important;
-        top: 9px !important;
+        position: static !important;
+      }
+      .logo {
+        max-width: calc(100% - 60px) !important;
+      }
+      .logo-tagline {
+        font-size: 8.5px !important;
+        letter-spacing: 0.01em !important;
+        white-space: nowrap;
+        overflow: hidden;
+        text-overflow: ellipsis;
       }
       .mobile-bottom-nav {
         display: flex;
@@ -3023,11 +3034,32 @@ function quickSearch(q) {
   doSearch();
 }
 
+// Status Normalizer for robust mapping of variants (e.g. hasan sahih, dhaif jiddan)
+function normalizeStatus(status) {
+  if (!status) return 'maudu';
+  const norm = status.toLowerCase().trim();
+  if (norm.includes('hasan') && (norm.includes('sahih') || norm.includes('shahih') || norm.includes('sahiih') || norm.includes('shohih'))) {
+    return 'hasan_sahih';
+  }
+  if (norm.includes('sahih') || norm.includes('shahih') || norm.includes('sahiih') || norm.includes('shohih') || norm.includes('diterima') || norm.includes('maqbul')) {
+    return 'sahih';
+  }
+  if (norm.includes('hasan')) {
+    return 'hasan';
+  }
+  if (norm.includes('dhaif') || norm.includes('daif') || norm.includes('lemah') || norm.includes('jiddan')) {
+    return 'dhaif';
+  }
+  return 'maudu';
+}
+
 // Map the readable status keys to their exact ALA-LC transliterations
 function getBadgeTranslitLabel(status) {
-  if (status === 'sahih') return 'Ṣaḥīḥ';
-  if (status === 'hasan') return 'Ḥasan';
-  if (status === 'dhaif') return 'Ḍa‘īf';
+  const norm = normalizeStatus(status);
+  if (norm === 'hasan_sahih') return 'Ḥasan Ṣaḥīḥ';
+  if (norm === 'sahih') return 'Ṣaḥīḥ';
+  if (norm === 'hasan') return 'Ḥasan';
+  if (norm === 'dhaif') return 'Ḍa‘īf';
   return 'Mawḍū‘';
 }
 
@@ -3085,7 +3117,19 @@ function runSearch(q) {
         normalizeIndonesian(h.rawi_awal).includes(normIdQ) ||
         h.sources.some(s => normalizeIndonesian(s).includes(normIdQ));
         
-      const matchF = activeFilter === 'all' || h.status === activeFilter;
+      let matchF = activeFilter === 'all';
+      if (!matchF) {
+        const normStatus = normalizeStatus(h.status);
+        if (activeFilter === 'sahih') {
+          matchF = (normStatus === 'sahih' || normStatus === 'hasan_sahih');
+        } else if (activeFilter === 'hasan') {
+          matchF = (normStatus === 'hasan' || normStatus === 'hasan_sahih');
+        } else if (activeFilter === 'dhaif') {
+          matchF = (normStatus === 'dhaif');
+        } else if (activeFilter === 'maudu') {
+          matchF = (normStatus === 'maudu');
+        }
+      }
       return matchQ && matchF;
     });
     
@@ -3121,11 +3165,21 @@ function renderResults(data, q, container) {
 }
 
 function getBadgeClass(status) {
-  return status === 'sahih' ? 'b-sahih' : status === 'hasan' ? 'b-hasan' : status === 'dhaif' ? 'b-dhaif' : 'b-maudu';
+  const norm = normalizeStatus(status);
+  if (norm === 'hasan_sahih') return 'b-hasan-sahih';
+  if (norm === 'sahih') return 'b-sahih';
+  if (norm === 'hasan') return 'b-hasan';
+  if (norm === 'dhaif') return 'b-dhaif';
+  return 'b-maudu';
 }
 
 function getBadgeLabel(status) {
-  return status === 'sahih' ? 'صحيح Ṣaḥīḥ' : status === 'hasan' ? 'حسن Ḥasan' : status === 'dhaif' ? 'ضعيف Ḍa‘īf' : "موضوع Mawḍū‘";
+  const norm = normalizeStatus(status);
+  if (norm === 'hasan_sahih') return 'حسن صحيح Ḥasan Ṣaḥīḥ';
+  if (norm === 'sahih') return 'صحيح Ṣaḥīḥ';
+  if (norm === 'hasan') return 'حسن Ḥasan';
+  if (norm === 'dhaif') return 'ضعيف Ḍa‘īf';
+  return 'موضوع Mawḍū‘';
 }
 
 function getCredNodeClass(cred) {
