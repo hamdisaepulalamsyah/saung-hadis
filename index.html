@@ -3649,6 +3649,21 @@ function renderBookmarks() {
   resolveTransliterationPlaceholders();
 }
 
+function standardizeBookName(name) {
+  if (!name) return "Lainnya";
+  const lower = name.toLowerCase().replace(/[-'`’‘]/g, "").normalize("NFD").replace(/[\u0300-\u036f]/g, "");
+  if (lower.includes("bukhari")) return "Ṣaḥīḥ al-Bukhārī";
+  if (lower.includes("muslim")) return "Ṣaḥīḥ Muslim";
+  if (lower.includes("tirmidzi") || lower.includes("tirmidhi")) return "Jāmi‘ at-Tirmidhī";
+  if (lower.includes("abu dawud") || lower.includes("abu daud")) return "Sunan Abī Dāwud";
+  if (lower.includes("nasai")) return "Sunan an-Nasā’ī";
+  if (lower.includes("ibn majah") || lower.includes("ibnu majah")) return "Sunan Ibn Mājah";
+  if (lower.includes("malik") || lower.includes("muwatta")) return "Muwaṭṭa’ Mālik";
+  if (lower.includes("ahmad") || lower.includes("musnad")) return "Musnad Aḥmad";
+  if (lower.includes("darimi")) return "Sunan ad-Dārimī";
+  return name;
+}
+
 function renderJelajah() {
   const container = document.getElementById('jelajah-container');
   if (!container) return;
@@ -3668,7 +3683,7 @@ function renderJelajah() {
   HADIS_DB.forEach(h => {
     if (h.mukhrij && Array.isArray(h.mukhrij)) {
       h.mukhrij.forEach(m => {
-        const bookName = m.n_translit || "Lainnya";
+        const bookName = standardizeBookName(m.n_translit || m.n || "Lainnya");
         if (!books[bookName]) {
           books[bookName] = [];
         }
