@@ -31,6 +31,8 @@
       --apple-grey: #86868b;
       --apple-light-grey: #e8e8ed;
       --apple-border: rgba(0, 0, 0, 0.08);
+      --apple-text-secondary: #333336;
+      --apple-dark-hover: #333336;
       
       /* Accents */
       --accent-gold: #b8860b;
@@ -67,6 +69,8 @@
       --apple-grey: #98989d;
       --apple-light-grey: #2c2c2e;
       --apple-border: rgba(255, 255, 255, 0.1);
+      --apple-text-secondary: #d2d2d7;
+      --apple-dark-hover: #e8e8ed;
       
       /* Accents (Adjusted for Dark Mode Contrast) */
       --accent-gold: #e5b842;
@@ -83,6 +87,11 @@
       --shadow-sm: 0 2px 8px rgba(0, 0, 0, 0.2);
       --shadow-md: 0 8px 30px rgba(0, 0, 0, 0.4);
       --shadow-lg: 0 12px 40px rgba(0, 0, 0, 0.5);
+    }
+
+    /* Smooth Transition for Premium Theme Switching */
+    body, header, footer, .card-header, .card-detail, .result-card, .rawi-node, .search-box, .search-input, .chip, .quick-card, .about-section, .method-card, .istilah-box, .tab-btn, .tab-row {
+      transition: background-color 0.3s ease, color 0.3s ease, border-color 0.3s ease, box-shadow 0.3s ease;
     }
 
     body { 
@@ -291,7 +300,7 @@
       display: flex; 
       align-items: center;
       background: var(--apple-white);
-      border: 1px solid rgba(0, 0, 0, 0.12);
+      border: 1px solid var(--apple-border);
       border-radius: var(--radius-lg);
       padding: 6px 8px 6px 18px;
       transition: all 0.3s cubic-bezier(0.25, 1, 0.5, 1);
@@ -357,7 +366,7 @@
       box-shadow: var(--shadow-sm);
     }
     .search-btn:hover { 
-      background: #333336; 
+      background: var(--apple-dark-hover); 
       transform: scale(1.02);
     }
     .search-btn:active {
@@ -373,7 +382,7 @@
       margin-top: 1.25rem;
     }
     .chip {
-      border: 1px solid rgba(0, 0, 0, 0.08); 
+      border: 1px solid var(--apple-border); 
       border-radius: var(--radius-pill);
       padding: 6px 16px; 
       font-size: 13px; 
@@ -385,7 +394,7 @@
       box-shadow: var(--shadow-sm);
     }
     .chip:hover { 
-      border-color: rgba(0, 0, 0, 0.2); 
+      border-color: var(--apple-grey); 
       color: var(--apple-dark);
       transform: translateY(-1px);
     }
@@ -458,7 +467,7 @@
     }
     .quick-card {
       background: var(--apple-white); 
-      border: 1px solid rgba(0, 0, 0, 0.06);
+      border: 1px solid var(--apple-border);
       border-radius: var(--radius-md); 
       padding: 1.5rem;
       cursor: pointer; 
@@ -469,7 +478,7 @@
       height: 100%;
     }
     .quick-card:hover { 
-      border-color: rgba(0, 0, 0, 0.12); 
+      border-color: var(--apple-grey); 
       box-shadow: var(--shadow-md); 
       transform: translateY(-4px); 
     }
@@ -498,7 +507,7 @@
        ========================================================================== */
     .result-card {
       background: var(--apple-white);
-      border: 1px solid rgba(0, 0, 0, 0.06);
+      border: 1px solid var(--apple-border);
       border-radius: var(--radius-lg);
       margin-bottom: 16px;
       overflow: hidden;
@@ -507,7 +516,7 @@
     }
     .result-card:hover { 
       box-shadow: var(--shadow-md); 
-      border-color: rgba(0, 0, 0, 0.1);
+      border-color: var(--apple-grey);
     }
     
     .card-header {
@@ -652,7 +661,7 @@
       padding: 1.5rem 2rem;
       font-size: 15px; 
       line-height: 1.7; 
-      color: #333336;
+      color: var(--apple-text-secondary);
       box-shadow: var(--shadow-sm);
     }
     .trans-label { 
@@ -694,7 +703,7 @@
       background: var(--apple-white);
       border: 1px solid var(--apple-border);
       border-radius: var(--radius-md);
-      padding: 12px 20px;
+      padding: 12px 18px;
       width: 100%;
       max-width: 420px;
       box-shadow: var(--shadow-sm);
@@ -706,13 +715,31 @@
       transition: all 0.3s cubic-bezier(0.25, 1, 0.5, 1);
     }
     
-    /* Credibility Border Indicators for Rawi Nodes */
-    .rawi-node.rc-mashum-border { border-left: 4px solid #f0a500 !important; }
-    .rawi-node.rc-sahabat-border { border-left: 4px solid var(--accent-gold) !important; }
-    .rawi-node.rc-tsiqah-border { border-left: 4px solid var(--accent-green) !important; }
-    .rawi-node.rc-shaduq-border { border-left: 4px solid var(--accent-blue) !important; }
-    .rawi-node.rc-dhaif-border { border-left: 4px solid #dc3545 !important; }
-    .rawi-node.rc-imam-border { border-left: 4px solid #7048e8 !important; }
+    /* Credibility Border and Background Indicators for Rawi Nodes (Light Mode default) */
+    .rawi-node.rc-mashum-border {
+      border-left: 4px solid #f0a500 !important;
+      background: linear-gradient(to right, rgba(240, 165, 0, 0.03), var(--apple-white));
+    }
+    .rawi-node.rc-sahabat-border {
+      border-left: 4px solid var(--accent-gold) !important;
+      background: linear-gradient(to right, rgba(184, 134, 11, 0.03), var(--apple-white));
+    }
+    .rawi-node.rc-tsiqah-border {
+      border-left: 4px solid var(--accent-green) !important;
+      background: linear-gradient(to right, rgba(26, 71, 42, 0.03), var(--apple-white));
+    }
+    .rawi-node.rc-shaduq-border {
+      border-left: 4px solid var(--accent-blue) !important;
+      background: linear-gradient(to right, rgba(0, 102, 204, 0.03), var(--apple-white));
+    }
+    .rawi-node.rc-dhaif-border {
+      border-left: 4px solid #dc3545 !important;
+      background: linear-gradient(to right, rgba(220, 53, 69, 0.03), var(--apple-white));
+    }
+    .rawi-node.rc-imam-border {
+      border-left: 4px solid #7048e8 !important;
+      background: linear-gradient(to right, rgba(112, 72, 232, 0.03), var(--apple-white));
+    }
     
     .rawi-node:hover {
       transform: translateY(-3px);
@@ -724,6 +751,8 @@
       display: flex;
       flex-direction: column;
       flex: 1;
+      text-align: left;
+      min-width: 0;
     }
     
     .rawi-title-id {
@@ -739,13 +768,23 @@
       text-transform: uppercase;
       letter-spacing: 0.02em;
     }
+
+    .rawi-meta-ar {
+      display: flex;
+      flex-direction: column;
+      align-items: flex-end;
+      gap: 6px;
+      flex-shrink: 0;
+      text-align: right;
+    }
     
     .rawi-title-ar {
       font-family: var(--font-arabic);
-      font-size: 21px;
+      font-size: 20px;
       color: var(--accent-green);
       direction: rtl;
       text-align: right;
+      line-height: 1.2;
     }
     
     /* Credibility Badges on Rawi Nodes */
@@ -839,7 +878,7 @@
       padding: 1.5rem 2rem;
       font-size: 14px; 
       line-height: 1.7; 
-      color: #333336; 
+      color: var(--apple-text-secondary); 
       margin-bottom: 2rem;
       box-shadow: var(--shadow-sm);
     }
@@ -1336,7 +1375,7 @@
     .about-section p { 
       font-size: 15px; 
       line-height: 1.7; 
-      color: #333336; 
+      color: var(--apple-text-secondary); 
       margin-bottom: 1.25rem; 
     }
     .about-section p:last-child {
@@ -1436,7 +1475,7 @@
     }
     .src-text { 
       font-size: 13.5px; 
-      color: #333336; 
+      color: var(--apple-text-secondary); 
       line-height: 1.6; 
     }
     .src-text strong { 
@@ -1532,6 +1571,24 @@
     body.dark-theme .b-maudu { background: #242426 !important; color: #a1a1a6 !important; border-color: rgba(161, 161, 166, 0.2) !important; }
     body.dark-theme .api-notice { background: #2c2516 !important; color: #e5b842 !important; border-color: rgba(229, 184, 66, 0.2) !important; }
 
+    /* Dark Mode Rawi Node Background overrides */
+    body.dark-theme .rawi-node.rc-mashum-border { background: linear-gradient(to right, rgba(240, 165, 0, 0.08), var(--apple-white)) !important; }
+    body.dark-theme .rawi-node.rc-sahabat-border { background: linear-gradient(to right, rgba(229, 184, 66, 0.08), var(--apple-white)) !important; }
+    body.dark-theme .rawi-node.rc-tsiqah-border { background: linear-gradient(to right, rgba(72, 160, 106, 0.08), var(--apple-white)) !important; }
+    body.dark-theme .rawi-node.rc-shaduq-border { background: linear-gradient(to right, rgba(77, 163, 255, 0.08), var(--apple-white)) !important; }
+    body.dark-theme .rawi-node.rc-dhaif-border { background: linear-gradient(to right, rgba(255, 107, 107, 0.08), var(--apple-white)) !important; }
+    body.dark-theme .rawi-node.rc-imam-border { background: linear-gradient(to right, rgba(112, 72, 232, 0.08), var(--apple-white)) !important; }
+
+    /* Dark Mode Rawi Credibility Badges overrides */
+    body.dark-theme .rc-mashum { background: #2f2509 !important; color: #ecc448 !important; }
+    body.dark-theme .rc-dhaif { background: #3c1e1e !important; color: #ff6b6b !important; }
+    body.dark-theme .rc-imam { background: #20134a !important; color: #9c82f2 !important; }
+    body.dark-theme .rc-sahabat { background: #2f2816 !important; color: #ecc448 !important; }
+    body.dark-theme .rc-tsiqah { background: #162f1c !important; color: #51c472 !important; }
+    body.dark-theme .rc-shaduq { background: #12253a !important; color: #4da3ff !important; }
+
+    body.dark-theme .mobile-bottom-nav { background: rgba(29, 29, 31, 0.88) !important; }
+
     /* Dark Mode Virtual Keyboard Overrides */
     body.dark-theme .arabic-keyboard-panel {
       background: rgba(29, 29, 31, 0.88);
@@ -1562,6 +1619,9 @@
     body.dark-theme .kb-key-close {
       background: #ffffff;
       color: #121214;
+    }
+    body.dark-theme .kb-key-close:hover {
+      background: #e8e8ed !important;
     }
 
     .mobile-bottom-nav {
@@ -1710,10 +1770,11 @@
         font-size: 28px;
       }
       .hero-arabic {
-        font-size: 21px !important;
-        line-height: 1.5 !important;
-        margin-bottom: 1rem !important;
+        font-size: 28px !important;
+        line-height: 1.4 !important;
+        margin-bottom: 1.2rem !important;
         direction: rtl !important;
+        font-weight: 500;
       }
       .hero p {
         font-size: 14.5px;
@@ -1902,45 +1963,32 @@
       }
       .hide-mobile {
         display: none !important;
-      }
+}
       .pg-btn {
         padding: 6px 12px !important;
         font-size: 12px !important;
       }
-    }
-
-    @media (max-width: 480px) {
+    }    @media (max-width: 480px) {
       .rawi-node {
-        display: flex !important;
-        flex-direction: column !important;
-        align-items: stretch !important;
-        gap: 6px !important;
-        padding: 10px 14px !important;
-      }
-      .rawi-title-ar {
-        order: 1;
-        text-align: right;
-        font-size: 18px !important;
-        margin-bottom: 2px;
-      }
-      .rawi-details {
-        order: 2;
-        border-top: 1px solid rgba(0, 0, 0, 0.03);
-        padding-top: 4px;
+        padding: 10px 12px !important;
+        gap: 10px !important;
       }
       .rawi-title-id {
-        font-size: 13.5px !important;
+        font-size: 13px !important;
       }
       .rawi-role {
         font-size: 9.5px !important;
       }
+      .rawi-meta-ar {
+        gap: 4px !important;
+      }
+      .rawi-title-ar {
+        font-size: 17px !important;
+      }
       .rawi-cred {
-        order: 3;
-        align-self: flex-start;
-        margin-top: 2px;
         font-size: 9px !important;
-        min-width: auto !important;
-        padding: 2px 8px !important;
+        min-width: 58px !important;
+        padding: 2px 6px !important;
       }
       .mukhrij-item {
         display: grid !important;
@@ -2267,8 +2315,7 @@
 
 <footer class="footer">
   <div style="max-width: 900px; margin: 0 auto; display: flex; flex-direction: column; gap: 8px; align-items: center;">
-    <div><strong>Saung Hadis</strong> — Sistem Verifikasi & Pohon Transmisi Digital</div>
-    <div style="margin-top: 4px; color: var(--apple-grey); font-size: 11px;">
+    <div style="color: var(--apple-grey); font-size: 11px;">
       &copy; 2026 Saung Hadis. Created by <strong>hamdipyxis</strong>.
     </div>
   </div>
@@ -2881,8 +2928,10 @@ function buildCard(h, q = "") {
           <div class="rawi-title-id"><span class="translit-placeholder" data-arabic="${r.name_ar}" data-fallback="${r.name_translit}">${r.name_translit}</span></div>
           <div class="rawi-role">${r.role}</div>
         </div>
-        <div class="rawi-title-ar arabic">${r.name_ar}</div>
-        <div class="rawi-cred ${getCredNodeClass(r.status)}">${getBadgeTranslitLabel(r.status) || r.status}</div>
+        <div class="rawi-meta-ar">
+          <div class="rawi-title-ar arabic">${r.name_ar}</div>
+          <div class="rawi-cred ${getCredNodeClass(r.status)}">${getBadgeTranslitLabel(r.status) || r.status}</div>
+        </div>
       </div>
     `;
     
