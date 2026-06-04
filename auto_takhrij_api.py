@@ -35,6 +35,7 @@ def fetch_hadiths_from_api(book, start, end):
     return None
 
 def proses_hadis_dengan_ai(book_title, num, arab_text, id_text):
+    import re
     prompt = f"""
     Kamu adalah seorang pakar Ilmu Takhrij Hadis dan ahli arsitektur data.
     Tugasmu adalah menganalisis teks hadis mentah dari kitab {book_title} No. {num} di bawah ini, lalu mengubahnya menjadi objek JSON dengan tingkat keakuratan ilmiah 100%.
@@ -71,15 +72,49 @@ def proses_hadis_dengan_ai(book_title, num, arab_text, id_text):
     """
     
     model = genai.GenerativeModel('gemini-2.5-flash')
-    response = model.generate_content(prompt)
     
-    text_result = response.text.strip()
-    if text_result.startswith("```"):
-        text_result = text_result.split("```")[1]
-        if text_result.startswith("json"):
-            text_result = text_result[4:]
+    max_retries = 5
+    base_delay = 5  # Mulai dengan 5 detik jika tidak terdeteksi waktu khusus
     
-    return json.loads(text_result.strip())
+    for attempt in range(max_retries):
+        try:
+            response = model.generate_content(prompt)
+            text_result = response.text.strip()
+            if text_result.startswith("```"):
+                text_result = text_result.split("```")[1]
+                if text_result.startswith("json"):
+                    text_result = text_result[4:]
+            
+            return json.loads(text_result.strip())
+            
+        except Exception as e:
+            err_msg = str(e)
+            # Periksa apakah ini galat batas kuota (429)
+            if "429" in err_msg or "ResourceExhausted" in err_msg or "quota" in err_msg.lower():
+                wait_time = base_delay * (2 ** attempt)  # Exponential backoff
+                
+                # Coba cari informasi detik spesifik untuk menunggu
+                match = re.search(r"retry in ([\d\.]+)\s*s", err_msg)
+                if match:
+                    try:
+                        wait_time = float(match.group(1)) + 2.0  # Tambahkan buffer keamanan 2 detik
+                    except ValueError:
+                        pass
+                else:
+                    match_sec = re.search(r"seconds:\s*(\d+)", err_msg)
+                    if match_sec:
+                        try:
+                            wait_time = float(match_sec.group(1)) + 2.0
+                        except ValueError:
+                            pass
+                
+                print(f"\n[RATE LIMIT] Batas kuota Gemini terlampaui. Menunggu {wait_time:.1f} detik sebelum mencoba kembali (Percobaan {attempt + 1}/{max_retries})...")
+                time.sleep(wait_time)
+            else:
+                # Jika galat tipe lain, langsung lempar kembali
+                raise e
+                
+    raise Exception(f"Gagal memproses {book_title} No. {num} setelah beberapa kali percobaan karena batas kuota terlampaui.")
 
 def main():
     print("=== AUTO TAKHRIJ HADIS API ===")
