@@ -1453,6 +1453,10 @@
       color: var(--apple-grey);
     }
 
+    .mobile-bottom-nav {
+      display: none;
+    }
+
     /* ==========================================================================
        MEDIA QUERIES (Ultra responsive tuning)
        ========================================================================== */
@@ -1500,6 +1504,11 @@
         max-width: 100%;
         overflow-x: auto;
         white-space: nowrap;
+        -ms-overflow-style: none;
+        scrollbar-width: none;
+      }
+      .tab-row::-webkit-scrollbar {
+        display: none;
       }
       .tab-btn {
         padding: 6px 12px;
@@ -1519,6 +1528,273 @@
       }
       .trivia-btn {
         align-self: flex-start;
+      }
+    }
+
+    @media (max-width: 576px) {
+      .header {
+        justify-content: center;
+        height: 56px;
+      }
+      .header .nav {
+        display: none !important;
+      }
+      .mobile-bottom-nav {
+        display: flex;
+        position: fixed;
+        bottom: 0;
+        left: 0;
+        right: 0;
+        height: 58px;
+        background: rgba(255, 255, 255, 0.88);
+        backdrop-filter: saturate(180%) blur(20px);
+        -webkit-backdrop-filter: saturate(180%) blur(20px);
+        border-top: 1px solid var(--apple-border);
+        z-index: 1000;
+        justify-content: space-around;
+        align-items: center;
+        padding-bottom: env(safe-area-inset-bottom, 0);
+        box-shadow: 0 -2px 10px rgba(0, 0, 0, 0.03);
+      }
+      .mobile-bottom-nav a {
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        justify-content: center;
+        color: var(--apple-grey);
+        text-decoration: none;
+        font-size: 10px;
+        font-weight: 600;
+        gap: 3px;
+        flex: 1;
+        height: 100%;
+        transition: all 0.2s ease;
+      }
+      .mobile-bottom-nav a svg {
+        transition: transform 0.2s ease;
+        stroke: var(--apple-grey);
+      }
+      .mobile-bottom-nav a.active {
+        color: var(--apple-dark);
+      }
+      .mobile-bottom-nav a.active svg {
+        transform: scale(1.05);
+        stroke: var(--apple-dark);
+      }
+      body {
+        padding-bottom: 72px;
+      }
+      .hero {
+        padding: 3rem 1rem 2rem;
+      }
+      .hero h1 {
+        font-size: 28px;
+      }
+      .hero-arabic {
+        font-size: 24px;
+      }
+      .hero p {
+        font-size: 14.5px;
+        margin-bottom: 2rem;
+      }
+      .search-box {
+        padding: 4px 6px 4px 12px !important;
+        border-radius: var(--radius-md) !important;
+      }
+      .search-input {
+        font-size: 15px !important;
+        padding: 8px 6px !important;
+      }
+      .search-input:focus:not(:placeholder-shown),
+      .search-input:not(:placeholder-shown) {
+        font-size: 18px !important;
+        padding: 4px 6px !important;
+      }
+      .search-btn {
+        padding: 8px 14px !important;
+        font-size: 13px !important;
+        border-radius: var(--radius-sm) !important;
+      }
+      .kb-trigger-btn {
+        margin-right: 2px !important;
+        padding: 4px !important;
+      }
+      .quick-grid {
+        grid-template-columns: repeat(2, 1fr) !important;
+        gap: 10px !important;
+        margin-bottom: 2rem !important;
+      }
+      .quick-card {
+        padding: 1rem !important;
+      }
+      .qc-icon {
+        font-size: 20px !important;
+        margin-bottom: 8px !important;
+      }
+      .qc-title {
+        font-size: 13px !important;
+      }
+      .qc-arabic {
+        font-size: 15px !important;
+      }
+      .trivia-card {
+        padding: 1.25rem !important;
+      }
+      .trivia-text {
+        font-size: 14px !important;
+        line-height: 1.6 !important;
+      }
+      .trivia-btn {
+        align-self: stretch !important;
+        text-align: center;
+        font-size: 12.5px !important;
+        padding: 8px 16px !important;
+      }
+      .about-wrap {
+        padding: 2rem 1rem !important;
+      }
+      .about-header {
+        margin-bottom: 2rem !important;
+      }
+      .about-header h1 {
+        font-size: 28px !important;
+      }
+      .about-header p {
+        font-size: 15px !important;
+      }
+      .about-section {
+        padding: 1.25rem !important;
+        margin-bottom: 1.25rem !important;
+      }
+      .about-section h2 {
+        font-size: 18px !important;
+      }
+      .method-grid {
+        margin: 1rem 0 !important;
+        gap: 12px !important;
+      }
+      .card-header {
+        padding: 1rem 1.25rem !important;
+        gap: 12px !important;
+      }
+      .hadis-text {
+        font-size: 19px !important;
+        line-height: 1.6 !important;
+      }
+      .hadis-trans {
+        font-size: 13px !important;
+      }
+      .card-detail {
+        padding: 1rem !important;
+      }
+      .card-detail > div:first-child {
+        flex-direction: column !important;
+        align-items: stretch !important;
+        gap: 12px !important;
+        margin-bottom: 1.25rem !important;
+      }
+      .export-btn {
+        width: 100%;
+        justify-content: center;
+        font-size: 12px !important;
+        padding: 8px 16px !important;
+      }
+      .matan-block {
+        font-size: 21px !important;
+        line-height: 1.7 !important;
+        padding: 1.25rem !important;
+      }
+      .trans-block {
+        padding: 1.25rem !important;
+        font-size: 13.5px !important;
+      }
+      .arabic-keyboard-panel {
+        padding: 8px !important;
+        gap: 4px !important;
+        margin-top: 8px !important;
+        border-radius: var(--radius-md) !important;
+      }
+      .kb-row {
+        gap: 3px !important;
+      }
+      .kb-key {
+        height: 32px !important;
+        font-size: 11px !important;
+        min-width: 0 !important;
+        border-radius: 4px !important;
+      }
+      .kb-key.arabic {
+        font-size: 15px !important;
+        padding-top: 0 !important;
+      }
+      .kb-key-space {
+        flex: 3 !important;
+      }
+    }
+
+    @media (max-width: 480px) {
+      .rawi-node {
+        display: grid !important;
+        grid-template-columns: 1fr auto !important;
+        grid-template-rows: auto auto !important;
+        gap: 4px 8px !important;
+        align-items: center !important;
+        padding: 10px 14px !important;
+      }
+      .rawi-details {
+        grid-column: 1;
+        grid-row: 1;
+      }
+      .rawi-title-id {
+        font-size: 13.5px !important;
+      }
+      .rawi-role {
+        font-size: 9.5px !important;
+      }
+      .rawi-title-ar {
+        grid-column: 2;
+        grid-row: 1;
+        font-size: 17px !important;
+        text-align: right;
+      }
+      .rawi-cred {
+        grid-column: 1 / span 2;
+        grid-row: 2;
+        justify-self: end;
+        font-size: 9px !important;
+        min-width: 55px !important;
+        padding: 2px 6px !important;
+      }
+      .mukhrij-item {
+        display: grid !important;
+        grid-template-columns: auto 1fr !important;
+        gap: 10px 12px !important;
+        padding: 1rem !important;
+      }
+      .muk-icon {
+        grid-column: 1;
+        grid-row: 1;
+        width: 36px !important;
+        height: 36px !important;
+        font-size: 16px !important;
+      }
+      .muk-info {
+        grid-column: 2;
+        grid-row: 1;
+      }
+      .muk-name {
+        font-size: 13.5px !important;
+      }
+      .muk-detail {
+        font-size: 11.5px !important;
+      }
+      .muk-link {
+        grid-column: 1 / span 2;
+        grid-row: 2;
+        text-align: center;
+        width: 100%;
+        font-size: 11px !important;
+        padding: 6px 12px !important;
       }
     }
   </style>
@@ -2168,9 +2444,15 @@ function showPage(id) {
   const navLinks = document.querySelectorAll('.nav a');
   navLinks.forEach(link => link.classList.remove('active'));
   
+  const mobileNavLinks = document.querySelectorAll('.mobile-bottom-nav a');
+  mobileNavLinks.forEach(link => link.classList.remove('active'));
+  
   const map = { beranda: 0, cari: 1, favorit: 2, tentang: 3 };
   if (navLinks[map[id]]) {
     navLinks[map[id]].classList.add('active');
+  }
+  if (mobileNavLinks[map[id]]) {
+    mobileNavLinks[map[id]].classList.add('active');
   }
   
   if (id === 'favorit') {
@@ -2731,10 +3013,11 @@ function toggleArabicKeyboard(inputId, event) {
       let keyClass = 'kb-key';
       let keyText = key;
       
-      if (key === 'Space') { keyClass += ' kb-key-space'; keyText = 'Space ⎵'; }
+      const isMobile = window.innerWidth <= 576;
+      if (key === 'Space') { keyClass += ' kb-key-space'; keyText = isMobile ? 'Spasi' : 'Space ⎵'; }
       else if (key === 'Backspace') { keyClass += ' kb-key-backspace'; keyText = '⌫'; }
-      else if (key === 'Clear') { keyClass += ' kb-key-clear'; keyText = 'Clear'; }
-      else if (key === 'Close') { keyClass += ' kb-key-close'; keyText = 'Tutup ✕'; }
+      else if (key === 'Clear') { keyClass += ' kb-key-clear'; keyText = isMobile ? 'Batal' : 'Clear'; }
+      else if (key === 'Close') { keyClass += ' kb-key-close'; keyText = isMobile ? '✕' : 'Tutup ✕'; }
       else if (['َ', 'ُ', 'ِ', 'ْ', 'ّ', 'ً', 'ٌ', 'ٍ'].includes(key)) { keyClass += ' kb-key-harakat arabic'; }
       else { keyClass += ' arabic'; }
       
@@ -3072,6 +3355,38 @@ document.addEventListener('DOMContentLoaded', () => {
   startTriviaRotation();
 });
 </script>
+
+<!-- Mobile Bottom Navigation -->
+<nav class="mobile-bottom-nav">
+  <a href="#" class="active" onclick="showPage('beranda'); return false;">
+    <svg width="20" height="20" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24">
+      <path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"></path>
+      <polyline points="9 22 9 12 15 12 15 22"></polyline>
+    </svg>
+    <span>Beranda</span>
+  </a>
+  <a href="#" onclick="showPage('cari'); return false;">
+    <svg width="20" height="20" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24">
+      <circle cx="11" cy="11" r="8"></circle>
+      <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
+    </svg>
+    <span>Cari</span>
+  </a>
+  <a href="#" onclick="showPage('favorit'); return false;">
+    <svg width="20" height="20" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24">
+      <path d="M19 21l-7-5-7 5V5a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2z"></path>
+    </svg>
+    <span>Kajian</span>
+  </a>
+  <a href="#" onclick="showPage('tentang'); return false;">
+    <svg width="20" height="20" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24">
+      <circle cx="12" cy="12" r="10"></circle>
+      <line x1="12" y1="16" x2="12" y2="12"></line>
+      <line x1="12" y1="8" x2="12.01" y2="8"></line>
+    </svg>
+    <span>Tentang</span>
+  </a>
+</nav>
 
 <!-- Toast Container -->
 <div id="toast-container" style="position: fixed; bottom: 24px; right: 24px; z-index: 9999; display: flex; flex-direction: column; gap: 8px; pointer-events: none;"></div>
