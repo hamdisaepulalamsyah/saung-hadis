@@ -17,8 +17,83 @@ function askQuestion(query) {
   }));
 }
 
+// Global cached Puter instance
+let puterInstance = null;
+
+// Read or get Gemini API Key (optional)
+async function getGeminiApiKey() {
+  const keyPath = path.join(__dirname, '.gemini_key');
+  let key = process.env.GEMINI_API_KEY || '';
+  
+  if (!key && fs.existsSync(keyPath)) {
+    key = fs.readFileSync(keyPath, 'utf8').trim();
+  }
+  
+  if (!key) {
+    console.log('\n======================================================');
+    console.log('[GEMINI API KEY] Opsional tapi Sangat Direkomendasikan');
+    console.log('Untuk memproses banyak hadis sekaligus tanpa terhambat');
+    console.log('limit kuota gratis Puter.js, silakan buat API Key');
+    console.log('Google Gemini resmi Anda secara GRATIS di:');
+    console.log(' 👉 https://aistudio.google.com/');
+    console.log('======================================================\n');
+    
+    const ans = await askQuestion('Masukkan Google Gemini API Key (Tekan ENTER untuk pakai Puter.js): ');
+    key = ans.trim();
+    if (key) {
+      fs.writeFileSync(keyPath, key, 'utf8');
+      console.log('API Key disimpan secara aman di berkas lokal \'.gemini_key\'.\n');
+    }
+  }
+  return key;
+}
+
+// Call Google Gemini API directly using native HTTPS
+function callGeminiApi(apiKey, prompt, model = 'gemini-2.5-flash') {
+  return new Promise((resolve, reject) => {
+    const url = `https://generativelanguage.googleapis.com/v1beta/models/${model}:generateContent?key=${apiKey}`;
+    const payload = JSON.stringify({
+      contents: [{ parts: [{ text: prompt }] }],
+      generationConfig: {
+        responseMimeType: "application/json"
+      }
+    });
+
+    const req = https.request(url, {
+      method: 'POST',
+      headers: {
+        'Content-Type': 'application/json',
+        'Content-Length': Buffer.byteLength(payload)
+      }
+    }, (res) => {
+      let data = '';
+      res.on('data', (chunk) => { data += chunk; });
+      res.on('end', () => {
+        try {
+          const parsed = JSON.parse(data);
+          if (parsed.error) {
+            return reject(new Error(parsed.error.message || 'API Error'));
+          }
+          if (parsed.candidates && parsed.candidates[0] && parsed.candidates[0].content && parsed.candidates[0].content.parts[0]) {
+            resolve(parsed.candidates[0].content.parts[0].text.trim());
+          } else {
+            reject(new Error('Format respons Gemini tidak dikenal: ' + JSON.stringify(parsed)));
+          }
+        } catch (e) {
+          reject(new Error('Gagal memproses JSON respons: ' + e.message));
+        }
+      });
+    });
+
+    req.on('error', (e) => reject(e));
+    req.write(payload);
+    req.end();
+  });
+}
+
 // Read or get Puter Auth Token
 async function getPuterInstance() {
+  if (puterInstance) return puterInstance;
   const tokenPath = path.join(__dirname, '.puter_token');
   let token = '';
   
@@ -43,7 +118,8 @@ async function getPuterInstance() {
     }
   }
   
-  return init(token);
+  puterInstance = init(token);
+  return puterInstance;
 }
 
 // Fetch hadiths from Gading Hadith API
@@ -82,8 +158,8 @@ function fetchHadithsFromApi(book, start, end) {
   });
 }
 
-// Process hadith using Puter AI with automatic model fallback
-async function prosesHadisDenganAI(puter, bookTitle, num, arabText, idText) {
+// Process hadith using Gemini API directly or Puter AI fallback
+async function prosesHadisDenganAI(apiKey, bookTitle, num, arabText, idText) {
   const prompt = `
 Kamu adalah seorang pakar Ilmu Takhrij Hadis dan ahli arsitektur data.
 Tugasmu adalah menganalisis teks hadis mentah dari kitab ${bookTitle} No. ${num} di bawah ini, lalu mengubahnya menjadi objek JSON dengan tingkat keakuratan ilmiah 100%.
@@ -119,13 +195,31 @@ Teks Arab: ${arabText}
 Teks Terjemah: ${idText}
   `.trim();
 
-  // Switch between models if rate-limited or quota-exceeded
+  // Try direct official Gemini API if Key is available
+  if (apiKey) {
+    try {
+      console.log(`Mengirim ke Official Google Gemini API (Model: gemini-2.5-flash)...`);
+      const responseText = await callGeminiApi(apiKey, prompt, 'gemini-2.5-flash');
+      return JSON.parse(responseText);
+    } catch (err) {
+      console.warn(`[Peringatan] Official Gemini 2.5 Flash gagal: ${err.message}. Mencoba model cadangan Gemini 1.5 Flash...`);
+      try {
+        const responseText = await callGeminiApi(apiKey, prompt, 'gemini-1.5-flash');
+        return JSON.parse(responseText);
+      } catch (err2) {
+        console.warn(`[Peringatan] Official Gemini 1.5 Flash gagal: ${err2.message}. Beralih ke Puter.js...`);
+      }
+    }
+  }
+
+  // Fallback to Puter AI with automatic model fallback
   const models = ['gemini-2.5-flash', 'gemini-1.5-flash', 'gpt-4o-mini'];
   let lastError = null;
   
   for (const model of models) {
     try {
-      console.log(`Mengirim ke AI (Model: ${model})...`);
+      console.log(`Mengirim ke Puter AI (Model: ${model})...`);
+      const puter = await getPuterInstance();
       const response = await puter.ai.chat(prompt, { model: model });
       let textResult = response.toString().trim();
       
@@ -148,7 +242,7 @@ Teks Terjemah: ${idText}
       
       return JSON.parse(textResult);
     } catch (e) {
-      console.warn(`[Peringatan] Model ${model} gagal: ${e.message || e}`);
+      console.warn(`[Peringatan] Puter Model ${model} gagal: ${e.message || e}`);
       lastError = e;
       // Wait 1 second before trying next model
       await new Promise((r) => setTimeout(r, 1000));
@@ -159,7 +253,7 @@ Teks Terjemah: ${idText}
 }
 
 async function main() {
-  console.log("=== AUTO TAKHRIJ HADIS API (Puter.js Mode) ===");
+  console.log("=== AUTO TAKHRIJ HADIS API ===");
   console.log("Buku yang tersedia: bukhari, muslim, tirmidzi, nasai, abudaud, ibnumajah, ahmad, darimi, malik\n");
   
   // Prompt user inputs
@@ -180,8 +274,8 @@ async function main() {
     process.exit(1);
   }
   
-  // Initialize Puter Instance
-  const puter = await getPuterInstance();
+  // Load or prompt for Gemini API Key
+  const geminiApiKey = await getGeminiApiKey();
   
   // Fetch Gading API
   const rawHadiths = await fetchHadithsFromApi(book, startNum, endNum);
@@ -224,7 +318,7 @@ async function main() {
     
     console.log(`\nMemproses ${sourceKey}...`);
     try {
-      const hadisJson = await prosesHadisDenganAI(puter, bookTitle, num, arabText, idText);
+      const hadisJson = await prosesHadisDenganAI(geminiApiKey, bookTitle, num, arabText, idText);
       hadisJson.id = nextId;
       database.append ? database.append(hadisJson) : database.push(hadisJson);
       nextId++;
