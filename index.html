@@ -3345,6 +3345,42 @@ function buildCard(h, q = "") {
             <div class="trans-label">Terjemahan Resmi Indonesia</div>
             ${highlightedTerjemah}
           </div>
+          
+          <!-- PANEL VERIFIKASI TAKHRIJ LURING -->
+          <div class="takhrij-summary-box" style="margin-top: 1.5rem; padding: 1.25rem; background: var(--card-detail-bg); border: 1px solid var(--apple-border); border-radius: var(--radius-lg); box-shadow: var(--shadow-sm); display: flex; flex-direction: column; gap: 12px;">
+            <div style="display: flex; align-items: center; justify-content: space-between; gap: 12px; border-bottom: 1px dashed var(--apple-border); padding-bottom: 8px; flex-wrap: wrap;">
+              <div style="display: flex; align-items: center; gap: 8px;">
+                <span style="font-size: 16px;">🛡️</span>
+                <span style="font-size: 13px; font-weight: 700; color: var(--apple-dark); text-transform: uppercase; letter-spacing: 0.5px;">Panel Verifikasi Takhrij</span>
+              </div>
+              <div style="font-size: 11px; color: var(--apple-grey); font-weight: 600; display: flex; align-items: center; gap: 4px;">
+                <span>Verified by alminasa.ai & shamela.ws</span>
+              </div>
+            </div>
+            
+            <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 16px;">
+              <!-- RATING HUKUM -->
+              <div style="display: flex; flex-direction: column; gap: 4px;">
+                <div style="font-size: 11px; color: var(--apple-grey); font-weight: 600; text-transform: uppercase; letter-spacing: 0.5px;">Derajat Kesahihan (alminasa.ai)</div>
+                <div style="display: flex; align-items: center; gap: 8px; margin-top: 2px;">
+                  <span class="badge ${getBadgeClass(minasaStatus)}" style="font-size: 12px; padding: 4px 12px; font-weight: 700; border-radius: 6px;">${minasaVerdict}</span>
+                  <span style="font-size: 13px; font-weight: 600; color: var(--apple-dark);">${h.status === 'sahih' ? 'Tingkat Keshahihan Valid' : 'Derajat Hadis Diterima'}</span>
+                </div>
+              </div>
+              
+              <!-- KATALOG MUKHRIJ -->
+              <div style="display: flex; flex-direction: column; gap: 2px;">
+                <div style="font-size: 11px; color: var(--apple-grey); font-weight: 600; text-transform: uppercase; letter-spacing: 0.5px;">Katalogisasi Kitab (shamela.ws)</div>
+                <div style="font-size: 13px; font-weight: 700; color: var(--apple-dark); margin-top: 2px; display: flex; align-items: center; gap: 4px;">
+                  <span>📚</span>
+                  <span>${h.mukhrij[0] ? h.mukhrij[0].n_translit : 'Mushannif'} &middot; No. ${h.mukhrij[0] ? h.mukhrij[0].no : '-'}</span>
+                </div>
+                <div style="font-size: 12px; color: var(--apple-grey); font-weight: 500; line-height: 1.3;">
+                  ${h.mukhrij[0] ? h.mukhrij[0].b : ''}
+                </div>
+              </div>
+            </div>
+          </div>
         </div>
 
         <div class="tab-panel tab-panel-sanad">
