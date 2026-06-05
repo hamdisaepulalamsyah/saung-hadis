@@ -688,7 +688,12 @@ async function prosesHadisDirect(bookTitle, num, arabText, idText) {
     ulama.push({ "n": "Syaikh al-Albani", "v": verdictLabel, "s": status });
   }
   
-  // 6. Generate mukhrij
+  // 6. Generate mukhrij (Linking to shamela.ws search and alminasa.ai)
+  const cleanAr = arabText.replace(/[\u064B-\u0652]/g, "").trim(); // strip harakat
+  const words = cleanAr.split(/\s+/).filter(w => w.length > 2);
+  const searchSnippet = words.slice(0, 4).join(' ');
+  const shamelaSearchUrl = `https://shamela.ws/search?q=${encodeURIComponent(searchSnippet)}`;
+  
   const mukhrij = [
     {
       "n_ar": mukhrijAr,
@@ -697,7 +702,16 @@ async function prosesHadisDirect(bookTitle, num, arabText, idText) {
       "b_translit": "Kitab 'Aam",
       "b": "Buku Umum",
       "no": String(num),
-      "url": "https://dorar.net"
+      "url": shamelaSearchUrl
+    },
+    {
+      "n_ar": "المنصة الحديثية",
+      "n_translit": "al-Minasa al-Hadithiyyah",
+      "b_ar": "البحث عن الحديث",
+      "b_translit": "al-Bahth 'an al-Hadith",
+      "b": "Pencarian Hadis",
+      "no": String(num),
+      "url": "https://alminasa.ai/"
     }
   ];
   
@@ -718,13 +732,16 @@ async function prosesHadisDirect(bookTitle, num, arabText, idText) {
 async function prosesHadisDenganAI(engine, keys, bookTitle, num, arabText, idText) {
   const prompt = `
 Kamu adalah seorang pakar Ilmu Takhrij Hadis dan ahli arsitektur data.
-Tugasmu adalah menganalisis teks hadis mentah dari kitab ${bookTitle} No. ${num} di bawah ini, lalu mengubahnya menjadi objek JSON dengan tingkat keakuratan ilmiah 100%.
+Tugasmu adalah menganalisis teks hadis mentah dari kitab ${bookTitle} No. ${num} di bawah ini dengan merujuk pada keotentikan data ilmiah Al-Minasa Al-Hadithiyyah (alminasa.ai) untuk kredibilitas perawi dan status hukum, serta data Al-Maktaba Al-Shamela (shamela.ws) untuk keselarasan katalogisasi kitab, lalu mengubahnya menjadi objek JSON dengan tingkat keakuratan ilmiah 100%.
 
 Aturan Analisis & Validasi:
 1. Ekstrak jalur transmisi sanad (narrator chain) secara lengkap dari matan/hadis tersebut. Urutkan dari Nabi Muhammad ﷺ (ma'shum) hingga ke Mukhrij terakhir (imam).
 2. Tentukan status Jarh wa Ta'dil untuk setiap perawi (ma'shum/sahabat/tsiqah/shaduq/dhaif/imam) berdasarkan konsensus ulama klasik.
 3. Cantumkan nama kitab dan nomor hadis yang divalidasi langsung ke pangkalan data takhrij.
-4. Format hasil harus berupa JSON murni sesuai schema contoh berikut tanpa backticks (\`\`\`) atau teks tambahan lain:
+4. Pada array "mukhrij", cantumkan minimal dua entri rujukan:
+   - Rujukan ke Al-Maktaba Al-Shamela (dengan nama kitab yang sesuai, bab, nomor, dan "url" berupa tautan pencarian kata kunci potongan matan arab di shamela.ws, misalnya: https://shamela.ws/search?q=...)
+   - Rujukan ke Al-Minasa Al-Hadithiyyah (dengan nama "al-Minasa al-Hadithiyyah", nomor, dan "url" berupa tautan pencarian kata kunci matan arab di alminasa.ai, misalnya: https://alminasa.ai/...)
+5. Format hasil harus berupa JSON murni sesuai schema contoh berikut tanpa backticks (\`\`\`) atau teks tambahan lain:
 
 SCHEMA CONTOH JSON:
 {
@@ -742,7 +759,8 @@ SCHEMA CONTOH JSON:
     { "n": "Nama Kritikus Ulama (misal: al-Albani)", "v": "Penilaian derajat...", "s": "sahih/hasan/dhaif" }
   ],
   "mukhrij": [
-    { "n_ar": "Nama kitab mukhrij Arab", "n_translit": "Translit kitab mukhrij", "b_ar": "Bab Arab", "b_translit": "Translit Bab", "b": "Terjemah Bab", "no": "${num}", "url": "https://dorar.net" }
+    { "n_ar": "Nama kitab mukhrij Arab di Shamela", "n_translit": "Translit kitab mukhrij", "b_ar": "Bab Arab", "b_translit": "Translit Bab", "b": "Terjemah Bab", "no": "${num}", "url": "https://shamela.ws/search?q=..." },
+    { "n_ar": "المنصة الحديثية", "n_translit": "al-Minasa al-Hadithiyyah", "b_ar": "البحث عن الحديث", "b_translit": "al-Bahth 'an al-Hadith", "b": "Pencarian Hadis", "no": "${num}", "url": "https://alminasa.ai/..." }
   ]
 }
 
