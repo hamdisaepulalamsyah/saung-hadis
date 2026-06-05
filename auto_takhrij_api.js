@@ -6,6 +6,22 @@ const http = require('http');
 const { execSync } = require('child_process');
 const { init, getAuthToken } = require('@heyputer/puter.js/src/init.cjs');
 
+// Load local Shamela chapters map if available
+let shamelaChapters = {};
+try {
+  const chaptersPath = path.join(__dirname, 'shamela_chapters.json');
+  if (fs.existsSync(chaptersPath)) {
+    let content = fs.readFileSync(chaptersPath, 'utf8');
+    if (content.charCodeAt(0) === 0xFEFF) {
+      content = content.slice(1);
+    }
+    shamelaChapters = JSON.parse(content);
+    console.log(`[Shamela] Berhasil memuat ${Object.keys(shamelaChapters).length} kitab dari database lokal.`);
+  }
+} catch (err) {
+  console.warn("[Peringatan] Gagal memuat shamela_chapters.json:", err.message);
+}
+
 let pipedInputs = [];
 let isPiped = !process.stdin.isTTY;
 
@@ -534,6 +550,100 @@ function capitalizeWords(str) {
   }).join(' ');
 }
 
+function cleanArabicTitle(title, defaultPrefix) {
+  if (!title) return "";
+  let cleaned = title.replace(/^\d+\s*[-.]\s*/, '').trim();
+  cleaned = cleaned.replace(/^[\[\](): -§"']+|[\[\](): -§"']+$/g, '').trim();
+  
+  if (defaultPrefix === 'كتاب') {
+    if (!cleaned.startsWith('كتاب')) {
+      cleaned = 'كتاب ' + cleaned;
+    }
+  } else if (defaultPrefix === 'باب') {
+    if (!cleaned.startsWith('باب')) {
+      cleaned = 'باب ' + cleaned;
+    }
+  }
+  return cleaned;
+}
+
+function transliterateArToLa(arText) {
+  let clean = arText.replace(/[\u064B-\u0652]/g, '').trim();
+  
+  const charMap = {
+    'أ': 'A', 'إ': 'I', 'آ': 'Aa', 'ا': 'a', 'ب': 'b', 'ت': 't', 'ث': 'ts',
+    'ج': 'j', 'ح': 'h', 'خ': 'kh', 'د': 'd', 'ذ': 'dz', 'ر': 'r', 'ز': 'z',
+    'س': 's', 'ش': 'sy', 'ص': 'sh', 'ض': 'dh', 'ط': 'th', 'ظ': 'zh',
+    'ع': "'a", 'غ': 'gh', 'ف': 'f', 'ق': 'q', 'ك': 'k', 'ل': 'l',
+    'م': 'm', 'ن': 'n', 'ه': 'h', 'و': 'w', 'ي': 'y', 'ى': 'a',
+    'ة': 'h', 'ء': "'", 'ئ': "'", 'ؤ': "'"
+  };
+  
+  const wordMap = {
+    'كتاب': 'Kitab', 'باب': 'Bab', 'صحيح': 'Shahih', 'الحديث': 'al-Hadits',
+    'الإيمان': 'al-Iman', 'الوضوء': 'al-Wudhu', 'الصلاة': 'al-Shalat',
+    'الطهارة': 'al-Thaharah', 'بدء': 'Bad’', 'الوحي': 'al-Wahy',
+    'رسول': 'Rasul', 'الله': 'Allah', 'النبي': 'al-Nabi', 'قول': 'Qaul',
+    'فرض': 'Fardhu', 'غسل': 'Ghasl', 'الرجلين': 'al-Rijlayn',
+    'اليدين': 'al-Yadayn', 'المسلم': 'al-Muslim', 'الإسلام': 'al-Islam',
+    'مقدمة': 'Muqaddimah', 'شعب': 'Syu\'ab', 'أمر': 'Amr', 'أمور': 'Umur',
+    'حب': 'Hubb', 'أخ': 'Akh', 'نفس': 'Nafs', 'عام': 'Aam',
+    'الزكاة': 'al-Zakat', 'الصوم': 'al-Shaum', 'صيام': 'Siyam',
+    'الحج': 'al-Hajj', 'النكاح': 'al-Nikah', 'الطلاق': 'al-Thalaq',
+    'البيوع': 'al-Buyu\'', 'بيوع': 'Buyu\'', 'الجهاد': 'al-Jihad',
+    'جهاد': 'Jihad', 'الإمارة': 'al-Imarah', 'إمارة': 'Imarah',
+    'الصيد': 'al-Shaid', 'الذبائح': 'al-Dhabaih', 'الأضاحي': 'al-Adhahi',
+    'الأشربة': 'al-Asyribah', 'المرضى': 'al-Mardha', 'الطب': 'al-Thibb',
+    'اللباس': 'al-Libas', 'الزينة': 'al-Zinah', 'الفتن': 'al-Fitan',
+    'القدر': 'al-Qadar', 'التوحيد': 'al-Tauhid', 'علم': 'Ilm',
+    'العلماء': 'al-Ulama\'', 'الجنة': 'al-Jannah', 'النار': 'al-Nar',
+    'تحريم': 'Tahrim', 'تعظيم': 'Ta\'zhim', 'الدم': 'al-Dam', 'دم': 'Dam',
+    'الدماء': 'al-Dima\'', 'دماء': 'Dima\'', 'الحدود': 'al-Hudud',
+    'حدود': 'Hudud', 'الجنائز': 'al-Jana’iz', 'جنائز': 'Jana’iz',
+    'السجود': 'al-Sujud', 'سجود': 'Sujud', 'السهو': 'al-Sahw',
+    'سهو': 'Sahw', 'الكسوف': 'al-Kusuf', 'الاستسقاء': 'al-Istisqa’',
+    'الجمعة': 'al-Jumu\'ah', 'العيدين': 'al-’Iidayn', 'الوتر': 'al-Witr',
+    'التهجد': 'al-Tahajjud', 'الاعتصار': 'al-I\'tishar'
+  };
+  
+  const words = clean.split(/\s+/);
+  const res = [];
+  for (const word of words) {
+    const cleanWord = word.replace(/[^\u0600-\u06FF]/g, '');
+    if (wordMap[cleanWord]) {
+      const idx = word.indexOf(cleanWord);
+      const puncBefore = word.substring(0, idx);
+      const puncAfter = word.substring(idx + cleanWord.length);
+      res.push(puncBefore + wordMap[cleanWord] + puncAfter);
+    } else {
+      let trWord = "";
+      let isAl = false;
+      let wordPart = word;
+      if (word.startsWith('ال')) {
+        isAl = true;
+        wordPart = word.substring(2);
+      }
+      
+      for (let i = 0; i < wordPart.length; i++) {
+        const c = wordPart[i];
+        trWord += charMap[c] || c;
+      }
+      
+      trWord = trWord.replace(/aa/g, 'a').replace(/ii/g, 'i').replace(/uu/g, 'u');
+      if (trWord.length > 0) {
+        trWord = trWord.charAt(0).toUpperCase() + trWord.slice(1);
+      }
+      
+      if (isAl) {
+        res.push("al-" + trWord);
+      } else {
+        res.push(trWord);
+      }
+    }
+  }
+  return res.join(" ");
+}
+
 // Fetch real Bab and Kitab details from hadits.in
 function fetchBabDetailsFromHaditsIn(slug, num) {
   return new Promise((resolve) => {
@@ -769,12 +879,26 @@ async function prosesHadisDirect(bookTitle, num, arabText, idText) {
     console.log(`[hadits.in] Gagal mengambil rincian, menggunakan default.`);
   }
 
+  let bAr = "كتاب عام";
+  let bTranslit = "Kitab 'Aam";
+  if (shamelaChapters[bookKey] && shamelaChapters[bookKey][String(num)]) {
+    const mapping = shamelaChapters[bookKey][String(num)];
+    const cleanKitabAr = cleanArabicTitle(mapping.kitab, 'كتاب');
+    const cleanBabAr = cleanArabicTitle(mapping.bab, 'باب');
+    bAr = `${cleanKitabAr} - ${cleanBabAr}`;
+    
+    const cleanKitabLa = transliterateArToLa(cleanKitabAr);
+    const cleanBabLa = transliterateArToLa(cleanBabAr);
+    bTranslit = `${cleanKitabLa} - ${cleanBabLa}`;
+    console.log(`[Shamela] Menggunakan katalog lokal: '${bTranslit}'`);
+  }
+
   const mukhrij = [
     {
       "n_ar": mukhrijAr,
       "n_translit": mukhrijTranslit,
-      "b_ar": "كتاب عام",
-      "b_translit": "Kitab 'Aam",
+      "b_ar": bAr,
+      "b_translit": bTranslit,
       "b": `${kitabIndo}: ${babIndo}`,
       "no": String(num),
       "url": shamelaSearchUrl
