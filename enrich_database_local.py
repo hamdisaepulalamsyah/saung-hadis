@@ -30,19 +30,27 @@ def clean_arabic_title(title, default_prefix):
     return title
 
 def transliterate_ar_to_la(ar_text):
-    clean = re.sub(r'[\u064B-\u0652]', '', ar_text)
+    # Remove diacritics
+    clean = re.sub(r'[ً-ْ]', '', ar_text)
     
     char_map = {
-        'أ': 'A', 'إ': 'I', 'آ': 'Aa', 'ا': 'a', 'ب': 'b', 'ت': 't', 'ث': 'ts',
-        'ج': 'j', 'ح': 'h', 'خ': 'kh', 'د': 'd', 'ذ': 'dz', 'ر': 'r', 'ز': 'z',
-        'س': 's', 'ش': 'sy', 'ص': 'sh', 'ض': 'dh', 'ط': 'th', 'ظ': 'zh',
-        'ع': "'a", 'غ': 'gh', 'ف': 'f', 'ق': 'q', 'ك': 'k', 'ل': 'l',
+        'أ': 'A', 'إ': 'I', 'آ': 'A', 'ا': 'a', 'ب': 'b', 'ت': 't', 'ث': 'th',
+        'ج': 'j', 'ح': 'h', 'خ': 'kh', 'د': 'd', 'ذ': 'dh', 'ر': 'r', 'ز': 'z',
+        'س': 's', 'ش': 'sh', 'ص': 's', 'ض': 'd', 'ط': 't', 'ظ': 'z',
+        'ع': "'", 'غ': 'gh', 'ف': 'f', 'ق': 'q', 'ك': 'k', 'ل': 'l',
         'م': 'm', 'ن': 'n', 'ه': 'h', 'و': 'w', 'ي': 'y', 'ى': 'a',
         'ة': 'h', 'ء': "'", 'ئ': "'", 'ؤ': "'"
     }
     
+    sun_map = {
+        'ت': 'at', 'ث': 'ath', 'د': 'ad', 'ذ': 'adh', 'ر': 'ar', 'ز': 'az',
+        'س': 'as', 'ش': 'ash', 'ص': 'as', 'ض': 'ad', 'ط': 'at', 'ظ': 'az',
+        'ل': 'al', 'ن': 'an'
+    }
+    
     word_map = {
-        'كتاب': 'Kitab', 'باب': 'Bab', 'صحيح': 'Shahih', 'الحديث': 'al-Hadits',
+        # Classical titles & structures
+        'كتاب': 'Kitab', 'باب': 'Bab', 'أبواب': 'Abwab', 'صحيح': 'Shahih', 'الحديث': 'al-Hadits',
         'الإيمان': 'al-Iman', 'الوضوء': 'al-Wudhu', 'الصلاة': 'al-Shalat',
         'الطهارة': 'al-Thaharah', 'بدء': 'Bad’', 'الوحي': 'al-Wahy',
         'رسول': 'Rasul', 'الله': 'Allah', 'النبي': 'al-Nabi', 'قول': 'Qaul',
@@ -52,7 +60,7 @@ def transliterate_ar_to_la(ar_text):
         'حب': 'Hubb', 'أخ': 'Akh', 'نفس': 'Nafs', 'عام': 'Aam',
         'الزكاة': 'al-Zakat', 'الصوم': 'al-Shaum', 'صيام': 'Siyam',
         'الحج': 'al-Hajj', 'النكاح': 'al-Nikah', 'الطلاق': 'al-Thalaq',
-        'البيوع': 'al-Buyu\'', 'بيوع': 'Buyu\'', 'الجهاد': 'al-Jihad',
+        'البيوع': 'al-Buyu\'', 'بيوع': 'Buyu\'', 'الجهad': 'al-Jihad',
         'جهاد': 'Jihad', 'الإمارة': 'al-Imarah', 'إمارة': 'Imarah',
         'الصيد': 'al-Shaid', 'الذبائح': 'al-Dhabaih', 'الأضاحي': 'al-Adhahi',
         'الأشربة': 'al-Asyribah', 'المرضى': 'al-Mardha', 'الطب': 'al-Thibb',
@@ -65,37 +73,114 @@ def transliterate_ar_to_la(ar_text):
         'السجود': 'al-Sujud', 'سجود': 'Sujud', 'السهو': 'al-Sahw',
         'سهو': 'Sahw', 'الكسوف': 'al-Kusuf', 'الاستسقاء': 'al-Istisqa’',
         'الجمعة': 'al-Jumu\'ah', 'العيدين': 'al-’Iidayn', 'الوتر': 'al-Witr',
-        'التهجد': 'al-Tahajjud', 'الاعتصار': 'al-I\'tishar'
+        'التهجد': 'al-Tahajjud', 'الاعتصار': 'al-I\'tishar',
+        
+        # New common terms from Maktabah Shamela
+        'القرآن': 'al-Qur’ān', 'ذكر': 'Dhikr', 'إذا': 'Idhā', 'تفسير': 'Tafsir',
+        'فضل': 'Fadhl', 'فضائل': 'Fadhā’il', 'المناقب': 'al-Manāqib', 'النهي': 'an-Nahy',
+        'مناسك': 'Manāsik', 'المغازي': 'al-Maghāzī', 'سورة': 'Surah', 'صفة': 'Sifah',
+        'أبي': 'Abī', 'الاختلاف': 'al-Ikhtilāf', 'الأذان': 'al-Adhān', 'الأدب': 'al-Adab',
+        'الليل': 'al-Layl', 'مناقب': 'Manāqib', 'الدعوات': 'ad-Da‘awāt', 'يوم': 'Yawm',
+        'قوله': 'Qawluh', 'الرجل': 'ar-Rajul', 'اللباس': 'al-Libās', 'الإمام': 'al-Imām',
+        'النساء': 'an-Nisā’', 'المساجد': 'al-Masājid', 'اختلاف': 'Ikhtilāf', 'بيع': 'Bay‘',
+        'الnaqilin': 'an-Nāqilīn', 'قيام': 'Qiyām', 'أهل': 'Ahl', 'البر': 'al-Birr',
+        'كراهية': 'Karāhiyah', 'النهار': 'an-Nahār', 'الأيمان': 'al-Aymān', 'القيامة': 'al-Qiyāmah',
+        'المرأة': 'al-Mar’ah', 'الأنصار': 'al-Anṣār', 'الاستعاذة': 'al-Isti‘ādhah', 'غزوة': 'Ghazwah',
+        'الحيض': 'al-Ḥayḍ', 'السلام': 'as-Salām', 'الناس': 'an-Nās', 'القسامة': 'al-Qasāmah',
+        'استحباب': 'Istiḥbāb', 'البقرة': 'al-Baqarah', 'الرخصة': 'ar-Rukhṣah', 'الأنبياء': 'al-Anbiyā’',
+        'الرقاق': 'ar-Riqāq', 'السفر': 'as-Safar', 'الصحابة': 'as-Ṣaḥābah', 'الأطعمة': 'al-Aṭ‘imah',
+        'الزهد': 'az-Zuhd', 'أصحاب': 'Aṣḥāb', 'الأحكام': 'al-Aḥkām', 'المسافرين': 'al-Musāfirīn',
+        'وقصرها': 'wa-Qasrihā', 'ألفاظ': 'Alfāz', 'آخر': 'Ākhir', 'قتل': 'Qatl',
+        'أحاديث': 'Aḥādīth', 'التطبيق': 'at-Taṭbīq', 'المسجد': 'al-Masjid', 'الافتتاح': 'al-Iftitāḥ',
+        'الميت': 'al-Mayyit', 'الخلق': 'al-Khalq', 'قطع': 'Qaṭ‘', 'الدعاء': 'ad-Du‘ā’',
+        'ترك': 'Tark', 'بيان': 'Bayān', 'الأرض': 'al-Arḍ', 'الساعة': 'as-Sā‘ah',
+        'السارق': 'as-Sāriq', 'سبيل': 'Sabīl', 'الصدقة': 'as-Ṣadaqah', 'الماء': 'al-Mā’',
+        'المزارعة': 'al-Muzāra‘ah', 'المدينة': 'al-Madīnah', 'المواقيت': 'al-Mawāqīt',
+        'القراءة': 'al-Qirā’ah', 'الاستئذان': 'al-Isti’dhān', 'والذبائح': 'wa-al-Dhabā’iḥ'
     }
     
     words = clean.split()
     res = []
     for word in words:
-        clean_word = re.sub(r'[^\u0600-\u06FF]', '', word)
-        if clean_word in word_map:
+        clean_word = re.sub(r'[^؀-ۿ]', '', word)
+        if not clean_word:
+            res.append(word)
+            continue
+            
+        # Check prefixes
+        prefix = ""
+        base_word = clean_word
+        
+        if clean_word.startswith('وال') and len(clean_word) > 3:
+            prefix = "wa-al-"
+            base_word = clean_word[3:]
+        elif clean_word.startswith('وب') and len(clean_word) > 2:
+            prefix = "bi-"
+            base_word = clean_word[2:]
+        elif clean_word.startswith('ول') and len(clean_word) > 2:
+            prefix = "li-"
+            base_word = clean_word[2:]
+        elif clean_word.startswith('و') and len(clean_word) > 1:
+            if clean_word[1:] in word_map:
+                prefix = "wa-"
+                base_word = clean_word[1:]
+                
+        # Check in word_map
+        if base_word in word_map:
+            mapped = word_map[base_word]
+            if prefix.endswith('al-') and mapped.startswith('al-'):
+                mapped = mapped[3:]
+            elif prefix == "wa-" and mapped.startswith('al-'):
+                prefix = "wa-al-"
+                mapped = mapped[3:]
             punc_before = word[:word.index(clean_word)] if clean_word in word else ''
             punc_after = word[word.index(clean_word)+len(clean_word):] if clean_word in word else ''
-            res.append(punc_before + word_map[clean_word] + punc_after)
-        else:
-            tr_word = ""
-            is_al = False
-            if word.startswith('ال'):
-                is_al = True
-                word_part = word[2:]
-            else:
-                word_part = word
-                
-            for c in word_part:
-                tr_word += char_map.get(c, c)
-                
-            tr_word = tr_word.replace('aa', 'a').replace('ii', 'i').replace('uu', 'u')
-            tr_word = tr_word.capitalize()
+            res.append(punc_before + prefix + mapped + punc_after)
+            continue
             
-            if is_al:
-                res.append("al-" + tr_word)
+        # Standard transliteration
+        is_al = False
+        al_prefix = "al-"
+        word_part = base_word
+        
+        if base_word.startswith('ال') and len(base_word) > 2:
+            is_al = True
+            third_char = base_word[2]
+            if third_char in sun_map:
+                al_prefix = sun_map[third_char] + "-"
+            word_part = base_word[2:]
+            
+        # vowel-filler logic
+        tr_parts = []
+        consonants = set(char_map.keys()) - {'ا', 'و', 'ي', 'ى', 'أ', 'إ', 'آ', 'ء'}
+        vowels = {'ا', 'و', 'ي', 'ى', 'أ', 'إ', 'آ', 'ء'}
+        
+        for i, c in enumerate(word_part):
+            if c == 'ي':
+                is_y = (i == 0) or (i + 1 < len(word_part) and word_part[i + 1] in vowels)
+                lat = 'y' if is_y else 'i'
+            elif c == 'و':
+                is_w = (i == 0) or (i + 1 < len(word_part) and word_part[i + 1] in vowels)
+                lat = 'w' if is_w else 'u'
             else:
-                res.append(tr_word)
+                lat = char_map.get(c, c)
                 
+            tr_parts.append(lat)
+            
+            current_is_consonant = (c in consonants) or (c == 'ي' and lat == 'y') or (c == 'و' and lat == 'w')
+            if current_is_consonant and i + 1 < len(word_part):
+                next_c = word_part[i + 1]
+                if next_c in consonants:
+                    tr_parts.append('a')
+                        
+        tr_word = "".join(tr_parts)
+        tr_word = tr_word.replace('aa', 'a').replace('ii', 'i').replace('uu', 'u')
+        tr_word = tr_word.capitalize()
+        
+        final_trans = al_prefix + tr_word if is_al else tr_word
+        punc_before = word[:word.index(clean_word)] if clean_word in word else ''
+        punc_after = word[word.index(clean_word)+len(clean_word):] if clean_word in word else ''
+        res.append(punc_before + prefix + final_trans + punc_after)
     return " ".join(res)
 
 success_count = 0

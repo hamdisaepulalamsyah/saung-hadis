@@ -571,16 +571,23 @@ function transliterateArToLa(arText) {
   let clean = arText.replace(/[\u064B-\u0652]/g, '').trim();
   
   const charMap = {
-    'أ': 'A', 'إ': 'I', 'آ': 'Aa', 'ا': 'a', 'ب': 'b', 'ت': 't', 'ث': 'ts',
-    'ج': 'j', 'ح': 'h', 'خ': 'kh', 'د': 'd', 'ذ': 'dz', 'ر': 'r', 'ز': 'z',
-    'س': 's', 'ش': 'sy', 'ص': 'sh', 'ض': 'dh', 'ط': 'th', 'ظ': 'zh',
-    'ع': "'a", 'غ': 'gh', 'ف': 'f', 'ق': 'q', 'ك': 'k', 'ل': 'l',
+    'أ': 'A', 'إ': 'I', 'آ': 'A', 'ا': 'a', 'ب': 'b', 'ت': 't', 'ث': 'th',
+    'ج': 'j', 'ح': 'h', 'خ': 'kh', 'د': 'd', 'ذ': 'dh', 'ر': 'r', 'ز': 'z',
+    'س': 's', 'ش': 'sh', 'ص': 's', 'ض': 'd', 'ط': 't', 'ظ': 'z',
+    'ع': "'", 'غ': 'gh', 'ف': 'f', 'ق': 'q', 'ك': 'k', 'ل': 'l',
     'م': 'm', 'ن': 'n', 'ه': 'h', 'و': 'w', 'ي': 'y', 'ى': 'a',
     'ة': 'h', 'ء': "'", 'ئ': "'", 'ؤ': "'"
   };
   
+  const sunMap = {
+    'ت': 'at', 'ث': 'ath', 'د': 'ad', 'ذ': 'adh', 'ر': 'ar', 'ز': 'az',
+    'س': 'as', 'ش': 'ash', 'ص': 'as', 'ض': 'ad', 'ط': 'at', 'ظ': 'az',
+    'ل': 'al', 'ن': 'an'
+  };
+  
   const wordMap = {
-    'كتاب': 'Kitab', 'باب': 'Bab', 'صحيح': 'Shahih', 'الحديث': 'al-Hadits',
+    // Classical titles & structures
+    'كتاب': 'Kitab', 'باب': 'Bab', 'أبواب': 'Abwab', 'صحيح': 'Shahih', 'الحديث': 'al-Hadits',
     'الإيمان': 'al-Iman', 'الوضوء': 'al-Wudhu', 'الصلاة': 'al-Shalat',
     'الطهارة': 'al-Thaharah', 'بدء': 'Bad’', 'الوحي': 'al-Wahy',
     'رسول': 'Rasul', 'الله': 'Allah', 'النبي': 'al-Nabi', 'قول': 'Qaul',
@@ -603,43 +610,131 @@ function transliterateArToLa(arText) {
     'السجود': 'al-Sujud', 'سجود': 'Sujud', 'السهو': 'al-Sahw',
     'سهو': 'Sahw', 'الكسوف': 'al-Kusuf', 'الاستسقاء': 'al-Istisqa’',
     'الجمعة': 'al-Jumu\'ah', 'العيدين': 'al-’Iidayn', 'الوتر': 'al-Witr',
-    'التهجد': 'al-Tahajjud', 'الاعتصار': 'al-I\'tishar'
+    'التهجد': 'al-Tahajjud', 'الاعتصار': 'al-I\'tishar',
+    
+    // New common terms from Maktabah Shamela
+    'القرآن': 'al-Qur’ān', 'ذكر': 'Dhikr', 'إذا': 'Idhā', 'تفسير': 'Tafsir',
+    'فضل': 'Fadhl', 'فضائل': 'Fadhā’il', 'المناقب': 'al-Manāqib', 'النهي': 'an-Nahy',
+    'مناسك': 'Manāsik', 'المغازي': 'al-Maghāzī', 'سورة': 'Surah', 'صفة': 'Sifah',
+    'أبي': 'Abī', 'الاختلاف': 'al-Ikhtilāf', 'الأذان': 'al-Adhān', 'الأدب': 'al-Adab',
+    'الليل': 'al-Layl', 'مناقب': 'Manāqib', 'الدعوات': 'ad-Da‘awāt', 'يوم': 'Yawm',
+    'قوله': 'Qawluh', 'الرجل': 'ar-Rajul', 'اللباس': 'al-Libās', 'الإمام': 'al-Imām',
+    'النساء': 'an-Nisā’', 'المساجد': 'al-Masājid', 'اختلاف': 'Ikhtilāf', 'بيع': 'Bay‘',
+    'الnaqilin': 'an-Nāqilīn', 'قيام': 'Qiyām', 'أهل': 'Ahl', 'البر': 'al-Birr',
+    'كراهية': 'Karāhiyah', 'النهار': 'an-Nahār', 'الأيمان': 'al-Aymān', 'القيامة': 'al-Qiyāmah',
+    'المرأة': 'al-Mar’ah', 'الأنصار': 'al-Anṣār', 'الاستعاذة': 'al-Isti‘ādhah', 'غزوة': 'Ghazwah',
+    'الحيض': 'al-Ḥayḍ', 'السلام': 'as-Salām', 'الناس': 'an-Nās', 'القسامة': 'al-Qasāmah',
+    'استحباب': 'Istiḥbāb', 'البقرة': 'al-Baqarah', 'الرخصة': 'ar-Rukhṣah', 'الأنبياء': 'al-Anbiyā’',
+    'الرقاق': 'ar-Riqāq', 'السفر': 'as-Safar', 'الصحابة': 'as-Ṣaḥābah', 'الأطعمة': 'al-Aṭ‘imah',
+    'الزهد': 'az-Zuhd', 'أصحاب': 'Aṣḥāb', 'الأحكام': 'al-Aḥkām', 'المسافرين': 'al-Musāfirīn',
+    'وقصرها': 'wa-Qasrihā', 'ألفاظ': 'Alfāz', 'آخر': 'Ākhir', 'قتل': 'Qatl',
+    'أحاديث': 'Aḥādīth', 'التطبيق': 'at-Taṭbīq', 'المسجد': 'al-Masjid', 'الافتتاح': 'al-Iftitāḥ',
+    'الميت': 'al-Mayyit', 'الخلق': 'al-Khalq', 'قطع': 'Qaṭ‘', 'الدعاء': 'ad-Du‘ā’',
+    'ترك': 'Tark', 'بيan': 'Bayān', 'الأرض': 'al-Arḍ', 'الساعة': 'as-Sā‘ah',
+    'السارق': 'as-Sāriq', 'سبيل': 'Sabīl', 'الصدقة': 'as-Ṣadaqah', 'الماء': 'al-Mā’',
+    'المزارعة': 'al-Muzāra‘ah', 'المدينة': 'al-Madīnah', 'المواقيت': 'al-Mawāqīt',
+    'القراءة': 'al-Qirā’ah', 'الاستئذان': 'al-Isti’dhān', 'والذبائح': 'wa-al-Dhabā’iḥ'
   };
   
   const words = clean.split(/\s+/);
   const res = [];
   for (const word of words) {
     const cleanWord = word.replace(/[^\u0600-\u06FF]/g, '');
-    if (wordMap[cleanWord]) {
+    if (!cleanWord) {
+      res.push(word);
+      continue;
+    }
+    
+    // Check prefixes
+    let prefix = "";
+    let baseWord = cleanWord;
+    
+    if (cleanWord.startsWith('وال') && cleanWord.length > 3) {
+      prefix = "wa-al-";
+      baseWord = cleanWord.substring(3);
+    } else if (cleanWord.startsWith('وب') && cleanWord.length > 2) {
+      prefix = "bi-";
+      baseWord = cleanWord.substring(2);
+    } else if (cleanWord.startsWith('ول') && cleanWord.length > 2) {
+      prefix = "li-";
+      baseWord = cleanWord.substring(2);
+    } else if (cleanWord.startsWith('و') && cleanWord.length > 1) {
+      if (wordMap[cleanWord.substring(1)]) {
+        prefix = "wa-";
+        baseWord = cleanWord.substring(1);
+      }
+    }
+    
+    // Check in wordMap
+    if (wordMap[baseWord]) {
+      let mapped = wordMap[baseWord];
+      if (prefix.endsWith('al-') && mapped.startsWith('al-')) {
+        mapped = mapped.substring(3);
+      } else if (prefix === "wa-" && mapped.startsWith('al-')) {
+        prefix = "wa-al-";
+        mapped = mapped.substring(3);
+      }
       const idx = word.indexOf(cleanWord);
       const puncBefore = word.substring(0, idx);
       const puncAfter = word.substring(idx + cleanWord.length);
-      res.push(puncBefore + wordMap[cleanWord] + puncAfter);
-    } else {
-      let trWord = "";
-      let isAl = false;
-      let wordPart = word;
-      if (word.startsWith('ال')) {
-        isAl = true;
-        wordPart = word.substring(2);
+      res.push(puncBefore + prefix + mapped + puncAfter);
+      continue;
+    }
+    
+    // Standard transliteration
+    let isAl = false;
+    let alPrefix = "al-";
+    let wordPart = baseWord;
+    
+    if (baseWord.startsWith('ال') && baseWord.length > 2) {
+      isAl = true;
+      const thirdChar = baseWord[2];
+      if (sunMap[thirdChar]) {
+        alPrefix = sunMap[thirdChar] + "-";
       }
-      
-      for (let i = 0; i < wordPart.length; i++) {
-        const c = wordPart[i];
-        trWord += charMap[c] || c;
-      }
-      
-      trWord = trWord.replace(/aa/g, 'a').replace(/ii/g, 'i').replace(/uu/g, 'u');
-      if (trWord.length > 0) {
-        trWord = trWord.charAt(0).toUpperCase() + trWord.slice(1);
-      }
-      
-      if (isAl) {
-        res.push("al-" + trWord);
+      wordPart = baseWord.substring(2);
+    }
+    
+    // vowel-filler logic
+    const trParts = [];
+    const vowels = new Set(['ا', 'و', 'ي', 'ى', 'أ', 'إ', 'آ', 'ء']);
+    
+    for (let i = 0; i < wordPart.length; i++) {
+      const c = wordPart[i];
+      let lat = "";
+      if (c === 'ي') {
+        const isY = (i === 0) || (i + 1 < wordPart.length && vowels.has(wordPart[i + 1]));
+        lat = isY ? 'y' : 'i';
+      } else if (c === 'و') {
+        const isW = (i === 0) || (i + 1 < wordPart.length && vowels.has(wordPart[i + 1]));
+        lat = isW ? 'w' : 'u';
       } else {
-        res.push(trWord);
+        lat = charMap[c] || c;
+      }
+      
+      trParts.push(lat);
+      
+      const currentIsConsonant = (!vowels.has(c)) || (c === 'ي' && lat === 'y') || (c === 'و' && lat === 'w');
+      if (currentIsConsonant && i + 1 < wordPart.length) {
+        const nextC = wordPart[i + 1];
+        const nextIsConsonant = !vowels.has(nextC);
+        if (nextIsConsonant) {
+          trParts.push('a');
+        }
       }
     }
+    
+    let trWord = trParts.join('');
+    trWord = trWord.replace(/aa/g, 'a').replace(/ii/g, 'i').replace(/uu/g, 'u');
+    if (trWord.length > 0) {
+      trWord = trWord.charAt(0).toUpperCase() + trWord.slice(1);
+    }
+    
+    const finalTrans = isAl ? alPrefix + trWord : trWord;
+    const idx = word.indexOf(cleanWord);
+    const puncBefore = word.substring(0, idx);
+    const puncAfter = word.substring(idx + cleanWord.length);
+    res.push(puncBefore + prefix + finalTrans + puncAfter);
   }
   return res.join(" ");
 }
