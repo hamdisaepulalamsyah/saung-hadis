@@ -3112,10 +3112,10 @@ function runSearch(q) {
     
     const results = HADIS_DB.filter(h => {
       const matchQ = !q || 
-        normalizeArabic(h.arabic).includes(normQ) || 
-        normalizeIndonesian(h.terjemah).includes(normIdQ) ||
-        normalizeIndonesian(h.rawi_awal).includes(normIdQ) ||
-        h.sources.some(s => normalizeIndonesian(s).includes(normIdQ));
+        (h._normArabic && h._normArabic.includes(normQ)) || 
+        (h._normTerjemah && h._normTerjemah.includes(normIdQ)) ||
+        (h._normRawiAwal && h._normRawiAwal.includes(normIdQ)) ||
+        (h._normSources && h._normSources.some(s => s.includes(normIdQ)));
         
       let matchF = activeFilter === 'all';
       if (!matchF) {
@@ -3876,37 +3876,12 @@ function renderJelajah() {
       </div>`;
     return;
   }
-  
-  // Group hadiths by compiler/book
-  const books = {};
-  HADIS_DB.forEach(h => {
-    if (h.mukhrij && Array.isArray(h.mukhrij)) {
-      h.mukhrij.forEach(m => {
-        const bookName = standardizeBookName(m.n_translit || m.n || "Lainnya");
-        if (!books[bookName]) {
-          books[bookName] = [];
-        }
-        if (!books[bookName].some(x => x.no === m.no)) {
-          books[bookName].push({
-            id: h.id,
-            no: m.no,
-            hadis: h
-          });
-        }
-      });
-    }
-  });
-  
-  // Sort numbers in ascending order for each book
-  Object.keys(books).forEach(bookName => {
-    books[bookName].sort((a, b) => parseInt(a.no) - intOrZero(b.no));
-  });
 
   if (selectedBookName === null) {
     // Render Book Grid (Daftar Kitab)
     let html = '<div class="book-grid">';
-    Object.keys(books).forEach(bookName => {
-      const list = books[bookName];
+    Object.keys(GROUPED_BOOKS).forEach(bookName => {
+      const list = GROUPED_BOOKS[bookName];
       const escapedBookName = escapeJsString(bookName);
       
       html += `
@@ -3929,7 +3904,7 @@ function renderJelajah() {
     container.innerHTML = html;
   } else {
     // Render Book Detail View
-    const list = books[selectedBookName] || [];
+    const list = GROUPED_BOOKS[selectedBookName] || [];
     
     container.innerHTML = `
       <div class="back-btn-container">
@@ -3980,41 +3955,22 @@ function filterBookHadiths(value, forceUpdate = false) {
   const countLabel = document.getElementById('book-filtered-count');
   if (!grid) return;
   
-  // Re-group and find the book list
-  const books = {};
-  HADIS_DB.forEach(h => {
-    if (h.mukhrij && Array.isArray(h.mukhrij)) {
-      h.mukhrij.forEach(m => {
-        const bookName = standardizeBookName(m.n_translit || m.n || "Lainnya");
-        if (!books[bookName]) {
-          books[bookName] = [];
-        }
-        if (!books[bookName].some(x => x.no === m.no)) {
-          books[bookName].push({
-            id: h.id,
-            no: m.no,
-            hadis: h
-          });
-        }
-      });
-    }
-  });
-  
-  const list = books[selectedBookName] || [];
-  list.sort((a, b) => parseInt(a.no) - intOrZero(b.no));
-  
+  const list = GROUPED_BOOKS[selectedBookName] || [];
   const query = value.toLowerCase().trim();
+  const normQuery = normalizeIndonesian(query);
+  const normArQuery = normalizeArabic(query);
+  
   const filteredList = list.filter(item => {
     if (!query) return true;
     
     // Check number
     if (item.no.toString().includes(query)) return true;
     
-    // Check translation
-    if (item.hadis && item.hadis.terjemah && item.hadis.terjemah.toLowerCase().includes(query)) return true;
+    // Check translation (using cached, pre-normalized translation)
+    if (item.hadis && item.hadis._normTerjemah && item.hadis._normTerjemah.includes(normQuery)) return true;
     
-    // Check Arabic text (matan)
-    if (item.hadis && item.hadis.matan && item.hadis.matan.toLowerCase().includes(query)) return true;
+    // Check Arabic text (using cached, pre-normalized Arabic)
+    if (item.hadis && item.hadis._normArabic && item.hadis._normArabic.includes(normArQuery)) return true;
     
     return false;
   });
@@ -4183,12 +4139,58 @@ function initTheme() {
 // ==========================================================================
 // DYNAMIC DATABASE LOADING HANDLERS
 // ==========================================================================
+let GROUPED_BOOKS = {};
+
+function groupHadithsByBook() {
+  GROUPED_BOOKS = {};
+  HADIS_DB.forEach(h => {
+    // Pre-normalize text for high-speed search
+    if (h.arabic && !h._normArabic) h._normArabic = normalizeArabic(h.arabic);
+    if (h.terjemah && !h._normTerjemah) h._normTerjemah = normalizeIndonesian(h.terjemah);
+    if (h.rawi_awal && !h._normRawiAwal) h._normRawiAwal = normalizeIndonesian(h.rawi_awal);
+    if (h.sources && !h._normSources) h._normSources = h.sources.map(s => normalizeIndonesian(s));
+
+    if (h.mukhrij && Array.isArray(h.mukhrij)) {
+      h.mukhrij.forEach(m => {
+        const bookName = standardizeBookName(m.n_translit || m.n || "Lainnya");
+        if (!GROUPED_BOOKS[bookName]) {
+          GROUPED_BOOKS[bookName] = [];
+        }
+        if (!GROUPED_BOOKS[bookName].some(x => x.no === m.no)) {
+          GROUPED_BOOKS[bookName].push({
+            id: h.id,
+            no: m.no,
+            hadis: h
+          });
+        }
+      });
+    }
+  });
+  
+  // Sort numbers in ascending order for each book
+  Object.keys(GROUPED_BOOKS).forEach(bookName => {
+    GROUPED_BOOKS[bookName].sort((a, b) => parseInt(a.no) - intOrZero(b.no));
+  });
+}
+
 async function loadHadisDatabase() {
-  // Render stats and popular hadiths immediately from DYNAMIC_HADIS_DB (sync-loaded in head via hadis_db.js)
+  // Pre-process and group local script data immediately if available
+  if (typeof DYNAMIC_HADIS_DB !== 'undefined' && Array.isArray(DYNAMIC_HADIS_DB) && DYNAMIC_HADIS_DB.length > 0) {
+    HADIS_DB = DYNAMIC_HADIS_DB;
+  }
+  
+  groupHadithsByBook();
   updateHomeStats();
   renderPopularHadiths();
   if (activePage === 'jelajah') {
     renderJelajah();
+  }
+
+  // If already loaded from script, return immediately to bypass redundant network calls and comparison
+  if (typeof DYNAMIC_HADIS_DB !== 'undefined' && Array.isArray(DYNAMIC_HADIS_DB) && DYNAMIC_HADIS_DB.length > 0) {
+    isDatabaseLoaded = true;
+    console.log("Database hadis berhasil dimuat dan diproses dari hadis_db.js. Jumlah:", HADIS_DB.length);
+    return;
   }
 
   try {
@@ -4196,9 +4198,9 @@ async function loadHadisDatabase() {
     if (response.ok) {
       const data = await response.json();
       if (Array.isArray(data) && data.length > 0) {
-        // Only trigger UI updates if the fetched data is actually different
-        if (HADIS_DB.length !== data.length || JSON.stringify(HADIS_DB) !== JSON.stringify(data)) {
+        if (HADIS_DB.length !== data.length) {
           HADIS_DB = data;
+          groupHadithsByBook();
           isDatabaseLoaded = true;
           console.log("Database hadis berhasil diperbarui dari hadis_db.json. Jumlah:", HADIS_DB.length);
           updateHomeStats();
@@ -4225,24 +4227,16 @@ function updateHomeStats() {
     hadisCountEl.textContent = HADIS_DB.length > 0 ? HADIS_DB.length.toLocaleString('id-ID') : "0";
   }
   
-  // Calculate unique books and total ulama verdicts
-  const uniqueBooks = new Set();
   let totalUlamaVerdicts = 0;
-  
   HADIS_DB.forEach(h => {
-    if (h.mukhrij && Array.isArray(h.mukhrij)) {
-      h.mukhrij.forEach(m => {
-        const bookName = standardizeBookName(m.n_translit || m.n || "Lainnya");
-        uniqueBooks.add(bookName);
-      });
-    }
     if (h.ulama && Array.isArray(h.ulama)) {
       totalUlamaVerdicts += h.ulama.length;
     }
   });
   
   if (kitabCountEl) {
-    kitabCountEl.textContent = uniqueBooks.size > 0 ? uniqueBooks.size.toLocaleString('id-ID') : "0";
+    const bookNamesCount = Object.keys(GROUPED_BOOKS).length;
+    kitabCountEl.textContent = bookNamesCount > 0 ? bookNamesCount.toLocaleString('id-ID') : "0";
   }
   if (ulamaCountEl) {
     ulamaCountEl.textContent = totalUlamaVerdicts > 0 ? totalUlamaVerdicts.toLocaleString('id-ID') : "0";
