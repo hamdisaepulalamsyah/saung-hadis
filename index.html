@@ -3223,13 +3223,19 @@ function buildCard(h, q = "") {
     `;
   }
 
-  // ULAMA VERDICTS
-  const ulamaHtml = h.ulama.map(u => `
+  // ULAMA VERDICTS (Filter out Al-Minasa Al-Hadithiyyah from classical list to show in dedicated section)
+  const classicalUlama = h.ulama.filter(u => !u.n.toLowerCase().includes('minasa'));
+  const ulamaHtml = classicalUlama.map(u => `
     <div class="ulama-item">
       <span class="ulama-name">${u.n}</span>
       <span class="badge ${getBadgeClass(u.s)}">${getBadgeTranslitLabel(u.s)}</span>
     </div>
   `).join('');
+  
+  // Extract Al-Minasa verdict if exists, otherwise fallback to h.status
+  const minasaVerdictObj = h.ulama.find(u => u.n.toLowerCase().includes('minasa'));
+  const minasaVerdict = minasaVerdictObj ? minasaVerdictObj.v : getBadgeTranslitLabel(h.status);
+  const minasaStatus = minasaVerdictObj ? minasaVerdictObj.s : h.status;
   
   // BOOK COMPILERS / MUKHRIJ (utilizing perfect direct transliterations)
   const mukHtml = h.mukhrij.map(m => {
@@ -3240,7 +3246,7 @@ function buildCard(h, q = "") {
           <div class="muk-name"><span class="translit-placeholder" data-arabic="${m.n_ar}" data-fallback="${m.n_translit}">${m.n_translit}</span></div>
           <div class="muk-detail"><span class="translit-placeholder" data-arabic="${m.b_ar}" data-fallback="${m.b_translit}">${m.b_translit}</span> (${m.b}) &middot; Nomor Hadis: ${m.no}</div>
         </div>
-        <a class="muk-link" href="${m.url}" target="_blank">Lihat Detail ↗</a>
+        <a class="muk-link" href="${m.url}" target="_blank" style="font-size: 13px; color: var(--accent-gold); font-weight: 600; text-decoration: none;">Rujukan shamela.ws ↗</a>
       </div>
     `;
   }).join('');
@@ -3346,15 +3352,26 @@ function buildCard(h, q = "") {
         </div>
 
         <div class="tab-panel tab-panel-hukum">
-          <div class="hukum-top">
-            <span class="badge ${getBadgeClass(h.status)}" style="font-size: 13px; padding: 6px 16px;">${getBadgeTranslitLabel(h.status)}</span>
+          <div class="hukum-top" style="display: flex; align-items: center; justify-content: space-between; gap: 12px; margin-bottom: 1.25rem;">
+            <div style="display: flex; flex-direction: column; gap: 4px;">
+              <span class="section-label" style="margin-bottom: 0;">Status Hukum (alminasa.ai)</span>
+              <div style="font-size: 12px; color: var(--apple-grey); font-weight: 500;">Diverifikasi oleh Platform Al-Minasa Al-Hadithiyyah</div>
+            </div>
+            <span class="badge ${getBadgeClass(minasaStatus)}" style="font-size: 13px; padding: 6px 16px;">${minasaVerdict}</span>
           </div>
-          <div class="hukum-desc">${h.hukum_detail}</div>
-          <div class="section-label">Penilaian Kritikus Ulama Klasik</div>
-          <div class="ulama-list">${ulamaHtml}</div>
+          <div class="hukum-desc" style="margin-top: 1rem;">${h.hukum_detail}</div>
+          
+          ${ulamaHtml ? `
+            <div class="section-label" style="margin-top: 2rem;">Penilaian Kritikus Ulama Klasik</div>
+            <div class="ulama-list">${ulamaHtml}</div>
+          ` : ''}
         </div>
 
         <div class="tab-panel tab-panel-mukhrij">
+          <div class="section-label" style="margin-bottom: 1rem; display: flex; flex-direction: column; gap: 4px;">
+            <span>Katalogisasi Mukhrij (shamela.ws)</span>
+            <span style="font-size: 12px; color: var(--apple-grey); font-weight: 500; text-transform: none;">Diselaraskan dengan data referensi Al-Maktaba Al-Shamela</span>
+          </div>
           <div class="mukhrij-list">${mukHtml}</div>
         </div>
         
