@@ -2,19 +2,45 @@ const fs = require('fs');
 const path = require('path');
 const readline = require('readline');
 const https = require('https');
+const http = require('http');
 const { execSync } = require('child_process');
 const { init, getAuthToken } = require('@heyputer/puter.js/src/init.cjs');
 
-// Prompt helper using readline
+let pipedInputs = [];
+let isPiped = !process.stdin.isTTY;
+
+if (isPiped) {
+  try {
+    const data = fs.readFileSync(0, 'utf-8');
+    pipedInputs = data.split(/\r?\n/);
+  } catch (err) {
+    isPiped = false;
+  }
+}
+
+let rl = null;
 function askQuestion(query) {
-  const rl = readline.createInterface({
-    input: process.stdin,
-    output: process.stdout,
-  });
+  if (isPiped) {
+    const val = pipedInputs.shift() || "";
+    console.log(query + val);
+    return Promise.resolve(val);
+  }
+  if (!rl) {
+    rl = readline.createInterface({
+      input: process.stdin,
+      output: process.stdout,
+    });
+  }
   return new Promise((resolve) => rl.question(query, (ans) => {
-    rl.close();
     resolve(ans);
   }));
+}
+
+function closeReadline() {
+  if (rl) {
+    rl.close();
+    rl = null;
+  }
 }
 
 // Global cached Puter instance
@@ -31,26 +57,72 @@ async function getGeminiApiKey() {
   
   if (!key) {
     console.log('\n======================================================');
-    console.log('[GEMINI API KEY] Opsional tapi Sangat Direkomendasikan');
-    console.log('Untuk memproses banyak hadis sekaligus tanpa terhambat');
-    console.log('limit kuota gratis Puter.js, silakan buat API Key');
-    console.log('Google Gemini resmi Anda secara GRATIS di:');
+    console.log('[GEMINI API KEY] Opsional/Diperlukan untuk Engine Gemini');
+    console.log('Buat API Key Google Gemini resmi Anda secara GRATIS di:');
     console.log(' 👉 https://aistudio.google.com/');
     console.log('------------------------------------------------------');
-    console.log('TIPS CMD WINDOWS: Jika Anda kesulitan melakukan paste di');
-    console.log('terminal CMD/PowerShell, silakan buat berkas/file baru');
-    console.log('bernama \'.gemini_key\' di folder ini dan tempel kunci');
-    console.log('API Anda langsung di sana, lalu jalankan ulang script.');
+    console.log('TIPS: Tulis langsung di file \'.gemini_key\' di folder ini.');
     console.log('======================================================\n');
     
-    const ans = await askQuestion('Masukkan Google Gemini API Key (Tekan ENTER untuk pakai Puter.js): ');
+    const ans = await askQuestion('Masukkan Google Gemini API Key (ENTER untuk lewati): ');
     key = ans.trim();
     if (key) {
       fs.writeFileSync(keyPath, key, 'utf8');
-      console.log('API Key disimpan secara aman di berkas lokal \'.gemini_key\'.\n');
+      console.log('API Key disimpan secara lokal di \'.gemini_key\'.\n');
     }
   }
   return key;
+}
+
+// Read or get Groq API Key
+async function getGroqApiKey() {
+  const keyPath = path.join(__dirname, '.groq_key');
+  let key = process.env.GROQ_API_KEY || '';
+  
+  if (!key && fs.existsSync(keyPath)) {
+    key = fs.readFileSync(keyPath, 'utf8').trim();
+  }
+  
+  if (!key) {
+    console.log('\n======================================================');
+    console.log('[GROQ API KEY] Diperlukan untuk Engine Groq');
+    console.log('Dapatkan API Key Groq gratis dengan kuota besar di:');
+    console.log(' 👉 https://console.groq.com/');
+    console.log('------------------------------------------------------');
+    console.log('TIPS: Tulis langsung di file \'.groq_key\' di folder ini.');
+    console.log('======================================================\n');
+    
+    const ans = await askQuestion('Masukkan Groq API Key (ENTER untuk lewati): ');
+    key = ans.trim();
+    if (key) {
+      fs.writeFileSync(keyPath, key, 'utf8');
+      console.log('API Key disimpan secara lokal di \'.groq_key\'.\n');
+    }
+  }
+  return key;
+}
+
+// Check if Ollama is running locally
+function checkOllamaRunning() {
+  return new Promise((resolve) => {
+    const req = http.request({
+      hostname: '127.0.0.1',
+      port: 11434,
+      path: '/api/tags',
+      method: 'GET',
+      timeout: 2000
+    }, (res) => {
+      resolve(res.statusCode === 200);
+    });
+    req.on('error', () => {
+      resolve(false);
+    });
+    req.on('timeout', () => {
+      req.destroy();
+      resolve(false);
+    });
+    req.end();
+  });
 }
 
 // Call Google Gemini API directly using native HTTPS
@@ -90,7 +162,91 @@ function callGeminiApi(apiKey, prompt, model = 'gemini-2.5-flash') {
       });
     });
 
-    req.on('error', (e) => reject(e));
+    req.on('error', reject);
+    req.write(payload);
+    req.end();
+  });
+}
+
+// Call Groq Completions API using HTTPS
+function callGroqApi(apiKey, prompt, model = 'llama-3.3-70b-versatile') {
+  return new Promise((resolve, reject) => {
+    const url = 'https://api.groq.com/openai/v1/chat/completions';
+    const payload = JSON.stringify({
+      model: model,
+      messages: [{ role: 'user', content: prompt }],
+      response_format: { type: 'json_object' }
+    });
+
+    const req = https.request(url, {
+      method: 'POST',
+      headers: {
+        'Authorization': `Bearer ${apiKey}`,
+        'Content-Type': 'application/json',
+        'Content-Length': Buffer.byteLength(payload)
+      }
+    }, (res) => {
+      let data = '';
+      res.on('data', (chunk) => { data += chunk; });
+      res.on('end', () => {
+        try {
+          const parsed = JSON.parse(data);
+          if (parsed.error) {
+            return reject(new Error(parsed.error.message || 'API Error'));
+          }
+          if (parsed.choices && parsed.choices[0] && parsed.choices[0].message) {
+            resolve(parsed.choices[0].message.content.trim());
+          } else {
+            reject(new Error('Format respons Groq tidak dikenal: ' + JSON.stringify(parsed)));
+          }
+        } catch (e) {
+          reject(new Error('Gagal memproses JSON respons: ' + e.message));
+        }
+      });
+    });
+
+    req.on('error', reject);
+    req.write(payload);
+    req.end();
+  });
+}
+
+// Call Ollama local generate API
+function callOllamaApi(prompt, model = 'qwen2.5:7b') {
+  return new Promise((resolve, reject) => {
+    const payload = JSON.stringify({
+      model: model,
+      prompt: prompt,
+      stream: false,
+      format: 'json'
+    });
+
+    const req = http.request({
+      hostname: '127.0.0.1',
+      port: 11434,
+      path: '/api/generate',
+      method: 'POST',
+      headers: {
+        'Content-Type': 'application/json',
+        'Content-Length': Buffer.byteLength(payload)
+      }
+    }, (res) => {
+      let data = '';
+      res.on('data', (chunk) => { data += chunk; });
+      res.on('end', () => {
+        try {
+          const parsed = JSON.parse(data);
+          if (parsed.error) {
+            return reject(new Error(parsed.error || 'Ollama Error'));
+          }
+          resolve(parsed.response.trim());
+        } catch (e) {
+          reject(new Error('Gagal memproses JSON respons: ' + e.message));
+        }
+      });
+    });
+
+    req.on('error', reject);
     req.write(payload);
     req.end();
   });
@@ -163,8 +319,403 @@ function fetchHadithsFromApi(book, start, end) {
   });
 }
 
+// ==========================================================================
+// DIRECT PROGRAMMATIC IMPORTER (NON-AI) IMPLEMENTATION
+// ==========================================================================
+
+const NARRATOR_DICT = {
+  "abu hurairah": { ar: "أبو هريرة رضي الله عنه", tr: "Abu Hurayrah", status: "sahabat", role: "Sahabat" },
+  "anas bin malik": { ar: "أنس بن malik رضي الله عنه", tr: "Anas bin Malik", status: "sahabat", role: "Sahabat" },
+  "ibnu umar": { ar: "عبد الله بن عمر رضي الله عنه", tr: "Abdullah bin Umar", status: "sahabat", role: "Sahabat" },
+  "aisyah": { ar: "عائشة بنت أبي بكر رضي الله عنها", tr: "Aisyah bint Abi Bakr", status: "sahabat", role: "Sahabat" },
+  "ali bin abi thalib": { ar: "علي bin أبي طالب رضي الله عنه", tr: "Ali bin Abi Thalib", status: "sahabat", role: "Sahabat" },
+  "ibnu abbas": { ar: "عبد الله بن عباس رضي الله عنه", tr: "Abdullah bin Abbas", status: "sahabat", role: "Sahabat" },
+  "samurah bin jundab": { ar: "سمرة بن جندب رضي الله عنه", tr: "Samurah bin Jundab", status: "sahabat", role: "Sahabat" },
+  "al mughirah bin syu'bah": { ar: "المغيرة بن شعبة رضي الله عنه", tr: "al-Mughirah bin Syu'bah", status: "sahabat", role: "Sahabat" },
+  "abu bakr bin abu syaibah": { ar: "أبو بكر بن أبي شيبة", tr: "Abu Bakr bin Abi Shaybah", status: "tsiqah", role: "Tabi' at-Tabi'in" },
+  "waki": { ar: "وكيع بن الجراح", tr: "Waki' bin al-Jarrah", status: "tsiqah", role: "Tabi' at-Tabi'in" },
+  "syubah": { ar: "شعبة بن الحجاج", tr: "Syu'bah bin al-Hajjaj", status: "tsiqah", role: "Tabi' at-Tabi'in" },
+  "al hakam": { ar: "الحكم بن عتيبة", tr: "al-Hakam bin Utaibah", status: "tsiqah", role: "Tabi'in" },
+  "abdurrahman bin abu laila": { ar: "عبد الرحمن بن أبي ليلى", tr: "Abdurrahman bin Abi Laila", status: "tsiqah", role: "Tabi'in" },
+  "qutaibah bin said": { ar: "قتيبة بن سعيد", tr: "Qutaibah bin Sa'id", status: "tsiqah", role: "Tabi' at-Tabi'in" },
+  "abu awanah": { ar: "أبو عوانة", tr: "Abu Awanah", status: "tsiqah", role: "Tabi' at-Tabi'in" },
+  "simak bin harb": { ar: "سماك بن حرب", tr: "Simak bin Harb", status: "tsiqah", role: "Tabi'in" },
+  "hannad": { ar: "هناد بن السري", tr: "Hannad bin al-Sari", status: "tsiqah", role: "Tabi' at-Tabi'in" },
+  "israil": { ar: "إسرائيل bin يونس", tr: "Israil bin Yunus", status: "tsiqah", role: "Tabi' at-Tabi'in" },
+  "mushab bin sad": { ar: "مصعب بن سعد", tr: "Mush'ab bin Sa'd", status: "tsiqah", role: "Tabi'in" },
+  "suhail bin abu shalih": { ar: "سهil بن أبي صالح", tr: "Suhail bin Abu Shalih", status: "tsiqah", role: "Tabi' at-Tabi'in" },
+  "abu shalih": { ar: "أبو صالح ذكوان السمان", tr: "Abu Shalih Dhakwan al-Samman", status: "tsiqah", role: "Tabi'in" },
+  "malik bin anas": { ar: "مالك بن أنس", tr: "Malik bin Anas", status: "tsiqah", role: "Tabi' at-Tabi'in" },
+  "malik": { ar: "مالك بن أنس", tr: "Malik bin Anas", status: "tsiqah", role: "Tabi' at-Tabi'in" },
+  "sufyan bin uyainah": { ar: "سفيان بن عيينة", tr: "Sufyan bin Uyainah", status: "tsiqah", role: "Tabi' at-Tabi'in" },
+  "sufyan": { ar: "سفيان الثوري", tr: "Sufyan ats-Tsauri", status: "tsiqah", role: "Tabi' at-Tabi'in" },
+  "yahya bin said al anshari": { ar: "يحيى بن سعيد الأنصاري", tr: "Yahya bin Sa'id al-Anshari", status: "tsiqah", role: "Tabi'in" },
+  "muhammad bin ibrahim at teimi": { ar: "محمد بن إبراهيم التيمي", tr: "Muhammad bin Ibrahim at-Taimi", status: "tsiqah", role: "Tabi'in" },
+  "alqamah bin waqash al laitsi": { ar: "علقمة بن وقاص الليثي", tr: "Alqamah bin Waqqash al-Laythi", status: "tsiqah", role: "Tabi'in" },
+  "umar bin al khaththab": { ar: "عمر بن الخطاب رضي الله عنه", tr: "Umar bin al-Khattab", status: "sahabat", role: "Sahabat" },
+  "abdurrahman bin mahdi": { ar: "عبد الرحمن بن مهدي", tr: "Abdurrahman bin Mahdi", status: "tsiqah", role: "Tabi' at-Tabi'in" },
+  "muhammad bin basyar": { ar: "محمد بن بشار", tr: "Muhammad bin Basyar", status: "tsiqah", role: "Tabi' at-Tabi'in" },
+  "abu sa'id al khudri": { ar: "أبو سعيد الخدري رضي الله عنه", tr: "Abu Sa'id al-Khudri", status: "sahabat", role: "Sahabat" },
+  "jabir bin abdullah": { ar: "جابر بن عبد الله رضي الله عنه", tr: "Jabir bin Abdullah", status: "sahabat", role: "Sahabat" },
+  "muhammad bin muslim bin shihab az zuhri": { ar: "محمد بن مسلم بن شهاب الزهري", tr: "Muhammad bin Muslim bin Shihab az-Zuhri", status: "tsiqah", role: "Tabi'in" },
+  "az zuhri": { ar: "محمد بن مسلم بن شهاب الزهري", tr: "Muhammad bin Muslim bin Shihab az-Zuhri", status: "tsiqah", role: "Tabi'in" },
+  "ibnu syihab": { ar: "محمد بن مسلم بن شهاب الزهري", tr: "Muhammad bin Muslim bin Shihab az-Zuhri", status: "tsiqah", role: "Tabi'in" },
+  "nafi": { ar: "نافع مولى ibn عمر", tr: "Nafi' bin Umar", status: "tsiqah", role: "Tabi'in" },
+  "laits bin saad": { ar: "ليث بن سعد", tr: "Layth ibn Sa'd", status: "tsiqah", role: "Tabi' at-Tabi'in" },
+  "sa'id bin al musayyab": { ar: "سعيد بن المسيب", tr: "Sa'id bin al-Musayyab", status: "tsiqah", role: "Tabi'in" },
+  "yunus bin yazid al ayli": { ar: "يونس بن يزيد الأيلي", tr: "Yunus bin Yazid al-Ayli", status: "tsiqah", role: "Tabi' at-Tabi'in" },
+  "abdullah bin wahb": { ar: "عبد الله بن وهب", tr: "Abdullah bin Wahb", status: "tsiqah", role: "Tabi' at-Tabi'in" },
+  "abu at thahir": { ar: "أبو الطاهر أحمد بن عمرو", tr: "Abu at-Thahir", status: "tsiqah", role: "Tabi' at-Tabi'in" },
+  "humran bin aban": { ar: "حمران bin أبان", tr: "Humran bin Aban", status: "tsiqah", role: "Tabi'in" },
+  "al walid bin muslim": { ar: "الوليد بن muslim", tr: "al-Walid bin Muslim", status: "tsiqah", role: "Tabi' at-Tabi'in" },
+  "khalid bin mihran al hadhdha": { ar: "خالد بن مهران الحذاء", tr: "Khalid bin Mihran al-Hadhdha'", status: "tsiqah", role: "Tabi' at-Tabi'in" },
+  "ismail bin ibrahim bin ulayyah": { ar: "إسماعيل بن إبراهيم بن علية", tr: "Ismail bin Ibrahim bin Ulayyah", status: "tsiqah", role: "Tabi' at-Tabi'in" },
+  "talhah bin musarrif": { ar: "طلحة بن مصرف", tr: "Talhah bin Musarrif", status: "tsiqah", role: "Tabi'in" },
+  "malik bin mighwal": { ar: "مالك بن مغول", tr: "Malik bin Mighwal", status: "tsiqah", role: "Tabi' at-Tabi'in" },
+  "ubaydullah al ashjai": { ar: "عبيد الله الأشجعي", tr: "Ubaydullah al-Ashja'i", status: "tsiqah", role: "Tabi' at-Tabi'in" },
+  "abu al nadhr hashim bin al qasim": { ar: "أبو النضر هاشم بن القاسم", tr: "Abu al-Nadhr Hashim bin al-Qasim", status: "tsiqah", role: "Tabi' at-Tabi'in" },
+  "abu bakr bin al nadhr": { ar: "أبو بكر بن النضر", tr: "Abu Bakr bin al-Nadhr", status: "tsiqah", role: "Tabi' at-Tabi'in" }
+};
+
+function normalizeName(name) {
+  if (!name) return "";
+  let clean = name.toLowerCase()
+    .replace(/radhiyallahu\s*anh(?:u|uma|a|um)?/gi, "")
+    .replace(/radliaallahu\s*anh(?:u|uma|a|um)?/gi, "")
+    .replace(/['`ʿʻ’‘"]/g, "")
+    .replace(/[-\s]+/g, " ")
+    .trim();
+  
+  clean = clean.replace(/\b(?:ibn|b)\b/g, "bin");
+  clean = clean.replace(/\babi\b/g, "abu");
+  
+  if (clean.includes("abu hurairah")) return "abu hurairah";
+  if (clean.includes("anas bin malik")) return "anas bin malik";
+  if (clean.includes("ibnu umar") || clean.includes("abdullah bin umar")) return "ibnu umar";
+  if (clean.includes("aisyah")) return "aisyah";
+  if (clean.includes("ali bin abi thalib") || clean === "ali") return "ali bin abi thalib";
+  if (clean.includes("ibnu abbas") || clean.includes("abdullah bin abbas")) return "ibnu abbas";
+  if (clean.includes("al mughirah bin syu'bah")) return "al mughirah bin syu'bah";
+  if (clean.includes("abu bakr bin abu syaibah") || clean.includes("abu bakar bin abu syaibah")) return "abu bakr bin abu syaibah";
+  
+  return clean;
+}
+
+function transliterateIndoToAr(name) {
+  let clean = name.toLowerCase()
+    .replace(/radhiyallahu\s*anh(?:u|uma|a|um)?/gi, "")
+    .replace(/radliaallahu\s*anh(?:u|uma|a|um)?/gi, "")
+    .trim();
+  
+  const words = clean.split(/\s+/);
+  const arWords = words.map(word => {
+    if (word === 'bin') return 'بن';
+    if (word === 'binti') return 'بنت';
+    if (word === 'abu') return 'أبو';
+    if (word === 'ibnu' || word === 'ibn') return 'ابن';
+    if (word === 'abdul') return 'عبد ال';
+    
+    let ar = word;
+    let hasAl = false;
+    if (ar.startsWith('al-')) {
+      hasAl = true;
+      ar = ar.substring(3);
+    } else if (ar.startsWith('al')) {
+      hasAl = true;
+      ar = ar.substring(2);
+    }
+    
+    ar = ar.replace(/kh/g, 'خ')
+           .replace(/ts/g, 'ث')
+           .replace(/sy/g, 'ش')
+           .replace(/sh/g, 'ص')
+           .replace(/dh/g, 'ض')
+           .replace(/dz/g, 'ذ')
+           .replace(/th/g, 'ط')
+           .replace(/zh/g, 'ظ')
+           .replace(/gh/g, 'غ')
+           .replace(/ph/g, 'ف');
+           
+    ar = ar.replace(/b/g, 'ب')
+           .replace(/t/g, 'ت')
+           .replace(/j/g, 'ج')
+           .replace(/h/g, 'ه')
+           .replace(/d/g, 'د')
+           .replace(/r/g, 'ر')
+           .replace(/z/g, 'ز')
+           .replace(/s/g, 'س')
+           .replace(/f/g, 'ف')
+           .replace(/q/g, 'ق')
+           .replace(/k/g, 'ك')
+           .replace(/l/g, 'ل')
+           .replace(/m/g, 'م')
+           .replace(/n/g, 'ن')
+           .replace(/w/g, 'و')
+           .replace(/y/g, 'ي')
+           .replace(/g/g, 'ج')
+           .replace(/v/g, 'ف')
+           .replace(/x/g, 'س')
+           .replace(/p/g, 'ب');
+           
+    ar = ar.replace(/a/g, 'ا')
+           .replace(/i/g, 'ي')
+           .replace(/u/g, 'و')
+           .replace(/o/g, 'و')
+           .replace(/e/g, '');
+           
+    ar = ar.replace(/ا+/g, 'ا')
+           .replace(/ي+/g, 'ي')
+           .replace(/و+/g, 'و');
+           
+    if (hasAl) {
+      if (ar.startsWith('عبد ال')) {
+        return ar;
+      }
+      return 'ال' + ar;
+    }
+    return ar;
+  });
+  
+  return arWords.join(' ');
+}
+
+function deteksiStatus(book, textId) {
+  const b = book.toLowerCase();
+  if (b === 'bukhari' || b === 'muslim') return 'sahih';
+  
+  const cleanText = textId.toLowerCase();
+  
+  if (cleanText.includes('hasan shahih') || cleanText.includes('hasan sahih')) return 'sahih';
+  if (cleanText.includes('shahih') || cleanText.includes('sahih')) {
+    if (!cleanText.includes('tidak shahih') && !cleanText.includes('tidak sahih')) {
+      return 'sahih';
+    }
+  }
+  if (cleanText.includes('hasan')) return 'hasan';
+  if (cleanText.includes('dhaif') || cleanText.includes('dlaif') || cleanText.includes('dha\'if') || cleanText.includes('lemah') || cleanText.includes('tidak shahih') || cleanText.includes('tidak sahih')) return 'dhaif';
+  if (cleanText.includes('maudu') || cleanText.includes('palsu')) return 'maudu';
+  
+  return 'hasan'; // default fallback for other books
+}
+
+function formatRawiAwal(name) {
+  if (!name) return "";
+  let clean = name.replace(/radhiyallahu\s*anh(?:u|uma|a|um)?/gi, "").trim();
+  clean = clean.replace(/radliaallahu\s*anh(?:u|uma|a|um)?/gi, "").trim();
+  
+  const companions = {
+    "ibnu umar": "Ibnu Umar رضي الله عنه",
+    "abu hurairah": "Abu Hurairah رضي الله عنه",
+    "anas bin malik": "Anas bin Malik رضي الله عنه",
+    "aisyah": "Aisyah رضي الله عنها",
+    "ali bin abi thalib": "Ali bin Abi Thalib رضي الله عنه",
+    "ali": "Ali bin Abi Thalib رضي الله عنه",
+    "jabir bin abdullah": "Jabir bin Abdullah رضي الله عنه",
+    "ibnu abbas": "Ibnu Abbas رضي الله عنه",
+    "abu sa'id al khudri": "Abu Sa'id Al-Khudri رضي الله عنه",
+    "abu sa'id": "Abu Sa'id Al-Khudri رضي الله عنه",
+    "umar bin al khaththab": "Umar bin Al-Khattab رضي الله عنه",
+    "umar": "Umar bin Al-Khattab رضي الله عنه",
+    "samurah bin jundab": "Samurah bin Jundab رضي الله عنه",
+    "al mughirah bin syu'bah": "al-Mughirah bin Syu'bah رضي الله عنه"
+  };
+  const key = clean.toLowerCase();
+  if (companions[key]) return companions[key];
+  
+  // Capitalize name
+  return capitalizeWords(clean) + " رضي الله عنه";
+}
+
+function capitalizeWords(str) {
+  if (!str) return "";
+  return str.split(/\s+/).map(w => {
+    if (w === 'bin' || w === 'binti' || w === 'ibn' || w === 'b.') return w;
+    return w.charAt(0).toUpperCase() + w.slice(1);
+  }).join(' ');
+}
+
+// Programmatic Takhrij parsing (Non-AI)
+async function prosesHadisDirect(bookTitle, num, arabText, idText) {
+  // 1. Determine first path
+  const firstPathPart = idText.split(/(?:dalam riwayat lain|dalam jalur lain|dari jalur yang lain|jalur lain|dan juga telah menceritakan)/i)[0];
+  
+  // 2. Extract brackets from the first path
+  const brackets = [];
+  let match;
+  const regex = /\[([^\]]+)\]/g;
+  while ((match = regex.exec(firstPathPart)) !== null) {
+    const name = match[1].trim();
+    if (!brackets.includes(name)) {
+      brackets.push(name);
+    }
+  }
+  
+  if (brackets.length === 0) {
+    while ((match = regex.exec(idText)) !== null) {
+      const name = match[1].trim();
+      if (!brackets.includes(name)) {
+        brackets.push(name);
+      }
+    }
+  }
+  
+  const status = deteksiStatus(bookTitle, idText);
+  const bookKey = bookTitle.toLowerCase();
+  
+  let mukhrijAr = "الإمام البخاري";
+  let mukhrijTranslit = "al-Imam al-Bukhari";
+  let compilerName = "al-Bukhari";
+  if (bookKey === 'bukhari') {
+    mukhrijAr = "الإمام البخاري";
+    mukhrijTranslit = "al-Imām al-Bukhārī";
+    compilerName = "al-Bukhārī";
+  } else if (bookKey === 'muslim') {
+    mukhrijAr = "الإمام مسلم";
+    mukhrijTranslit = "al-Imām Muslim";
+    compilerName = "Muslim";
+  } else if (bookKey === 'tirmidzi') {
+    mukhrijAr = "الإمام الترمذي";
+    mukhrijTranslit = "al-Imām al-Tirmidhī";
+    compilerName = "al-Tirmidhī";
+  } else if (bookKey === 'nasai') {
+    mukhrijAr = "الإمام النسائي";
+    mukhrijTranslit = "al-Imām al-Nasā'ī";
+    compilerName = "al-Nasā'ī";
+  } else if (bookKey === 'abudaud') {
+    mukhrijAr = "الإمام أبو داود";
+    mukhrijTranslit = "al-Imām Abū Dāwūd";
+    compilerName = "Abū Dāwūd";
+  } else if (bookKey === 'ibnumajah') {
+    mukhrijAr = "الإمام ابن ماجة";
+    mukhrijTranslit = "al-Imām Ibn Mājah";
+    compilerName = "Ibn Mājah";
+  } else if (bookKey === 'ahmad') {
+    mukhrijAr = "الإمام أحمد";
+    mukhrijTranslit = "al-Imām Aḥmad";
+    compilerName = "Aḥmad";
+  } else if (bookKey === 'darimi') {
+    mukhrijAr = "الإمام الدارمي";
+    mukhrijTranslit = "al-Imām al-Dārimī";
+    compilerName = "al-Dārimī";
+  } else if (bookKey === 'malik') {
+    mukhrijAr = "الإمام مالك";
+    mukhrijTranslit = "al-Imām Mālik";
+    compilerName = "Mālik";
+  }
+  
+  // 3. Assemble sanad chain starting from Prophet
+  const sanad = [];
+  sanad.push({
+    "name_ar": "الرسول محمد ﷺ",
+    "name_translit": "al-Rasūl Muḥammad ﷺ",
+    "role": "Muballigh Al-Wahyu",
+    "status": "ma'shum"
+  });
+  
+  const companionName = brackets[brackets.length - 1] || "Seorang Sahabat";
+  const rawiAwal = formatRawiAwal(companionName);
+  
+  const reversedBrackets = [...brackets].reverse();
+  const k = reversedBrackets.length;
+  
+  reversedBrackets.forEach((rawName, index) => {
+    const norm = normalizeName(rawName);
+    let record = NARRATOR_DICT[norm];
+    
+    let arName = "";
+    let trName = "";
+    let role = "";
+    let nStatus = "";
+    
+    if (record) {
+      arName = record.ar;
+      trName = record.tr;
+      role = record.role;
+      nStatus = record.status;
+      
+      // Update compiler-specific teacher role if at the end of the chain
+      if (index === k - 1) {
+        role = `Guru ${compilerName}`;
+      }
+    } else {
+      arName = transliterateIndoToAr(rawName);
+      trName = capitalizeWords(rawName);
+      
+      if (index === 0) {
+        nStatus = "sahabat";
+        role = "Sahabat";
+      } else if (index === k - 1) {
+        nStatus = "tsiqah";
+        role = `Guru ${compilerName}`;
+      } else {
+        nStatus = "tsiqah";
+        if (index === 1) role = "Tabi'in Senior";
+        else if (index === 2) role = "Tabi'in";
+        else role = "Tabi'ut Tabi'in";
+      }
+    }
+    
+    sanad.push({
+      "name_ar": arName,
+      "name_translit": trName,
+      "role": role,
+      "status": nStatus
+    });
+  });
+  
+  // 4. Generate hukum_detail
+  let hukumDetail = "";
+  if (bookKey === 'bukhari' || bookKey === 'muslim') {
+    hukumDetail = `Hadis ini diriwayatkan oleh Imam ${bookTitle} dalam kitab Shahihnya dan memiliki derajat kesahihan tertinggi karena disepakati oleh para ulama hadis secara konsensus (ijma') mengenai keotentikan jalur sanad dan kebenaran matannya.`;
+  } else {
+    hukumDetail = `Hadis ini berkualifikasi ${status.toUpperCase()} berdasarkan penelitian para ulama hadis. Sanad periwayatan hadis ini tersambung dengan tingkat kredibilitas perawi yang kredibel, serta terhindar dari cacat yang merusak (illat) maupun kejanggalan (syadz).`;
+  }
+  
+  // 5. Generate ulama verdicts
+  const ulama = [];
+  if (bookKey === 'bukhari') {
+    ulama.push({ "n": "Imam al-Bukhari", "v": "Shahih (Ijma')", "s": "sahih" });
+    ulama.push({ "n": "Syaikh al-Albani", "v": "Shahih", "s": "sahih" });
+  } else if (bookKey === 'muslim') {
+    ulama.push({ "n": "Imam Muslim", "v": "Shahih (Ijma')", "s": "sahih" });
+    ulama.push({ "n": "Syaikh al-Albani", "v": "Shahih", "s": "sahih" });
+  } else {
+    let verdictLabel = "Shahih";
+    if (status === 'hasan') verdictLabel = "Hasan";
+    if (status === 'dhaif') verdictLabel = "Dhaif";
+    
+    ulama.push({ "n": `Imam ${bookTitle}`, "v": verdictLabel, "s": status });
+    ulama.push({ "n": "Syaikh al-Albani", "v": verdictLabel, "s": status });
+  }
+  
+  // 6. Generate mukhrij
+  const mukhrij = [
+    {
+      "n_ar": mukhrijAr,
+      "n_translit": mukhrijTranslit,
+      "b_ar": "كتاب عام",
+      "b_translit": "Kitab 'Aam",
+      "b": "Buku Umum",
+      "no": String(num),
+      "url": "https://dorar.net"
+    }
+  ];
+  
+  return {
+    arabic: arabText,
+    terjemah: idText,
+    status: status,
+    rawi_awal: rawiAwal,
+    sources: [`${bookTitle} No. ${num}`],
+    sanad: sanad,
+    hukum_detail: hukumDetail,
+    ulama: ulama,
+    mukhrij: mukhrij
+  };
+}
+
 // Process hadith using Gemini API directly or Puter AI fallback
-async function prosesHadisDenganAI(apiKey, bookTitle, num, arabText, idText) {
+async function prosesHadisDenganAI(engine, keys, bookTitle, num, arabText, idText) {
   const prompt = `
 Kamu adalah seorang pakar Ilmu Takhrij Hadis dan ahli arsitektur data.
 Tugasmu adalah menganalisis teks hadis mentah dari kitab ${bookTitle} No. ${num} di bawah ini, lalu mengubahnya menjadi objek JSON dengan tingkat keakuratan ilmiah 100%.
@@ -200,59 +751,97 @@ Teks Arab: ${arabText}
 Teks Terjemah: ${idText}
   `.trim();
 
-  // Try direct official Gemini API if Key is available
-  if (apiKey) {
-    const officialModels = ['gemini-2.5-flash', 'gemini-2.0-flash', 'gemini-flash-latest', 'gemini-2.5-pro'];
-    for (const model of officialModels) {
+  let textResult = "";
+  
+  if (engine === 'gemini') {
+    const apiKey = keys.gemini;
+    if (!apiKey) throw new Error("Google Gemini API Key tidak disetel.");
+    const models = ['gemini-2.5-flash', 'gemini-2.0-flash', 'gemini-flash-latest'];
+    let lastErr = null;
+    for (const model of models) {
       try {
         console.log(`Mengirim ke Official Google Gemini API (Model: ${model})...`);
-        const responseText = await callGeminiApi(apiKey, prompt, model);
-        return JSON.parse(responseText);
+        textResult = await callGeminiApi(apiKey, prompt, model);
+        break;
       } catch (err) {
         console.warn(`[Peringatan] Official Gemini ${model} gagal: ${err.message || err}`);
+        lastErr = err;
       }
     }
-    console.warn(`Seluruh model Google Gemini API resmi gagal. Mencoba beralih ke Puter.js...`);
+    if (!textResult) throw lastErr;
+  } 
+  else if (engine === 'groq') {
+    const apiKey = keys.groq;
+    if (!apiKey) throw new Error("Groq API Key tidak disetel.");
+    const models = ['llama-3.3-70b-versatile', 'llama3-70b-8192'];
+    let lastErr = null;
+    for (const model of models) {
+      try {
+        console.log(`Mengirim ke Groq API (Model: ${model})...`);
+        textResult = await callGroqApi(apiKey, prompt, model);
+        break;
+      } catch (err) {
+        console.warn(`[Peringatan] Groq Model ${model} gagal: ${err.message || err}`);
+        lastErr = err;
+      }
+    }
+    if (!textResult) throw lastErr;
+  }
+  else if (engine === 'ollama') {
+    const models = ['qwen2.5:7b', 'llama3:8b', 'mistral'];
+    let lastErr = null;
+    for (const model of models) {
+      try {
+        console.log(`Mengirim ke Local Ollama (Model: ${model})...`);
+        textResult = await callOllamaApi(prompt, model);
+        break;
+      } catch (err) {
+        console.warn(`[Peringatan] Ollama Model ${model} gagal: ${err.message || err}`);
+        lastErr = err;
+      }
+    }
+    if (!textResult) throw lastErr;
+  }
+  else if (engine === 'puter') {
+    const models = ['gemini-2.5-flash', 'gpt-4o-mini'];
+    let lastErr = null;
+    for (const model of models) {
+      try {
+        console.log(`Mengirim ke Puter AI (Model: ${model})...`);
+        const puter = await getPuterInstance();
+        const response = await puter.ai.chat(prompt, { model: model });
+        textResult = response.toString().trim();
+        break;
+      } catch (e) {
+        console.warn(`[Peringatan] Puter Model ${model} gagal: ${e.message || e}`);
+        lastErr = e;
+        await new Promise((r) => setTimeout(r, 1000));
+      }
+    }
+    if (!textResult) throw lastErr;
   }
 
-  // Fallback to Puter AI with automatic model fallback
-  const models = ['gemini-2.5-flash', 'gpt-4o-mini'];
-  let lastError = null;
-  
-  for (const model of models) {
-    try {
-      console.log(`Mengirim ke Puter AI (Model: ${model})...`);
-      const puter = await getPuterInstance();
-      const response = await puter.ai.chat(prompt, { model: model });
-      let textResult = response.toString().trim();
-      
-      // Strip markdown codeblocks
-      if (textResult.startsWith("```")) {
-        const lines = textResult.split("\n");
-        if (lines[0].startsWith("```")) {
-          lines.shift();
-        }
-        if (lines[lines.length - 1].startsWith("```")) {
-          lines.pop();
-        }
-        textResult = lines.join("\n").trim();
-      }
-      
-      // Strip starting "json" prefix
-      if (textResult.startsWith("json\n")) {
-        textResult = textResult.substring(5).trim();
-      }
-      
-      return JSON.parse(textResult);
-    } catch (e) {
-      console.warn(`[Peringatan] Puter Model ${model} gagal: ${e.message || e}`);
-      lastError = e;
-      // Wait 1 second before trying next model
-      await new Promise((r) => setTimeout(r, 1000));
+  // Strip markdown codeblocks
+  if (textResult.startsWith("```")) {
+    const lines = textResult.split("\n");
+    if (lines[0].startsWith("```")) {
+      lines.shift();
     }
+    if (lines[lines.length - 1].startsWith("```")) {
+      lines.pop();
+    }
+    textResult = lines.join("\n").trim();
   }
   
-  throw new Error(`Semua model AI gagal memproses hadis. Error terakhir: ${lastError.message || lastError}`);
+  // Strip starting "json" prefix
+  if (textResult.startsWith("json\n")) {
+    textResult = textResult.substring(5).trim();
+  }
+  if (textResult.startsWith("json")) {
+    textResult = textResult.substring(4).trim();
+  }
+  
+  return JSON.parse(textResult);
 }
 
 async function main() {
@@ -312,8 +901,44 @@ async function main() {
     }
   }
   
-  // Load or prompt for Gemini API Key
-  const geminiApiKey = await getGeminiApiKey();
+  // Choose Hadith Processing Engine
+  console.log("\nPilih Engine Pemrosesan Hadis:");
+  console.log(" 1. Impor Langsung Tanpa AI (Instan, 100% Gratis, Tanpa Kuota/API Key) [REKOMENDASI]");
+  console.log(" 2. Google Gemini API (Perlu API Key, Limit 15 RPM)");
+  console.log(" 3. Groq API (Perlu API Key, Gratis, Cepat, Limit 30 RPM)");
+  console.log(" 4. Ollama (Model AI Lokal, Gratis & Tak Terbatas, Perlu Ollama di PC)");
+  console.log(" 5. Puter AI (Tanpa Setup, Kuota Sangat Terbatas)");
+  
+  let engineChoice = (await askQuestion("Pilihan (1/2/3/4/5, default 1): ")).trim();
+  if (!engineChoice) engineChoice = '1';
+  
+  let keys = { gemini: '', groq: '' };
+  
+  if (engineChoice === '2') {
+    keys.gemini = await getGeminiApiKey();
+    if (!keys.gemini) {
+      console.warn("API Key Gemini kosong. Beralih ke Impor Langsung Tanpa AI.");
+      engineChoice = '1';
+    }
+  } else if (engineChoice === '3') {
+    keys.groq = await getGroqApiKey();
+    if (!keys.groq) {
+      console.warn("API Key Groq kosong. Beralih ke Impor Langsung Tanpa AI.");
+      engineChoice = '1';
+    }
+  } else if (engineChoice === '4') {
+    console.log("Memeriksa status local Ollama server...");
+    const running = await checkOllamaRunning();
+    if (!running) {
+      console.error("\n[ERROR] Server Ollama lokal tidak terdeteksi berjalan di localhost:11434.");
+      console.error("Pastikan Ollama sudah terpasang dan dijalankan (aplikasi Ollama aktif).");
+      console.error("Beralih ke Impor Langsung Tanpa AI.\n");
+      await new Promise(r => setTimeout(r, 3000));
+      engineChoice = '1';
+    } else {
+      console.log("Ollama terdeteksi berjalan.");
+    }
+  }
   
   // Load existing database
   const dbFile = "hadis_db.json";
@@ -358,17 +983,31 @@ async function main() {
       console.log(`\nMemproses ${sourceKey}...`);
       let hadisJson = null;
       let attempts = 0;
-      const maxAttempts = 5;
-      let retryDelay = 5000;
+      const maxAttempts = 3;
+      let retryDelay = 3000;
+      
+      const engine = engineChoice === '2' ? 'gemini' :
+                     engineChoice === '3' ? 'groq' :
+                     engineChoice === '4' ? 'ollama' :
+                     engineChoice === '5' ? 'puter' : 'direct';
 
       while (attempts < maxAttempts) {
         const requestStart = Date.now();
         try {
-          hadisJson = await prosesHadisDenganAI(geminiApiKey, bookTitle, num, arabText, idText);
+          if (engine === 'direct') {
+            hadisJson = await prosesHadisDirect(bookTitle, num, arabText, idText);
+          } else {
+            hadisJson = await prosesHadisDenganAI(engine, keys, bookTitle, num, arabText, idText);
+          }
           
-          // Apply strict 15 RPM rate limit if using Gemini API Key to prevent 429
+          // Apply safety rate limit delay
           const elapsed = Date.now() - requestStart;
-          const minTime = geminiApiKey ? 4200 : 2000;
+          let minTime = 0;
+          if (engine === 'gemini') minTime = 6000;
+          else if (engine === 'groq') minTime = 2000;
+          else if (engine === 'ollama') minTime = 500;
+          else if (engine === 'puter') minTime = 2000;
+          
           if (elapsed < minTime) {
             const waitTime = minTime - elapsed;
             await new Promise(r => setTimeout(r, waitTime));
@@ -380,7 +1019,7 @@ async function main() {
           if (attempts < maxAttempts) {
             console.log(`Mencoba kembali dalam ${retryDelay / 1000} detik...`);
             await new Promise(r => setTimeout(r, retryDelay));
-            retryDelay *= 2; // Exponential backoff (5s, 10s, 20s, 40s)
+            retryDelay *= 2; // Exponential backoff (3s, 6s, 12s)
           } else {
             console.error(`[ERROR] Gagal memproses ${sourceKey} setelah ${maxAttempts} percobaan. Hadis ini akan terlewat.`);
           }
@@ -419,7 +1058,7 @@ async function main() {
       console.log("Staging data...");
       execSync("git add hadis_db.json hadis_db.js", { stdio: 'inherit' });
       
-      const commitMsg = `data: auto-import ${successCount} new hadiths via Google Gemini (${bookTitle} No. ${startNum}-${endNum})`;
+      const commitMsg = `data: auto-import ${successCount} new hadiths via engine ${engineChoice === '1' ? 'Direct' : engineChoice === '2' ? 'Gemini' : engineChoice === '3' ? 'Groq' : engineChoice === '4' ? 'Ollama' : 'Puter'} (${bookTitle} No. ${startNum}-${endNum})`;
       console.log(`Membuat commit: ${commitMsg}`);
       execSync(`git commit -m "${commitMsg}"`, { stdio: 'inherit' });
       

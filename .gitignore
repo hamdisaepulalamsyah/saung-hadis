@@ -1,3 +1,4 @@
 node_modules/
 .puter_token
 .gemini_key
+.groq_key
