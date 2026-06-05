@@ -773,8 +773,8 @@ async function prosesHadisDirect(bookTitle, num, arabText, idText) {
     {
       "n_ar": mukhrijAr,
       "n_translit": mukhrijTranslit,
-      "b_ar": "كتاب",
-      "b_translit": capitalizeWords(kitabIndo),
+      "b_ar": "كتاب عام",
+      "b_translit": "Kitab 'Aam",
       "b": `${kitabIndo}: ${babIndo}`,
       "no": String(num),
       "url": shamelaSearchUrl
