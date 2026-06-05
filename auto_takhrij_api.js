@@ -202,23 +202,21 @@ Teks Terjemah: ${idText}
 
   // Try direct official Gemini API if Key is available
   if (apiKey) {
-    try {
-      console.log(`Mengirim ke Official Google Gemini API (Model: gemini-2.5-flash)...`);
-      const responseText = await callGeminiApi(apiKey, prompt, 'gemini-2.5-flash');
-      return JSON.parse(responseText);
-    } catch (err) {
-      console.warn(`[Peringatan] Official Gemini 2.5 Flash gagal: ${err.message}. Mencoba model cadangan Gemini 1.5 Flash...`);
+    const officialModels = ['gemini-2.5-flash', 'gemini-2.0-flash', 'gemini-flash-latest', 'gemini-2.5-pro'];
+    for (const model of officialModels) {
       try {
-        const responseText = await callGeminiApi(apiKey, prompt, 'gemini-1.5-flash');
+        console.log(`Mengirim ke Official Google Gemini API (Model: ${model})...`);
+        const responseText = await callGeminiApi(apiKey, prompt, model);
         return JSON.parse(responseText);
-      } catch (err2) {
-        console.warn(`[Peringatan] Official Gemini 1.5 Flash gagal: ${err2.message}. Beralih ke Puter.js...`);
+      } catch (err) {
+        console.warn(`[Peringatan] Official Gemini ${model} gagal: ${err.message || err}`);
       }
     }
+    console.warn(`Seluruh model Google Gemini API resmi gagal. Mencoba beralih ke Puter.js...`);
   }
 
   // Fallback to Puter AI with automatic model fallback
-  const models = ['gemini-2.5-flash', 'gemini-1.5-flash', 'gpt-4o-mini'];
+  const models = ['gemini-2.5-flash', 'gpt-4o-mini'];
   let lastError = null;
   
   for (const model of models) {
@@ -358,9 +356,38 @@ async function main() {
       }
       
       console.log(`\nMemproses ${sourceKey}...`);
-      const requestStart = Date.now();
-      try {
-        const hadisJson = await prosesHadisDenganAI(geminiApiKey, bookTitle, num, arabText, idText);
+      let hadisJson = null;
+      let attempts = 0;
+      const maxAttempts = 5;
+      let retryDelay = 5000;
+
+      while (attempts < maxAttempts) {
+        const requestStart = Date.now();
+        try {
+          hadisJson = await prosesHadisDenganAI(geminiApiKey, bookTitle, num, arabText, idText);
+          
+          // Apply strict 15 RPM rate limit if using Gemini API Key to prevent 429
+          const elapsed = Date.now() - requestStart;
+          const minTime = geminiApiKey ? 4200 : 2000;
+          if (elapsed < minTime) {
+            const waitTime = minTime - elapsed;
+            await new Promise(r => setTimeout(r, waitTime));
+          }
+          break; // Success! Break the retry loop
+        } catch (err) {
+          attempts++;
+          console.warn(`[Peringatan] Gagal memproses ${sourceKey} (Percobaan ${attempts}/${maxAttempts}). Error: ${err.message || err}`);
+          if (attempts < maxAttempts) {
+            console.log(`Mencoba kembali dalam ${retryDelay / 1000} detik...`);
+            await new Promise(r => setTimeout(r, retryDelay));
+            retryDelay *= 2; // Exponential backoff (5s, 10s, 20s, 40s)
+          } else {
+            console.error(`[ERROR] Gagal memproses ${sourceKey} setelah ${maxAttempts} percobaan. Hadis ini akan terlewat.`);
+          }
+        }
+      }
+
+      if (hadisJson) {
         hadisJson.id = nextId;
         database.push(hadisJson);
         nextId++;
@@ -369,18 +396,6 @@ async function main() {
         
         // Auto-save database immediately after every successful import to prevent data loss!
         fs.writeFileSync(dbFile, JSON.stringify(database, null, 2), 'utf8');
-        
-        // Apply strict 15 RPM rate limit if using Gemini API Key to prevent 429
-        const elapsed = Date.now() - requestStart;
-        const minTime = geminiApiKey ? 4200 : 2000;
-        if (elapsed < minTime) {
-          const delay = minTime - elapsed;
-          await new Promise(r => setTimeout(r, delay));
-        }
-      } catch (err) {
-        console.error(`Gagal memproses ${sourceKey}. Error:`, err.message || err);
-        // Cooldown delay on error
-        await new Promise(r => setTimeout(r, 5000));
       }
     }
   }
