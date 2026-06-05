@@ -976,16 +976,36 @@ async function prosesHadisDirect(bookTitle, num, arabText, idText) {
 
   let bAr = "كتاب عام";
   let bTranslit = "Kitab 'Aam";
-  if (shamelaChapters[bookKey] && shamelaChapters[bookKey][String(num)]) {
-    const mapping = shamelaChapters[bookKey][String(num)];
-    const cleanKitabAr = cleanArabicTitle(mapping.kitab, 'كتاب');
-    const cleanBabAr = cleanArabicTitle(mapping.bab, 'باب');
-    bAr = `${cleanKitabAr} - ${cleanBabAr}`;
+  if (shamelaChapters[bookKey]) {
+    let mapping = null;
+    const numStr = String(num);
+    if (shamelaChapters[bookKey][numStr]) {
+      mapping = shamelaChapters[bookKey][numStr];
+    } else {
+      const numInt = parseInt(num);
+      if (!isNaN(numInt)) {
+        const allKeys = Object.keys(shamelaChapters[bookKey])
+          .map(k => parseInt(k))
+          .filter(k => !isNaN(k))
+          .sort((a, b) => a - b);
+        const precedingKeys = allKeys.filter(k => k < numInt);
+        if (precedingKeys.length > 0) {
+          const closestKey = String(precedingKeys[precedingKeys.length - 1]);
+          mapping = shamelaChapters[bookKey][closestKey];
+        }
+      }
+    }
     
-    const cleanKitabLa = transliterateArToLa(cleanKitabAr);
-    const cleanBabLa = transliterateArToLa(cleanBabAr);
-    bTranslit = `${cleanKitabLa} - ${cleanBabLa}`;
-    console.log(`[Shamela] Menggunakan katalog lokal: '${bTranslit}'`);
+    if (mapping) {
+      const cleanKitabAr = cleanArabicTitle(mapping.kitab, 'كتاب');
+      const cleanBabAr = cleanArabicTitle(mapping.bab, 'باب');
+      bAr = `${cleanKitabAr} - ${cleanBabAr}`;
+      
+      const cleanKitabLa = transliterateArToLa(cleanKitabAr);
+      const cleanBabLa = transliterateArToLa(cleanBabAr);
+      bTranslit = `${cleanKitabLa} - ${cleanBabLa}`;
+      console.log(`[Shamela] Menggunakan katalog lokal: '${bTranslit}'`);
+    }
   }
 
   const mukhrij = [

@@ -197,25 +197,47 @@ for h in database:
     book_title, hno = parts[0].strip(), parts[1].strip()
     book_key = book_title.lower()
     
-    if book_key in chapters and hno in chapters[book_key]:
-        mapping = chapters[book_key][hno]
-        kitab_ar = clean_arabic_title(mapping["kitab"], 'كتاب')
-        bab_ar = clean_arabic_title(mapping["bab"], 'باب')
-        b_ar = f"{kitab_ar} - {bab_ar}"
-        
-        kitab_la = transliterate_ar_to_la(kitab_ar)
-        bab_la = transliterate_ar_to_la(bab_ar)
-        b_translit = f"{kitab_la} - {bab_la}"
-        
-        mukhrij_list = h.get("mukhrij", [])
-        if mukhrij_list:
-            m = mukhrij_list[0]
-            m["b_ar"] = b_ar
-            m["b_translit"] = b_translit
-            success_count += 1
-    else:
-        if book_key in ['bukhari', 'muslim', 'nasai', 'tirmidzi']:
-            not_found_count += 1
+    if book_key in chapters:
+        hno_int = None
+        try:
+            hno_int = int(hno)
+        except ValueError:
+            pass
+            
+        mapping = None
+        if hno in chapters[book_key]:
+            mapping = chapters[book_key][hno]
+        elif hno_int is not None:
+            all_keys = []
+            for k in chapters[book_key].keys():
+                try:
+                    all_keys.append(int(k))
+                except ValueError:
+                    pass
+            all_keys.sort()
+            preceding_keys = [k for k in all_keys if k < hno_int]
+            if preceding_keys:
+                closest_key = str(preceding_keys[-1])
+                mapping = chapters[book_key][closest_key]
+                
+        if mapping is not None:
+            kitab_ar = clean_arabic_title(mapping["kitab"], 'كتاب')
+            bab_ar = clean_arabic_title(mapping["bab"], 'باب')
+            b_ar = f"{kitab_ar} - {bab_ar}"
+            
+            kitab_la = transliterate_ar_to_la(kitab_ar)
+            bab_la = transliterate_ar_to_la(bab_ar)
+            b_translit = f"{kitab_la} - {bab_la}"
+            
+            mukhrij_list = h.get("mukhrij", [])
+            if mukhrij_list:
+                m = mukhrij_list[0]
+                m["b_ar"] = b_ar
+                m["b_translit"] = b_translit
+                success_count += 1
+        else:
+            if book_key in ['bukhari', 'muslim', 'nasai', 'tirmidzi']:
+                not_found_count += 1
 
 print(f"Enriched: {success_count} | Mismatches: {not_found_count}")
 
