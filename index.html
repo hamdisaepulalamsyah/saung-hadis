@@ -721,7 +721,8 @@
       justify-content: space-between;
       gap: 16px;
       position: relative;
-      transition: all 0.3s cubic-bezier(0.25, 1, 0.5, 1);
+      cursor: pointer;
+      transition: all 0.25s ease;
     }
     
     /* Credibility Border and Background Indicators for Rawi Nodes (Light Mode default) */
@@ -752,8 +753,78 @@
     
     .rawi-node:hover {
       transform: translateY(-3px);
-      box-shadow: var(--shadow-md);
-      border-color: rgba(0, 0, 0, 0.15);
+      box-shadow: 0 8px 20px rgba(184, 134, 11, 0.15);
+      border-color: var(--accent-gold) !important;
+    }
+    
+    /* Rawi Detail Modal styling */
+    .modal-overlay {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      background: rgba(0, 0, 0, 0.5);
+      backdrop-filter: blur(8px);
+      -webkit-backdrop-filter: blur(8px);
+      z-index: 99999;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.3s cubic-bezier(0.25, 1, 0.5, 1);
+    }
+    .modal-overlay.active {
+      opacity: 1;
+      pointer-events: auto;
+    }
+    .modal-content {
+      background: var(--apple-white);
+      border: 1px solid var(--apple-border);
+      border-radius: 20px;
+      padding: 24px;
+      width: 90%;
+      max-width: 460px;
+      box-shadow: var(--shadow-lg);
+      position: relative;
+      transform: translateY(20px);
+      transition: transform 0.3s cubic-bezier(0.25, 1, 0.5, 1);
+    }
+    .modal-overlay.active .modal-content {
+      transform: translateY(0);
+    }
+    .modal-close-btn {
+      position: absolute;
+      top: 16px;
+      right: 16px;
+      background: rgba(0,0,0,0.04);
+      border: none;
+      width: 30px;
+      height: 30px;
+      border-radius: 50%;
+      font-size: 20px;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: var(--apple-dark);
+      transition: all 0.2s ease;
+    }
+    .modal-close-btn:hover {
+      background: rgba(0,0,0,0.1);
+      transform: scale(1.05);
+    }
+    body.dark-theme .modal-content {
+      background: #1c1c1e;
+      border-color: rgba(255,255,255,0.1);
+    }
+    body.dark-theme .modal-close-btn {
+      background: rgba(255,255,255,0.08);
+      color: #fff;
+    }
+    body.dark-theme .modal-close-btn:hover {
+      background: rgba(255,255,255,0.15);
     }
     
     .rawi-details {
@@ -2876,19 +2947,6 @@ const TRIVIA_DB = [
 ];
 
 // ==========================================================================
-// APPLICATION GLOBAL STATES & CONFIG
-// ==========================================================================
-let activeFilter = 'all';
-let activePage = 'beranda';
-let currentTriviaIndex = 0;
-let triviaTimer = null;
-let selectedBookName = null;
-let bookSearchQuery = "";
-
-// Pagination & Dynamic widgets variables
-let currentSearchPage = 0;
-const SEARCH_PAGE_SIZE = 25;
-let currentSearchResults = [];
 let currentSearchQuery = "";
 let currentBookPage = 1;
 const BOOK_PAGE_SIZE = 150;
@@ -3434,9 +3492,7 @@ function buildCard(h, q = "") {
   const minasaStatus = minasaVerdictObj ? minasaVerdictObj.s : h.status;
   
   // BOOK COMPILERS / MUKHRIJ (utilizing perfect direct transliterations)
-  const mukHtml = h.mukhrij.map((m, idx) => {
-    const letter = String.fromCharCode(97 + idx); // a, b, c, ...
-    
+  const mukHtml = h.mukhrij.map((m) => {
     let kitabAr = "";
     let babAr = "";
     if (m.b_ar) {
@@ -3474,22 +3530,33 @@ function buildCard(h, q = "") {
     }
     
     const bookName = getIndoBookName(m.n_translit, m.n_ar);
-    
     const matchedHadith = findHadithByMukhrij(m);
+    
+    const bKey = classifyMukhrijBook(m.n_translit);
+    const apiBookId = bKey ? GADING_BOOK_MAP[bKey] : null;
     
     if (matchedHadith) {
       return `
-        <div class="mukhrij-item clickable-takhrij" onclick="openHadithFromJelajah(${matchedHadith.id})" style="padding: 10px 14px; margin-bottom: 6px; border-radius: 8px; background: rgba(255, 255, 255, 0.03); border: 1px solid rgba(184, 134, 11, 0.15); font-size: 13.5px; line-height: 1.5; color: var(--text-muted); cursor: pointer; transition: all 0.2s ease;">
-          <strong style="color: var(--accent-gold); margin-right: 8px;">${letter}.</strong>
+        <div class="mukhrij-item clickable-takhrij" onclick="event.stopPropagation(); openHadithFromJelajah('${matchedHadith.id}')" style="padding: 10px 14px; margin-bottom: 6px; border-radius: 8px; background: rgba(255, 255, 255, 0.03); border: 1px solid rgba(184, 134, 11, 0.15); font-size: 13.5px; line-height: 1.5; color: var(--text-muted); cursor: pointer; transition: all 0.2s ease;">
+          <span style="color: var(--accent-gold); margin-right: 8px;">•</span>
           <span>
             <strong>${bookName}</strong>, bab <span class="translit-placeholder" data-arabic="${babAr || kitabAr}" data-fallback="${babFallback || kitabFallback}">${babFallback || kitabFallback}</span>, no. ${m.no} <span style="font-size: 11px; color: var(--accent-gold); margin-left: 6px; font-weight: 600;">(Lihat Hadis ➔)</span>
+          </span>
+        </div>
+      `;
+    } else if (apiBookId) {
+      return `
+        <div class="mukhrij-item clickable-takhrij" onclick="event.stopPropagation(); openHadithDynamic('${apiBookId}', '${m.no}', '${bookName}')" style="padding: 10px 14px; margin-bottom: 6px; border-radius: 8px; background: rgba(255, 255, 255, 0.03); border: 1px solid rgba(184, 134, 11, 0.15); font-size: 13.5px; line-height: 1.5; color: var(--text-muted); cursor: pointer; transition: all 0.2s ease;">
+          <span style="color: var(--accent-gold); margin-right: 8px;">•</span>
+          <span>
+            <strong>${bookName}</strong>, bab <span class="translit-placeholder" data-arabic="${babAr || kitabAr}" data-fallback="${babFallback || kitabFallback}">${babFallback || kitabFallback}</span>, no. ${m.no} <span style="font-size: 11px; color: var(--accent-gold); margin-left: 6px; font-weight: 600;">(Lihat Online ➔)</span>
           </span>
         </div>
       `;
     } else {
       return `
         <div class="mukhrij-item" style="padding: 10px 14px; margin-bottom: 6px; border-radius: 8px; background: rgba(255, 255, 255, 0.01); border: 1px solid rgba(255, 255, 255, 0.03); font-size: 13.5px; line-height: 1.5; color: var(--text-muted);">
-          <strong style="color: var(--apple-grey); margin-right: 8px;">${letter}.</strong>
+          <span style="color: var(--apple-grey); margin-right: 8px;">•</span>
           <span>
             <strong>${bookName}</strong>, bab <span class="translit-placeholder" data-arabic="${babAr || kitabAr}" data-fallback="${babFallback || kitabFallback}">${babFallback || kitabFallback}</span>, no. ${m.no}.
           </span>
@@ -3499,14 +3566,18 @@ function buildCard(h, q = "") {
   }).join('');
 
   // GENERATE INTERACTIVE SANAD TREE DIAGRAM (Node & Connector Loop)
-  let sanadTreeHtml = '<div class="sanad-container"><div class="direction-label">Alur Transmisi Hadis (Muballigh ke Mushannif)</div>';
+  let sanadTreeHtml = '<div class="sanad-container"><div class="direction-label">Alur Transmisi Hadis (Muballigh ke Mushannif) <span style="font-size:9px; text-transform:none; color:var(--accent-gold); display:block; margin-top:2px;">(Klik perawi untuk detail & pencarian)</span></div>';
   
   for (let i = 0; i < h.sanad.length; i++) {
     const r = h.sanad[i];
+    const cleanNameTr = (r.name_translit || "").replace(/'/g, "\\'");
+    const cleanNameAr = (r.name_ar || "").replace(/'/g, "\\'");
+    const cleanRole = (r.role || "").replace(/'/g, "\\'");
+    const cleanStatus = (r.status || "").replace(/'/g, "\\'");
 
-    // Add rawi node with dynamic CAMeL Lab placeholders
+    // Add rawi node with dynamic CAMeL Lab placeholders and click handler
     sanadTreeHtml += `
-      <div class="rawi-node ${getCredNodeClass(r.status)}-border">
+      <div class="rawi-node ${getCredNodeClass(r.status)}-border" onclick="event.stopPropagation(); showRawiDetail('${cleanNameTr}', '${cleanNameAr}', '${cleanRole}', '${cleanStatus}')" style="cursor: pointer;">
         <div class="rawi-details">
           <div class="rawi-title-id"><span class="translit-placeholder" data-arabic="${r.name_ar}" data-fallback="${r.name_translit}">${r.name_translit}</span></div>
           <div class="rawi-role">${r.role}</div>
@@ -3560,12 +3631,12 @@ function buildCard(h, q = "") {
           <div class="hadis-trans">"${highlightedShortTerjemah}"</div>
         </div>
         <div class="card-actions" style="display: flex; flex-direction: column; align-items: center; gap: 12px; align-self: stretch; justify-content: space-between; padding-top: 4px;">
-          <button class="bookmark-btn ${bookmarkActive}" data-id="${h.id}" onclick="toggleBookmark(${h.id}, event)" title="${bookmarkLabel}" aria-label="${bookmarkLabel}">
+          <button class="bookmark-btn ${bookmarkActive}" data-id="${h.id}" onclick="toggleBookmark('${h.id}', event)" title="${bookmarkLabel}" aria-label="${bookmarkLabel}">
             <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
               <path d="M19 21l-7-5-7 5V5a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2z"></path>
             </svg>
           </button>
-          <button class="bookmark-btn" onclick="copyHadithText(${h.id}, event)" title="Salin Matan & Terjemah" aria-label="Salin Matan & Terjemah">
+          <button class="bookmark-btn" onclick="copyHadithText('${h.id}', event)" title="Salin Matan & Terjemah" aria-label="Salin Matan & Terjemah">
             <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
               <rect x="9" y="9" width="13" height="13" rx="2" ry="2"></rect>
               <path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path>
@@ -3583,7 +3654,7 @@ function buildCard(h, q = "") {
             <button class="tab-btn" onclick="switchTab('hukum', this)"><span class="hide-mobile">Status </span>Hukum</button>
             <button class="tab-btn" onclick="switchTab('mukhrij', this)"><span class="hide-mobile">Katalog </span>Mukhrij</button>
           </div>
-          <button class="export-btn" onclick="copyTakhrijReport(${h.id})" title="Salin Laporan Takhrij Lengkap">
+          <button class="export-btn" onclick="copyTakhrijReport('${h.id}')" title="Salin Laporan Takhrij Lengkap">
             <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" style="margin-right: 6px;">
               <rect x="9" y="9" width="13" height="13" rx="2" ry="2"></rect>
               <path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path>
@@ -4022,23 +4093,28 @@ function toggleBookmark(id, event) {
     event.stopPropagation(); // Prevent card accordion from toggling
   }
   
+  const strId = id.toString();
   let bookmarks = getBookmarks();
   let added = false;
   
-  if (bookmarks.includes(id)) {
-    bookmarks = bookmarks.filter(bId => bId !== id);
+  const stringBookmarks = bookmarks.map(b => b.toString());
+  const idx = stringBookmarks.indexOf(strId);
+  
+  if (idx !== -1) {
+    bookmarks.splice(idx, 1);
     added = false;
     // Remove note associated with it to keep localStorage clean
-    saveNote(id, "");
+    saveNote(strId, "");
   } else {
-    bookmarks.push(id);
+    const originalId = isNaN(id) || typeof id === 'string' && id.startsWith('dyn_') ? id : parseInt(id);
+    bookmarks.push(originalId);
     added = true;
   }
   
   saveBookmarks(bookmarks);
   
   // Update all instances of bookmark button for this hadith ID in DOM
-  const btnSelector = `.bookmark-btn[data-id="${id}"]`;
+  const btnSelector = `.bookmark-btn[data-id="${strId}"]`;
   document.querySelectorAll(btnSelector).forEach(btn => {
     if (added) {
       btn.classList.add('active');
@@ -4052,7 +4128,7 @@ function toggleBookmark(id, event) {
   });
 
   // Dynamically insert or remove personal study notes textarea in card detail panel
-  const cards = document.querySelectorAll(`.result-card[data-id="${id}"]`);
+  const cards = document.querySelectorAll(`.result-card[data-id="${strId}"]`);
   cards.forEach(card => {
     const detail = card.querySelector('.card-detail');
     if (detail) {
@@ -4065,9 +4141,9 @@ function toggleBookmark(id, event) {
           div.innerHTML = `
             <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 8px;">
               <div class="trans-label" style="margin-bottom: 0; color: var(--accent-gold); font-weight: 700;">✍️ Catatan Kajian Pribadi</div>
-              <span id="save-status-${id}" style="font-size: 11px; color: var(--apple-grey); opacity: 0; transition: opacity 0.3s ease; font-weight: 600;"></span>
+              <span id="save-status-${strId}" style="font-size: 11px; color: var(--apple-grey); opacity: 0; transition: opacity 0.3s ease; font-weight: 600;"></span>
             </div>
-            <textarea class="notes-textarea" placeholder="Tulis refleksi, catatan pelajaran, atau target hafalan untuk hadis ini..." oninput="saveNote(${id}, this.value)"></textarea>
+            <textarea class="notes-textarea" placeholder="Tulis refleksi, catatan pelajaran, atau target hafalan untuk hadis ini..." oninput="saveNote('${strId}', this.value)">\${escapeHtml(getNote(strId))}</textarea>
           `;
           detail.appendChild(div);
         }
@@ -4078,13 +4154,15 @@ function toggleBookmark(id, event) {
   });
   
   // Show toast notification with small snippet
-  const hadis = HADIS_DB.find(h => h.id === id);
-  const statusLabel = getBadgeTranslitLabel(hadis.status);
-  const snippet = hadis.arabic.substring(0, 25) + '...';
-  if (added) {
-    showToast(`Hadis [${statusLabel}] "${snippet}" disimpan ke Daftar Kajian.`);
-  } else {
-    showToast(`Hadis dihapus dari Daftar Kajian.`);
+  const hadis = findHadith(id);
+  if (hadis) {
+    const statusLabel = getBadgeTranslitLabel(hadis.status);
+    const snippet = hadis.arabic.substring(0, 25) + '...';
+    if (added) {
+      showToast(`Hadis [\${statusLabel}] "\${snippet}" disimpan ke Daftar Kajian.`);
+    } else {
+      showToast(`Hadis dihapus dari Daftar Kajian.`);
+    }
   }
   
   // If we are currently on the bookmarks tab, refresh the view immediately
@@ -4109,7 +4187,12 @@ function renderBookmarks() {
     return;
   }
   
-  const bookmarkedHadis = HADIS_DB.filter(h => bookmarks.includes(h.id));
+  const bookmarkedHadis = [];
+  bookmarks.forEach(bId => {
+    const bh = findHadith(bId);
+    if (bh) bookmarkedHadis.push(bh);
+  });
+  
   const cardsHtml = bookmarkedHadis.map(h => buildCard(h)).join('');
   container.innerHTML = cardsHtml;
   
@@ -4291,7 +4374,7 @@ function copyHadithText(id, event) {
   if (event) {
     event.stopPropagation();
   }
-  const h = HADIS_DB.find(x => x.id === id);
+  const h = findHadith(id);
   if (!h) return;
   
   const textToCopy = `[ARAB]
@@ -4349,7 +4432,7 @@ function intOrZero(val) {
 function openHadithFromJelajah(id) {
   showPage('cari');
   const container = document.getElementById('results-container');
-  const hadis = HADIS_DB.find(h => h.id === id);
+  const hadis = findHadith(id);
   if (hadis) {
     const notice = `<div class="api-notice">✦ Saung Hadis — Menampilkan visualisasi silsilah transmisi sanad dan derajat keotentikan hadis terkelola.</div>`;
     
@@ -4415,12 +4498,11 @@ function showToast(message) {
 }
 
 function copyTakhrijReport(id) {
-  const h = HADIS_DB.find(x => x.id === id);
+  const h = findHadith(id);
   if (!h) return;
   
   const sanadChain = h.sanad.map(r => r.name_translit).reverse().join(' ➔ ');
-  const mukhrijList = h.mukhrij.map((m, idx) => {
-    const letter = String.fromCharCode(97 + idx);
+  const mukhrijList = h.mukhrij.map((m) => {
     const bookName = getIndoBookName(m.n_translit, m.n_ar);
     
     let babFallback = "";
@@ -4436,7 +4518,7 @@ function copyTakhrijReport(id) {
       babFallback = babFallback.replace(/\s*\([^)]*\)/g, "").trim();
     }
     
-    return `${letter}. ${bookName}, bab ${babFallback || "Kitab Aam"}, no. ${m.no}`;
+    return `- ${bookName}, bab ${babFallback || "Kitab Aam"}, no. ${m.no}`;
   }).join('\n');
   const ulamaVerdicts = h.ulama.map(u => `- ${u.n}: ${u.v}`).join('\n');
   
@@ -4480,6 +4562,226 @@ Diunduh dari Saung Hadis. Created by hamdipyxis.
     console.error("Gagal menyalin laporan:", err);
     showToast("Gagal menyalin laporan ke clipboard.");
   });
+}
+
+// ==========================================================================
+// DYNAMIC HADITH API RETRIEVER & SANAD RAWI MODAL HANDLERS
+// ==========================================================================
+const CRED_EXPLANATION = {
+  "ma'shum": {
+    label: "Ma‘ṣūm (Terjaga dari Dosa & Salah)",
+    desc: "Derajat tertinggi dan mutlak, khusus disematkan kepada baginda Rasulullah Muhammad ﷺ. Semua ucapan, perbuatan, dan ketetapan beliau merupakan wahyu yang terhindar dari kekeliruan."
+  },
+  "sahabat": {
+    label: "Ṣaḥābah (Sahabat Nabi)",
+    desc: "Generasi umat Islam yang hidup, bertemu, dan beriman kepada Rasulullah ﷺ. Dalam ilmu hadis, seluruh sahabat dinilai 'Adil secara konsensus (Ijma' - Kulluhum 'Udul), sehingga riwayat mereka dinilai valid tanpa perlu diperiksa kepribadiannya."
+  },
+  "tsiqah": {
+    label: "Thiqah (Sangat Terpercaya)",
+    desc: "Gelar kredibilitas tertinggi untuk perawi biasa. Perawi thiqah menggabungkan dua sifat utama: 'Adalah (adil, taat beragama, menjauhi dosa besar) dan Dhabith (memiliki hafalan yang sangat kuat, presisi, dan tidak mudah lupa)."
+  },
+  "shaduq": {
+    label: "Ṣadūq (Jujur)",
+    desc: "Perawi yang jujur dan adil dalam kepribadiannya, namun tingkat kekuatan hafalannya (dhabth) sedikit di bawah kategori thiqah. Hadis yang diriwayatkan perawi shaduq umumnya bernilai Hasan, kecuali jika didukung jalur lain yang menaikkannya menjadi Shahih."
+  },
+  "dhaif": {
+    label: "Ḍa‘īf (Lemah)",
+    desc: "Perawi yang dinilai lemah karena memiliki cacat pada kekuatan hafalannya (sering keliru/lupa) atau cacat pada sifat keadilannya. Hadis dari perawi tunggal berpangkat dhaif tidak dapat dijadikan hujjah kecuali ada penguat dari jalur lain."
+  },
+  "imam": {
+    label: "Imām (Imam Penyusun Hadis)",
+    desc: "Para ulama besar penyusun kitab induk hadis (Mushannif/Mukharrij) seperti Imam al-Bukhari, Muslim, at-Tirmidzi, dll. Mereka adalah penghimpun sanad terakhir yang memiliki kredibilitas, ketelitian, dan keilmuan hadis yang luar biasa tinggi."
+  }
+};
+
+function showRawiDetail(nameTr, nameAr, role, status) {
+  const modal = document.getElementById('rawi-modal');
+  const body = document.getElementById('rawi-modal-body');
+  if (!modal || !body) return;
+  
+  const normStatus = status.toLowerCase();
+  const expl = CRED_EXPLANATION[normStatus] || {
+    label: getCredLabel(status),
+    desc: "Tingkat kredibilitas perawi dalam transmisi periwayatan hadis."
+  };
+  
+  let badgeClass = "rc-imam";
+  if (normStatus === 'ma\'shum' || normStatus === 'mashum') badgeClass = "rc-mashum";
+  else if (normStatus === 'sahabat') badgeClass = "rc-sahabat";
+  else if (normStatus === 'tsiqah') badgeClass = "rc-tsiqah";
+  else if (normStatus === 'shaduq') badgeClass = "rc-shaduq";
+  else if (normStatus === 'dhaif') badgeClass = "rc-dhaif";
+  
+  body.innerHTML = `
+    <div style="text-align: center; padding-top: 12px; margin-bottom: 20px;">
+      <div style="font-size: 11px; font-weight: 700; color: var(--apple-grey); text-transform: uppercase; letter-spacing: 0.08em; margin-bottom: 12px;">Profil Perawi Jalur Sanad</div>
+      <div class="arabic" style="font-size: 32px; color: var(--accent-gold); margin-bottom: 8px; font-weight: normal; line-height: 1.25;">${nameAr || "---"}</div>
+      <h3 style="font-size: 18px; font-weight: 700; color: var(--apple-dark); margin: 0 0 4px 0; letter-spacing: -0.02em;">${nameTr}</h3>
+      <div style="font-size: 12px; color: var(--apple-grey); font-weight: 500; text-transform: uppercase; letter-spacing: 0.04em;">${role}</div>
+    </div>
+    
+    <div style="background: rgba(255, 255, 255, 0.02); border: 1px solid var(--apple-border); border-radius: 12px; padding: 16px; margin-bottom: 24px;">
+      <div style="display: flex; align-items: center; gap: 8px; margin-bottom: 8px;">
+        <span class="rawi-cred ${badgeClass}" style="margin: 0; font-size: 11px; padding: 3px 10px; font-weight: 700;">${getCredLabel(status)}</span>
+        <span style="font-size: 13px; font-weight: 700; color: var(--apple-dark);">${expl.label}</span>
+      </div>
+      <p style="font-size: 13px; line-height: 1.55; color: var(--text-muted); margin: 0;">${expl.desc}</p>
+    </div>
+    
+    <div style="display: flex; gap: 12px;">
+      <button class="pg-btn" style="flex: 1; padding: 12px; font-size: 13.5px; font-weight: 600; display: flex; align-items: center; justify-content: center; gap: 6px;" onclick="searchHadithByRawi('${nameTr.replace(/'/g, "\\'")}')">
+        🔍 Cari Riwayat Perawi Ini
+      </button>
+      <button class="export-btn" style="padding: 12px 18px; font-size: 13.5px; font-weight: 600; border: 1px solid var(--apple-border); background: var(--apple-white); color: var(--apple-dark);" onclick="closeRawiModal()">
+        Tutup
+      </button>
+    </div>
+  `;
+  
+  modal.classList.add('active');
+}
+
+function closeRawiModal(e) {
+  const modal = document.getElementById('rawi-modal');
+  if (modal) {
+    modal.classList.remove('active');
+  }
+}
+
+function searchHadithByRawi(rawiName) {
+  closeRawiModal();
+  showPage('cari');
+  
+  let searchName = rawiName;
+  if (searchName.includes(' ibn ')) {
+    searchName = searchName.replace(' ibn ', ' bin ');
+  }
+  
+  document.getElementById('q-search').value = searchName;
+  document.getElementById('q-home').value = searchName;
+  runSearch(searchName);
+}
+
+function openHadithDynamic(bookKey, number, bookName) {
+  showPage('cari');
+  const container = document.getElementById('results-container');
+  
+  container.innerHTML = `
+    <div class="api-notice">✦ Saung Hadis — Mengambil data dari Server Referensi Hadis Online...</div>
+    <div style="display:flex; flex-direction:column; align-items:center; justify-content:center; padding: 6rem 2rem; gap: 1.5rem;">
+      <div class="spinner" style="width: 36px; height: 36px; border: 3px solid rgba(184, 134, 11, 0.15); border-top-color: var(--accent-gold); border-radius: 50%; animation: db-loading-spin 1s infinite linear;"></div>
+      <div style="font-size: 14px; color: var(--apple-grey); font-weight: 500;">Menghubungkan ke API ${bookName} No. ${number}...</div>
+    </div>
+  `;
+  
+  if (!document.getElementById('spinner-style-elem')) {
+    const style = document.createElement('style');
+    style.id = 'spinner-style-elem';
+    style.innerHTML = '@keyframes db-loading-spin { 0% { transform: rotate(0deg); } 100% { transform: rotate(360deg); } }';
+    document.head.appendChild(style);
+  }
+  
+  fetch('https://api.hadith.gading.dev/books/' + bookKey + '/' + number)
+    .then(res => {
+      if (!res.ok) throw new Error("Hadis tidak ditemukan di server referensi.");
+      return res.json();
+    })
+    .then(json => {
+      if (json.error || !json.data || !json.data.contents) {
+        throw new Error(json.message || "Data hadis kosong.");
+      }
+      
+      const content = json.data.contents;
+      const rawis = [];
+      const regex = /\[([^\]]+)\]/g;
+      let match;
+      while ((match = regex.exec(content.id)) !== null) {
+        rawis.push(match[1].trim());
+      }
+      
+      const sanadElements = [];
+      const orderedRawis = rawis.reverse();
+      
+      sanadElements.push({
+        name_ar: "الرسول محمد ﷺ",
+        name_translit: "al-Rasūl Muḥammad ﷺ",
+        role: "Muballigh Al-Wahyu",
+        status: "ma'shum"
+      });
+      
+      orderedRawis.forEach((rName, idx) => {
+        let role = "Perawi";
+        let status = "tsiqah";
+        if (idx === 0) {
+          role = "Sahabat";
+          status = "sahabat";
+        } else if (idx === orderedRawis.length - 1) {
+          role = "Guru Mushannif";
+          status = "tsiqah";
+        } else {
+          const roles = ["Tabi'in", "Tabi'ut Tabi'in", "Perawi"];
+          role = roles[Math.min(idx - 1, roles.length - 1)];
+        }
+        sanadElements.push({
+          name_ar: rName,
+          name_translit: rName,
+          role: role,
+          status: status
+        });
+      });
+      
+      sanadElements.push({
+        name_ar: bookName,
+        name_translit: bookName,
+        role: "Mukharrij",
+        status: "imam"
+      });
+      
+      const dynamicHadith = {
+        id: 'dyn_' + bookKey + '_' + number,
+        arabic: content.arab,
+        terjemah: content.id,
+        status: "sahih",
+        rawi_awal: orderedRawis[0] || "Tidak diketahui",
+        sources: [bookName + ' No. ' + number],
+        sanad: sanadElements,
+        hukum_detail: 'Hadis ini diunduh secara dinamis dari database online ' + bookName + '. Rantai sanad diekstrak berdasarkan penyebutan nama perawi dalam kurung siku di terjemahan resmi.',
+        ulama: [
+          {
+            n: "Koleksi Hadis Online",
+            v: 'Diriwayatkan dalam kitab ' + bookName + ' nomor hadis ' + number,
+            s: "sahih"
+          }
+        ],
+        mukhrij: [
+          {
+            n_ar: bookName,
+            n_translit: bookName,
+            b_ar: "Referensi Online",
+            b_translit: "Referensi Online",
+            b: "Referensi Online",
+            no: number.toString()
+          }
+        ]
+      };
+      
+      DYNAMIC_HADITH_CACHE[dynamicHadith.id] = dynamicHadith;
+      saveDynamicHadithToStorage(dynamicHadith);
+      
+      openHadithFromJelajah(dynamicHadith);
+    })
+    .catch(err => {
+      console.error(err);
+      container.innerHTML = `
+        <div class="api-notice">✦ Saung Hadis — Terjadi Kesalahan</div>
+        <div class="empty">
+          <div class="empty-icon">⚠️</div>
+          <h3>Gagal Memuat Hadis Online</h3>
+          <p>\${err.message}<br>Pastikan koneksi internet aktif dan nomor hadis yang dicari valid.</p>
+          <button class="back-btn" style="margin-top:1.5rem;" onclick="showPage('cari')">Kembali</button>
+        </div>
+      `;
+    });
 }
 
 // ==========================================================================
@@ -4773,6 +5075,16 @@ document.addEventListener('DOMContentLoaded', () => {
 
 <!-- Toast Container -->
 <div id="toast-container" style="position: fixed; bottom: 24px; right: 24px; z-index: 9999; display: flex; flex-direction: column; gap: 8px; pointer-events: none;"></div>
+
+<!-- RAWI DETAIL MODAL -->
+<div id="rawi-modal" class="modal-overlay" onclick="closeRawiModal(event)">
+  <div class="modal-content" onclick="event.stopPropagation()">
+    <button class="modal-close-btn" onclick="closeRawiModal()">&times;</button>
+    <div id="rawi-modal-body">
+      <!-- Dynamic rawi info goes here -->
+    </div>
+  </div>
+</div>
 
 </body>
 </html>
