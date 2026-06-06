@@ -3388,6 +3388,7 @@ function buildCard(h, q = "") {
   const mukHtml = h.mukhrij.map((m, idx) => {
     const letter = String.fromCharCode(97 + idx); // a, b, c, ...
     
+    let kitabAr = "";
     let babAr = "";
     if (m.b_ar) {
       const partsAr = m.b_ar.split(" - ");
@@ -3426,13 +3427,10 @@ function buildCard(h, q = "") {
     const bookName = getIndoBookName(m.n_translit, m.n_ar);
     
     return `
-      <div class="mukhrij-item" style="padding: 12px 16px; margin-bottom: 8px; border-radius: 8px; background: rgba(255, 255, 255, 0.03); border: 1px solid rgba(255, 255, 255, 0.05); font-size: 14px; line-height: 1.5; color: var(--text-muted);">
-        <span style="color: var(--accent-gold); margin-right: 8px;">📚</span>
+      <div class="mukhrij-item" style="padding: 10px 14px; margin-bottom: 6px; border-radius: 8px; background: rgba(255, 255, 255, 0.02); border: 1px solid rgba(255, 255, 255, 0.04); font-size: 13.5px; line-height: 1.5; color: var(--text-muted);">
+        <strong style="color: var(--accent-gold); margin-right: 8px;">${letter}.</strong>
         <span>
-          <strong>HR. ${bookName} No. ${m.no}</strong> 
-          (<span class="translit-placeholder" data-arabic="${kitabAr}" data-fallback="${kitabFallback}">${kitabFallback}</span>)
-          ${babAr ? `, <span class="translit-placeholder" data-arabic="${babAr}" data-fallback="${babFallback}">${babFallback}</span>` : ""}
-          ${rawiFallback ? `. Jalur periwayatan dari <span class="translit-placeholder" data-arabic="${rawiAr}" data-fallback="${rawiFallback}">${rawiFallback}</span>` : ""}
+          <strong>${bookName}</strong>, bab <span class="translit-placeholder" data-arabic="${babAr || kitabAr}" data-fallback="${babFallback || kitabFallback}">${babFallback || kitabFallback}</span>, no. ${m.no}.
         </span>
       </div>
     `;
