@@ -1278,12 +1278,12 @@
       background: var(--apple-white);
       border: 1px solid var(--apple-border);
       border-radius: var(--radius-lg);
-      padding: 2.25rem;
+      padding: 1.25rem 1.5rem;
       box-shadow: var(--shadow-sm);
       display: flex;
       justify-content: space-between;
       align-items: center;
-      gap: 2.5rem;
+      gap: 1.5rem;
       transition: all 0.3s cubic-bezier(0.25, 1, 0.5, 1);
       position: relative;
       overflow: hidden;
@@ -2441,8 +2441,8 @@ body.dark-theme #db-loading-status {
         <div class="trivia-card" style="height: calc(100% - 32px);">
           <div class="trivia-content-wrap" id="daily-hadith-wrap" style="display: flex; flex-direction: column; justify-content: space-between; height: 100%;">
             <div>
-              <p class="arabic" id="daily-hadith-ar" style="font-size: 18px; line-height: 1.6; direction: rtl; text-align: right; color: var(--apple-dark); margin-bottom: 8px; max-height: 90px; overflow: hidden; text-overflow: ellipsis; display: -webkit-box; -webkit-line-clamp: 3; -webkit-box-orient: vertical;"></p>
-              <p id="daily-hadith-tr" style="font-size: 13px; color: var(--apple-text-secondary); line-height: 1.5; margin-bottom: 8px; max-height: 60px; overflow: hidden; text-overflow: ellipsis; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical;"></p>
+              <p class="arabic" id="daily-hadith-ar" style="font-size: 20px; line-height: 1.6; direction: rtl; text-align: right; color: var(--apple-dark); margin-bottom: 8px; max-height: 90px; overflow: hidden; text-overflow: ellipsis; display: -webkit-box; -webkit-line-clamp: 3; -webkit-box-orient: vertical;"></p>
+              <p id="daily-hadith-tr" style="font-size: 14.5px; color: var(--apple-text-secondary); line-height: 1.5; margin-bottom: 8px; max-height: 65px; overflow: hidden; text-overflow: ellipsis; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical;"></p>
             </div>
             <p class="trivia-source" id="daily-hadith-ref" style="margin-top: 0; font-weight: 700; color: var(--accent-gold);"></p>
           </div>
@@ -2456,7 +2456,7 @@ body.dark-theme #db-loading-status {
         <div class="section-label">💡 Pojok Ilmu — Trivia & Fakta</div>
         <div class="trivia-card" style="height: calc(100% - 32px);">
           <div class="trivia-content-wrap" id="trivia-content-wrap">
-            <p class="trivia-text" id="trivia-text" style="font-size: 13.5px; line-height: 1.6; color: var(--apple-text-secondary);"></p>
+            <p class="trivia-text" id="trivia-text" style="font-size: 15px; line-height: 1.6; color: var(--apple-text-secondary);"></p>
             <p class="trivia-source" id="trivia-source" style="margin-top: 8px;"></p>
           </div>
           <button class="trivia-btn" onclick="shuffleTrivia()" style="align-self: flex-end; font-size: 12px; padding: 6px 14px; margin-top: auto;">Acak Fakta ↻</button>
@@ -2470,8 +2470,8 @@ body.dark-theme #db-loading-status {
         <div class="section-label">✨ Hadis Pilihan Hari Ini</div>
         <div class="trivia-card">
           <div class="trivia-content-wrap" id="daily-hadith-wrap-m">
-            <p class="arabic" id="daily-hadith-ar-m" style="font-size: 17px; line-height: 1.5; direction: rtl; text-align: right; color: var(--apple-dark); margin-bottom: 8px;"></p>
-            <p id="daily-hadith-tr-m" style="font-size: 12.5px; color: var(--apple-text-secondary); line-height: 1.4; margin-bottom: 8px;"></p>
+            <p class="arabic" id="daily-hadith-ar-m" style="font-size: 19px; line-height: 1.5; direction: rtl; text-align: right; color: var(--apple-dark); margin-bottom: 8px;"></p>
+            <p id="daily-hadith-tr-m" style="font-size: 14.5px; color: var(--apple-text-secondary); line-height: 1.4; margin-bottom: 8px;"></p>
             <p class="trivia-source" id="daily-hadith-ref-m" style="margin-top: 0; font-weight: 700; color: var(--accent-gold);"></p>
           </div>
           <div style="display: flex; gap: 8px; width: 100%; margin-top: 10px;">
@@ -2482,12 +2482,31 @@ body.dark-theme #db-loading-status {
       </div>
     </div>
 
-    <div class="section-label" style="margin-top:2rem">Sumber Rujukan Utama Digital</div>
-    <div class="about-section" style="padding: 1.75rem 2rem;">
-      <div class="source-row">
-        <div class="src-item"><div class="src-dot"></div><div class="src-text"><strong>Dorar.net (الدرر السنية)</strong> — Portal ensiklopedia terlengkap yang memuat penilaian otentisitas dari ulama terdahulu dan kontemporer.</div></div>
-        <div class="src-item"><div class="src-dot"></div><div class="src-text"><strong>HadeethEnc.com (موسوعة الحديث)</strong> — Pusat transliterasi dan penjelasan hadis yang didukung oleh penerjemah bahasa internasional resmi.</div></div>
-        <div class="src-item"><div class="src-dot"></div><div class="src-text"><strong>Maktabah al-Shamilah</strong> — Perpustakaan klasik digital terlengkap berisi ribuan jilid kitab ulama hadis.</div></div>
+    <div class="section-label" style="margin-top:2.5rem">📚 Glosarium & Panduan Sanad</div>
+    <div class="about-section" style="padding: 1.5rem 1.75rem; border-radius: var(--radius-lg); background: var(--apple-white); border: 1px solid var(--apple-border);">
+      <p style="font-size: 13.5px; color: var(--apple-grey); margin-bottom: 1.25rem; line-height: 1.5; margin-top: 0;">Glosarium singkat untuk membantu Anda memahami derajat kekuatan hadis dan kredibilitas perawi yang ditampilkan dalam pohon sanad:</p>
+      <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 16px;">
+        <div style="background: rgba(46, 204, 113, 0.05); padding: 12px 16px; border-radius: 8px; border: 1px solid rgba(46, 204, 113, 0.15);">
+          <div style="display: flex; align-items: center; justify-content: space-between; margin-bottom: 6px;">
+            <span style="font-size: 12px; font-weight: 700; color: #2ecc71; text-transform: uppercase;">Sahih / Tsiqah</span>
+            <span style="font-size: 16px;">🟢</span>
+          </div>
+          <p style="font-size: 12.5px; line-height: 1.4; color: var(--apple-dark); margin: 0;"><strong>Derajat tertinggi.</strong> Sanadnya bersambung tanpa terputus dan diriwayatkan oleh perawi yang tepercaya hafalan serta keadilannya.</p>
+        </div>
+        <div style="background: rgba(241, 196, 15, 0.05); padding: 12px 16px; border-radius: 8px; border: 1px solid rgba(241, 196, 15, 0.15);">
+          <div style="display: flex; align-items: center; justify-content: space-between; margin-bottom: 6px;">
+            <span style="font-size: 12px; font-weight: 700; color: #f1c40f; text-transform: uppercase;">Hasan / Shaduq</span>
+            <span style="font-size: 16px;">🟡</span>
+          </div>
+          <p style="font-size: 12.5px; line-height: 1.4; color: var(--apple-dark); margin: 0;"><strong>Kualitas baik.</strong> Sanad bersambung oleh perawi adil, namun tingkat hafalan sedikit di bawah perawi sahih. Hadis tetap dapat dijadikan hujah.</p>
+        </div>
+        <div style="background: rgba(231, 76, 60, 0.05); padding: 12px 16px; border-radius: 8px; border: 1px solid rgba(231, 76, 60, 0.15);">
+          <div style="display: flex; align-items: center; justify-content: space-between; margin-bottom: 6px;">
+            <span style="font-size: 12px; font-weight: 700; color: #e74c3c; text-transform: uppercase;">Dha'if / Majhul</span>
+            <span style="font-size: 16px;">🔴</span>
+          </div>
+          <p style="font-size: 12.5px; line-height: 1.4; color: var(--apple-dark); margin: 0;"><strong>Lemah / Kurang Kuat.</strong> Kehilangan satu atau lebih syarat hadis sahih/hasan. Misalnya perawi tidak dikenal (*majhul*) atau sanad terputus.</p>
+        </div>
       </div>
     </div>
   </div>
@@ -2867,7 +2886,20 @@ let currentBookFilteredList = [];
 let currentDailyHadithId = null;
 
 // Caching layer for API Romanization
-const TRANSLIT_CACHE_KEY = 'saung_hadis_translit_cache';
+const TRANSLIT_CACHE_KEY = 'saung_hadis_translit_cache_v3';
+
+function getIndoBookName(n_translit, n_ar) {
+  const name = (n_translit || "").toLowerCase();
+  const ar = n_ar || "";
+  if (name.includes("bukhari") || ar.includes("بخاري")) return "Al-Bukhari";
+  if (name.includes("muslim") || ar.includes("مسلم")) return "Muslim";
+  if (name.includes("tirmidhi") || name.includes("tirmidzi") || ar.includes("ترمذي")) return "At-Tirmidhi";
+  if (name.includes("dawud") || name.includes("daud") || ar.includes("داود")) return "Abu Dawud";
+  if (name.includes("nasai") || name.includes("nasa'i") || ar.includes("نسائي") || ar.includes("النسائي")) return "An-Nasa'i";
+  if (name.includes("majah") || ar.includes("majah")) return "Ibn Majah";
+  return n_translit || "Lainnya";
+}
+
 let TRANSLIT_CACHE = {};
 try {
   const stored = localStorage.getItem(TRANSLIT_CACHE_KEY);
@@ -2970,7 +3002,7 @@ async function getRomanization(arabicText, fallbackText) {
   
   try {
     const controller = new AbortController();
-    const timeoutId = setTimeout(() => controller.abort(), 1500);
+    const timeoutId = setTimeout(() => controller.abort(), 2000);
     
     const response = await fetch('https://romanize-arabic.camel-lab.com/romanize?txt=' + encodeURIComponent(arabicText), {
       signal: controller.signal
@@ -2982,13 +3014,6 @@ async function getRomanization(arabicText, fallbackText) {
       const data = await response.text();
       if (data && data.trim()) {
         const trimmed = data.trim();
-        // Prevent raw character-based errors like 'Ṣḥyḥ' by validating vowels
-        if (trimmed.toLowerCase().includes('ḥyḥ') || trimmed.toLowerCase().includes('bkhary')) {
-          const fb = fallbackText || transliterateArabic(arabicText);
-          TRANSLIT_CACHE[arabicText] = fb;
-          saveTranslitCacheToStorage();
-          return fb;
-        }
         TRANSLIT_CACHE[arabicText] = trimmed;
         saveTranslitCacheToStorage();
         return trimmed;
@@ -3355,15 +3380,66 @@ function buildCard(h, q = "") {
   const minasaStatus = minasaVerdictObj ? minasaVerdictObj.s : h.status;
   
   // BOOK COMPILERS / MUKHRIJ (utilizing perfect direct transliterations)
+  let rawiAr = "";
+  let rawiFallback = "";
+  if (h.sanad && h.sanad.length > 1) {
+    rawiAr = h.sanad[1].name_ar;
+    rawiFallback = h.sanad[1].name_translit;
+  } else if (h.rawi_awal) {
+    rawiFallback = h.rawi_awal;
+  }
+  if (rawiFallback) {
+    rawiFallback = rawiFallback.replace(/\s*(رضي الله عنه|رضi الله عنها|رضي الله عنهم|رضي الله عنهما|رضي الله عنهن)\s*/gi, "").trim();
+  }
+
   const mukHtml = h.mukhrij.map(m => {
+    let kitabAr = "";
+    let babAr = "";
+    if (m.b_ar) {
+      const partsAr = m.b_ar.split(" - ");
+      if (partsAr.length >= 2) {
+        kitabAr = partsAr[0].trim();
+        babAr = partsAr[1].trim();
+      } else {
+        kitabAr = m.b_ar.trim();
+      }
+    }
+    
+    let kitabFallback = "";
+    let babFallback = "";
+    if (m.b_translit) {
+      const partsTr = m.b_translit.split(" - ");
+      if (partsTr.length >= 2) {
+        kitabFallback = partsTr[0].trim();
+        babFallback = partsTr[1].trim();
+      } else {
+        kitabFallback = m.b_translit.trim();
+      }
+    }
+    
+    if (kitabFallback) {
+      kitabFallback = kitabFallback.replace(/\s*\([^)]*\)/g, "").trim();
+    }
+    if (babFallback) {
+      babFallback = babFallback.replace(/\s*\([^)]*\)/g, "").trim();
+    }
+    
+    if (kitabFallback.toLowerCase() === "kitab aam" || kitabAr === "كتاب عام") {
+      kitabAr = "كتاب عام";
+      kitabFallback = "Kitab Aam";
+    }
+    
+    const bookName = getIndoBookName(m.n_translit, m.n_ar);
+    
     return `
-      <div class="mukhrij-item">
-        <div class="muk-icon">📚</div>
-        <div class="muk-info">
-          <div class="muk-name"><span class="translit-placeholder" data-arabic="${m.n_ar}" data-fallback="${m.n_translit}">${m.n_translit}</span></div>
-          <div class="muk-detail"><span class="translit-placeholder" data-arabic="${m.b_ar}" data-fallback="${m.b_translit}">${m.b_translit}</span> (${m.b}) &middot; Nomor Hadis: ${m.no}</div>
-        </div>
-        <a class="muk-link" href="${m.url}" target="_blank" style="font-size: 13px; color: var(--accent-gold); font-weight: 600; text-decoration: none;">Rujukan shamela.ws ↗</a>
+      <div class="mukhrij-item" style="padding: 12px 16px; margin-bottom: 8px; border-radius: 8px; background: rgba(255, 255, 255, 0.03); border: 1px solid rgba(255, 255, 255, 0.05); font-size: 14px; line-height: 1.5; color: var(--text-muted);">
+        <span style="color: var(--accent-gold); margin-right: 8px;">📚</span>
+        <span>
+          <strong>HR. ${bookName} No. ${m.no}</strong> 
+          (<span class="translit-placeholder" data-arabic="${kitabAr}" data-fallback="${kitabFallback}">${kitabFallback}</span>)
+          ${babAr ? `, <span class="translit-placeholder" data-arabic="${babAr}" data-fallback="${babFallback}">${babFallback}</span>` : ""}
+          ${rawiFallback ? `. Jalur periwayatan dari <span class="translit-placeholder" data-arabic="${rawiAr}" data-fallback="${rawiFallback}">${rawiFallback}</span>` : ""}
+        </span>
       </div>
     `;
   }).join('');
@@ -4290,7 +4366,11 @@ function copyTakhrijReport(id) {
   if (!h) return;
   
   const sanadChain = h.sanad.map(r => r.name_translit).reverse().join(' ➔ ');
-  const mukhrijList = h.mukhrij.map(m => `- ${m.n_translit} (${m.b_translit} / ${m.b}, No. ${m.no})`).join('\n');
+  const mukhrijList = h.mukhrij.map(m => {
+    const bookName = getIndoBookName(m.n_translit, m.n_ar);
+    const b_clean = m.b_translit ? m.b_translit.replace(/\s*\([^)]*\)/g, "").trim() : "";
+    return `- HR. ${bookName} No. ${m.no} (${b_clean})`;
+  }).join('\n');
   const ulamaVerdicts = h.ulama.map(u => `- ${u.n}: ${u.v}`).join('\n');
   
   // Fetch personal note to append to report
@@ -4510,8 +4590,10 @@ function renderPopularHadiths() {
   
   grid.innerHTML = populars.map((h, index) => {
     let title = "Hadis Pilihan";
-    if (h.mukhrij && h.mukhrij.length > 0 && h.mukhrij[0].b) {
-      title = "Tema: " + h.mukhrij[0].b;
+    if (h.mukhrij && h.mukhrij.length > 0) {
+      const m = h.mukhrij[0];
+      const b_clean = m.b_translit ? m.b_translit.replace(/\s*\([^)]*\)/g, "").trim() : "";
+      title = "Tema: " + (b_clean || "Hadis");
     } else if (h.sources && h.sources.length > 0) {
       title = h.sources[0];
     }
