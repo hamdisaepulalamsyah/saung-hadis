@@ -934,6 +934,11 @@
       padding: 1.25rem 1.75rem;
       box-shadow: var(--shadow-sm);
     }
+    .clickable-takhrij:hover {
+      background: rgba(184, 134, 11, 0.06) !important;
+      border-color: rgba(184, 134, 11, 0.35) !important;
+      transform: translateX(4px);
+    }
     .muk-icon {
       width: 42px; 
       height: 42px; 
@@ -2896,13 +2901,57 @@ const TRANSLIT_CACHE_KEY = 'saung_hadis_translit_cache_v3';
 function getIndoBookName(n_translit, n_ar) {
   const name = (n_translit || "").toLowerCase();
   const ar = n_ar || "";
-  if (name.includes("bukhari") || ar.includes("بخاري")) return "Al-Bukhari";
-  if (name.includes("muslim") || ar.includes("مسلم")) return "Muslim";
-  if (name.includes("tirmidhi") || name.includes("tirmidzi") || ar.includes("ترمذي")) return "At-Tirmidhi";
-  if (name.includes("dawud") || name.includes("daud") || ar.includes("داود")) return "Abu Dawud";
-  if (name.includes("nasai") || name.includes("nasa'i") || ar.includes("نسائي") || ar.includes("النسائي")) return "An-Nasa'i";
-  if (name.includes("majah") || ar.includes("majah")) return "Ibn Majah";
+  if (name.includes("bukhari") || ar.includes("بخاري")) return "Ṣaḥīḥ al-Bukhārī";
+  if (name.includes("muslim") || ar.includes("مسلم")) return "Ṣaḥīḥ Muslim";
+  if (name.includes("tirmidhi") || name.includes("tirmidzi") || ar.includes("ترمذي")) return "Sunan al-Tirmidhī";
+  if (name.includes("dawud") || name.includes("daud") || ar.includes("داود")) return "Sunan Abū Dāwud";
+  if (name.includes("nasai") || name.includes("nasa'i") || ar.includes("نسائي") || ar.includes("النسائي")) return "Sunan al-Kubrā li al-Nasā’ī";
+  if (name.includes("majah") || ar.includes("majah")) return "Sunan Ibn Mājah";
+  if (name.includes("darimi") || ar.includes("دارمي")) return "Sunan al-Dārimī";
+  if (name.includes("ahmad") || ar.includes("أحمد")) return "Musnad Aḥmad";
   return n_translit || "Lainnya";
+}
+
+function classifyMukhrijBook(n_translit) {
+  const name = (n_translit || "").toLowerCase();
+  if (name.includes("bukhari")) return "bukhari";
+  if (name.includes("muslim")) return "muslim";
+  if (name.includes("tirmidhi") || name.includes("tirmidzi")) return "tirmidhi";
+  if (name.includes("dawud") || name.includes("daud")) return "abi_dawud";
+  if (name.includes("nasai")) return "an_nasai";
+  if (name.includes("majah")) return "ibn_majah";
+  if (name.includes("darimi")) return "darimi";
+  if (name.includes("ahmad") || name.includes("musnad")) return "ahmad";
+  return null;
+}
+
+function findHadithByMukhrij(m) {
+  const bKey = classifyMukhrijBook(m.n_translit);
+  if (!bKey) return null;
+  const targetNo = m.no.toString().trim();
+  
+  return HADIS_DB.find(h => {
+    if (!h.sources || h.sources.length === 0) return false;
+    const src = h.sources[0].toLowerCase();
+    
+    let matchesBook = false;
+    if (bKey === 'bukhari' && src.includes('bukhari')) matchesBook = true;
+    else if (bKey === 'muslim' && src.includes('muslim')) matchesBook = true;
+    else if (bKey === 'tirmidhi' && (src.includes('tirmid') || src.includes('tirmidh'))) matchesBook = true;
+    else if (bKey === 'abi_dawud' && (src.includes('dawud') || src.includes('daud'))) matchesBook = true;
+    else if (bKey === 'an_nasai' && src.includes('nasai')) matchesBook = true;
+    else if (bKey === 'ibn_majah' && src.includes('majah')) matchesBook = true;
+    else if (bKey === 'darimi' && src.includes('darimi')) matchesBook = true;
+    else if (bKey === 'ahmad' && (src.includes('ahmad') || src.includes('musnad'))) matchesBook = true;
+    
+    if (matchesBook) {
+      const numMatch = src.match(/\d+/);
+      if (numMatch && numMatch[0] === targetNo) {
+        return true;
+      }
+    }
+    return false;
+  });
 }
 
 let TRANSLIT_CACHE = {};
@@ -3426,14 +3475,27 @@ function buildCard(h, q = "") {
     
     const bookName = getIndoBookName(m.n_translit, m.n_ar);
     
-    return `
-      <div class="mukhrij-item" style="padding: 10px 14px; margin-bottom: 6px; border-radius: 8px; background: rgba(255, 255, 255, 0.02); border: 1px solid rgba(255, 255, 255, 0.04); font-size: 13.5px; line-height: 1.5; color: var(--text-muted);">
-        <strong style="color: var(--accent-gold); margin-right: 8px;">${letter}.</strong>
-        <span>
-          <strong>${bookName}</strong>, bab <span class="translit-placeholder" data-arabic="${babAr || kitabAr}" data-fallback="${babFallback || kitabFallback}">${babFallback || kitabFallback}</span>, no. ${m.no}.
-        </span>
-      </div>
-    `;
+    const matchedHadith = findHadithByMukhrij(m);
+    
+    if (matchedHadith) {
+      return `
+        <div class="mukhrij-item clickable-takhrij" onclick="openHadithFromJelajah(${matchedHadith.id})" style="padding: 10px 14px; margin-bottom: 6px; border-radius: 8px; background: rgba(255, 255, 255, 0.03); border: 1px solid rgba(184, 134, 11, 0.15); font-size: 13.5px; line-height: 1.5; color: var(--text-muted); cursor: pointer; transition: all 0.2s ease;">
+          <strong style="color: var(--accent-gold); margin-right: 8px;">${letter}.</strong>
+          <span>
+            <strong>${bookName}</strong>, bab <span class="translit-placeholder" data-arabic="${babAr || kitabAr}" data-fallback="${babFallback || kitabFallback}">${babFallback || kitabFallback}</span>, no. ${m.no} <span style="font-size: 11px; color: var(--accent-gold); margin-left: 6px; font-weight: 600;">(Lihat Hadis ➔)</span>
+          </span>
+        </div>
+      `;
+    } else {
+      return `
+        <div class="mukhrij-item" style="padding: 10px 14px; margin-bottom: 6px; border-radius: 8px; background: rgba(255, 255, 255, 0.01); border: 1px solid rgba(255, 255, 255, 0.03); font-size: 13.5px; line-height: 1.5; color: var(--text-muted);">
+          <strong style="color: var(--apple-grey); margin-right: 8px;">${letter}.</strong>
+          <span>
+            <strong>${bookName}</strong>, bab <span class="translit-placeholder" data-arabic="${babAr || kitabAr}" data-fallback="${babFallback || kitabFallback}">${babFallback || kitabFallback}</span>, no. ${m.no}.
+          </span>
+        </div>
+      `;
+    }
   }).join('');
 
   // GENERATE INTERACTIVE SANAD TREE DIAGRAM (Node & Connector Loop)
