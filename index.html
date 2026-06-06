@@ -4836,22 +4836,133 @@ function groupHadithsByBook() {
   });
 }
 
+// ==========================================================================
+// INDEXEDDB DATABASE CACHING & PROGRESSIVE LOADING LOGIC
+// ==========================================================================
+const DB_NAME = 'saung_hadis_offline_db';
+const DB_VERSION = 1;
+const STORE_NAME = 'hadis_store';
+
+function openIndexedDB() {
+  return new Promise((resolve, reject) => {
+    const request = indexedDB.open(DB_NAME, DB_VERSION);
+    request.onupgradeneeded = (e) => {
+      const db = e.target.result;
+      if (!db.objectStoreNames.contains(STORE_NAME)) {
+        db.createObjectStore(STORE_NAME);
+      }
+    };
+    request.onsuccess = (e) => resolve(e.target.result);
+    request.onerror = (e) => reject(e.target.error);
+  });
+}
+
+function getDatabaseFromIndexedDB() {
+  return openIndexedDB().then(db => {
+    return new Promise((resolve, reject) => {
+      const transaction = db.transaction(STORE_NAME, 'readonly');
+      const store = transaction.objectStore(STORE_NAME);
+      const request = store.get('hadis_data');
+      request.onsuccess = (e) => resolve(e.target.result || null);
+      request.onerror = (e) => reject(e.target.error);
+    });
+  }).catch(err => {
+    console.warn("IndexedDB read failed:", err);
+    return null;
+  });
+}
+
+function saveDatabaseToIndexedDB(data) {
+  return openIndexedDB().then(db => {
+    return new Promise((resolve, reject) => {
+      const transaction = db.transaction(STORE_NAME, 'readwrite');
+      const store = transaction.objectStore(STORE_NAME);
+      const request = store.put(data, 'hadis_data');
+      request.onsuccess = () => resolve(true);
+      request.onerror = (e) => reject(e.target.error);
+    });
+  }).catch(err => {
+    console.warn("IndexedDB write failed:", err);
+  });
+}
+
 async function loadHadisDatabase() {
   const overlay = document.getElementById('db-loading-overlay');
-  const statusEl = document.getElementById('db-loading-status');
   
-  // Try loading via fetch hadis_db.json first (Ultra-fast, uses browser cache, supports compression)
+  // 1. Try to load from IndexedDB first (near-instantaneous, ~200ms)
   try {
-    if (statusEl) statusEl.textContent = "Mengunduh database hadis...";
+    setLoadProgress(10, "Memeriksa penyimpanan lokal...");
+    const cachedData = await getDatabaseFromIndexedDB();
+    if (cachedData && Array.isArray(cachedData) && cachedData.length > 0) {
+      setLoadProgress(80, "Memproses data dari penyimpanan...");
+      HADIS_DB = cachedData;
+      groupHadithsByBook();
+      isDatabaseLoaded = true;
+      console.log("Database berhasil dimuat dari IndexedDB (Akses Offline Instan). Jumlah:", HADIS_DB.length);
+      
+      updateHomeStats();
+      renderPopularHadiths();
+      shuffleDailyHadith();
+      if (activePage === 'jelajah') {
+        renderJelajah();
+      }
+      
+      setLoadProgress(100, "Siap!");
+      hideLoadingOverlay(overlay);
+      return;
+    }
+  } catch (err) {
+    console.warn("Gagal memuat dari IndexedDB, beralih ke fetch network...", err);
+  }
+  
+  // 2. If not found in IndexedDB, fetch from hadis_db.json with progress tracking
+  try {
+    setLoadProgress(15, "Menghubungkan ke server database...");
     const response = await fetch('hadis_db.json');
     if (response.ok) {
-      if (statusEl) statusEl.textContent = "Memproses data hadis...";
-      const data = await response.json();
+      // Use ReadableStream to monitor progress
+      const reader = response.body.getReader();
+      const contentLength = +response.headers.get('Content-Length');
+      let receivedLength = 0;
+      let chunks = [];
+      
+      while(true) {
+        const {done, value} = await reader.read();
+        if (done) break;
+        chunks.push(value);
+        receivedLength += value.length;
+        
+        const percent = contentLength ? Math.round((receivedLength / contentLength) * 100) : null;
+        if (percent !== null) {
+          setLoadProgress(Math.round(15 + percent * 0.7), `Mengunduh database hadis: ${percent}% (${(receivedLength/1024/1024).toFixed(1)} MB)...`);
+        } else {
+          setLoadProgress(50, `Mengunduh database hadis: ${(receivedLength/1024/1024).toFixed(1)} MB...`);
+        }
+      }
+      
+      setLoadProgress(88, "Membaca data terunduh...");
+      let chunksAll = new Uint8Array(receivedLength);
+      let position = 0;
+      for(let chunk of chunks) {
+        chunksAll.set(chunk, position);
+        position += chunk.length;
+      }
+      
+      setLoadProgress(92, "Mengurai data JSON...");
+      let resultText = new TextDecoder("utf-8").decode(chunksAll);
+      const data = JSON.parse(resultText);
+      
       if (Array.isArray(data) && data.length > 0) {
         HADIS_DB = data;
         groupHadithsByBook();
         isDatabaseLoaded = true;
-        console.log("Database dimuat sukses dari JSON. Jumlah:", HADIS_DB.length);
+        console.log("Database berhasil diunduh dan diparse. Jumlah:", HADIS_DB.length);
+        
+        // Save to IndexedDB asynchronously for next visits
+        setLoadProgress(96, "Menyimpan ke penyimpanan luring...");
+        saveDatabaseToIndexedDB(data).then(() => {
+          console.log("Database berhasil dicache ke IndexedDB untuk akses offline berikutnya.");
+        });
         
         updateHomeStats();
         renderPopularHadiths();
@@ -4860,15 +4971,16 @@ async function loadHadisDatabase() {
           renderJelajah();
         }
         
+        setLoadProgress(100, "Siap!");
         hideLoadingOverlay(overlay);
         return;
       }
     }
   } catch (error) {
-    console.warn("Gagal memuat JSON (CORS/Offline). Mencoba memuat file JS lokal...");
+    console.warn("Gagal fetch hadis_db.json. Mencoba memuat via hadis_db.js cadangan...", error);
   }
   
-  // Fallback to loading hadis_db.js dynamically
+  // 3. Fallback to loading hadis_db.js dynamically (if offline on first visit)
   if (typeof DYNAMIC_HADIS_DB !== 'undefined' && Array.isArray(DYNAMIC_HADIS_DB) && DYNAMIC_HADIS_DB.length > 0) {
     HADIS_DB = DYNAMIC_HADIS_DB;
     groupHadithsByBook();
@@ -4879,12 +4991,14 @@ async function loadHadisDatabase() {
     if (activePage === 'jelajah') {
       renderJelajah();
     }
+    
+    // Save to IndexedDB for next visits
+    saveDatabaseToIndexedDB(DYNAMIC_HADIS_DB);
     hideLoadingOverlay(overlay);
     return;
   }
   
-  // Load script tag dynamically
-  if (statusEl) statusEl.textContent = "Memuat database cadangan lokal (hadis_db.js)...";
+  setLoadProgress(90, "Memuat berkas cadangan lokal (hadis_db.js)...");
   const script = document.createElement('script');
   script.src = "hadis_db.js";
   script.onload = () => {
@@ -4894,21 +5008,35 @@ async function loadHadisDatabase() {
       isDatabaseLoaded = true;
       console.log("Database dimuat sukses dari JS dinamis. Jumlah:", HADIS_DB.length);
       
+      saveDatabaseToIndexedDB(DYNAMIC_HADIS_DB);
       updateHomeStats();
       renderPopularHadiths();
       shuffleDailyHadith();
       if (activePage === 'jelajah') {
         renderJelajah();
       }
+      setLoadProgress(100, "Siap!");
       hideLoadingOverlay(overlay);
     } else {
-      if (statusEl) statusEl.textContent = "Gagal memuat data. Hubungi admin.";
+      setLoadProgress(0, "Gagal memuat data. Hubungi admin.");
     }
   };
   script.onerror = () => {
-    if (statusEl) statusEl.textContent = "Gagal memuat file database. Pastikan file hadis_db.js ada.";
+    setLoadProgress(0, "Gagal memuat file database. Pastikan file hadis_db.js ada.");
   };
   document.head.appendChild(script);
+}
+
+function setLoadProgress(percent, statusText) {
+  const bar = document.getElementById('db-loading-bar');
+  const statusEl = document.getElementById('db-loading-status');
+  if (bar) {
+    bar.style.animation = 'none';
+    bar.style.width = percent + '%';
+  }
+  if (statusEl && statusText) {
+    statusEl.textContent = statusText;
+  }
 }
 
 function hideLoadingOverlay(overlay) {
