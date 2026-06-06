@@ -2374,44 +2374,66 @@
 </head>
 <body>
 
-<!-- Database Loading Screen Overlay (Apple Glassmorphism style) -->
-<div id="db-loading-overlay" style="position: fixed; inset: 0; background: rgba(255, 255, 255, 0.95); backdrop-filter: blur(25px); -webkit-backdrop-filter: blur(25px); z-index: 999999; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 20px; transition: opacity 0.4s ease;">
-  <div style="width: 56px; height: 56px; background: #1d1d1f; border-radius: 12px; display: flex; align-items: center; justify-content: center; color: #ffffff; box-shadow: 0 8px 30px rgba(0, 0, 0, 0.08); transition: all 0.3s ease;" id="db-loading-icon-box">
-    <svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+<!-- Database Loading Screen Overlay (Apple Glassmorphism style - Floating Corner Widget) -->
+<div id="db-loading-overlay" style="position: fixed; bottom: 80px; left: 24px; width: 320px; background: rgba(255, 255, 255, 0.85); backdrop-filter: blur(20px); -webkit-backdrop-filter: blur(20px); border: 1px solid rgba(0, 0, 0, 0.08); border-radius: 16px; box-shadow: 0 10px 40px rgba(0, 0, 0, 0.1); padding: 16px; z-index: 99999; display: flex; flex-direction: row; align-items: center; gap: 14px; transition: opacity 0.4s ease, transform 0.4s cubic-bezier(0.16, 1, 0.3, 1);">
+  <div id="db-loading-icon-box" style="width: 40px; height: 40px; background: #1d1d1f; border-radius: 10px; display: flex; align-items: center; justify-content: center; color: #ffffff; flex-shrink: 0; position: relative;">
+    <div class="db-spinner" style="position: absolute; width: 100%; height: 100%; border: 2.5px solid transparent; border-top-color: #ffffff; border-radius: 50%; animation: db-spin 1s linear infinite;"></div>
+    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" style="z-index: 1;">
       <path d="M3 10L12 3L21 10" />
       <path d="M6 10V20" />
       <path d="M18 10V20" />
       <path d="M4 20H20" />
     </svg>
   </div>
-  <h2 style="font-size: 20px; font-weight: 700; color: #1d1d1f; font-family: -apple-system, BlinkMacSystemFont, sans-serif; letter-spacing: -0.02em;" id="db-loading-title">Saung Hadis</h2>
-  <div style="width: 200px; height: 4px; background: rgba(0, 0, 0, 0.06); border-radius: 2px; overflow: hidden; position: relative;">
-    <div id="db-loading-bar" style="width: 30%; height: 100%; background: #1d1d1f; border-radius: 2px; position: absolute; left: 0; animation: loading-bar-anim 1.5s infinite ease-in-out;"></div>
+  <div style="display: flex; flex-direction: column; gap: 4px; flex-grow: 1; min-width: 0;">
+    <div style="display: flex; justify-content: space-between; align-items: center;">
+      <h4 id="db-loading-title" style="font-size: 13px; font-weight: 700; color: #1d1d1f; margin: 0; font-family: -apple-system, BlinkMacSystemFont, sans-serif;">Saung Hadis</h4>
+      <span id="db-loading-percent" style="font-size: 11px; font-weight: 600; color: #86868b; font-family: -apple-system, BlinkMacSystemFont, sans-serif;">0%</span>
+    </div>
+    <p id="db-loading-status" style="font-size: 11px; color: #86868b; font-weight: 500; font-family: -apple-system, BlinkMacSystemFont, sans-serif; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; margin: 0;">Menghubungkan sanad...</p>
+    <div style="width: 100%; height: 3px; background: rgba(0, 0, 0, 0.06); border-radius: 1.5px; overflow: hidden; margin-top: 4px; position: relative;">
+      <div id="db-loading-bar" style="width: 0%; height: 100%; background: #1d1d1f; border-radius: 1.5px; transition: width 0.2s ease;"></div>
+    </div>
   </div>
-  <p id="db-loading-status" style="font-size: 13px; color: #86868b; font-weight: 500; font-family: -apple-system, BlinkMacSystemFont, sans-serif;">Menghubungkan sanad & memuat database...</p>
 </div>
 <style>
-@keyframes loading-bar-anim {
-  0% { left: -30%; width: 30%; }
-  50% { left: 35%; width: 40%; }
-  100% { left: 100%; width: 30%; }
+@keyframes db-spin {
+  0% { transform: rotate(0deg); }
+  100% { transform: rotate(360deg); }
+}
+/* Responsive Loading Widget for Mobile */
+@media (max-width: 768px) {
+  #db-loading-overlay {
+    left: 16px !important;
+    right: 16px !important;
+    width: auto !important;
+    bottom: 80px !important;
+  }
 }
 /* Dark Mode loading adjustments */
 body.dark-theme #db-loading-overlay {
-  background: rgba(18, 18, 20, 0.95) !important;
+  background: rgba(28, 28, 30, 0.85) !important;
+  border-color: rgba(255, 255, 255, 0.08) !important;
+  box-shadow: 0 10px 40px rgba(0, 0, 0, 0.3) !important;
 }
 body.dark-theme #db-loading-icon-box {
   background: #f5f5f7 !important;
   color: #1d1d1f !important;
 }
+body.dark-theme #db-loading-icon-box .db-spinner {
+  border-top-color: #1d1d1f !important;
+}
 body.dark-theme #db-loading-title {
   color: #f5f5f7 !important;
 }
-body.dark-theme #db-loading-bar {
-  background: #f5f5f7 !important;
-}
 body.dark-theme #db-loading-status {
   color: #aeaeb2 !important;
+}
+body.dark-theme #db-loading-percent {
+  color: #aeaeb2 !important;
+}
+body.dark-theme #db-loading-bar {
+  background: #f5f5f7 !important;
 }
 </style>
 
@@ -2908,6 +2930,7 @@ const FALLBACK_HADIS_DB = [
 ];
 
 let isDatabaseLoaded = false;
+let pendingSearchQuery = null;
 let HADIS_DB = [...FALLBACK_HADIS_DB];
 
 if (typeof DYNAMIC_HADIS_DB !== 'undefined' && Array.isArray(DYNAMIC_HADIS_DB) && DYNAMIC_HADIS_DB.length > 0) {
@@ -3324,11 +3347,28 @@ function runSearch(q) {
   const loadingView = document.getElementById('loading-view');
   
   if (!q) {
+    pendingSearchQuery = null;
     container.innerHTML = `
       <div class="empty">
         <div class="empty-icon">🔍</div>
         <h3>Mulai Pencarian Takhrij</h3>
         <p>Ketik kata kunci potongan hadis atau nama sahabat dalam bahasa Arab maupun terjemahan Indonesia di kolom atas.</p>
+      </div>`;
+    return;
+  }
+
+  if (!isDatabaseLoaded) {
+    pendingSearchQuery = q;
+    // Hide regular shimmer and show custom loading inside container
+    loadingView.style.display = 'none';
+    container.style.display = 'block';
+    container.innerHTML = `
+      <div class="empty" style="padding: 40px 20px;">
+        <div style="width: 50px; height: 50px; border: 3px solid rgba(0,0,0,0.1); border-top-color: var(--accent-gold, #b8860b); border-radius: 50%; animation: db-spin 1s linear infinite; margin: 0 auto 20px;"></div>
+        <h3>Memuat Database Hadis...</h3>
+        <p style="max-width: 380px; margin: 8px auto 0; color: var(--apple-grey);">
+          Mohon tunggu sejenak. Database sedang diunduh/dimuat untuk pencarian luring yang super cepat. Pencarian Anda akan otomatis berjalan setelah siap.
+        </p>
       </div>`;
     return;
   }
@@ -4862,8 +4902,19 @@ function getDatabaseFromIndexedDB() {
     return new Promise((resolve, reject) => {
       const transaction = db.transaction(STORE_NAME, 'readonly');
       const store = transaction.objectStore(STORE_NAME);
-      const request = store.get('hadis_data');
-      request.onsuccess = (e) => resolve(e.target.result || null);
+      const request = store.get('hadis_data_string');
+      request.onsuccess = (e) => {
+        const val = e.target.result;
+        if (val && typeof val === 'string') {
+          try {
+            resolve(JSON.parse(val));
+          } catch (err) {
+            reject(err);
+          }
+        } else {
+          resolve(null);
+        }
+      };
       request.onerror = (e) => reject(e.target.error);
     });
   }).catch(err => {
@@ -4877,7 +4928,8 @@ function saveDatabaseToIndexedDB(data) {
     return new Promise((resolve, reject) => {
       const transaction = db.transaction(STORE_NAME, 'readwrite');
       const store = transaction.objectStore(STORE_NAME);
-      const request = store.put(data, 'hadis_data');
+      const strVal = typeof data === 'string' ? data : JSON.stringify(data);
+      const request = store.put(strVal, 'hadis_data_string');
       request.onsuccess = () => resolve(true);
       request.onerror = (e) => reject(e.target.error);
     });
@@ -4905,6 +4957,13 @@ async function loadHadisDatabase() {
       shuffleDailyHadith();
       if (activePage === 'jelajah') {
         renderJelajah();
+      }
+      
+      // Trigger any pending search query
+      if (pendingSearchQuery) {
+        const qToRun = pendingSearchQuery;
+        pendingSearchQuery = null;
+        runSearch(qToRun);
       }
       
       setLoadProgress(100, "Siap!");
@@ -4960,7 +5019,7 @@ async function loadHadisDatabase() {
         
         // Save to IndexedDB asynchronously for next visits
         setLoadProgress(96, "Menyimpan ke penyimpanan luring...");
-        saveDatabaseToIndexedDB(data).then(() => {
+        saveDatabaseToIndexedDB(resultText).then(() => {
           console.log("Database berhasil dicache ke IndexedDB untuk akses offline berikutnya.");
         });
         
@@ -4969,6 +5028,13 @@ async function loadHadisDatabase() {
         shuffleDailyHadith();
         if (activePage === 'jelajah') {
           renderJelajah();
+        }
+        
+        // Trigger any pending search query
+        if (pendingSearchQuery) {
+          const qToRun = pendingSearchQuery;
+          pendingSearchQuery = null;
+          runSearch(qToRun);
         }
         
         setLoadProgress(100, "Siap!");
@@ -4990,6 +5056,13 @@ async function loadHadisDatabase() {
     shuffleDailyHadith();
     if (activePage === 'jelajah') {
       renderJelajah();
+    }
+    
+    // Trigger any pending search query
+    if (pendingSearchQuery) {
+      const qToRun = pendingSearchQuery;
+      pendingSearchQuery = null;
+      runSearch(qToRun);
     }
     
     // Save to IndexedDB for next visits
@@ -5015,6 +5088,14 @@ async function loadHadisDatabase() {
       if (activePage === 'jelajah') {
         renderJelajah();
       }
+      
+      // Trigger any pending search query
+      if (pendingSearchQuery) {
+        const qToRun = pendingSearchQuery;
+        pendingSearchQuery = null;
+        runSearch(qToRun);
+      }
+      
       setLoadProgress(100, "Siap!");
       hideLoadingOverlay(overlay);
     } else {
@@ -5030,9 +5111,13 @@ async function loadHadisDatabase() {
 function setLoadProgress(percent, statusText) {
   const bar = document.getElementById('db-loading-bar');
   const statusEl = document.getElementById('db-loading-status');
+  const percentEl = document.getElementById('db-loading-percent');
   if (bar) {
     bar.style.animation = 'none';
     bar.style.width = percent + '%';
+  }
+  if (percentEl) {
+    percentEl.textContent = percent + '%';
   }
   if (statusEl && statusText) {
     statusEl.textContent = statusText;
@@ -5042,6 +5127,7 @@ function setLoadProgress(percent, statusText) {
 function hideLoadingOverlay(overlay) {
   if (overlay) {
     overlay.style.opacity = '0';
+    overlay.style.transform = 'translateY(20px)';
     setTimeout(() => {
       overlay.remove();
     }, 500);
