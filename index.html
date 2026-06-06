@@ -2954,6 +2954,12 @@ const FALLBACK_HADIS_DB = [
 let isDatabaseLoaded = false;
 let pendingSearchQuery = null;
 let HADIS_DB = [...FALLBACK_HADIS_DB];
+let currentTriviaIndex = -1;
+let triviaTimer = null;
+let activePage = 'beranda';
+let activeFilter = 'all';
+let currentSearchResults = [];
+let currentSearchPage = 1;
 
 if (typeof DYNAMIC_HADIS_DB !== 'undefined' && Array.isArray(DYNAMIC_HADIS_DB) && DYNAMIC_HADIS_DB.length > 0) {
   HADIS_DB = DYNAMIC_HADIS_DB;
@@ -5240,7 +5246,7 @@ function renderPopularHadiths() {
 // ==========================================================================
 // INPUT CONTROLLERS & KEYBOARD EVENTS
 // ==========================================================================
-document.addEventListener('DOMContentLoaded', () => {
+function initializeApp() {
   initTheme();
   ['q-home', 'q-search'].forEach(id => {
     const el = document.getElementById(id);
@@ -5272,7 +5278,13 @@ document.addEventListener('DOMContentLoaded', () => {
   
   // Load local hadis database
   loadHadisDatabase();
-});
+}
+
+if (document.readyState === 'loading') {
+  document.addEventListener('DOMContentLoaded', initializeApp);
+} else {
+  initializeApp();
+}
 
 </script>
 
