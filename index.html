@@ -7,7 +7,7 @@
   <meta name="description" content="Pencarian, takhrij, dan visualisasi silsilah sanad hadis dari sumber terpercaya: Dorar, HadeethEnc, dan Shamela.">
   
   <!-- Dynamic Database Script for CORS-free local loading -->
-  <script src="hadis_db.js" defer></script>
+  
   
   <!-- Google Fonts Preconnect and Resource Hints -->
   <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -2293,6 +2293,47 @@
 </head>
 <body>
 
+<!-- Database Loading Screen Overlay (Apple Glassmorphism style) -->
+<div id="db-loading-overlay" style="position: fixed; inset: 0; background: rgba(255, 255, 255, 0.95); backdrop-filter: blur(25px); -webkit-backdrop-filter: blur(25px); z-index: 999999; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 20px; transition: opacity 0.4s ease;">
+  <div style="width: 56px; height: 56px; background: #1d1d1f; border-radius: 12px; display: flex; align-items: center; justify-content: center; color: #ffffff; box-shadow: 0 8px 30px rgba(0, 0, 0, 0.08); transition: all 0.3s ease;" id="db-loading-icon-box">
+    <svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+      <path d="M3 10L12 3L21 10" />
+      <path d="M6 10V20" />
+      <path d="M18 10V20" />
+      <path d="M4 20H20" />
+    </svg>
+  </div>
+  <h2 style="font-size: 20px; font-weight: 700; color: #1d1d1f; font-family: -apple-system, BlinkMacSystemFont, sans-serif; letter-spacing: -0.02em;" id="db-loading-title">Saung Hadis</h2>
+  <div style="width: 200px; height: 4px; background: rgba(0, 0, 0, 0.06); border-radius: 2px; overflow: hidden; position: relative;">
+    <div id="db-loading-bar" style="width: 30%; height: 100%; background: #1d1d1f; border-radius: 2px; position: absolute; left: 0; animation: loading-bar-anim 1.5s infinite ease-in-out;"></div>
+  </div>
+  <p id="db-loading-status" style="font-size: 13px; color: #86868b; font-weight: 500; font-family: -apple-system, BlinkMacSystemFont, sans-serif;">Menghubungkan sanad & memuat database...</p>
+</div>
+<style>
+@keyframes loading-bar-anim {
+  0% { left: -30%; width: 30%; }
+  50% { left: 35%; width: 40%; }
+  100% { left: 100%; width: 30%; }
+}
+/* Dark Mode loading adjustments */
+body.dark-theme #db-loading-overlay {
+  background: rgba(18, 18, 20, 0.95) !important;
+}
+body.dark-theme #db-loading-icon-box {
+  background: #f5f5f7 !important;
+  color: #1d1d1f !important;
+}
+body.dark-theme #db-loading-title {
+  color: #f5f5f7 !important;
+}
+body.dark-theme #db-loading-bar {
+  background: #f5f5f7 !important;
+}
+body.dark-theme #db-loading-status {
+  color: #aeaeb2 !important;
+}
+</style>
+
 <header class="header">
   <a class="logo" href="#" onclick="showPage('beranda'); return false;">
     <div class="logo-mark">
@@ -4347,49 +4388,86 @@ function groupHadithsByBook() {
 }
 
 async function loadHadisDatabase() {
-  // Pre-process and group local script data immediately if available
-  if (typeof DYNAMIC_HADIS_DB !== 'undefined' && Array.isArray(DYNAMIC_HADIS_DB) && DYNAMIC_HADIS_DB.length > 0) {
-    HADIS_DB = DYNAMIC_HADIS_DB;
-  }
+  const overlay = document.getElementById('db-loading-overlay');
+  const statusEl = document.getElementById('db-loading-status');
   
-  groupHadithsByBook();
-  updateHomeStats();
-  renderPopularHadiths();
-  shuffleDailyHadith();
-  if (activePage === 'jelajah') {
-    renderJelajah();
-  }
-
-  // If already loaded from script, return immediately to bypass redundant network calls and comparison
-  if (typeof DYNAMIC_HADIS_DB !== 'undefined' && Array.isArray(DYNAMIC_HADIS_DB) && DYNAMIC_HADIS_DB.length > 0) {
-    isDatabaseLoaded = true;
-    console.log("Database hadis berhasil dimuat dan diproses dari hadis_db.js. Jumlah:", HADIS_DB.length);
-    return;
-  }
-
+  // Try loading via fetch hadis_db.json first (Ultra-fast, uses browser cache, supports compression)
   try {
+    if (statusEl) statusEl.textContent = "Mengunduh database hadis...";
     const response = await fetch('hadis_db.json');
     if (response.ok) {
+      if (statusEl) statusEl.textContent = "Memproses data hadis...";
       const data = await response.json();
       if (Array.isArray(data) && data.length > 0) {
-        if (HADIS_DB.length !== data.length) {
-          HADIS_DB = data;
-          groupHadithsByBook();
-          isDatabaseLoaded = true;
-          console.log("Database hadis berhasil diperbarui dari hadis_db.json. Jumlah:", HADIS_DB.length);
-          updateHomeStats();
-          renderPopularHadiths();
-          shuffleDailyHadith();
-          if (activePage === 'jelajah') {
-            renderJelajah();
-          }
+        HADIS_DB = data;
+        groupHadithsByBook();
+        isDatabaseLoaded = true;
+        console.log("Database dimuat sukses dari JSON. Jumlah:", HADIS_DB.length);
+        
+        updateHomeStats();
+        renderPopularHadiths();
+        shuffleDailyHadith();
+        if (activePage === 'jelajah') {
+          renderJelajah();
         }
+        
+        hideLoadingOverlay(overlay);
+        return;
       }
-    } else {
-      console.warn("Gagal memuat hadis_db.json (CORS atau file tidak ditemukan). Menggunakan data fallback.");
     }
   } catch (error) {
-    console.error("Error memuat database hadis:", error);
+    console.warn("Gagal memuat JSON (CORS/Offline). Mencoba memuat file JS lokal...");
+  }
+  
+  // Fallback to loading hadis_db.js dynamically
+  if (typeof DYNAMIC_HADIS_DB !== 'undefined' && Array.isArray(DYNAMIC_HADIS_DB) && DYNAMIC_HADIS_DB.length > 0) {
+    HADIS_DB = DYNAMIC_HADIS_DB;
+    groupHadithsByBook();
+    isDatabaseLoaded = true;
+    updateHomeStats();
+    renderPopularHadiths();
+    shuffleDailyHadith();
+    if (activePage === 'jelajah') {
+      renderJelajah();
+    }
+    hideLoadingOverlay(overlay);
+    return;
+  }
+  
+  // Load script tag dynamically
+  if (statusEl) statusEl.textContent = "Memuat database cadangan lokal (hadis_db.js)...";
+  const script = document.createElement('script');
+  script.src = "hadis_db.js";
+  script.onload = () => {
+    if (typeof DYNAMIC_HADIS_DB !== 'undefined' && Array.isArray(DYNAMIC_HADIS_DB) && DYNAMIC_HADIS_DB.length > 0) {
+      HADIS_DB = DYNAMIC_HADIS_DB;
+      groupHadithsByBook();
+      isDatabaseLoaded = true;
+      console.log("Database dimuat sukses dari JS dinamis. Jumlah:", HADIS_DB.length);
+      
+      updateHomeStats();
+      renderPopularHadiths();
+      shuffleDailyHadith();
+      if (activePage === 'jelajah') {
+        renderJelajah();
+      }
+      hideLoadingOverlay(overlay);
+    } else {
+      if (statusEl) statusEl.textContent = "Gagal memuat data. Hubungi admin.";
+    }
+  };
+  script.onerror = () => {
+    if (statusEl) statusEl.textContent = "Gagal memuat file database. Pastikan file hadis_db.js ada.";
+  };
+  document.head.appendChild(script);
+}
+
+function hideLoadingOverlay(overlay) {
+  if (overlay) {
+    overlay.style.opacity = '0';
+    setTimeout(() => {
+      overlay.remove();
+    }, 500);
   }
 }
 
