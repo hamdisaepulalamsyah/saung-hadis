@@ -250,6 +250,11 @@
       padding: 6px 16px; 
       margin-bottom: 1.5rem;
       letter-spacing: -0.01em;
+      animation: welcomePulse 3s infinite ease-in-out;
+    }
+    @keyframes welcomePulse {
+      0%, 100% { transform: scale(1); opacity: 0.95; }
+      50% { transform: scale(1.03); opacity: 1; box-shadow: 0 0 10px rgba(184, 134, 11, 0.2); }
     }
     .hero h1 { 
       font-size: 46px; 
@@ -2387,7 +2392,7 @@ body.dark-theme #db-loading-status {
 <!-- ===== PAGE: BERANDA ===== -->
 <div class="page active" id="pg-beranda">
   <div class="hero">
-    <div class="hero-badge">✦ Verifikasi & Silsilah Sanad Interaktif</div>
+    <div class="hero-badge">✨ Ahlan wa Sahlan — Selamat Datang di Saung Hadis</div>
     <h1>Saung Hadis</h1>
     <div class="hero-arabic">البحث والتحقق في الحديث النبوي الشريف</div>
     <p>Telusuri keaslian sabda Rasulullah ﷺ, periksa silsilah perawi secara visual, dan peroleh ketetapan hukum hadis yang presisi dari rujukan ulama kredibel.</p>
@@ -3365,7 +3370,7 @@ function buildCard(h, q = "") {
     `;
   }
 
-  // ULAMA VERDICTS (Filter out Al-Minasa Al-Hadithiyyah from classical list to show in dedicated section)
+  // ULAMA VERDICTS
   const classicalUlama = h.ulama.filter(u => !u.n.toLowerCase().includes('minasa'));
   const ulamaHtml = classicalUlama.map(u => `
     <div class="ulama-item">
@@ -3374,26 +3379,15 @@ function buildCard(h, q = "") {
     </div>
   `).join('');
   
-  // Extract Al-Minasa verdict if exists, otherwise fallback to h.status
+  // Extract Al-Minasa verdict
   const minasaVerdictObj = h.ulama.find(u => u.n.toLowerCase().includes('minasa'));
   const minasaVerdict = minasaVerdictObj ? minasaVerdictObj.v : getBadgeTranslitLabel(h.status);
   const minasaStatus = minasaVerdictObj ? minasaVerdictObj.s : h.status;
   
   // BOOK COMPILERS / MUKHRIJ (utilizing perfect direct transliterations)
-  let rawiAr = "";
-  let rawiFallback = "";
-  if (h.sanad && h.sanad.length > 1) {
-    rawiAr = h.sanad[1].name_ar;
-    rawiFallback = h.sanad[1].name_translit;
-  } else if (h.rawi_awal) {
-    rawiFallback = h.rawi_awal;
-  }
-  if (rawiFallback) {
-    rawiFallback = rawiFallback.replace(/\s*(رضي الله عنه|رضi الله عنها|رضي الله عنهم|رضي الله عنهما|رضي الله عنهن)\s*/gi, "").trim();
-  }
-
-  const mukHtml = h.mukhrij.map(m => {
-    let kitabAr = "";
+  const mukHtml = h.mukhrij.map((m, idx) => {
+    const letter = String.fromCharCode(97 + idx); // a, b, c, ...
+    
     let babAr = "";
     if (m.b_ar) {
       const partsAr = m.b_ar.split(" - ");
@@ -3567,9 +3561,8 @@ function buildCard(h, q = "") {
         </div>
 
         <div class="tab-panel tab-panel-mukhrij">
-          <div class="section-label" style="margin-bottom: 1rem; display: flex; flex-direction: column; gap: 4px;">
-            <span>Katalogisasi Mukhrij (shamela.ws)</span>
-            <span style="font-size: 12px; color: var(--apple-grey); font-weight: 500; text-transform: none;">Diselaraskan dengan data referensi Al-Maktaba Al-Shamela</span>
+          <div class="section-label" style="margin-bottom: 1rem;">
+            <span>Takhrij Lintas Kitab</span>
           </div>
           <div class="mukhrij-list">${mukHtml}</div>
         </div>
@@ -4366,10 +4359,24 @@ function copyTakhrijReport(id) {
   if (!h) return;
   
   const sanadChain = h.sanad.map(r => r.name_translit).reverse().join(' ➔ ');
-  const mukhrijList = h.mukhrij.map(m => {
+  const mukhrijList = h.mukhrij.map((m, idx) => {
+    const letter = String.fromCharCode(97 + idx);
     const bookName = getIndoBookName(m.n_translit, m.n_ar);
-    const b_clean = m.b_translit ? m.b_translit.replace(/\s*\([^)]*\)/g, "").trim() : "";
-    return `- HR. ${bookName} No. ${m.no} (${b_clean})`;
+    
+    let babFallback = "";
+    if (m.b_translit) {
+      const partsTr = m.b_translit.split(" - ");
+      if (partsTr.length >= 2) {
+        babFallback = partsTr[1].trim();
+      } else {
+        babFallback = m.b_translit.trim();
+      }
+    }
+    if (babFallback) {
+      babFallback = babFallback.replace(/\s*\([^)]*\)/g, "").trim();
+    }
+    
+    return `${letter}. ${bookName}, bab ${babFallback || "Kitab Aam"}, no. ${m.no}`;
   }).join('\n');
   const ulamaVerdicts = h.ulama.map(u => `- ${u.n}: ${u.v}`).join('\n');
   
