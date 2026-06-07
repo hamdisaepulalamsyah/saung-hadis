@@ -5725,7 +5725,7 @@ function renderPopularHadiths() {
     const escapedSearchVal = escapeJsString(searchVal);
     
     return `
-      <div class="quick-card" onclick="quickSearch('${escapedSearchVal}')">
+      <div class="quick-card" onclick="openHadithFromJelajah('${h.id}')">
         <div class="qc-icon">${icon}</div>
         <div class="qc-title">${title}</div>
         <div class="qc-desc" style="font-size: 11px; color: var(--apple-grey); margin-top: 4px; line-height: 1.45; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden;">${transSnippet}</div>
