@@ -2602,7 +2602,7 @@ body.dark-theme .result-card:hover, body.dark-theme .quick-card:hover, body.dark
 <!-- ===== PAGE: BERANDA ===== -->
 <div class="page active" id="pg-beranda">
   <div class="hero">
-    <div class="hero-badge">✨ Ahlan wa Sahlan — Selamat Datang di Saung Hadis</div>
+    <div class="hero-badge">Ahlan wa Sahlan — Selamat datang di ruang teduh penelaahan hadis yang jernih, tepercaya, dan mendalam.</div>
     <h1>Saung Hadis</h1>
     <div class="hero-arabic">البحث والتحقق في الحديث النبوي الشريف</div>
     <p>Telusuri keaslian sabda Rasulullah ﷺ, periksa silsilah perawi secara visual, dan peroleh ketetapan hukum hadis yang presisi dari rujukan ulama kredibel.</p>
@@ -2697,31 +2697,184 @@ body.dark-theme .result-card:hover, body.dark-theme .quick-card:hover, body.dark
       </div>
     </div>
 
-    <div class="section-label" style="margin-top:2.5rem">📚 Glosarium & Panduan Sanad</div>
-    <div class="about-section" style="padding: 1.5rem 1.75rem; border-radius: var(--radius-lg); background: var(--apple-white); border: 1px solid var(--apple-border);">
-      <p style="font-size: 13.5px; color: var(--apple-grey); margin-bottom: 1.25rem; line-height: 1.5; margin-top: 0;">Glosarium singkat untuk membantu Anda memahami derajat kekuatan hadis dan kredibilitas perawi yang ditampilkan dalam pohon sanad:</p>
-      <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 16px;">
-        <div style="background: rgba(46, 204, 113, 0.05); padding: 12px 16px; border-radius: 8px; border: 1px solid rgba(46, 204, 113, 0.15);">
-          <div style="display: flex; align-items: center; justify-content: space-between; margin-bottom: 6px;">
-            <span style="font-size: 12px; font-weight: 700; color: #2ecc71; text-transform: uppercase;">Sahih / Tsiqah</span>
-            <span style="font-size: 16px;">🟢</span>
-          </div>
-          <p style="font-size: 12.5px; line-height: 1.4; color: var(--apple-dark); margin: 0;"><strong>Derajat tertinggi.</strong> Sanadnya bersambung tanpa terputus dan diriwayatkan oleh perawi yang tepercaya hafalan serta keadilannya.</p>
+    <div class="section-label" style="margin-top:2.5rem">Simulator Tipe Sanad & Musthalah Hadis</div>
+    <style>
+      .sim-grid {
+        display: grid; 
+        grid-template-columns: 1.2fr 1fr; 
+        gap: 24px; 
+        align-items: start;
+      }
+      .musthalah-btn {
+        text-align: left; 
+        padding: 12px 14px; 
+        border-radius: 8px; 
+        border: 1px solid var(--apple-border); 
+        background: var(--apple-white); 
+        color: var(--apple-dark); 
+        font-size: 13.5px; 
+        font-weight: 600; 
+        cursor: pointer; 
+        transition: all 0.2s ease;
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+      }
+      .musthalah-btn:hover {
+        border-color: var(--accent-gold);
+        background: rgba(184, 134, 11, 0.02);
+      }
+      .musthalah-btn.active {
+        border-color: var(--accent-gold);
+        background: rgba(184, 134, 11, 0.06);
+        color: var(--accent-gold);
+      }
+      .sim-visualizer {
+        background: rgba(0,0,0,0.01); 
+        border: 1px solid var(--apple-border); 
+        border-radius: var(--radius-md); 
+        padding: 1.5rem; 
+        display: flex; 
+        flex-direction: column; 
+        align-items: center; 
+        justify-content: center; 
+        min-height: 380px; 
+        position: relative; 
+        overflow: hidden;
+      }
+      .sim-node {
+        border-radius: 8px; 
+        padding: 8px 14px; 
+        font-size: 12px; 
+        text-align: center; 
+        width: 170px; 
+        font-weight: 600; 
+        transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+        box-shadow: 0 2px 4px rgba(0,0,0,0.02);
+        z-index: 2;
+      }
+      .sim-node-connected {
+        background: var(--apple-white);
+        border: 2px solid #2ecc71; 
+        color: var(--apple-dark);
+      }
+      .sim-node-disconnected {
+        background: rgba(231, 76, 60, 0.03); 
+        border: 2px dashed #e74c3c; 
+        color: var(--apple-grey);
+        opacity: 0.6;
+      }
+      .sim-conn {
+        height: 28px; 
+        width: 2px; 
+        transition: all 0.3s ease;
+        z-index: 1;
+      }
+      .sim-conn-connected {
+        background: #2ecc71;
+        box-shadow: 0 0 4px rgba(46, 204, 113, 0.2);
+      }
+      .sim-conn-disconnected {
+        background: transparent;
+        border-left: 2px dashed #e74c3c;
+      }
+      @media (max-width: 768px) {
+        .sim-grid {
+          grid-template-columns: 1fr;
+          gap: 16px;
+        }
+        .sim-visualizer {
+          min-height: 340px;
+          padding: 1rem;
+        }
+      }
+    </style>
+    <div class="about-section sim-grid" style="padding: 1.5rem; border-radius: var(--radius-lg); background: var(--apple-white); border: 1px solid var(--apple-border);">
+      
+      <!-- Panel Kiri: Kontrol & Definisi -->
+      <div style="display: flex; flex-direction: column; gap: 14px;">
+        <p style="font-size: 13.5px; color: var(--apple-grey); margin-top: 0; margin-bottom: 0.25rem; line-height: 1.5;">
+          Glosarium interaktif keilmuan sanad. Ketuk salah satu istilah musthalah hadis di bawah untuk melihat visualisasi keterhubungan perawi dan status hukumnya:
+        </p>
+        <div style="display: flex; flex-direction: column; gap: 8px;">
+          <button class="musthalah-btn active" onclick="selectMusthalahTerm('muttasil', this)">
+            <span>Muttasil (مُتَّصِل) — Bersambung</span>
+            <span style="font-size: 11px; opacity: 0.7; font-weight: 500;">Simulasikan ➔</span>
+          </button>
+          <button class="musthalah-btn" onclick="selectMusthalahTerm('mursal', this)">
+            <span>Mursal (مُرْسَل) — Putus Sahabat</span>
+            <span style="font-size: 11px; opacity: 0.7; font-weight: 500;">Simulasikan ➔</span>
+          </button>
+          <button class="musthalah-btn" onclick="selectMusthalahTerm('muallaq', this)">
+            <span>Mu'allaq (مُعَلَّق) — Putus Awal</span>
+            <span style="font-size: 11px; opacity: 0.7; font-weight: 500;">Simulasikan ➔</span>
+          </button>
+          <button class="musthalah-btn" onclick="selectMusthalahTerm('munqati', this)">
+            <span>Munqati' (مُنْقَطِع) — Putus Tengah</span>
+            <span style="font-size: 11px; opacity: 0.7; font-weight: 500;">Simulasikan ➔</span>
+          </button>
+          <button class="musthalah-btn" onclick="selectMusthalahTerm('mudhal', this)">
+            <span>Mu'dhal (مُعْضَل) — Putus Beruntun</span>
+            <span style="font-size: 11px; opacity: 0.7; font-weight: 500;">Simulasikan ➔</span>
+          </button>
         </div>
-        <div style="background: rgba(241, 196, 15, 0.05); padding: 12px 16px; border-radius: 8px; border: 1px solid rgba(241, 196, 15, 0.15);">
-          <div style="display: flex; align-items: center; justify-content: space-between; margin-bottom: 6px;">
-            <span style="font-size: 12px; font-weight: 700; color: #f1c40f; text-transform: uppercase;">Hasan / Shaduq</span>
-            <span style="font-size: 16px;">🟡</span>
+        
+        <div id="musthalah-info-panel" style="padding: 14px 16px; border-radius: 8px; background: rgba(0, 0, 0, 0.02); border: 1px solid var(--apple-border); transition: all 0.25s ease;">
+          <div style="display: flex; align-items: center; justify-content: space-between; margin-bottom: 8px;">
+            <strong id="musthalah-title" style="font-size: 14.5px; color: var(--apple-dark);">Muttasil (مُتَّصِل)</strong>
+            <span id="musthalah-status-badge" class="badge b-sahih" style="margin: 0; font-size: 11px; padding: 3px 10px;">Sahih / Hasan</span>
           </div>
-          <p style="font-size: 12.5px; line-height: 1.4; color: var(--apple-dark); margin: 0;"><strong>Kualitas baik.</strong> Sanad bersambung oleh perawi adil, namun tingkat hafalan sedikit di bawah perawi sahih. Hadis tetap dapat dijadikan hujah.</p>
+          <p id="musthalah-desc" style="font-size: 13px; line-height: 1.5; color: var(--text-muted); margin: 0;">
+            Rantai transmisi yang bersambung tanpa terputus sama sekali dari awal hingga akhir. Setiap perawi mendengar/menerima langsung dari guru sebelum dirinya. Ini adalah salah satu syarat utama hadis dinilai shahih/hasan.
+          </p>
         </div>
-        <div style="background: rgba(231, 76, 60, 0.05); padding: 12px 16px; border-radius: 8px; border: 1px solid rgba(231, 76, 60, 0.15);">
-          <div style="display: flex; align-items: center; justify-content: space-between; margin-bottom: 6px;">
-            <span style="font-size: 12px; font-weight: 700; color: #e74c3c; text-transform: uppercase;">Dha'if / Majhul</span>
-            <span style="font-size: 16px;">🔴</span>
-          </div>
-          <p style="font-size: 12.5px; line-height: 1.4; color: var(--apple-dark); margin: 0;"><strong>Lemah / Kurang Kuat.</strong> Kehilangan satu atau lebih syarat hadis sahih/hasan. Misalnya perawi tidak dikenal (*majhul*) atau sanad terputus.</p>
+      </div>
+      
+      <!-- Panel Kanan: Visualisasi Pohon Sanad Interaktif -->
+      <div class="sim-visualizer">
+        
+        <!-- Node 1: Rasulullah -->
+        <div class="sim-node sim-node-connected" id="sim-node-rasul">
+          <span>الرسول محمد ﷺ</span>
+          <div style="font-size: 9px; font-weight: normal; opacity: 0.7; margin-top: 2px;">Sumber Wahyu</div>
         </div>
+        
+        <!-- Conn 1 -->
+        <div class="sim-conn sim-conn-connected" id="sim-conn-1"></div>
+        
+        <!-- Node 2: Sahabat -->
+        <div class="sim-node sim-node-connected" id="sim-node-sahabat">
+          <span id="sim-lbl-sahabat">Sahabat Nabi (الصحابي)</span>
+          <div id="sim-sub-sahabat" style="font-size: 9px; font-weight: normal; opacity: 0.7; margin-top: 2px;">Mendengar langsung</div>
+        </div>
+        
+        <!-- Conn 2 -->
+        <div class="sim-conn sim-conn-connected" id="sim-conn-2"></div>
+        
+        <!-- Node 3: Tabi'in -->
+        <div class="sim-node sim-node-connected" id="sim-node-tabiin">
+          <span id="sim-lbl-tabiin">Tabi'in (التابعي)</span>
+          <div id="sim-sub-tabiin" style="font-size: 9px; font-weight: normal; opacity: 0.7; margin-top: 2px;">Mendengar dari Sahabat</div>
+        </div>
+        
+        <!-- Conn 3 -->
+        <div class="sim-conn sim-conn-connected" id="sim-conn-3"></div>
+        
+        <!-- Node 4: Tabi'ut Tabi'in -->
+        <div class="sim-node sim-node-connected" id="sim-node-tabiut">
+          <span id="sim-lbl-tabiut">Tabi'ut Tabi'in</span>
+          <div id="sim-sub-tabiut" style="font-size: 9px; font-weight: normal; opacity: 0.7; margin-top: 2px;">Mendengar dari Tabi'in</div>
+        </div>
+        
+        <!-- Conn 4 -->
+        <div class="sim-conn sim-conn-connected" id="sim-conn-4"></div>
+        
+        <!-- Node 5: Imam (Mushannif) -->
+        <div class="sim-node sim-node-connected" id="sim-node-imam">
+          <span>Imam / Mushannif</span>
+          <div style="font-size: 9px; font-weight: normal; opacity: 0.7; margin-top: 2px;">Penulis Kitab Hadis</div>
+        </div>
+        
       </div>
     </div>
   </div>
@@ -3124,6 +3277,163 @@ let currentBookFilteredList = [];
 let currentDailyHadithId = null;
 let selectedBookName = null;
 let bookSearchQuery = "";
+
+// ==========================================================================
+// NAVIGATION HISTORY STACK & BACK BUTTON HELPERS
+// ==========================================================================
+let resultsNavigationStack = [];
+
+function pushToNavigationStack(state) {
+  if (resultsNavigationStack.length > 0) {
+    const last = resultsNavigationStack[resultsNavigationStack.length - 1];
+    if (last.type === state.type) {
+      if (state.type === 'list' && last.query === state.query) return;
+      if (state.type === 'detail' && last.id === state.id) return;
+      if (state.type === 'dynamic' && last.bookKey === state.bookKey && last.number === state.number) return;
+      if (state.type === 'dorar' && last.bookName === state.bookName && last.number === state.number) return;
+    }
+  }
+  resultsNavigationStack.push(state);
+}
+
+function popNavigationStack() {
+  if (resultsNavigationStack.length <= 1) {
+    resultsNavigationStack = [];
+    if (selectedBookName !== null) {
+      showPage('jelajah', true);
+    } else {
+      showPage('beranda');
+    }
+    return;
+  }
+  resultsNavigationStack.pop(); // remove current state
+  const prev = resultsNavigationStack[resultsNavigationStack.length - 1];
+  restoreState(prev);
+}
+
+function restoreState(state) {
+  if (state.type === 'list') {
+    currentSearchResults = state.results;
+    currentSearchQuery = state.query;
+    currentSearchPage = state.page;
+    showPage('cari', true);
+    const container = document.getElementById('results-container');
+    renderResults(container);
+  } else if (state.type === 'detail') {
+    openHadithFromJelajah(state.id, true);
+  } else if (state.type === 'dynamic') {
+    openHadithDynamic(state.bookKey, state.number, state.bookName, true);
+  } else if (state.type === 'dorar') {
+    openHadithFromDorar(state.bookName, state.number, true);
+  }
+}
+
+function loadExtraHadithInfo(h) {
+  if (!h || !h.arabic) return;
+  
+  const syarahEl = document.getElementById('syarah-content-' + h.id);
+  const dorarEl = document.getElementById('dorar-evals-' + h.id);
+  
+  // If either of them is not showing the loading spinner text, it means we already loaded it!
+  const hasLoadedSyarah = syarahEl && !syarahEl.innerHTML.includes('db-loading-spinner') && !syarahEl.innerHTML.includes('Menghubungkan');
+  const hasLoadedDorar = dorarEl && !dorarEl.innerHTML.includes('db-loading-spinner') && !dorarEl.innerHTML.includes('Menghubungkan');
+  
+  if (hasLoadedSyarah && hasLoadedDorar) {
+    return; // Already loaded!
+  }
+  
+  // Extract first 6-8 words of Arabic text for precise matching
+  const cleanAr = normalizeArabic(h.arabic);
+  const words = cleanAr.split(/\s+/).filter(w => w.length > 2);
+  const query = words.slice(0, 8).join(' ');
+  
+  if (!query) {
+    if (syarahEl) syarahEl.innerHTML = '<span style="color:var(--apple-grey)">Tidak dapat mengidentifikasi teks hadis untuk mencari syarah.</span>';
+    if (dorarEl) dorarEl.innerHTML = '<span style="color:var(--apple-grey)">Tidak dapat mengidentifikasi teks hadis untuk memuat kritik perawi.</span>';
+    return;
+  }
+  
+  // 1. Fetch HadeethEnc Syarah
+  if (syarahEl && !hasLoadedSyarah) {
+    fetch('/api/hadeethenc?query=' + encodeURIComponent(query))
+      .then(res => {
+        if (!res.ok) throw new Error("Gagal mengambil data syarah");
+        return res.json();
+      })
+      .then(data => {
+        if (!data || !data.explanation) {
+          syarahEl.innerHTML = '<span style="color:var(--apple-grey)">Penjelasan syarah untuk riwayat ini belum tersedia di HadeethEnc secara daring.</span>';
+          return;
+        }
+        
+        // Render detailed syarah beautifully
+        syarahEl.innerHTML = `
+          <div style="font-weight: 700; color: var(--accent-gold); margin-bottom: 8px;">Penjelasan (Syarah):</div>
+          <p style="margin: 0 0 12px 0; font-size: 13.5px; line-height: 1.55; color: var(--apple-dark);">${data.explanation}</p>
+          <div style="font-size: 11px; color: var(--apple-grey); display: flex; flex-wrap: wrap; gap: 10px; padding-top: 8px; border-top: 1px dashed var(--apple-border);">
+            <span><strong>Derajat (HadeethEnc):</strong> ${data.grade || '-'}</span>
+            <span><strong>Perawi:</strong> ${data.attribution || '-'}</span>
+            <span><strong>Referensi:</strong> ${data.reference || '-'}</span>
+          </div>
+        `;
+      })
+      .catch(err => {
+        console.warn("HadeethEnc fetch failed:", err);
+        syarahEl.innerHTML = '<span style="color:var(--apple-grey)">Gagal memuat syarah secara daring. Silakan periksa koneksi internet Anda.</span>';
+      });
+  }
+  
+  // 2. Fetch Dorar.net evaluations
+  if (dorarEl && !hasLoadedDorar) {
+    fetch('/api/dorar?value=' + encodeURIComponent(query))
+      .then(res => {
+        if (!res.ok) throw new Error("Gagal mengambil kritik perawi");
+        return res.json();
+      })
+      .then(json => {
+        const list = json.data || [];
+        if (list.length === 0) {
+          dorarEl.innerHTML = '<span style="color:var(--apple-grey)">Tidak ditemukan kritik/evaluasi ulama tambahan untuk matan ini di Dorar.net.</span>';
+          return;
+        }
+        
+        // Render a clean, premium table of evaluations
+        const rows = list.map(item => `
+          <tr style="border-bottom: 1px solid var(--apple-border);">
+            <td style="padding: 8px 4px; color: var(--apple-dark); font-weight: 500;">${item.mohdith}</td>
+            <td style="padding: 8px 4px; color: var(--text-muted); font-size: 12px; font-style: italic;">${item.book} (${item.numberOrPage})</td>
+            <td style="padding: 8px 4px; text-align: right;">
+              <span class="badge ${item.grade.includes('صحيح') || item.grade.includes('حسن') || item.grade.includes('جيد') ? 'b-sahih' : 'b-dhaif'}" style="font-size:11px; padding: 2px 8px; margin: 0;">
+                ${item.grade}
+              </span>
+            </td>
+          </tr>
+        `).join('');
+        
+        dorarEl.innerHTML = `
+          <div style="overflow-x: auto;">
+            <table style="width: 100%; border-collapse: collapse; font-size: 12.5px; text-align: left;">
+              <thead>
+                <tr style="border-bottom: 2px solid var(--apple-border); font-weight: 700; color: var(--apple-dark);">
+                  <th style="padding: 6px 4px;">Muhaddith</th>
+                  <th style="padding: 6px 4px;">Sumber Rujukan</th>
+                  <th style="padding: 6px 4px; text-align: right;">Hasil Penilaian</th>
+                </tr>
+              </thead>
+              <tbody>
+                ${rows}
+              </tbody>
+            </table>
+          </div>
+        `;
+      })
+      .catch(err => {
+        console.warn("Dorar.net evaluations fetch failed:", err);
+        dorarEl.innerHTML = '<span style="color:var(--apple-grey)">Gagal memuat data evaluasi kritis secara daring. Silakan periksa koneksi internet Anda.</span>';
+      });
+  }
+}
+
 
 const GADING_BOOK_MAP = {
   bukhari: 'bukhari',
@@ -3749,6 +4059,13 @@ function runSearch(q) {
       
       currentSearchPage = 1;
       currentSearchQuery = q;
+      resultsNavigationStack = [];
+      pushToNavigationStack({
+        type: 'list',
+        query: q,
+        results: currentSearchResults,
+        page: 1
+      });
       renderResults(container);
     } catch (err) {
       console.error("Kesalahan pencarian:", err);
@@ -3766,11 +4083,26 @@ function runSearch(q) {
   }, 250);
 }
 
-function openHadithFromDorar(bookName, number) {
+function openHadithFromDorar(bookName, number, skipPush = false) {
+  if (!skipPush) {
+    pushToNavigationStack({ type: 'dorar', bookName: bookName, number: number });
+  }
   showPage('cari');
   const container = document.getElementById('results-container');
   
-  container.innerHTML = `
+  let backBtnHtml = "";
+  if (resultsNavigationStack.length > 1) {
+    backBtnHtml = `
+      <div style="margin-bottom: 1.5rem; display: flex;">
+        <button class="back-btn" onclick="popNavigationStack()">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" style="margin-right:2px"><line x1="19" y1="12" x2="5" y2="12"></line><polyline points="12 19 5 12 12 5"></polyline></svg>
+          Kembali
+        </button>
+      </div>
+    `;
+  }
+
+  container.innerHTML = backBtnHtml + `
     <div class="api-notice">✦ Saung Hadis — Mengambil data dari Dorar.net (Online)...</div>
     <div style="display:flex; flex-direction:column; align-items:center; justify-content:center; padding: 6rem 2rem; gap: 1.5rem;">
       <div class="spinner" style="width: 36px; height: 36px; border: 3px solid rgba(184, 134, 11, 0.15); border-top-color: var(--accent-gold); border-radius: 50%; animation: db-loading-spin 1s infinite linear;"></div>
@@ -3841,7 +4173,10 @@ function openHadithFromDorar(bookName, number) {
       DYNAMIC_HADITH_CACHE[dynamicHadith.id] = dynamicHadith;
       saveDynamicHadithToStorage(dynamicHadith);
       
-      openHadithFromJelajah(dynamicHadith.id);
+      if (resultsNavigationStack.length > 0 && resultsNavigationStack[resultsNavigationStack.length - 1].type === 'dorar') {
+        resultsNavigationStack[resultsNavigationStack.length - 1] = { type: 'detail', id: dynamicHadith.id };
+      }
+      openHadithFromJelajah(dynamicHadith.id, true);
     })
     .catch(err => {
       console.error(err);
@@ -3851,7 +4186,7 @@ function openHadithFromDorar(bookName, number) {
           <div class="empty-icon">⚠️</div>
           <h3>Gagal Memuat Hadis Online</h3>
           <p>${err.message}<br>Pastikan koneksi internet aktif.</p>
-          <button class="back-btn" style="margin-top:1.5rem;" onclick="showPage('cari')">Kembali</button>
+          <button class="back-btn" style="margin-top:1.5rem;" onclick="popNavigationStack()">Kembali</button>
         </div>
       `;
     });
@@ -3897,6 +4232,9 @@ function renderResults(container) {
 function loadMoreResults() {
   currentSearchPage++;
   const container = document.getElementById('results-container');
+  if (resultsNavigationStack.length > 0 && resultsNavigationStack[resultsNavigationStack.length - 1].type === 'list') {
+    resultsNavigationStack[resultsNavigationStack.length - 1].page = currentSearchPage;
+  }
   renderResults(container);
 }
 
@@ -4191,6 +4529,24 @@ function buildCardDetailContent(h, q = "") {
       </div>
       <div class="hukum-desc" style="margin-top: 1rem;">${h.hukum_detail}</div>
       
+      <!-- Penjelasan Mendalam (Syarah Hadis) dari HadeethEnc -->
+      <div class="section-label" style="margin-top: 2rem;">Penjelasan Mendalam & Syarah Hadis</div>
+      <div id="syarah-content-${h.id}" style="padding: 1rem 1.25rem; border-radius: 8px; background: rgba(0, 0, 0, 0.02); border: 1px solid var(--apple-border); font-size: 13.5px; line-height: 1.55; color: var(--apple-dark);">
+        <div style="display: flex; align-items: center; gap: 8px; justify-content: center; color: var(--apple-grey); font-size: 12px;">
+          <div class="db-loading-spinner" style="border: 2px solid rgba(184,134,11,0.1); border-top: 2px solid var(--accent-gold); width: 14px; height: 14px; border-radius: 50%; animation: db-spin 0.8s linear infinite;"></div>
+          <span>Menghubungkan ke HadeethEnc.com...</span>
+        </div>
+      </div>
+
+      <!-- Penilaian Lintas Kritikus Hadis dari Dorar.net -->
+      <div class="section-label" style="margin-top: 2rem;">Penilaian Lintas Kritikus Hadis (Dorar.net)</div>
+      <div id="dorar-evals-${h.id}" style="padding: 1rem 1.25rem; border-radius: 8px; background: rgba(0, 0, 0, 0.02); border: 1px solid var(--apple-border); font-size: 13px; line-height: 1.5; color: var(--apple-dark);">
+        <div style="display: flex; align-items: center; gap: 8px; justify-content: center; color: var(--apple-grey); font-size: 12px;">
+          <div class="db-loading-spinner" style="border: 2px solid rgba(184,134,11,0.1); border-top: 2px solid var(--accent-gold); width: 14px; height: 14px; border-radius: 50%; animation: db-spin 0.8s linear infinite;"></div>
+          <span>Menghubungkan ke Dorar.net...</span>
+        </div>
+      </div>
+      
       ${ulamaHtml ? `
         <div class="section-label" style="margin-top: 2rem;">Penilaian Kritikus Ulama Klasik</div>
         <div class="ulama-list">${ulamaHtml}</div>
@@ -4251,6 +4607,7 @@ async function toggleCard(headerEl) {
           det.setAttribute('data-loaded', 'true');
           // Resolve transliterations inside the newly rendered tabs
           resolveTransliterationPlaceholders();
+          loadExtraHadithInfo(h);
         } catch (err) {
           det.innerHTML = `
             <div class="api-notice" style="margin: 1.5rem auto; text-align: center; color: #dc3545;">
@@ -4259,6 +4616,12 @@ async function toggleCard(headerEl) {
           `;
           det.setAttribute('data-loaded', 'false');
         }
+      }
+    } else {
+      const id = card.getAttribute('data-id');
+      const h = findHadith(id);
+      if (h) {
+        loadExtraHadithInfo(h);
       }
     }
   }
@@ -4975,7 +5338,10 @@ function intOrZero(val) {
   return isNaN(parsed) ? 0 : parsed;
 }
 
-async function openHadithFromJelajah(id) {
+async function openHadithFromJelajah(id, skipPush = false) {
+  if (!skipPush) {
+    pushToNavigationStack({ type: 'detail', id: id });
+  }
   showPage('cari');
   const container = document.getElementById('results-container');
   const loadingView = document.getElementById('loading-view');
@@ -4985,9 +5351,18 @@ async function openHadithFromJelajah(id) {
   if (hadis) {
     const notice = `<div class="api-notice">✦ Saung Hadis — Menampilkan visualisasi silsilah transmisi sanad dan derajat keotentikan hadis terkelola.</div>`;
     
-    // Add back button to the active book in Jelajah
+    // Add back button. Priority: history stack, then active book in Jelajah.
     let backBtnHtml = "";
-    if (selectedBookName !== null) {
+    if (resultsNavigationStack.length > 1) {
+      backBtnHtml = `
+        <div style="margin-bottom: 1.5rem; display: flex;">
+          <button class="back-btn" onclick="popNavigationStack()">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" style="margin-right:2px"><line x1="19" y1="12" x2="5" y2="12"></line><polyline points="12 19 5 12 12 5"></polyline></svg>
+            Kembali
+          </button>
+        </div>
+      `;
+    } else if (selectedBookName !== null) {
       backBtnHtml = `
         <div style="margin-bottom: 1.5rem; display: flex;">
           <button class="back-btn" onclick="showPage('jelajah', true)">
@@ -5038,6 +5413,7 @@ async function openHadithFromJelajah(id) {
           det.innerHTML = content;
           det.setAttribute('data-loaded', 'true');
           resolveTransliterationPlaceholders();
+          loadExtraHadithInfo(hadis);
         } catch (err) {
           det.innerHTML = `
             <div class="api-notice" style="margin: 1.5rem auto; text-align: center; color: #dc3545;">
@@ -5046,6 +5422,8 @@ async function openHadithFromJelajah(id) {
           `;
           det.setAttribute('data-loaded', 'false');
         }
+      } else {
+        loadExtraHadithInfo(hadis);
       }
     }
   }
@@ -5252,11 +5630,26 @@ function searchHadithByRawi(rawiName) {
   runSearch(searchName);
 }
 
-function openHadithDynamic(bookKey, number, bookName) {
+function openHadithDynamic(bookKey, number, bookName, skipPush = false) {
+  if (!skipPush) {
+    pushToNavigationStack({ type: 'dynamic', bookKey: bookKey, number: number, bookName: bookName });
+  }
   showPage('cari');
   const container = document.getElementById('results-container');
   
-  container.innerHTML = `
+  let backBtnHtml = "";
+  if (resultsNavigationStack.length > 1) {
+    backBtnHtml = `
+      <div style="margin-bottom: 1.5rem; display: flex;">
+        <button class="back-btn" onclick="popNavigationStack()">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" style="margin-right:2px"><line x1="19" y1="12" x2="5" y2="12"></line><polyline points="12 19 5 12 12 5"></polyline></svg>
+          Kembali
+        </button>
+      </div>
+    `;
+  }
+  
+  container.innerHTML = backBtnHtml + `
     <div class="api-notice">✦ Saung Hadis — Mengambil data dari Server Referensi Hadis Online...</div>
     <div style="display:flex; flex-direction:column; align-items:center; justify-content:center; padding: 6rem 2rem; gap: 1.5rem;">
       <div class="spinner" style="width: 36px; height: 36px; border: 3px solid rgba(184, 134, 11, 0.15); border-top-color: var(--accent-gold); border-radius: 50%; animation: db-loading-spin 1s infinite linear;"></div>
@@ -5364,11 +5757,17 @@ function openHadithDynamic(bookKey, number, bookName) {
       DYNAMIC_HADITH_CACHE[dynamicHadith.id] = dynamicHadith;
       saveDynamicHadithToStorage(dynamicHadith);
       
-      openHadithFromJelajah(dynamicHadith.id);
+      if (resultsNavigationStack.length > 0 && resultsNavigationStack[resultsNavigationStack.length - 1].type === 'dynamic') {
+        resultsNavigationStack[resultsNavigationStack.length - 1] = { type: 'detail', id: dynamicHadith.id };
+      }
+      openHadithFromJelajah(dynamicHadith.id, true);
     })
     .catch(err => {
       console.warn("Gading API gagal, mengalihkan pencarian luring ke Dorar.net...", err);
-      openHadithFromDorar(bookName, number);
+      if (resultsNavigationStack.length > 0 && resultsNavigationStack[resultsNavigationStack.length - 1].type === 'dynamic') {
+        resultsNavigationStack[resultsNavigationStack.length - 1] = { type: 'dorar', bookName: bookName, number: number };
+      }
+      openHadithFromDorar(bookName, number, true);
     });
 }
 
@@ -5979,6 +6378,150 @@ function renderPopularHadiths() {
       </div>
     `;
   }).join('');
+}
+
+// ==========================================================================
+// INTERACTIVE MUSTHALAH SIMULATOR LOGIC
+// ==========================================================================
+const MUSTHALAH_DATA = {
+  muttasil: {
+    title: "Muttasil (مُتَّصِل) — Bersambung",
+    statusClass: "b-sahih",
+    statusText: "Sahih / Hasan",
+    desc: "Rantai transmisi yang bersambung tanpa terputus sama sekali dari awal hingga akhir. Setiap perawi mendengar/menerima langsung dari guru sebelum dirinya. Ini adalah salah satu syarat utama hadis dinilai shahih/hasan.",
+    nodes: {
+      rasul: { active: true },
+      conn1: { active: true },
+      sahabat: { active: true, label: "Sahabat Nabi (الصحابي)", sub: "Mendengar langsung" },
+      conn2: { active: true },
+      tabiin: { active: true, label: "Tabi'in (التابعي)", sub: "Mendengar dari Sahabat" },
+      conn3: { active: true },
+      tabiut: { active: true, label: "Tabi'ut Tabi'in", sub: "Mendengar dari Tabi'in" },
+      conn4: { active: true },
+      imam: { active: true }
+    }
+  },
+  mursal: {
+    title: "Mursal (مُرْسَل) — Putus Sahabat",
+    statusClass: "b-dhaif",
+    statusText: "Dha'if (Lemah)",
+    desc: "Hadis yang gugur sanadnya di tingkat Sahabat. Tabi'in langsung meriwayatkan dari Rasulullah ﷺ tanpa menyebutkan Sahabat perantaranya. Karena identitas perantara tidak diketahui, statusnya dihukumi Dha'if.",
+    nodes: {
+      rasul: { active: true },
+      conn1: { active: false },
+      sahabat: { active: false, label: "? Gugur (Mursal)", sub: "Mata rantai hilang" },
+      conn2: { active: false },
+      tabiin: { active: true, label: "Tabi'in (التابعي)", sub: "Mengaku dengar dari Nabi" },
+      conn3: { active: true },
+      tabiut: { active: true, label: "Tabi'ut Tabi'in", sub: "Mendengar dari Tabi'in" },
+      conn4: { active: true },
+      imam: { active: true }
+    }
+  },
+  muallaq: {
+    title: "Mu'allaq (مُعَلَّق) — Putus Awal",
+    statusClass: "b-dhaif",
+    statusText: "Dha'if (Lemah)",
+    desc: "Hadis yang digugurkan satu atau lebih perawi dari awal sanad secara berurutan (dari sisi Imam penyusun kitab). Misalnya, Imam langsung menulis 'Sabda Rasulullah ﷺ...', membuang gurunya sendiri dari catatan sanad.",
+    nodes: {
+      rasul: { active: true },
+      conn1: { active: true },
+      sahabat: { active: true, label: "Sahabat Nabi (الصحابي)", sub: "Mendengar langsung" },
+      conn2: { active: false },
+      tabiin: { active: false, label: "? Gugur (Mu'allaq)", sub: "Perawi hilang" },
+      conn3: { active: false },
+      tabiut: { active: false, label: "? Gugur (Mu'allaq)", sub: "Perawi hilang" },
+      conn4: { active: false },
+      imam: { active: true }
+    }
+  },
+  munqati: {
+    title: "Munqati' (مُنْقَطِع) — Putus Tengah",
+    statusClass: "b-dhaif",
+    statusText: "Dha'if (Lemah)",
+    desc: "Hadis yang gugur satu perawi di tengah-tengah sanad pada posisi mana pun, atau gugur beberapa perawi namun tidak berturut-turut. Gugurnya perawi di tengah sanad menyebabkan ketiadaan jaminan kesinambungan transmisi.",
+    nodes: {
+      rasul: { active: true },
+      conn1: { active: true },
+      sahabat: { active: true, label: "Sahabat Nabi (الصحابي)", sub: "Mendengar langsung" },
+      conn2: { active: true },
+      tabiin: { active: false, label: "? Gugur (Munqati')", sub: "Mata rantai terputus" },
+      conn3: { active: false },
+      tabiut: { active: true, label: "Tabi'ut Tabi'in", sub: "Meriwayatkan dari (?)" },
+      conn4: { active: true },
+      imam: { active: true }
+    }
+  },
+  mudhal: {
+    title: "Mu'dhal (مُعْضَل) — Putus Beruntun",
+    statusClass: "b-dhaif",
+    statusText: "Dha'if (Sangat Lemah)",
+    desc: "Hadis yang gugur dua atau lebih perawinya dalam rantai sanad secara berturut-turut di bagian mana pun. Kehilangan lebih dari satu perawi secara beruntun membuatnya sangat lemah karena beratnya keraguan atas integritas transmisi.",
+    nodes: {
+      rasul: { active: true },
+      conn1: { active: true },
+      sahabat: { active: true, label: "Sahabat Nabi (الصحابي)", sub: "Mendengar langsung" },
+      conn2: { active: false },
+      tabiin: { active: false, label: "? Gugur (Mu'dhal)", sub: "Gugur Berurutan 1" },
+      conn3: { active: false },
+      tabiut: { active: false, label: "? Gugur (Mu'dhal)", sub: "Gugur Berurutan 2" },
+      conn4: { active: false },
+      imam: { active: true }
+    }
+  }
+};
+
+function selectMusthalahTerm(term, btn) {
+  const data = MUSTHALAH_DATA[term];
+  if (!data) return;
+  
+  // Highlight active button
+  document.querySelectorAll('.musthalah-btn').forEach(b => b.classList.remove('active'));
+  if (btn) btn.classList.add('active');
+  
+  // Update info panel
+  document.getElementById('musthalah-title').textContent = data.title;
+  const badge = document.getElementById('musthalah-status-badge');
+  badge.textContent = data.statusText;
+  badge.className = 'badge ' + (data.statusClass);
+  document.getElementById('musthalah-desc').textContent = data.desc;
+  
+  // Update nodes visually
+  const updateNode = (id, state) => {
+    const el = document.getElementById('sim-node-' + id);
+    if (!el) return;
+    if (state.active) {
+      el.className = 'sim-node sim-node-connected';
+    } else {
+      el.className = 'sim-node sim-node-disconnected';
+    }
+    
+    // Update labels if applicable
+    const lbl = document.getElementById('sim-lbl-' + id);
+    const sub = document.getElementById('sim-sub-' + id);
+    if (lbl && state.label) lbl.textContent = state.label;
+    if (sub && state.sub) sub.textContent = state.sub;
+  };
+  
+  const updateConn = (id, state) => {
+    const el = document.getElementById('sim-conn-' + id);
+    if (!el) return;
+    if (state.active) {
+      el.className = 'sim-conn sim-conn-connected';
+    } else {
+      el.className = 'sim-conn sim-conn-disconnected';
+    }
+  };
+  
+  updateNode('rasul', data.nodes.rasul);
+  updateConn('1', data.nodes.conn1);
+  updateNode('sahabat', data.nodes.sahabat);
+  updateConn('2', data.nodes.conn2);
+  updateNode('tabiin', data.nodes.tabiin);
+  updateConn('3', data.nodes.conn3);
+  updateNode('tabiut', data.nodes.tabiut);
+  updateConn('4', data.nodes.conn4);
+  updateNode('imam', data.nodes.imam);
 }
 
 // ==========================================================================
