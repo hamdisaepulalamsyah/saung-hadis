@@ -3122,6 +3122,7 @@ const TRIVIA_DB = [
 let currentSearchQuery = "";
 let currentBookPage = 1;
 const BOOK_PAGE_SIZE = 150;
+const SEARCH_PAGE_SIZE = 20;
 let currentBookFilteredList = [];
 let currentDailyHadithId = null;
 let selectedBookName = null;
@@ -3455,7 +3456,8 @@ function resolveTransliterationPlaceholders() {
 // ARABIC NORMALIZATION LOGIC (Strips diacritics / harakat for smart search)
 // ==========================================================================
 function normalizeArabic(text) {
-  if (!text) return "";
+  if (text === null || text === undefined) return "";
+  if (typeof text !== 'string') text = String(text);
   return text
     .trim()
     .replace(/[\u064B-\u0652]/g, "") // Remove all Arabic tashkeel (fathah, dhummah, kasrah, sukun, shaddah, tanween)
@@ -3466,7 +3468,8 @@ function normalizeArabic(text) {
 }
 
 function normalizeIndonesian(text) {
-  if (!text) return "";
+  if (text === null || text === undefined) return "";
+  if (typeof text !== 'string') text = String(text);
   
   // Fast path for ASCII-only strings:
   if (!/[^\x20-\x7E]/.test(text)) {
@@ -3626,6 +3629,8 @@ function runSearch(q) {
   
   if (!q) {
     pendingSearchQuery = null;
+    if (loadingView) loadingView.style.display = 'none';
+    container.style.display = 'block';
     container.innerHTML = `
       <div class="empty">
         <div class="empty-icon">🔍</div>
@@ -4827,6 +4832,9 @@ function intOrZero(val) {
 async function openHadithFromJelajah(id) {
   showPage('cari');
   const container = document.getElementById('results-container');
+  const loadingView = document.getElementById('loading-view');
+  if (loadingView) loadingView.style.display = 'none';
+  container.style.display = 'block';
   const hadis = findHadith(id);
   if (hadis) {
     const notice = `<div class="api-notice">✦ Saung Hadis — Menampilkan visualisasi silsilah transmisi sanad dan derajat keotentikan hadis terkelola.</div>`;
