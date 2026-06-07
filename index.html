@@ -3368,13 +3368,20 @@ function normalizeArabic(text) {
 
 function normalizeIndonesian(text) {
   if (!text) return "";
+  
+  // Fast path for ASCII-only strings:
+  if (!/[^\x20-\x7E]/.test(text)) {
+    return text.toLowerCase().replace(/[-'`’‘]/g, "");
+  }
+  
+  // Slow path for strings with diacritics / non-ASCII characters:
   return text
-    .trim()
     .toLowerCase()
     .replace(/[-'`’‘]/g, "")
     .replace(/ṣ/g, "s").replace(/ḥ/g, "h").replace(/ṭ/g, "t").replace(/ḍ/g, "d").replace(/ẓ/g, "z")
     .replace(/ā/g, "a").replace(/ī/g, "i").replace(/ū/g, "u")
-    .normalize("NFD").replace(/[\u0300-\u036f]/g, ""); // Remove any other diacritics
+    .normalize("NFD").replace(/[\u0300-\u036f]/g, "")
+    .trim();
 }
 
 // ==========================================================================
@@ -3554,12 +3561,25 @@ function runSearch(q) {
     const normQ = normalizeArabic(q);
     const normIdQ = normalizeIndonesian(q);
     
+    const hasArabic = /[\u0600-\u06FF]/.test(q);
+    const hasIndonesian = !hasArabic || /[a-zA-Z0-9]/.test(q);
+    
     currentSearchResults = HADIS_DB.filter(h => {
-      const matchQ = !q || 
-        (h._normArabic && h._normArabic.includes(normQ)) || 
-        (h._normTerjemah && h._normTerjemah.includes(normIdQ)) ||
-        (h._normRawiAwal && h._normRawiAwal.includes(normIdQ)) ||
-        (h._normSources && h._normSources.some(s => s.includes(normIdQ)));
+      let matchQ = !q;
+      if (q) {
+        if (hasArabic && h._normArabic && h._normArabic.includes(normQ)) {
+          matchQ = true;
+        }
+        if (!matchQ && hasIndonesian) {
+          if (h._normTerjemah && h._normTerjemah.includes(normIdQ)) {
+            matchQ = true;
+          } else if (h._normRawiAwal && h._normRawiAwal.includes(normIdQ)) {
+            matchQ = true;
+          } else if (h._normSources && h._normSources.some(s => s.includes(normIdQ))) {
+            matchQ = true;
+          }
+        }
+      }
         
       let matchF = activeFilter === 'all';
       if (!matchF) {
