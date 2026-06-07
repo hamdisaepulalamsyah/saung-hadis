@@ -3131,8 +3131,8 @@ let bookSearchQuery = "";
 const GADING_BOOK_MAP = {
   bukhari: 'bukhari',
   muslim: 'muslim',
-  tirmidhi: 'tirmidhi',
-  abi_dawud: 'abu-dawud',
+  tirmidhi: 'tirmidzi',
+  abi_dawud: 'abu-daud',
   an_nasai: 'nasai',
   ibn_majah: 'ibnu-majah',
   darimi: 'darimi',
@@ -3157,7 +3157,8 @@ function getIndoBookName(n_translit, n_ar) {
 }
 
 function classifyMukhrijBook(n_translit) {
-  const name = (n_translit || "").toLowerCase();
+  let name = (n_translit || "").toLowerCase();
+  name = normalizeIndonesian(name);
   if (name.includes("bukhari")) return "bukhari";
   if (name.includes("muslim")) return "muslim";
   if (name.includes("tirmidhi") || name.includes("tirmidzi")) return "tirmidhi";
@@ -4566,7 +4567,7 @@ function toggleBookmark(id, event) {
               <div class="trans-label" style="margin-bottom: 0; color: var(--accent-gold); font-weight: 700;">✍️ Catatan Kajian Pribadi</div>
               <span id="save-status-${strId}" style="font-size: 11px; color: var(--apple-grey); opacity: 0; transition: opacity 0.3s ease; font-weight: 600;"></span>
             </div>
-            <textarea class="notes-textarea" placeholder="Tulis refleksi, catatan pelajaran, atau target hafalan untuk hadis ini..." oninput="saveNote('${strId}', this.value)">\${escapeHtml(getNote(strId))}</textarea>
+            <textarea class="notes-textarea" placeholder="Tulis refleksi, catatan pelajaran, atau target hafalan untuk hadis ini..." oninput="saveNote('${strId}', this.value)">${escapeHtml(getNote(strId))}</textarea>
           `;
           detail.appendChild(div);
         }
@@ -4582,7 +4583,7 @@ function toggleBookmark(id, event) {
     const statusLabel = getBadgeTranslitLabel(hadis.status);
     const snippet = hadis.arabic.substring(0, 25) + '...';
     if (added) {
-      showToast(`Hadis [\${statusLabel}] "\${snippet}" disimpan ke Daftar Kajian.`);
+      showToast(`Hadis [${statusLabel}] "${snippet}" disimpan ke Daftar Kajian.`);
     } else {
       showToast(`Hadis dihapus dari Daftar Kajian.`);
     }
@@ -5256,7 +5257,7 @@ function openHadithDynamic(bookKey, number, bookName) {
         <div class="empty">
           <div class="empty-icon">⚠️</div>
           <h3>Gagal Memuat Hadis Online</h3>
-          <p>\${err.message}<br>Pastikan koneksi internet aktif dan nomor hadis yang dicari valid.</p>
+          <p>${err.message}<br>Pastikan koneksi internet aktif dan nomor hadis yang dicari valid.</p>
           <button class="back-btn" style="margin-top:1.5rem;" onclick="showPage('cari')">Kembali</button>
         </div>
       `;
