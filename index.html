@@ -7,7 +7,8 @@
   <meta name="description" content="Pencarian, takhrij, dan visualisasi silsilah sanad hadis dari sumber terpercaya: Dorar, HadeethEnc, dan Shamela.">
   
   <!-- Dynamic Database Script for CORS-free local loading -->
-  
+  <script src="hadis_search_index.js" defer></script>
+  <script src="hadis_db.js" defer></script>
   
   <!-- Google Fonts Preconnect and Resource Hints -->
   <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -757,6 +758,24 @@
       border-color: var(--accent-gold) !important;
     }
     
+    .rawi-node:hover .rawi-info-icon {
+      opacity: 1 !important;
+      color: var(--accent-gold);
+    }
+    
+    /* Glowing Connector Lines and Arrows on Rawi Hover */
+    .tree-connector:has(+ .rawi-node:hover) .flow-line,
+    .rawi-node:hover + .tree-connector .flow-line {
+      stroke: var(--accent-gold) !important;
+      stroke-width: 3px !important;
+      filter: drop-shadow(0 0 3px var(--accent-gold)) !important;
+    }
+    .tree-connector:has(+ .rawi-node:hover) .flow-arrow,
+    .rawi-node:hover + .tree-connector .flow-arrow {
+      fill: var(--accent-gold) !important;
+      filter: drop-shadow(0 0 3px var(--accent-gold)) !important;
+    }
+    
     /* Rawi Detail Modal styling */
     .modal-overlay {
       position: fixed;
@@ -907,10 +926,12 @@
       stroke-width: 2px;
       stroke-dasharray: 5 4;
       animation: flowDash 0.8s linear infinite;
+      transition: stroke 0.25s ease, stroke-width 0.25s ease, filter 0.25s ease;
     }
     
     .flow-arrow {
       fill: var(--apple-grey);
+      transition: fill 0.25s ease, filter 0.25s ease;
     }
     
     @keyframes flowDash {
@@ -2961,8 +2982,14 @@ let activeFilter = 'all';
 let currentSearchResults = [];
 let currentSearchPage = 1;
 
-if (typeof DYNAMIC_HADIS_DB !== 'undefined' && Array.isArray(DYNAMIC_HADIS_DB) && DYNAMIC_HADIS_DB.length > 0) {
-  HADIS_DB = DYNAMIC_HADIS_DB;
+if (typeof DYNAMIC_HADIS_INDEX !== 'undefined' && Array.isArray(DYNAMIC_HADIS_INDEX) && DYNAMIC_HADIS_INDEX.length > 0) {
+  processSearchIndex(DYNAMIC_HADIS_INDEX);
+  groupHadithsByBook();
+  isDatabaseLoaded = true;
+  console.log("Database index berhasil dimuat secara luring via hadis_search_index.js. Jumlah:", HADIS_DB.length);
+} else if (typeof DYNAMIC_HADIS_DB !== 'undefined' && Array.isArray(DYNAMIC_HADIS_DB) && DYNAMIC_HADIS_DB.length > 0) {
+  processSearchIndex(DYNAMIC_HADIS_DB);
+  groupHadithsByBook();
   isDatabaseLoaded = true;
   console.log("Database hadis berhasil dimuat secara luring via hadis_db.js. Jumlah:", HADIS_DB.length);
 }
@@ -3003,6 +3030,19 @@ let currentBookPage = 1;
 const BOOK_PAGE_SIZE = 150;
 let currentBookFilteredList = [];
 let currentDailyHadithId = null;
+let selectedBookName = null;
+let bookSearchQuery = "";
+
+const GADING_BOOK_MAP = {
+  bukhari: 'bukhari',
+  muslim: 'muslim',
+  tirmidhi: 'tirmidhi',
+  abi_dawud: 'abu-dawud',
+  an_nasai: 'nasai',
+  ibn_majah: 'ibnu-majah',
+  darimi: 'darimi',
+  ahmad: 'ahmad'
+};
 
 // Caching layer for API Romanization
 const TRANSLIT_CACHE_KEY = 'saung_hadis_translit_cache_v3';
@@ -3034,33 +3074,133 @@ function classifyMukhrijBook(n_translit) {
   return null;
 }
 
+const DYNAMIC_HADITH_CACHE = {};
+const chunkCache = {};
+
+function findHadith(id) {
+  if (typeof id === 'string' && id.startsWith('dyn_')) {
+    return DYNAMIC_HADITH_CACHE[id] || null;
+  }
+  const numId = parseInt(id);
+  return HADIS_ID_MAP[numId] || null;
+}
+
+function loadChunkScript(chunkIdx) {
+  return new Promise((resolve, reject) => {
+    if (typeof LOADED_HADITH_CHUNKS !== 'undefined' && LOADED_HADITH_CHUNKS[chunkIdx]) {
+      resolve(LOADED_HADITH_CHUNKS[chunkIdx]);
+      return;
+    }
+    const script = document.createElement('script');
+    script.src = `chunks/chunk_${chunkIdx}.js`;
+    script.onload = () => {
+      if (typeof LOADED_HADITH_CHUNKS !== 'undefined' && LOADED_HADITH_CHUNKS[chunkIdx]) {
+        resolve(LOADED_HADITH_CHUNKS[chunkIdx]);
+      } else {
+        reject(new Error(`Data chunk_${chunkIdx}.js tidak ditemukan setelah dimuat`));
+      }
+      script.remove();
+    };
+    script.onerror = () => {
+      reject(new Error(`Gagal memuat script chunks/chunk_${chunkIdx}.js`));
+      script.remove();
+    };
+    document.head.appendChild(script);
+  });
+}
+
+async function ensureHadithDetails(h) {
+  if (!h) return null;
+  if (typeof h.id === 'string' && h.id.startsWith('dyn_')) {
+    return h;
+  }
+  if (h.sanad && h.ulama && h.mukhrij) {
+    return h;
+  }
+  const chunkIdx = Math.floor((h.id - 1) / 100);
+  let chunkData = null;
+  if (chunkCache[chunkIdx]) {
+    chunkData = chunkCache[chunkIdx];
+  } else {
+    try {
+      const cached = await getChunkFromIndexedDB(chunkIdx);
+      if (cached) {
+        chunkCache[chunkIdx] = cached;
+        chunkData = cached;
+      }
+    } catch (e) {
+      console.warn("IndexedDB chunk read failed:", e);
+    }
+    if (!chunkData) {
+      try {
+        const response = await fetch(`chunks/chunk_${chunkIdx}.json`);
+        if (response.ok) {
+          chunkData = await response.json();
+        }
+      } catch (err) {
+        console.warn(`Fetch chunk_${chunkIdx}.json gagal, beralih ke script JS...`, err);
+      }
+      
+      if (!chunkData) {
+        try {
+          chunkData = await loadChunkScript(chunkIdx);
+        } catch (scriptErr) {
+          throw new Error(`Gagal memuat detail hadis (chunk ${chunkIdx}): ${scriptErr.message}`);
+        }
+      }
+      
+      if (chunkData) {
+        chunkCache[chunkIdx] = chunkData;
+        saveChunkToIndexedDB(chunkIdx, chunkData).catch(err => {
+          console.warn("IndexedDB chunk save failed:", err);
+        });
+      }
+    }
+  }
+  const fullHadith = chunkData.find(item => item.id === h.id);
+  if (fullHadith) {
+    h.sanad = fullHadith.sanad;
+    h.ulama = fullHadith.ulama;
+    h.mukhrij = fullHadith.mukhrij;
+    h.hukum_detail = fullHadith.hukum_detail;
+    h.arabic = fullHadith.arabic;
+    h.terjemah = fullHadith.terjemah;
+  }
+  return h;
+}
+
+// Fast source → hadith ID lookup map, built during groupHadithsByBook
+let SOURCE_LOOKUP = {};
+// Fast id → hadith object map, built during groupHadithsByBook
+let HADIS_ID_MAP = {};
+
+function buildSourceKey(bookKeyword, number) {
+  return bookKeyword + '_' + number.toString().trim();
+}
+
+function extractSourceBookKey(sourceStr) {
+  const lower = sourceStr.toLowerCase();
+  if (lower.includes('bukhari')) return 'bukhari';
+  if (lower.includes('muslim')) return 'muslim';
+  if (lower.includes('tirmid') || lower.includes('tirmidz')) return 'tirmidhi';
+  if (lower.includes('dawud') || lower.includes('daud')) return 'abi_dawud';
+  if (lower.includes('nasai')) return 'an_nasai';
+  if (lower.includes('majah')) return 'ibn_majah';
+  if (lower.includes('darimi')) return 'darimi';
+  if (lower.includes('ahmad') || lower.includes('musnad')) return 'ahmad';
+  return null;
+}
+
 function findHadithByMukhrij(m) {
   const bKey = classifyMukhrijBook(m.n_translit);
   if (!bKey) return null;
   const targetNo = m.no.toString().trim();
-  
-  return HADIS_DB.find(h => {
-    if (!h.sources || h.sources.length === 0) return false;
-    const src = h.sources[0].toLowerCase();
-    
-    let matchesBook = false;
-    if (bKey === 'bukhari' && src.includes('bukhari')) matchesBook = true;
-    else if (bKey === 'muslim' && src.includes('muslim')) matchesBook = true;
-    else if (bKey === 'tirmidhi' && (src.includes('tirmid') || src.includes('tirmidh'))) matchesBook = true;
-    else if (bKey === 'abi_dawud' && (src.includes('dawud') || src.includes('daud'))) matchesBook = true;
-    else if (bKey === 'an_nasai' && src.includes('nasai')) matchesBook = true;
-    else if (bKey === 'ibn_majah' && src.includes('majah')) matchesBook = true;
-    else if (bKey === 'darimi' && src.includes('darimi')) matchesBook = true;
-    else if (bKey === 'ahmad' && (src.includes('ahmad') || src.includes('musnad'))) matchesBook = true;
-    
-    if (matchesBook) {
-      const numMatch = src.match(/\d+/);
-      if (numMatch && numMatch[0] === targetNo) {
-        return true;
-      }
-    }
-    return false;
-  });
+  const key = buildSourceKey(bKey, targetNo);
+  const id = SOURCE_LOOKUP[key];
+  if (id !== undefined) {
+    return HADIS_ID_MAP[id] || null;
+  }
+  return null;
 }
 
 let TRANSLIT_CACHE = {};
@@ -3289,7 +3429,13 @@ function showPage(id, keepState = false) {
   }
   
   activePage = id;
-  window.scrollTo({ top: 0, behavior: 'smooth' });
+  try {
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+  } catch (err) {
+    try {
+      window.scrollTo(0, 0);
+    } catch (ignore) {}
+  }
 }
 
 // ==========================================================================
@@ -3523,10 +3669,58 @@ function buildCard(h, q = "") {
 
   // Penyorot Stabilo
   const highlightedArabic = q ? highlightArabic(h.arabic, q) : escapeHtml(h.arabic);
-  const highlightedTerjemah = q ? highlightIndonesian(h.terjemah, q) : escapeHtml(h.terjemah);
   
   const shortTransText = h.terjemah.substring(0, 130) + (h.terjemah.length > 130 ? '...' : '');
   const highlightedShortTerjemah = q ? highlightIndonesian(shortTransText, q) : escapeHtml(shortTransText);
+
+  const hasDetails = !!(h.sanad && h.ulama && h.mukhrij);
+  const detailHtml = hasDetails ? buildCardDetailContent(h, q) : `
+    <div class="api-notice" style="margin: 1.5rem auto; text-align: center; color: var(--apple-grey);">
+      <div class="db-loading-spinner" style="margin: 0 auto 12px; border: 3px solid rgba(184,134,11,0.1); border-top: 3px solid var(--accent-gold); width: 24px; height: 24px; border-radius: 50%; animation: db-spin 0.8s linear infinite;"></div>
+      Memuat silsilah sanad & takhrij detail...
+    </div>
+  `;
+
+  return `
+    <div class="result-card" data-id="${h.id}">
+      <div class="card-header" onclick="toggleCard(this)">
+        <div class="card-body">
+          <div class="card-meta">
+            <span class="badge ${getBadgeClass(h.status)}">${getBadgeTranslitLabel(h.status)}</span>
+            ${srcBadges}
+          </div>
+          <div class="hadis-text arabic">${highlightedArabic}</div>
+          <div class="hadis-trans">"${highlightedShortTerjemah}"</div>
+        </div>
+        <div class="card-actions" style="display: flex; flex-direction: column; align-items: center; gap: 12px; align-self: stretch; justify-content: space-between; padding-top: 4px;">
+          <button class="bookmark-btn ${bookmarkActive}" data-id="${h.id}" onclick="toggleBookmark('${h.id}', event)" title="${bookmarkLabel}" aria-label="${bookmarkLabel}">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M19 21l-7-5-7 5V5a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2z"></path>
+            </svg>
+          </button>
+          <button class="bookmark-btn" onclick="copyHadithText('${h.id}', event)" title="Salin Matan & Terjemah" aria-label="Salin Matan & Terjemah">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+              <rect x="9" y="9" width="13" height="13" rx="2" ry="2"></rect>
+              <path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path>
+            </svg>
+          </button>
+          <svg class="card-toggle" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><path d="M6 9l6 6 6-6"/></svg>
+        </div>
+      </div>
+      
+      <div class="card-detail" style="display: none;" data-loaded="${hasDetails}">
+        ${detailHtml}
+      </div>
+    </div>
+  `;
+}
+
+function buildCardDetailContent(h, q = "") {
+  const bookmarked = isBookmarked(h.id);
+  
+  // Penyorot Stabilo
+  const highlightedArabic = q ? highlightArabic(h.arabic, q) : escapeHtml(h.arabic);
+  const highlightedTerjemah = q ? highlightIndonesian(h.terjemah, q) : escapeHtml(h.terjemah);
 
   // Notes HTML (Only if bookmarked)
   let notesHtml = "";
@@ -3645,7 +3839,10 @@ function buildCard(h, q = "") {
     sanadTreeHtml += `
       <div class="rawi-node ${getCredNodeClass(r.status)}-border" onclick="event.stopPropagation(); showRawiDetail('${cleanNameTr}', '${cleanNameAr}', '${cleanRole}', '${cleanStatus}')" style="cursor: pointer;">
         <div class="rawi-details">
-          <div class="rawi-title-id"><span class="translit-placeholder" data-arabic="${r.name_ar}" data-fallback="${r.name_translit}">${r.name_translit}</span></div>
+          <div class="rawi-title-id" style="display: flex; align-items: center; gap: 6px;">
+            <span class="translit-placeholder" data-arabic="${r.name_ar}" data-fallback="${r.name_translit}">${r.name_translit}</span>
+            <svg class="rawi-info-icon" width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" style="opacity: 0.5; transition: opacity 0.2s;"><circle cx="12" cy="12" r="10"></circle><line x1="12" y1="16" x2="12" y2="12"></line><line x1="12" y1="8" x2="12.01" y2="8"></line></svg>
+          </div>
           <div class="rawi-role">${r.role}</div>
         </div>
         <div class="rawi-meta-ar">
@@ -3686,94 +3883,65 @@ function buildCard(h, q = "") {
   `;
 
   return `
-    <div class="result-card" data-id="${h.id}">
-      <div class="card-header" onclick="toggleCard(this)">
-        <div class="card-body">
-          <div class="card-meta">
-            <span class="badge ${getBadgeClass(h.status)}">${getBadgeTranslitLabel(h.status)}</span>
-            ${srcBadges}
-          </div>
-          <div class="hadis-text arabic">${highlightedArabic}</div>
-          <div class="hadis-trans">"${highlightedShortTerjemah}"</div>
-        </div>
-        <div class="card-actions" style="display: flex; flex-direction: column; align-items: center; gap: 12px; align-self: stretch; justify-content: space-between; padding-top: 4px;">
-          <button class="bookmark-btn ${bookmarkActive}" data-id="${h.id}" onclick="toggleBookmark('${h.id}', event)" title="${bookmarkLabel}" aria-label="${bookmarkLabel}">
-            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
-              <path d="M19 21l-7-5-7 5V5a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2z"></path>
-            </svg>
-          </button>
-          <button class="bookmark-btn" onclick="copyHadithText('${h.id}', event)" title="Salin Matan & Terjemah" aria-label="Salin Matan & Terjemah">
-            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
-              <rect x="9" y="9" width="13" height="13" rx="2" ry="2"></rect>
-              <path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path>
-            </svg>
-          </button>
-          <svg class="card-toggle" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><path d="M6 9l6 6 6-6"/></svg>
-        </div>
+    <div style="display: flex; justify-content: space-between; align-items: center; gap: 12px; margin-bottom: 2rem; flex-wrap: wrap;">
+      <div class="tab-row" style="margin-bottom: 0;">
+        <button class="tab-btn active" onclick="switchTab('matan', this)">Matan <span class="hide-mobile">& Terjemah</span></button>
+        <button class="tab-btn" onclick="switchTab('sanad', this)"><span class="hide-mobile">Silsilah </span>Sanad</button>
+        <button class="tab-btn" onclick="switchTab('hukum', this)"><span class="hide-mobile">Status </span>Hukum</button>
+        <button class="tab-btn" onclick="switchTab('mukhrij', this)"><span class="hide-mobile">Katalog </span>Mukhrij</button>
       </div>
-      
-      <div class="card-detail" style="display: none;">
-        <div style="display: flex; justify-content: space-between; align-items: center; gap: 12px; margin-bottom: 2rem; flex-wrap: wrap;">
-          <div class="tab-row" style="margin-bottom: 0;">
-            <button class="tab-btn active" onclick="switchTab('matan', this)">Matan <span class="hide-mobile">& Terjemah</span></button>
-            <button class="tab-btn" onclick="switchTab('sanad', this)"><span class="hide-mobile">Silsilah </span>Sanad</button>
-            <button class="tab-btn" onclick="switchTab('hukum', this)"><span class="hide-mobile">Status </span>Hukum</button>
-            <button class="tab-btn" onclick="switchTab('mukhrij', this)"><span class="hide-mobile">Katalog </span>Mukhrij</button>
-          </div>
-          <button class="export-btn" onclick="copyTakhrijReport('${h.id}')" title="Salin Laporan Takhrij Lengkap">
-            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" style="margin-right: 6px;">
-              <rect x="9" y="9" width="13" height="13" rx="2" ry="2"></rect>
-              <path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path>
-            </svg>
-            Salin Laporan Takhrij
-          </button>
-        </div>
+      <button class="export-btn" onclick="copyTakhrijReport('${h.id}')" title="Salin Laporan Takhrij Lengkap">
+        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" style="margin-right: 6px;">
+          <rect x="9" y="9" width="13" height="13" rx="2" ry="2"></rect>
+          <path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path>
+        </svg>
+        Salin Laporan Takhrij
+      </button>
+    </div>
 
-        <div class="tab-panel active tab-panel-matan">
-          <div class="matan-block arabic">${highlightedArabic}</div>
-          <div class="trans-block">
-            <div class="trans-label">Terjemahan Resmi Indonesia</div>
-            ${highlightedTerjemah}
-          </div>
-        </div>
-
-        <div class="tab-panel tab-panel-sanad">
-          ${sanadTreeHtml}
-        </div>
-
-        <div class="tab-panel tab-panel-hukum">
-          <div class="hukum-top" style="display: flex; align-items: center; justify-content: space-between; gap: 12px; margin-bottom: 1.25rem;">
-            <div style="display: flex; flex-direction: column; gap: 4px;">
-              <span class="section-label" style="margin-bottom: 0;">Status Hukum (alminasa.ai)</span>
-              <div style="font-size: 12px; color: var(--apple-grey); font-weight: 500;">Diverifikasi oleh Platform Al-Minasa Al-Hadithiyyah</div>
-            </div>
-            <span class="badge ${getBadgeClass(minasaStatus)}" style="font-size: 13px; padding: 6px 16px;">${minasaVerdict}</span>
-          </div>
-          <div class="hukum-desc" style="margin-top: 1rem;">${h.hukum_detail}</div>
-          
-          ${ulamaHtml ? `
-            <div class="section-label" style="margin-top: 2rem;">Penilaian Kritikus Ulama Klasik</div>
-            <div class="ulama-list">${ulamaHtml}</div>
-          ` : ''}
-        </div>
-
-        <div class="tab-panel tab-panel-mukhrij">
-          <div class="section-label" style="margin-bottom: 1rem;">
-            <span>Takhrij Lintas Kitab</span>
-          </div>
-          <div class="mukhrij-list">${mukHtml}</div>
-        </div>
-        
-        ${notesHtml}
+    <div class="tab-panel active tab-panel-matan">
+      <div class="matan-block arabic">${highlightedArabic}</div>
+      <div class="trans-block">
+        <div class="trans-label">Terjemahan Resmi Indonesia</div>
+        ${highlightedTerjemah}
       </div>
     </div>
+
+    <div class="tab-panel tab-panel-sanad">
+      ${sanadTreeHtml}
+    </div>
+
+    <div class="tab-panel tab-panel-hukum">
+      <div class="hukum-top" style="display: flex; align-items: center; justify-content: space-between; gap: 12px; margin-bottom: 1.25rem;">
+        <div style="display: flex; flex-direction: column; gap: 4px;">
+          <span class="section-label" style="margin-bottom: 0;">Status Hukum (alminasa.ai)</span>
+          <div style="font-size: 12px; color: var(--apple-grey); font-weight: 500;">Diverifikasi oleh Platform Al-Minasa Al-Hadithiyyah</div>
+        </div>
+        <span class="badge ${getBadgeClass(minasaStatus)}" style="font-size: 13px; padding: 6px 16px;">${minasaVerdict}</span>
+      </div>
+      <div class="hukum-desc" style="margin-top: 1rem;">${h.hukum_detail}</div>
+      
+      ${ulamaHtml ? `
+        <div class="section-label" style="margin-top: 2rem;">Penilaian Kritikus Ulama Klasik</div>
+        <div class="ulama-list">${ulamaHtml}</div>
+      ` : ''}
+    </div>
+
+    <div class="tab-panel tab-panel-mukhrij">
+      <div class="section-label" style="margin-bottom: 1rem;">
+        <span>Takhrij Lintas Kitab</span>
+      </div>
+      <div class="mukhrij-list">${mukHtml}</div>
+    </div>
+    
+    ${notesHtml}
   `;
 }
 
 // ==========================================================================
 // CARD DETAIL ACCORDION
 // ==========================================================================
-function toggleCard(headerEl) {
+async function toggleCard(headerEl) {
   const card = headerEl.closest('.result-card');
   const det = card.querySelector('.card-detail');
   const tog = headerEl.querySelector('.card-toggle');
@@ -3787,6 +3955,42 @@ function toggleCard(headerEl) {
     det.classList.add('open');
     tog.classList.add('open');
     det.style.display = 'block';
+    
+    // Load details dynamically if not already loaded
+    if (det.getAttribute('data-loaded') === 'false') {
+      const id = card.getAttribute('data-id');
+      const h = findHadith(id);
+      if (h) {
+        try {
+          await ensureHadithDetails(h);
+          
+          // Update the card header preview texts with the full texts
+          const q = typeof currentSearchQuery !== 'undefined' ? currentSearchQuery : "";
+          const headerArEl = card.querySelector('.hadis-text.arabic');
+          const headerTrEl = card.querySelector('.hadis-trans');
+          if (headerArEl && h.arabic) {
+            headerArEl.innerHTML = q ? highlightArabic(h.arabic, q) : escapeHtml(h.arabic);
+          }
+          if (headerTrEl && h.terjemah) {
+            const shortText = h.terjemah.substring(0, 130) + (h.terjemah.length > 130 ? '...' : '');
+            headerTrEl.innerHTML = `"${q ? highlightIndonesian(shortText, q) : escapeHtml(shortText)}"`;
+          }
+          
+          const content = buildCardDetailContent(h, q);
+          det.innerHTML = content;
+          det.setAttribute('data-loaded', 'true');
+          // Resolve transliterations inside the newly rendered tabs
+          resolveTransliterationPlaceholders();
+        } catch (err) {
+          det.innerHTML = `
+            <div class="api-notice" style="margin: 1.5rem auto; text-align: center; color: #dc3545;">
+              ⚠️ Gagal memuat detail: ${err.message}. Ketuk untuk coba lagi.
+            </div>
+          `;
+          det.setAttribute('data-loaded', 'false');
+        }
+      }
+    }
   }
 }
 
@@ -4414,7 +4618,7 @@ function renderBookHadithsGrid(grid, totalCount) {
   const paginatedList = currentBookFilteredList.slice(0, endIdx);
   
   let html = paginatedList.map(item => `
-    <button class="hadith-num-btn" onclick="openHadithFromJelajah(${item.id})">No. ${item.no}</button>
+    <button class="hadith-num-btn" onclick="openHadithFromJelajah('${item.id}')">No. ${item.no}</button>
   `).join('');
   
   if (endIdx < currentBookFilteredList.length) {
@@ -4436,12 +4640,18 @@ function loadMoreBookHadiths() {
   renderBookHadithsGrid(grid, list.length);
 }
 
-function copyHadithText(id, event) {
+async function copyHadithText(id, event) {
   if (event) {
     event.stopPropagation();
   }
   const h = findHadith(id);
   if (!h) return;
+  
+  try {
+    await ensureHadithDetails(h);
+  } catch (err) {
+    console.warn("Failed to load details for copy:", err);
+  }
   
   const textToCopy = `[ARAB]
 ${h.arabic}
@@ -4495,7 +4705,7 @@ function intOrZero(val) {
   return isNaN(parsed) ? 0 : parsed;
 }
 
-function openHadithFromJelajah(id) {
+async function openHadithFromJelajah(id) {
   showPage('cari');
   const container = document.getElementById('results-container');
   const hadis = findHadith(id);
@@ -4516,6 +4726,13 @@ function openHadithFromJelajah(id) {
     }
     
     const header = `<div class="section-label">Menampilkan Detail Hadis Pilihan</div>`;
+    
+    try {
+      await ensureHadithDetails(hadis);
+    } catch (e) {
+      console.warn("Lazy load failed in openHadithFromJelajah:", e);
+    }
+    
     const cardHtml = buildCard(hadis);
     container.innerHTML = notice + backBtnHtml + header + cardHtml;
     
@@ -4563,9 +4780,16 @@ function showToast(message) {
   }, 3500);
 }
 
-function copyTakhrijReport(id) {
+async function copyTakhrijReport(id) {
   const h = findHadith(id);
   if (!h) return;
+  
+  try {
+    await ensureHadithDetails(h);
+  } catch (err) {
+    showToast("Gagal memuat detail hadis untuk laporan.");
+    return;
+  }
   
   const sanadChain = h.sanad.map(r => r.name_translit).reverse().join(' ➔ ');
   const mukhrijList = h.mukhrij.map((m) => {
@@ -4834,7 +5058,7 @@ function openHadithDynamic(bookKey, number, bookName) {
       DYNAMIC_HADITH_CACHE[dynamicHadith.id] = dynamicHadith;
       saveDynamicHadithToStorage(dynamicHadith);
       
-      openHadithFromJelajah(dynamicHadith);
+      openHadithFromJelajah(dynamicHadith.id);
     })
     .catch(err => {
       console.error(err);
@@ -4872,25 +5096,36 @@ let GROUPED_BOOKS = {};
 
 function groupHadithsByBook() {
   GROUPED_BOOKS = {};
+  SOURCE_LOOKUP = {};
+  HADIS_ID_MAP = {};
   HADIS_DB.forEach(h => {
+    HADIS_ID_MAP[h.id] = h;
     // Pre-normalize text for high-speed search
     if (h.arabic && !h._normArabic) h._normArabic = normalizeArabic(h.arabic);
     if (h.terjemah && !h._normTerjemah) h._normTerjemah = normalizeIndonesian(h.terjemah);
     if (h.rawi_awal && !h._normRawiAwal) h._normRawiAwal = normalizeIndonesian(h.rawi_awal);
     if (h.sources && !h._normSources) h._normSources = h.sources.map(s => normalizeIndonesian(s));
 
-    if (h.mukhrij && Array.isArray(h.mukhrij)) {
-      h.mukhrij.forEach(m => {
-        const bookName = standardizeBookName(m.n_translit || m.n || "Lainnya");
+    // Build GROUPED_BOOKS and SOURCE_LOOKUP from h.sources strings
+    if (h.sources && Array.isArray(h.sources)) {
+      h.sources.forEach(srcStr => {
+        const bookName = standardizeBookName(srcStr);
+        const numMatch = srcStr.match(/No\.\s*(\d+)/i) || srcStr.match(/(\d+)/);
+        const no = numMatch ? numMatch[1] : '0';
+
         if (!GROUPED_BOOKS[bookName]) {
           GROUPED_BOOKS[bookName] = [];
         }
-        if (!GROUPED_BOOKS[bookName].some(x => x.no === m.no)) {
-          GROUPED_BOOKS[bookName].push({
-            id: h.id,
-            no: m.no,
-            hadis: h
-          });
+        GROUPED_BOOKS[bookName].push({
+          id: h.id,
+          no: no,
+          hadis: h
+        });
+
+        // Build fast lookup: "bukhari_123" → hadith id
+        const bKey = extractSourceBookKey(srcStr);
+        if (bKey) {
+          SOURCE_LOOKUP[buildSourceKey(bKey, no)] = h.id;
         }
       });
     }
@@ -4906,7 +5141,7 @@ function groupHadithsByBook() {
 // INDEXEDDB DATABASE CACHING & PROGRESSIVE LOADING LOGIC
 // ==========================================================================
 const DB_NAME = 'saung_hadis_offline_db';
-const DB_VERSION = 1;
+const DB_VERSION = 2;
 const STORE_NAME = 'hadis_store';
 
 function openIndexedDB() {
@@ -4921,6 +5156,14 @@ function openIndexedDB() {
         const db = e.target.result;
         if (!db.objectStoreNames.contains(STORE_NAME)) {
           db.createObjectStore(STORE_NAME);
+        } else {
+          // Clear old stale data on version upgrade
+          try {
+            const tx = e.target.transaction;
+            const store = tx.objectStore(STORE_NAME);
+            store.delete('hadis_data_string');
+            console.log('Old hadis_data_string cleared on DB upgrade.');
+          } catch(ignore) {}
         }
       };
       request.onsuccess = (e) => resolve(e.target.result);
@@ -4936,7 +5179,8 @@ function getDatabaseFromIndexedDB() {
     return new Promise((resolve, reject) => {
       const transaction = db.transaction(STORE_NAME, 'readonly');
       const store = transaction.objectStore(STORE_NAME);
-      const request = store.get('hadis_data_string');
+      // Try new key first, then fall back to old key
+      const request = store.get('hadis_index_string');
       request.onsuccess = (e) => {
         const val = e.target.result;
         if (val && typeof val === 'string') {
@@ -4946,7 +5190,17 @@ function getDatabaseFromIndexedDB() {
             reject(err);
           }
         } else {
-          resolve(null);
+          // Try old key as fallback
+          const req2 = store.get('hadis_data_string');
+          req2.onsuccess = (e2) => {
+            const val2 = e2.target.result;
+            if (val2 && typeof val2 === 'string') {
+              try { resolve(JSON.parse(val2)); } catch(err) { reject(err); }
+            } else {
+              resolve(null);
+            }
+          };
+          req2.onerror = () => resolve(null);
         }
       };
       request.onerror = (e) => reject(e.target.error);
@@ -4963,7 +5217,7 @@ function saveDatabaseToIndexedDB(data) {
       const transaction = db.transaction(STORE_NAME, 'readwrite');
       const store = transaction.objectStore(STORE_NAME);
       const strVal = typeof data === 'string' ? data : JSON.stringify(data);
-      const request = store.put(strVal, 'hadis_data_string');
+      const request = store.put(strVal, 'hadis_index_string');
       request.onsuccess = () => resolve(true);
       request.onerror = (e) => reject(e.target.error);
     });
@@ -4972,8 +5226,126 @@ function saveDatabaseToIndexedDB(data) {
   });
 }
 
+function getChunkFromIndexedDB(chunkIdx) {
+  return openIndexedDB().then(db => {
+    return new Promise((resolve, reject) => {
+      const transaction = db.transaction(STORE_NAME, 'readonly');
+      const store = transaction.objectStore(STORE_NAME);
+      const request = store.get(`chunk_${chunkIdx}`);
+      request.onsuccess = (e) => {
+        const val = e.target.result;
+        if (val && typeof val === 'string') {
+          try {
+            resolve(JSON.parse(val));
+          } catch (err) {
+            reject(err);
+          }
+        } else {
+          resolve(null);
+        }
+      };
+      request.onerror = (e) => reject(e.target.error);
+    });
+  }).catch(err => {
+    console.warn("IndexedDB chunk read failed:", err);
+    return null;
+  });
+}
+
+function saveChunkToIndexedDB(chunkIdx, data) {
+  return openIndexedDB().then(db => {
+    return new Promise((resolve, reject) => {
+      const transaction = db.transaction(STORE_NAME, 'readwrite');
+      const store = transaction.objectStore(STORE_NAME);
+      const strVal = typeof data === 'string' ? data : JSON.stringify(data);
+      const request = store.put(strVal, `chunk_${chunkIdx}`);
+      request.onsuccess = () => resolve(true);
+      request.onerror = (e) => reject(e.target.error);
+    });
+  }).catch(err => {
+    console.warn("IndexedDB chunk write failed:", err);
+  });
+}
+
+function processSearchIndex(indexData) {
+  if (!Array.isArray(indexData) || indexData.length === 0) return;
+  
+  // Auto-detect format: compact index (keys: i,s,r,c,a,t) vs full database (keys: id,status,sources,...)
+  const sample = indexData[0];
+  const isCompact = ('i' in sample && 'a' in sample && !('id' in sample));
+  
+  if (isCompact) {
+    HADIS_DB = indexData.map(x => ({
+      id: x.i,
+      status: x.s === 's' ? 'sahih' : (x.s === 'h' ? 'hasan' : (x.s === 'd' ? 'dhaif' : (x.s === 'm' ? 'maudu' : 'hasan_sahih'))),
+      rawi_awal: x.r,
+      sources: x.c,
+      arabic: x.a,
+      terjemah: x.t,
+      _normArabic: x.a,
+      _normTerjemah: null,
+      _normRawiAwal: null,
+      _normSources: null
+    }));
+    console.log("processSearchIndex: format compact terdeteksi, total:", HADIS_DB.length);
+  } else {
+    // Full database format — use directly
+    HADIS_DB = indexData;
+    console.log("processSearchIndex: format lengkap terdeteksi, total:", HADIS_DB.length);
+  }
+}
+
 async function loadHadisDatabase() {
   const overlay = document.getElementById('db-loading-overlay');
+  
+  if (isDatabaseLoaded) {
+    console.log("Database sudah dimuat secara luring. Lewati proses memuat.");
+    updateHomeStats();
+    renderPopularHadiths();
+    shuffleDailyHadith();
+    if (activePage === 'jelajah') {
+      renderJelajah();
+    }
+    if (pendingSearchQuery) {
+      const qToRun = pendingSearchQuery;
+      pendingSearchQuery = null;
+      runSearch(qToRun);
+    }
+    setLoadProgress(100, "Siap!");
+    hideLoadingOverlay(overlay);
+    return;
+  }
+  
+  // Check if DYNAMIC_HADIS_INDEX or DYNAMIC_HADIS_DB is loaded (via deferred script tag)
+  if (typeof DYNAMIC_HADIS_INDEX !== 'undefined' && Array.isArray(DYNAMIC_HADIS_INDEX) && DYNAMIC_HADIS_INDEX.length > 0) {
+    console.log("Memuat database dari DYNAMIC_HADIS_INDEX (defer script)...");
+    processSearchIndex(DYNAMIC_HADIS_INDEX);
+    groupHadithsByBook();
+    isDatabaseLoaded = true;
+    updateHomeStats();
+    renderPopularHadiths();
+    shuffleDailyHadith();
+    if (activePage === 'jelajah') renderJelajah();
+    if (pendingSearchQuery) { const q = pendingSearchQuery; pendingSearchQuery = null; runSearch(q); }
+    setLoadProgress(100, "Siap!");
+    hideLoadingOverlay(overlay);
+    return;
+  }
+  
+  if (typeof DYNAMIC_HADIS_DB !== 'undefined' && Array.isArray(DYNAMIC_HADIS_DB) && DYNAMIC_HADIS_DB.length > 0) {
+    console.log("Memuat database dari DYNAMIC_HADIS_DB (defer script)...");
+    processSearchIndex(DYNAMIC_HADIS_DB);
+    groupHadithsByBook();
+    isDatabaseLoaded = true;
+    updateHomeStats();
+    renderPopularHadiths();
+    shuffleDailyHadith();
+    if (activePage === 'jelajah') renderJelajah();
+    if (pendingSearchQuery) { const q = pendingSearchQuery; pendingSearchQuery = null; runSearch(q); }
+    setLoadProgress(100, "Siap!");
+    hideLoadingOverlay(overlay);
+    return;
+  }
   
   // 1. Try to load from IndexedDB first (near-instantaneous, ~200ms)
   try {
@@ -4981,10 +5353,10 @@ async function loadHadisDatabase() {
     const cachedData = await getDatabaseFromIndexedDB();
     if (cachedData && Array.isArray(cachedData) && cachedData.length > 0) {
       setLoadProgress(80, "Memproses data dari penyimpanan...");
-      HADIS_DB = cachedData;
+      processSearchIndex(cachedData);
       groupHadithsByBook();
       isDatabaseLoaded = true;
-      console.log("Database berhasil dimuat dari IndexedDB (Akses Offline Instan). Jumlah:", HADIS_DB.length);
+      console.log("Database index berhasil dimuat dari IndexedDB (Akses Offline Instan). Jumlah:", HADIS_DB.length);
       
       updateHomeStats();
       renderPopularHadiths();
@@ -5008,10 +5380,10 @@ async function loadHadisDatabase() {
     console.warn("Gagal memuat dari IndexedDB, beralih ke fetch network...", err);
   }
   
-  // 2. If not found in IndexedDB, fetch from hadis_db.json with progress tracking
+  // 2. If not found in IndexedDB, fetch from hadis_search_index.json with progress tracking
   try {
     setLoadProgress(15, "Menghubungkan ke server database...");
-    const response = await fetch('hadis_db.json');
+    const response = await fetch('hadis_search_index.json');
     if (response.ok) {
       // Use ReadableStream to monitor progress
       const reader = response.body.getReader();
@@ -5027,9 +5399,9 @@ async function loadHadisDatabase() {
         
         const percent = contentLength ? Math.round((receivedLength / contentLength) * 100) : null;
         if (percent !== null) {
-          setLoadProgress(Math.round(15 + percent * 0.7), `Mengunduh database hadis: ${percent}% (${(receivedLength/1024/1024).toFixed(1)} MB)...`);
+          setLoadProgress(Math.round(15 + percent * 0.7), `Mengunduh indeks hadis: ${percent}% (${(receivedLength/1024/1024).toFixed(1)} MB)...`);
         } else {
-          setLoadProgress(50, `Mengunduh database hadis: ${(receivedLength/1024/1024).toFixed(1)} MB...`);
+          setLoadProgress(50, `Mengunduh indeks hadis: ${(receivedLength/1024/1024).toFixed(1)} MB...`);
         }
       }
       
@@ -5046,15 +5418,15 @@ async function loadHadisDatabase() {
       const data = JSON.parse(resultText);
       
       if (Array.isArray(data) && data.length > 0) {
-        HADIS_DB = data;
+        processSearchIndex(data);
         groupHadithsByBook();
         isDatabaseLoaded = true;
-        console.log("Database berhasil diunduh dan diparse. Jumlah:", HADIS_DB.length);
+        console.log("Database index berhasil diunduh dan diparse. Jumlah:", HADIS_DB.length);
         
         // Save to IndexedDB asynchronously for next visits
         setLoadProgress(96, "Menyimpan ke penyimpanan luring...");
         saveDatabaseToIndexedDB(resultText).then(() => {
-          console.log("Database berhasil dicache ke IndexedDB untuk akses offline berikutnya.");
+          console.log("Database index berhasil dicache ke IndexedDB.");
         });
         
         updateHomeStats();
@@ -5077,12 +5449,56 @@ async function loadHadisDatabase() {
       }
     }
   } catch (error) {
-    console.warn("Gagal fetch hadis_db.json. Mencoba memuat via hadis_db.js cadangan...", error);
+    console.warn("Gagal fetch hadis_search_index.json. Mencoba memuat via hadis_search_index.js cadangan...", error);
   }
   
-  // 3. Fallback to loading hadis_db.js dynamically (if offline on first visit)
-  if (typeof DYNAMIC_HADIS_DB !== 'undefined' && Array.isArray(DYNAMIC_HADIS_DB) && DYNAMIC_HADIS_DB.length > 0) {
-    HADIS_DB = DYNAMIC_HADIS_DB;
+  // 3. Try hadis_db.json (full database) as second network fallback
+  try {
+    setLoadProgress(50, "Mencoba memuat database lengkap...");
+    const response2 = await fetch('hadis_db.json');
+    if (response2.ok) {
+      const reader2 = response2.body.getReader();
+      const contentLength2 = +response2.headers.get('Content-Length');
+      let receivedLength2 = 0;
+      let chunks2 = [];
+      while(true) {
+        const {done, value} = await reader2.read();
+        if (done) break;
+        chunks2.push(value);
+        receivedLength2 += value.length;
+        const percent2 = contentLength2 ? Math.round((receivedLength2 / contentLength2) * 100) : null;
+        if (percent2 !== null) {
+          setLoadProgress(Math.round(50 + percent2 * 0.4), `Mengunduh database hadis: ${percent2}% (${(receivedLength2/1024/1024).toFixed(1)} MB)...`);
+        }
+      }
+      setLoadProgress(92, "Mengurai data JSON...");
+      let fullAll = new Uint8Array(receivedLength2);
+      let pos2 = 0;
+      for(let chunk of chunks2) { fullAll.set(chunk, pos2); pos2 += chunk.length; }
+      let fullText = new TextDecoder("utf-8").decode(fullAll);
+      const fullData = JSON.parse(fullText);
+      if (Array.isArray(fullData) && fullData.length > 0) {
+        processSearchIndex(fullData);
+        groupHadithsByBook();
+        isDatabaseLoaded = true;
+        console.log("Database lengkap (hadis_db.json) berhasil dimuat. Jumlah:", HADIS_DB.length);
+        updateHomeStats();
+        renderPopularHadiths();
+        shuffleDailyHadith();
+        if (activePage === 'jelajah') renderJelajah();
+        if (pendingSearchQuery) { const q = pendingSearchQuery; pendingSearchQuery = null; runSearch(q); }
+        setLoadProgress(100, "Siap!");
+        hideLoadingOverlay(overlay);
+        return;
+      }
+    }
+  } catch(err2) {
+    console.warn("Gagal fetch hadis_db.json juga. Mencoba JS cadangan...", err2);
+  }
+  
+  // 4. Fallback to loading hadis_search_index.js dynamically
+  if (typeof DYNAMIC_HADIS_INDEX !== 'undefined' && Array.isArray(DYNAMIC_HADIS_INDEX) && DYNAMIC_HADIS_INDEX.length > 0) {
+    processSearchIndex(DYNAMIC_HADIS_INDEX);
     groupHadithsByBook();
     isDatabaseLoaded = true;
     updateHomeStats();
@@ -5100,22 +5516,22 @@ async function loadHadisDatabase() {
     }
     
     // Save to IndexedDB for next visits
-    saveDatabaseToIndexedDB(DYNAMIC_HADIS_DB);
+    saveDatabaseToIndexedDB(DYNAMIC_HADIS_INDEX);
     hideLoadingOverlay(overlay);
     return;
   }
   
-  setLoadProgress(90, "Memuat berkas cadangan lokal (hadis_db.js)...");
+  setLoadProgress(90, "Memuat berkas cadangan lokal (hadis_search_index.js)...");
   const script = document.createElement('script');
-  script.src = "hadis_db.js";
+  script.src = "hadis_search_index.js";
   script.onload = () => {
-    if (typeof DYNAMIC_HADIS_DB !== 'undefined' && Array.isArray(DYNAMIC_HADIS_DB) && DYNAMIC_HADIS_DB.length > 0) {
-      HADIS_DB = DYNAMIC_HADIS_DB;
+    if (typeof DYNAMIC_HADIS_INDEX !== 'undefined' && Array.isArray(DYNAMIC_HADIS_INDEX) && DYNAMIC_HADIS_INDEX.length > 0) {
+      processSearchIndex(DYNAMIC_HADIS_INDEX);
       groupHadithsByBook();
       isDatabaseLoaded = true;
-      console.log("Database dimuat sukses dari JS dinamis. Jumlah:", HADIS_DB.length);
+      console.log("Database index dimuat sukses dari JS dinamis. Jumlah:", HADIS_DB.length);
       
-      saveDatabaseToIndexedDB(DYNAMIC_HADIS_DB);
+      saveDatabaseToIndexedDB(DYNAMIC_HADIS_INDEX);
       updateHomeStats();
       renderPopularHadiths();
       shuffleDailyHadith();
@@ -5133,11 +5549,35 @@ async function loadHadisDatabase() {
       setLoadProgress(100, "Siap!");
       hideLoadingOverlay(overlay);
     } else {
-      setLoadProgress(0, "Gagal memuat data. Hubungi admin.");
+      setLoadProgress(0, "Gagal memuat data dari hadis_search_index.js.");
     }
   };
   script.onerror = () => {
-    setLoadProgress(0, "Gagal memuat file database. Pastikan file hadis_db.js ada.");
+    console.warn("hadis_search_index.js gagal. Mencoba hadis_db.js...");
+    // 5. Last resort: try the old hadis_db.js (43MB full database)
+    const scriptOld = document.createElement('script');
+    scriptOld.src = "hadis_db.js";
+    scriptOld.onload = () => {
+      if (typeof DYNAMIC_HADIS_DB !== 'undefined' && Array.isArray(DYNAMIC_HADIS_DB) && DYNAMIC_HADIS_DB.length > 0) {
+        processSearchIndex(DYNAMIC_HADIS_DB);
+        groupHadithsByBook();
+        isDatabaseLoaded = true;
+        console.log("Database dimuat dari hadis_db.js (fallback lama). Jumlah:", HADIS_DB.length);
+        updateHomeStats();
+        renderPopularHadiths();
+        shuffleDailyHadith();
+        if (activePage === 'jelajah') renderJelajah();
+        if (pendingSearchQuery) { const q = pendingSearchQuery; pendingSearchQuery = null; runSearch(q); }
+        setLoadProgress(100, "Siap!");
+        hideLoadingOverlay(overlay);
+      } else {
+        setLoadProgress(0, "Gagal memuat semua sumber data.");
+      }
+    };
+    scriptOld.onerror = () => {
+      setLoadProgress(0, "Gagal memuat file database. Pastikan file hadis_search_index.js atau hadis_db.js ada.");
+    };
+    document.head.appendChild(scriptOld);
   };
   document.head.appendChild(script);
 }
