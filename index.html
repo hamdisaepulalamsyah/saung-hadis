@@ -3133,7 +3133,12 @@ async function ensureHadithDetails(h) {
     }
     if (!chunkData) {
       try {
-        const response = await fetch(`chunks/chunk_${chunkIdx}.json`);
+        const controller = new AbortController();
+        const timeoutId = setTimeout(() => controller.abort(), 1500); // 1.5s timeout
+        const response = await fetch(`chunks/chunk_${chunkIdx}.json`, {
+          signal: controller.signal
+        });
+        clearTimeout(timeoutId);
         if (response.ok) {
           chunkData = await response.json();
         }
@@ -4747,12 +4752,7 @@ async function openHadithFromJelajah(id) {
     
     const header = `<div class="section-label">Menampilkan Detail Hadis Pilihan</div>`;
     
-    try {
-      await ensureHadithDetails(hadis);
-    } catch (e) {
-      console.warn("Lazy load failed in openHadithFromJelajah:", e);
-    }
-    
+    // Render card template immediately (no blocking await!)
     const cardHtml = buildCard(hadis);
     container.innerHTML = notice + backBtnHtml + header + cardHtml;
     
@@ -4766,6 +4766,38 @@ async function openHadithFromJelajah(id) {
         det.style.display = 'block';
         det.classList.add('open');
         tog.classList.add('open');
+      }
+      
+      // Load details asynchronously if not already loaded
+      const hasDetails = !!(hadis.sanad && hadis.ulama && hadis.mukhrij);
+      if (!hasDetails) {
+        try {
+          await ensureHadithDetails(hadis);
+          
+          // Update the card header preview texts with the full texts
+          const q = typeof currentSearchQuery !== 'undefined' ? currentSearchQuery : "";
+          const headerArEl = card.querySelector('.hadis-text.arabic');
+          const headerTrEl = card.querySelector('.hadis-trans');
+          if (headerArEl && hadis.arabic) {
+            headerArEl.innerHTML = q ? highlightArabic(hadis.arabic, q) : escapeHtml(hadis.arabic);
+          }
+          if (headerTrEl && hadis.terjemah) {
+            const shortText = hadis.terjemah.substring(0, 130) + (hadis.terjemah.length > 130 ? '...' : '');
+            headerTrEl.innerHTML = `"${q ? highlightIndonesian(shortText, q) : escapeHtml(shortText)}"`;
+          }
+          
+          const content = buildCardDetailContent(hadis, q);
+          det.innerHTML = content;
+          det.setAttribute('data-loaded', 'true');
+          resolveTransliterationPlaceholders();
+        } catch (err) {
+          det.innerHTML = `
+            <div class="api-notice" style="margin: 1.5rem auto; text-align: center; color: #dc3545;">
+              ⚠️ Gagal memuat detail: ${err.message}. Ketuk untuk coba lagi.
+            </div>
+          `;
+          det.setAttribute('data-loaded', 'false');
+        }
       }
     }
   }
