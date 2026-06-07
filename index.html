@@ -3188,7 +3188,16 @@ function loadChunkScript(chunkIdx) {
     }
     const script = document.createElement('script');
     script.src = `chunks/chunk_${chunkIdx}.js`;
+    
+    const timeoutId = setTimeout(() => {
+      script.onload = null;
+      script.onerror = null;
+      script.remove();
+      reject(new Error(`Pemuatan script chunks/chunk_${chunkIdx}.js melampaui batas waktu (timeout)`));
+    }, 4000);
+    
     script.onload = () => {
+      clearTimeout(timeoutId);
       if (typeof LOADED_HADITH_CHUNKS !== 'undefined' && LOADED_HADITH_CHUNKS[chunkIdx]) {
         resolve(LOADED_HADITH_CHUNKS[chunkIdx]);
       } else {
@@ -3197,6 +3206,7 @@ function loadChunkScript(chunkIdx) {
       script.remove();
     };
     script.onerror = () => {
+      clearTimeout(timeoutId);
       reject(new Error(`Gagal memuat script chunks/chunk_${chunkIdx}.js`));
       script.remove();
     };
@@ -3565,9 +3575,18 @@ function setFilter(el, val) {
 // ==========================================================================
 // SEARCH LOGIC & SHIMMER LOADING EFFECT
 // ==========================================================================
-function quickSearch(q) {
-  document.getElementById('q-home').value = q;
-  doSearch();
+function quickSearch(q, id = null) {
+  const qHome = document.getElementById('q-home');
+  const qSearch = document.getElementById('q-search');
+  if (qHome) qHome.value = q;
+  if (qSearch) qSearch.value = q;
+  currentSearchQuery = q;
+  
+  if (id) {
+    openHadithFromJelajah(id);
+  } else {
+    doSearch();
+  }
 }
 
 // Status Normalizer for robust mapping of variants (e.g. hasan sahih, dhaif jiddan)
@@ -3662,52 +3681,62 @@ function runSearch(q) {
 
   // Simulate High Performance API Response Delay
   setTimeout(() => {
-    const normQ = normalizeArabic(q);
-    const normIdQ = normalizeIndonesian(q);
-    
-    const hasArabic = /[\u0600-\u06FF]/.test(q);
-    const hasIndonesian = !hasArabic || /[a-zA-Z0-9]/.test(q);
-    
-    currentSearchResults = HADIS_DB.filter(h => {
-      let matchQ = !q;
-      if (q) {
-        if (hasArabic && h._normArabic && h._normArabic.includes(normQ)) {
-          matchQ = true;
-        }
-        if (!matchQ && hasIndonesian) {
-          if (h._normTerjemah && h._normTerjemah.includes(normIdQ)) {
-            matchQ = true;
-          } else if (h._normRawiAwal && h._normRawiAwal.includes(normIdQ)) {
-            matchQ = true;
-          } else if (h._normSources && h._normSources.some(s => s.includes(normIdQ))) {
+    try {
+      const normQ = normalizeArabic(q);
+      const normIdQ = normalizeIndonesian(q);
+      
+      const hasArabic = /[\u0600-\u06FF]/.test(q);
+      const hasIndonesian = !hasArabic || /[a-zA-Z0-9]/.test(q);
+      
+      currentSearchResults = HADIS_DB.filter(h => {
+        let matchQ = !q;
+        if (q) {
+          if (hasArabic && h._normArabic && h._normArabic.includes(normQ)) {
             matchQ = true;
           }
+          if (!matchQ && hasIndonesian) {
+            if (h._normTerjemah && h._normTerjemah.includes(normIdQ)) {
+              matchQ = true;
+            } else if (h._normRawiAwal && h._normRawiAwal.includes(normIdQ)) {
+              matchQ = true;
+            } else if (h._normSources && h._normSources.some(s => s.includes(normIdQ))) {
+              matchQ = true;
+            }
+          }
         }
-      }
-        
-      let matchF = activeFilter === 'all';
-      if (!matchF) {
-        const normStatus = normalizeStatus(h.status);
-        if (activeFilter === 'sahih') {
-          matchF = (normStatus === 'sahih' || normStatus === 'hasan_sahih');
-        } else if (activeFilter === 'hasan') {
-          matchF = (normStatus === 'hasan' || normStatus === 'hasan_sahih');
-        } else if (activeFilter === 'dhaif') {
-          matchF = (normStatus === 'dhaif');
-        } else if (activeFilter === 'maudu') {
-          matchF = (normStatus === 'maudu');
+          
+        let matchF = activeFilter === 'all';
+        if (!matchF) {
+          const normStatus = normalizeStatus(h.status);
+          if (activeFilter === 'sahih') {
+            matchF = (normStatus === 'sahih' || normStatus === 'hasan_sahih');
+          } else if (activeFilter === 'hasan') {
+            matchF = (normStatus === 'hasan' || normStatus === 'hasan_sahih');
+          } else if (activeFilter === 'dhaif') {
+            matchF = (normStatus === 'dhaif');
+          } else if (activeFilter === 'maudu') {
+            matchF = (normStatus === 'maudu');
+          }
         }
-      }
-      return matchQ && matchF;
-    });
-    
-    currentSearchPage = 1;
-    currentSearchQuery = q;
-    renderResults(container);
-    
-    // Hide Shimmer & Reveal Beautiful Rendered Cards
-    loadingView.style.display = 'none';
-    container.style.display = 'block';
+        return matchQ && matchF;
+      });
+      
+      currentSearchPage = 1;
+      currentSearchQuery = q;
+      renderResults(container);
+    } catch (err) {
+      console.error("Kesalahan pencarian:", err);
+      container.innerHTML = `
+        <div class="empty">
+          <div class="empty-icon">⚠️</div>
+          <h3>Terjadi Kesalahan</h3>
+          <p>Gagal memproses pencarian: ${err.message}</p>
+        </div>`;
+    } finally {
+      // Hide Shimmer & Reveal Beautiful Rendered Cards
+      loadingView.style.display = 'none';
+      container.style.display = 'block';
+    }
   }, 250);
 }
 
@@ -5125,8 +5154,14 @@ function openHadithDynamic(bookKey, number, bookName) {
     document.head.appendChild(style);
   }
   
-  fetch('https://api.hadith.gading.dev/books/' + bookKey + '/' + number)
+  const controller = new AbortController();
+  const timeoutId = setTimeout(() => controller.abort(), 6000); // 6s timeout
+  
+  fetch('https://api.hadith.gading.dev/books/' + bookKey + '/' + number, {
+    signal: controller.signal
+  })
     .then(res => {
+      clearTimeout(timeoutId);
       if (!res.ok) throw new Error("Hadis tidak ditemukan di server referensi.");
       return res.json();
     })
@@ -5827,7 +5862,7 @@ function renderPopularHadiths() {
     const escapedSearchVal = escapeJsString(searchVal);
     
     return `
-      <div class="quick-card" onclick="openHadithFromJelajah('${h.id}')">
+      <div class="quick-card" onclick="quickSearch('${escapedSearchVal}', '${h.id}')">
         <div class="qc-icon">${icon}</div>
         <div class="qc-title">${title}</div>
         <div class="qc-desc" style="font-size: 11px; color: var(--apple-grey); margin-top: 4px; line-height: 1.45; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden;">${transSnippet}</div>
