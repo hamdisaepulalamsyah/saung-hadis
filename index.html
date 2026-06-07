@@ -2547,45 +2547,6 @@ body.dark-theme .result-card:hover, body.dark-theme .quick-card:hover, body.dark
   backdrop-filter: blur(8px);
   -webkit-backdrop-filter: blur(8px);
 }
-/* Search mode tabs styling (ILHA24 Edition) */
-.search-mode-tabs {
-  display: flex;
-  justify-content: center;
-  gap: 12px;
-  margin-top: 14px;
-  margin-bottom: 4px;
-}
-.search-mode-tab {
-  font-size: 13px;
-  font-weight: 600;
-  padding: 6px 16px;
-  border-radius: var(--radius-pill);
-  cursor: pointer;
-  transition: all 0.2s ease;
-  color: var(--apple-grey);
-  border: 1px solid transparent;
-  background: rgba(0, 0, 0, 0.03);
-}
-.search-mode-tab:hover {
-  color: var(--apple-dark);
-  background: rgba(0, 0, 0, 0.05);
-}
-.search-mode-tab.active {
-  background: var(--apple-light-grey);
-  color: var(--apple-dark);
-  border-color: var(--apple-border);
-}
-body.dark-theme .search-mode-tab {
-  background: rgba(255, 255, 255, 0.03);
-}
-body.dark-theme .search-mode-tab:hover {
-  color: var(--apple-dark);
-  background: rgba(255, 255, 255, 0.06);
-}
-body.dark-theme .search-mode-tab.active {
-  background: var(--apple-light-grey);
-  color: var(--apple-dark);
-}
 </style>
 
 <header class="header">
@@ -2805,10 +2766,6 @@ body.dark-theme .search-mode-tab.active {
             </svg>
           </button>
           <button class="search-btn" onclick="doSearchPage()">Cari</button>
-        </div>
-        <div class="search-mode-tabs">
-          <div class="search-mode-tab active" id="mode-offline" onclick="setSearchMode('offline')">🔍 Database Lokal</div>
-          <div class="search-mode-tab" id="mode-online" onclick="setSearchMode('online')">🌐 Dorar.net (Online Arab)</div>
         </div>
       </div>
     </div>
@@ -3711,122 +3668,7 @@ function doSearchPage() {
   runSearch(q);
 }
 
-let currentSearchMode = 'offline';
-
-function setSearchMode(mode) {
-  currentSearchMode = mode;
-  document.querySelectorAll('.search-mode-tab').forEach(el => el.classList.remove('active'));
-  if (mode === 'offline') {
-    const tabEl = document.getElementById('mode-offline');
-    if (tabEl) tabEl.classList.add('active');
-    const inputEl = document.getElementById('q-search');
-    if (inputEl) inputEl.placeholder = "Ketik potongan hadis (Arab/Indonesia) untuk takhrij...";
-  } else {
-    const tabEl = document.getElementById('mode-online');
-    if (tabEl) tabEl.classList.add('active');
-    const inputEl = document.getElementById('q-search');
-    if (inputEl) inputEl.placeholder = "Ketik kata kunci Arab untuk mencari di Dorar.net secara online...";
-  }
-}
-
-function runSearchOnline(q) {
-  const container = document.getElementById('results-container');
-  const loadingView = document.getElementById('loading-view');
-  
-  if (!q) {
-    if (loadingView) loadingView.style.display = 'none';
-    container.style.display = 'block';
-    container.innerHTML = `
-      <div class="empty">
-        <div class="empty-icon">🔍</div>
-        <h3>Mulai Pencarian Online</h3>
-        <p>Ketik kata kunci potongan hadis dalam bahasa Arab untuk mencari di Dorar.net.</p>
-      </div>`;
-    return;
-  }
-
-  // Display Premium Shimmer Screen & Hide Results
-  container.style.display = 'none';
-  if (loadingView) loadingView.style.display = 'block';
-
-  fetch('/api/dorar?value=' + encodeURIComponent(q))
-    .then(res => {
-      if (!res.ok) throw new Error("Gagal mengambil data dari server Dorar.");
-      return res.json();
-    })
-    .then(json => {
-      if (json.error) throw new Error(json.error);
-      const list = json.data || [];
-      
-      currentSearchResults = list.map((item, idx) => {
-        const strId = `online_${idx}`;
-        
-        let status = 'sahih';
-        const grade = item.grade || '';
-        if (grade.includes('ضعيف') || grade.includes('منكر') || grade.includes('متروك') || grade.includes('موضوع') || grade.includes('باطل') || grade.includes('لا يصح') || grade.includes('كذب')) {
-          status = 'dhaif';
-        } else if (grade.includes('حسن') || grade.includes('جيد')) {
-          status = 'hasan';
-        }
-        
-        return {
-          id: strId,
-          arabic: item.hadith,
-          terjemah: `Mukhrij: ${item.book} (No/Hlm: ${item.numberOrPage}) | Penilai: ${item.mohdith} | Derajat: ${item.grade}`,
-          status: status,
-          rawi_awal: item.rawi,
-          sources: [item.book + ' No. ' + item.numberOrPage],
-          sanad: [
-            { name_ar: "الرسول محمد ﷺ", name_translit: "al-Rasūl Muḥammad ﷺ", role: "Muballigh Al-Wahyu", status: "ma'shum" },
-            { name_ar: item.rawi, name_translit: item.rawi, role: "Sahabat (Rawi Awal)", status: "sahabat" },
-            { name_ar: item.mohdith, name_translit: item.mohdith, role: "Muhaddith (Penilai)", status: "tsiqah" }
-          ],
-          hukum_detail: `Takhrij menurut Kitab ${item.book} (Halaman/Nomor: ${item.numberOrPage}). Diperiksa oleh ${item.mohdith} dengan derajat kesahihan: ${item.grade}.`,
-          ulama: [
-            { n: item.mohdith, v: item.grade, s: status }
-          ],
-          mukhrij: [
-            {
-              n_ar: item.book,
-              n_translit: item.book,
-              b_ar: item.book,
-              b_translit: item.book,
-              b: item.book,
-              no: item.numberOrPage
-            }
-          ]
-        };
-      });
-
-      currentSearchResults.forEach(h => {
-        DYNAMIC_HADITH_CACHE[h.id] = h;
-      });
-
-      currentSearchPage = 1;
-      currentSearchQuery = q;
-      renderResults(container);
-    })
-    .catch(err => {
-      console.error("Kesalahan pencarian online:", err);
-      container.innerHTML = `
-        <div class="empty">
-          <div class="empty-icon">⚠️</div>
-          <h3>Gagal Memuat Hasil Online</h3>
-          <p>${err.message}<br>Pastikan kata kunci dalam bahasa Arab dan koneksi internet aktif.</p>
-        </div>`;
-    })
-    .finally(() => {
-      if (loadingView) loadingView.style.display = 'none';
-      container.style.display = 'block';
-    });
-}
-
 function runSearch(q) {
-  if (currentSearchMode === 'online') {
-    runSearchOnline(q);
-    return;
-  }
-  
   const container = document.getElementById('results-container');
   const loadingView = document.getElementById('loading-view');
   
@@ -3922,6 +3764,97 @@ function runSearch(q) {
       container.style.display = 'block';
     }
   }, 250);
+}
+
+function openHadithFromDorar(bookName, number) {
+  showPage('cari');
+  const container = document.getElementById('results-container');
+  
+  container.innerHTML = `
+    <div class="api-notice">✦ Saung Hadis — Mengambil data dari Dorar.net (Online)...</div>
+    <div style="display:flex; flex-direction:column; align-items:center; justify-content:center; padding: 6rem 2rem; gap: 1.5rem;">
+      <div class="spinner" style="width: 36px; height: 36px; border: 3px solid rgba(184, 134, 11, 0.15); border-top-color: var(--accent-gold); border-radius: 50%; animation: db-loading-spin 1s infinite linear;"></div>
+      <div style="font-size: 14px; color: var(--apple-grey); font-weight: 500;">Mencari di Dorar.net: ${bookName} No. ${number}...</div>
+    </div>
+  `;
+  
+  if (!document.getElementById('spinner-style-elem')) {
+    const style = document.createElement('style');
+    style.id = 'spinner-style-elem';
+    style.innerHTML = '@keyframes db-loading-spin { 0% { transform: rotate(0deg); } 100% { transform: rotate(360deg); } }';
+    document.head.appendChild(style);
+  }
+
+  const searchQuery = `${bookName} ${number}`;
+  
+  fetch('/api/dorar?value=' + encodeURIComponent(searchQuery))
+    .then(res => {
+      if (!res.ok) throw new Error("Gagal terhubung ke server Dorar.net.");
+      return res.json();
+    })
+    .then(json => {
+      if (json.error) throw new Error(json.error);
+      const list = json.data || [];
+      if (list.length === 0) {
+        throw new Error("Hadis tidak ditemukan di Dorar.net.");
+      }
+      
+      const bestMatch = list.find(item => item.numberOrPage.includes(number)) || list[0];
+      
+      let status = 'sahih';
+      const grade = bestMatch.grade || '';
+      if (grade.includes('ضعيف') || grade.includes('منكر') || grade.includes('متروك') || grade.includes('موضوع') || grade.includes('باطل') || grade.includes('لا يصح') || grade.includes('كذب')) {
+        status = 'dhaif';
+      } else if (grade.includes('حسن') || grade.includes('جيد')) {
+        status = 'hasan';
+      }
+      
+      const dynamicHadith = {
+        id: 'dyn_dorar_' + encodeURIComponent(bookName) + '_' + number,
+        arabic: bestMatch.hadith,
+        terjemah: `Diunduh dari Dorar.net. Kitab: ${bestMatch.book} (No/Hlm: ${bestMatch.numberOrPage}) | Perawi Awal: ${bestMatch.rawi} | Penilai: ${bestMatch.mohdith} | Kesimpulan Hukum: ${bestMatch.grade}`,
+        status: status,
+        rawi_awal: bestMatch.rawi,
+        sources: [`${bestMatch.book} No. ${bestMatch.numberOrPage}`],
+        sanad: [
+          { name_ar: "الرسول محمد ﷺ", name_translit: "al-Rasūl Muḥammad ﷺ", role: "Muballigh Al-Wahyu", status: "ma'shum" },
+          { name_ar: bestMatch.rawi, name_translit: bestMatch.rawi, role: "Sahabat (Rawi Awal)", status: "sahabat" },
+          { name_ar: bestMatch.mohdith, name_translit: bestMatch.mohdith, role: "Muhaddith (Penilai)", status: "tsiqah" },
+          { name_ar: bestMatch.book, name_translit: bestMatch.book, role: "Mukhrij (Sumber Kitab)", status: "imam" }
+        ],
+        hukum_detail: `Hadis ini diunduh secara dinamis dari Dorar.net. Takhrij detail menurut Kitab ${bestMatch.book} (Halaman/Nomor: ${bestMatch.numberOrPage}). Diperiksa oleh ${bestMatch.mohdith} dengan kesimpulan: ${bestMatch.grade}.`,
+        ulama: [
+          { n: bestMatch.mohdith, v: bestMatch.grade, s: status }
+        ],
+        mukhrij: [
+          {
+            n_ar: bestMatch.book,
+            n_translit: bestMatch.book,
+            b_ar: bestMatch.book,
+            b_translit: bestMatch.book,
+            b: bestMatch.book,
+            no: bestMatch.numberOrPage
+          }
+        ]
+      };
+      
+      DYNAMIC_HADITH_CACHE[dynamicHadith.id] = dynamicHadith;
+      saveDynamicHadithToStorage(dynamicHadith);
+      
+      openHadithFromJelajah(dynamicHadith.id);
+    })
+    .catch(err => {
+      console.error(err);
+      container.innerHTML = `
+        <div class="api-notice">✦ Saung Hadis — Terjadi Kesalahan</div>
+        <div class="empty">
+          <div class="empty-icon">⚠️</div>
+          <h3>Gagal Memuat Hadis Online</h3>
+          <p>${err.message}<br>Pastikan koneksi internet aktif.</p>
+          <button class="back-btn" style="margin-top:1.5rem;" onclick="showPage('cari')">Kembali</button>
+        </div>
+      `;
+    });
 }
 
 // ==========================================================================
@@ -4152,10 +4085,10 @@ function buildCardDetailContent(h, q = "") {
       `;
     } else {
       return `
-        <div class="mukhrij-item" style="padding: 10px 14px; margin-bottom: 6px; border-radius: 8px; background: rgba(255, 255, 255, 0.01); border: 1px solid rgba(255, 255, 255, 0.03); font-size: 13.5px; line-height: 1.5; color: var(--text-muted);">
-          <span style="color: var(--apple-grey); margin-right: 8px;">•</span>
+        <div class="mukhrij-item clickable-takhrij" onclick="event.stopPropagation(); openHadithFromDorar('${m.n_ar || bookName}', '${m.no}')" style="padding: 10px 14px; margin-bottom: 6px; border-radius: 8px; background: rgba(255, 255, 255, 0.03); border: 1px solid rgba(184, 134, 11, 0.15); font-size: 13.5px; line-height: 1.5; color: var(--text-muted); cursor: pointer; transition: all 0.2s ease;">
+          <span style="color: var(--accent-gold); margin-right: 8px;">•</span>
           <span>
-            <strong>${bookName}</strong>, bab <span class="translit-placeholder" data-arabic="${babAr || kitabAr}" data-fallback="${babFallback || kitabFallback}">${babFallback || kitabFallback}</span>, no. ${m.no}.
+            <strong>${bookName}</strong>, bab <span class="translit-placeholder" data-arabic="${babAr || kitabAr}" data-fallback="${babFallback || kitabFallback}">${babFallback || kitabFallback}</span>, no. ${m.no} <span style="font-size: 11px; color: var(--accent-gold); margin-left: 6px; font-weight: 600;">(Lihat Online ➔)</span>
           </span>
         </div>
       `;
@@ -5434,16 +5367,8 @@ function openHadithDynamic(bookKey, number, bookName) {
       openHadithFromJelajah(dynamicHadith.id);
     })
     .catch(err => {
-      console.error(err);
-      container.innerHTML = `
-        <div class="api-notice">✦ Saung Hadis — Terjadi Kesalahan</div>
-        <div class="empty">
-          <div class="empty-icon">⚠️</div>
-          <h3>Gagal Memuat Hadis Online</h3>
-          <p>${err.message}<br>Pastikan koneksi internet aktif dan nomor hadis yang dicari valid.</p>
-          <button class="back-btn" style="margin-top:1.5rem;" onclick="showPage('cari')">Kembali</button>
-        </div>
-      `;
+      console.warn("Gading API gagal, mengalihkan pencarian luring ke Dorar.net...", err);
+      openHadithFromDorar(bookName, number);
     });
 }
 
