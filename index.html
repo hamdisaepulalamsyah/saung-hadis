@@ -3173,6 +3173,34 @@ function classifyMukhrijBook(n_translit) {
 const DYNAMIC_HADITH_CACHE = {};
 const chunkCache = {};
 
+function saveDynamicHadithToStorage(hadith) {
+  try {
+    const listJson = localStorage.getItem('saung_hadis_dynamic_list') || '[]';
+    const list = JSON.parse(listJson);
+    const filtered = list.filter(h => h.id !== hadith.id);
+    filtered.push(hadith);
+    localStorage.setItem('saung_hadis_dynamic_list', JSON.stringify(filtered));
+  } catch (e) {
+    console.warn("Gagal menyimpan hadis dinamis ke localStorage:", e);
+  }
+}
+
+function loadDynamicHadithsFromStorage() {
+  try {
+    const listJson = localStorage.getItem('saung_hadis_dynamic_list');
+    if (listJson) {
+      const list = JSON.parse(listJson);
+      if (Array.isArray(list)) {
+        list.forEach(h => {
+          DYNAMIC_HADITH_CACHE[h.id] = h;
+        });
+      }
+    }
+  } catch (e) {
+    console.warn("Gagal memuat hadis dinamis dari localStorage:", e);
+  }
+}
+
 function findHadith(id) {
   if (typeof id === 'string' && id.startsWith('dyn_')) {
     return DYNAMIC_HADITH_CACHE[id] || null;
@@ -5878,6 +5906,7 @@ function renderPopularHadiths() {
 // ==========================================================================
 function initializeApp() {
   initTheme();
+  loadDynamicHadithsFromStorage();
   ['q-home', 'q-search'].forEach(id => {
     const el = document.getElementById(id);
     if (el) {
