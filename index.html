@@ -6,6 +6,18 @@
   <title>Saung Hadis — Ensiklopedia & Verifikasi Hadis</title>
   <meta name="description" content="Pencarian, takhrij, dan visualisasi silsilah sanad hadis dari sumber terpercaya: Dorar, HadeethEnc, dan Shamela.">
   
+  <!-- Immediate theme initialization to prevent flash-of-light-theme -->
+  <script>
+    (function() {
+      const savedTheme = localStorage.getItem('saung_hadis_theme');
+      const isDark = savedTheme === 'dark' || (!savedTheme && window.matchMedia('(prefers-color-scheme: dark)').matches);
+      if (isDark) {
+        document.documentElement.classList.add('dark');
+        document.documentElement.style.backgroundColor = '#121214';
+      }
+    })();
+  </script>
+  
   <!-- Dynamic Database Script for CORS-free local loading -->
   <script src="hadis_search_index.js" defer></script>
   <script src="hadis_db.js" defer></script>
@@ -113,13 +125,13 @@
             "arabic": ["'Scheherazade New'", "serif"]
           },
           fontSize: {
-            "body-lg": ["18px", {"lineHeight": "1.8", "letterSpacing": "0.01em", "fontWeight": "400"}],
-            "headline-lg": ["32px", {"lineHeight": "1.3", "letterSpacing": "-0.01em", "fontWeight": "600"}],
-            "headline-xl": ["56px", {"lineHeight": "1.15", "letterSpacing": "-0.03em", "fontWeight": "700"}],
-            "headline-lg-mobile": ["26px", {"lineHeight": "1.3", "letterSpacing": "-0.01em", "fontWeight": "600"}],
-            "body-md": ["16px", {"lineHeight": "1.7", "letterSpacing": "0.01em", "fontWeight": "400"}],
-            "label-sm": ["13px", {"lineHeight": "1", "letterSpacing": "0.05em", "fontWeight": "600"}],
-            "arabic-display": ["36px", {"lineHeight": "64px", "fontWeight": "400"}]
+            "body-lg": ["16px", {"lineHeight": "1.7", "letterSpacing": "0.01em", "fontWeight": "400"}],
+            "headline-lg": ["28px", {"lineHeight": "1.3", "letterSpacing": "-0.01em", "fontWeight": "600"}],
+            "headline-xl": ["42px", {"lineHeight": "1.2", "letterSpacing": "-0.02em", "fontWeight": "700"}],
+            "headline-lg-mobile": ["22px", {"lineHeight": "1.3", "letterSpacing": "-0.01em", "fontWeight": "600"}],
+            "body-md": ["14.5px", {"lineHeight": "1.6", "letterSpacing": "0.01em", "fontWeight": "400"}],
+            "label-sm": ["12px", {"lineHeight": "1", "letterSpacing": "0.04em", "fontWeight": "600"}],
+            "arabic-display": ["32px", {"lineHeight": "54px", "fontWeight": "400"}]
           }
         },
       },
@@ -137,42 +149,38 @@
     }
     
     :root {
-      /* Serene Scholar Palette (Stitch M3) */
-      --apple-bg: #faf8ff;
+      /* Apple Palette */
+      --apple-bg: #f5f5f7;
       --apple-white: #ffffff;
-      --apple-dark: #131b2e;
-      --apple-grey: #717973;
-      --apple-light-grey: #dae2fd;
-      --apple-border: rgba(0, 0, 0, 0.03);
-      --apple-text-secondary: #414844;
-      --apple-dark-hover: #012d1d;
+      --apple-dark: #1d1d1f;
+      --apple-grey: #86868b;
+      --apple-light-grey: #e8e8ed;
+      --apple-border: rgba(0, 0, 0, 0.08);
+      --apple-text-secondary: #333336;
+      --apple-dark-hover: #333336;
       
       /* Accents */
-      --accent-gold: #2c694e;
-      --accent-gold-light: rgba(44, 105, 78, 0.06);
-      --accent-green: #012d1d;
-      --accent-green-light: rgba(1, 45, 29, 0.05);
-      --accent-blue: #3f6653;
-      --accent-blue-light: #eaedff;
+      --accent-gold: #b8860b;
+      --accent-gold-light: #fef9ec;
+      --accent-green: #1a472a;
+      --accent-green-light: #eaf4ee;
+      --accent-blue: #0066cc;
+      --accent-blue-light: #f0f7ff;
       
       /* Dynamic Backgrounds */
-      --header-bg: rgba(250, 248, 255, 0.8);
-      --card-detail-bg: #faf8ff;
+      --header-bg: rgba(255, 255, 255, 0.72);
+      --card-detail-bg: #fafafb;
       
-      /* Border Radii (Serene Scholar super-rounded) */
+      /* Border Radii */
       --radius-sm: 8px;
       --radius-md: 12px;
-      --radius-lg: 16px;
-      --radius-xl: 24px;
-      --radius-2xl: 32px;
-      --radius-3xl: 40px;
+      --radius-lg: 20px;
       --radius-pill: 9999px;
       
-      /* Shadows (Subtle depth) */
-      --shadow-sm: 0 1px 3px rgba(0, 0, 0, 0.02);
-      --shadow-md: 0 4px 20px -2px rgba(0, 0, 0, 0.04), 0 2px 8px -2px rgba(0, 0, 0, 0.02);
-      --shadow-lg: 0 8px 24px rgba(0, 0, 0, 0.04);
-      --shadow-xl: 0 12px 40px rgba(0, 0, 0, 0.06);
+      /* Shadows */
+      --shadow-sm: 0 2px 8px rgba(0, 0, 0, 0.04);
+      --shadow-md: 0 8px 30px rgba(0, 0, 0, 0.06);
+      --shadow-lg: 0 12px 40px rgba(0, 0, 0, 0.1);
       
       /* Fonts */
       --font-latin: 'Inter', -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
@@ -182,28 +190,28 @@
     }
 
     body.dark-theme {
-      --apple-bg: #101412;
-      --apple-white: #1c211e;
-      --apple-dark: #e0e3df;
-      --apple-grey: #8b928c;
-      --apple-light-grey: #181d1a;
-      --apple-border: rgba(245, 242, 233, 0.1);
-      --apple-text-secondary: #c1c8c1;
-      --apple-dark-hover: #a9cfb7;
+      --apple-bg: #121214;
+      --apple-white: #1d1d1f;
+      --apple-dark: #f5f5f7;
+      --apple-grey: #98989d;
+      --apple-light-grey: #2c2c2e;
+      --apple-border: rgba(255, 255, 255, 0.1);
+      --apple-text-secondary: #d2d2d7;
+      --apple-dark-hover: #e8e8ed;
       
-      /* Accents (Dark Mode) */
-      --accent-gold: #c9c6be;
-      --accent-gold-light: rgba(201, 198, 190, 0.1);
-      --accent-green: #a9cfb7;
-      --accent-green-light: rgba(169, 207, 183, 0.08);
-      --accent-blue: #a9cfb7;
-      --accent-blue-light: #1c211e;
+      /* Accents (Adjusted for Dark Mode Contrast) */
+      --accent-gold: #e5b842;
+      --accent-gold-light: #2c2516;
+      --accent-green: #48a06a;
+      --accent-green-light: #162a1c;
+      --accent-blue: #4da3ff;
+      --accent-blue-light: #12253a;
       
-      --header-bg: rgba(16, 20, 18, 0.8);
-      --card-detail-bg: #181d1a;
+      --header-bg: rgba(29, 29, 31, 0.72);
+      --card-detail-bg: #151517;
       
       /* Shadows (Softer for dark surfaces) */
-      --shadow-sm: 0 2px 8px rgba(0, 0, 0, 0.3);
+      --shadow-sm: 0 2px 8px rgba(0, 0, 0, 0.2);
       --shadow-md: 0 8px 30px rgba(0, 0, 0, 0.4);
       --shadow-lg: 0 12px 40px rgba(0, 0, 0, 0.5);
       --shadow-xl: 0 16px 48px rgba(0, 0, 0, 0.6);
@@ -266,7 +274,7 @@
       background-color: rgba(255, 255, 255, 0.4);
     }
     .glass {
-      background: rgba(250, 248, 255, 0.65);
+      background: rgba(255, 255, 255, 0.6);
       backdrop-filter: blur(12px);
       -webkit-backdrop-filter: blur(12px);
     }
@@ -280,28 +288,28 @@
       box-shadow: 0 4px 20px -2px rgba(0, 0, 0, 0.04), 0 2px 8px -2px rgba(0, 0, 0, 0.02);
     }
     .gradient-mesh {
-      background-color: #faf8ff;
+      background-color: var(--apple-bg);
       background-image: 
-        radial-gradient(at 0% 0%, rgba(165, 208, 185, 0.1) 0px, transparent 50%),
-        radial-gradient(at 100% 0%, rgba(177, 240, 206, 0.1) 0px, transparent 50%),
-        radial-gradient(at 50% 100%, rgba(210, 217, 244, 0.15) 0px, transparent 50%);
+        radial-gradient(at 0% 0%, rgba(26, 71, 42, 0.04) 0px, transparent 50%),
+        radial-gradient(at 100% 0%, rgba(184, 134, 11, 0.04) 0px, transparent 50%),
+        radial-gradient(at 50% 100%, rgba(0, 102, 204, 0.04) 0px, transparent 50%);
     }
     body.dark-theme .glass-effect {
-      background-color: rgba(26, 28, 26, 0.8);
+      background-color: rgba(29, 29, 31, 0.8);
     }
     body.dark-theme .glass {
-      background: rgba(16, 20, 18, 0.65);
+      background: rgba(18, 18, 20, 0.65);
     }
     body.dark-theme .glass-panel {
-      background: rgba(26, 28, 26, 0.8);
-      border: 1px solid rgba(245, 242, 233, 0.1);
+      background: rgba(29, 29, 31, 0.65);
+      border: 1px solid rgba(255, 255, 255, 0.08);
     }
     body.dark-theme .gradient-mesh {
-      background-color: #101412;
+      background-color: #121214;
       background-image: 
-        radial-gradient(at 0% 0%, rgba(169, 207, 183, 0.05) 0px, transparent 50%),
-        radial-gradient(at 100% 0%, rgba(169, 207, 183, 0.05) 0px, transparent 50%),
-        radial-gradient(at 50% 100%, rgba(28, 33, 30, 0.15) 0px, transparent 50%);
+        radial-gradient(at 0% 0%, rgba(72, 160, 106, 0.05) 0px, transparent 50%),
+        radial-gradient(at 100% 0%, rgba(229, 184, 66, 0.04) 0px, transparent 50%),
+        radial-gradient(at 50% 100%, rgba(44, 44, 46, 0.15) 0px, transparent 50%);
     }
     .material-symbols-outlined {
       font-variation-settings: 'FILL' 0, 'wght' 300, 'GRAD' 0, 'opsz' 24;
@@ -434,24 +442,24 @@
       50% { transform: scale(1.03); opacity: 1; box-shadow: 0 0 10px rgba(184, 134, 11, 0.2); }
     }
     .hero h1 { 
-      font-size: 46px; 
+      font-size: 38px; 
       font-weight: 700; 
       color: var(--apple-dark); 
       margin-bottom: 0.5rem; 
-      letter-spacing: -0.03em;
+      letter-spacing: -0.02em;
     }
     .hero-arabic {
       font-family: var(--font-arabic);
-      font-size: 36px; 
+      font-size: 30px; 
       color: var(--accent-green); 
-      margin-bottom: 1.2rem;
+      margin-bottom: 1rem;
       direction: rtl; 
       line-height: 1.3;
     }
     .hero p { 
-      font-size: 17px; 
+      font-size: 15px; 
       color: var(--apple-grey); 
-      margin-bottom: 3rem; 
+      margin-bottom: 2rem; 
       max-width: 540px; 
       margin-left: auto; 
       margin-right: auto;
@@ -510,7 +518,7 @@
       border: none; 
       outline: none; 
       background: none;
-      font-size: 18px; 
+      font-size: 16px; 
       color: var(--apple-dark);
       padding: 10px 14px;
       direction: ltr;
@@ -529,12 +537,12 @@
       text-align: right;
       direction: rtl;
       font-family: var(--font-arabic), var(--font-latin);
-      font-size: 22px;
-      padding: 4px 14px;
+      font-size: 18px;
+      padding: 8px 14px;
     }
     .search-input::placeholder { 
       color: var(--apple-grey); 
-      font-size: 16px;
+      font-size: 15px;
       font-family: var(--font-latin);
     }
     .search-btn {
@@ -705,10 +713,10 @@
     }
     
     .card-header {
-      padding: 1.75rem 2rem;
+      padding: 1.25rem 1.5rem;
       cursor: pointer; 
       display: flex; 
-      gap: 1.5rem; 
+      gap: 1.25rem; 
       align-items: flex-start;
       transition: background-color 0.2s ease;
     }
@@ -745,8 +753,8 @@
     
     .hadis-text {
       font-family: var(--font-arabic);
-      font-size: 28px; 
-      line-height: 1.85;
+      font-size: 24px; 
+      line-height: 1.8;
       direction: rtl; 
       text-align: right;
       color: var(--apple-dark); 
@@ -832,7 +840,7 @@
       border-radius: var(--radius-lg);
       padding: 2rem;
       font-family: var(--font-arabic);
-      font-size: 28px; 
+      font-size: 24px; 
       line-height: 1.8;
       direction: rtl; 
       text-align: right;
@@ -1864,12 +1872,12 @@
     body.dark-theme .api-notice { background: #2c2516 !important; color: #e5b842 !important; border-color: rgba(229, 184, 66, 0.2) !important; }
 
     /* Dark Mode Rawi Node Background overrides */
-    body.dark-theme .rawi-node.rc-mashum-border { background: linear-gradient(to right, rgba(240, 165, 0, 0.08), rgba(26, 28, 26, 0.8)) !important; }
-    body.dark-theme .rawi-node.rc-sahabat-border { background: linear-gradient(to right, rgba(229, 184, 66, 0.08), rgba(26, 28, 26, 0.8)) !important; }
-    body.dark-theme .rawi-node.rc-tsiqah-border { background: linear-gradient(to right, rgba(72, 160, 106, 0.08), rgba(26, 28, 26, 0.8)) !important; }
-    body.dark-theme .rawi-node.rc-shaduq-border { background: linear-gradient(to right, rgba(77, 163, 255, 0.08), rgba(26, 28, 26, 0.8)) !important; }
-    body.dark-theme .rawi-node.rc-dhaif-border { background: linear-gradient(to right, rgba(255, 107, 107, 0.08), rgba(26, 28, 26, 0.8)) !important; }
-    body.dark-theme .rawi-node.rc-imam-border { background: linear-gradient(to right, rgba(112, 72, 232, 0.08), rgba(26, 28, 26, 0.8)) !important; }
+    body.dark-theme .rawi-node.rc-mashum-border { background: linear-gradient(to right, rgba(240, 165, 0, 0.08), var(--apple-white)) !important; }
+    body.dark-theme .rawi-node.rc-sahabat-border { background: linear-gradient(to right, rgba(229, 184, 66, 0.08), var(--apple-white)) !important; }
+    body.dark-theme .rawi-node.rc-tsiqah-border { background: linear-gradient(to right, rgba(72, 160, 106, 0.08), var(--apple-white)) !important; }
+    body.dark-theme .rawi-node.rc-shaduq-border { background: linear-gradient(to right, rgba(77, 163, 255, 0.08), var(--apple-white)) !important; }
+    body.dark-theme .rawi-node.rc-dhaif-border { background: linear-gradient(to right, rgba(255, 107, 107, 0.08), var(--apple-white)) !important; }
+    body.dark-theme .rawi-node.rc-imam-border { background: linear-gradient(to right, rgba(112, 72, 232, 0.08), var(--apple-white)) !important; }
 
     /* Dark Mode Rawi Credibility Badges overrides */
     body.dark-theme .rc-mashum { background: #2f2509 !important; color: #ecc448 !important; }
@@ -1879,7 +1887,7 @@
     body.dark-theme .rc-tsiqah { background: #162f1c !important; color: #51c472 !important; }
     body.dark-theme .rc-shaduq { background: #12253a !important; color: #4da3ff !important; }
 
-    body.dark-theme .mobile-bottom-nav { background: rgba(26, 28, 26, 0.88) !important; }
+    body.dark-theme .mobile-bottom-nav { background: rgba(29, 29, 31, 0.88) !important; }
 
     /* Dark Mode Highlighter Override */
     body.dark-theme mark.highlight {
@@ -1938,10 +1946,10 @@
         padding: 4rem 1.25rem 3rem; 
       }
       .hero h1 { 
-        font-size: 32px; 
+        font-size: 30px; 
       }
       .hero-arabic { 
-        font-size: 28px; 
+        font-size: 24px; 
       }
       .stats-row { 
         gap: 1.5rem; 
@@ -2075,18 +2083,18 @@
         padding: 3rem 1rem 2rem;
       }
       .hero h1 {
-        font-size: 28px;
+        font-size: 24px;
       }
       .hero-arabic {
-        font-size: 21px !important;
+        font-size: 18px !important;
         line-height: 1.5 !important;
-        margin-bottom: 1rem !important;
+        margin-bottom: 0.75rem !important;
         direction: rtl !important;
         font-weight: 500;
       }
       .hero p {
-        font-size: 14.5px;
-        margin-bottom: 2rem;
+        font-size: 13.5px;
+        margin-bottom: 1.5rem;
       }
       .sticky-search-container {
         top: 56px !important;
@@ -2101,13 +2109,13 @@
         border-radius: var(--radius-md) !important;
       }
       .search-input {
-        font-size: 15px !important;
+        font-size: 14.5px !important;
         padding: 8px 6px !important;
       }
       .search-input:focus:not(:placeholder-shown),
       .search-input:not(:placeholder-shown) {
-        font-size: 18px !important;
-        padding: 4px 6px !important;
+        font-size: 16px !important;
+        padding: 6px 6px !important;
       }
       .search-btn {
         padding: 8px 14px !important;
@@ -2217,8 +2225,8 @@
         padding-top: 2px !important;
       }
       .hadis-text {
-        font-size: 23px !important;
-        line-height: 1.8 !important;
+        font-size: 20px !important;
+        line-height: 1.75 !important;
       }
       .hadis-trans {
         font-size: 13px !important;
@@ -2239,8 +2247,8 @@
         padding: 8px 16px !important;
       }
       .matan-block {
-        font-size: 25px !important;
-        line-height: 1.85 !important;
+        font-size: 22px !important;
+        line-height: 1.8 !important;
         padding: 1.25rem !important;
       }
       .trans-block {
@@ -2713,7 +2721,7 @@ body.dark-theme html::before {
   box-shadow: inset 0 1px 1px rgba(255, 255, 255, 0.6), var(--shadow-sm) !important;
 }
 body.dark-theme .result-card, body.dark-theme .quick-card, body.dark-theme .book-card, body.dark-theme .search-box, body.dark-theme .arabic-keyboard-panel, body.dark-theme .about-section, body.dark-theme .method-card, body.dark-theme .istilah-box {
-  background: rgba(28, 28, 30, 0.65) !important;
+  background: rgba(29, 29, 31, 0.65) !important;
   border: 1px solid rgba(255, 255, 255, 0.08) !important;
   box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.06), var(--shadow-sm) !important;
 }
@@ -2721,9 +2729,9 @@ body.dark-theme .result-card, body.dark-theme .quick-card, body.dark-theme .book
 /* Premium card hover state */
 .result-card:hover, .quick-card:hover, .book-card:hover {
   background: rgba(255, 255, 255, 0.8) !important;
-  border-color: rgba(184, 134, 11, 0.4) !important;
+  border-color: rgba(44, 105, 78, 0.4) !important;
   transform: translateY(-4px);
-  box-shadow: inset 0 1px 1px rgba(255, 255, 255, 0.7), 0 12px 30px rgba(184, 134, 11, 0.08), var(--shadow-md) !important;
+  box-shadow: inset 0 1px 1px rgba(255, 255, 255, 0.7), 0 12px 30px rgba(44, 105, 78, 0.08), var(--shadow-md) !important;
 }
 body.dark-theme .result-card:hover, body.dark-theme .quick-card:hover, body.dark-theme .book-card:hover {
   background: rgba(44, 44, 46, 0.8) !important;
@@ -2828,31 +2836,32 @@ body.dark-theme .rawi-node {
   </div>
 </header>
 
-<!-- ===== PAGE: BERANDA ===== --><div class="page active" id="pg-beranda">
+<!-- ===== PAGE: BERANDA ===== -->
+<div class="page active" id="pg-beranda">
   <!-- Hero Section with Background Image -->
-  <section class="relative min-h-screen flex items-center justify-center pt-32 pb-24 overflow-hidden">
+  <section class="relative min-h-[75vh] flex items-center justify-center pt-24 pb-16 overflow-hidden">
     <!-- Background Image with Overlay -->
     <div class="absolute inset-0 -z-10">
       <img alt="Serene Library Background" class="w-full h-full object-cover" src="https://lh3.googleusercontent.com/aida-public/AB6AXuCf7LsAIyHPO6QqzICmgLO5DXRrWReO4e3BVv7xKEmgdigoRWnYU_IDe-8nYUeLjMox7cFZQRxRvDrT3EGw1-YnFHLDr6MorwGsqIhcispaKkiBt2ArlcX-12DK5shjgYXjnC_VGLu8slQMzyJJprLQYDXOPtZ8eCuf0u9U1GAj60VkGXRp_6ypLHCl0BW0Yg8Sfvq-9YnekCZ3vy2D1CDtloLyJTyahDebcQyJHTjcw2urZUwy6Eu1HhdKB9DKOFdM8Rj5yPtHeK0"/>
       <div class="absolute inset-0 bg-gradient-to-b from-surface/30 via-surface/85 to-surface"></div>
     </div>
     <div class="max-w-container-max mx-auto px-margin-mobile md:px-margin-desktop text-center">
-      <div class="inline-flex items-center px-5 py-2 rounded-full bg-secondary-container/20 border border-secondary/10 mb-10 backdrop-blur-md">
+      <div class="inline-flex items-center px-5 py-2 rounded-full bg-secondary-container/20 border border-secondary/10 mb-6 backdrop-blur-md">
         <span class="font-label-sm text-xs uppercase tracking-widest text-secondary font-bold">Ahlan wa Sahlan — Ruang Teduh Penelaahan Hadis</span>
       </div>
-      <h1 class="font-headline-xl text-headline-xl mb-8 tracking-tight text-primary max-w-4xl mx-auto">
+      <h1 class="font-headline-xl text-headline-xl mb-6 tracking-tight text-primary max-w-4xl mx-auto">
         Saung Hadis<br/><span class="text-secondary italic">Takhrij & Riset Hadis</span>.
       </h1>
-      <p class="font-body-lg text-body-lg text-on-surface-variant max-w-3xl mx-auto mb-14 leading-relaxed font-medium">
+      <p class="font-body-lg text-body-lg text-on-surface-variant max-w-3xl mx-auto mb-8 leading-relaxed font-medium">
         Telusuri keaslian sabda Rasulullah ﷺ, periksa silsilah perawi secara visual, dan peroleh ketetapan hukum hadis yang presisi dari rujukan ulama kredibel.
       </p>
       <!-- Glassmorphic Search Bar -->
       <div class="max-w-2xl mx-auto group">
-        <div class="search-box relative flex items-center p-2.5 bg-white/40 backdrop-blur-3xl border border-white/50 rounded-[32px] shadow-2xl shadow-primary/10 focus-within:ring-4 focus-within:ring-secondary/10 transition-all duration-500">
-          <span class="material-symbols-outlined ml-5 text-on-surface-variant/70">search</span>
-          <input class="w-full bg-transparent border-none focus:ring-0 font-body-md text-body-md px-4 py-4 placeholder:text-outline/80 font-medium" id="q-home" placeholder="ابحث عن الحديث (Cari hadis dalam teks Arab atau Indonesia...)" type="text" autocomplete="off">
-          <div class="flex items-center gap-2 mr-2">
-            <button class="kb-trigger-btn p-2.5 hover:bg-surface-container-low rounded-xl transition-colors text-outline-variant" onclick="toggleArabicKeyboard('q-home', event)" title="Keyboard Arab">
+        <div class="search-box relative flex items-center p-1.5 bg-white/40 backdrop-blur-3xl border border-white/50 rounded-2xl shadow-2xl shadow-primary/10 focus-within:ring-4 focus-within:ring-secondary/10 transition-all duration-500">
+          <span class="material-symbols-outlined ml-4 text-on-surface-variant/70">search</span>
+          <input class="w-full bg-transparent border-none focus:ring-0 font-body-md text-body-md px-3 py-2.5 placeholder:text-outline/80 font-medium" id="q-home" placeholder="ابحث عن الحديث (Cari hadis dalam teks Arab atau Indonesia...)" type="text" autocomplete="off">
+          <div class="flex items-center gap-2 mr-1">
+            <button class="kb-trigger-btn p-2 hover:bg-surface-container-low rounded-lg transition-colors text-outline-variant" onclick="toggleArabicKeyboard('q-home', event)" title="Keyboard Arab">
               <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
                 <rect x="2" y="4" width="20" height="16" rx="2" ry="2"></rect>
                 <line x1="6" y1="8" x2="6.01" y2="8"></line>
@@ -2865,7 +2874,7 @@ body.dark-theme .rawi-node {
                 <line x1="10" y1="12" x2="14" y2="12"></line>
               </svg>
             </button>
-            <button class="bg-primary text-on-primary px-8 py-3.5 rounded-2xl font-label-sm text-sm hover:opacity-95 transition-all active:scale-95 shadow-lg shadow-primary/20" onclick="doSearch()">Cari Hadis</button>
+            <button class="bg-primary text-on-primary px-6 py-2.5 rounded-xl font-label-sm text-sm hover:opacity-95 transition-all active:scale-95 shadow-lg shadow-primary/20" onclick="doSearch()">Cari Hadis</button>
           </div>
         </div>
         <!-- Filter Chips Row -->
@@ -2908,9 +2917,9 @@ body.dark-theme .rawi-node {
 
     <!-- BENTO GRID Featured Collections -->
     <section class="max-w-container-max mx-auto px-margin-mobile md:px-margin-desktop py-section-gap">
-      <div class="flex flex-col md:flex-row md:items-end justify-between mb-16 gap-8">
+      <div class="flex flex-col md:flex-row md:items-end justify-between mb-8 gap-8">
         <div class="max-w-2xl">
-          <h2 class="font-headline-lg text-4xl text-primary mb-5 font-bold">Koleksi Hadis Pilihan</h2>
+          <h2 class="font-headline-lg text-3xl text-primary mb-3 font-bold">Koleksi Hadis Pilihan</h2>
           <p class="font-body-md text-body-md text-on-surface-variant font-medium opacity-80">Akses kitab-kitab hadis utama melalui perpustakaan digital premium, dilengkapi pencarian semantik dan konteks sejarah.</p>
         </div>
         <button class="flex items-center gap-2.5 text-secondary font-label-sm text-label-sm group font-bold" onclick="showPage('jelajah'); return false;">
@@ -2918,46 +2927,46 @@ body.dark-theme .rawi-node {
         </button>
       </div>
       <!-- Bento Grid -->
-      <div class="grid grid-cols-1 md:grid-cols-4 md:grid-rows-2 gap-gutter">
+      <div class="grid grid-cols-1 md:grid-cols-4 md:grid-rows-2 gap-6">
         <!-- Large Featured Card: Sahih Bukhari -->
-        <div class="md:col-span-2 md:row-span-2 relative group overflow-hidden rounded-[40px] glass-panel shadow-xl shadow-black/[0.02] hover:shadow-2xl hover:border-primary/20 transition-all duration-700 cursor-pointer flex flex-col" onclick="showPage('jelajah'); selectBook('Ṣaḥīḥ al-Bukhārī'); return false;">
-          <div class="p-6 md:p-12 flex flex-col h-full justify-between">
+        <div class="md:col-span-2 md:row-span-2 relative group overflow-hidden rounded-3xl glass-panel shadow-xl shadow-black/[0.02] hover:shadow-2xl hover:border-primary/20 transition-all duration-700 cursor-pointer flex flex-col" onclick="showPage('jelajah'); selectBook('Ṣaḥīḥ al-Bukhārī'); return false;">
+          <div class="p-6 md:p-8 flex flex-col h-full justify-between">
             <div>
-              <div class="bg-primary/10 text-primary w-fit px-5 py-2 rounded-full font-label-sm text-xs font-bold mb-8 uppercase tracking-widest border border-primary/20">Utama</div>
-              <h3 class="font-headline-lg text-3xl md:text-4xl text-primary mb-5 font-bold">Ṣaḥīḥ al-Bukhārī</h3>
-              <p class="font-body-md text-body-lg text-on-surface-variant max-w-sm leading-relaxed">Kitab hadis paling otentik yang dihimpun oleh Imam Bukhari dengan verifikasi sanad yang luar biasa ketat.</p>
+              <div class="bg-primary/10 text-primary w-fit px-4 py-1.5 rounded-full font-label-sm text-xs font-semibold mb-6 uppercase tracking-widest border border-primary/20">Utama</div>
+              <h3 class="font-headline-lg text-xl md:text-2xl text-primary mb-3 font-semibold">Ṣaḥīḥ al-Bukhārī</h3>
+              <p class="font-body-md text-body-md text-on-surface-variant max-w-sm leading-relaxed">Kitab hadis paling otentik yang dihimpun oleh Imam Bukhari dengan verifikasi sanad yang luar biasa ketat.</p>
             </div>
-            <div class="mt-10 flex items-center justify-between">
-              <button class="bg-primary text-on-primary px-8 py-4 rounded-2xl font-label-sm text-sm font-bold inline-flex items-center gap-3 transition-all hover:opacity-90">
-                Pelajari Koleksi <span class="material-symbols-outlined text-[20px]">menu_book</span>
+            <div class="mt-8 flex items-center justify-between">
+              <button class="bg-primary text-on-primary px-6 py-3 rounded-xl font-label-sm text-sm font-semibold inline-flex items-center gap-2 transition-all hover:opacity-90">
+                Pelajari Koleksi <span class="material-symbols-outlined text-[18px]">menu_book</span>
               </button>
               <span class="font-label-sm text-xs text-outline font-bold uppercase tracking-widest opacity-60">7.563 Hadis</span>
             </div>
           </div>
         </div>
         <!-- Card: Sahih Muslim -->
-        <div class="md:col-span-2 glass-panel rounded-[40px] p-6 md:p-10 flex flex-col justify-between group hover:border-primary/20 transition-all duration-500 cursor-pointer hover:shadow-xl" onclick="showPage('jelajah'); selectBook('Ṣaḥīḥ Muslim'); return false;">
-          <div class="flex justify-between items-start mb-6">
-            <div class="p-4 bg-primary/10 rounded-2xl border border-primary/10 text-primary">
-              <span class="material-symbols-outlined text-2xl">history_edu</span>
+        <div class="md:col-span-2 glass-panel rounded-3xl p-5 md:p-6 flex flex-col justify-between group hover:border-primary/20 transition-all duration-500 cursor-pointer hover:shadow-xl" onclick="showPage('jelajah'); selectBook('Ṣaḥīḥ Muslim'); return false;">
+          <div class="flex justify-between items-start mb-4">
+            <div class="p-3.5 bg-primary/10 rounded-xl border border-primary/10 text-primary">
+              <span class="material-symbols-outlined text-xl">history_edu</span>
             </div>
             <span class="font-label-sm text-xs text-outline font-bold uppercase tracking-widest opacity-60">3.033 Hadis</span>
           </div>
           <div>
-            <h3 class="font-headline-lg text-2xl md:text-3xl text-primary mb-3 font-bold">Ṣaḥīḥ Muslim</h3>
+            <h3 class="font-headline-lg text-xl md:text-2xl text-primary mb-2 font-semibold">Ṣaḥīḥ Muslim</h3>
             <p class="font-body-md text-body-md text-on-surface-variant leading-relaxed">Kitab sahih pendamping Bukhari, terkenal dengan kerapian sistematika penulisan dan riwayatnya.</p>
           </div>
         </div>
         <!-- Card: Jami' at-Tirmidhi -->
-        <div class="md:col-span-2 glass-panel rounded-[40px] p-6 md:p-10 flex flex-col justify-between group hover:border-primary/20 transition-all duration-500 cursor-pointer hover:shadow-xl" onclick="showPage('jelajah'); return false;">
-          <div class="flex justify-between items-start mb-6">
-            <div class="p-4 bg-primary/10 rounded-2xl border border-primary/10 text-primary">
-              <span class="material-symbols-outlined text-2xl">library_books</span>
+        <div class="md:col-span-2 glass-panel rounded-3xl p-5 md:p-6 flex flex-col justify-between group hover:border-primary/20 transition-all duration-500 cursor-pointer hover:shadow-xl" onclick="showPage('jelajah'); return false;">
+          <div class="flex justify-between items-start mb-4">
+            <div class="p-3.5 bg-primary/10 rounded-xl border border-primary/10 text-primary">
+              <span class="material-symbols-outlined text-xl">library_books</span>
             </div>
             <span class="font-label-sm text-xs text-outline font-bold uppercase tracking-widest opacity-60">3.956 Hadis</span>
           </div>
           <div>
-            <h3 class="font-headline-lg text-2xl md:text-3xl text-primary mb-3 font-bold">Jāmi' at-Tirmidhī</h3>
+            <h3 class="font-headline-lg text-xl md:text-2xl text-primary mb-2 font-semibold">Jāmi' at-Tirmidhī</h3>
             <p class="font-body-md text-body-md text-on-surface-variant leading-relaxed">Dilengkapi klasifikasi hukum, penilaian derajat kesahihan, serta perbedaan pendapat fiqih.</p>
           </div>
         </div>
