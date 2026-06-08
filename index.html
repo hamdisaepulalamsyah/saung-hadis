@@ -231,12 +231,13 @@
        HERO SECTION
        ========================================================================== */
     .hero {
-      background: var(--apple-white);
+      background: transparent;
       border-bottom: 1px solid var(--apple-border);
       padding: 6rem 2rem 4rem;
       text-align: center;
       position: relative;
       overflow: hidden;
+      transition: background 0.3s ease;
     }
     .hero-badge {
       display: inline-flex; 
@@ -463,6 +464,227 @@
       color: var(--apple-grey); 
       margin-bottom: 1.25rem;
       padding-left: 4px;
+    }
+
+    /* ==========================================================================
+       HERO BACKGROUND & BENTO GRID COLLECTIONS
+       ========================================================================== */
+    .hero-bg-container {
+      position: absolute;
+      inset: 0;
+      z-index: -1;
+      overflow: hidden;
+    }
+    .hero-bg-image {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      filter: blur(12px);
+      transform: scale(1.08);
+      opacity: 0.22;
+      transition: opacity 0.3s ease, filter 0.3s ease;
+    }
+    body.dark-theme .hero-bg-image {
+      opacity: 0.12;
+    }
+    .hero-bg-overlay {
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(180deg, rgba(245, 245, 247, 0) 0%, rgba(245, 245, 247, 0.4) 60%, var(--apple-bg) 100%);
+      transition: background 0.3s ease;
+    }
+    body.dark-theme .hero-bg-overlay {
+      background: linear-gradient(180deg, rgba(18, 18, 20, 0) 0%, rgba(18, 18, 20, 0.5) 60%, var(--apple-bg) 100%);
+    }
+    .hero .search-box {
+      background: rgba(255, 255, 255, 0.75);
+      backdrop-filter: blur(10px);
+      -webkit-backdrop-filter: blur(10px);
+    }
+    body.dark-theme .hero .search-box {
+      background: rgba(29, 29, 31, 0.75);
+    }
+
+    .bento-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      grid-auto-rows: minmax(160px, auto);
+      gap: 16px;
+      margin-bottom: 3.5rem;
+    }
+    .bento-card {
+      position: relative;
+      background: var(--apple-white);
+      border: 1px solid var(--apple-border);
+      border-radius: var(--radius-lg);
+      padding: 1.5rem;
+      overflow: hidden;
+      cursor: pointer;
+      box-shadow: var(--shadow-sm);
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      transition: all 0.3s cubic-bezier(0.25, 1, 0.5, 1);
+    }
+    .bento-card:hover {
+      transform: translateY(-4px);
+      box-shadow: var(--shadow-md);
+      border-color: var(--apple-grey);
+    }
+    .bento-card-content {
+      display: flex;
+      flex-direction: column;
+      height: 100%;
+      justify-content: space-between;
+      z-index: 2;
+    }
+    .bento-badge {
+      align-self: flex-start;
+      background: var(--accent-gold-light);
+      color: var(--accent-gold);
+      border: 1px solid rgba(184, 134, 11, 0.15);
+      border-radius: var(--radius-pill);
+      padding: 4px 12px;
+      font-size: 11px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      margin-bottom: 1rem;
+    }
+    .bento-title {
+      font-size: 18px;
+      font-weight: 700;
+      color: var(--apple-dark);
+      margin-bottom: 0.5rem;
+      letter-spacing: -0.02em;
+    }
+    .bento-desc {
+      font-size: 13.5px;
+      color: var(--apple-grey);
+      line-height: 1.6;
+      margin-bottom: 1rem;
+    }
+    .bento-btn {
+      align-self: flex-start;
+      background: var(--apple-dark);
+      color: var(--apple-white);
+      border: none;
+      border-radius: var(--radius-md);
+      padding: 8px 16px;
+      font-size: 13px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.2s ease;
+      box-shadow: var(--shadow-sm);
+    }
+    .bento-btn:hover {
+      background: var(--apple-dark-hover);
+      transform: scale(1.02);
+    }
+    .bento-btn:active {
+      transform: scale(0.98);
+    }
+    .bento-header-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      width: 100%;
+      margin-bottom: 1rem;
+    }
+    .bento-icon-wrapper {
+      width: 40px;
+      height: 40px;
+      border-radius: var(--radius-md);
+      background: var(--apple-light-grey);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+      border: 1px solid var(--apple-border);
+    }
+    .bento-icon-wrapper.text-green {
+      color: var(--accent-green);
+      background: var(--accent-green-light);
+      border-color: rgba(26, 71, 42, 0.12);
+    }
+    .bento-icon-wrapper.text-gold {
+      color: var(--accent-gold);
+      background: var(--accent-gold-light);
+      border-color: rgba(184, 134, 11, 0.12);
+    }
+    .bento-icon-wrapper.text-blue {
+      color: var(--accent-blue);
+      background: var(--accent-blue-light);
+      border-color: rgba(0, 102, 204, 0.12);
+    }
+    .bento-icon-wrapper svg {
+      width: 20px;
+      height: 20px;
+      stroke-width: 2.2;
+    }
+    .bento-meta {
+      font-size: 11px;
+      font-weight: 700;
+      color: var(--apple-grey);
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+    }
+    .bento-featured-bg {
+      position: absolute;
+      inset: 0;
+      z-index: 1;
+      overflow: hidden;
+      pointer-events: none;
+    }
+    .bento-watermark {
+      position: absolute;
+      bottom: -15%;
+      right: -15%;
+      width: 55%;
+      height: 55%;
+      opacity: 0.8;
+      transition: transform 0.5s ease;
+    }
+    .bento-card:hover .bento-watermark {
+      transform: scale(1.15) rotate(8deg);
+    }
+    .bento-featured {
+      grid-column: span 2;
+      grid-row: span 2;
+    }
+    .bento-secondary {
+      grid-column: span 2;
+    }
+    .bento-small {
+      grid-column: span 1;
+    }
+
+    @media (max-width: 768px) {
+      .bento-grid {
+        grid-template-columns: 1fr;
+        gap: 12px;
+        margin-bottom: 2.5rem;
+      }
+      .bento-featured, .bento-secondary, .bento-small {
+        grid-column: span 1 !important;
+        grid-row: span 1 !important;
+      }
+      .bento-card {
+        padding: 1.25rem;
+      }
+      .bento-title {
+        font-size: 16px;
+      }
+      .bento-desc {
+        font-size: 13px;
+        margin-bottom: 0.75rem;
+      }
+      .bento-watermark {
+        width: 35%;
+        height: 35%;
+        bottom: -5%;
+        right: -5%;
+      }
     }
 
     /* ==========================================================================
@@ -2602,6 +2824,10 @@ body.dark-theme .result-card:hover, body.dark-theme .quick-card:hover, body.dark
 <!-- ===== PAGE: BERANDA ===== -->
 <div class="page active" id="pg-beranda">
   <div class="hero">
+    <div class="hero-bg-container">
+      <img class="hero-bg-image" src="hadith_library_bg.png" alt="Library Background">
+      <div class="hero-bg-overlay"></div>
+    </div>
     <div class="hero-badge">Ahlan wa Sahlan — Selamat datang di ruang teduh penelaahan hadis yang jernih, tepercaya, dan mendalam.</div>
     <h1>Saung Hadis</h1>
     <div class="hero-arabic">البحث والتحقق في الحديث النبوي الشريف</div>
@@ -2647,6 +2873,75 @@ body.dark-theme .result-card:hover, body.dark-theme .quick-card:hover, body.dark
     <div class="section-label">Pencarian Hadis Populer</div>
     <div class="quick-grid" id="popular-hadiths-grid">
       <!-- Filled dynamically by JavaScript -->
+    </div>
+
+    <div class="section-label" style="margin-top:2.5rem">Koleksi Utama (Bento Grid)</div>
+    <div class="bento-grid">
+      <!-- Large Featured Card (Sahih Al-Bukhari) -->
+      <div class="bento-card bento-featured" onclick="selectBook('Ṣaḥīḥ al-Bukhārī'); showPage('jelajah', true);">
+        <div class="bento-featured-bg">
+          <svg class="bento-watermark" viewBox="0 0 100 100" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <path d="M50 10 L90 50 L50 90 L10 50 Z" stroke="var(--accent-gold)" stroke-width="0.5" opacity="0.15"/>
+            <path d="M50 20 L80 50 L50 80 L20 50 Z" stroke="var(--accent-gold)" stroke-width="0.5" opacity="0.1"/>
+          </svg>
+        </div>
+        <div class="bento-card-content">
+          <div class="bento-badge">Master Library</div>
+          <div>
+            <h3 class="bento-title">Ṣaḥīḥ al-Bukhārī</h3>
+            <p class="bento-desc">Kitab hadis paling otentik, disusun dengan ketelitian sangat tinggi, dilengkapi indeks penomoran dan takhrij lengkap.</p>
+          </div>
+          <div style="margin-top: 1rem;">
+            <button class="bento-btn">Buka Koleksi 📖</button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Sahih Muslim -->
+      <div class="bento-card bento-secondary" onclick="selectBook('Ṣaḥīḥ Muslim'); showPage('jelajah', true);">
+        <div class="bento-card-content">
+          <div class="bento-header-row">
+            <div class="bento-icon-wrapper text-green">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20M4 19.5A2.5 2.5 0 0 0 6.5 22H20M4 19.5V3.5A2.5 2.5 0 0 1 6.5 1H20v21H6.5a2.5 2.5 0 0 1-2.5-2.5z"/></svg>
+            </div>
+            <span class="bento-meta">7.500+ Hadis</span>
+          </div>
+          <div>
+            <h3 class="bento-title">Ṣaḥīḥ Muslim</h3>
+            <p class="bento-desc">Koleksi hadis otentik pendamping Bukhari, terkenal dengan kerapian sistematika bab dan perbandingan jalur sanad.</p>
+          </div>
+        </div>
+      </div>
+
+      <!-- Jami' at-Tirmidhi -->
+      <div class="bento-card bento-small" onclick="selectBook('Jāmi‘ at-Tirmidhī'); showPage('jelajah', true);">
+        <div class="bento-card-content">
+          <div class="bento-header-row">
+            <div class="bento-icon-wrapper text-gold">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"><path d="M12 20h9M3 20v-8a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v8M3 20h8M14 20v-4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v4M14 20h8M9 6a3 3 0 1 1-6 0 3 3 0 0 1 6 0z"/></svg>
+            </div>
+          </div>
+          <div>
+            <h3 class="bento-title text-sm">Jāmi‘ at-Tirmidhī</h3>
+            <p class="bento-desc text-xs">Menyajikan pembahasan fiqih komparatif dan penilaian derajat hadis secara komprehensif.</p>
+          </div>
+        </div>
+      </div>
+
+      <!-- Sunan Abi Dawud -->
+      <div class="bento-card bento-small" onclick="selectBook('Sunan Abī Dāwud'); showPage('jelajah', true);">
+        <div class="bento-card-content">
+          <div class="bento-header-row">
+            <div class="bento-icon-wrapper text-blue">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><path d="M14 2v6h6M16 13H8M16 17H8M10 9H8"/></svg>
+            </div>
+          </div>
+          <div>
+            <h3 class="bento-title text-sm">Sunan Abī Dāwud</h3>
+            <p class="bento-desc text-xs">Fokus khusus pada hadis-hadis hukum (ahkam) yang menjadi landasan istinbath fiqih para imam mazhab.</p>
+          </div>
+        </div>
+      </div>
     </div>
 
     <!-- DUA WIDGET DYNAMIC -->
