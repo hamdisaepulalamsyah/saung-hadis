@@ -3043,3 +3043,129 @@ body.dark-theme .history-chip:hover {
 body.dark-theme .clear-btn:hover {
   color: var(--apple-white) !important;
 }
+
+/* ==========================================================================
+   DESKTOP SIDEBAR LAYOUT REDESIGN
+   ========================================================================== */
+@media (min-width: 1024px) {
+  .header {
+    position: fixed !important;
+    left: 24px !important;
+    top: 24px !important;
+    bottom: 24px !important;
+    width: 260px !important;
+    height: auto !important;
+    flex-direction: column !important;
+    align-items: flex-start !important;
+    justify-content: flex-start !important;
+    padding: 2.5rem 1.5rem !important;
+    border: 1px solid var(--apple-border) !important;
+    border-radius: 24px !important;
+    z-index: 1000 !important;
+    gap: 2.5rem !important;
+    background: var(--header-bg) !important;
+    box-shadow: 0 4px 30px rgba(0, 0, 0, 0.02) !important;
+  }
+  
+  /* Target the wrapper div that holds nav & theme toggle */
+  .header > div {
+    display: flex !important;
+    flex-direction: column !important;
+    align-items: flex-start !important;
+    gap: 2rem !important;
+    width: 100% !important;
+    height: calc(100% - 60px) !important;
+    margin-top: 1rem !important;
+  }
+  
+  .header .nav {
+    flex-direction: column !important;
+    width: 100% !important;
+    gap: 6px !important;
+  }
+  
+  .header .nav a {
+    display: flex !important;
+    align-items: center !important;
+    padding: 10px 16px !important;
+    border-radius: 12px !important;
+    font-size: 14.5px !important;
+    font-weight: 600 !important;
+    width: 100% !important;
+    box-sizing: border-box !important;
+    transition: all 0.2s ease !important;
+  }
+  
+  .header .nav a.active {
+    color: var(--apple-white) !important;
+    background: var(--apple-dark) !important;
+    box-shadow: var(--shadow-sm) !important;
+  }
+  
+  .header .theme-toggle-btn {
+    margin-top: auto !important;
+    width: 44px !important;
+    height: 44px !important;
+    border-radius: 12px !important;
+    display: flex !important;
+    align-items: center !important;
+    justify-content: center !important;
+    border: 1px solid var(--apple-border) !important;
+    background: var(--apple-white) !important;
+    color: var(--apple-dark) !important;
+    cursor: pointer !important;
+    transition: all 0.2s ease !important;
+  }
+  
+  body.dark-theme .header .theme-toggle-btn {
+    background: rgba(255, 255, 255, 0.05) !important;
+    border-color: rgba(255, 255, 255, 0.1) !important;
+    color: var(--apple-white) !important;
+  }
+  
+  /* Page & layout alignment to the right of sidebar */
+  .page {
+    margin-left: 310px !important;
+    margin-right: auto !important;
+    max-width: 960px !important;
+    padding: 2rem 2.5rem !important;
+    width: auto !important;
+  }
+  
+  /* Make the hero a gorgeous glassmorphic banner card */
+  .hero {
+    padding: 4rem 2rem 3rem !important;
+    border-radius: 24px !important;
+    border: 1px solid var(--apple-border) !important;
+    background: rgba(255, 255, 255, 0.35) !important;
+    backdrop-filter: blur(10px) !important;
+    -webkit-backdrop-filter: blur(10px) !important;
+    box-shadow: var(--shadow-sm) !important;
+    margin-bottom: 2.5rem !important;
+  }
+  body.dark-theme .hero {
+    background: rgba(29, 29, 31, 0.35) !important;
+  }
+  
+  .sticky-search-container {
+    top: 24px !important;
+    background: rgba(245, 245, 247, 0.85) !important;
+    backdrop-filter: blur(20px) !important;
+    -webkit-backdrop-filter: blur(20px) !important;
+    margin-bottom: 2rem !important;
+    border-radius: 16px !important;
+    padding: 1rem 1.5rem !important;
+    border: 1px solid var(--apple-border) !important;
+    box-shadow: var(--shadow-sm) !important;
+  }
+  
+  body.dark-theme .sticky-search-container {
+    background: rgba(18, 18, 20, 0.85) !important;
+  }
+  
+  .footer {
+    margin-left: 310px !important;
+    padding: 2.5rem 0 !important;
+    border-top: 1px solid var(--apple-border) !important;
+  }
+}
