@@ -804,12 +804,11 @@ function showPage(id, keepState = false) {
     targetPage.style.transform = 'translateY(0)';
   }
   
-  // Highlight Active Link in Navbar (Dynamic matching by onclick target page)
+  // Highlight Active Link in Navbar (Dynamic matching by data-page attribute)
   const navLinks = document.querySelectorAll('.nav a');
   navLinks.forEach(link => {
     link.classList.remove('active');
-    const clickAttr = link.getAttribute('onclick') || '';
-    if (clickAttr.includes(`showPage('${id}')`) || clickAttr.includes(`showPage('${id}'`)) {
+    if (link.getAttribute('data-page') === id) {
       link.classList.add('active');
     }
   });
@@ -817,8 +816,7 @@ function showPage(id, keepState = false) {
   const mobileNavLinks = document.querySelectorAll('.mobile-bottom-nav a');
   mobileNavLinks.forEach(link => {
     link.classList.remove('active');
-    const clickAttr = link.getAttribute('onclick') || '';
-    if (clickAttr.includes(`showPage('${id}')`) || clickAttr.includes(`showPage('${id}'`)) {
+    if (link.getAttribute('data-page') === id) {
       link.classList.add('active');
     }
   });

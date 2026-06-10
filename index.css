@@ -3047,22 +3047,22 @@ body.dark-theme .clear-btn:hover {
 /* ==========================================================================
    DESKTOP SIDEBAR LAYOUT REDESIGN
    ========================================================================== */
-@media (min-width: 1024px) {
+@media (min-width: 769px) {
   .header {
     position: fixed !important;
-    left: 24px !important;
-    top: 24px !important;
-    bottom: 24px !important;
-    width: 260px !important;
+    left: 20px !important;
+    top: 20px !important;
+    bottom: 20px !important;
+    width: 240px !important;
     height: auto !important;
     flex-direction: column !important;
     align-items: flex-start !important;
     justify-content: flex-start !important;
-    padding: 2.5rem 1.5rem !important;
+    padding: 2rem 1.25rem !important;
     border: 1px solid var(--apple-border) !important;
     border-radius: 24px !important;
     z-index: 1000 !important;
-    gap: 2.5rem !important;
+    gap: 2rem !important;
     background: var(--header-bg) !important;
     box-shadow: 0 4px 30px rgba(0, 0, 0, 0.02) !important;
   }
@@ -3072,10 +3072,10 @@ body.dark-theme .clear-btn:hover {
     display: flex !important;
     flex-direction: column !important;
     align-items: flex-start !important;
-    gap: 2rem !important;
+    gap: 1.5rem !important;
     width: 100% !important;
-    height: calc(100% - 60px) !important;
-    margin-top: 1rem !important;
+    height: calc(100% - 50px) !important;
+    margin-top: 0.5rem !important;
   }
   
   .header .nav {
@@ -3087,9 +3087,9 @@ body.dark-theme .clear-btn:hover {
   .header .nav a {
     display: flex !important;
     align-items: center !important;
-    padding: 10px 16px !important;
-    border-radius: 12px !important;
-    font-size: 14.5px !important;
+    padding: 10px 14px !important;
+    border-radius: 10px !important;
+    font-size: 14px !important;
     font-weight: 600 !important;
     width: 100% !important;
     box-sizing: border-box !important;
@@ -3125,10 +3125,10 @@ body.dark-theme .clear-btn:hover {
   
   /* Page & layout alignment to the right of sidebar */
   .page {
-    margin-left: 310px !important;
+    margin-left: 280px !important;
     margin-right: auto !important;
     max-width: 960px !important;
-    padding: 2rem 2.5rem !important;
+    padding: 2rem 2rem !important;
     width: auto !important;
   }
   
@@ -3148,7 +3148,7 @@ body.dark-theme .clear-btn:hover {
   }
   
   .sticky-search-container {
-    top: 24px !important;
+    top: 20px !important;
     background: rgba(245, 245, 247, 0.85) !important;
     backdrop-filter: blur(20px) !important;
     -webkit-backdrop-filter: blur(20px) !important;
@@ -3164,7 +3164,7 @@ body.dark-theme .clear-btn:hover {
   }
   
   .footer {
-    margin-left: 310px !important;
+    margin-left: 280px !important;
     padding: 2.5rem 0 !important;
     border-top: 1px solid var(--apple-border) !important;
   }
