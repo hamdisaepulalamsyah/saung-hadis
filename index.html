@@ -79,6 +79,7 @@
       <a href="#" class="active" onclick="showPage('beranda'); return false;">Beranda</a>
       <a href="#" onclick="showPage('cari'); return false;">Pencarian</a>
       <a href="#" onclick="showPage('jelajah'); return false;">Jelajah</a>
+      <a href="#" onclick="showPage('composer'); return false;">Penyusun Sanad</a>
       <a href="#" onclick="showPage('favorit'); return false;">Daftar Kajian</a>
       <a href="#" onclick="showPage('tentang'); return false;">Tentang Kami</a>
     </nav>
@@ -271,6 +272,16 @@
           </div>
         </div>
       </div>
+    <!-- CTA Penyusun Sanad Kustom -->
+    <div class="composer-cta-card" onclick="showPage('composer')" style="margin-top: 2.5rem; cursor: pointer; background: var(--apple-white); border: 1px solid var(--apple-border); border-radius: var(--radius-lg); padding: 1.25rem 1.5rem; display: flex; align-items: center; justify-content: space-between; gap: 1.5rem; box-shadow: var(--shadow-sm); transition: all 0.3s cubic-bezier(0.25, 1, 0.5, 1);">
+      <div style="display: flex; align-items: center; gap: 16px;">
+        <div class="composer-cta-icon" style="font-size: 28px; width: 48px; height: 48px; background: rgba(184, 134, 11, 0.08); border-radius: 12px; display: flex; align-items: center; justify-content: center; color: var(--accent-gold);">🪄</div>
+        <div>
+          <h3 style="margin: 0 0 4px 0; font-size: 16px; font-weight: 700; color: var(--apple-dark); letter-spacing: -0.01em;">Pembuat Pohon Sanad Kustom</h3>
+          <p style="margin: 0; font-size: 13.5px; color: var(--apple-grey); line-height: 1.4;">Buat dan visualisasikan diagram silsilah sanad kustom Anda sendiri secara instan dengan parser teks pintar.</p>
+        </div>
+      </div>
+      <button class="trivia-btn" style="margin: 0; font-size: 12px; padding: 8px 16px; flex-shrink: 0;">Mulai Susun ➔</button>
     </div>
 
     <!-- DUA WIDGET DYNAMIC -->
@@ -498,6 +509,94 @@
     <div class="main" style="padding: 0;">
       <div id="favorit-container">
         <!-- Will be filled dynamically by JavaScript -->
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ===== PAGE: PENYUSUN SANAD ===== -->
+<div class="page" id="pg-composer">
+  <div class="about-wrap" style="padding-top: 4rem;">
+    <div class="about-header" style="margin-bottom: 2rem;">
+      <h1>Pembuat Pohon Sanad Kustom</h1>
+      <p>Susun, sunting, dan unduh bagan alur periwayatan hadis kustom Anda sendiri secara instan.</p>
+    </div>
+    
+    <div class="main" style="padding: 0;">
+      <div class="composer-container">
+        
+        <!-- Panel Kiri: Input Editor -->
+        <div class="composer-editor-panel">
+          <div class="composer-tabs">
+            <button class="composer-tab-btn active" onclick="switchComposerTab('text')">Teks Bebas</button>
+            <button class="composer-tab-btn" onclick="switchComposerTab('manual')">Daftar Manual</button>
+            <button class="composer-tab-btn" onclick="switchComposerTab('json')">Kode JSON</button>
+          </div>
+          
+          <!-- Tab 1: Teks Bebas -->
+          <div class="composer-tab-content active" id="comp-tab-text">
+            <p style="font-size: 13px; color: var(--apple-grey); margin-bottom: 1rem; line-height: 1.5;">
+              Tempel teks hadis atau rantai transmisi sanad (bahasa Arab atau terjemahan Indonesia). Algoritme kami akan mencoba mengurai dan memisahkan perawi secara otomatis.
+            </p>
+            <textarea class="composer-textarea" id="comp-text-input" placeholder="Contoh Arab:
+حدثنا يحيى بن بكير قال حدثنا الليث عن عقيل عن ابن شهاب عن عروة عن عائشة...
+
+Contoh Indonesia:
+Ahmad bin Hanbal menceritakan kepada kami, dari Sufyan, dari Amr, dari Jabir bahwa Rasulullah ﷺ bersabda..."></textarea>
+            <div style="display: flex; gap: 10px; margin-top: 12px;">
+              <button class="trivia-btn" style="margin: 0; font-weight: 600;" onclick="parseSanadFromTextInput()">Ekstrak & Susun ✨</button>
+              <button class="trivia-btn" style="margin: 0; background: none; border-color: var(--apple-border); color: var(--apple-grey);" onclick="clearComposerInput()">Bersihkan</button>
+            </div>
+          </div>
+          
+          <!-- Tab 2: Daftar Manual -->
+          <div class="composer-tab-content" id="comp-tab-manual">
+            <p style="font-size: 13.5px; color: var(--apple-grey); margin-bottom: 1rem; line-height: 1.5;">
+              Sunting rantai perawi secara berurutan. Alur mengalir dari atas (muballigh/penyampai pertama) ke bawah (Rasulullah ﷺ atau Sahabat).
+            </p>
+            
+            <div class="composer-node-list" id="comp-node-list">
+              <!-- Dynamically populated rows of narrators -->
+            </div>
+            
+            <button class="trivia-btn" style="margin-top: 12px; width: 100%; display: flex; align-items: center; justify-content: center; gap: 6px; background: rgba(184,134,11,0.08); color: var(--accent-gold); border-color: rgba(184,134,11,0.2);" onclick="addComposerNode()">
+              <span>➕ Tambah Perawi Baru</span>
+            </button>
+            
+            <div style="display: flex; gap: 10px; margin-top: 16px; padding-top: 12px; border-top: 1px dashed var(--apple-border);">
+              <button class="trivia-btn" style="margin: 0; font-weight: 600; display: flex; align-items: center; gap: 6px;" onclick="romanizeAllComposerNodes()">
+                <span>🤖 Romanisasi Semua Nama Arab</span>
+              </button>
+            </div>
+          </div>
+          
+          <!-- Tab 3: Kode JSON -->
+          <div class="composer-tab-content" id="comp-tab-json">
+            <p style="font-size: 13px; color: var(--apple-grey); margin-bottom: 1rem; line-height: 1.5;">
+              Ekspor atau impor bagan sanad menggunakan format kode JSON.
+            </p>
+            <textarea class="composer-textarea" id="comp-json-input" placeholder="Tempel kode JSON sanad di sini..."></textarea>
+            <div style="display: flex; gap: 10px; margin-top: 12px;">
+              <button class="trivia-btn" style="margin: 0; font-weight: 600;" onclick="loadSanadFromJSONInput()">Terapkan Kode JSON</button>
+              <button class="trivia-btn" style="margin: 0; background: none; border-color: var(--apple-border); color: var(--apple-grey);" onclick="copyComposerJSON()">Salin Kode</button>
+            </div>
+          </div>
+        </div>
+        
+        <!-- Panel Kanan: Live Preview & Ekspor -->
+        <div class="composer-preview-panel">
+          <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 12px;">
+            <div class="section-label" style="margin-bottom: 0;">Pratinjau Diagram Pohon</div>
+            <div style="display: flex; gap: 8px;">
+              <button class="trivia-btn" style="margin: 0; font-size: 11px; padding: 6px 12px; background: var(--accent-gold); color: white; border: none;" onclick="exportSanadToPNG()">💾 Unduh PNG</button>
+            </div>
+          </div>
+          
+          <div class="composer-tree-wrapper" id="comp-tree-preview">
+            <!-- Rendered diagram goes here -->
+          </div>
+        </div>
+        
       </div>
     </div>
   </div>

@@ -804,19 +804,27 @@ function showPage(id, keepState = false) {
     targetPage.style.transform = 'translateY(0)';
   }
   
-  // Highlight Active Link in Navbar
+  // Highlight Active Link in Navbar (Dynamic matching by onclick target page)
   const navLinks = document.querySelectorAll('.nav a');
-  navLinks.forEach(link => link.classList.remove('active'));
+  navLinks.forEach(link => {
+    link.classList.remove('active');
+    const clickAttr = link.getAttribute('onclick') || '';
+    if (clickAttr.includes(`showPage('${id}')`) || clickAttr.includes(`showPage('${id}'`)) {
+      link.classList.add('active');
+    }
+  });
   
   const mobileNavLinks = document.querySelectorAll('.mobile-bottom-nav a');
-  mobileNavLinks.forEach(link => link.classList.remove('active'));
-  
-  const map = { beranda: 0, cari: 1, jelajah: 2, favorit: 3, tentang: 4 };
-  if (navLinks[map[id]]) {
-    navLinks[map[id]].classList.add('active');
-  }
-  if (mobileNavLinks[map[id]]) {
-    mobileNavLinks[map[id]].classList.add('active');
+  mobileNavLinks.forEach(link => {
+    link.classList.remove('active');
+    const clickAttr = link.getAttribute('onclick') || '';
+    if (clickAttr.includes(`showPage('${id}')`) || clickAttr.includes(`showPage('${id}'`)) {
+      link.classList.add('active');
+    }
+  });
+
+  if (id === 'composer') {
+    initComposerPage();
   }
   
   if (id === 'favorit') {
@@ -3813,4 +3821,473 @@ function clearSearchInput(inputId) {
   }
   
   el.focus();
+}
+
+// ==========================================================================
+// CUSTOM SANAD COMPOSER & VISUALIZER FEATURES
+// ==========================================================================
+let composerRawis = [
+  { name_translit: "Yaḥyā bin Bukayr", name_ar: "يحيى بن بكير", role: "Imam / Mushannif", status: "tsiqah" },
+  { name_translit: "Al-Layth bin Sa'd", name_ar: "الليث بن سعد", role: "Tabi'ut Tabi'in", status: "tsiqah" },
+  { name_translit: "Uqayl bin Khalid", name_ar: "عقيل بن خالد", role: "Tabi'in", status: "tsiqah" },
+  { name_translit: "Ibn Shihab al-Zuhri", name_ar: "ابن شهاب الزهري", role: "Tabi'in", status: "tsiqah" },
+  { name_translit: "Urwah bin al-Zubayr", name_ar: "عروة بن الزبير", role: "Tabi'in", status: "tsiqah" },
+  { name_translit: "Aishah bint Abi Bakr", name_ar: "عائشة بنت أبي بكر", role: "Sahabat Nabi (الصحabi)", status: "ma'shum" }
+];
+
+function initComposerPage() {
+  renderComposerNodes();
+  renderComposerPreview();
+}
+
+function switchComposerTab(tabName) {
+  // Tautan Tab Aktif
+  const tabs = document.querySelectorAll('.composer-tab-btn');
+  tabs.forEach(btn => {
+    btn.classList.remove('active');
+    const clickAttr = btn.getAttribute('onclick') || '';
+    if (clickAttr.includes(`'${tabName}'`)) {
+      btn.classList.add('active');
+    }
+  });
+
+  // Konten Tab Aktif
+  const contents = document.querySelectorAll('.composer-tab-content');
+  contents.forEach(c => c.classList.remove('active'));
+  
+  const target = document.getElementById('comp-tab-' + tabName);
+  if (target) {
+    target.classList.add('active');
+  }
+
+  if (tabName === 'json') {
+    document.getElementById('comp-json-input').value = JSON.stringify(composerRawis, null, 2);
+  }
+}
+
+function renderComposerNodes() {
+  const container = document.getElementById('comp-node-list');
+  if (!container) return;
+
+  if (composerRawis.length === 0) {
+    container.innerHTML = `
+      <div style="text-align: center; padding: 2rem; color: var(--apple-grey);">
+        Belum ada perawi. Tambahkan perawi secara manual atau melalui parser teks.
+      </div>
+    `;
+    return;
+  }
+
+  container.innerHTML = composerRawis.map((r, idx) => {
+    return `
+      <div class="composer-node-row">
+        <div class="composer-row-header">
+          <span>Perawi #${idx + 1}</span>
+          <button class="composer-node-delete-btn" onclick="deleteComposerNode(${idx})">✕ Hapus</button>
+        </div>
+        <div class="composer-row-inputs">
+          <div>
+            <label style="font-size: 11px; color: var(--apple-grey); display: block; margin-bottom: 4px;">Nama Latin / Translit</label>
+            <input class="composer-input" type="text" value="${escapeHtml(r.name_translit || '')}" oninput="updateComposerNodeValue(${idx}, 'name_translit', this.value)" placeholder="Ejaan Latin...">
+          </div>
+          <div>
+            <label style="font-size: 11px; color: var(--apple-grey); display: block; margin-bottom: 4px;">Nama Arab (Opsional)</label>
+            <input class="composer-input arabic" type="text" value="${escapeHtml(r.name_ar || '')}" oninput="updateComposerNodeValue(${idx}, 'name_ar', this.value)" placeholder="اسم الراوي..." style="direction: rtl; text-align: right;">
+          </div>
+        </div>
+        <div class="composer-row-inputs" style="margin-top: 6px;">
+          <div>
+            <label style="font-size: 11px; color: var(--apple-grey); display: block; margin-bottom: 4px;">Generasi / Peran</label>
+            <select class="composer-select" onchange="updateComposerNodeValue(${idx}, 'role', this.value)">
+              <option value="Imam / Mushannif" ${r.role === 'Imam / Mushannif' ? 'selected' : ''}>Imam / Mushannif</option>
+              <option value="Perawi Antara" ${r.role === 'Perawi Antara' ? 'selected' : ''}>Perawi Antara</option>
+              <option value="Tabi'ut Tabi'in" ${r.role === "Tabi'ut Tabi'in" ? 'selected' : ''}>Tabi'ut Tabi'in</option>
+              <option value="Tabi'in (التابعي)" ${r.role === "Tabi'in (التابعي)" ? 'selected' : ''}>Tabi'in (التابعي)</option>
+              <option value="Sahabat Nabi (الصحابي)" ${r.role === "Sahabat Nabi (الصحabi)" || r.role === "Sahabat Nabi (الصحابي)" ? 'selected' : ''}>Sahabat Nabi (الصحabi)</option>
+              <option value="Sumber Wahyu" ${r.role === 'Sumber Wahyu' ? 'selected' : ''}>Sumber Wahyu</option>
+            </select>
+          </div>
+          <div>
+            <label style="font-size: 11px; color: var(--apple-grey); display: block; margin-bottom: 4px;">Kredibilitas / Status</label>
+            <select class="composer-select" onchange="updateComposerNodeValue(${idx}, 'status', this.value)">
+              <option value="tsiqah" ${r.status === 'tsiqah' ? 'selected' : ''}>Tsiqah (Sangat Kredibel)</option>
+              <option value="shaduq" ${r.status === 'shaduq' ? 'selected' : ''}>Shaduq (Jujur)</option>
+              <option value="sahabat" ${r.status === 'sahabat' ? 'selected' : ''}>Sahabat Nabi</option>
+              <option value="ma'shum" ${r.status === "ma'shum" || r.status === 'mashum' ? 'selected' : ''}>Ma'shum (Rasulullah ﷺ)</option>
+              <option value="dhaif" ${r.status === 'dhaif' ? 'selected' : ''}>Dha'if (Lemah)</option>
+              <option value="maudu" ${r.status === 'maudu' ? 'selected' : ''}>Mawdu' (Palsu / Ditolak)</option>
+            </select>
+          </div>
+        </div>
+      </div>
+    `;
+  }).join('');
+}
+
+function addComposerNode(index = null) {
+  const newNode = { name_translit: "Perawi Baru", name_ar: "", role: "Perawi Antara", status: "tsiqah" };
+  if (index === null) {
+    composerRawis.push(newNode);
+  } else {
+    composerRawis.splice(index, 0, newNode);
+  }
+  renderComposerNodes();
+  renderComposerPreview();
+}
+
+function deleteComposerNode(index) {
+  composerRawis.splice(index, 1);
+  renderComposerNodes();
+  renderComposerPreview();
+}
+
+function updateComposerNodeValue(index, field, value) {
+  if (composerRawis[index]) {
+    composerRawis[index][field] = value;
+    renderComposerPreview();
+  }
+}
+
+function renderComposerPreview() {
+  const container = document.getElementById('comp-tree-preview');
+  if (!container) return;
+
+  if (composerRawis.length === 0) {
+    container.innerHTML = `
+      <div style="display: flex; align-items: center; justify-content: center; height: 100%; color: var(--apple-grey);">
+        Masukkan perawi untuk melihat visualisasi
+      </div>
+    `;
+    return;
+  }
+
+  let sanadTreeHtml = '<div class="sanad-container" style="margin: 0; box-shadow: none; border: none; background: transparent; padding: 0;">';
+  
+  for (let i = 0; i < composerRawis.length; i++) {
+    const r = composerRawis[i];
+    const cleanNameTr = (r.name_translit || "").replace(/'/g, "\\'");
+    const cleanNameAr = (r.name_ar || "").replace(/'/g, "\\'");
+    const cleanRole = (r.role || "").replace(/'/g, "\\'");
+    const cleanStatus = (r.status || "").replace(/'/g, "\\'");
+
+    sanadTreeHtml += `
+      <div class="rawi-node ${getCredNodeClass(r.status)}-border">
+        <div class="rawi-details">
+          <div class="rawi-title-id">
+            <span>${escapeHtml(r.name_translit || '---')}</span>
+          </div>
+          <div class="rawi-role">${escapeHtml(r.role)}</div>
+        </div>
+        <div class="rawi-meta-ar">
+          <div class="rawi-title-ar arabic">${escapeHtml(r.name_ar || '---')}</div>
+          <div class="rawi-cred ${getCredNodeClass(r.status)}">${getCredLabel(r.status)}</div>
+        </div>
+      </div>
+    `;
+    
+    if (i < composerRawis.length - 1) {
+      sanadTreeHtml += `
+        <div class="tree-connector">
+          <svg width="24" height="32" viewBox="0 0 24 32">
+            <line x1="12" y1="0" x2="12" y2="32" class="flow-line" />
+            <polygon points="12,32 8,24 16,24" class="flow-arrow" />
+          </svg>
+        </div>
+      `;
+    }
+  }
+  
+  sanadTreeHtml += '</div>';
+  container.innerHTML = sanadTreeHtml;
+}
+
+async function romanizeAllComposerNodes() {
+  let count = 0;
+  showToast('🤖 Mengirim nama-nama Arab ke API Romanisasi...');
+  
+  for (let i = 0; i < composerRawis.length; i++) {
+    const r = composerRawis[i];
+    if (r.name_ar && !r.name_translit) {
+      const transliterated = await getRomanization(r.name_ar);
+      if (transliterated) {
+        composerRawis[i].name_translit = transliterated;
+        count++;
+      }
+    }
+  }
+  
+  renderComposerNodes();
+  renderComposerPreview();
+  showToast(`🤖 Selesai! Berhasil menerjemahkan ${count} nama perawi.`);
+}
+
+function parseSanadFromTextInput() {
+  const text = document.getElementById('comp-text-input').value;
+  if (!text.trim()) {
+    showToast('Teks input kosong.');
+    return;
+  }
+  
+  const parsed = parseSanadText(text);
+  if (parsed.length === 0) {
+    showToast('Gagal mendeteksi perawi dari teks.');
+    return;
+  }
+  
+  composerRawis = parsed;
+  renderComposerNodes();
+  renderComposerPreview();
+  switchComposerTab('manual');
+  showToast(`✨ Berhasil mengekstrak ${parsed.length} perawi secara otomatis.`);
+}
+
+function clearComposerInput() {
+  document.getElementById('comp-text-input').value = '';
+}
+
+function loadSanadFromJSONInput() {
+  const jsonText = document.getElementById('comp-json-input').value;
+  try {
+    const parsed = JSON.parse(jsonText);
+    if (Array.isArray(parsed)) {
+      composerRawis = parsed;
+      renderComposerNodes();
+      renderComposerPreview();
+      showToast('JSON Sanad berhasil dimuat.');
+    } else {
+      showToast('Format JSON harus berupa array of objects.');
+    }
+  } catch (e) {
+    showToast('Gagal memproses kode JSON: ' + e.message);
+  }
+}
+
+function copyComposerJSON() {
+  const textarea = document.getElementById('comp-json-input');
+  textarea.value = JSON.stringify(composerRawis, null, 2);
+  textarea.select();
+  document.execCommand('copy');
+  showToast('Kode JSON berhasil disalin ke papan klip.');
+}
+
+function parseSanadText(text) {
+  const cleanText = text.trim();
+  if (!cleanText) return [];
+  
+  const isArabic = /[\u0600-\u06FF]/.test(cleanText);
+  let rawis = [];
+  
+  if (isArabic) {
+    let normalized = cleanText
+      .replace(/حدثني/g, '|')
+      .replace(/حدثنا/g, '|')
+      .replace(/أخبرني/g, '|')
+      .replace(/أخبرna/g, '|')
+      .replace(/أخبرنا/g, '|')
+      .replace(/أنبأنا/g, '|')
+      .replace(/عن/g, '|')
+      .replace(/سمع/g, '|')
+      .replace(/يقول/g, '|')
+      .replace(/قال/g, '|');
+      
+    const parts = normalized.split('|').map(s => s.trim()).filter(s => s.length > 2);
+    parts.forEach((p, idx) => {
+      let cleanName = p
+        .replace(/أن\s+/, '')
+        .replace(/أنه\s+/, '')
+        .replace(/عبد\s+الله\s+بن/, 'عبد الله بن')
+        .replace(/\s+/g, ' ')
+        .trim();
+        
+      if (cleanName.includes("رسول الله") || cleanName.includes("النبي")) {
+        rawis.push({
+          name_translit: "Rasulullah ﷺ",
+          name_ar: "رسول الله محمد ﷺ",
+          role: "Sumber Wahyu",
+          status: "ma'shum"
+        });
+      } else {
+        rawis.push({
+          name_translit: "", 
+          name_ar: cleanName,
+          role: "Perawi Antara",
+          status: "tsiqah"
+        });
+      }
+    });
+  } else {
+    let normalized = cleanText
+      .replace(/menceritakan kepada kami/gi, '|')
+      .replace(/mengabarkan kepada kami/gi, '|')
+      .replace(/memberitakan kepada kami/gi, '|')
+      .replace(/ia berkata:/gi, '|')
+      .replace(/ia mendengar/gi, '|')
+      .replace(/bahwa/gi, '|')
+      .replace(/dari/gi, '|')
+      .replace(/,/g, '|');
+      
+    const parts = normalized.split('|').map(s => s.trim()).filter(s => s.length > 3);
+    parts.forEach((p, idx) => {
+      let cleanName = p
+        .replace(/bahwa\s+/i, '')
+        .replace(/ia\s+/i, '')
+        .replace(/\s+/g, ' ')
+        .trim();
+        
+      if (cleanName.toLowerCase().includes("rasulullah") || cleanName.toLowerCase().includes("nabi")) {
+        rawis.push({
+          name_translit: "Nabi Muhammad ﷺ",
+          name_ar: "رسول الله محمد ﷺ",
+          role: "Sumber Wahyu",
+          status: "ma'shum"
+        });
+      } else {
+        rawis.push({
+          name_translit: cleanName,
+          name_ar: "", 
+          role: "Perawi Antara",
+          status: "tsiqah"
+        });
+      }
+    });
+  }
+  
+  if (rawis.length > 0) {
+    for (let i = 0; i < rawis.length; i++) {
+      if (rawis[i].name_translit.includes("Rasulullah") || rawis[i].name_translit.includes("Nabi") || rawis[i].name_ar.includes("رسول")) {
+        rawis[i].role = "Sumber Wahyu";
+        rawis[i].status = "ma'shum";
+      } else if (i === 0) {
+        rawis[i].role = "Imam / Mushannif";
+      } else if (i === rawis.length - 1 || (rawis[i+1] && (rawis[i+1].role === "Sumber Wahyu"))) {
+        rawis[i].role = "Sahabat Nabi (الصحابي)";
+        rawis[i].status = "sahabat";
+      } else if (i === 1) {
+        rawis[i].role = "Tabi'ut Tabi'in";
+      } else if (i === rawis.length - 2) {
+        rawis[i].role = "Tabi'in (التابعي)";
+      } else {
+        rawis[i].role = "Perawi Antara";
+      }
+    }
+  }
+  
+  return rawis;
+}
+
+function exportSanadToPNG() {
+  if (composerRawis.length === 0) {
+    showToast('Tidak ada data perawi untuk diunduh.');
+    return;
+  }
+  
+  const nodeWidth = 340;
+  const nodeHeight = 76;
+  const spacing = 36;
+  const paddingX = 40;
+  const paddingY = 40;
+  
+  const canvas = document.createElement('canvas');
+  canvas.width = nodeWidth + paddingX * 2;
+  canvas.height = composerRawis.length * nodeHeight + (composerRawis.length - 1) * spacing + paddingY * 2;
+  
+  const ctx = canvas.getContext('2d');
+  
+  const isDark = document.body.classList.contains('dark-theme');
+  ctx.fillStyle = isDark ? '#121214' : '#f5f5f7';
+  ctx.fillRect(0, 0, canvas.width, canvas.height);
+  
+  ctx.font = '10px sans-serif';
+  ctx.fillStyle = isDark ? '#8e8e93' : '#86868b';
+  ctx.textAlign = 'center';
+  ctx.fillText('Bagan Silsilah Sanad — Saung Hadis', canvas.width / 2, paddingY / 2);
+  
+  for (let i = 0; i < composerRawis.length; i++) {
+    const r = composerRawis[i];
+    const x = paddingX;
+    const y = paddingY + i * (nodeHeight + spacing);
+    
+    ctx.fillStyle = isDark ? '#1d1d1f' : '#ffffff';
+    ctx.strokeStyle = isDark ? '#2c2c2e' : '#e5e5ea';
+    
+    const credClass = getCredNodeClass(r.status);
+    if (credClass === 'c-sahih' || credClass === 'c-mashum') {
+      ctx.strokeStyle = '#2ecc71';
+    } else if (credClass === 'c-dhaif') {
+      ctx.strokeStyle = '#e74c3c';
+    } else if (credClass === 'c-shaduq') {
+      ctx.strokeStyle = '#f1c40f';
+    }
+    
+    ctx.lineWidth = 2;
+    drawRoundedRect(ctx, x, y, nodeWidth, nodeHeight, 10);
+    
+    ctx.textAlign = 'left';
+    ctx.fillStyle = isDark ? '#ffffff' : '#000000';
+    ctx.font = 'bold 13px sans-serif';
+    ctx.fillText(r.name_translit || '---', x + 16, y + 30);
+    
+    ctx.font = '11px sans-serif';
+    ctx.fillStyle = isDark ? '#8e8e93' : '#86868b';
+    ctx.fillText(r.role || 'Perawi', x + 16, y + 52);
+    
+    ctx.textAlign = 'right';
+    ctx.fillStyle = '#b8860b'; 
+    ctx.font = 'bold 15px sans-serif';
+    ctx.fillText(r.name_ar || '---', x + nodeWidth - 16, y + 30);
+    
+    ctx.font = 'bold 10px sans-serif';
+    if (credClass === 'c-sahih' || credClass === 'c-mashum') {
+      ctx.fillStyle = '#2ecc71';
+    } else if (credClass === 'c-dhaif') {
+      ctx.fillStyle = '#e74c3c';
+    } else if (credClass === 'c-shaduq') {
+      ctx.fillStyle = '#f1c40f';
+    } else {
+      ctx.fillStyle = '#8e8e93';
+    }
+    ctx.fillText((getCredLabel(r.status) || 'Perawi').toUpperCase(), x + nodeWidth - 16, y + 52);
+    
+    if (i < composerRawis.length - 1) {
+      const lineX = x + nodeWidth / 2;
+      const startY = y + nodeHeight;
+      const endY = startY + spacing;
+      
+      ctx.strokeStyle = '#2ecc71'; 
+      ctx.lineWidth = 2;
+      ctx.beginPath();
+      ctx.moveTo(lineX, startY);
+      ctx.lineTo(lineX, endY);
+      ctx.stroke();
+      
+      ctx.fillStyle = '#2ecc71';
+      ctx.beginPath();
+      ctx.moveTo(lineX, endY);
+      ctx.lineTo(lineX - 5, endY - 8);
+      ctx.lineTo(lineX + 5, endY - 8);
+      ctx.closePath();
+      ctx.fill();
+    }
+  }
+  
+  const link = document.createElement('a');
+  link.download = 'pohon_sanad_saung_hadis.png';
+  link.href = canvas.toDataURL('image/png');
+  link.click();
+}
+
+function drawRoundedRect(ctx, x, y, width, height, radius) {
+  ctx.beginPath();
+  ctx.moveTo(x + radius, y);
+  ctx.lineTo(x + width - radius, y);
+  ctx.quadraticCurveTo(x + width, y, x + width, y + radius);
+  ctx.lineTo(x + width, y + height - radius);
+  ctx.quadraticCurveTo(x + width, y + height, x + width - radius, y + height);
+  ctx.lineTo(x + radius, y + height);
+  ctx.quadraticCurveTo(x, y + height, x, y + height - radius);
+  ctx.lineTo(x, y + radius);
+  ctx.quadraticCurveTo(x, y, x + radius, y);
+  ctx.closePath();
+  ctx.stroke();
+  ctx.fill();
 }

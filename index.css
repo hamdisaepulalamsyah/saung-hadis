@@ -3169,3 +3169,190 @@ body.dark-theme .clear-btn:hover {
     border-top: 1px solid var(--apple-border) !important;
   }
 }
+
+/* ==========================================================================
+   SANAD COMPOSER STYLES (General & Responsive)
+   ========================================================================== */
+.composer-container {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 24px;
+  margin-bottom: 3.5rem;
+}
+.composer-editor-panel, .composer-preview-panel {
+  background: var(--apple-white);
+  border: 1px solid var(--apple-border);
+  border-radius: var(--radius-lg);
+  padding: 1.5rem;
+  box-shadow: var(--shadow-sm);
+  display: flex;
+  flex-direction: column;
+  box-sizing: border-box;
+}
+body.dark-theme .composer-editor-panel, 
+body.dark-theme .composer-preview-panel {
+  background: rgba(29, 29, 31, 0.75);
+  border-color: rgba(255, 255, 255, 0.08);
+}
+.composer-tabs {
+  display: flex;
+  gap: 6px;
+  background: rgba(0, 0, 0, 0.03);
+  padding: 4px;
+  border-radius: 10px;
+  margin-bottom: 1.5rem;
+}
+body.dark-theme .composer-tabs {
+  background: rgba(255, 255, 255, 0.03);
+}
+.composer-tab-btn {
+  flex: 1;
+  border: none;
+  background: none;
+  padding: 8px 12px;
+  font-size: 13px;
+  font-weight: 600;
+  border-radius: 8px;
+  color: var(--apple-grey);
+  cursor: pointer;
+  transition: all 0.2s ease;
+}
+.composer-tab-btn.active {
+  background: var(--apple-white);
+  color: var(--apple-dark);
+  box-shadow: var(--shadow-sm);
+}
+body.dark-theme .composer-tab-btn.active {
+  background: rgba(255, 255, 255, 0.08);
+  color: var(--apple-white);
+}
+.composer-tab-content {
+  display: none;
+}
+.composer-tab-content.active {
+  display: block;
+}
+.composer-textarea {
+  width: 100%;
+  min-height: 160px;
+  border-radius: var(--radius-md);
+  border: 1px solid var(--apple-border);
+  background: rgba(0,0,0,0.01);
+  color: var(--apple-dark);
+  padding: 12px 14px;
+  font-family: var(--font-latin);
+  font-size: 13.5px;
+  line-height: 1.5;
+  resize: vertical;
+  box-sizing: border-box;
+  transition: all 0.2s ease;
+}
+body.dark-theme .composer-textarea {
+  background: rgba(255, 255, 255, 0.02);
+  border-color: rgba(255, 255, 255, 0.08);
+  color: var(--apple-white);
+}
+.composer-textarea:focus {
+  border-color: var(--apple-dark);
+  outline: none;
+}
+body.dark-theme .composer-textarea:focus {
+  border-color: var(--apple-white);
+}
+.composer-node-list {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  max-height: 380px;
+  overflow-y: auto;
+  padding-right: 4px;
+  margin-top: 8px;
+}
+.composer-node-row {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  background: rgba(0, 0, 0, 0.015);
+  border: 1px solid var(--apple-border);
+  border-radius: 12px;
+  padding: 12px 16px;
+  position: relative;
+  box-sizing: border-box;
+}
+body.dark-theme .composer-node-row {
+  background: rgba(255, 255, 255, 0.01);
+  border-color: rgba(255, 255, 255, 0.06);
+}
+.composer-row-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  font-size: 11px;
+  font-weight: 700;
+  color: var(--accent-gold);
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+}
+.composer-row-inputs {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 8px;
+}
+.composer-input, .composer-select {
+  border: 1px solid var(--apple-border);
+  background: var(--apple-white);
+  color: var(--apple-dark);
+  border-radius: 8px;
+  padding: 8px 10px;
+  font-size: 13px;
+  box-sizing: border-box;
+  width: 100%;
+}
+body.dark-theme .composer-input,
+body.dark-theme .composer-select {
+  border-color: rgba(255, 255, 255, 0.08);
+  background: rgba(255, 255, 255, 0.02);
+  color: var(--apple-white);
+}
+.composer-input:focus, .composer-select:focus {
+  border-color: var(--apple-dark);
+  outline: none;
+}
+.composer-node-delete-btn {
+  border: none;
+  background: none;
+  color: #e74c3c;
+  cursor: pointer;
+  font-size: 11px;
+  font-weight: 700;
+  padding: 2px 6px;
+  border-radius: 4px;
+  transition: all 0.2s ease;
+}
+.composer-node-delete-btn:hover {
+  background: rgba(231, 76, 60, 0.08);
+}
+.composer-tree-wrapper {
+  background: rgba(0,0,0,0.015);
+  border: 1px dashed var(--apple-border);
+  border-radius: var(--radius-md);
+  padding: 1.5rem;
+  min-height: 400px;
+  display: flex;
+  justify-content: center;
+  overflow-x: auto;
+  box-sizing: border-box;
+}
+body.dark-theme .composer-tree-wrapper {
+  background: rgba(255, 255, 255, 0.005);
+}
+
+@media (min-width: 1024px) {
+  .composer-container {
+    grid-template-columns: 1.2fr 1fr;
+  }
+  .composer-preview-panel {
+    position: sticky;
+    top: 24px;
+  }
+}
