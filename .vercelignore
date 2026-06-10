@@ -1,0 +1,12 @@
+node_modules/
+hadis_db.js
+hadis_db.json
+hadis_search_index.json
+chunks/*.json
+*.py
+hadis_mentah.txt
+push.bat
+.git
+.vercel
+.gemini_key
+.puter_token
