@@ -544,6 +544,10 @@
 
 Contoh Indonesia:
 Ahmad bin Hanbal menceritakan kepada kami, dari Sufyan, dari Amr, dari Jabir bahwa Rasulullah ﷺ bersabda..."></textarea>
+            <div style="display: flex; align-items: center; gap: 8px; margin-top: 10px; font-size: 13px;">
+              <input type="checkbox" id="comp-text-as-new" style="cursor: pointer; width: auto; margin: 0;">
+              <label for="comp-text-as-new" style="cursor: pointer; color: var(--apple-grey); user-select: none;">Tambahkan sebagai jalur baru (jangan timpa jalur aktif)</label>
+            </div>
             <div style="display: flex; gap: 10px; margin-top: 12px;">
               <button class="trivia-btn" style="margin: 0; font-weight: 600;" onclick="parseSanadFromTextInput()">Ekstrak & Susun ✨</button>
               <button class="trivia-btn" style="margin: 0; background: none; border-color: var(--apple-border); color: var(--apple-grey);" onclick="clearComposerInput()">Bersihkan</button>
@@ -555,6 +559,13 @@ Ahmad bin Hanbal menceritakan kepada kami, dari Sufyan, dari Amr, dari Jabir bah
             <p style="font-size: 13.5px; color: var(--apple-grey); margin-bottom: 1rem; line-height: 1.5;">
               Sunting rantai perawi secara berurutan. Alur mengalir dari atas (muballigh/penyampai pertama) ke bawah (Rasulullah ﷺ atau Sahabat).
             </p>
+            
+            <div style="margin-bottom: 1.25rem;">
+              <label style="font-size: 12px; font-weight: 700; color: var(--apple-grey); display: block; margin-bottom: 6px; text-transform: uppercase; letter-spacing: 0.03em;">Jalur Sanad Periwayatan:</label>
+              <div id="composer-chain-tabs" style="display: flex; gap: 8px; flex-wrap: wrap; align-items: center;">
+                <!-- Filled dynamically by JavaScript -->
+              </div>
+            </div>
             
             <div class="composer-node-list" id="comp-node-list">
               <!-- Dynamically populated rows of narrators -->

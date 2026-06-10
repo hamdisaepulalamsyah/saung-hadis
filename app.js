@@ -3824,22 +3824,44 @@ function clearSearchInput(inputId) {
 // ==========================================================================
 // CUSTOM SANAD COMPOSER & VISUALIZER FEATURES
 // ==========================================================================
-let composerRawis = [
-  { name_translit: "Yaḥyā bin Bukayr", name_ar: "يحيى بن بكير", role: "Imam / Mushannif", status: "tsiqah" },
-  { name_translit: "Al-Layth bin Sa'd", name_ar: "الليث بن سعد", role: "Tabi'ut Tabi'in", status: "tsiqah" },
-  { name_translit: "Uqayl bin Khalid", name_ar: "عقيل بن خالد", role: "Tabi'in", status: "tsiqah" },
-  { name_translit: "Ibn Shihab al-Zuhri", name_ar: "ابن شهاب الزهري", role: "Tabi'in", status: "tsiqah" },
-  { name_translit: "Urwah bin al-Zubayr", name_ar: "عروة بن الزبير", role: "Tabi'in", status: "tsiqah" },
-  { name_translit: "Aishah bint Abi Bakr", name_ar: "عائشة بنت أبي بكر", role: "Sahabat Nabi (الصحabi)", status: "ma'shum" }
+let composerChains = [
+  {
+    name: "Jalur 1",
+    rawis: [
+      { name_translit: "Yaḥyā bin Bukayr", name_ar: "يحيى بن بكير", role: "Imam / Mushannif", status: "tsiqah" },
+      { name_translit: "Al-Layth bin Sa'd", name_ar: "الليث بن سعد", role: "Tabi'ut Tabi'in", status: "tsiqah" },
+      { name_translit: "Uqayl bin Khalid", name_ar: "عقيل بن خالد", role: "Tabi'in", status: "tsiqah" },
+      { name_translit: "Ibn Shihab al-Zuhri", name_ar: "ابن شهاب الزهري", role: "Tabi'in", status: "tsiqah" },
+      { name_translit: "Urwah bin al-Zubayr", name_ar: "عروة بن الزبير", role: "Tabi'in", status: "tsiqah" },
+      { name_translit: "Aishah bint Abi Bakr", name_ar: "عائشة بنت أبي بكر", role: "Sahabat Nabi (الصحabi)", status: "ma'shum" }
+    ]
+  }
 ];
+let activeChainIndex = 0;
+
+// Lapisan kompatibilitas ke belakang
+Object.defineProperty(window, 'composerRawis', {
+  get() {
+    return composerChains[activeChainIndex] ? composerChains[activeChainIndex].rawis : [];
+  },
+  set(val) {
+    if (composerChains[activeChainIndex]) {
+      composerChains[activeChainIndex].rawis = val;
+    } else {
+      composerChains[0] = { name: "Jalur 1", rawis: val };
+    }
+  },
+  configurable: true
+});
 
 function initComposerPage() {
+  renderChainTabs();
   renderComposerNodes();
   renderComposerPreview();
 }
 
 function switchComposerTab(tabName) {
-  // Tautan Tab Aktif
+  // Tab links active state
   const tabs = document.querySelectorAll('.composer-tab-btn');
   tabs.forEach(btn => {
     btn.classList.remove('active');
@@ -3849,7 +3871,7 @@ function switchComposerTab(tabName) {
     }
   });
 
-  // Konten Tab Aktif
+  // Tab content active state
   const contents = document.querySelectorAll('.composer-tab-content');
   contents.forEach(c => c.classList.remove('active'));
   
@@ -3859,7 +3881,82 @@ function switchComposerTab(tabName) {
   }
 
   if (tabName === 'json') {
-    document.getElementById('comp-json-input').value = JSON.stringify(composerRawis, null, 2);
+    document.getElementById('comp-json-input').value = JSON.stringify(composerChains, null, 2);
+  }
+}
+
+function renderChainTabs() {
+  const container = document.getElementById('composer-chain-tabs');
+  if (!container) return;
+
+  let html = '';
+  composerChains.forEach((chain, idx) => {
+    const isActive = idx === activeChainIndex;
+    html += `
+      <button class="chain-tab-btn ${isActive ? 'active' : ''}" onclick="selectComposerChain(${idx})" style="display: inline-flex; align-items: center; gap: 6px;">
+        <span onclick="renameComposerChain(${idx}, event)" title="Ubah Nama" style="cursor: pointer; opacity: 0.8; font-size: 11px;">✏️</span>
+        <span style="cursor: pointer;">${escapeHtml(chain.name)}</span>
+        ${composerChains.length > 1 ? `<span onclick="deleteComposerChain(${idx}, event)" title="Hapus Jalur" style="color: #e74c3c; font-weight: bold; margin-left: 4px; cursor: pointer; font-size: 11px;">✕</span>` : ''}
+      </button>
+    `;
+  });
+
+  html += `
+    <button class="chain-tab-add-btn" onclick="addComposerChain()">
+      <span>➕ Tambah Jalur</span>
+    </button>
+  `;
+
+  container.innerHTML = html;
+}
+
+function selectComposerChain(index) {
+  activeChainIndex = index;
+  renderChainTabs();
+  renderComposerNodes();
+  renderComposerPreview();
+}
+
+function addComposerChain() {
+  const activeChain = composerChains[activeChainIndex];
+  const newRawis = JSON.parse(JSON.stringify(activeChain ? activeChain.rawis : []));
+  const newName = `Jalur ${composerChains.length + 1}`;
+  composerChains.push({
+    name: newName,
+    rawis: newRawis
+  });
+  activeChainIndex = composerChains.length - 1;
+  renderChainTabs();
+  renderComposerNodes();
+  renderComposerPreview();
+  showToast(`Jalur baru "${newName}" berhasil ditambahkan (duplikasi dari ${activeChain ? activeChain.name : 'aktif'}).`);
+}
+
+function deleteComposerChain(index, event) {
+  if (event) event.stopPropagation();
+  if (composerChains.length <= 1) {
+    showToast('Harus menyisakan minimal satu jalur sanad.');
+    return;
+  }
+  const deletedName = composerChains[index].name;
+  composerChains.splice(index, 1);
+  if (activeChainIndex >= composerChains.length) {
+    activeChainIndex = composerChains.length - 1;
+  }
+  renderChainTabs();
+  renderComposerNodes();
+  renderComposerPreview();
+  showToast(`Jalur "${deletedName}" berhasil dihapus.`);
+}
+
+function renameComposerChain(index, event) {
+  if (event) event.stopPropagation();
+  const currentName = composerChains[index].name;
+  const newName = prompt("Masukkan nama baru untuk jalur ini:", currentName);
+  if (newName && newName.trim() && newName.trim() !== currentName) {
+    composerChains[index].name = newName.trim();
+    renderChainTabs();
+    renderComposerPreview();
   }
 }
 
@@ -3867,7 +3964,9 @@ function renderComposerNodes() {
   const container = document.getElementById('comp-node-list');
   if (!container) return;
 
-  if (composerRawis.length === 0) {
+  const rawis = composerChains[activeChainIndex] ? composerChains[activeChainIndex].rawis : [];
+
+  if (rawis.length === 0) {
     container.innerHTML = `
       <div style="text-align: center; padding: 2rem; color: var(--apple-grey);">
         Belum ada perawi. Tambahkan perawi secara manual atau melalui parser teks.
@@ -3876,7 +3975,7 @@ function renderComposerNodes() {
     return;
   }
 
-  container.innerHTML = composerRawis.map((r, idx) => {
+  container.innerHTML = rawis.map((r, idx) => {
     return `
       <div class="composer-node-row">
         <div class="composer-row-header">
@@ -3900,8 +3999,8 @@ function renderComposerNodes() {
               <option value="Imam / Mushannif" ${r.role === 'Imam / Mushannif' ? 'selected' : ''}>Imam / Mushannif</option>
               <option value="Perawi Antara" ${r.role === 'Perawi Antara' ? 'selected' : ''}>Perawi Antara</option>
               <option value="Tabi'ut Tabi'in" ${r.role === "Tabi'ut Tabi'in" ? 'selected' : ''}>Tabi'ut Tabi'in</option>
-              <option value="Tabi'in (التابعي)" ${r.role === "Tabi'in (التابعي)" ? 'selected' : ''}>Tabi'in (التابعي)</option>
-              <option value="Sahabat Nabi (الصحابي)" ${r.role === "Sahabat Nabi (الصحabi)" || r.role === "Sahabat Nabi (الصحابي)" ? 'selected' : ''}>Sahabat Nabi (الصحabi)</option>
+              <option value="Tabi'in (التابعي)" ${r.role === "Tabi'in (التابعي)" || r.role === "Tabi'in" ? 'selected' : ''}>Tabi'in (التابعي)</option>
+              <option value="Sahabat Nabi (الصحabi)" ${r.role === "Sahabat Nabi (الصحabi)" || r.role === "Sahabat Nabi (الصحabi)" || r.role === "Sahabat Nabi (الصحابي)" || r.role === "Sahabat" ? 'selected' : ''}>Sahabat Nabi (الصحabi)</option>
               <option value="Sumber Wahyu" ${r.role === 'Sumber Wahyu' ? 'selected' : ''}>Sumber Wahyu</option>
             </select>
           </div>
@@ -3923,25 +4022,28 @@ function renderComposerNodes() {
 }
 
 function addComposerNode(index = null) {
+  const rawis = composerChains[activeChainIndex] ? composerChains[activeChainIndex].rawis : [];
   const newNode = { name_translit: "Perawi Baru", name_ar: "", role: "Perawi Antara", status: "tsiqah" };
   if (index === null) {
-    composerRawis.push(newNode);
+    rawis.push(newNode);
   } else {
-    composerRawis.splice(index, 0, newNode);
+    rawis.splice(index, 0, newNode);
   }
   renderComposerNodes();
   renderComposerPreview();
 }
 
 function deleteComposerNode(index) {
-  composerRawis.splice(index, 1);
+  const rawis = composerChains[activeChainIndex] ? composerChains[activeChainIndex].rawis : [];
+  rawis.splice(index, 1);
   renderComposerNodes();
   renderComposerPreview();
 }
 
 function updateComposerNodeValue(index, field, value) {
-  if (composerRawis[index]) {
-    composerRawis[index][field] = value;
+  const rawis = composerChains[activeChainIndex] ? composerChains[activeChainIndex].rawis : [];
+  if (rawis[index]) {
+    rawis[index][field] = value;
     renderComposerPreview();
   }
 }
@@ -3950,7 +4052,17 @@ function renderComposerPreview() {
   const container = document.getElementById('comp-tree-preview');
   if (!container) return;
 
-  if (composerRawis.length === 0) {
+  // 1. Gather unique nodes and their layout levels
+  let uniqueNodes = {};
+  let maxChainLength = 0;
+
+  composerChains.forEach(chain => {
+    if (chain.rawis.length > maxChainLength) {
+      maxChainLength = chain.rawis.length;
+    }
+  });
+
+  if (maxChainLength === 0) {
     container.innerHTML = `
       <div style="display: flex; align-items: center; justify-content: center; height: 100%; color: var(--apple-grey);">
         Masukkan perawi untuk melihat visualisasi
@@ -3959,56 +4071,185 @@ function renderComposerPreview() {
     return;
   }
 
-  let sanadTreeHtml = '<div class="sanad-container" style="margin: 0; box-shadow: none; border: none; background: transparent; padding: 0;">';
-  
-  for (let i = 0; i < composerRawis.length; i++) {
-    const r = composerRawis[i];
-    const cleanNameTr = (r.name_translit || "").replace(/'/g, "\\'");
-    const cleanNameAr = (r.name_ar || "").replace(/'/g, "\\'");
-    const cleanRole = (r.role || "").replace(/'/g, "\\'");
-    const cleanStatus = (r.status || "").replace(/'/g, "\\'");
+  composerChains.forEach(chain => {
+    const len = chain.rawis.length;
+    chain.rawis.forEach((r, idx) => {
+      const name = (r.name_translit || "").trim();
+      if (!name) return; // Skip empty perawi
+      const key = normalizeIndonesian(name);
+      const distanceFromEnd = len - 1 - idx;
 
-    sanadTreeHtml += `
-      <div class="rawi-node ${getCredNodeClass(r.status)}-border">
-        <div class="rawi-details">
-          <div class="rawi-title-id">
-            <span>${escapeHtml(r.name_translit || '---')}</span>
-          </div>
-          <div class="rawi-role">${escapeHtml(r.role)}</div>
+      if (!uniqueNodes[key]) {
+        uniqueNodes[key] = {
+          name_translit: r.name_translit,
+          name_ar: r.name_ar,
+          role: r.role,
+          status: r.status,
+          maxDistance: distanceFromEnd
+        };
+      } else {
+        if (distanceFromEnd > uniqueNodes[key].maxDistance) {
+          uniqueNodes[key].maxDistance = distanceFromEnd;
+        }
+        if (!uniqueNodes[key].name_ar && r.name_ar) {
+          uniqueNodes[key].name_ar = r.name_ar;
+        }
+      }
+    });
+  });
+
+  const nodeList = Object.keys(uniqueNodes).map(key => {
+    const node = uniqueNodes[key];
+    node.level = maxChainLength - 1 - node.maxDistance;
+    node.key = key;
+    return node;
+  });
+
+  // Group nodes by level
+  let levels = [];
+  for (let i = 0; i < maxChainLength; i++) {
+    levels.push([]);
+  }
+  nodeList.forEach(node => {
+    if (node.level >= 0 && node.level < maxChainLength) {
+      levels[node.level].push(node);
+    }
+  });
+
+  // Filter out empty levels to keep the layout tight
+  levels = levels.filter(lvl => lvl.length > 0);
+  const totalLevels = levels.length;
+
+  // 2. Compute coordinates (x, y) for each node
+  const nodeWidth = 220;
+  const nodeHeight = 72;
+  const horizontalSpacing = 30;
+  const verticalSpacing = 60;
+  const paddingX = 20;
+  const paddingY = 20;
+
+  // Find max row width to define container dimensions
+  let maxRowWidth = 0;
+  levels.forEach(lvl => {
+    const rowWidth = lvl.length * nodeWidth + (lvl.length - 1) * horizontalSpacing;
+    if (rowWidth > maxRowWidth) maxRowWidth = rowWidth;
+  });
+
+  const containerWidth = maxRowWidth + paddingX * 2;
+  const containerHeight = totalLevels * nodeHeight + (totalLevels - 1) * verticalSpacing + paddingY * 2;
+
+  // Calculate positions
+  levels.forEach((lvl, lvlIdx) => {
+    const rowWidth = lvl.length * nodeWidth + (lvl.length - 1) * horizontalSpacing;
+    const startX = (containerWidth - rowWidth) / 2;
+    lvl.forEach((node, nodeIdx) => {
+      node.x = startX + nodeIdx * (nodeWidth + horizontalSpacing);
+      node.y = paddingY + lvlIdx * (nodeHeight + verticalSpacing);
+    });
+  });
+
+  // Map keys back to nodes for fast lookup of positions
+  let nodePosMap = {};
+  nodeList.forEach(node => {
+    nodePosMap[node.key] = node;
+  });
+
+  // 3. Find unique connections (edges)
+  let edges = {};
+  composerChains.forEach(chain => {
+    for (let i = 0; i < chain.rawis.length - 1; i++) {
+      const parent = chain.rawis[i];
+      const child = chain.rawis[i+1];
+      const parentKey = normalizeIndonesian(parent.name_translit || "").trim();
+      const childKey = normalizeIndonesian(child.name_translit || "").trim();
+      if (parentKey && childKey && parentKey !== childKey) {
+        const edgeKey = `${parentKey}->${childKey}`;
+        edges[edgeKey] = { from: parentKey, to: childKey };
+      }
+    }
+  });
+
+  // 4. Build HTML & SVG
+  let html = `
+    <div id="composer-tree-dag" style="position: relative; width: ${containerWidth}px; height: ${containerHeight}px; margin: 0 auto;">
+      <!-- SVG Overlay for connections -->
+      <svg style="position: absolute; left: 0; top: 0; width: 100%; height: 100%; pointer-events: none; overflow: visible;">
+        <defs>
+          <marker id="comp-arrow" viewBox="0 0 10 10" refX="6" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+            <path d="M 0 1 L 10 5 L 0 9 z" fill="#2ecc71" />
+          </marker>
+        </defs>
+  `;
+
+  // Draw paths
+  Object.values(edges).forEach(edge => {
+    const parentNode = nodePosMap[edge.from];
+    const childNode = nodePosMap[edge.to];
+    if (parentNode && childNode) {
+      const x1 = parentNode.x + nodeWidth / 2;
+      const y1 = parentNode.y + nodeHeight;
+      const x2 = childNode.x + nodeWidth / 2;
+      const y2 = childNode.y;
+      
+      // Beautiful Bezier Curve
+      html += `
+        <path d="M ${x1} ${y1} C ${x1} ${(y1 + y2) / 2}, ${x2} ${(y1 + y2) / 2}, ${x2} ${y2}" 
+              stroke="#2ecc71" 
+              stroke-width="2.5" 
+              fill="none" 
+              opacity="0.85"
+              marker-end="url(#comp-arrow)" />
+      `;
+    }
+  });
+
+  html += `</svg>`;
+
+  // Draw Nodes
+  nodeList.forEach(node => {
+    const cleanNameTr = (node.name_translit || "").replace(/'/g, "\\'");
+    const cleanNameAr = (node.name_ar || "").replace(/'/g, "\\'");
+    const cleanRole = (node.role || "").replace(/'/g, "\\'");
+    const cleanStatus = (node.status || "").replace(/'/g, "\\'");
+
+    // Determine the border color class
+    const borderClass = getCredNodeClass(node.status);
+
+    html += `
+      <div class="rawi-node ${borderClass}-border" 
+           onclick="event.stopPropagation(); showRawiDetail('${cleanNameTr}', '${cleanNameAr}', '${cleanRole}', '${cleanStatus}')"
+           style="position: absolute; left: ${node.x}px; top: ${node.y}px; width: ${nodeWidth}px; height: ${nodeHeight}px; padding: 8px 12px; font-size: 12px; box-sizing: border-box; display: flex; flex-direction: column; justify-content: space-between; margin: 0; gap: 4px; z-index: 10;">
+        <div style="display: flex; justify-content: space-between; align-items: center; width: 100%; gap: 6px;">
+          <span style="font-weight: bold; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; max-width: 105px;" title="${escapeHtml(node.name_translit || '---')}">&nbsp;${escapeHtml(node.name_translit || '---')}</span>
+          <span class="arabic" style="font-size: 13px; font-weight: bold; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; max-width: 85px; direction: rtl; text-align: right;" title="${escapeHtml(node.name_ar || '')}">${escapeHtml(node.name_ar || '')}</span>
         </div>
-        <div class="rawi-meta-ar">
-          <div class="rawi-title-ar arabic">${escapeHtml(r.name_ar || '---')}</div>
-          <div class="rawi-cred ${getCredNodeClass(r.status)}">${getCredLabel(r.status)}</div>
+        <div style="display: flex; justify-content: space-between; align-items: center; width: 100%; font-size: 10px; color: var(--apple-grey);">
+          <span style="white-space: nowrap; overflow: hidden; text-overflow: ellipsis; max-width: 110px;">${escapeHtml(node.role)}</span>
+          <span class="${getCredNodeClass(node.status)}" style="font-weight: bold; font-size: 9px; text-transform: uppercase;">${getCredLabel(node.status)}</span>
         </div>
       </div>
     `;
-    
-    if (i < composerRawis.length - 1) {
-      sanadTreeHtml += `
-        <div class="tree-connector">
-          <svg width="24" height="32" viewBox="0 0 24 32">
-            <line x1="12" y1="0" x2="12" y2="32" class="flow-line" />
-            <polygon points="12,32 8,24 16,24" class="flow-arrow" />
-          </svg>
-        </div>
-      `;
-    }
-  }
-  
-  sanadTreeHtml += '</div>';
-  container.innerHTML = sanadTreeHtml;
+  });
+
+  html += `</div>`;
+  container.innerHTML = html;
 }
 
 async function romanizeAllComposerNodes() {
+  const rawis = composerChains[activeChainIndex] ? composerChains[activeChainIndex].rawis : [];
+  if (rawis.length === 0) {
+    showToast('Tidak ada data perawi untuk diromanisasi.');
+    return;
+  }
   let count = 0;
   showToast('🤖 Mengirim nama-nama Arab ke API Romanisasi...');
   
-  for (let i = 0; i < composerRawis.length; i++) {
-    const r = composerRawis[i];
+  for (let i = 0; i < rawis.length; i++) {
+    const r = rawis[i];
     if (r.name_ar && !r.name_translit) {
       const transliterated = await getRomanization(r.name_ar);
       if (transliterated) {
-        composerRawis[i].name_translit = transliterated;
+        rawis[i].name_translit = transliterated;
         count++;
       }
     }
@@ -4032,11 +4273,24 @@ function parseSanadFromTextInput() {
     return;
   }
   
-  composerRawis = parsed;
+  const asNew = document.getElementById('comp-text-as-new') && document.getElementById('comp-text-as-new').checked;
+  if (asNew) {
+    const newName = `Jalur ${composerChains.length + 1}`;
+    composerChains.push({
+      name: newName,
+      rawis: parsed
+    });
+    activeChainIndex = composerChains.length - 1;
+    showToast(`✨ Berhasil mengekstrak ${parsed.length} perawi sebagai jalur baru "${newName}".`);
+  } else {
+    composerChains[activeChainIndex].rawis = parsed;
+    showToast(`✨ Berhasil mengekstrak ${parsed.length} perawi ke "${composerChains[activeChainIndex].name}".`);
+  }
+  
+  renderChainTabs();
   renderComposerNodes();
   renderComposerPreview();
   switchComposerTab('manual');
-  showToast(`✨ Berhasil mengekstrak ${parsed.length} perawi secara otomatis.`);
 }
 
 function clearComposerInput() {
@@ -4048,12 +4302,18 @@ function loadSanadFromJSONInput() {
   try {
     const parsed = JSON.parse(jsonText);
     if (Array.isArray(parsed)) {
-      composerRawis = parsed;
+      if (parsed.length > 0 && parsed[0].rawis && Array.isArray(parsed[0].rawis)) {
+        composerChains = parsed;
+      } else {
+        composerChains = [{ name: "Jalur 1", rawis: parsed }];
+      }
+      activeChainIndex = 0;
+      renderChainTabs();
       renderComposerNodes();
       renderComposerPreview();
       showToast('JSON Sanad berhasil dimuat.');
     } else {
-      showToast('Format JSON harus berupa array of objects.');
+      showToast('Format JSON harus berupa array.');
     }
   } catch (e) {
     showToast('Gagal memproses kode JSON: ' + e.message);
@@ -4062,13 +4322,11 @@ function loadSanadFromJSONInput() {
 
 function copyComposerJSON() {
   const textarea = document.getElementById('comp-json-input');
-  textarea.value = JSON.stringify(composerRawis, null, 2);
+  textarea.value = JSON.stringify(composerChains, null, 2);
   textarea.select();
   document.execCommand('copy');
   showToast('Kode JSON berhasil disalin ke papan klip.');
-}
-
-function parseSanadText(text) {
+}function parseSanadText(text) {
   const cleanText = text.trim();
   if (!cleanText) return [];
   
@@ -4174,106 +4432,236 @@ function parseSanadText(text) {
 }
 
 function exportSanadToPNG() {
-  if (composerRawis.length === 0) {
+  // 1. Gather layout (same as renderComposerPreview)
+  let uniqueNodes = {};
+  let maxChainLength = 0;
+
+  composerChains.forEach(chain => {
+    if (chain.rawis.length > maxChainLength) {
+      maxChainLength = chain.rawis.length;
+    }
+  });
+
+  if (maxChainLength === 0) {
     showToast('Tidak ada data perawi untuk diunduh.');
     return;
   }
-  
-  const nodeWidth = 340;
+
+  composerChains.forEach(chain => {
+    const len = chain.rawis.length;
+    chain.rawis.forEach((r, idx) => {
+      const name = (r.name_translit || "").trim();
+      if (!name) return;
+      const key = normalizeIndonesian(name);
+      const distanceFromEnd = len - 1 - idx;
+
+      if (!uniqueNodes[key]) {
+        uniqueNodes[key] = {
+          name_translit: r.name_translit,
+          name_ar: r.name_ar,
+          role: r.role,
+          status: r.status,
+          maxDistance: distanceFromEnd
+        };
+      } else {
+        if (distanceFromEnd > uniqueNodes[key].maxDistance) {
+          uniqueNodes[key].maxDistance = distanceFromEnd;
+        }
+        if (!uniqueNodes[key].name_ar && r.name_ar) {
+          uniqueNodes[key].name_ar = r.name_ar;
+        }
+      }
+    });
+  });
+
+  const nodeList = Object.keys(uniqueNodes).map(key => {
+    const node = uniqueNodes[key];
+    node.level = maxChainLength - 1 - node.maxDistance;
+    node.key = key;
+    return node;
+  });
+
+  let levels = [];
+  for (let i = 0; i < maxChainLength; i++) {
+    levels.push([]);
+  }
+  nodeList.forEach(node => {
+    if (node.level >= 0 && node.level < maxChainLength) {
+      levels[node.level].push(node);
+    }
+  });
+  levels = levels.filter(lvl => lvl.length > 0);
+  const totalLevels = levels.length;
+
+  const nodeWidth = 240;
   const nodeHeight = 76;
-  const spacing = 36;
+  const horizontalSpacing = 36;
+  const verticalSpacing = 60;
   const paddingX = 40;
   const paddingY = 40;
-  
+
+  let maxRowWidth = 0;
+  levels.forEach(lvl => {
+    const rowWidth = lvl.length * nodeWidth + (lvl.length - 1) * horizontalSpacing;
+    if (rowWidth > maxRowWidth) maxRowWidth = rowWidth;
+  });
+
+  const canvasWidth = maxRowWidth + paddingX * 2;
+  const canvasHeight = totalLevels * nodeHeight + (totalLevels - 1) * verticalSpacing + paddingY * 2;
+
   const canvas = document.createElement('canvas');
-  canvas.width = nodeWidth + paddingX * 2;
-  canvas.height = composerRawis.length * nodeHeight + (composerRawis.length - 1) * spacing + paddingY * 2;
-  
+  canvas.width = canvasWidth;
+  canvas.height = canvasHeight;
   const ctx = canvas.getContext('2d');
-  
+
+  // Background is transparent: We do NOT fill the background with solid color!
+
+  // Calculate positions
+  levels.forEach((lvl, lvlIdx) => {
+    const rowWidth = lvl.length * nodeWidth + (lvl.length - 1) * horizontalSpacing;
+    const startX = (canvasWidth - rowWidth) / 2;
+    lvl.forEach((node, nodeIdx) => {
+      node.x = startX + nodeIdx * (nodeWidth + horizontalSpacing);
+      node.y = paddingY + lvlIdx * (nodeHeight + verticalSpacing);
+    });
+  });
+
+  let nodePosMap = {};
+  nodeList.forEach(node => {
+    nodePosMap[node.key] = node;
+  });
+
+  // Gather edges
+  let edges = {};
+  composerChains.forEach(chain => {
+    for (let i = 0; i < chain.rawis.length - 1; i++) {
+      const parent = chain.rawis[i];
+      const child = chain.rawis[i+1];
+      const parentKey = normalizeIndonesian(parent.name_translit || "").trim();
+      const childKey = normalizeIndonesian(child.name_translit || "").trim();
+      if (parentKey && childKey && parentKey !== childKey) {
+        const edgeKey = `${parentKey}->${childKey}`;
+        edges[edgeKey] = { from: parentKey, to: childKey };
+      }
+    }
+  });
+
   const isDark = document.body.classList.contains('dark-theme');
-  ctx.fillStyle = isDark ? '#121214' : '#f5f5f7';
-  ctx.fillRect(0, 0, canvas.width, canvas.height);
-  
-  ctx.font = '10px sans-serif';
-  ctx.fillStyle = isDark ? '#8e8e93' : '#86868b';
-  ctx.textAlign = 'center';
-  ctx.fillText('Bagan Silsilah Sanad — Saung Hadis', canvas.width / 2, paddingY / 2);
-  
-  for (let i = 0; i < composerRawis.length; i++) {
-    const r = composerRawis[i];
-    const x = paddingX;
-    const y = paddingY + i * (nodeHeight + spacing);
-    
+
+  // 1. Draw connection lines first (underneath nodes)
+  Object.values(edges).forEach(edge => {
+    const parentNode = nodePosMap[edge.from];
+    const childNode = nodePosMap[edge.to];
+    if (parentNode && childNode) {
+      const x1 = parentNode.x + nodeWidth / 2;
+      const y1 = parentNode.y + nodeHeight;
+      const x2 = childNode.x + nodeWidth / 2;
+      const y2 = childNode.y;
+
+      ctx.strokeStyle = '#2ecc71';
+      ctx.lineWidth = 2.5;
+      ctx.beginPath();
+      ctx.moveTo(x1, y1);
+      ctx.bezierCurveTo(x1, (y1 + y2) / 2, x2, (y1 + y2) / 2, x2, y2);
+      ctx.stroke();
+
+      // Draw arrowhead at (x2, y2)
+      ctx.fillStyle = '#2ecc71';
+      ctx.beginPath();
+      ctx.moveTo(x2, y2);
+      ctx.lineTo(x2 - 5, y2 - 8);
+      ctx.lineTo(x2 + 5, y2 - 8);
+      ctx.closePath();
+      ctx.fill();
+    }
+  });
+
+  // 2. Draw nodes
+  nodeList.forEach(node => {
+    const x = node.x;
+    const y = node.y;
+
+    // Card background: solid white or dark grey so text is readable on transparent background
     ctx.fillStyle = isDark ? '#1d1d1f' : '#ffffff';
     ctx.strokeStyle = isDark ? '#2c2c2e' : '#e5e5ea';
-    
-    const credClass = getCredNodeClass(r.status);
+
+    const credClass = getCredNodeClass(node.status);
     if (credClass === 'c-sahih' || credClass === 'c-mashum') {
       ctx.strokeStyle = '#2ecc71';
     } else if (credClass === 'c-dhaif') {
       ctx.strokeStyle = '#e74c3c';
     } else if (credClass === 'c-shaduq') {
       ctx.strokeStyle = '#f1c40f';
+    } else if (credClass === 'c-sahabat') {
+      ctx.strokeStyle = '#b8860b';
     }
-    
-    ctx.lineWidth = 2;
+
+    ctx.lineWidth = 2.5;
     drawRoundedRect(ctx, x, y, nodeWidth, nodeHeight, 10);
-    
+
+    // Text drawing (Latin Name)
     ctx.textAlign = 'left';
     ctx.fillStyle = isDark ? '#ffffff' : '#000000';
-    ctx.font = 'bold 13px sans-serif';
-    ctx.fillText(r.name_translit || '---', x + 16, y + 30);
-    
-    ctx.font = '11px sans-serif';
+    ctx.font = 'bold 12px sans-serif';
+    // Trim string if it exceeds bounds
+    let nameTr = node.name_translit || '---';
+    if (ctx.measureText(nameTr).width > 120) {
+      while (ctx.measureText(nameTr + '...').width > 120 && nameTr.length > 0) {
+        nameTr = nameTr.slice(0, -1);
+      }
+      nameTr += '...';
+    }
+    ctx.fillText(nameTr, x + 12, y + 28);
+
+    // Role text
+    ctx.font = '10px sans-serif';
     ctx.fillStyle = isDark ? '#8e8e93' : '#86868b';
-    ctx.fillText(r.role || 'Perawi', x + 16, y + 52);
-    
+    let roleText = node.role || 'Perawi';
+    if (ctx.measureText(roleText).width > 125) {
+      while (ctx.measureText(roleText + '...').width > 125 && roleText.length > 0) {
+        roleText = roleText.slice(0, -1);
+      }
+      roleText += '...';
+    }
+    ctx.fillText(roleText, x + 12, y + 48);
+
+    // Arabic Name (Right aligned)
     ctx.textAlign = 'right';
-    ctx.fillStyle = '#b8860b'; 
-    ctx.font = 'bold 15px sans-serif';
-    ctx.fillText(r.name_ar || '---', x + nodeWidth - 16, y + 30);
-    
-    ctx.font = 'bold 10px sans-serif';
+    ctx.fillStyle = '#b8860b';
+    ctx.font = 'bold 14px sans-serif';
+    let nameAr = node.name_ar || '';
+    if (nameAr) {
+      if (ctx.measureText(nameAr).width > 90) {
+        while (ctx.measureText(nameAr + '...').width > 90 && nameAr.length > 0) {
+          nameAr = nameAr.slice(0, -1);
+        }
+        nameAr += '...';
+      }
+      ctx.fillText(nameAr, x + nodeWidth - 12, y + 28);
+    }
+
+    // Status Label
+    ctx.font = 'bold 9px sans-serif';
     if (credClass === 'c-sahih' || credClass === 'c-mashum') {
       ctx.fillStyle = '#2ecc71';
     } else if (credClass === 'c-dhaif') {
       ctx.fillStyle = '#e74c3c';
     } else if (credClass === 'c-shaduq') {
       ctx.fillStyle = '#f1c40f';
+    } else if (credClass === 'c-sahabat') {
+      ctx.fillStyle = '#b8860b';
     } else {
       ctx.fillStyle = '#8e8e93';
     }
-    ctx.fillText((getCredLabel(r.status) || 'Perawi').toUpperCase(), x + nodeWidth - 16, y + 52);
-    
-    if (i < composerRawis.length - 1) {
-      const lineX = x + nodeWidth / 2;
-      const startY = y + nodeHeight;
-      const endY = startY + spacing;
-      
-      ctx.strokeStyle = '#2ecc71'; 
-      ctx.lineWidth = 2;
-      ctx.beginPath();
-      ctx.moveTo(lineX, startY);
-      ctx.lineTo(lineX, endY);
-      ctx.stroke();
-      
-      ctx.fillStyle = '#2ecc71';
-      ctx.beginPath();
-      ctx.moveTo(lineX, endY);
-      ctx.lineTo(lineX - 5, endY - 8);
-      ctx.lineTo(lineX + 5, endY - 8);
-      ctx.closePath();
-      ctx.fill();
-    }
-  }
-  
+    ctx.fillText((getCredLabel(node.status) || 'Perawi').toUpperCase(), x + nodeWidth - 12, y + 48);
+  });
+
+  // Export
   const link = document.createElement('a');
   link.download = 'pohon_sanad_saung_hadis.png';
   link.href = canvas.toDataURL('image/png');
   link.click();
 }
-
 function drawRoundedRect(ctx, x, y, width, height, radius) {
   ctx.beginPath();
   ctx.moveTo(x + radius, y);

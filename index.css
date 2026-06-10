@@ -3356,3 +3356,56 @@ body.dark-theme .composer-tree-wrapper {
     top: 24px;
   }
 }
+
+/* Multi-Chain Tabs Manager Styles */
+.chain-tab-btn {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  background: rgba(0, 0, 0, 0.02);
+  border: 1px solid var(--apple-border);
+  color: var(--apple-dark);
+  padding: 6px 12px;
+  border-radius: 8px;
+  font-size: 12.5px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.2s ease;
+  user-select: none;
+}
+body.dark-theme .chain-tab-btn {
+  background: rgba(255, 255, 255, 0.02);
+  border-color: rgba(255, 255, 255, 0.08);
+  color: var(--apple-white);
+}
+.chain-tab-btn.active {
+  background: rgba(184, 134, 11, 0.08) !important;
+  border-color: var(--accent-gold) !important;
+  color: var(--accent-gold) !important;
+}
+body.dark-theme .chain-tab-btn.active {
+  background: rgba(184, 134, 11, 0.15) !important;
+  border-color: var(--accent-gold) !important;
+  color: var(--accent-gold) !important;
+}
+.chain-tab-btn:hover {
+  transform: translateY(-1px);
+}
+.chain-tab-add-btn {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  background: none;
+  border: 1px dashed rgba(184, 134, 11, 0.4);
+  color: var(--accent-gold);
+  padding: 6px 12px;
+  border-radius: 8px;
+  font-size: 12.5px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.2s ease;
+}
+.chain-tab-add-btn:hover {
+  background: rgba(184, 134, 11, 0.05);
+  transform: translateY(-1px);
+}
