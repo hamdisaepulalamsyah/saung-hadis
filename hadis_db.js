@@ -1318467,5 +1318467,6823 @@ const DYNAMIC_HADIS_DB = [
       }
     ],
     "id": 16029
+  },
+  {
+    "arabic": "حَدَّثَنَا يَحْيَى بْنُ يَحْيَى، أَخْبَرَنَا عَبْدُ الرَّحْمَنِ بْنُ مَهْدِيٍّ، عَنْ هَمَّامٍ، عَنْ يَحْيَى بْنِ أَبِي كَثِيرٍ، عَنْ عَبْدِ اللَّهِ بْنِ أَبِي قَتَادَةَ، عَنْ أَبِيهِ، قَالَ قَالَ رَسُولُ اللَّهِ صلى الله عليه وسلم ‏ \"‏ لاَ يُمْسِكَنَّ أَحَدُكُمْ ذَكَرَهُ بِيَمِينِهِ وَهُوَ يَبُولُ وَلاَ يَتَمَسَّحْ مِنَ الْخَلاَءِ بِيَمِينِهِ وَلاَ يَتَنَفَّسْ فِي الإِنَاءِ ‏\"‏ ‏.‏",
+    "terjemah": "Telah menceritakan kepada kami [Yahya bin Yahya] telah mengabarkan kepada kami [Abdurrahman bin Mahdi] dari [Hammam] dari [Yahya bin Abu Katsir] dari [Abdullah bin Abu Qatadah] dari [bapaknya] dia berkata, \"Rasulullah shallallahu 'alaihi wasallam bersabda: \"Janganlah salah seorang di antara kalian memegang kelaminnya dengan tangan kanan pada waktu kencing. Janganlah mengusap dengan tangan kanan saat buang hajat, dan jangan bernafas di dalam bejana",
+    "status": "sahih",
+    "rawi_awal": "Bapaknya رضي الله عنه",
+    "sources": [
+      "Muslim No. 613"
+    ],
+    "sanad": [
+      {
+        "name_ar": "الرسول محمد ﷺ",
+        "name_translit": "al-Rasūl Muḥammad ﷺ",
+        "role": "Muballigh Al-Wahyu",
+        "status": "ma'shum"
+      },
+      {
+        "name_ar": "باباكنيا",
+        "name_translit": "Bapaknya",
+        "role": "Sahabat",
+        "status": "sahabat"
+      },
+      {
+        "name_ar": "ابدوللاه بن أبو قاتاداه",
+        "name_translit": "Abdullah bin Abu Qatadah",
+        "role": "Tabi'in Senior",
+        "status": "tsiqah"
+      },
+      {
+        "name_ar": "ياهيا بن أبو كاثير",
+        "name_translit": "Yahya bin Abu Katsir",
+        "role": "Tabi'in",
+        "status": "tsiqah"
+      },
+      {
+        "name_ar": "هاممام",
+        "name_translit": "Hammam",
+        "role": "Tabi'ut Tabi'in",
+        "status": "tsiqah"
+      },
+      {
+        "name_ar": "عبد الرحمن بن مهدي",
+        "name_translit": "Abdurrahman bin Mahdi",
+        "role": "Tabi' at-Tabi'in",
+        "status": "tsiqah"
+      },
+      {
+        "name_ar": "ياهيا بن ياهيا",
+        "name_translit": "Yahya bin Yahya",
+        "role": "Guru Muslim",
+        "status": "tsiqah"
+      }
+    ],
+    "hukum_detail": "Hadis ini diriwayatkan oleh Imam Muslim dalam kitab Shahihnya dan memiliki derajat kesahihan tertinggi karena disepakati oleh para ulama hadis secara konsensus (ijma') mengenai keotentikan jalur sanad dan kebenaran matannya.",
+    "ulama": [
+      {
+        "n": "Imam Muslim",
+        "v": "Shahih (Ijma')",
+        "s": "sahih"
+      },
+      {
+        "n": "Al-Minasa Al-Hadithiyyah",
+        "v": "Shahih",
+        "s": "sahih"
+      },
+      {
+        "n": "Syaikh al-Albani",
+        "v": "Shahih",
+        "s": "sahih"
+      }
+    ],
+    "mukhrij": [
+      {
+        "n_ar": "الإمام مسلم",
+        "n_translit": "al-Imām Muslim",
+        "b_ar": "كتاب المساجد ومواضع الصلاة - باب أوقات الصلوات الخمس",
+        "b_translit": "Kitab al-Masājid Wamwada' al-Shalat - Bab Auqat as-Salwat al-Khamas",
+        "b": "Shalat: Shalawat atas Nabi ﷺ setelah tasyahud",
+        "no": "613",
+        "url": "https://shamela.ws/search?q=%D8%AD%D8%AF%D8%AB%D9%86%D8%A7%20%D9%8A%D8%AD%D9%8A%D9%89%20%D9%8A%D8%AD%D9%8A%D9%89%D8%8C%20%D8%A3%D8%AE%D8%A8%D8%B1%D9%86%D8%A7"
+      }
+    ],
+    "id": 16030
+  },
+  {
+    "arabic": "حَدَّثَنَا يَحْيَى بْنُ يَحْيَى، أَخْبَرَنَا وَكِيعٌ، عَنْ هِشَامٍ الدَّسْتَوَائِيِّ، عَنْ يَحْيَى بْنِ أَبِي كَثِيرٍ، عَنْ عَبْدِ اللَّهِ بْنِ أَبِي قَتَادَةَ، عَنْ أَبِيهِ، قَالَ قَالَ رَسُولُ اللَّهِ صلى الله عليه وسلم ‏ \"‏ إِذَا دَخَلَ أَحَدُكُمُ الْخَلاَءَ فَلاَ يَمَسَّ ذَكَرَهُ بِيَمِينِهِ ‏\"‏ ‏.‏",
+    "terjemah": "",
+    "status": "sahih",
+    "rawi_awal": "Seorang Sahabat رضي الله عنه",
+    "sources": [
+      "Muslim No. 614"
+    ],
+    "sanad": [
+      {
+        "name_ar": "الرسول محمد ﷺ",
+        "name_translit": "al-Rasūl Muḥammad ﷺ",
+        "role": "Muballigh Al-Wahyu",
+        "status": "ma'shum"
+      }
+    ],
+    "hukum_detail": "Hadis ini diriwayatkan oleh Imam Muslim dalam kitab Shahihnya dan memiliki derajat kesahihan tertinggi karena disepakati oleh para ulama hadis secara konsensus (ijma') mengenai keotentikan jalur sanad dan kebenaran matannya.",
+    "ulama": [
+      {
+        "n": "Imam Muslim",
+        "v": "Shahih (Ijma')",
+        "s": "sahih"
+      },
+      {
+        "n": "Al-Minasa Al-Hadithiyyah",
+        "v": "Shahih",
+        "s": "sahih"
+      },
+      {
+        "n": "Syaikh al-Albani",
+        "v": "Shahih",
+        "s": "sahih"
+      }
+    ],
+    "mukhrij": [
+      {
+        "n_ar": "الإمام مسلم",
+        "n_translit": "al-Imām Muslim",
+        "b_ar": "كتاب المساجد ومواضع الصلاة - باب أوقات الصلوات الخمس",
+        "b_translit": "Kitab al-Masājid Wamwada' al-Shalat - Bab Auqat as-Salwat al-Khamas",
+        "b": "Shalat: Shalawat atas Nabi ﷺ setelah tasyahud",
+        "no": "614",
+        "url": "https://shamela.ws/search?q=%D8%AD%D8%AF%D8%AB%D9%86%D8%A7%20%D9%8A%D8%AD%D9%8A%D9%89%20%D9%8A%D8%AD%D9%8A%D9%89%D8%8C%20%D8%A3%D8%AE%D8%A8%D8%B1%D9%86%D8%A7"
+      }
+    ],
+    "id": 16031
+  },
+  {
+    "arabic": "حَدَّثَنَا ابْنُ أَبِي عُمَرَ، حَدَّثَنَا الثَّقَفِيُّ، عَنْ أَيُّوبَ، عَنْ يَحْيَى بْنِ أَبِي كَثِيرٍ، عَنْ عَبْدِ اللَّهِ بْنِ أَبِي قَتَادَةَ، عَنْ أَبِي قَتَادَةَ، أَنَّ النَّبِيَّ صلى الله عليه وسلم نَهَى أَنْ يَتَنَفَّسَ فِي الإِنَاءِ وَأَنْ يَمَسَّ ذَكَرَهُ بِيَمِينِهِ وَأَنْ يَسْتَطِيبَ بِيَمِينِهِ ‏.‏",
+    "terjemah": "",
+    "status": "sahih",
+    "rawi_awal": "Seorang Sahabat رضي الله عنه",
+    "sources": [
+      "Muslim No. 615"
+    ],
+    "sanad": [
+      {
+        "name_ar": "الرسول محمد ﷺ",
+        "name_translit": "al-Rasūl Muḥammad ﷺ",
+        "role": "Muballigh Al-Wahyu",
+        "status": "ma'shum"
+      }
+    ],
+    "hukum_detail": "Hadis ini diriwayatkan oleh Imam Muslim dalam kitab Shahihnya dan memiliki derajat kesahihan tertinggi karena disepakati oleh para ulama hadis secara konsensus (ijma') mengenai keotentikan jalur sanad dan kebenaran matannya.",
+    "ulama": [
+      {
+        "n": "Imam Muslim",
+        "v": "Shahih (Ijma')",
+        "s": "sahih"
+      },
+      {
+        "n": "Al-Minasa Al-Hadithiyyah",
+        "v": "Shahih",
+        "s": "sahih"
+      },
+      {
+        "n": "Syaikh al-Albani",
+        "v": "Shahih",
+        "s": "sahih"
+      }
+    ],
+    "mukhrij": [
+      {
+        "n_ar": "الإمام مسلم",
+        "n_translit": "al-Imām Muslim",
+        "b_ar": "كتاب المساجد ومواضع الصلاة - باب استحباب الإبراد بالظهر في شدة الحر لمن يمضي إلى جماعة، ويناله الحر في طريقه",
+        "b_translit": "Kitab al-Masājid Wamwada' al-Shalat - Bab Istiḥbāb al-Ibarad Balazahar Fi Shadah al-Har Laman Yamadi Ila Jama'aha، Winalah al-Har Fi Tariqah",
+        "b": "Shalat: Shalawat atas Nabi ﷺ setelah tasyahud",
+        "no": "615",
+        "url": "https://shamela.ws/search?q=%D8%AD%D8%AF%D8%AB%D9%86%D8%A7%20%D8%A7%D8%A8%D9%86%20%D8%A3%D8%A8%D9%8A%20%D8%B9%D9%85%D8%B1%D8%8C"
+      }
+    ],
+    "id": 16032
+  },
+  {
+    "arabic": "وَحَدَّثَنَا يَحْيَى بْنُ يَحْيَى التَّمِيمِيُّ، أَخْبَرَنَا أَبُو الأَحْوَصِ، عَنْ أَشْعَثَ، عَنْ أَبِيهِ، عَنْ مَسْرُوقٍ، عَنْ عَائِشَةَ، قَالَتْ إِنْ كَانَ رَسُولُ اللَّهِ صلى الله عليه وسلم لَيُحِبُّ التَّيَمُّنَ فِي طُهُورِهِ إِذَا تَطَهَّرَ وَفِي تَرَجُّلِهِ إِذَا تَرَجَّلَ وَفِي انْتِعَالِهِ إِذَا انْتَعَلَ ‏.‏",
+    "terjemah": "Dan telah menceritakan kepada kami [Yahya bin Yahya at-Tamimi] telah mengabarkan kepada kami [Abu al-Ahwash] dari [Asy'ats] dari [bapaknya] dari [Masruq] dari [Aisyah] dia berkata, \"Rasulullah menyukai mendahulukan bagian kanan dalam bersucinya apabila beliau bersuci, dalam menyikat rambutnya apabila beliau menyikat rambut dan dalam memakai sandalnya apabila beliau memakai sandal",
+    "status": "sahih",
+    "rawi_awal": "Aisyah رضي الله عنها",
+    "sources": [
+      "Muslim No. 616"
+    ],
+    "sanad": [
+      {
+        "name_ar": "الرسول محمد ﷺ",
+        "name_translit": "al-Rasūl Muḥammad ﷺ",
+        "role": "Muballigh Al-Wahyu",
+        "status": "ma'shum"
+      },
+      {
+        "name_ar": "عائشة بنت أبي بكر رضي الله عنها",
+        "name_translit": "Aisyah bint Abi Bakr",
+        "role": "Sahabat",
+        "status": "sahabat"
+      },
+      {
+        "name_ar": "ماسروق",
+        "name_translit": "Masruq",
+        "role": "Tabi'in Senior",
+        "status": "tsiqah"
+      },
+      {
+        "name_ar": "باباكنيا",
+        "name_translit": "Bapaknya",
+        "role": "Tabi'in",
+        "status": "tsiqah"
+      },
+      {
+        "name_ar": "اش'اث",
+        "name_translit": "Asy'ats",
+        "role": "Tabi'ut Tabi'in",
+        "status": "tsiqah"
+      },
+      {
+        "name_ar": "أبو الاهواص",
+        "name_translit": "Abu Al-Ahwash",
+        "role": "Tabi'ut Tabi'in",
+        "status": "tsiqah"
+      },
+      {
+        "name_ar": "ياهيا بن ياهيا ات-تاميمي",
+        "name_translit": "Yahya bin Yahya At-Tamimi",
+        "role": "Guru Muslim",
+        "status": "tsiqah"
+      }
+    ],
+    "hukum_detail": "Hadis ini diriwayatkan oleh Imam Muslim dalam kitab Shahihnya dan memiliki derajat kesahihan tertinggi karena disepakati oleh para ulama hadis secara konsensus (ijma') mengenai keotentikan jalur sanad dan kebenaran matannya.",
+    "ulama": [
+      {
+        "n": "Imam Muslim",
+        "v": "Shahih (Ijma')",
+        "s": "sahih"
+      },
+      {
+        "n": "Al-Minasa Al-Hadithiyyah",
+        "v": "Shahih",
+        "s": "sahih"
+      },
+      {
+        "n": "Syaikh al-Albani",
+        "v": "Shahih",
+        "s": "sahih"
+      }
+    ],
+    "mukhrij": [
+      {
+        "n_ar": "الإمام مسلم",
+        "n_translit": "al-Imām Muslim",
+        "b_ar": "كتاب المساجد ومواضع الصلاة - باب استحباب الإبراد بالظهر في شدة الحر لمن يمضي إلى جماعة، ويناله الحر في طريقه",
+        "b_translit": "Kitab al-Masājid Wamwada' al-Shalat - Bab Istiḥbāb al-Ibarad Balazahar Fi Shadah al-Har Laman Yamadi Ila Jama'aha، Winalah al-Har Fi Tariqah",
+        "b": "Shalat: Shalawat atas Nabi ﷺ setelah tasyahud",
+        "no": "616",
+        "url": "https://shamela.ws/search?q=%D9%88%D8%AD%D8%AF%D8%AB%D9%86%D8%A7%20%D9%8A%D8%AD%D9%8A%D9%89%20%D9%8A%D8%AD%D9%8A%D9%89%20%D8%A7%D9%84%D8%AA%D9%85%D9%8A%D9%85%D9%8A%D8%8C"
+      }
+    ],
+    "id": 16033
+  },
+  {
+    "arabic": "وَحَدَّثَنَا عُبَيْدُ اللَّهِ بْنُ مُعَاذٍ، حَدَّثَنَا أَبِي، حَدَّثَنَا شُعْبَةُ، عَنِ الأَشْعَثِ، عَنْ أَبِيهِ، عَنْ مَسْرُوقٍ، عَنْ عَائِشَةَ، قَالَتْ كَانَ رَسُولُ اللَّهِ صلى الله عليه وسلم يُحِبُّ التَّيَمُّنَ فِي شَأْنِهِ كُلِّهِ فِي نَعْلَيْهِ وَتَرَجُّلِهِ وَطُهُورِهِ ‏.‏",
+    "terjemah": "Dan telah menceritakan kepada kami [Ubaidullah bin Mu'adz] telah menceritakan kepada kami [bapakku] telah menceritakan kepada kami [Syu'bah] dari [al-Asy'ats] dari [bapakku] dari [Masruq] dari [Aisyah] dia berkata, \"Rasulullah menyukai mendahulukan bagian kanan dalam segala tindakanya, dalam memakai sandal, menyikat rambut, dan bersuci",
+    "status": "sahih",
+    "rawi_awal": "Aisyah رضي الله عنها",
+    "sources": [
+      "Muslim No. 617"
+    ],
+    "sanad": [
+      {
+        "name_ar": "الرسول محمد ﷺ",
+        "name_translit": "al-Rasūl Muḥammad ﷺ",
+        "role": "Muballigh Al-Wahyu",
+        "status": "ma'shum"
+      },
+      {
+        "name_ar": "عائشة بنت أبي بكر رضي الله عنها",
+        "name_translit": "Aisyah bint Abi Bakr",
+        "role": "Sahabat",
+        "status": "sahabat"
+      },
+      {
+        "name_ar": "ماسروق",
+        "name_translit": "Masruq",
+        "role": "Tabi'in Senior",
+        "status": "tsiqah"
+      },
+      {
+        "name_ar": "الاش'اث",
+        "name_translit": "Al-Asy'ats",
+        "role": "Tabi'in",
+        "status": "tsiqah"
+      },
+      {
+        "name_ar": "شعبة بن الحجاج",
+        "name_translit": "Syu'bah bin al-Hajjaj",
+        "role": "Tabi' at-Tabi'in",
+        "status": "tsiqah"
+      },
+      {
+        "name_ar": "باباككو",
+        "name_translit": "Bapakku",
+        "role": "Tabi'ut Tabi'in",
+        "status": "tsiqah"
+      },
+      {
+        "name_ar": "وبايدوللاه بن مو'اذ",
+        "name_translit": "Ubaidullah bin Mu'adz",
+        "role": "Guru Muslim",
+        "status": "tsiqah"
+      }
+    ],
+    "hukum_detail": "Hadis ini diriwayatkan oleh Imam Muslim dalam kitab Shahihnya dan memiliki derajat kesahihan tertinggi karena disepakati oleh para ulama hadis secara konsensus (ijma') mengenai keotentikan jalur sanad dan kebenaran matannya.",
+    "ulama": [
+      {
+        "n": "Imam Muslim",
+        "v": "Shahih (Ijma')",
+        "s": "sahih"
+      },
+      {
+        "n": "Al-Minasa Al-Hadithiyyah",
+        "v": "Shahih",
+        "s": "sahih"
+      },
+      {
+        "n": "Syaikh al-Albani",
+        "v": "Shahih",
+        "s": "sahih"
+      }
+    ],
+    "mukhrij": [
+      {
+        "n_ar": "الإمام مسلم",
+        "n_translit": "al-Imām Muslim",
+        "b_ar": "كتاب المساجد ومواضع الصلاة - باب استحباب الإبراد بالظهر في شدة الحر لمن يمضي إلى جماعة، ويناله الحر في طريقه",
+        "b_translit": "Kitab al-Masājid Wamwada' al-Shalat - Bab Istiḥbāb al-Ibarad Balazahar Fi Shadah al-Har Laman Yamadi Ila Jama'aha، Winalah al-Har Fi Tariqah",
+        "b": "Shalat: Mendengar, mengucapkan hamdalah dan amin",
+        "no": "617",
+        "url": "https://shamela.ws/search?q=%D9%88%D8%AD%D8%AF%D8%AB%D9%86%D8%A7%20%D8%B9%D8%A8%D9%8A%D8%AF%20%D8%A7%D9%84%D9%84%D9%87%20%D9%85%D8%B9%D8%A7%D8%B0%D8%8C"
+      }
+    ],
+    "id": 16034
+  },
+  {
+    "arabic": "حَدَّثَنَا يَحْيَى بْنُ أَيُّوبَ، وَقُتَيْبَةُ، وَابْنُ، حُجْرٍ جَمِيعًا عَنْ إِسْمَاعِيلَ بْنِ جَعْفَرٍ، - قَالَ ابْنُ أَيُّوبَ حَدَّثَنَا إِسْمَاعِيلُ، - أَخْبَرَنِي الْعَلاَءُ، عَنْ أَبِيهِ، عَنْ أَبِي هُرَيْرَةَ، أَنَّ رَسُولَ اللَّهِ صلى الله عليه وسلم قَالَ ‏\"‏ اتَّقُوا اللَّعَّانَيْنِ ‏\"‏ ‏.‏ قَالُوا وَمَا اللَّعَّانَانِ يَا رَسُولَ اللَّهِ قَالَ ‏\"‏ الَّذِي يَتَخَلَّى فِي طَرِيقِ النَّاسِ أَوْ فِي ظِلِّهِمْ ‏\"‏ ‏.‏",
+    "terjemah": "Telah menceritakan kepada kami [Yahya bin Ayyub] dan [Qutaibah] serta [Ibnu Hujr] semuanya dari [Ismail bin Ja'far], [Ibnu Ayyub] berkata, telah menceritakan kepada kami [Ismail] telah mengabarkan kepadaku [al-Ala'] dari [bapaknya] dari [Abu Hurairah] bahwa Rasulullah shallallahu 'alaihi wasallam bersabda: \"Jauhilah kalian dari La'anaini.\" Para sahabat bertanya, \"Wahai Rasulullah, siapa La'anini itu?\" Beliau menjawab: \"Orang yang buang hajat di jalan manusia atau di tempat berteduhnya mereka",
+    "status": "sahih",
+    "rawi_awal": "Abu Hurairah رضي الله عنه",
+    "sources": [
+      "Muslim No. 618"
+    ],
+    "sanad": [
+      {
+        "name_ar": "الرسول محمد ﷺ",
+        "name_translit": "al-Rasūl Muḥammad ﷺ",
+        "role": "Muballigh Al-Wahyu",
+        "status": "ma'shum"
+      },
+      {
+        "name_ar": "أبو هريرة رضي الله عنه",
+        "name_translit": "Abu Hurayrah",
+        "role": "Sahabat",
+        "status": "sahabat"
+      },
+      {
+        "name_ar": "باباكنيا",
+        "name_translit": "Bapaknya",
+        "role": "Tabi'in Senior",
+        "status": "tsiqah"
+      },
+      {
+        "name_ar": "الالا'",
+        "name_translit": "Al-Ala'",
+        "role": "Tabi'in",
+        "status": "tsiqah"
+      },
+      {
+        "name_ar": "يسمايل",
+        "name_translit": "Ismail",
+        "role": "Tabi'ut Tabi'in",
+        "status": "tsiqah"
+      },
+      {
+        "name_ar": "ابن ايوب",
+        "name_translit": "Ibnu Ayyub",
+        "role": "Tabi'ut Tabi'in",
+        "status": "tsiqah"
+      },
+      {
+        "name_ar": "يسمايل بن جا'فار",
+        "name_translit": "Ismail bin Ja'far",
+        "role": "Tabi'ut Tabi'in",
+        "status": "tsiqah"
+      },
+      {
+        "name_ar": "ابن هوجر",
+        "name_translit": "Ibnu Hujr",
+        "role": "Tabi'ut Tabi'in",
+        "status": "tsiqah"
+      },
+      {
+        "name_ar": "قوتايباه",
+        "name_translit": "Qutaibah",
+        "role": "Tabi'ut Tabi'in",
+        "status": "tsiqah"
+      },
+      {
+        "name_ar": "ياهيا بن ايوب",
+        "name_translit": "Yahya bin Ayyub",
+        "role": "Guru Muslim",
+        "status": "tsiqah"
+      }
+    ],
+    "hukum_detail": "Hadis ini diriwayatkan oleh Imam Muslim dalam kitab Shahihnya dan memiliki derajat kesahihan tertinggi karena disepakati oleh para ulama hadis secara konsensus (ijma') mengenai keotentikan jalur sanad dan kebenaran matannya.",
+    "ulama": [
+      {
+        "n": "Imam Muslim",
+        "v": "Shahih (Ijma')",
+        "s": "sahih"
+      },
+      {
+        "n": "Al-Minasa Al-Hadithiyyah",
+        "v": "Shahih",
+        "s": "sahih"
+      },
+      {
+        "n": "Syaikh al-Albani",
+        "v": "Shahih",
+        "s": "sahih"
+      }
+    ],
+    "mukhrij": [
+      {
+        "n_ar": "الإمام مسلم",
+        "n_translit": "al-Imām Muslim",
+        "b_ar": "كتاب المساجد ومواضع الصلاة - باب استحباب تقديم الظهر في أول الوقت في غير شدة الحر",
+        "b_translit": "Kitab al-Masājid Wamwada' al-Shalat - Bab Istiḥbāb Taqadim az-Zahar Fi Aul al-Waqat Fi Ghir Shadah al-Har",
+        "b": "Shalat: Mendengar, mengucapkan hamdalah dan amin",
+        "no": "618",
+        "url": "https://shamela.ws/search?q=%D8%AD%D8%AF%D8%AB%D9%86%D8%A7%20%D9%8A%D8%AD%D9%8A%D9%89%20%D8%A3%D9%8A%D9%88%D8%A8%D8%8C%20%D9%88%D9%82%D8%AA%D9%8A%D8%A8%D8%A9%D8%8C"
+      }
+    ],
+    "id": 16035
+  },
+  {
+    "arabic": "حَدَّثَنَا يَحْيَى بْنُ يَحْيَى، أَخْبَرَنَا خَالِدُ بْنُ عَبْدِ اللَّهِ، عَنْ خَالِدٍ، عَنْ عَطَاءِ بْنِ أَبِي مَيْمُونَةَ، عَنْ أَنَسِ بْنِ مَالِكٍ، أَنَّ رَسُولَ اللَّهِ صلى الله عليه وسلم دَخَلَ حَائِطًا وَتَبِعَهُ غُلاَمٌ مَعَهُ مِيضَأَةٌ هُوَ أَصْغَرُنَا فَوَضَعَهَا عِنْدَ سِدْرَةٍ فَقَضَى رَسُولُ اللَّهِ صلى الله عليه وسلم حَاجَتَهُ فَخَرَجَ عَلَيْنَا وَقَدِ اسْتَنْجَى بِالْمَاءِ ‏.‏",
+    "terjemah": "Telah menceritakan kepada kami [Yahya bin Yahya] telah mengabarkan kepada kami [Khalid bin Abdullah] dari [Khalid] dari [Atha' bin Abu Maimunah] dari [Anas bin Malik] bahwa Rasulullah shallallahu 'alaihi wasallam masuk kebun, dan beliau diikuti seorang anak muda yang membawa air wudlu, anak muda adalah orang yang paling muda di antara kami. Lalu dia meletakkan air tersebut pada pokok bidara, Rasulullah shallallahu 'alaihi wasallam buang hajat lalu keluar menghampiri kami, dan beliau telah beristinja' dengan air tersebut",
+    "status": "sahih",
+    "rawi_awal": "Anas bin Malik رضي الله عنه",
+    "sources": [
+      "Muslim No. 619"
+    ],
+    "sanad": [
+      {
+        "name_ar": "الرسول محمد ﷺ",
+        "name_translit": "al-Rasūl Muḥammad ﷺ",
+        "role": "Muballigh Al-Wahyu",
+        "status": "ma'shum"
+      },
+      {
+        "name_ar": "أنس بن malik رضي الله عنه",
+        "name_translit": "Anas bin Malik",
+        "role": "Sahabat",
+        "status": "sahabat"
+      },
+      {
+        "name_ar": "اطا' بن أبو مايموناه",
+        "name_translit": "Atha' bin Abu Maimunah",
+        "role": "Tabi'in Senior",
+        "status": "tsiqah"
+      },
+      {
+        "name_ar": "خاليد",
+        "name_translit": "Khalid",
+        "role": "Tabi'in",
+        "status": "tsiqah"
+      },
+      {
+        "name_ar": "خاليد بن ابدوللاه",
+        "name_translit": "Khalid bin Abdullah",
+        "role": "Tabi'ut Tabi'in",
+        "status": "tsiqah"
+      },
+      {
+        "name_ar": "ياهيا بن ياهيا",
+        "name_translit": "Yahya bin Yahya",
+        "role": "Guru Muslim",
+        "status": "tsiqah"
+      }
+    ],
+    "hukum_detail": "Hadis ini diriwayatkan oleh Imam Muslim dalam kitab Shahihnya dan memiliki derajat kesahihan tertinggi karena disepakati oleh para ulama hadis secara konsensus (ijma') mengenai keotentikan jalur sanad dan kebenaran matannya.",
+    "ulama": [
+      {
+        "n": "Imam Muslim",
+        "v": "Shahih (Ijma')",
+        "s": "sahih"
+      },
+      {
+        "n": "Al-Minasa Al-Hadithiyyah",
+        "v": "Shahih",
+        "s": "sahih"
+      },
+      {
+        "n": "Syaikh al-Albani",
+        "v": "Shahih",
+        "s": "sahih"
+      }
+    ],
+    "mukhrij": [
+      {
+        "n_ar": "الإمام مسلم",
+        "n_translit": "al-Imām Muslim",
+        "b_ar": "كتاب المساجد ومواضع الصلاة - باب استحباب تقديم الظهر في أول الوقت في غير شدة الحر",
+        "b_translit": "Kitab al-Masājid Wamwada' al-Shalat - Bab Istiḥbāb Taqadim az-Zahar Fi Aul al-Waqat Fi Ghir Shadah al-Har",
+        "b": "Shalat: Mendengar, mengucapkan hamdalah dan amin",
+        "no": "619",
+        "url": "https://shamela.ws/search?q=%D8%AD%D8%AF%D8%AB%D9%86%D8%A7%20%D9%8A%D8%AD%D9%8A%D9%89%20%D9%8A%D8%AD%D9%8A%D9%89%D8%8C%20%D8%A3%D8%AE%D8%A8%D8%B1%D9%86%D8%A7"
+      }
+    ],
+    "id": 16036
+  },
+  {
+    "arabic": "وَحَدَّثَنَا أَبُو بَكْرِ بْنُ أَبِي شَيْبَةَ، حَدَّثَنَا وَكِيعٌ، وَغُنْدَرٌ، عَنْ شُعْبَةَ، ح وَحَدَّثَنَا مُحَمَّدُ بْنُ الْمُثَنَّى، - وَاللَّفْظُ لَهُ - حَدَّثَنَا مُحَمَّدُ بْنُ جَعْفَرٍ، حَدَّثَنَا شُعْبَةُ، عَنْ عَطَاءِ بْنِ أَبِي مَيْمُونَةَ، أَنَّهُ سَمِعَ أَنَسَ بْنَ مَالِكٍ، يَقُولُ كَانَ رَسُولُ اللَّهِ صلى الله عليه وسلم يَدْخُلُ الْخَلاَءَ فَأَحْمِلُ أَنَا وَغُلاَمٌ نَحْوِي إِدَاوَةً مِنْ مَاءٍ وَعَنَزَةً فَيَسْتَنْجِي بِالْمَاءِ ‏.‏",
+    "terjemah": "Dan telah menceritakan kepada kami [Abu Bakar bin Abu Syaibah] telah menceritakan kepada kami [Waki'] dan [Ghundar] dari [Syu'bah]. (dalam riwayat lain disebutkan) Dan telah menceritakan kepada kami [Muhammad bin al-Mutsanna] dan lafazh tersebut miliknya. Telah menceritakan kepada kami [Muhammad bin Ja'far] telah menceritakan kepada kami [Syu'bah] dari [Atha' bin Abu Maimunah] bahwa dia mendengar [Anas bin Malik] berkata, \"Rasulullah shallallahu 'alaihi wasallam masuk WC, maka saya dan seorang pemuda sepertiku membawa satu emnber berisi air dan kayu tombak, lalu beliau beristinja' dengan air",
+    "status": "sahih",
+    "rawi_awal": "Syu'bah رضي الله عنه",
+    "sources": [
+      "Muslim No. 620"
+    ],
+    "sanad": [
+      {
+        "name_ar": "الرسول محمد ﷺ",
+        "name_translit": "al-Rasūl Muḥammad ﷺ",
+        "role": "Muballigh Al-Wahyu",
+        "status": "ma'shum"
+      },
+      {
+        "name_ar": "شعبة بن الحجاج",
+        "name_translit": "Syu'bah bin al-Hajjaj",
+        "role": "Tabi' at-Tabi'in",
+        "status": "tsiqah"
+      },
+      {
+        "name_ar": "غوندار",
+        "name_translit": "Ghundar",
+        "role": "Tabi'in Senior",
+        "status": "tsiqah"
+      },
+      {
+        "name_ar": "وكيع بن الجراح",
+        "name_translit": "Waki' bin al-Jarrah",
+        "role": "Tabi' at-Tabi'in",
+        "status": "tsiqah"
+      },
+      {
+        "name_ar": "أبو بكر بن أبي شيبة",
+        "name_translit": "Abu Bakr bin Abi Shaybah",
+        "role": "Guru Muslim",
+        "status": "tsiqah"
+      }
+    ],
+    "hukum_detail": "Hadis ini diriwayatkan oleh Imam Muslim dalam kitab Shahihnya dan memiliki derajat kesahihan tertinggi karena disepakati oleh para ulama hadis secara konsensus (ijma') mengenai keotentikan jalur sanad dan kebenaran matannya.",
+    "ulama": [
+      {
+        "n": "Imam Muslim",
+        "v": "Shahih (Ijma')",
+        "s": "sahih"
+      },
+      {
+        "n": "Al-Minasa Al-Hadithiyyah",
+        "v": "Shahih",
+        "s": "sahih"
+      },
+      {
+        "n": "Syaikh al-Albani",
+        "v": "Shahih",
+        "s": "sahih"
+      }
+    ],
+    "mukhrij": [
+      {
+        "n_ar": "الإمام مسلم",
+        "n_translit": "al-Imām Muslim",
+        "b_ar": "كتاب المساجد ومواضع الصلاة - باب استحباب تقديم الظهر في أول الوقت في غير شدة الحر",
+        "b_translit": "Kitab al-Masājid Wamwada' al-Shalat - Bab Istiḥbāb Taqadim az-Zahar Fi Aul al-Waqat Fi Ghir Shadah al-Har",
+        "b": "Shalat: Mendengar, mengucapkan hamdalah dan amin",
+        "no": "620",
+        "url": "https://shamela.ws/search?q=%D9%88%D8%AD%D8%AF%D8%AB%D9%86%D8%A7%20%D8%A3%D8%A8%D9%88%20%D8%A8%D9%83%D8%B1%20%D8%A3%D8%A8%D9%8A"
+      }
+    ],
+    "id": 16037
+  },
+  {
+    "arabic": "وَحَدَّثَنِي زُهَيْرُ بْنُ حَرْبٍ، وَأَبُو كُرَيْبٍ - وَاللَّفْظُ لِزُهَيْرٍ - حَدَّثَنَا إِسْمَاعِيلُ، - يَعْنِي ابْنَ عُلَيَّةَ - حَدَّثَنِي رَوْحُ بْنُ الْقَاسِمِ، عَنْ عَطَاءِ بْنِ أَبِي مَيْمُونَةَ، عَنْ أَنَسِ بْنِ مَالِكٍ، قَالَ كَانَ رَسُولُ اللَّهِ صلى الله عليه وسلم يَتَبَرَّزُ لِحَاجَتِهِ فَآتِيهِ بِالْمَاءِ فَيَتَغَسَّلُ بِهِ ‏.‏",
+    "terjemah": "Dan telah menceritakan kepada kami [Zuhair bin Harb] dan [Abu Kuraib] dan lafazh tersebut milik Zuhair, telah menceritakan kepada kami [Ismail] -yaitu Ibnu Ulayyah- telah menceritakan kepada kami [Rauh bin al-Qasim] dari [Atha' bin Abu Maimunah] dari [Anas bin Malik] dia berkata, \"Pernah Rasulullah buang hajat, lalu aku membawakan air untuknya, sehingga beliau bersuci dengannya",
+    "status": "sahih",
+    "rawi_awal": "Anas bin Malik رضي الله عنه",
+    "sources": [
+      "Muslim No. 621"
+    ],
+    "sanad": [
+      {
+        "name_ar": "الرسول محمد ﷺ",
+        "name_translit": "al-Rasūl Muḥammad ﷺ",
+        "role": "Muballigh Al-Wahyu",
+        "status": "ma'shum"
+      },
+      {
+        "name_ar": "أنس بن malik رضي الله عنه",
+        "name_translit": "Anas bin Malik",
+        "role": "Sahabat",
+        "status": "sahabat"
+      },
+      {
+        "name_ar": "اطا' بن أبو مايموناه",
+        "name_translit": "Atha' bin Abu Maimunah",
+        "role": "Tabi'in Senior",
+        "status": "tsiqah"
+      },
+      {
+        "name_ar": "راوه بن القاسيم",
+        "name_translit": "Rauh bin Al-Qasim",
+        "role": "Tabi'in",
+        "status": "tsiqah"
+      },
+      {
+        "name_ar": "يسمايل",
+        "name_translit": "Ismail",
+        "role": "Tabi'ut Tabi'in",
+        "status": "tsiqah"
+      },
+      {
+        "name_ar": "أبو كورايب",
+        "name_translit": "Abu Kuraib",
+        "role": "Tabi'ut Tabi'in",
+        "status": "tsiqah"
+      },
+      {
+        "name_ar": "زوهاير بن هارب",
+        "name_translit": "Zuhair bin Harb",
+        "role": "Guru Muslim",
+        "status": "tsiqah"
+      }
+    ],
+    "hukum_detail": "Hadis ini diriwayatkan oleh Imam Muslim dalam kitab Shahihnya dan memiliki derajat kesahihan tertinggi karena disepakati oleh para ulama hadis secara konsensus (ijma') mengenai keotentikan jalur sanad dan kebenaran matannya.",
+    "ulama": [
+      {
+        "n": "Imam Muslim",
+        "v": "Shahih (Ijma')",
+        "s": "sahih"
+      },
+      {
+        "n": "Al-Minasa Al-Hadithiyyah",
+        "v": "Shahih",
+        "s": "sahih"
+      },
+      {
+        "n": "Syaikh al-Albani",
+        "v": "Shahih",
+        "s": "sahih"
+      }
+    ],
+    "mukhrij": [
+      {
+        "n_ar": "الإمام مسلم",
+        "n_translit": "al-Imām Muslim",
+        "b_ar": "كتاب المساجد ومواضع الصلاة - باب استحباب التبكير بالعصر",
+        "b_translit": "Kitab al-Masājid Wamwada' al-Shalat - Bab Istiḥbāb at-Tabakir Bala'asar",
+        "b": "Shalat: Mendengar, mengucapkan hamdalah dan amin",
+        "no": "621",
+        "url": "https://shamela.ws/search?q=%D9%88%D8%AD%D8%AF%D8%AB%D9%86%D9%8A%20%D8%B2%D9%87%D9%8A%D8%B1%20%D8%AD%D8%B1%D8%A8%D8%8C%20%D9%88%D8%A3%D8%A8%D9%88"
+      }
+    ],
+    "id": 16038
+  },
+  {
+    "arabic": "حَدَّثَنَا يَحْيَى بْنُ يَحْيَى التَّمِيمِيُّ، وَإِسْحَاقُ بْنُ إِبْرَاهِيمَ، وَأَبُو كُرَيْبٍ جَمِيعًا عَنْ أَبِي مُعَاوِيَةَ، ح وَحَدَّثَنَا أَبُو بَكْرِ بْنُ أَبِي شَيْبَةَ، حَدَّثَنَا أَبُو مُعَاوِيَةَ، وَوَكِيعٌ، - وَاللَّفْظُ لِيَحْيَى - قَالَ أَخْبَرَنَا أَبُو مُعَاوِيَةَ، عَنِ الأَعْمَشِ، عَنْ إِبْرَاهِيمَ، عَنْ هَمَّامٍ، قَالَ بَالَ جَرِيرٌ ثُمَّ تَوَضَّأَ وَمَسَحَ عَلَى خُفَّيْهِ فَقِيلَ تَفْعَلُ هَذَا ‏.‏ فَقَالَ نَعَمْ رَأَيْتُ رَسُولَ اللَّهِ صلى الله عليه وسلم بَالَ ثُمَّ تَوَضَّأَ وَمَسَحَ عَلَى خُفَّيْهِ ‏.‏ قَالَ الأَعْمَشُ قَالَ إِبْرَاهِيمُ كَانَ يُعْجِبُهُمْ هَذَا الْحَدِيثُ لأَنَّ إِسْلاَمَ جَرِيرٍ كَانَ بَعْدَ نُزُولِ الْمَائِدَةِ ‏.‏",
+    "terjemah": "Telah menceritakan kepada kami [Yahya bin Yahya al-Tamimi] dan [Ishaq bin Ibrahim] serta [Abu Kuraib] semuanya dari [Abu Muawiyah]. (dalam riwayat lain disebutkan) Dan telah menceritakan kepada kami [Abu Bakar bin Abu Syaibah] telah menceritakan kepada kami [Abu Mu'awiyah] dan [Waki'] dan lafazh tersebut milik Yahya, dia berkata, telah mengabarkan kepada kami [Abu Mu'awiyah] dari [al-A' masy] dari [Ibrahim] dari [Hammam] dia berkata, \"Suatu ketika [Jarir] kencing kemudian berwudlu dengan menyapu sepasang khufnya. Lalu Jarir ditegur, 'Begini kamu lakukan? ' Jarir menjawab, \"Ya, aku pernah melihat Rasulullah shallallahu 'alaihi wasallam kencing, kemudian berwudlu dan menyapu sepasang khuf beliau.\" [Al-A'masy] berkata, [Ibrahim] berkata, \"Hadits ini membuat kaget mereka, sebab keIslaman Jarir terjadi setelah turunnya surat al-Maidah.\" Dan telah menceritakan kepada kami [Ishaq bin Ibrahim] dan [Ali bin Khasyram] keduanya berkata, telah mengabarkan kepada kami [Isa bin Yunus]. (dalam riwayat lain disebutkan) Dan telah mengabarkan kepada kami [Muhammad bin Abu Umar] dia berkata, telah menceritakan kepada kami [Sufyan]. (dalam riwayat lain disebutkan) Dan telah menceritakan kepada kami [Minjab bin al-Harits at-Tamimi] telah mengabarkan kepada kami [Ibnu Mushir] setiap mereka dari [al-A'masy] dalam sanad ini dengan makna hadits Abu Muawiyah, hanya saja dalam hadits Isa dan Sufyan dia berkata, \"Sahabat Abdullah dibuat kaget oleh hadits ini karena keIslaman Jarir setelah turunnya surat al-Ma'idah",
+    "status": "sahih",
+    "rawi_awal": "Abu Muawiyah رضي الله عنه",
+    "sources": [
+      "Muslim No. 622"
+    ],
+    "sanad": [
+      {
+        "name_ar": "الرسول محمد ﷺ",
+        "name_translit": "al-Rasūl Muḥammad ﷺ",
+        "role": "Muballigh Al-Wahyu",
+        "status": "ma'shum"
+      },
+      {
+        "name_ar": "أبو مواوياه",
+        "name_translit": "Abu Muawiyah",
+        "role": "Sahabat",
+        "status": "sahabat"
+      },
+      {
+        "name_ar": "أبو كورايب",
+        "name_translit": "Abu Kuraib",
+        "role": "Tabi'in Senior",
+        "status": "tsiqah"
+      },
+      {
+        "name_ar": "يصاق بن يبراهيم",
+        "name_translit": "Ishaq bin Ibrahim",
+        "role": "Tabi'in",
+        "status": "tsiqah"
+      },
+      {
+        "name_ar": "ياهيا بن ياهيا التاميمي",
+        "name_translit": "Yahya bin Yahya Al-Tamimi",
+        "role": "Guru Muslim",
+        "status": "tsiqah"
+      }
+    ],
+    "hukum_detail": "Hadis ini diriwayatkan oleh Imam Muslim dalam kitab Shahihnya dan memiliki derajat kesahihan tertinggi karena disepakati oleh para ulama hadis secara konsensus (ijma') mengenai keotentikan jalur sanad dan kebenaran matannya.",
+    "ulama": [
+      {
+        "n": "Imam Muslim",
+        "v": "Shahih (Ijma')",
+        "s": "sahih"
+      },
+      {
+        "n": "Al-Minasa Al-Hadithiyyah",
+        "v": "Shahih",
+        "s": "sahih"
+      },
+      {
+        "n": "Syaikh al-Albani",
+        "v": "Shahih",
+        "s": "sahih"
+      }
+    ],
+    "mukhrij": [
+      {
+        "n_ar": "الإمام مسلم",
+        "n_translit": "al-Imām Muslim",
+        "b_ar": "كتاب المساجد ومواضع الصلاة - باب استحباب التبكير بالعصر",
+        "b_translit": "Kitab al-Masājid Wamwada' al-Shalat - Bab Istiḥbāb at-Tabakir Bala'asar",
+        "b": "Shalat: Makmum mengikuti imam",
+        "no": "622",
+        "url": "https://shamela.ws/search?q=%D8%AD%D8%AF%D8%AB%D9%86%D8%A7%20%D9%8A%D8%AD%D9%8A%D9%89%20%D9%8A%D8%AD%D9%8A%D9%89%20%D8%A7%D9%84%D8%AA%D9%85%D9%8A%D9%85%D9%8A%D8%8C"
+      }
+    ],
+    "id": 16039
+  },
+  {
+    "arabic": "وَحَدَّثَنَاهُ إِسْحَاقُ بْنُ إِبْرَاهِيمَ، وَعَلِيُّ بْنُ خَشْرَمٍ، قَالاَ أَخْبَرَنَا عِيسَى بْنُ يُونُسَ، ح وَحَدَّثَنَاهُ مُحَمَّدُ بْنُ أَبِي عُمَرَ، قَالَ حَدَّثَنَا سُفْيَانُ، ح وَحَدَّثَنَا مِنْجَابُ بْنُ الْحَارِثِ التَّمِيمِيُّ، أَخْبَرَنَا ابْنُ مُسْهِرٍ، كُلُّهُمْ عَنِ الأَعْمَشِ، فِي هَذَا الإِسْنَادِ بِمَعْنَى حَدِيثِ أَبِي مُعَاوِيَةَ غَيْرَ أَنَّ فِي، حَدِيثِ عِيسَى وَسُفْيَانَ قَالَ فَكَانَ أَصْحَابُ عَبْدِ اللَّهِ يُعْجِبُهُمْ هَذَا الْحَدِيثُ لأَنَّ إِسْلاَمَ جَرِيرٍ كَانَ بَعْدَ نُزُولِ الْمَائِدَةِ ‏.‏",
+    "terjemah": "",
+    "status": "sahih",
+    "rawi_awal": "Seorang Sahabat رضي الله عنه",
+    "sources": [
+      "Muslim No. 623"
+    ],
+    "sanad": [
+      {
+        "name_ar": "الرسول محمد ﷺ",
+        "name_translit": "al-Rasūl Muḥammad ﷺ",
+        "role": "Muballigh Al-Wahyu",
+        "status": "ma'shum"
+      }
+    ],
+    "hukum_detail": "Hadis ini diriwayatkan oleh Imam Muslim dalam kitab Shahihnya dan memiliki derajat kesahihan tertinggi karena disepakati oleh para ulama hadis secara konsensus (ijma') mengenai keotentikan jalur sanad dan kebenaran matannya.",
+    "ulama": [
+      {
+        "n": "Imam Muslim",
+        "v": "Shahih (Ijma')",
+        "s": "sahih"
+      },
+      {
+        "n": "Al-Minasa Al-Hadithiyyah",
+        "v": "Shahih",
+        "s": "sahih"
+      },
+      {
+        "n": "Syaikh al-Albani",
+        "v": "Shahih",
+        "s": "sahih"
+      }
+    ],
+    "mukhrij": [
+      {
+        "n_ar": "الإمام مسلم",
+        "n_translit": "al-Imām Muslim",
+        "b_ar": "كتاب المساجد ومواضع الصلاة - باب استحباب التبكير بالعصر",
+        "b_translit": "Kitab al-Masājid Wamwada' al-Shalat - Bab Istiḥbāb at-Tabakir Bala'asar",
+        "b": "Shalat: Makmum mengikuti imam",
+        "no": "623",
+        "url": "https://shamela.ws/search?q=%D9%88%D8%AD%D8%AF%D8%AB%D9%86%D8%A7%D9%87%20%D8%A5%D8%B3%D8%AD%D8%A7%D9%82%20%D8%A5%D8%A8%D8%B1%D8%A7%D9%87%D9%8A%D9%85%D8%8C%20%D9%88%D8%B9%D9%84%D9%8A"
+      }
+    ],
+    "id": 16040
+  },
+  {
+    "arabic": "حَدَّثَنَا يَحْيَى بْنُ يَحْيَى التَّمِيمِيُّ، أَخْبَرَنَا أَبُو خَيْثَمَةَ، عَنِ الأَعْمَشِ، عَنْ شَقِيقٍ، عَنْ حُذَيْفَةَ، قَالَ كُنْتُ مَعَ النَّبِيِّ صلى الله عليه وسلم فَانْتَهَى إِلَى سُبَاطَةِ قَوْمٍ فَبَالَ قَائِمًا فَتَنَحَّيْتُ فَقَالَ ‏ \"‏ ادْنُهْ ‏\"‏ ‏.‏ فَدَنَوْتُ حَتَّى قُمْتُ عِنْدَ عَقِبَيْهِ فَتَوَضَّأَ فَمَسَحَ عَلَى خُفَّيْهِ ‏.‏",
+    "terjemah": "Telah menceritakan kepada kami [Yahya bin Yahya at-Tamimi] telah mengabarkan kepada kami [Abu Khaitsamah] dari [al-A'masy] dari [Syaqiq] dari [Hudzaifah] dia berkata, \"Aku pernah berjalan bersama Nabi shallallahu 'alaihi wasallam, saat kami sampai di suatu tempat pembuangan sampah suatu kaum beliau kencing sambil berdiri, maka aku pun menjauh dari tempat tersebut. Setelah itu beliau bersabda: 'Kemarilah.' Aku pun menghampiri beliau hingga aku berdiri di samping kedua tumitnya. Beliau lalu berwudlu dengan menyapu atas sepasang khuf beliau",
+    "status": "sahih",
+    "rawi_awal": "Hudzaifah رضي الله عنه",
+    "sources": [
+      "Muslim No. 624"
+    ],
+    "sanad": [
+      {
+        "name_ar": "الرسول محمد ﷺ",
+        "name_translit": "al-Rasūl Muḥammad ﷺ",
+        "role": "Muballigh Al-Wahyu",
+        "status": "ma'shum"
+      },
+      {
+        "name_ar": "هوذايفاه",
+        "name_translit": "Hudzaifah",
+        "role": "Sahabat",
+        "status": "sahabat"
+      },
+      {
+        "name_ar": "شاقيق",
+        "name_translit": "Syaqiq",
+        "role": "Tabi'in Senior",
+        "status": "tsiqah"
+      },
+      {
+        "name_ar": "الا'ماش",
+        "name_translit": "Al-A'masy",
+        "role": "Tabi'in",
+        "status": "tsiqah"
+      },
+      {
+        "name_ar": "أبو خايثاماه",
+        "name_translit": "Abu Khaitsamah",
+        "role": "Tabi'ut Tabi'in",
+        "status": "tsiqah"
+      },
+      {
+        "name_ar": "ياهيا بن ياهيا ات-تاميمي",
+        "name_translit": "Yahya bin Yahya At-Tamimi",
+        "role": "Guru Muslim",
+        "status": "tsiqah"
+      }
+    ],
+    "hukum_detail": "Hadis ini diriwayatkan oleh Imam Muslim dalam kitab Shahihnya dan memiliki derajat kesahihan tertinggi karena disepakati oleh para ulama hadis secara konsensus (ijma') mengenai keotentikan jalur sanad dan kebenaran matannya.",
+    "ulama": [
+      {
+        "n": "Imam Muslim",
+        "v": "Shahih (Ijma')",
+        "s": "sahih"
+      },
+      {
+        "n": "Al-Minasa Al-Hadithiyyah",
+        "v": "Shahih",
+        "s": "sahih"
+      },
+      {
+        "n": "Syaikh al-Albani",
+        "v": "Shahih",
+        "s": "sahih"
+      }
+    ],
+    "mukhrij": [
+      {
+        "n_ar": "الإمام مسلم",
+        "n_translit": "al-Imām Muslim",
+        "b_ar": "كتاب المساجد ومواضع الصلاة - باب استحباب التبكير بالعصر",
+        "b_translit": "Kitab al-Masājid Wamwada' al-Shalat - Bab Istiḥbāb at-Tabakir Bala'asar",
+        "b": "Shalat: Makmum mengikuti imam",
+        "no": "624",
+        "url": "https://shamela.ws/search?q=%D8%AD%D8%AF%D8%AB%D9%86%D8%A7%20%D9%8A%D8%AD%D9%8A%D9%89%20%D9%8A%D8%AD%D9%8A%D9%89%20%D8%A7%D9%84%D8%AA%D9%85%D9%8A%D9%85%D9%8A%D8%8C"
+      }
+    ],
+    "id": 16041
+  },
+  {
+    "arabic": "حَدَّثَنَا يَحْيَى بْنُ يَحْيَى، أَخْبَرَنَا جَرِيرٌ، عَنْ مَنْصُورٍ، عَنْ أَبِي وَائِلٍ، قَالَ كَانَ أَبُو مُوسَى يُشَدِّدُ فِي الْبَوْلِ وَيَبُولُ فِي قَارُورَةٍ وَيَقُولُ إِنَّ بَنِي إِسْرَائِيلَ كَانَ إِذَا أَصَابَ جِلْدَ أَحَدِهِمْ بَوْلٌ قَرَضَهُ بِالْمَقَارِيضِ ‏.‏ فَقَالَ حُذَيْفَةُ لَوَدِدْتُ أَنَّ صَاحِبَكُمْ لاَ يُشَدِّدُ هَذَا التَّشْدِيدَ فَلَقَدْ رَأَيْتُنِي أَنَا وَرَسُولُ اللَّهِ صلى الله عليه وسلم نَتَمَاشَى فَأَتَى سُبَاطَةً خَلْفَ حَائِطٍ فَقَامَ كَمَا يَقُومُ أَحَدُكُمْ فَبَالَ فَانْتَبَذْتُ مِنْهُ فَأَشَارَ إِلَىَّ فَجِئْتُ فَقُمْتُ عِنْدَ عَقِبِهِ حَتَّى فَرَغَ ‏.‏",
+    "terjemah": "Telah menceritakan kepada kami [Yahya bin Yahya] telah mengabarkan kepada kami [Jarir] dari [Manshur] dari [Abu Wail] dia berkata, \"Dahulu Abu Musa sangat keras dalam masalah kencing, dan dia kencing di botol, dia lalu berkata, 'Sesungguhnya bani Israil apabila air kencing lalu mengenai kulit mereka, niscaya mereka memotongnya dengan gunting.' Lalu [Hudzaifah] berkata, 'Sungguh saya ingin agar sahabat kalian ini tidak terlalu keras dalam masalah ini. Sungguh, aku telah melihat Rasulullah shallallahu 'alaihi wasallam berjalan-jalan bersama kami, lalu beliau mendatangi tempat pembuangan hajat di belakang suatu kebun, lalu berdiri sebagaimana salah seorang dari kalian berdiri dan kencing, saat aku menjauh dari beliau, maka beliau pun memberikan isyarat kepadaku untuk mendekat, maka saya mendekat, lalu berdiri di samping tumit beliau hingga beliau selesai kencing",
+    "status": "sahih",
+    "rawi_awal": "Hudzaifah رضي الله عنه",
+    "sources": [
+      "Muslim No. 625"
+    ],
+    "sanad": [
+      {
+        "name_ar": "الرسول محمد ﷺ",
+        "name_translit": "al-Rasūl Muḥammad ﷺ",
+        "role": "Muballigh Al-Wahyu",
+        "status": "ma'shum"
+      },
+      {
+        "name_ar": "هوذايفاه",
+        "name_translit": "Hudzaifah",
+        "role": "Sahabat",
+        "status": "sahabat"
+      },
+      {
+        "name_ar": "أبو وايل",
+        "name_translit": "Abu Wail",
+        "role": "Tabi'in Senior",
+        "status": "tsiqah"
+      },
+      {
+        "name_ar": "مانصور",
+        "name_translit": "Manshur",
+        "role": "Tabi'in",
+        "status": "tsiqah"
+      },
+      {
+        "name_ar": "جارير",
+        "name_translit": "Jarir",
+        "role": "Tabi'ut Tabi'in",
+        "status": "tsiqah"
+      },
+      {
+        "name_ar": "ياهيا بن ياهيا",
+        "name_translit": "Yahya bin Yahya",
+        "role": "Guru Muslim",
+        "status": "tsiqah"
+      }
+    ],
+    "hukum_detail": "Hadis ini diriwayatkan oleh Imam Muslim dalam kitab Shahihnya dan memiliki derajat kesahihan tertinggi karena disepakati oleh para ulama hadis secara konsensus (ijma') mengenai keotentikan jalur sanad dan kebenaran matannya.",
+    "ulama": [
+      {
+        "n": "Imam Muslim",
+        "v": "Shahih (Ijma')",
+        "s": "sahih"
+      },
+      {
+        "n": "Al-Minasa Al-Hadithiyyah",
+        "v": "Shahih",
+        "s": "sahih"
+      },
+      {
+        "n": "Syaikh al-Albani",
+        "v": "Shahih",
+        "s": "sahih"
+      }
+    ],
+    "mukhrij": [
+      {
+        "n_ar": "الإمام مسلم",
+        "n_translit": "al-Imām Muslim",
+        "b_ar": "كتاب المساجد ومواضع الصلاة - باب استحباب التبكير بالعصر",
+        "b_translit": "Kitab al-Masājid Wamwada' al-Shalat - Bab Istiḥbāb at-Tabakir Bala'asar",
+        "b": "Shalat: Makmum mengikuti imam",
+        "no": "625",
+        "url": "https://shamela.ws/search?q=%D8%AD%D8%AF%D8%AB%D9%86%D8%A7%20%D9%8A%D8%AD%D9%8A%D9%89%20%D9%8A%D8%AD%D9%8A%D9%89%D8%8C%20%D8%A3%D8%AE%D8%A8%D8%B1%D9%86%D8%A7"
+      }
+    ],
+    "id": 16042
+  },
+  {
+    "arabic": "حَدَّثَنَا قُتَيْبَةُ بْنُ سَعِيدٍ، حَدَّثَنَا لَيْثٌ، ح وَحَدَّثَنَا مُحَمَّدُ بْنُ رُمْحِ بْنِ الْمُهَاجِرِ، أَخْبَرَنَا اللَّيْثُ، عَنْ يَحْيَى بْنِ سَعِيدٍ، عَنْ سَعْدِ بْنِ إِبْرَاهِيمَ، عَنْ نَافِعِ بْنِ جُبَيْرٍ، عَنْ عُرْوَةَ بْنِ الْمُغِيرَةِ، عَنْ أَبِيهِ الْمُغِيرَةِ بْنِ شُعْبَةَ، عَنْ رَسُولِ اللَّهِ صلى الله عليه وسلم أَنَّهُ خَرَجَ لِحَاجَتِهِ فَاتَّبَعَهُ الْمُغِيرَةُ بِإِدَاوَةٍ فِيهَا مَاءٌ فَصَبَّ عَلَيْهِ حِينَ فَرَغَ مِنْ حَاجَتِهِ فَتَوَضَّأَ وَمَسَحَ عَلَى الْخُفَّيْنِ ‏.‏ وَفِي رِوَايَةِ ابْنِ رُمْحٍ مَكَانَ حِينَ حَتَّى ‏.‏",
+    "terjemah": "Telah menceritakan kepada kami [Qutaibah bin Sa'id] telah menceritakan kepada kami [Laits]. (dalam riwayat lain disebutkan) Dan telah menceritakan kepada kami [Muhammad bin Rumh bin al-Muhajir] telah mengabarkan kepada kami [al-Laits] dari [Yahya bin Sa'id] dari [Sa'id bin Ibrahim] dari [Nafi' bin Jubair] dari [Urwah bin al-Mughirah] dari bapaknya [al-Mughirah bin Syu'bah] dari Rasulullah shallallahu 'alaihi wasallam, bahwa beliau shallallahu 'alaihi wasallam pernah keluar untuk membuang hajat, lalu al-Mughirah mengikutinya dengan membawa setimba air. Air tersebut dia tuangkan di atasnya ketika beliau selesai membuang hajatnya lalu berwudlu serta menyapu kedua khuf.\" Dan dalam riwayat Ibnu Rumh kata hina (ketika) diganti hatta (hingga). Dan telah menceritakan kepada kami [Muhammad bin al-Mutsanna] telah menceritakan kepada kami [Abdul Wahhab] dia berkata, aku mendengar [Yahya bin Sa'id] dengan sanad ini seraya berkata, \"Lalu beliau membasuh wajah dan kedua tangannya, dan mengusap kepalanya, kemudian mengusap bagian atas kedua khufnya",
+    "status": "sahih",
+    "rawi_awal": "Laits رضي الله عنه",
+    "sources": [
+      "Muslim No. 626"
+    ],
+    "sanad": [
+      {
+        "name_ar": "الرسول محمد ﷺ",
+        "name_translit": "al-Rasūl Muḥammad ﷺ",
+        "role": "Muballigh Al-Wahyu",
+        "status": "ma'shum"
+      },
+      {
+        "name_ar": "لايث",
+        "name_translit": "Laits",
+        "role": "Sahabat",
+        "status": "sahabat"
+      },
+      {
+        "name_ar": "قتيبة بن سعيد",
+        "name_translit": "Qutaibah bin Sa'id",
+        "role": "Guru Muslim",
+        "status": "tsiqah"
+      }
+    ],
+    "hukum_detail": "Hadis ini diriwayatkan oleh Imam Muslim dalam kitab Shahihnya dan memiliki derajat kesahihan tertinggi karena disepakati oleh para ulama hadis secara konsensus (ijma') mengenai keotentikan jalur sanad dan kebenaran matannya.",
+    "ulama": [
+      {
+        "n": "Imam Muslim",
+        "v": "Shahih (Ijma')",
+        "s": "sahih"
+      },
+      {
+        "n": "Al-Minasa Al-Hadithiyyah",
+        "v": "Shahih",
+        "s": "sahih"
+      },
+      {
+        "n": "Syaikh al-Albani",
+        "v": "Shahih",
+        "s": "sahih"
+      }
+    ],
+    "mukhrij": [
+      {
+        "n_ar": "الإمام مسلم",
+        "n_translit": "al-Imām Muslim",
+        "b_ar": "كتاب المساجد ومواضع الصلاة - باب التغليظ في تفويت صلاة العصر",
+        "b_translit": "Kitab al-Masājid Wamwada' al-Shalat - Bab at-Taghaliz Fi Tafwit Salah al-'asar",
+        "b": "Shalat: Larangan bagi imam dari bersegera melakukan takbir dan selainn",
+        "no": "626",
+        "url": "https://shamela.ws/search?q=%D8%AD%D8%AF%D8%AB%D9%86%D8%A7%20%D9%82%D8%AA%D9%8A%D8%A8%D8%A9%20%D8%B3%D8%B9%D9%8A%D8%AF%D8%8C%20%D8%AD%D8%AF%D8%AB%D9%86%D8%A7"
+      }
+    ],
+    "id": 16043
+  },
+  {
+    "arabic": "وَحَدَّثَنَاهُ مُحَمَّدُ بْنُ الْمُثَنَّى، حَدَّثَنَا عَبْدُ الْوَهَّابِ، قَالَ سَمِعْتُ يَحْيَى بْنَ سَعِيدٍ، بِهَذَا الإِسْنَادِ وَقَالَ فَغَسَلَ وَجْهَهُ وَيَدَيْهِ وَمَسَحَ بِرَأْسِهِ ثُمَّ مَسَحَ عَلَى الْخُفَّيْنِ ‏.‏",
+    "terjemah": "",
+    "status": "sahih",
+    "rawi_awal": "Seorang Sahabat رضي الله عنه",
+    "sources": [
+      "Muslim No. 627"
+    ],
+    "sanad": [
+      {
+        "name_ar": "الرسول محمد ﷺ",
+        "name_translit": "al-Rasūl Muḥammad ﷺ",
+        "role": "Muballigh Al-Wahyu",
+        "status": "ma'shum"
+      }
+    ],
+    "hukum_detail": "Hadis ini diriwayatkan oleh Imam Muslim dalam kitab Shahihnya dan memiliki derajat kesahihan tertinggi karena disepakati oleh para ulama hadis secara konsensus (ijma') mengenai keotentikan jalur sanad dan kebenaran matannya.",
+    "ulama": [
+      {
+        "n": "Imam Muslim",
+        "v": "Shahih (Ijma')",
+        "s": "sahih"
+      },
+      {
+        "n": "Al-Minasa Al-Hadithiyyah",
+        "v": "Shahih",
+        "s": "sahih"
+      },
+      {
+        "n": "Syaikh al-Albani",
+        "v": "Shahih",
+        "s": "sahih"
+      }
+    ],
+    "mukhrij": [
+      {
+        "n_ar": "الإمام مسلم",
+        "n_translit": "al-Imām Muslim",
+        "b_ar": "كتاب المساجد ومواضع الصلاة - باب الدليل لمن قال الصلاة الوسطى هي صلاة العصر",
+        "b_translit": "Kitab al-Masājid Wamwada' al-Shalat - Bab ad-Dalil Laman Qal al-Shalat al-Wasata Hi Salah al-'asar",
+        "b": "Shalat: Larangan bagi imam dari bersegera melakukan takbir dan selainn",
+        "no": "627",
+        "url": "https://shamela.ws/search?q=%D9%88%D8%AD%D8%AF%D8%AB%D9%86%D8%A7%D9%87%20%D9%85%D8%AD%D9%85%D8%AF%20%D8%A7%D9%84%D9%85%D8%AB%D9%86%D9%89%D8%8C%20%D8%AD%D8%AF%D8%AB%D9%86%D8%A7"
+      }
+    ],
+    "id": 16044
+  },
+  {
+    "arabic": "وَحَدَّثَنَا يَحْيَى بْنُ يَحْيَى التَّمِيمِيُّ، أَخْبَرَنَا أَبُو الأَحْوَصِ، عَنْ أَشْعَثَ، عَنِ الأَسْوَدِ بْنِ هِلاَلٍ، عَنِ الْمُغِيرَةِ بْنِ شُعْبَةَ، قَالَ بَيْنَا أَنَا مَعَ، رَسُولِ اللَّهِ صلى الله عليه وسلم ذَاتَ لَيْلَةٍ إِذْ نَزَلَ فَقَضَى حَاجَتَهُ ثُمَّ جَاءَ فَصَبَبْتُ عَلَيْهِ مِنْ إِدَاوَةٍ كَانَتْ مَعِي فَتَوَضَّأَ وَمَسَحَ عَلَى خُفَّيْهِ ‏.‏",
+    "terjemah": "Dan telah menceritakan kepada kami [Yahya bin Yahya at-Tamimi] telah mengabarkan kepada kami [Abu al-Ahwash] dari [Asy'ats] dari [al-Aswad bin Hilal] dari [al-Mughirah bin Syu'bah] dia berkata, \"Ketika kami bersama Rasulullah shallallahu 'alaihi wasallam suatu malam, tiba-tiba beliau turun lalu buang hajat, setelah beliau datang maka aku menuangkan air dari kantong kulit yang ada bersamaku untuk beliau, lalu beliau berwudlu dan mengusap bagian atas kedua khufnya",
+    "status": "sahih",
+    "rawi_awal": "Al-Mughirah bin Syu'bah رضي الله عنه",
+    "sources": [
+      "Muslim No. 628"
+    ],
+    "sanad": [
+      {
+        "name_ar": "الرسول محمد ﷺ",
+        "name_translit": "al-Rasūl Muḥammad ﷺ",
+        "role": "Muballigh Al-Wahyu",
+        "status": "ma'shum"
+      },
+      {
+        "name_ar": "الموغيراه بن شو'باه",
+        "name_translit": "Al-Mughirah bin Syu'bah",
+        "role": "Sahabat",
+        "status": "sahabat"
+      },
+      {
+        "name_ar": "الاسواد بن هيلال",
+        "name_translit": "Al-Aswad bin Hilal",
+        "role": "Tabi'in Senior",
+        "status": "tsiqah"
+      },
+      {
+        "name_ar": "اش'اث",
+        "name_translit": "Asy'ats",
+        "role": "Tabi'in",
+        "status": "tsiqah"
+      },
+      {
+        "name_ar": "أبو الاهواص",
+        "name_translit": "Abu Al-Ahwash",
+        "role": "Tabi'ut Tabi'in",
+        "status": "tsiqah"
+      },
+      {
+        "name_ar": "ياهيا بن ياهيا ات-تاميمي",
+        "name_translit": "Yahya bin Yahya At-Tamimi",
+        "role": "Guru Muslim",
+        "status": "tsiqah"
+      }
+    ],
+    "hukum_detail": "Hadis ini diriwayatkan oleh Imam Muslim dalam kitab Shahihnya dan memiliki derajat kesahihan tertinggi karena disepakati oleh para ulama hadis secara konsensus (ijma') mengenai keotentikan jalur sanad dan kebenaran matannya.",
+    "ulama": [
+      {
+        "n": "Imam Muslim",
+        "v": "Shahih (Ijma')",
+        "s": "sahih"
+      },
+      {
+        "n": "Al-Minasa Al-Hadithiyyah",
+        "v": "Shahih",
+        "s": "sahih"
+      },
+      {
+        "n": "Syaikh al-Albani",
+        "v": "Shahih",
+        "s": "sahih"
+      }
+    ],
+    "mukhrij": [
+      {
+        "n_ar": "الإمام مسلم",
+        "n_translit": "al-Imām Muslim",
+        "b_ar": "كتاب المساجد ومواضع الصلاة - باب الدليل لمن قال الصلاة الوسطى هي صلاة العصر",
+        "b_translit": "Kitab al-Masājid Wamwada' al-Shalat - Bab ad-Dalil Laman Qal al-Shalat al-Wasata Hi Salah al-'asar",
+        "b": "Shalat: Larangan bagi imam dari bersegera melakukan takbir dan selainn",
+        "no": "628",
+        "url": "https://shamela.ws/search?q=%D9%88%D8%AD%D8%AF%D8%AB%D9%86%D8%A7%20%D9%8A%D8%AD%D9%8A%D9%89%20%D9%8A%D8%AD%D9%8A%D9%89%20%D8%A7%D9%84%D8%AA%D9%85%D9%8A%D9%85%D9%8A%D8%8C"
+      }
+    ],
+    "id": 16045
+  },
+  {
+    "arabic": "وَحَدَّثَنَا أَبُو بَكْرِ بْنُ أَبِي شَيْبَةَ، وَأَبُو كُرَيْبٍ قَالَ أَبُو بَكْرٍ حَدَّثَنَا أَبُو مُعَاوِيَةَ، عَنِ الأَعْمَشِ، عَنْ مُسْلِمٍ، عَنْ مَسْرُوقٍ، عَنِ الْمُغِيرَةِ بْنِ شُعْبَةَ، قَالَ كُنْتُ مَعَ النَّبِيِّ صلى الله عليه وسلم فِي سَفَرٍ فَقَالَ ‏ \"‏ يَا مُغِيرَةُ خُذِ الإِدَاوَةَ ‏\"‏ ‏.‏ فَأَخَذْتُهَا ثُمَّ خَرَجْتُ مَعَهُ فَانْطَلَقَ رَسُولُ اللَّهِ صلى الله عليه وسلم حَتَّى تَوَارَى عَنِّي فَقَضَى حَاجَتَهُ ثُمَّ جَاءَ وَعَلَيْهِ جُبَّةٌ شَامِيَّةٌ ضَيِّقَةُ الْكُمَّيْنِ فَذَهَبَ يُخْرِجُ يَدَهُ مِنْ كُمِّهَا فَضَاقَتْ عَلَيْهِ فَأَخْرَجَ يَدَهُ مِنْ أَسْفَلِهَا فَصَبَبْتُ عَلَيْهِ فَتَوَضَّأَ وُضُوءَهُ لِلصَّلاَةِ ثُمَّ مَسَحَ عَلَى خُفَّيْهِ ثُمَّ صَلَّى ‏.‏",
+    "terjemah": "Dan telah menceritakan kepada kami [Abu Bakar bin Abu Syaibah] dan [Abu Kuraib], [Abu Bakar] berkata, telah menceritakan kepada kami [Abu Muawiyah] dari [al-A'masy] dari [Muslim] dari [Masruq] dari [al-Mughirah bin Syu'bah] dia berkata, \"Saya bersama Nabi shallallahu 'alaihi wasallam dalam suatu perjalanan, maka beliau bersabda: \"Wahai Mughirah, ambillah geriba, \" lalu aku mengambil geriba kemudian keluar bersama beliau. Rasulullah shallallahu 'alaihi wasallam lalu menjauh hingga jauh menghilang dari pandanganku. Kemudian beliau datang dengan memakai Jubah Syam yang lengannya sempit, ketika kedua tangan beliau tidak bisa keluar (sempit) dari kedua lengan, maka beliau pun mengeluarkan kedua tangannya dari bawah jubah, lalu aku menuangkan air untuk beliau, beliau pun berwudlu sebagaimana wudlu untuk shalat. Kemudian membasuh bagian atas kedua khufnya kemudian melakukan shalat",
+    "status": "sahih",
+    "rawi_awal": "Al-Mughirah bin Syu'bah رضي الله عنه",
+    "sources": [
+      "Muslim No. 629"
+    ],
+    "sanad": [
+      {
+        "name_ar": "الرسول محمد ﷺ",
+        "name_translit": "al-Rasūl Muḥammad ﷺ",
+        "role": "Muballigh Al-Wahyu",
+        "status": "ma'shum"
+      },
+      {
+        "name_ar": "الموغيراه بن شو'باه",
+        "name_translit": "Al-Mughirah bin Syu'bah",
+        "role": "Sahabat",
+        "status": "sahabat"
+      },
+      {
+        "name_ar": "ماسروق",
+        "name_translit": "Masruq",
+        "role": "Tabi'in Senior",
+        "status": "tsiqah"
+      },
+      {
+        "name_ar": "موسليم",
+        "name_translit": "Muslim",
+        "role": "Tabi'in",
+        "status": "tsiqah"
+      },
+      {
+        "name_ar": "الا'ماش",
+        "name_translit": "Al-A'masy",
+        "role": "Tabi'ut Tabi'in",
+        "status": "tsiqah"
+      },
+      {
+        "name_ar": "أبو مواوياه",
+        "name_translit": "Abu Muawiyah",
+        "role": "Tabi'ut Tabi'in",
+        "status": "tsiqah"
+      },
+      {
+        "name_ar": "أبو باكار",
+        "name_translit": "Abu Bakar",
+        "role": "Tabi'ut Tabi'in",
+        "status": "tsiqah"
+      },
+      {
+        "name_ar": "أبو كورايب",
+        "name_translit": "Abu Kuraib",
+        "role": "Tabi'ut Tabi'in",
+        "status": "tsiqah"
+      },
+      {
+        "name_ar": "أبو بكر بن أبي شيبة",
+        "name_translit": "Abu Bakr bin Abi Shaybah",
+        "role": "Guru Muslim",
+        "status": "tsiqah"
+      }
+    ],
+    "hukum_detail": "Hadis ini diriwayatkan oleh Imam Muslim dalam kitab Shahihnya dan memiliki derajat kesahihan tertinggi karena disepakati oleh para ulama hadis secara konsensus (ijma') mengenai keotentikan jalur sanad dan kebenaran matannya.",
+    "ulama": [
+      {
+        "n": "Imam Muslim",
+        "v": "Shahih (Ijma')",
+        "s": "sahih"
+      },
+      {
+        "n": "Al-Minasa Al-Hadithiyyah",
+        "v": "Shahih",
+        "s": "sahih"
+      },
+      {
+        "n": "Syaikh al-Albani",
+        "v": "Shahih",
+        "s": "sahih"
+      }
+    ],
+    "mukhrij": [
+      {
+        "n_ar": "الإمام مسلم",
+        "n_translit": "al-Imām Muslim",
+        "b_ar": "كتاب المساجد ومواضع الصلاة - باب الدليل لمن قال الصلاة الوسطى هي صلاة العصر",
+        "b_translit": "Kitab al-Masājid Wamwada' al-Shalat - Bab ad-Dalil Laman Qal al-Shalat al-Wasata Hi Salah al-'asar",
+        "b": "Shalat: Imam mencari pengganti jika ada udzur seperti sakit, safar dan",
+        "no": "629",
+        "url": "https://shamela.ws/search?q=%D9%88%D8%AD%D8%AF%D8%AB%D9%86%D8%A7%20%D8%A3%D8%A8%D9%88%20%D8%A8%D9%83%D8%B1%20%D8%A3%D8%A8%D9%8A"
+      }
+    ],
+    "id": 16046
+  },
+  {
+    "arabic": "وَحَدَّثَنَا إِسْحَاقُ بْنُ إِبْرَاهِيمَ، وَعَلِيُّ بْنُ خَشْرَمٍ، جَمِيعًا عَنْ عِيسَى بْنِ يُونُسَ، - قَالَ إِسْحَاقُ أَخْبَرَنَا عِيسَى، - حَدَّثَنَا الأَعْمَشُ، عَنْ مُسْلِمٍ، عَنْ مَسْرُوقٍ، عَنِ الْمُغِيرَةِ بْنِ شُعْبَةَ، قَالَ خَرَجَ رَسُولُ اللَّهِ صلى الله عليه وسلم لِيَقْضِيَ حَاجَتَهُ فَلَمَّا رَجَعَ تَلَقَّيْتُهُ بِالإِدَاوَةِ فَصَبَبْتُ عَلَيْهِ فَغَسَلَ يَدَيْهِ ثُمَّ غَسَلَ وَجْهَهُ ثُمَّ ذَهَبَ لِيَغْسِلَ ذِرَاعَيْهِ فَضَاقَتِ الْجُبَّةُ فَأَخْرَجَهُمَا مِنْ تَحْتِ الْجُبَّةِ فَغَسَلَهُمَا وَمَسَحَ رَأْسَهُ وَمَسَحَ عَلَى خُفَّيْهِ ثُمَّ صَلَّى بِنَا ‏.‏",
+    "terjemah": "Dan telah menceritakan kepada kami [Ishaq bin Ibrahim] dan [Ali bin Khasyram] semuanya meriwayatkan dari [Isa bin Yunus], [Ishaq] berkata, telah mengabarkan kepada kami [Isa] telah menceritakan kepada kami [al-A'masy] dari [Muslim] dari [Masruq] dari [al-Mughirah bin Syu'bah] dia berkata, \"Rasulullah shallallahu 'alaihi wasallam keluar untuk buang hajat, ketika kembali maka aku memberikan geriba dan aku tuangkan air kepada beliau, beliau lalu mencuci kedua tangannya, kemudian membasuh wajahnya, kemudian mulai mencuci kedua lengannya, ternyata (lengan) jubah tersebut sempit, lalu beliau mengeluarkan kedua tangannya dari bawah jubah, lalu beliau mencuci keduanya, mengusap kepala, dan mengusap bagian atas kedua khufnya, kemudian beliau shalat mengimami kami",
+    "status": "sahih",
+    "rawi_awal": "Al-Mughirah bin Syu'bah رضي الله عنه",
+    "sources": [
+      "Muslim No. 630"
+    ],
+    "sanad": [
+      {
+        "name_ar": "الرسول محمد ﷺ",
+        "name_translit": "al-Rasūl Muḥammad ﷺ",
+        "role": "Muballigh Al-Wahyu",
+        "status": "ma'shum"
+      },
+      {
+        "name_ar": "الموغيراه بن شو'باه",
+        "name_translit": "Al-Mughirah bin Syu'bah",
+        "role": "Sahabat",
+        "status": "sahabat"
+      },
+      {
+        "name_ar": "ماسروق",
+        "name_translit": "Masruq",
+        "role": "Tabi'in Senior",
+        "status": "tsiqah"
+      },
+      {
+        "name_ar": "موسليم",
+        "name_translit": "Muslim",
+        "role": "Tabi'in",
+        "status": "tsiqah"
+      },
+      {
+        "name_ar": "الا'ماش",
+        "name_translit": "Al-A'masy",
+        "role": "Tabi'ut Tabi'in",
+        "status": "tsiqah"
+      },
+      {
+        "name_ar": "يسا",
+        "name_translit": "Isa",
+        "role": "Tabi'ut Tabi'in",
+        "status": "tsiqah"
+      },
+      {
+        "name_ar": "يصاق",
+        "name_translit": "Ishaq",
+        "role": "Tabi'ut Tabi'in",
+        "status": "tsiqah"
+      },
+      {
+        "name_ar": "يسا بن يونوس",
+        "name_translit": "Isa bin Yunus",
+        "role": "Tabi'ut Tabi'in",
+        "status": "tsiqah"
+      },
+      {
+        "name_ar": "الي بن خاشرام",
+        "name_translit": "Ali bin Khasyram",
+        "role": "Tabi'ut Tabi'in",
+        "status": "tsiqah"
+      },
+      {
+        "name_ar": "يصاق بن يبراهيم",
+        "name_translit": "Ishaq bin Ibrahim",
+        "role": "Guru Muslim",
+        "status": "tsiqah"
+      }
+    ],
+    "hukum_detail": "Hadis ini diriwayatkan oleh Imam Muslim dalam kitab Shahihnya dan memiliki derajat kesahihan tertinggi karena disepakati oleh para ulama hadis secara konsensus (ijma') mengenai keotentikan jalur sanad dan kebenaran matannya.",
+    "ulama": [
+      {
+        "n": "Imam Muslim",
+        "v": "Shahih (Ijma')",
+        "s": "sahih"
+      },
+      {
+        "n": "Al-Minasa Al-Hadithiyyah",
+        "v": "Shahih",
+        "s": "sahih"
+      },
+      {
+        "n": "Syaikh al-Albani",
+        "v": "Shahih",
+        "s": "sahih"
+      }
+    ],
+    "mukhrij": [
+      {
+        "n_ar": "الإمام مسلم",
+        "n_translit": "al-Imām Muslim",
+        "b_ar": "كتاب المساجد ومواضع الصلاة - باب الدليل لمن قال الصلاة الوسطى هي صلاة العصر",
+        "b_translit": "Kitab al-Masājid Wamwada' al-Shalat - Bab ad-Dalil Laman Qal al-Shalat al-Wasata Hi Salah al-'asar",
+        "b": "Shalat: Imam mencari pengganti jika ada udzur seperti sakit, safar dan",
+        "no": "630",
+        "url": "https://shamela.ws/search?q=%D9%88%D8%AD%D8%AF%D8%AB%D9%86%D8%A7%20%D8%A5%D8%B3%D8%AD%D8%A7%D9%82%20%D8%A5%D8%A8%D8%B1%D8%A7%D9%87%D9%8A%D9%85%D8%8C%20%D9%88%D8%B9%D9%84%D9%8A"
+      }
+    ],
+    "id": 16047
+  },
+  {
+    "arabic": "حَدَّثَنَا مُحَمَّدُ بْنُ عَبْدِ اللَّهِ بْنِ نُمَيْرٍ، حَدَّثَنَا أَبِي، حَدَّثَنَا زَكَرِيَّاءُ، عَنْ عَامِرٍ، قَالَ أَخْبَرَنِي عُرْوَةُ بْنُ الْمُغِيرَةِ، عَنْ أَبِيهِ، قَالَ كُنْتُ مَعَ النَّبِيِّ صلى الله عليه وسلم ذَاتَ لَيْلَةٍ فِي مَسِيرٍ فَقَالَ لِي ‏\"‏ أَمَعَكَ مَاءٌ ‏\"‏ ‏.‏ قُلْتُ نَعَمْ ‏.‏ فَنَزَلَ عَنْ رَاحِلَتِهِ فَمَشَى حَتَّى تَوَارَى فِي سَوَادِ اللَّيْلِ ثُمَّ جَاءَ فَأَفْرَغْتُ عَلَيْهِ مِنَ الإِدَاوَةِ فَغَسَلَ وَجْهَهُ وَعَلَيْهِ جُبَّةٌ مِنْ صُوفٍ فَلَمْ يَسْتَطِعْ أَنْ يُخْرِجَ ذِرَاعَيْهِ مِنْهَا حَتَّى أَخْرَجَهُمَا مِنْ أَسْفَلِ الْجُبَّةِ فَغَسَلَ ذِرَاعَيْهِ وَمَسَحَ بِرَأْسِهِ ثُمَّ أَهْوَيْتُ لأَنْزِعَ خُفَّيْهِ فَقَالَ ‏\"‏ دَعْهُمَا فَإِنِّي أَدْخَلْتُهُمَا طَاهِرَتَيْنِ ‏\"‏ ‏.‏ وَمَسَحَ عَلَيْهِمَا ‏.‏",
+    "terjemah": "Telah menceritakan kepada kami [Muhammad bin Abdullah bin Numair] telah menceritakan kepada kami [bapakku] telah menceritakan kepada kami [Zakariya'] dari [Amir] dia berkata, telah mengabarkan kepadaku [Urwah bin al-Mughirah] dari [bapaknya] di berkata, \"Saya bersama Nabi shallallahu 'alaihi wasallam pada suatu malam dalam perjalanan, maka beliau bersabda kepadaku: 'Apakah kamu memiliki air? ' Aku menjawab, 'Ya.' Lalu beliau turun dari kendaraannya, lalu berjalan hingga tersembunyi dalam gelapnya malam, kemudian beliau datang kembali, lalu aku menuangkan air dari geriba untuknya, beliau pun membasuh muka, karena memakai jubah wool yang kedua lengannya sempit, maka beliau pun merasa kesusahan untuk mengelurkan kedua tangannya, beliau lalu mengeluarkannya lewan bawah jubahnya. Lalu beliau membasuh kedua lengannya dan mengusap kepala. Kemudian aku jongkok untuk melepas kedua khufnya, maka beliau bersabda: 'Biarkanlah keduanya, karena aku memasukkan kedua kakiku padanya dalam keadaan suci'. Dan beliau mengusap bagian atas dari kedua khufnya",
+    "status": "sahih",
+    "rawi_awal": "Bapaknya رضي الله عنه",
+    "sources": [
+      "Muslim No. 631"
+    ],
+    "sanad": [
+      {
+        "name_ar": "الرسول محمد ﷺ",
+        "name_translit": "al-Rasūl Muḥammad ﷺ",
+        "role": "Muballigh Al-Wahyu",
+        "status": "ma'shum"
+      },
+      {
+        "name_ar": "باباكنيا",
+        "name_translit": "Bapaknya",
+        "role": "Sahabat",
+        "status": "sahabat"
+      },
+      {
+        "name_ar": "ورواه بن الموغيراه",
+        "name_translit": "Urwah bin Al-Mughirah",
+        "role": "Tabi'in Senior",
+        "status": "tsiqah"
+      },
+      {
+        "name_ar": "امير",
+        "name_translit": "Amir",
+        "role": "Tabi'in",
+        "status": "tsiqah"
+      },
+      {
+        "name_ar": "زاكاريا'",
+        "name_translit": "Zakariya'",
+        "role": "Tabi'ut Tabi'in",
+        "status": "tsiqah"
+      },
+      {
+        "name_ar": "باباككو",
+        "name_translit": "Bapakku",
+        "role": "Tabi'ut Tabi'in",
+        "status": "tsiqah"
+      },
+      {
+        "name_ar": "موهامماد بن ابدوللاه بن نوماير",
+        "name_translit": "Muhammad bin Abdullah bin Numair",
+        "role": "Guru Muslim",
+        "status": "tsiqah"
+      }
+    ],
+    "hukum_detail": "Hadis ini diriwayatkan oleh Imam Muslim dalam kitab Shahihnya dan memiliki derajat kesahihan tertinggi karena disepakati oleh para ulama hadis secara konsensus (ijma') mengenai keotentikan jalur sanad dan kebenaran matannya.",
+    "ulama": [
+      {
+        "n": "Imam Muslim",
+        "v": "Shahih (Ijma')",
+        "s": "sahih"
+      },
+      {
+        "n": "Al-Minasa Al-Hadithiyyah",
+        "v": "Shahih",
+        "s": "sahih"
+      },
+      {
+        "n": "Syaikh al-Albani",
+        "v": "Shahih",
+        "s": "sahih"
+      }
+    ],
+    "mukhrij": [
+      {
+        "n_ar": "الإمام مسلم",
+        "n_translit": "al-Imām Muslim",
+        "b_ar": "كتاب المساجد ومواضع الصلاة - باب الدليل لمن قال الصلاة الوسطى هي صلاة العصر",
+        "b_translit": "Kitab al-Masājid Wamwada' al-Shalat - Bab ad-Dalil Laman Qal al-Shalat al-Wasata Hi Salah al-'asar",
+        "b": "Shalat: Imam mencari pengganti jika ada udzur seperti sakit, safar dan",
+        "no": "631",
+        "url": "https://shamela.ws/search?q=%D8%AD%D8%AF%D8%AB%D9%86%D8%A7%20%D9%85%D8%AD%D9%85%D8%AF%20%D8%B9%D8%A8%D8%AF%20%D8%A7%D9%84%D9%84%D9%87"
+      }
+    ],
+    "id": 16048
+  },
+  {
+    "arabic": "وَحَدَّثَنِي مُحَمَّدُ بْنُ حَاتِمٍ، حَدَّثَنَا إِسْحَاقُ بْنُ مَنْصُورٍ، حَدَّثَنَا عُمَرُ بْنُ أَبِي زَائِدَةَ، عَنِ الشَّعْبِيِّ، عَنْ عُرْوَةَ بْنِ الْمُغِيرَةِ، عَنْ أَبِيهِ، أَنَّهُ وَضَّأَ النَّبِيَّ صلى الله عليه وسلم فَتَوَضَّأَ وَمَسَحَ عَلَى خُفَّيْهِ فَقَالَ لَهُ فَقَالَ ‏ \"‏ إِنِّي أَدْخَلْتُهُمَا طَاهِرَتَيْنِ ‏\"‏ ‏.‏",
+    "terjemah": "Dan telah menceritakan kepada kami [Muhammad bin Hatim] telah menceritakan kepada kami [Ishaq bin Manshur] telah menceritakan kepada kami [Umar bin Abu Zaidah] dari [asy-Sya'bi] dari [Urwah bin al-Mughirah] dari [bapaknya] bahwa dia memberikan air wudlu kepada Nabi shallallahu 'alaihi wasallam, maka beliau berwudlu dan mengusap kedua khufnya seraya bersabda: \"Sesungguhnya aku memasukkan (kedua kakiku) dalam keadaan suci",
+    "status": "sahih",
+    "rawi_awal": "Bapaknya رضي الله عنه",
+    "sources": [
+      "Muslim No. 632"
+    ],
+    "sanad": [
+      {
+        "name_ar": "الرسول محمد ﷺ",
+        "name_translit": "al-Rasūl Muḥammad ﷺ",
+        "role": "Muballigh Al-Wahyu",
+        "status": "ma'shum"
+      },
+      {
+        "name_ar": "باباكنيا",
+        "name_translit": "Bapaknya",
+        "role": "Sahabat",
+        "status": "sahabat"
+      },
+      {
+        "name_ar": "ورواه بن الموغيراه",
+        "name_translit": "Urwah bin Al-Mughirah",
+        "role": "Tabi'in Senior",
+        "status": "tsiqah"
+      },
+      {
+        "name_ar": "اش-شا'بي",
+        "name_translit": "Asy-Sya'bi",
+        "role": "Tabi'in",
+        "status": "tsiqah"
+      },
+      {
+        "name_ar": "ومار بن أبو زايداه",
+        "name_translit": "Umar bin Abu Zaidah",
+        "role": "Tabi'ut Tabi'in",
+        "status": "tsiqah"
+      },
+      {
+        "name_ar": "يصاق بن مانصور",
+        "name_translit": "Ishaq bin Manshur",
+        "role": "Tabi'ut Tabi'in",
+        "status": "tsiqah"
+      },
+      {
+        "name_ar": "موهامماد بن هاتيم",
+        "name_translit": "Muhammad bin Hatim",
+        "role": "Guru Muslim",
+        "status": "tsiqah"
+      }
+    ],
+    "hukum_detail": "Hadis ini diriwayatkan oleh Imam Muslim dalam kitab Shahihnya dan memiliki derajat kesahihan tertinggi karena disepakati oleh para ulama hadis secara konsensus (ijma') mengenai keotentikan jalur sanad dan kebenaran matannya.",
+    "ulama": [
+      {
+        "n": "Imam Muslim",
+        "v": "Shahih (Ijma')",
+        "s": "sahih"
+      },
+      {
+        "n": "Al-Minasa Al-Hadithiyyah",
+        "v": "Shahih",
+        "s": "sahih"
+      },
+      {
+        "n": "Syaikh al-Albani",
+        "v": "Shahih",
+        "s": "sahih"
+      }
+    ],
+    "mukhrij": [
+      {
+        "n_ar": "الإمام مسلم",
+        "n_translit": "al-Imām Muslim",
+        "b_ar": "كتاب المساجد ومواضع الصلاة - باب فضل صلاتي الصبح والعصر، والمحافظة عليهما",
+        "b_translit": "Kitab al-Masājid Wamwada' al-Shalat - Bab Fadhl Salati as-Sabah wa-al-'asara، wa-al-Mahafazah 'alihama",
+        "b": "Shalat: Imam mencari pengganti jika ada udzur seperti sakit, safar dan",
+        "no": "632",
+        "url": "https://shamela.ws/search?q=%D9%88%D8%AD%D8%AF%D8%AB%D9%86%D9%8A%20%D9%85%D8%AD%D9%85%D8%AF%20%D8%AD%D8%A7%D8%AA%D9%85%D8%8C%20%D8%AD%D8%AF%D8%AB%D9%86%D8%A7"
+      }
+    ],
+    "id": 16049
+  },
+  {
+    "arabic": "وَحَدَّثَنِي مُحَمَّدُ بْنُ عَبْدِ اللَّهِ بْنِ بَزِيعٍ، حَدَّثَنَا يَزِيدُ، - يَعْنِي ابْنَ زُرَيْعٍ - حَدَّثَنَا حُمَيْدٌ الطَّوِيلُ، حَدَّثَنَا بَكْرُ بْنُ عَبْدِ اللَّهِ الْمُزَنِيُّ، عَنْ عُرْوَةَ بْنِ الْمُغِيرَةِ بْنِ شُعْبَةَ، عَنْ أَبِيهِ، قَالَ تَخَلَّفَ رَسُولُ اللَّهِ صلى الله عليه وسلم وَتَخَلَّفْتُ مَعَهُ فَلَمَّا قَضَى حَاجَتَهُ قَالَ ‏ \"‏ أَمَعَكَ مَاءٌ ‏\"‏ ‏.‏ فَأَتَيْتُهُ بِمَطْهَرَةٍ فَغَسَلَ كَفَّيْهِ وَوَجْهَهُ ثُمَّ ذَهَبَ يَحْسِرُ عَنْ ذِرَاعَيْهِ فَضَاقَ كُمُّ الْجُبَّةِ فَأَخْرَجَ يَدَهُ مِنْ تَحْتِ الْجُبَّةِ وَأَلْقَى الْجُبَّةَ عَلَى مَنْكِبَيْهِ وَغَسَلَ ذِرَاعَيْهِ وَمَسَحَ بِنَاصِيَتِهِ وَعَلَى الْعِمَامَةِ وَعَلَى خُفَّيْهِ ثُمَّ رَكِبَ وَرَكِبْتُ فَانْتَهَيْنَا إِلَى الْقَوْمِ وَقَدْ قَامُوا فِي الصَّلاَةِ يُصَلِّي بِهِمْ عَبْدُ الرَّحْمَنِ بْنُ عَوْفٍ وَقَدْ رَكَعَ بِهِمْ رَكْعَةً فَلَمَّا أَحَسَّ بِالنَّبِيِّ صلى الله عليه وسلم ذَهَبَ يَتَأَخَّرُ فَأَوْمَأَ إِلَيْهِ فَصَلَّى بِهِمْ فَلَمَّا سَلَّمَ قَامَ النَّبِيُّ صلى الله عليه وسلم وَقُمْتُ فَرَكَعْنَا الرَّكْعَةَ الَّتِي سَبَقَتْنَا ‏.‏",
+    "terjemah": "Dan telah menceritakan kepadaku [Muhammad bin Abdullah bin Bazi'] telah menceritakan kepada kami [Yazid] -yaitu anak Zurai'- telah menceritakan kepada kami [Humaid ath-Thawil] telah menceritakan kepada kami [Abu Bakar bin Abdullah al-Muzani] dari [Urwah bin al-Mughirah bin Syu'bah] dari [Bapaknya] dia berkata, \"Rasulullah pergi ke belakang, dan aku pergi ke belakang bersama beliau. Ketika beliau menunaikan hajatnya, maka beliau bersabda: \"Apakah kamu memiliki air? ' Lalu aku memberikan air suci kepada beliau, lalu beliau membasuh kedua telapak tangannya dan wajahnya. Saat beliau ingin membuka kedua lengannya, ternyata lengan jubahnya sempit, maka beliau pun mengeluarkan tangannya dari bawah jubah, dan meletakkan jubahnya di atas kedua bahunya. Beliau kemudian mencuci kedua lengannya, mengusap ubun-ubunnya dan bagian atas surban serta mengusap bagian atas kedua khufnya. Kemudian beliau menaiki kendaraan, dan aku pun juga naik, hingga kita sampai pada suatu kaum, sedangkan mereka dalam keadaan mendirikan shalat yang diimami oleh Abdurrahman bin Auf, sedangkan dia telah rukuk bersama mereka satu rukuk. Ketika dia merasakan kedatangan Nabi shallallahu 'alaihi wasallam, maka dia mulai mundur, lalu beliau memberikan isyarat kepadanya (agar melanjutkan), maka dia terus mengimami mereka. Tatkala dia telah mengucapkan salam, maka Nabi shallallahu 'alaihi wasallam berdiri, dan aku pun berdiri bersama beliau, lalu kami rukuk pada rakaat yang mana kami telah ketinggalan padanya",
+    "status": "sahih",
+    "rawi_awal": "Bapaknya رضي الله عنه",
+    "sources": [
+      "Muslim No. 633"
+    ],
+    "sanad": [
+      {
+        "name_ar": "الرسول محمد ﷺ",
+        "name_translit": "al-Rasūl Muḥammad ﷺ",
+        "role": "Muballigh Al-Wahyu",
+        "status": "ma'shum"
+      },
+      {
+        "name_ar": "باباكنيا",
+        "name_translit": "Bapaknya",
+        "role": "Sahabat",
+        "status": "sahabat"
+      },
+      {
+        "name_ar": "ورواه بن الموغيراه بن شو'باه",
+        "name_translit": "Urwah bin Al-Mughirah bin Syu'bah",
+        "role": "Tabi'in Senior",
+        "status": "tsiqah"
+      },
+      {
+        "name_ar": "أبو باكار بن ابدوللاه الموزاني",
+        "name_translit": "Abu Bakar bin Abdullah Al-Muzani",
+        "role": "Tabi'in",
+        "status": "tsiqah"
+      },
+      {
+        "name_ar": "هومايد اط-طاويل",
+        "name_translit": "Humaid Ath-Thawil",
+        "role": "Tabi'ut Tabi'in",
+        "status": "tsiqah"
+      },
+      {
+        "name_ar": "يازيد",
+        "name_translit": "Yazid",
+        "role": "Tabi'ut Tabi'in",
+        "status": "tsiqah"
+      },
+      {
+        "name_ar": "موهامماد بن ابدوللاه بن بازي'",
+        "name_translit": "Muhammad bin Abdullah bin Bazi'",
+        "role": "Guru Muslim",
+        "status": "tsiqah"
+      }
+    ],
+    "hukum_detail": "Hadis ini diriwayatkan oleh Imam Muslim dalam kitab Shahihnya dan memiliki derajat kesahihan tertinggi karena disepakati oleh para ulama hadis secara konsensus (ijma') mengenai keotentikan jalur sanad dan kebenaran matannya.",
+    "ulama": [
+      {
+        "n": "Imam Muslim",
+        "v": "Shahih (Ijma')",
+        "s": "sahih"
+      },
+      {
+        "n": "Al-Minasa Al-Hadithiyyah",
+        "v": "Shahih",
+        "s": "sahih"
+      },
+      {
+        "n": "Syaikh al-Albani",
+        "v": "Shahih",
+        "s": "sahih"
+      }
+    ],
+    "mukhrij": [
+      {
+        "n_ar": "الإمام مسلم",
+        "n_translit": "al-Imām Muslim",
+        "b_ar": "كتاب المساجد ومواضع الصلاة - باب فضل صلاتي الصبح والعصر، والمحافظة عليهما",
+        "b_translit": "Kitab al-Masājid Wamwada' al-Shalat - Bab Fadhl Salati as-Sabah wa-al-'asara، wa-al-Mahafazah 'alihama",
+        "b": "Shalat: Imam mencari pengganti jika ada udzur seperti sakit, safar dan",
+        "no": "633",
+        "url": "https://shamela.ws/search?q=%D9%88%D8%AD%D8%AF%D8%AB%D9%86%D9%8A%20%D9%85%D8%AD%D9%85%D8%AF%20%D8%B9%D8%A8%D8%AF%20%D8%A7%D9%84%D9%84%D9%87"
+      }
+    ],
+    "id": 16050
+  },
+  {
+    "arabic": "حَدَّثَنَا أُمَيَّةُ بْنُ بِسْطَامَ، وَمُحَمَّدُ بْنُ عَبْدِ الأَعْلَى، قَالاَ حَدَّثَنَا الْمُعْتَمِرُ، عَنْ أَبِيهِ، قَالَ حَدَّثَنِي بَكْرُ بْنُ عَبْدِ اللَّهِ، عَنِ ابْنِ الْمُغِيرَةِ، عَنْ أَبِيهِ، أَنَّ النَّبِيَّ صلى الله عليه وسلم مَسَحَ عَلَى الْخُفَّيْنِ وَمُقَدَّمِ رَأْسِهِ وَعَلَى عِمَامَتِهِ ‏.‏",
+    "terjemah": "Telah menceritakan kepada kami [Umayyah bin Bistham] dan [Muhammad bin Abdul A'la] keduanya berkata, telah menceritakan kepada kami [al-Mu'tamir] dari [bapaknya] dia berkata, telah menceritakan kepada kami [Bakar bin Abdullah] dari [Ibnu al-Mughirah] dari [bapaknya] bahwa Nabi shallallahu 'alaihi wasallam mengusap bagian atas kedua khufnya, bagian depan kepalanya dan bagian atas surbannya.\" Dan telah menceritakan kepada kami [Muhammad bin Abd al-A'la] telah menceritakan kepada kami [al-Mu'tamir] dari [bapaknya] dari [Bakar] dari [al-Hasan] dari [Ibnu al-Mughirah] dari [bapaknya] dari Nabi shallallahu 'alaihi wasallam dengan semisalnya",
+    "status": "sahih",
+    "rawi_awal": "Al-Hasan رضي الله عنه",
+    "sources": [
+      "Muslim No. 634"
+    ],
+    "sanad": [
+      {
+        "name_ar": "الرسول محمد ﷺ",
+        "name_translit": "al-Rasūl Muḥammad ﷺ",
+        "role": "Muballigh Al-Wahyu",
+        "status": "ma'shum"
+      },
+      {
+        "name_ar": "الهاسان",
+        "name_translit": "Al-Hasan",
+        "role": "Sahabat",
+        "status": "sahabat"
+      },
+      {
+        "name_ar": "باكار",
+        "name_translit": "Bakar",
+        "role": "Tabi'in Senior",
+        "status": "tsiqah"
+      },
+      {
+        "name_ar": "موهامماد بن ابد الا'لا",
+        "name_translit": "Muhammad bin Abd Al-A'la",
+        "role": "Tabi'in",
+        "status": "tsiqah"
+      },
+      {
+        "name_ar": "ابن الموغيراه",
+        "name_translit": "Ibnu Al-Mughirah",
+        "role": "Tabi'ut Tabi'in",
+        "status": "tsiqah"
+      },
+      {
+        "name_ar": "باكار بن ابدوللاه",
+        "name_translit": "Bakar bin Abdullah",
+        "role": "Tabi'ut Tabi'in",
+        "status": "tsiqah"
+      },
+      {
+        "name_ar": "باباكنيا",
+        "name_translit": "Bapaknya",
+        "role": "Tabi'ut Tabi'in",
+        "status": "tsiqah"
+      },
+      {
+        "name_ar": "المو'تامير",
+        "name_translit": "Al-Mu'tamir",
+        "role": "Tabi'ut Tabi'in",
+        "status": "tsiqah"
+      },
+      {
+        "name_ar": "موهامماد بن عبد ال ا'لا",
+        "name_translit": "Muhammad bin Abdul A'la",
+        "role": "Tabi'ut Tabi'in",
+        "status": "tsiqah"
+      },
+      {
+        "name_ar": "وماياه بن بيسطام",
+        "name_translit": "Umayyah bin Bistham",
+        "role": "Guru Muslim",
+        "status": "tsiqah"
+      }
+    ],
+    "hukum_detail": "Hadis ini diriwayatkan oleh Imam Muslim dalam kitab Shahihnya dan memiliki derajat kesahihan tertinggi karena disepakati oleh para ulama hadis secara konsensus (ijma') mengenai keotentikan jalur sanad dan kebenaran matannya.",
+    "ulama": [
+      {
+        "n": "Imam Muslim",
+        "v": "Shahih (Ijma')",
+        "s": "sahih"
+      },
+      {
+        "n": "Al-Minasa Al-Hadithiyyah",
+        "v": "Shahih",
+        "s": "sahih"
+      },
+      {
+        "n": "Syaikh al-Albani",
+        "v": "Shahih",
+        "s": "sahih"
+      }
+    ],
+    "mukhrij": [
+      {
+        "n_ar": "الإمام مسلم",
+        "n_translit": "al-Imām Muslim",
+        "b_ar": "كتاب المساجد ومواضع الصلاة - باب فضل صلاتي الصبح والعصر، والمحافظة عليهما",
+        "b_translit": "Kitab al-Masājid Wamwada' al-Shalat - Bab Fadhl Salati as-Sabah wa-al-'asara، wa-al-Mahafazah 'alihama",
+        "b": "Shalat: Imam mencari pengganti jika ada udzur seperti sakit, safar dan",
+        "no": "634",
+        "url": "https://shamela.ws/search?q=%D8%AD%D8%AF%D8%AB%D9%86%D8%A7%20%D8%A3%D9%85%D9%8A%D8%A9%20%D8%A8%D8%B3%D8%B7%D8%A7%D9%85%D8%8C%20%D9%88%D9%85%D8%AD%D9%85%D8%AF"
+      }
+    ],
+    "id": 16051
+  },
+  {
+    "arabic": "وَحَدَّثَنَا مُحَمَّدُ بْنُ عَبْدِ الأَعْلَى، حَدَّثَنَا الْمُعْتَمِرُ، عَنْ أَبِيهِ، عَنْ بَكْرٍ، عَنِ الْحَسَنِ، عَنِ ابْنِ الْمُغِيرَةِ، عَنْ أَبِيهِ، عَنِ النَّبِيِّ صلى الله عليه وسلم بِمِثْلِهِ ‏.‏",
+    "terjemah": "",
+    "status": "sahih",
+    "rawi_awal": "Seorang Sahabat رضي الله عنه",
+    "sources": [
+      "Muslim No. 635"
+    ],
+    "sanad": [
+      {
+        "name_ar": "الرسول محمد ﷺ",
+        "name_translit": "al-Rasūl Muḥammad ﷺ",
+        "role": "Muballigh Al-Wahyu",
+        "status": "ma'shum"
+      }
+    ],
+    "hukum_detail": "Hadis ini diriwayatkan oleh Imam Muslim dalam kitab Shahihnya dan memiliki derajat kesahihan tertinggi karena disepakati oleh para ulama hadis secara konsensus (ijma') mengenai keotentikan jalur sanad dan kebenaran matannya.",
+    "ulama": [
+      {
+        "n": "Imam Muslim",
+        "v": "Shahih (Ijma')",
+        "s": "sahih"
+      },
+      {
+        "n": "Al-Minasa Al-Hadithiyyah",
+        "v": "Shahih",
+        "s": "sahih"
+      },
+      {
+        "n": "Syaikh al-Albani",
+        "v": "Shahih",
+        "s": "sahih"
+      }
+    ],
+    "mukhrij": [
+      {
+        "n_ar": "الإمام مسلم",
+        "n_translit": "al-Imām Muslim",
+        "b_ar": "كتاب المساجد ومواضع الصلاة - باب فضل صلاتي الصبح والعصر، والمحافظة عليهما",
+        "b_translit": "Kitab al-Masājid Wamwada' al-Shalat - Bab Fadhl Salati as-Sabah wa-al-'asara، wa-al-Mahafazah 'alihama",
+        "b": "Shalat: Imam mencari pengganti jika ada udzur seperti sakit, safar dan",
+        "no": "635",
+        "url": "https://shamela.ws/search?q=%D9%88%D8%AD%D8%AF%D8%AB%D9%86%D8%A7%20%D9%85%D8%AD%D9%85%D8%AF%20%D8%B9%D8%A8%D8%AF%20%D8%A7%D9%84%D8%A3%D8%B9%D9%84%D9%89%D8%8C"
+      }
+    ],
+    "id": 16052
+  },
+  {
+    "arabic": "وَحَدَّثَنَا مُحَمَّدُ بْنُ بَشَّارٍ، وَمُحَمَّدُ بْنُ حَاتِمٍ، جَمِيعًا عَنْ يَحْيَى الْقَطَّانِ، قَالَ ابْنُ حَاتِمٍ حَدَّثَنَا يَحْيَى بْنُ سَعِيدٍ، عَنِ التَّيْمِيِّ، عَنْ بَكْرِ بْنِ عَبْدِ اللَّهِ، عَنِ الْحَسَنِ، عَنِ ابْنِ الْمُغِيرَةِ بْنِ شُعْبَةَ، عَنْ أَبِيهِ، قَالَ بَكْرٌ وَقَدْ سَمِعْتُ مِنِ ابْنِ الْمُغِيرَةِ، أَنَّ النَّبِيَّ صلى الله عليه وسلم تَوَضَّأَ فَمَسَحَ بِنَاصِيَتِهِ وَعَلَى الْعِمَامَةِ وَعَلَى الْخُفَّيْنِ ‏.‏",
+    "terjemah": "Dan telah menceritakan kepada kami [Muhammad bin Basysyar] dan [Muhammad bin Hatim] semuanya dari [Yahya al-Qaththan], [Ibnu Hatim] berkata, telah menceritakan kepada kami [Yahya bin Sa'id] dari [at-Taimi] dari [Bakar bin Abdullah] dari [al-Hasan] dari [Ibnu al-Mughirah bin Syu'bah] dari [bapaknya], [Bakar] berkata, \"Sungguh aku telah mendengar dari [Ibnu al-Mughirah] bahwa Nabi shallallahu 'alaihi wasallam berwudlu lalu mengusap bagian depan kepalanya, bagian atas surban dan bagian atas kedua khufnya",
+    "status": "sahih",
+    "rawi_awal": "Ibnu Al-Mughirah رضي الله عنه",
+    "sources": [
+      "Muslim No. 636"
+    ],
+    "sanad": [
+      {
+        "name_ar": "الرسول محمد ﷺ",
+        "name_translit": "al-Rasūl Muḥammad ﷺ",
+        "role": "Muballigh Al-Wahyu",
+        "status": "ma'shum"
+      },
+      {
+        "name_ar": "ابن الموغيراه",
+        "name_translit": "Ibnu Al-Mughirah",
+        "role": "Sahabat",
+        "status": "sahabat"
+      },
+      {
+        "name_ar": "باكار",
+        "name_translit": "Bakar",
+        "role": "Tabi'in Senior",
+        "status": "tsiqah"
+      },
+      {
+        "name_ar": "باباكنيا",
+        "name_translit": "Bapaknya",
+        "role": "Tabi'in",
+        "status": "tsiqah"
+      },
+      {
+        "name_ar": "ابن الموغيراه بن شو'باه",
+        "name_translit": "Ibnu Al-Mughirah bin Syu'bah",
+        "role": "Tabi'ut Tabi'in",
+        "status": "tsiqah"
+      },
+      {
+        "name_ar": "الهاسان",
+        "name_translit": "Al-Hasan",
+        "role": "Tabi'ut Tabi'in",
+        "status": "tsiqah"
+      },
+      {
+        "name_ar": "باكار بن ابدوللاه",
+        "name_translit": "Bakar bin Abdullah",
+        "role": "Tabi'ut Tabi'in",
+        "status": "tsiqah"
+      },
+      {
+        "name_ar": "ات-تايمي",
+        "name_translit": "At-Taimi",
+        "role": "Tabi'ut Tabi'in",
+        "status": "tsiqah"
+      },
+      {
+        "name_ar": "ياهيا بن سا'يد",
+        "name_translit": "Yahya bin Sa'id",
+        "role": "Tabi'ut Tabi'in",
+        "status": "tsiqah"
+      },
+      {
+        "name_ar": "ابن هاتيم",
+        "name_translit": "Ibnu Hatim",
+        "role": "Tabi'ut Tabi'in",
+        "status": "tsiqah"
+      },
+      {
+        "name_ar": "ياهيا القاططان",
+        "name_translit": "Yahya Al-Qaththan",
+        "role": "Tabi'ut Tabi'in",
+        "status": "tsiqah"
+      },
+      {
+        "name_ar": "موهامماد بن هاتيم",
+        "name_translit": "Muhammad bin Hatim",
+        "role": "Tabi'ut Tabi'in",
+        "status": "tsiqah"
+      },
+      {
+        "name_ar": "موهامماد بن باششار",
+        "name_translit": "Muhammad bin Basysyar",
+        "role": "Guru Muslim",
+        "status": "tsiqah"
+      }
+    ],
+    "hukum_detail": "Hadis ini diriwayatkan oleh Imam Muslim dalam kitab Shahihnya dan memiliki derajat kesahihan tertinggi karena disepakati oleh para ulama hadis secara konsensus (ijma') mengenai keotentikan jalur sanad dan kebenaran matannya.",
+    "ulama": [
+      {
+        "n": "Imam Muslim",
+        "v": "Shahih (Ijma')",
+        "s": "sahih"
+      },
+      {
+        "n": "Al-Minasa Al-Hadithiyyah",
+        "v": "Shahih",
+        "s": "sahih"
+      },
+      {
+        "n": "Syaikh al-Albani",
+        "v": "Shahih",
+        "s": "sahih"
+      }
+    ],
+    "mukhrij": [
+      {
+        "n_ar": "الإمام مسلم",
+        "n_translit": "al-Imām Muslim",
+        "b_ar": "كتاب المساجد ومواضع الصلاة - باب بيان أن أول وقت المغرب عند غروب الشمس",
+        "b_translit": "Kitab al-Masājid Wamwada' al-Shalat - Bab Byan An Aul Waqat al-Magharab 'anad Gharub ash-Shamas",
+        "b": "Shalat: Imam mencari pengganti jika ada udzur seperti sakit, safar dan",
+        "no": "636",
+        "url": "https://shamela.ws/search?q=%D9%88%D8%AD%D8%AF%D8%AB%D9%86%D8%A7%20%D9%85%D8%AD%D9%85%D8%AF%20%D8%A8%D8%B4%D8%A7%D8%B1%D8%8C%20%D9%88%D9%85%D8%AD%D9%85%D8%AF"
+      }
+    ],
+    "id": 16053
+  },
+  {
+    "arabic": "",
+    "terjemah": "Dan telah menceritakan kepada kami [Abu Bakar bin Abu Syaibah] dan [Muhammad bin al-Ala'] keduanya berkata, telah menceritakan kepada kami [Abu Muawiyah]. (dalam riwayat lain disebutkan) Dan telah menceritakan kepada kami [Ishaq] telah mengabarkan kepada kami [Isa bin Yunus] keduanya dari [al-A'masy] dari [al-Hakam] dari [Abdurrahman bin Abu Laila] dari [Ka'ab bin Ujrah] dari [Bilal] bahwa Rasulullah shallallahu 'alaihi wasallam mengusap bagian atas kedua khuf dan penutup muka. Sedangkan dalam hadits [Isa]; telah menceritakan kepada kami [al-Hakam] telah menceritakan kepada kami [Bilal]. Dan telah menceritakannya kepada kami [Suwaid bin Sa'id] telah menceritakan kepada kami [Ali] -yaitu Ibnu Mushir- dari [al-A'masy] dengan sanad ini, dan dalam hadits tersebut ia menyebutkan, \"Saya melihat Rasulullah shallallahu 'alaihi wasallam",
+    "status": "sahih",
+    "rawi_awal": "Abu Muawiyah رضي الله عنه",
+    "sources": [
+      "Muslim No. 637"
+    ],
+    "sanad": [
+      {
+        "name_ar": "الرسول محمد ﷺ",
+        "name_translit": "al-Rasūl Muḥammad ﷺ",
+        "role": "Muballigh Al-Wahyu",
+        "status": "ma'shum"
+      },
+      {
+        "name_ar": "أبو مواوياه",
+        "name_translit": "Abu Muawiyah",
+        "role": "Sahabat",
+        "status": "sahabat"
+      },
+      {
+        "name_ar": "موهامماد بن الالا'",
+        "name_translit": "Muhammad bin Al-Ala'",
+        "role": "Tabi'in Senior",
+        "status": "tsiqah"
+      },
+      {
+        "name_ar": "أبو بكر بن أبي شيبة",
+        "name_translit": "Abu Bakr bin Abi Shaybah",
+        "role": "Guru Muslim",
+        "status": "tsiqah"
+      }
+    ],
+    "hukum_detail": "Hadis ini diriwayatkan oleh Imam Muslim dalam kitab Shahihnya dan memiliki derajat kesahihan tertinggi karena disepakati oleh para ulama hadis secara konsensus (ijma') mengenai keotentikan jalur sanad dan kebenaran matannya.",
+    "ulama": [
+      {
+        "n": "Imam Muslim",
+        "v": "Shahih (Ijma')",
+        "s": "sahih"
+      },
+      {
+        "n": "Al-Minasa Al-Hadithiyyah",
+        "v": "Shahih",
+        "s": "sahih"
+      },
+      {
+        "n": "Syaikh al-Albani",
+        "v": "Shahih",
+        "s": "sahih"
+      }
+    ],
+    "mukhrij": [
+      {
+        "n_ar": "الإمام مسلم",
+        "n_translit": "al-Imām Muslim",
+        "b_ar": "كتاب المساجد ومواضع الصلاة - باب بيان أن أول وقت المغرب عند غروب الشمس",
+        "b_translit": "Kitab al-Masājid Wamwada' al-Shalat - Bab Byan An Aul Waqat al-Magharab 'anad Gharub ash-Shamas",
+        "b": "Shalat: Imam mencari pengganti jika ada udzur seperti sakit, safar dan",
+        "no": "637",
+        "url": "https://shamela.ws/search?q="
+      }
+    ],
+    "id": 16054
+  },
+  {
+    "arabic": "",
+    "terjemah": "",
+    "status": "sahih",
+    "rawi_awal": "Seorang Sahabat رضي الله عنه",
+    "sources": [
+      "Muslim No. 638"
+    ],
+    "sanad": [
+      {
+        "name_ar": "الرسول محمد ﷺ",
+        "name_translit": "al-Rasūl Muḥammad ﷺ",
+        "role": "Muballigh Al-Wahyu",
+        "status": "ma'shum"
+      }
+    ],
+    "hukum_detail": "Hadis ini diriwayatkan oleh Imam Muslim dalam kitab Shahihnya dan memiliki derajat kesahihan tertinggi karena disepakati oleh para ulama hadis secara konsensus (ijma') mengenai keotentikan jalur sanad dan kebenaran matannya.",
+    "ulama": [
+      {
+        "n": "Imam Muslim",
+        "v": "Shahih (Ijma')",
+        "s": "sahih"
+      },
+      {
+        "n": "Al-Minasa Al-Hadithiyyah",
+        "v": "Shahih",
+        "s": "sahih"
+      },
+      {
+        "n": "Syaikh al-Albani",
+        "v": "Shahih",
+        "s": "sahih"
+      }
+    ],
+    "mukhrij": [
+      {
+        "n_ar": "الإمام مسلم",
+        "n_translit": "al-Imām Muslim",
+        "b_ar": "كتاب المساجد ومواضع الصلاة - باب وقت العشاء وتأخيرها",
+        "b_translit": "Kitab al-Masājid Wamwada' al-Shalat - Bab Waqat al-'asha' WatAkhiraha",
+        "b": "Shalat: Imam mencari pengganti jika ada udzur seperti sakit, safar dan",
+        "no": "638",
+        "url": "https://shamela.ws/search?q="
+      }
+    ],
+    "id": 16055
+  },
+  {
+    "arabic": "وَحَدَّثَنَا إِسْحَاقُ بْنُ إِبْرَاهِيمَ الْحَنْظَلِيُّ، أَخْبَرَنَا عَبْدُ الرَّزَّاقِ، أَخْبَرَنَا الثَّوْرِيُّ، عَنْ عَمْرِو بْنِ قَيْسٍ الْمُلاَئِيِّ، عَنِ الْحَكَمِ بْنِ عُتَيْبَةَ، عَنِ الْقَاسِمِ بْنِ مُخَيْمِرَةَ، عَنْ شُرَيْحِ بْنِ هَانِئٍ، قَالَ أَتَيْتُ عَائِشَةَ أَسْأَلُهَا عَنِ الْمَسْحِ، عَلَى الْخُفَّيْنِ فَقَالَتْ عَلَيْكَ بِابْنِ أَبِي طَالِبٍ فَسَلْهُ فَإِنَّهُ كَانَ يُسَافِرُ مَعَ رَسُولِ اللَّهِ صلى الله عليه وسلم ‏.‏ فَسَأَلْنَاهُ فَقَالَ جَعَلَ رَسُولُ اللَّهِ صلى الله عليه وسلم ثَلاَثَةَ أَيَّامٍ وَلَيَالِيَهُنَّ لِلْمُسَافِرِ وَيَوْمًا وَلَيْلَةً لِلْمُقِيمِ ‏.‏ قَالَ وَكَانَ سُفْيَانُ إِذَا ذَكَرَ عَمْرًا أَثْنَى عَلَيْهِ ‏.‏",
+    "terjemah": "Dan telah menceritakan kepada kami [Ishaq bin Ibrahim al-Hanzhali] telah mengabarkan kepada kami [Abdurrazzaq] telah mengabarkan kepada kami [ats-Tsauri] dari [Amru bin Qais al-Mula'i] dari [al-Hakam bin Utaibah] dari [al-Qasim bin Mukhaimirah] dari [Syuraih bin Hani'] dia berkata, \"Saya mendatangi Aisyah untuk menanyakan kepadanya tentang mengusap bagian atas dua khuf. Maka dia menjawab, 'Hendaklah kamu menanyakannya kepada [Ibnu Abu Thalib], karena dia pernah bepergian bersama Rasulullah shallallahu 'alaihi wasallam.' Lalu kami bertanya kepadanya, maka dia menjawab, 'Rasulullah shallallahu 'alaihi wasallam telah menjadikan waktu tiga hari dan malamnya bagi musafir (untuk mengusap khuf) dan sehari semalam bagi orang yang menetap (muqim).\" Syuraih berkata, \"Jika [Sufyan] menyebutkan nama [Amru] niscaya dia memujinya.\" Dan telah menceritakan kepada kami [Ishaq] telah mengabarkan kepada kami [Zakariya' bin Adi] dari [Ubaidullah bin Amru] dari [Zaid bin Abu Unaisah] dari [al-Hakam] dengan sanad ini semisalnya.\" Dan telah menceritakan kepada kami [Zuhair bin Harb] telah menceritakan kepada kami [Abu Mu'awiyah] dari [al-A'masy] dari [al-Hakam] dari [al-Qasim bin Mukhaimirah] dari [Syuraih bin Hani'] dia berkata, \"Aku bertanya kepada Aisyah tentang mengusap bagian atas dua khuf, maka dia berkata, 'Datanglah kepada [Ali], karena dia lebih mengetahui tentang hal tersebut daripadaku. Maka aku mendatangi Ali, lalu dia menyebutkan dari Nabi shallallahu 'alaihi wasallam seperti hadits tersebut",
+    "status": "sahih",
+    "rawi_awal": "Ali bin Abi Thalib رضي الله عنه",
+    "sources": [
+      "Muslim No. 639"
+    ],
+    "sanad": [
+      {
+        "name_ar": "الرسول محمد ﷺ",
+        "name_translit": "al-Rasūl Muḥammad ﷺ",
+        "role": "Muballigh Al-Wahyu",
+        "status": "ma'shum"
+      },
+      {
+        "name_ar": "علي bin أبي طالب رضي الله عنه",
+        "name_translit": "Ali bin Abi Thalib",
+        "role": "Sahabat",
+        "status": "sahabat"
+      },
+      {
+        "name_ar": "الا'ماش",
+        "name_translit": "Al-A'masy",
+        "role": "Tabi'in Senior",
+        "status": "tsiqah"
+      },
+      {
+        "name_ar": "أبو مو'اوياه",
+        "name_translit": "Abu Mu'awiyah",
+        "role": "Tabi'in",
+        "status": "tsiqah"
+      },
+      {
+        "name_ar": "زوهاير بن هارب",
+        "name_translit": "Zuhair bin Harb",
+        "role": "Tabi'ut Tabi'in",
+        "status": "tsiqah"
+      },
+      {
+        "name_ar": "الحكم بن عتيبة",
+        "name_translit": "al-Hakam bin Utaibah",
+        "role": "Tabi'in",
+        "status": "tsiqah"
+      },
+      {
+        "name_ar": "زايد بن أبو ونايساه",
+        "name_translit": "Zaid bin Abu Unaisah",
+        "role": "Tabi'ut Tabi'in",
+        "status": "tsiqah"
+      },
+      {
+        "name_ar": "وبايدوللاه بن امرو",
+        "name_translit": "Ubaidullah bin Amru",
+        "role": "Tabi'ut Tabi'in",
+        "status": "tsiqah"
+      },
+      {
+        "name_ar": "زاكاريا' بن ادي",
+        "name_translit": "Zakariya' bin Adi",
+        "role": "Tabi'ut Tabi'in",
+        "status": "tsiqah"
+      },
+      {
+        "name_ar": "يصاق",
+        "name_translit": "Ishaq",
+        "role": "Tabi'ut Tabi'in",
+        "status": "tsiqah"
+      },
+      {
+        "name_ar": "امرو",
+        "name_translit": "Amru",
+        "role": "Tabi'ut Tabi'in",
+        "status": "tsiqah"
+      },
+      {
+        "name_ar": "سفيان الثوري",
+        "name_translit": "Sufyan ats-Tsauri",
+        "role": "Tabi' at-Tabi'in",
+        "status": "tsiqah"
+      },
+      {
+        "name_ar": "ابن أبو طاليب",
+        "name_translit": "Ibnu Abu Thalib",
+        "role": "Tabi'ut Tabi'in",
+        "status": "tsiqah"
+      },
+      {
+        "name_ar": "شورايه بن هاني'",
+        "name_translit": "Syuraih bin Hani'",
+        "role": "Tabi'ut Tabi'in",
+        "status": "tsiqah"
+      },
+      {
+        "name_ar": "القاسيم بن موخايميراه",
+        "name_translit": "Al-Qasim bin Mukhaimirah",
+        "role": "Tabi'ut Tabi'in",
+        "status": "tsiqah"
+      },
+      {
+        "name_ar": "الهاكام بن وتايباه",
+        "name_translit": "Al-Hakam bin Utaibah",
+        "role": "Tabi'ut Tabi'in",
+        "status": "tsiqah"
+      },
+      {
+        "name_ar": "امرو بن قايس المولا'ي",
+        "name_translit": "Amru bin Qais Al-Mula'i",
+        "role": "Tabi'ut Tabi'in",
+        "status": "tsiqah"
+      },
+      {
+        "name_ar": "اث-ثاوري",
+        "name_translit": "Ats-Tsauri",
+        "role": "Tabi'ut Tabi'in",
+        "status": "tsiqah"
+      },
+      {
+        "name_ar": "ابدورراززاق",
+        "name_translit": "Abdurrazzaq",
+        "role": "Tabi'ut Tabi'in",
+        "status": "tsiqah"
+      },
+      {
+        "name_ar": "يصاق بن يبراهيم الهانظالي",
+        "name_translit": "Ishaq bin Ibrahim Al-Hanzhali",
+        "role": "Guru Muslim",
+        "status": "tsiqah"
+      }
+    ],
+    "hukum_detail": "Hadis ini diriwayatkan oleh Imam Muslim dalam kitab Shahihnya dan memiliki derajat kesahihan tertinggi karena disepakati oleh para ulama hadis secara konsensus (ijma') mengenai keotentikan jalur sanad dan kebenaran matannya.",
+    "ulama": [
+      {
+        "n": "Imam Muslim",
+        "v": "Shahih (Ijma')",
+        "s": "sahih"
+      },
+      {
+        "n": "Al-Minasa Al-Hadithiyyah",
+        "v": "Shahih",
+        "s": "sahih"
+      },
+      {
+        "n": "Syaikh al-Albani",
+        "v": "Shahih",
+        "s": "sahih"
+      }
+    ],
+    "mukhrij": [
+      {
+        "n_ar": "الإمام مسلم",
+        "n_translit": "al-Imām Muslim",
+        "b_ar": "كتاب المساجد ومواضع الصلاة - باب وقت العشاء وتأخيرها",
+        "b_translit": "Kitab al-Masājid Wamwada' al-Shalat - Bab Waqat al-'asha' WatAkhiraha",
+        "b": "Shalat: Segera melaksanakan shalat jamaah jika imam terlambat, dan tid",
+        "no": "639",
+        "url": "https://shamela.ws/search?q=%D9%88%D8%AD%D8%AF%D8%AB%D9%86%D8%A7%20%D8%A5%D8%B3%D8%AD%D8%A7%D9%82%20%D8%A5%D8%A8%D8%B1%D8%A7%D9%87%D9%8A%D9%85%20%D8%A7%D9%84%D8%AD%D9%86%D8%B8%D9%84%D9%8A%D8%8C"
+      }
+    ],
+    "id": 16056
+  },
+  {
+    "arabic": "وَحَدَّثَنَا إِسْحَاقُ، أَخْبَرَنَا زَكَرِيَّاءُ بْنُ عَدِيٍّ، عَنْ عُبَيْدِ اللَّهِ بْنِ عَمْرٍو، عَنْ زَيْدِ بْنِ أَبِي أُنَيْسَةَ، عَنِ الْحَكَمِ، بِهَذَا الإِسْنَادِ مِثْلَهُ ‏.‏",
+    "terjemah": "",
+    "status": "sahih",
+    "rawi_awal": "Seorang Sahabat رضي الله عنه",
+    "sources": [
+      "Muslim No. 640"
+    ],
+    "sanad": [
+      {
+        "name_ar": "الرسول محمد ﷺ",
+        "name_translit": "al-Rasūl Muḥammad ﷺ",
+        "role": "Muballigh Al-Wahyu",
+        "status": "ma'shum"
+      }
+    ],
+    "hukum_detail": "Hadis ini diriwayatkan oleh Imam Muslim dalam kitab Shahihnya dan memiliki derajat kesahihan tertinggi karena disepakati oleh para ulama hadis secara konsensus (ijma') mengenai keotentikan jalur sanad dan kebenaran matannya.",
+    "ulama": [
+      {
+        "n": "Imam Muslim",
+        "v": "Shahih (Ijma')",
+        "s": "sahih"
+      },
+      {
+        "n": "Al-Minasa Al-Hadithiyyah",
+        "v": "Shahih",
+        "s": "sahih"
+      },
+      {
+        "n": "Syaikh al-Albani",
+        "v": "Shahih",
+        "s": "sahih"
+      }
+    ],
+    "mukhrij": [
+      {
+        "n_ar": "الإمام مسلم",
+        "n_translit": "al-Imām Muslim",
+        "b_ar": "كتاب المساجد ومواضع الصلاة - باب وقت العشاء وتأخيرها",
+        "b_translit": "Kitab al-Masājid Wamwada' al-Shalat - Bab Waqat al-'asha' WatAkhiraha",
+        "b": "Shalat: Segera melaksanakan shalat jamaah jika imam terlambat, dan tid",
+        "no": "640",
+        "url": "https://shamela.ws/search?q=%D9%88%D8%AD%D8%AF%D8%AB%D9%86%D8%A7%20%D8%A5%D8%B3%D8%AD%D8%A7%D9%82%D8%8C%20%D8%A3%D8%AE%D8%A8%D8%B1%D9%86%D8%A7%20%D8%B2%D9%83%D8%B1%D9%8A%D8%A7%D8%A1"
+      }
+    ],
+    "id": 16057
+  },
+  {
+    "arabic": "وَحَدَّثَنِي زُهَيْرُ بْنُ حَرْبٍ، حَدَّثَنَا أَبُو مُعَاوِيَةَ، عَنِ الأَعْمَشِ، عَنِ الْحَكَمِ، عَنِ الْقَاسِمِ بْنِ مُخَيْمِرَةَ، عَنْ شُرَيْحِ بْنِ هَانِئٍ، قَالَ سَأَلْتُ عَائِشَةَ عَنِ الْمَسْحِ، عَلَى الْخُفَّيْنِ فَقَالَتِ ائْتِ عَلِيًّا فَإِنَّهُ أَعْلَمُ بِذَلِكَ مِنِّي فَأَتَيْتُ عَلِيًّا فَذَكَرَ عَنِ النَّبِيِّ صلى الله عليه وسلم بِمِثْلِهِ ‏.‏",
+    "terjemah": "",
+    "status": "sahih",
+    "rawi_awal": "Seorang Sahabat رضي الله عنه",
+    "sources": [
+      "Muslim No. 641"
+    ],
+    "sanad": [
+      {
+        "name_ar": "الرسول محمد ﷺ",
+        "name_translit": "al-Rasūl Muḥammad ﷺ",
+        "role": "Muballigh Al-Wahyu",
+        "status": "ma'shum"
+      }
+    ],
+    "hukum_detail": "Hadis ini diriwayatkan oleh Imam Muslim dalam kitab Shahihnya dan memiliki derajat kesahihan tertinggi karena disepakati oleh para ulama hadis secara konsensus (ijma') mengenai keotentikan jalur sanad dan kebenaran matannya.",
+    "ulama": [
+      {
+        "n": "Imam Muslim",
+        "v": "Shahih (Ijma')",
+        "s": "sahih"
+      },
+      {
+        "n": "Al-Minasa Al-Hadithiyyah",
+        "v": "Shahih",
+        "s": "sahih"
+      },
+      {
+        "n": "Syaikh al-Albani",
+        "v": "Shahih",
+        "s": "sahih"
+      }
+    ],
+    "mukhrij": [
+      {
+        "n_ar": "الإمام مسلم",
+        "n_translit": "al-Imām Muslim",
+        "b_ar": "كتاب المساجد ومواضع الصلاة - باب وقت العشاء وتأخيرها",
+        "b_translit": "Kitab al-Masājid Wamwada' al-Shalat - Bab Waqat al-'asha' WatAkhiraha",
+        "b": "Shalat: Laki-laki membaca tasbih dan wanita menepuk tangan jika ingin",
+        "no": "641",
+        "url": "https://shamela.ws/search?q=%D9%88%D8%AD%D8%AF%D8%AB%D9%86%D9%8A%20%D8%B2%D9%87%D9%8A%D8%B1%20%D8%AD%D8%B1%D8%A8%D8%8C%20%D8%AD%D8%AF%D8%AB%D9%86%D8%A7"
+      }
+    ],
+    "id": 16058
+  },
+  {
+    "arabic": "حَدَّثَنَا مُحَمَّدُ بْنُ عَبْدِ اللَّهِ بْنِ نُمَيْرٍ، حَدَّثَنَا أَبِي، حَدَّثَنَا سُفْيَانُ، عَنْ عَلْقَمَةَ بْنِ مَرْثَدٍ، ح وَحَدَّثَنِي مُحَمَّدُ بْنُ حَاتِمٍ، - وَاللَّفْظُ لَهُ - حَدَّثَنَا يَحْيَى بْنُ سَعِيدٍ، عَنْ سُفْيَانَ، قَالَ حَدَّثَنِي عَلْقَمَةُ بْنُ مَرْثَدٍ، عَنْ سُلَيْمَانَ بْنِ بُرَيْدَةَ، عَنْ أَبِيهِ، أَنَّ النَّبِيَّ صلى الله عليه وسلم صَلَّى الصَّلَوَاتِ يَوْمَ الْفَتْحِ بِوُضُوءٍ وَاحِدٍ وَمَسَحَ عَلَى خُفَّيْهِ فَقَالَ لَهُ عُمَرُ لَقَدْ صَنَعْتَ الْيَوْمَ شَيْئًا لَمْ تَكُنْ تَصْنَعُهُ ‏.‏ قَالَ ‏ \"‏ عَمْدًا صَنَعْتُهُ يَا عُمَرُ ‏\"‏ ‏.‏",
+    "terjemah": "Telah menceritakan kepada kami [Muhammad bin Abdullah bin Numair] telah menceritakan kepada kami [bapakku] telah menceritakan kepada kami [Sufyan] dari [Alqamah bin Martsad]. (dalam riwayat lain disebutkan) Dan telah menceritakan kepada kami [Muhammad bin Hatim] dan lafazh tersebut miliknya. Telah menceritakan kepada kami [Yahya bin Sa'id] dari [Sufyan] dia berkata, telah menceritakan kepada kami ['Alqamah bin Martsad] dari [Sulaiman bin Buraidah] dari [bapaknya] bahwa Nabi shallallahu 'alaihi wasallam melakukan beberapa shalat pada fathul Makkah dengan satu kali wudlu dan mengusap bagian atas kedua khufnya, maka Umar bertanya kepada beliau, 'Sungguh, pada hari ini engkau telah melakukan sesuatu yang engkau belum pernah melakukannya? ' Beliau llau menjawab: \"Ini sengaja aku lakukan wahai Umar",
+    "status": "sahih",
+    "rawi_awal": "Alqamah bin Martsad رضي الله عنه",
+    "sources": [
+      "Muslim No. 642"
+    ],
+    "sanad": [
+      {
+        "name_ar": "الرسول محمد ﷺ",
+        "name_translit": "al-Rasūl Muḥammad ﷺ",
+        "role": "Muballigh Al-Wahyu",
+        "status": "ma'shum"
+      },
+      {
+        "name_ar": "القاماه بن مارثاد",
+        "name_translit": "Alqamah bin Martsad",
+        "role": "Sahabat",
+        "status": "sahabat"
+      },
+      {
+        "name_ar": "سفيان الثوري",
+        "name_translit": "Sufyan ats-Tsauri",
+        "role": "Tabi' at-Tabi'in",
+        "status": "tsiqah"
+      },
+      {
+        "name_ar": "باباككو",
+        "name_translit": "Bapakku",
+        "role": "Tabi'in",
+        "status": "tsiqah"
+      },
+      {
+        "name_ar": "موهامماد بن ابدوللاه بن نوماير",
+        "name_translit": "Muhammad bin Abdullah bin Numair",
+        "role": "Guru Muslim",
+        "status": "tsiqah"
+      }
+    ],
+    "hukum_detail": "Hadis ini diriwayatkan oleh Imam Muslim dalam kitab Shahihnya dan memiliki derajat kesahihan tertinggi karena disepakati oleh para ulama hadis secara konsensus (ijma') mengenai keotentikan jalur sanad dan kebenaran matannya.",
+    "ulama": [
+      {
+        "n": "Imam Muslim",
+        "v": "Shahih (Ijma')",
+        "s": "sahih"
+      },
+      {
+        "n": "Al-Minasa Al-Hadithiyyah",
+        "v": "Shahih",
+        "s": "sahih"
+      },
+      {
+        "n": "Syaikh al-Albani",
+        "v": "Shahih",
+        "s": "sahih"
+      }
+    ],
+    "mukhrij": [
+      {
+        "n_ar": "الإمام مسلم",
+        "n_translit": "al-Imām Muslim",
+        "b_ar": "كتاب المساجد ومواضع الصلاة - باب وقت العشاء وتأخيرها",
+        "b_translit": "Kitab al-Masājid Wamwada' al-Shalat - Bab Waqat al-'asha' WatAkhiraha",
+        "b": "Shalat: Perintah untuk membaguskan shalat, menyempurnakan dan khusyuk",
+        "no": "642",
+        "url": "https://shamela.ws/search?q=%D8%AD%D8%AF%D8%AB%D9%86%D8%A7%20%D9%85%D8%AD%D9%85%D8%AF%20%D8%B9%D8%A8%D8%AF%20%D8%A7%D9%84%D9%84%D9%87"
+      }
+    ],
+    "id": 16059
+  },
+  {
+    "arabic": "وَحَدَّثَنَا نَصْرُ بْنُ عَلِيٍّ الْجَهْضَمِيُّ، وَحَامِدُ بْنُ عُمَرَ الْبَكْرَاوِيُّ، قَالاَ حَدَّثَنَا بِشْرُ بْنُ الْمُفَضَّلِ، عَنْ خَالِدٍ، عَنْ عَبْدِ اللَّهِ بْنِ شَقِيقٍ، عَنْ أَبِي هُرَيْرَةَ، أَنَّ النَّبِيَّ صلى الله عليه وسلم قَالَ ‏ \"‏ إِذَا اسْتَيْقَظَ أَحَدُكُمْ مِنْ نَوْمِهِ فَلاَ يَغْمِسْ يَدَهُ فِي الإِنَاءِ حَتَّى يَغْسِلَهَا ثَلاَثًا فَإِنَّهُ لاَ يَدْرِي أَيْنَ بَاتَتْ يَدُهُ ‏\"‏ ‏.‏",
+    "terjemah": "Dan telah menceritakan kepada kami [Nashr bin Ali al-Jahdlami] dan [Hamid bin Umar al-Bakrawi] keduanya berkata, telah menceritakan kepada kami [Bisyr bin al-Mufadldlal] dari [Khalid] dari [Abdullah bin Syaqiq] dari [Abu Hurairah] bahwa Nabi shallallahu 'alaihi wasallam bersabda: \"Apabila salah seorang di antara kalian bangun dari tidurnya maka janganlah dia mencelupkan tangannya ke dalam bejana hingga dia membasuhnya tiga kali, karena dia tidak mengetahui di mana tangan itu menginap.\" Telah menceritakan kepada kami [Abu Kuraib] dan [Abu Sa'id al-Asyajj] keduanya berkata, telah menceritakan kepada kami [Waki']. (dalam riwayat lain disebutkan) Dan telah menceritakan kepada kami [Abu Kuraib] telah menceritakan kepada kami [Abu Mu'awiyah] keduanya dari [al-A'masy] dari [Abu Razin], dan [Abu Shalih] dari [Abu Hurairah], dalam hadits Abu Mu'awiyah dia berkata; Rasulullah shallallahu 'alaihi wasallam bersabda, sedangkan dalam hadits Waki', dia berkata; dia telah memarfu'kannya, seperti hadits tersebut.\" Dan telah menceritakan kepada kami [Abu Bakar bin Abu Syaibah] dan [Amru an-Naqid] serta [Zuhair bin Harb] mereka berkata, telah menceritakan kepada kami [Sufyan bin Uyainah] dari [az-Zuhri] dari [Abu Salamah]. (dalam riwayat lain disebutkan) Dan telah menceritakannya kepadaku [Muhammad bin Rafi'] telah menceritakan kepada kami [Abdurrazzaq] telah mengabarkan kepada kami [Ma'mar] dari [az-Zuhri] dari [Ibnu al-Musayyab] keduanya dari [Abu Hurairah] dari Nabi shallallahu 'alaihi wasallam, dengan hadits semisal itu",
+    "status": "sahih",
+    "rawi_awal": "Waki' رضي الله عنه",
+    "sources": [
+      "Muslim No. 643"
+    ],
+    "sanad": [
+      {
+        "name_ar": "الرسول محمد ﷺ",
+        "name_translit": "al-Rasūl Muḥammad ﷺ",
+        "role": "Muballigh Al-Wahyu",
+        "status": "ma'shum"
+      },
+      {
+        "name_ar": "وكيع بن الجراح",
+        "name_translit": "Waki' bin al-Jarrah",
+        "role": "Tabi' at-Tabi'in",
+        "status": "tsiqah"
+      },
+      {
+        "name_ar": "أبو سا'يد الاشاجج",
+        "name_translit": "Abu Sa'id Al-Asyajj",
+        "role": "Tabi'in Senior",
+        "status": "tsiqah"
+      },
+      {
+        "name_ar": "أبو كورايب",
+        "name_translit": "Abu Kuraib",
+        "role": "Tabi'in",
+        "status": "tsiqah"
+      },
+      {
+        "name_ar": "أبو هريرة رضي الله عنه",
+        "name_translit": "Abu Hurayrah",
+        "role": "Sahabat",
+        "status": "sahabat"
+      },
+      {
+        "name_ar": "ابدوللاه بن شاقيق",
+        "name_translit": "Abdullah bin Syaqiq",
+        "role": "Tabi'ut Tabi'in",
+        "status": "tsiqah"
+      },
+      {
+        "name_ar": "خاليد",
+        "name_translit": "Khalid",
+        "role": "Tabi'ut Tabi'in",
+        "status": "tsiqah"
+      },
+      {
+        "name_ar": "بيشر بن الموفادلدلال",
+        "name_translit": "Bisyr bin Al-Mufadldlal",
+        "role": "Tabi'ut Tabi'in",
+        "status": "tsiqah"
+      },
+      {
+        "name_ar": "هاميد بن ومار الباكراوي",
+        "name_translit": "Hamid bin Umar Al-Bakrawi",
+        "role": "Tabi'ut Tabi'in",
+        "status": "tsiqah"
+      },
+      {
+        "name_ar": "ناصر بن الي الجاهدلامي",
+        "name_translit": "Nashr bin Ali Al-Jahdlami",
+        "role": "Guru Muslim",
+        "status": "tsiqah"
+      }
+    ],
+    "hukum_detail": "Hadis ini diriwayatkan oleh Imam Muslim dalam kitab Shahihnya dan memiliki derajat kesahihan tertinggi karena disepakati oleh para ulama hadis secara konsensus (ijma') mengenai keotentikan jalur sanad dan kebenaran matannya.",
+    "ulama": [
+      {
+        "n": "Imam Muslim",
+        "v": "Shahih (Ijma')",
+        "s": "sahih"
+      },
+      {
+        "n": "Al-Minasa Al-Hadithiyyah",
+        "v": "Shahih",
+        "s": "sahih"
+      },
+      {
+        "n": "Syaikh al-Albani",
+        "v": "Shahih",
+        "s": "sahih"
+      }
+    ],
+    "mukhrij": [
+      {
+        "n_ar": "الإمام مسلم",
+        "n_translit": "al-Imām Muslim",
+        "b_ar": "كتاب المساجد ومواضع الصلاة - باب وقت العشاء وتأخيرها",
+        "b_translit": "Kitab al-Masājid Wamwada' al-Shalat - Bab Waqat al-'asha' WatAkhiraha",
+        "b": "Shalat: Perintah untuk membaguskan shalat, menyempurnakan dan khusyuk",
+        "no": "643",
+        "url": "https://shamela.ws/search?q=%D9%88%D8%AD%D8%AF%D8%AB%D9%86%D8%A7%20%D9%86%D8%B5%D8%B1%20%D8%B9%D9%84%D9%8A%20%D8%A7%D9%84%D8%AC%D9%87%D8%B6%D9%85%D9%8A%D8%8C"
+      }
+    ],
+    "id": 16060
+  },
+  {
+    "arabic": "حَدَّثَنَا أَبُو كُرَيْبٍ، وَأَبُو سَعِيدٍ الأَشَجُّ قَالاَ حَدَّثَنَا وَكِيعٌ، ح وَحَدَّثَنَا أَبُو كُرَيْبٍ، حَدَّثَنَا أَبُو مُعَاوِيَةَ، كِلاَهُمَا عَنِ الأَعْمَشِ، عَنْ أَبِي رَزِينٍ، وَأَبِي، صَالِحٍ عَنْ أَبِي هُرَيْرَةَ، فِي حَدِيثِ أَبِي مُعَاوِيَةَ قَالَ قَالَ رَسُولُ اللَّهِ صلى الله عليه وسلم ‏.‏ وَفِي حَدِيثِ وَكِيعٍ قَالَ يَرْفَعُهُ بِمِثْلِهِ ‏.‏",
+    "terjemah": "",
+    "status": "sahih",
+    "rawi_awal": "Seorang Sahabat رضي الله عنه",
+    "sources": [
+      "Muslim No. 644"
+    ],
+    "sanad": [
+      {
+        "name_ar": "الرسول محمد ﷺ",
+        "name_translit": "al-Rasūl Muḥammad ﷺ",
+        "role": "Muballigh Al-Wahyu",
+        "status": "ma'shum"
+      }
+    ],
+    "hukum_detail": "Hadis ini diriwayatkan oleh Imam Muslim dalam kitab Shahihnya dan memiliki derajat kesahihan tertinggi karena disepakati oleh para ulama hadis secara konsensus (ijma') mengenai keotentikan jalur sanad dan kebenaran matannya.",
+    "ulama": [
+      {
+        "n": "Imam Muslim",
+        "v": "Shahih (Ijma')",
+        "s": "sahih"
+      },
+      {
+        "n": "Al-Minasa Al-Hadithiyyah",
+        "v": "Shahih",
+        "s": "sahih"
+      },
+      {
+        "n": "Syaikh al-Albani",
+        "v": "Shahih",
+        "s": "sahih"
+      }
+    ],
+    "mukhrij": [
+      {
+        "n_ar": "الإمام مسلم",
+        "n_translit": "al-Imām Muslim",
+        "b_ar": "كتاب المساجد ومواضع الصلاة - باب وقت العشاء وتأخيرها",
+        "b_translit": "Kitab al-Masājid Wamwada' al-Shalat - Bab Waqat al-'asha' WatAkhiraha",
+        "b": "Shalat: Perintah untuk membaguskan shalat, menyempurnakan dan khusyuk",
+        "no": "644",
+        "url": "https://shamela.ws/search?q=%D8%AD%D8%AF%D8%AB%D9%86%D8%A7%20%D8%A3%D8%A8%D9%88%20%D9%83%D8%B1%D9%8A%D8%A8%D8%8C%20%D9%88%D8%A3%D8%A8%D9%88"
+      }
+    ],
+    "id": 16061
+  },
+  {
+    "arabic": "وَحَدَّثَنَا أَبُو بَكْرِ بْنُ أَبِي شَيْبَةَ، وَعَمْرٌو النَّاقِدُ، وَزُهَيْرُ بْنُ حَرْبٍ، قَالُوا حَدَّثَنَا سُفْيَانُ بْنُ عُيَيْنَةَ، عَنِ الزُّهْرِيِّ، عَنْ أَبِي سَلَمَةَ، ح وَحَدَّثَنِيهِ مُحَمَّدُ بْنُ رَافِعٍ، حَدَّثَنَا عَبْدُ الرَّزَّاقِ، أَخْبَرَنَا مَعْمَرٌ، عَنِ الزُّهْرِيِّ، عَنِ ابْنِ الْمُسَيَّبِ، كِلاَهُمَا عَنْ أَبِي هُرَيْرَةَ، عَنِ النَّبِيِّ صلى الله عليه وسلم بِمِثْلِهِ ‏.‏",
+    "terjemah": "",
+    "status": "sahih",
+    "rawi_awal": "Seorang Sahabat رضي الله عنه",
+    "sources": [
+      "Muslim No. 645"
+    ],
+    "sanad": [
+      {
+        "name_ar": "الرسول محمد ﷺ",
+        "name_translit": "al-Rasūl Muḥammad ﷺ",
+        "role": "Muballigh Al-Wahyu",
+        "status": "ma'shum"
+      }
+    ],
+    "hukum_detail": "Hadis ini diriwayatkan oleh Imam Muslim dalam kitab Shahihnya dan memiliki derajat kesahihan tertinggi karena disepakati oleh para ulama hadis secara konsensus (ijma') mengenai keotentikan jalur sanad dan kebenaran matannya.",
+    "ulama": [
+      {
+        "n": "Imam Muslim",
+        "v": "Shahih (Ijma')",
+        "s": "sahih"
+      },
+      {
+        "n": "Al-Minasa Al-Hadithiyyah",
+        "v": "Shahih",
+        "s": "sahih"
+      },
+      {
+        "n": "Syaikh al-Albani",
+        "v": "Shahih",
+        "s": "sahih"
+      }
+    ],
+    "mukhrij": [
+      {
+        "n_ar": "الإمام مسلم",
+        "n_translit": "al-Imām Muslim",
+        "b_ar": "كتاب المساجد ومواضع الصلاة - باب استحباب التبكير بالصبح في أول وقتها، وهو التغليس، وبيان قدر القراءة فيها",
+        "b_translit": "Kitab al-Masājid Wamwada' al-Shalat - Bab Istiḥbāb at-Tabakir Balasabah Fi Aul Waqataha، Wahu at-Taghalisa، bi-Yan Qadar al-Qirā’ah Fiha",
+        "b": "Shalat: Perintah untuk membaguskan shalat, menyempurnakan dan khusyuk",
+        "no": "645",
+        "url": "https://shamela.ws/search?q=%D9%88%D8%AD%D8%AF%D8%AB%D9%86%D8%A7%20%D8%A3%D8%A8%D9%88%20%D8%A8%D9%83%D8%B1%20%D8%A3%D8%A8%D9%8A"
+      }
+    ],
+    "id": 16062
+  },
+  {
+    "arabic": "وَحَدَّثَنِي سَلَمَةُ بْنُ شَبِيبٍ، قَالَ حَدَّثَنَا الْحَسَنُ بْنُ أَعْيَنَ، حَدَّثَنَا مَعْقِلٌ، عَنْ أَبِي الزُّبَيْرِ، عَنْ جَابِرٍ، عَنْ أَبِي هُرَيْرَةَ، أَنَّهُ أَخْبَرَهُ أَنَّ النَّبِيَّ صلى الله عليه وسلم قَالَ ‏ \"‏ إِذَا اسْتَيْقَظَ أَحَدُكُمْ فَلْيُفْرِغْ عَلَى يَدِهِ ثَلاَثَ مَرَّاتٍ قَبْلَ أَنْ يُدْخِلَ يَدَهُ فِي إِنَائِهِ فَإِنَّهُ لاَ يَدْرِي فِيمَ بَاتَتْ يَدُهُ ‏\"‏ ‏.‏",
+    "terjemah": "",
+    "status": "sahih",
+    "rawi_awal": "Seorang Sahabat رضي الله عنه",
+    "sources": [
+      "Muslim No. 646"
+    ],
+    "sanad": [
+      {
+        "name_ar": "الرسول محمد ﷺ",
+        "name_translit": "al-Rasūl Muḥammad ﷺ",
+        "role": "Muballigh Al-Wahyu",
+        "status": "ma'shum"
+      }
+    ],
+    "hukum_detail": "Hadis ini diriwayatkan oleh Imam Muslim dalam kitab Shahihnya dan memiliki derajat kesahihan tertinggi karena disepakati oleh para ulama hadis secara konsensus (ijma') mengenai keotentikan jalur sanad dan kebenaran matannya.",
+    "ulama": [
+      {
+        "n": "Imam Muslim",
+        "v": "Shahih (Ijma')",
+        "s": "sahih"
+      },
+      {
+        "n": "Al-Minasa Al-Hadithiyyah",
+        "v": "Shahih",
+        "s": "sahih"
+      },
+      {
+        "n": "Syaikh al-Albani",
+        "v": "Shahih",
+        "s": "sahih"
+      }
+    ],
+    "mukhrij": [
+      {
+        "n_ar": "الإمام مسلم",
+        "n_translit": "al-Imām Muslim",
+        "b_ar": "كتاب المساجد ومواضع الصلاة - باب استحباب التبكير بالصبح في أول وقتها، وهو التغليس، وبيان قدر القراءة فيها",
+        "b_translit": "Kitab al-Masājid Wamwada' al-Shalat - Bab Istiḥbāb at-Tabakir Balasabah Fi Aul Waqataha، Wahu at-Taghalisa، bi-Yan Qadar al-Qirā’ah Fiha",
+        "b": "Shalat: Haramnya mendahului Imam saat rukuk, sujud dan selainnya",
+        "no": "646",
+        "url": "https://shamela.ws/search?q=%D9%88%D8%AD%D8%AF%D8%AB%D9%86%D9%8A%20%D8%B3%D9%84%D9%85%D8%A9%20%D8%B4%D8%A8%D9%8A%D8%A8%D8%8C%20%D9%82%D8%A7%D9%84"
+      }
+    ],
+    "id": 16063
+  },
+  {
+    "arabic": "وَحَدَّثَنَا قُتَيْبَةُ بْنُ سَعِيدٍ، حَدَّثَنَا الْمُغِيرَةُ، - يَعْنِي الْحِزَامِيَّ - عَنْ أَبِي الزِّنَادِ، عَنِ الأَعْرَجِ، عَنْ أَبِي هُرَيْرَةَ، ح وَحَدَّثَنَا نَصْرُ بْنُ عَلِيٍّ، حَدَّثَنَا عَبْدُ الأَعْلَى، عَنْ هِشَامٍ، عَنْ مُحَمَّدٍ، عَنْ أَبِي هُرَيْرَةَ، ح وَحَدَّثَنِي أَبُو كُرَيْبٍ، حَدَّثَنَا خَالِدٌ، - يَعْنِي ابْنَ مَخْلَدٍ - عَنْ مُحَمَّدِ بْنِ جَعْفَرٍ، عَنِ الْعَلاَءِ، عَنْ أَبِيهِ، عَنْ أَبِي هُرَيْرَةَ، ح وَحَدَّثَنَا مُحَمَّدُ بْنُ رَافِعٍ، حَدَّثَنَا عَبْدُ الرَّزَّاقِ، حَدَّثَنَا مَعْمَرٌ، عَنْ هَمَّامِ بْنِ مُنَبِّهٍ، عَنْ أَبِي هُرَيْرَةَ، ح وَحَدَّثَنِي مُحَمَّدُ بْنُ حَاتِمٍ، حَدَّثَنَا مُحَمَّدُ بْنُ بَكْرٍ، ح وَحَدَّثَنَا الْحُلْوَانِيُّ، وَابْنُ، رَافِعٍ قَالاَ حَدَّثَنَا عَبْدُ الرَّزَّاقِ، قَالاَ جَمِيعًا أَخْبَرَنَا ابْنُ جُرَيْجٍ، أَخْبَرَنِي زِيَادٌ، أَنَّ ثَابِتًا، مَوْلَى عَبْدِ الرَّحْمَنِ بْنِ زَيْدٍ أَخْبَرَهُ أَنَّهُ، سَمِعَ أَبَا هُرَيْرَةَ، فِي رِوَايَتِهِمْ جَمِيعًا عَنِ النَّبِيِّ صلى الله عليه وسلم بِهَذَا الْحَدِيثِ كُلُّهُمْ يَقُولُ حَتَّى يَغْسِلَهَا ‏.‏ وَلَمْ يَقُلْ وَاحِدٌ مِنْهُمْ ثَلاَثًا ‏.‏ إِلاَّ مَا قَدَّمْنَا مِنْ رِوَايَةِ جَابِرٍ وَابْنِ الْمُسَيَّبِ وَأَبِي سَلَمَةَ وَعَبْدِ اللَّهِ بْنِ شَقِيقٍ وَأَبِي صَالِحٍ وَأَبِي رَزِينٍ فَإِنَّ فِي حَدِيثِهِمْ ذِكْرَ الثَّلاَثِ ‏.‏",
+    "terjemah": "Dan telah menceritakan kepadaku [Salamah bin Syabib] dia berkata, telah menceritakan kepada kami [al-Hasan bin A'yan] telah menceritakan kepada kami [Ma'qil] dari [Abu az-Zubair] dari [Jabir] dari [Abu Hurairah] bahwa dia mengabarkan kepadanya, bahwa Nabi shallallahu 'alaihi wasallam bersabda: \"Jika salah seorang di antara kalian bangun maka hendaklah dia menuangkan (air) ke atas tangannya tiga kali sebelum dia memasukkan tangannya ke dalam bejananya, karena dia tidak mengetahui di mana tangan itu menginap.\" Dan telah menceritakan kepada kami [Qutaibah bin Sa'id] telah menceritakan kepada kami [al-Mughirah] -yaitu al-Hizami- dari [Abu az-Zinad] dari [al-A'raj] dari [Abu Hurairah]. (dalam riwayat lain disebutkan) Dan telah menceritakan kepada kami [Nashr bin Ali] telah menceritakan kepada kami [Abdul A'la] dari [Hisyam] dari [Muhammad] dari [Abu Hurairah]. (dalam riwayat lain disebutkan) Dan telah menceritakan kepada kami [Abu Kuraib] telah menceritakan kepada kami [Khalid] -yaitu Ibnu Makhlad- dari [Muhammad bin Ja'far] dari [al-Ala'] dari [bapaknya] dari [Abu Hurairah]. (dalam riwayat lain disebutkan) Dan telah menceritakan kepada kami [Muhammad bin Rafi'] telah menceritakan kepada kami [Abdurrazzaq] telah menceritakan kepada kami [Ma'mar] dari [Hammam bin Munabbih] dari [Abu Hurairah]. (dalam riwayat lain disebutkan) Dan telah menceritakan kepada kami [Muhammad bin Hatim] telah menceritakan kepada kami [Muhammad bin Bakar]. (dalam riwayat lain disebutkan) Dan telah menceritakan kepada kami [al-Hulwani] dan [Ibnu Rafi'] keduanya berkata, telah menceritakan kepada kami [Abdurrazzaq] keduanya berkata, telah mengabarkan kepada kami [Ibnu Juraij] telah mengabarkan kepadaku [Ziyad] bahwa [Tsabit] mantan budak Abdurrahman bin Zaid, telah mengabarkan kepadanya, bahwa dia mendengar [Abu Hurairah] dalam riwayat mereka semua dari Nabi shallallahu 'alaihi wasallam, \"Berkenaan dengan hadits ini, semuanya berkata, 'Hingga dia mencucinya', dan tidak ada seorang pun dari mereka yang mengatakan 'tiga kali', kecuali yang telah disebutkan dari riwayat Jabir, Ibnu al-Musayyab, Abu Salamah, Abdullah bin Syaqiq, Abu Shalih, dan Abu Razin, karena dalam hadits mereka terdapat penyebutan kalimat 'tiga kali",
+    "status": "sahih",
+    "rawi_awal": "Al-A'raj رضي الله عنه",
+    "sources": [
+      "Muslim No. 647"
+    ],
+    "sanad": [
+      {
+        "name_ar": "الرسول محمد ﷺ",
+        "name_translit": "al-Rasūl Muḥammad ﷺ",
+        "role": "Muballigh Al-Wahyu",
+        "status": "ma'shum"
+      },
+      {
+        "name_ar": "الا'راج",
+        "name_translit": "Al-A'raj",
+        "role": "Sahabat",
+        "status": "sahabat"
+      },
+      {
+        "name_ar": "أبو از-زيناد",
+        "name_translit": "Abu Az-Zinad",
+        "role": "Tabi'in Senior",
+        "status": "tsiqah"
+      },
+      {
+        "name_ar": "الموغيراه",
+        "name_translit": "Al-Mughirah",
+        "role": "Tabi'in",
+        "status": "tsiqah"
+      },
+      {
+        "name_ar": "قتيبة بن سعيد",
+        "name_translit": "Qutaibah bin Sa'id",
+        "role": "Tabi' at-Tabi'in",
+        "status": "tsiqah"
+      },
+      {
+        "name_ar": "أبو هريرة رضي الله عنه",
+        "name_translit": "Abu Hurayrah",
+        "role": "Sahabat",
+        "status": "sahabat"
+      },
+      {
+        "name_ar": "جابير",
+        "name_translit": "Jabir",
+        "role": "Tabi'ut Tabi'in",
+        "status": "tsiqah"
+      },
+      {
+        "name_ar": "أبو از-زوباير",
+        "name_translit": "Abu Az-Zubair",
+        "role": "Tabi'ut Tabi'in",
+        "status": "tsiqah"
+      },
+      {
+        "name_ar": "ما'قيل",
+        "name_translit": "Ma'qil",
+        "role": "Tabi'ut Tabi'in",
+        "status": "tsiqah"
+      },
+      {
+        "name_ar": "الهاسان بن ا'يان",
+        "name_translit": "Al-Hasan bin A'yan",
+        "role": "Tabi'ut Tabi'in",
+        "status": "tsiqah"
+      },
+      {
+        "name_ar": "سالاماه بن شابيب",
+        "name_translit": "Salamah bin Syabib",
+        "role": "Guru Muslim",
+        "status": "tsiqah"
+      }
+    ],
+    "hukum_detail": "Hadis ini diriwayatkan oleh Imam Muslim dalam kitab Shahihnya dan memiliki derajat kesahihan tertinggi karena disepakati oleh para ulama hadis secara konsensus (ijma') mengenai keotentikan jalur sanad dan kebenaran matannya.",
+    "ulama": [
+      {
+        "n": "Imam Muslim",
+        "v": "Shahih (Ijma')",
+        "s": "sahih"
+      },
+      {
+        "n": "Al-Minasa Al-Hadithiyyah",
+        "v": "Shahih",
+        "s": "sahih"
+      },
+      {
+        "n": "Syaikh al-Albani",
+        "v": "Shahih",
+        "s": "sahih"
+      }
+    ],
+    "mukhrij": [
+      {
+        "n_ar": "الإمام مسلم",
+        "n_translit": "al-Imām Muslim",
+        "b_ar": "كتاب المساجد ومواضع الصلاة - باب استحباب التبكير بالصبح في أول وقتها، وهو التغليس، وبيان قدر القراءة فيها",
+        "b_translit": "Kitab al-Masājid Wamwada' al-Shalat - Bab Istiḥbāb at-Tabakir Balasabah Fi Aul Waqataha، Wahu at-Taghalisa، bi-Yan Qadar al-Qirā’ah Fiha",
+        "b": "Shalat: Haramnya mendahului Imam saat rukuk, sujud dan selainnya",
+        "no": "647",
+        "url": "https://shamela.ws/search?q=%D9%88%D8%AD%D8%AF%D8%AB%D9%86%D8%A7%20%D9%82%D8%AA%D9%8A%D8%A8%D8%A9%20%D8%B3%D8%B9%D9%8A%D8%AF%D8%8C%20%D8%AD%D8%AF%D8%AB%D9%86%D8%A7"
+      }
+    ],
+    "id": 16064
+  },
+  {
+    "arabic": "وَحَدَّثَنِي عَلِيُّ بْنُ حُجْرٍ السَّعْدِيُّ، حَدَّثَنَا عَلِيُّ بْنُ مُسْهِرٍ، أَخْبَرَنَا الأَعْمَشُ، عَنْ أَبِي رَزِينٍ، وَأَبِي، صَالِحٍ عَنْ أَبِي هُرَيْرَةَ، قَالَ قَالَ رَسُولُ اللَّهِ صلى الله عليه وسلم ‏ \"‏ إِذَا وَلَغَ الْكَلْبُ فِي إِنَاءِ أَحَدِكُمْ فَلْيُرِقْهُ ثُمَّ لْيَغْسِلْهُ سَبْعَ مِرَارٍ ‏\"‏ ‏.‏",
+    "terjemah": "Dan telah menceritakan kepada kami [Ali bin Hujr as-Sa'di] telah menceritakan kepada kami [Ali bin Mushir] telah mengabarkan kepada kami [al-A'masy] dari [Abu Razin], dan [Abu Shalih] dari [Abu Hurairah] dia berkata, \"Rasulullah shallallahu 'alaihi wasallam bersabda: \"Apabila seekor anjing menjilat bejana salah seorang dari kalian, maka hendaklah dia membalik dan mencucinya tujuh kali.\" Dan telah menceritakan kepada kami [Muhammad bin ash-Shabbah] telah menceritakan kepada kami [Ismail bin Zakariya'] dari [al-A'masy] dengan sanad ini yang semisalnya, dan dia tidak menyebutkan, 'Maka hendaklah dia membaliknya",
+    "status": "sahih",
+    "rawi_awal": "Ismail bin Zakariya' رضي الله عنه",
+    "sources": [
+      "Muslim No. 648"
+    ],
+    "sanad": [
+      {
+        "name_ar": "الرسول محمد ﷺ",
+        "name_translit": "al-Rasūl Muḥammad ﷺ",
+        "role": "Muballigh Al-Wahyu",
+        "status": "ma'shum"
+      },
+      {
+        "name_ar": "يسمايل بن زاكاريا'",
+        "name_translit": "Ismail bin Zakariya'",
+        "role": "Sahabat",
+        "status": "sahabat"
+      },
+      {
+        "name_ar": "موهامماد بن اص-صابباه",
+        "name_translit": "Muhammad bin Ash-Shabbah",
+        "role": "Tabi'in Senior",
+        "status": "tsiqah"
+      },
+      {
+        "name_ar": "أبو هريرة رضي الله عنه",
+        "name_translit": "Abu Hurayrah",
+        "role": "Sahabat",
+        "status": "sahabat"
+      },
+      {
+        "name_ar": "أبو صالح ذكوان السمان",
+        "name_translit": "Abu Shalih Dhakwan al-Samman",
+        "role": "Tabi'in",
+        "status": "tsiqah"
+      },
+      {
+        "name_ar": "أبو رازين",
+        "name_translit": "Abu Razin",
+        "role": "Tabi'ut Tabi'in",
+        "status": "tsiqah"
+      },
+      {
+        "name_ar": "الا'ماش",
+        "name_translit": "Al-A'masy",
+        "role": "Tabi'ut Tabi'in",
+        "status": "tsiqah"
+      },
+      {
+        "name_ar": "الي بن موصير",
+        "name_translit": "Ali bin Mushir",
+        "role": "Tabi'ut Tabi'in",
+        "status": "tsiqah"
+      },
+      {
+        "name_ar": "الي بن هوجر اس-سا'دي",
+        "name_translit": "Ali bin Hujr As-Sa'di",
+        "role": "Guru Muslim",
+        "status": "tsiqah"
+      }
+    ],
+    "hukum_detail": "Hadis ini diriwayatkan oleh Imam Muslim dalam kitab Shahihnya dan memiliki derajat kesahihan tertinggi karena disepakati oleh para ulama hadis secara konsensus (ijma') mengenai keotentikan jalur sanad dan kebenaran matannya.",
+    "ulama": [
+      {
+        "n": "Imam Muslim",
+        "v": "Shahih (Ijma')",
+        "s": "sahih"
+      },
+      {
+        "n": "Al-Minasa Al-Hadithiyyah",
+        "v": "Shahih",
+        "s": "sahih"
+      },
+      {
+        "n": "Syaikh al-Albani",
+        "v": "Shahih",
+        "s": "sahih"
+      }
+    ],
+    "mukhrij": [
+      {
+        "n_ar": "الإمام مسلم",
+        "n_translit": "al-Imām Muslim",
+        "b_ar": "كتاب المساجد ومواضع الصلاة - باب كراهية تأخير الصلاة عن وقتها المختار، وما يفعله المأموم إذا أخرها الإمام",
+        "b_translit": "Kitab al-Masājid Wamwada' al-Shalat - Bab Karāhiyah TAkhir al-Shalat 'an Waqataha al-Makhatara، Wama Yafa'alah al-MAmum Idhā Akharaha al-Imām",
+        "b": "Shalat: Haramnya mendahului Imam saat rukuk, sujud dan selainnya",
+        "no": "648",
+        "url": "https://shamela.ws/search?q=%D9%88%D8%AD%D8%AF%D8%AB%D9%86%D9%8A%20%D8%B9%D9%84%D9%8A%20%D8%AD%D8%AC%D8%B1%20%D8%A7%D9%84%D8%B3%D8%B9%D8%AF%D9%8A%D8%8C"
+      }
+    ],
+    "id": 16065
+  },
+  {
+    "arabic": "وَحَدَّثَنِي مُحَمَّدُ بْنُ الصَّبَّاحِ، حَدَّثَنَا إِسْمَاعِيلُ بْنُ زَكَرِيَّاءَ، عَنِ الأَعْمَشِ، بِهَذَا الإِسْنَادِ مِثْلَهُ وَلَمْ يَقُلْ فَلْيُرِقْهُ ‏.‏",
+    "terjemah": "",
+    "status": "sahih",
+    "rawi_awal": "Seorang Sahabat رضي الله عنه",
+    "sources": [
+      "Muslim No. 649"
+    ],
+    "sanad": [
+      {
+        "name_ar": "الرسول محمد ﷺ",
+        "name_translit": "al-Rasūl Muḥammad ﷺ",
+        "role": "Muballigh Al-Wahyu",
+        "status": "ma'shum"
+      }
+    ],
+    "hukum_detail": "Hadis ini diriwayatkan oleh Imam Muslim dalam kitab Shahihnya dan memiliki derajat kesahihan tertinggi karena disepakati oleh para ulama hadis secara konsensus (ijma') mengenai keotentikan jalur sanad dan kebenaran matannya.",
+    "ulama": [
+      {
+        "n": "Imam Muslim",
+        "v": "Shahih (Ijma')",
+        "s": "sahih"
+      },
+      {
+        "n": "Al-Minasa Al-Hadithiyyah",
+        "v": "Shahih",
+        "s": "sahih"
+      },
+      {
+        "n": "Syaikh al-Albani",
+        "v": "Shahih",
+        "s": "sahih"
+      }
+    ],
+    "mukhrij": [
+      {
+        "n_ar": "الإمام مسلم",
+        "n_translit": "al-Imām Muslim",
+        "b_ar": "كتاب المساجد ومواضع الصلاة - باب فضل صلاة الجماعة، وبيان التشديد في التخلف عنها",
+        "b_translit": "Kitab al-Masājid Wamwada' al-Shalat - Bab Fadhl Salah al-Jama'aha، bi-Yan at-Tashadid Fi at-Takhalaf 'anaha",
+        "b": "Shalat: Larangan mengangkat pandangan ke langit dalam shalat",
+        "no": "649",
+        "url": "https://shamela.ws/search?q=%D9%88%D8%AD%D8%AF%D8%AB%D9%86%D9%8A%20%D9%85%D8%AD%D9%85%D8%AF%20%D8%A7%D9%84%D8%B5%D8%A8%D8%A7%D8%AD%D8%8C%20%D8%AD%D8%AF%D8%AB%D9%86%D8%A7"
+      }
+    ],
+    "id": 16066
+  },
+  {
+    "arabic": "حَدَّثَنَا يَحْيَى بْنُ يَحْيَى، قَالَ قَرَأْتُ عَلَى مَالِكٍ عَنْ أَبِي الزِّنَادِ، عَنِ الأَعْرَجِ، عَنْ أَبِي هُرَيْرَةَ، أَنَّ رَسُولَ اللَّهِ صلى الله عليه وسلم قَالَ ‏ \"‏ إِذَا شَرِبَ الْكَلْبُ فِي إِنَاءِ أَحَدِكُمْ فَلْيَغْسِلْهُ سَبْعَ مَرَّاتٍ ‏\"‏ ‏.‏",
+    "terjemah": "Telah menceritakan kepada kami [Yahya bin Yahya] dia berkata, saya membacakannya di hadapan [Malik]; dari [Abu az-Zinad] dari [al-A'raj] dari [Abu Hurairah] bahwa Rasulullah shallallahu 'alaihi wasallam, \"Apabila seekor anjing minum pada bejana salah seorang dari kalian, maka hendaklah dia mencucinya tujuh kali",
+    "status": "sahih",
+    "rawi_awal": "Abu Hurairah رضي الله عنه",
+    "sources": [
+      "Muslim No. 650"
+    ],
+    "sanad": [
+      {
+        "name_ar": "الرسول محمد ﷺ",
+        "name_translit": "al-Rasūl Muḥammad ﷺ",
+        "role": "Muballigh Al-Wahyu",
+        "status": "ma'shum"
+      },
+      {
+        "name_ar": "أبو هريرة رضي الله عنه",
+        "name_translit": "Abu Hurayrah",
+        "role": "Sahabat",
+        "status": "sahabat"
+      },
+      {
+        "name_ar": "الا'راج",
+        "name_translit": "Al-A'raj",
+        "role": "Tabi'in Senior",
+        "status": "tsiqah"
+      },
+      {
+        "name_ar": "أبو از-زيناد",
+        "name_translit": "Abu Az-Zinad",
+        "role": "Tabi'in",
+        "status": "tsiqah"
+      },
+      {
+        "name_ar": "مالك بن أنس",
+        "name_translit": "Malik bin Anas",
+        "role": "Tabi' at-Tabi'in",
+        "status": "tsiqah"
+      },
+      {
+        "name_ar": "ياهيا بن ياهيا",
+        "name_translit": "Yahya bin Yahya",
+        "role": "Guru Muslim",
+        "status": "tsiqah"
+      }
+    ],
+    "hukum_detail": "Hadis ini diriwayatkan oleh Imam Muslim dalam kitab Shahihnya dan memiliki derajat kesahihan tertinggi karena disepakati oleh para ulama hadis secara konsensus (ijma') mengenai keotentikan jalur sanad dan kebenaran matannya.",
+    "ulama": [
+      {
+        "n": "Imam Muslim",
+        "v": "Shahih (Ijma')",
+        "s": "sahih"
+      },
+      {
+        "n": "Al-Minasa Al-Hadithiyyah",
+        "v": "Shahih",
+        "s": "sahih"
+      },
+      {
+        "n": "Syaikh al-Albani",
+        "v": "Shahih",
+        "s": "sahih"
+      }
+    ],
+    "mukhrij": [
+      {
+        "n_ar": "الإمام مسلم",
+        "n_translit": "al-Imām Muslim",
+        "b_ar": "كتاب المساجد ومواضع الصلاة - باب فضل صلاة الجماعة، وبيان التشديد في التخلف عنها",
+        "b_translit": "Kitab al-Masājid Wamwada' al-Shalat - Bab Fadhl Salah al-Jama'aha، bi-Yan at-Tashadid Fi at-Takhalaf 'anaha",
+        "b": "Shalat: Larangan mengangkat pandangan ke langit dalam shalat",
+        "no": "650",
+        "url": "https://shamela.ws/search?q=%D8%AD%D8%AF%D8%AB%D9%86%D8%A7%20%D9%8A%D8%AD%D9%8A%D9%89%20%D9%8A%D8%AD%D9%8A%D9%89%D8%8C%20%D9%82%D8%A7%D9%84"
+      }
+    ],
+    "id": 16067
+  },
+  {
+    "arabic": "وَحَدَّثَنَا زُهَيْرُ بْنُ حَرْبٍ، حَدَّثَنَا إِسْمَاعِيلُ بْنُ إِبْرَاهِيمَ، عَنْ هِشَامِ بْنِ حَسَّانٍ، عَنْ مُحَمَّدِ بْنِ سِيرِينَ، عَنْ أَبِي هُرَيْرَةَ، قَالَ قَالَ رَسُولُ اللَّهِ صلى الله عليه وسلم ‏ \"‏ طُهُورُ إِنَاءِ أَحَدِكُمْ إِذَا وَلَغَ فِيهِ الْكَلْبُ أَنْ يَغْسِلَهُ سَبْعَ مَرَّاتٍ أُولاَهُنَّ بِالتُّرَابِ ‏\"‏ ‏.‏",
+    "terjemah": "Dan telah menceritakan kepada kami [Zuhair bin Harb] telah menceritakan kepada kami [Ismail bin Ibrahim] dari [Hisyam bin Hassan] dari [Muhammad bin Sirin] dari [Abu Hurairah] dia berkata, \"Rasulullah shallallahu 'alaihi wasallam bersabda: \"Sucinya bejana kalian apabila ia dijilat oleh anjing adalah dengan mencucinya tujuh kali, yang pertama dengan tanah",
+    "status": "sahih",
+    "rawi_awal": "Abu Hurairah رضي الله عنه",
+    "sources": [
+      "Muslim No. 651"
+    ],
+    "sanad": [
+      {
+        "name_ar": "الرسول محمد ﷺ",
+        "name_translit": "al-Rasūl Muḥammad ﷺ",
+        "role": "Muballigh Al-Wahyu",
+        "status": "ma'shum"
+      },
+      {
+        "name_ar": "أبو هريرة رضي الله عنه",
+        "name_translit": "Abu Hurayrah",
+        "role": "Sahabat",
+        "status": "sahabat"
+      },
+      {
+        "name_ar": "موهامماد بن سيرين",
+        "name_translit": "Muhammad bin Sirin",
+        "role": "Tabi'in Senior",
+        "status": "tsiqah"
+      },
+      {
+        "name_ar": "هيشام بن هاسسان",
+        "name_translit": "Hisyam bin Hassan",
+        "role": "Tabi'in",
+        "status": "tsiqah"
+      },
+      {
+        "name_ar": "يسمايل بن يبراهيم",
+        "name_translit": "Ismail bin Ibrahim",
+        "role": "Tabi'ut Tabi'in",
+        "status": "tsiqah"
+      },
+      {
+        "name_ar": "زوهاير بن هارب",
+        "name_translit": "Zuhair bin Harb",
+        "role": "Guru Muslim",
+        "status": "tsiqah"
+      }
+    ],
+    "hukum_detail": "Hadis ini diriwayatkan oleh Imam Muslim dalam kitab Shahihnya dan memiliki derajat kesahihan tertinggi karena disepakati oleh para ulama hadis secara konsensus (ijma') mengenai keotentikan jalur sanad dan kebenaran matannya.",
+    "ulama": [
+      {
+        "n": "Imam Muslim",
+        "v": "Shahih (Ijma')",
+        "s": "sahih"
+      },
+      {
+        "n": "Al-Minasa Al-Hadithiyyah",
+        "v": "Shahih",
+        "s": "sahih"
+      },
+      {
+        "n": "Syaikh al-Albani",
+        "v": "Shahih",
+        "s": "sahih"
+      }
+    ],
+    "mukhrij": [
+      {
+        "n_ar": "الإمام مسلم",
+        "n_translit": "al-Imām Muslim",
+        "b_ar": "كتاب المساجد ومواضع الصلاة - باب فضل صلاة الجماعة، وبيان التشديد في التخلف عنها",
+        "b_translit": "Kitab al-Masājid Wamwada' al-Shalat - Bab Fadhl Salah al-Jama'aha، bi-Yan at-Tashadid Fi at-Takhalaf 'anaha",
+        "b": "Shalat: Perintah untuk tenang dalam shalat dan larangan dari berisyara",
+        "no": "651",
+        "url": "https://shamela.ws/search?q=%D9%88%D8%AD%D8%AF%D8%AB%D9%86%D8%A7%20%D8%B2%D9%87%D9%8A%D8%B1%20%D8%AD%D8%B1%D8%A8%D8%8C%20%D8%AD%D8%AF%D8%AB%D9%86%D8%A7"
+      }
+    ],
+    "id": 16068
+  },
+  {
+    "arabic": "حَدَّثَنَا مُحَمَّدُ بْنُ رَافِعٍ، حَدَّثَنَا عَبْدُ الرَّزَّاقِ، حَدَّثَنَا مَعْمَرٌ، عَنْ هَمَّامِ بْنِ مُنَبِّهٍ، قَالَ هَذَا مَا حَدَّثَنَا أَبُو هُرَيْرَةَ، عَنْ مُحَمَّدٍ، رَسُولِ اللَّهِ صلى الله عليه وسلم ‏.‏ فَذَكَرَ أَحَادِيثَ مِنْهَا وَقَالَ رَسُولُ اللَّهِ صلى الله عليه وسلم ‏ \"‏ طُهُورُ إِنَاءِ أَحَدِكُمْ إِذَا وَلَغَ الْكَلْبُ فِيهِ أَنْ يَغْسِلَهُ سَبْعَ مَرَّاتٍ ‏\"‏ ‏.‏",
+    "terjemah": "Telah menceritakan kepada kami [Muhammad bin Rafi'] telah menceritakan kepada kami [Abdurrazzaq] telah menceritakan kepada kami [Ma'mar] dari [Hammam bin Munabbih] dia berkata, ini yang diceritakan kepada kami oleh [Abu Hurairah] dari Muhammad, Rasulullah shallallahu 'alaihi wasallam -lalu dia menyebutkan hadits darinya-, Rasulullah shallallahu 'alaihi wasallam bersabda: \"Sucinya bejana kalian apabila ia dijilat oleh anjing di dalamnya adalah dengan mencucinya tujuh kali",
+    "status": "sahih",
+    "rawi_awal": "Abu Hurairah رضي الله عنه",
+    "sources": [
+      "Muslim No. 652"
+    ],
+    "sanad": [
+      {
+        "name_ar": "الرسول محمد ﷺ",
+        "name_translit": "al-Rasūl Muḥammad ﷺ",
+        "role": "Muballigh Al-Wahyu",
+        "status": "ma'shum"
+      },
+      {
+        "name_ar": "أبو هريرة رضي الله عنه",
+        "name_translit": "Abu Hurayrah",
+        "role": "Sahabat",
+        "status": "sahabat"
+      },
+      {
+        "name_ar": "هاممام بن موناببيه",
+        "name_translit": "Hammam bin Munabbih",
+        "role": "Tabi'in Senior",
+        "status": "tsiqah"
+      },
+      {
+        "name_ar": "ما'مار",
+        "name_translit": "Ma'mar",
+        "role": "Tabi'in",
+        "status": "tsiqah"
+      },
+      {
+        "name_ar": "ابدورراززاق",
+        "name_translit": "Abdurrazzaq",
+        "role": "Tabi'ut Tabi'in",
+        "status": "tsiqah"
+      },
+      {
+        "name_ar": "موهامماد بن رافي'",
+        "name_translit": "Muhammad bin Rafi'",
+        "role": "Guru Muslim",
+        "status": "tsiqah"
+      }
+    ],
+    "hukum_detail": "Hadis ini diriwayatkan oleh Imam Muslim dalam kitab Shahihnya dan memiliki derajat kesahihan tertinggi karena disepakati oleh para ulama hadis secara konsensus (ijma') mengenai keotentikan jalur sanad dan kebenaran matannya.",
+    "ulama": [
+      {
+        "n": "Imam Muslim",
+        "v": "Shahih (Ijma')",
+        "s": "sahih"
+      },
+      {
+        "n": "Al-Minasa Al-Hadithiyyah",
+        "v": "Shahih",
+        "s": "sahih"
+      },
+      {
+        "n": "Syaikh al-Albani",
+        "v": "Shahih",
+        "s": "sahih"
+      }
+    ],
+    "mukhrij": [
+      {
+        "n_ar": "الإمام مسلم",
+        "n_translit": "al-Imām Muslim",
+        "b_ar": "كتاب المساجد ومواضع الصلاة - باب فضل صلاة الجماعة، وبيان التشديد في التخلف عنها",
+        "b_translit": "Kitab al-Masājid Wamwada' al-Shalat - Bab Fadhl Salah al-Jama'aha، bi-Yan at-Tashadid Fi at-Takhalaf 'anaha",
+        "b": "Shalat: Perintah untuk tenang dalam shalat dan larangan dari berisyara",
+        "no": "652",
+        "url": "https://shamela.ws/search?q=%D8%AD%D8%AF%D8%AB%D9%86%D8%A7%20%D9%85%D8%AD%D9%85%D8%AF%20%D8%B1%D8%A7%D9%81%D8%B9%D8%8C%20%D8%AD%D8%AF%D8%AB%D9%86%D8%A7"
+      }
+    ],
+    "id": 16069
+  },
+  {
+    "arabic": "وَحَدَّثَنَا عُبَيْدُ اللَّهِ بْنُ مُعَاذٍ، حَدَّثَنَا أَبِي، حَدَّثَنَا شُعْبَةُ، عَنْ أَبِي التَّيَّاحِ، سَمِعَ مُطَرِّفَ بْنَ عَبْدِ اللَّهِ، يُحَدِّثُ عَنِ ابْنِ الْمُغَفَّلِ، قَالَ أَمَرَ رَسُولُ اللَّهِ صلى الله عليه وسلم بِقَتْلِ الْكِلاَبِ ثُمَّ قَالَ ‏\"‏ مَا بَالُهُمْ وَبَالُ الْكِلاَبِ ‏\"‏ ‏.‏ ثُمَّ رَخَّصَ فِي كَلْبِ الصَّيْدِ وَكَلْبِ الْغَنَمِ وَقَالَ ‏\"‏ إِذَا وَلَغَ الْكَلْبُ فِي الإِنَاءِ فَاغْسِلُوهُ سَبْعَ مَرَّاتٍ وَعَفِّرُوهُ الثَّامِنَةَ فِي التُّرَابِ ‏\"‏ ‏.‏",
+    "terjemah": "Dan telah menceritakan kepada kami [Ubaid bin Mu'adz] telah menceritakan kepada kami [bapakku] telah menceritakan kepada kami [Syu'bah] dari [Abu at-Tayyah] dia mendengar [Mutharrif bin Abdullah] menceritakan dari [Ibnu al-Mughaffal] dia berkata, \"Rasulullah memerintahkan membunuh anjing, kemudian beliau bersabda: \"Ada apa antara mereka dengan anjing?\" Kemudian beliau memberikan keringanan pada anjing pemburu dan anjing (penjaga) kambing seraya bersabda: \"Apabila seekor anjing menjilat pada suatu wadah, maka kalian cucilah ia tujuh kali, dan gosoklah dengan tanah pada pencucian yang kedelapan'.\" Dan telah menceritakan kepada kami [Yahya bin Habib al-Haritsi] telah menceritakan kepada kami [Khalid] -yaitu Ibnu al-Harits. (dalam riwayat lain disebutkan) Dan telah menceritakan kepada kami [Muhammad bin Hatim] telah menceritakan kepada kami [Yahya bin Sa'id]. (dalam riwayat lain disebutkan) Dan telah menceritakan kepada kami [Muhammad bin al-Walid] telah menceritakan kepada kami [Muhammad bin Ja'far] semuanya dari [Syu'bah] dalam sanad ini dengan semisalnya, hanya saja dalam riwayat Yahya bin Sa'id ada tambahan, 'Dan beliau memberikan keringanan pada anjing (penjaga) kambing dan anjing pemburu serta penjaga tanaman'. Dan dia tidak menyebutkan 'anjing penjaga tanaman', pada riwayat tersebut selain Yahya",
+    "status": "sahih",
+    "rawi_awal": "Khalid رضي الله عنه",
+    "sources": [
+      "Muslim No. 653"
+    ],
+    "sanad": [
+      {
+        "name_ar": "الرسول محمد ﷺ",
+        "name_translit": "al-Rasūl Muḥammad ﷺ",
+        "role": "Muballigh Al-Wahyu",
+        "status": "ma'shum"
+      },
+      {
+        "name_ar": "خاليد",
+        "name_translit": "Khalid",
+        "role": "Sahabat",
+        "status": "sahabat"
+      },
+      {
+        "name_ar": "ياهيا بن هابيب الهاريثي",
+        "name_translit": "Yahya bin Habib Al-Haritsi",
+        "role": "Tabi'in Senior",
+        "status": "tsiqah"
+      },
+      {
+        "name_ar": "ابن الموغاففال",
+        "name_translit": "Ibnu Al-Mughaffal",
+        "role": "Tabi'in",
+        "status": "tsiqah"
+      },
+      {
+        "name_ar": "موطارريف بن ابدوللاه",
+        "name_translit": "Mutharrif bin Abdullah",
+        "role": "Tabi'ut Tabi'in",
+        "status": "tsiqah"
+      },
+      {
+        "name_ar": "أبو ات-تاياه",
+        "name_translit": "Abu At-Tayyah",
+        "role": "Tabi'ut Tabi'in",
+        "status": "tsiqah"
+      },
+      {
+        "name_ar": "شعبة بن الحجاج",
+        "name_translit": "Syu'bah bin al-Hajjaj",
+        "role": "Tabi' at-Tabi'in",
+        "status": "tsiqah"
+      },
+      {
+        "name_ar": "باباككو",
+        "name_translit": "Bapakku",
+        "role": "Tabi'ut Tabi'in",
+        "status": "tsiqah"
+      },
+      {
+        "name_ar": "وبايد بن مو'اذ",
+        "name_translit": "Ubaid bin Mu'adz",
+        "role": "Guru Muslim",
+        "status": "tsiqah"
+      }
+    ],
+    "hukum_detail": "Hadis ini diriwayatkan oleh Imam Muslim dalam kitab Shahihnya dan memiliki derajat kesahihan tertinggi karena disepakati oleh para ulama hadis secara konsensus (ijma') mengenai keotentikan jalur sanad dan kebenaran matannya.",
+    "ulama": [
+      {
+        "n": "Imam Muslim",
+        "v": "Shahih (Ijma')",
+        "s": "sahih"
+      },
+      {
+        "n": "Al-Minasa Al-Hadithiyyah",
+        "v": "Shahih",
+        "s": "sahih"
+      },
+      {
+        "n": "Syaikh al-Albani",
+        "v": "Shahih",
+        "s": "sahih"
+      }
+    ],
+    "mukhrij": [
+      {
+        "n_ar": "الإمام مسلم",
+        "n_translit": "al-Imām Muslim",
+        "b_ar": "كتاب المساجد ومواضع الصلاة - باب يجب إتيان المسجد على من سمع النداء",
+        "b_translit": "Kitab al-Masājid Wamwada' al-Shalat - Bab Yajab Ityan al-Masjid 'ala Man Sama' an-Nada'",
+        "b": "Shalat: Perintah untuk tenang dalam shalat dan larangan dari berisyara",
+        "no": "653",
+        "url": "https://shamela.ws/search?q=%D9%88%D8%AD%D8%AF%D8%AB%D9%86%D8%A7%20%D8%B9%D8%A8%D9%8A%D8%AF%20%D8%A7%D9%84%D9%84%D9%87%20%D9%85%D8%B9%D8%A7%D8%B0%D8%8C"
+      }
+    ],
+    "id": 16070
+  },
+  {
+    "arabic": "وَحَدَّثَنِيهِ يَحْيَى بْنُ حَبِيبٍ الْحَارِثِيُّ، حَدَّثَنَا خَالِدٌ يَعْنِي ابْنَ الْحَارِثِ، ح وَحَدَّثَنِي مُحَمَّدُ بْنُ حَاتِمٍ، حَدَّثَنَا يَحْيَى بْنُ سَعِيدٍ، ح وَحَدَّثَنِي مُحَمَّدُ بْنُ الْوَلِيدِ، حَدَّثَنَا مُحَمَّدُ بْنُ جَعْفَرٍ، كُلُّهُمْ عَنْ شُعْبَةَ، فِي هَذَا الإِسْنَادِ بِمِثْلِهِ غَيْرَ أَنَّ فِي رِوَايَةِ يَحْيَى بْنِ سَعِيدٍ مِنَ الزِّيَادَةِ وَرَخَّصَ فِي كَلْبِ الْغَنَمِ وَالصَّيْدِ وَالزَّرْعِ وَلَيْسَ ذَكَرَ الزَّرْعَ فِي الرِّوَايَةِ غَيْرُ يَحْيَى ‏.‏",
+    "terjemah": "",
+    "status": "sahih",
+    "rawi_awal": "Seorang Sahabat رضي الله عنه",
+    "sources": [
+      "Muslim No. 654"
+    ],
+    "sanad": [
+      {
+        "name_ar": "الرسول محمد ﷺ",
+        "name_translit": "al-Rasūl Muḥammad ﷺ",
+        "role": "Muballigh Al-Wahyu",
+        "status": "ma'shum"
+      }
+    ],
+    "hukum_detail": "Hadis ini diriwayatkan oleh Imam Muslim dalam kitab Shahihnya dan memiliki derajat kesahihan tertinggi karena disepakati oleh para ulama hadis secara konsensus (ijma') mengenai keotentikan jalur sanad dan kebenaran matannya.",
+    "ulama": [
+      {
+        "n": "Imam Muslim",
+        "v": "Shahih (Ijma')",
+        "s": "sahih"
+      },
+      {
+        "n": "Al-Minasa Al-Hadithiyyah",
+        "v": "Shahih",
+        "s": "sahih"
+      },
+      {
+        "n": "Syaikh al-Albani",
+        "v": "Shahih",
+        "s": "sahih"
+      }
+    ],
+    "mukhrij": [
+      {
+        "n_ar": "الإمام مسلم",
+        "n_translit": "al-Imām Muslim",
+        "b_ar": "كتاب المساجد ومواضع الصلاة - باب صلاة الجماعة من سنن الهدى",
+        "b_translit": "Kitab al-Masājid Wamwada' al-Shalat - Bab Salah al-Jama'ah Man Sanan al-Hada",
+        "b": "Shalat: Meluruskan barisan dan keutamaan shaf pertama",
+        "no": "654",
+        "url": "https://shamela.ws/search?q=%D9%88%D8%AD%D8%AF%D8%AB%D9%86%D9%8A%D9%87%20%D9%8A%D8%AD%D9%8A%D9%89%20%D8%AD%D8%A8%D9%8A%D8%A8%20%D8%A7%D9%84%D8%AD%D8%A7%D8%B1%D8%AB%D9%8A%D8%8C"
+      }
+    ],
+    "id": 16071
+  },
+  {
+    "arabic": "وَحَدَّثَنَا يَحْيَى بْنُ يَحْيَى، وَمُحَمَّدُ بْنُ رُمْحٍ، قَالاَ أَخْبَرَنَا اللَّيْثُ، ح وَحَدَّثَنَا قُتَيْبَةُ، حَدَّثَنَا اللَّيْثُ، عَنْ أَبِي الزُّبَيْرِ، عَنْ جَابِرٍ، عَنْ رَسُولِ اللَّهِ صلى الله عليه وسلم أَنَّهُ نَهَى أَنْ يُبَالَ فِي الْمَاءِ الرَّاكِدِ ‏.‏",
+    "terjemah": "Dan telah menceritakan kepada kami [Yahya bin Yahya] dan [Muhammad bin Rumh] keduanya berkata, telah mengabarkan kepada kami [al-Laits]. (dalam riwayat lain disebutkan) Dan telah menceritakan kepada kami [Qutaibah] telah menceritakan kepada kami [al-Laits] dari [Abu az-Zubair] dari [Jabir] dari Rasulullah shallallahu 'alaihi wasallam, bahwa beliau melarang kencing pada air yang menggenang",
+    "status": "sahih",
+    "rawi_awal": "Al-Laits رضي الله عنه",
+    "sources": [
+      "Muslim No. 655"
+    ],
+    "sanad": [
+      {
+        "name_ar": "الرسول محمد ﷺ",
+        "name_translit": "al-Rasūl Muḥammad ﷺ",
+        "role": "Muballigh Al-Wahyu",
+        "status": "ma'shum"
+      },
+      {
+        "name_ar": "اللايث",
+        "name_translit": "Al-Laits",
+        "role": "Sahabat",
+        "status": "sahabat"
+      },
+      {
+        "name_ar": "موهامماد بن رومه",
+        "name_translit": "Muhammad bin Rumh",
+        "role": "Tabi'in Senior",
+        "status": "tsiqah"
+      },
+      {
+        "name_ar": "ياهيا بن ياهيا",
+        "name_translit": "Yahya bin Yahya",
+        "role": "Guru Muslim",
+        "status": "tsiqah"
+      }
+    ],
+    "hukum_detail": "Hadis ini diriwayatkan oleh Imam Muslim dalam kitab Shahihnya dan memiliki derajat kesahihan tertinggi karena disepakati oleh para ulama hadis secara konsensus (ijma') mengenai keotentikan jalur sanad dan kebenaran matannya.",
+    "ulama": [
+      {
+        "n": "Imam Muslim",
+        "v": "Shahih (Ijma')",
+        "s": "sahih"
+      },
+      {
+        "n": "Al-Minasa Al-Hadithiyyah",
+        "v": "Shahih",
+        "s": "sahih"
+      },
+      {
+        "n": "Syaikh al-Albani",
+        "v": "Shahih",
+        "s": "sahih"
+      }
+    ],
+    "mukhrij": [
+      {
+        "n_ar": "الإمام مسلم",
+        "n_translit": "al-Imām Muslim",
+        "b_ar": "كتاب المساجد ومواضع الصلاة - باب النهي عن الخروج من المسجد إذا أذن المؤذن",
+        "b_translit": "Kitab al-Masājid Wamwada' al-Shalat - Bab an-Nahy 'an al-Kharuj Man al-Masjid Idhā Adhan al-Ma'adhan",
+        "b": "Shalat: Meluruskan barisan dan keutamaan shaf pertama",
+        "no": "655",
+        "url": "https://shamela.ws/search?q=%D9%88%D8%AD%D8%AF%D8%AB%D9%86%D8%A7%20%D9%8A%D8%AD%D9%8A%D9%89%20%D9%8A%D8%AD%D9%8A%D9%89%D8%8C%20%D9%88%D9%85%D8%AD%D9%85%D8%AF"
+      }
+    ],
+    "id": 16072
+  },
+  {
+    "arabic": "وَحَدَّثَنِي زُهَيْرُ بْنُ حَرْبٍ، حَدَّثَنَا جَرِيرٌ، عَنْ هِشَامٍ، عَنِ ابْنِ سِيرِينَ، عَنْ أَبِي هُرَيْرَةَ، عَنِ النَّبِيِّ صلى الله عليه وسلم قَالَ ‏ \"‏ لاَ يَبُولَنَّ أَحَدُكُمْ فِي الْمَاءِ الدَّائِمِ ثُمَّ يَغْتَسِلُ مِنْهُ ‏\"‏ ‏.‏",
+    "terjemah": "Telah menceritakan kepada kami [Zuhair bin Harb] telah menceritakan kepada kami [Jarir] dari [Hisyam] dari [Ibnu Sirin] dari [Abu Hurairah] dari Nabi shallallahu 'alaihi wasallam, beliau bersabda: \"Janganlah salah seorang di antara kalian kencing di air yang menggenang kemudian dia mandi darinya",
+    "status": "sahih",
+    "rawi_awal": "Abu Hurairah رضي الله عنه",
+    "sources": [
+      "Muslim No. 656"
+    ],
+    "sanad": [
+      {
+        "name_ar": "الرسول محمد ﷺ",
+        "name_translit": "al-Rasūl Muḥammad ﷺ",
+        "role": "Muballigh Al-Wahyu",
+        "status": "ma'shum"
+      },
+      {
+        "name_ar": "أبو هريرة رضي الله عنه",
+        "name_translit": "Abu Hurayrah",
+        "role": "Sahabat",
+        "status": "sahabat"
+      },
+      {
+        "name_ar": "ابن سيرين",
+        "name_translit": "Ibnu Sirin",
+        "role": "Tabi'in Senior",
+        "status": "tsiqah"
+      },
+      {
+        "name_ar": "هيشام",
+        "name_translit": "Hisyam",
+        "role": "Tabi'in",
+        "status": "tsiqah"
+      },
+      {
+        "name_ar": "جارير",
+        "name_translit": "Jarir",
+        "role": "Tabi'ut Tabi'in",
+        "status": "tsiqah"
+      },
+      {
+        "name_ar": "زوهاير بن هارب",
+        "name_translit": "Zuhair bin Harb",
+        "role": "Guru Muslim",
+        "status": "tsiqah"
+      }
+    ],
+    "hukum_detail": "Hadis ini diriwayatkan oleh Imam Muslim dalam kitab Shahihnya dan memiliki derajat kesahihan tertinggi karena disepakati oleh para ulama hadis secara konsensus (ijma') mengenai keotentikan jalur sanad dan kebenaran matannya.",
+    "ulama": [
+      {
+        "n": "Imam Muslim",
+        "v": "Shahih (Ijma')",
+        "s": "sahih"
+      },
+      {
+        "n": "Al-Minasa Al-Hadithiyyah",
+        "v": "Shahih",
+        "s": "sahih"
+      },
+      {
+        "n": "Syaikh al-Albani",
+        "v": "Shahih",
+        "s": "sahih"
+      }
+    ],
+    "mukhrij": [
+      {
+        "n_ar": "الإمام مسلم",
+        "n_translit": "al-Imām Muslim",
+        "b_ar": "كتاب المساجد ومواضع الصلاة - باب فضل صلاة العشاء والصبح في جماعة",
+        "b_translit": "Kitab al-Masājid Wamwada' al-Shalat - Bab Fadhl Salah al-'asha' wa-al-Sabah Fi Jama'ah",
+        "b": "Shalat: Meluruskan barisan dan keutamaan shaf pertama",
+        "no": "656",
+        "url": "https://shamela.ws/search?q=%D9%88%D8%AD%D8%AF%D8%AB%D9%86%D9%8A%20%D8%B2%D9%87%D9%8A%D8%B1%20%D8%AD%D8%B1%D8%A8%D8%8C%20%D8%AD%D8%AF%D8%AB%D9%86%D8%A7"
+      }
+    ],
+    "id": 16073
+  },
+  {
+    "arabic": "وَحَدَّثَنَا مُحَمَّدُ بْنُ رَافِعٍ، حَدَّثَنَا عَبْدُ الرَّزَّاقِ، حَدَّثَنَا مَعْمَرٌ، عَنْ هَمَّامِ بْنِ مُنَبِّهٍ، قَالَ هَذَا مَا حَدَّثَنَا أَبُو هُرَيْرَةَ، عَنْ مُحَمَّدٍ، رَسُولِ اللَّهِ صلى الله عليه وسلم ‏.‏ فَذَكَرَ أَحَادِيثَ مِنْهَا وَقَالَ رَسُولُ اللَّهِ صلى الله عليه وسلم ‏ \"‏ لاَ تَبُلْ فِي الْمَاءِ الدَّائِمِ الَّذِي لاَ يَجْرِي ثُمَّ تَغْتَسِلُ مِنْهُ ‏\"‏ ‏.‏",
+    "terjemah": "Dan telah menceritakan kepada kami [Muhammad Rafi'] telah menceritakan kepada kami [Abdurrazzaq] telah menceritakan kepada kami [Ma'mar] dari [Hammam bin Munabbih] dia berkata, ini yang diceritakan kepada kami oleh [Abu Hurairah] dari Rasulullah shallallahu 'alaihi wasallam -lalu dia menyebutkan hadits-hadits di antaranya-, Rasulullah shallallahu 'alaihi wasallam bersabda: \"Jangalah kamu kencing pada air yang menggenang yang tidak mengalir, kemudian kamu mandi darinya",
+    "status": "sahih",
+    "rawi_awal": "Abu Hurairah رضي الله عنه",
+    "sources": [
+      "Muslim No. 657"
+    ],
+    "sanad": [
+      {
+        "name_ar": "الرسول محمد ﷺ",
+        "name_translit": "al-Rasūl Muḥammad ﷺ",
+        "role": "Muballigh Al-Wahyu",
+        "status": "ma'shum"
+      },
+      {
+        "name_ar": "أبو هريرة رضي الله عنه",
+        "name_translit": "Abu Hurayrah",
+        "role": "Sahabat",
+        "status": "sahabat"
+      },
+      {
+        "name_ar": "هاممام بن موناببيه",
+        "name_translit": "Hammam bin Munabbih",
+        "role": "Tabi'in Senior",
+        "status": "tsiqah"
+      },
+      {
+        "name_ar": "ما'مار",
+        "name_translit": "Ma'mar",
+        "role": "Tabi'in",
+        "status": "tsiqah"
+      },
+      {
+        "name_ar": "ابدورراززاق",
+        "name_translit": "Abdurrazzaq",
+        "role": "Tabi'ut Tabi'in",
+        "status": "tsiqah"
+      },
+      {
+        "name_ar": "موهامماد رافي'",
+        "name_translit": "Muhammad Rafi'",
+        "role": "Guru Muslim",
+        "status": "tsiqah"
+      }
+    ],
+    "hukum_detail": "Hadis ini diriwayatkan oleh Imam Muslim dalam kitab Shahihnya dan memiliki derajat kesahihan tertinggi karena disepakati oleh para ulama hadis secara konsensus (ijma') mengenai keotentikan jalur sanad dan kebenaran matannya.",
+    "ulama": [
+      {
+        "n": "Imam Muslim",
+        "v": "Shahih (Ijma')",
+        "s": "sahih"
+      },
+      {
+        "n": "Al-Minasa Al-Hadithiyyah",
+        "v": "Shahih",
+        "s": "sahih"
+      },
+      {
+        "n": "Syaikh al-Albani",
+        "v": "Shahih",
+        "s": "sahih"
+      }
+    ],
+    "mukhrij": [
+      {
+        "n_ar": "الإمام مسلم",
+        "n_translit": "al-Imām Muslim",
+        "b_ar": "كتاب المساجد ومواضع الصلاة - باب فضل صلاة العشاء والصبح في جماعة",
+        "b_translit": "Kitab al-Masājid Wamwada' al-Shalat - Bab Fadhl Salah al-'asha' wa-al-Sabah Fi Jama'ah",
+        "b": "Shalat: Meluruskan barisan dan keutamaan shaf pertama",
+        "no": "657",
+        "url": "https://shamela.ws/search?q=%D9%88%D8%AD%D8%AF%D8%AB%D9%86%D8%A7%20%D9%85%D8%AD%D9%85%D8%AF%20%D8%B1%D8%A7%D9%81%D8%B9%D8%8C%20%D8%AD%D8%AF%D8%AB%D9%86%D8%A7"
+      }
+    ],
+    "id": 16074
+  },
+  {
+    "arabic": "وَحَدَّثَنَا هَارُونُ بْنُ سَعِيدٍ الأَيْلِيُّ، وَأَبُو الطَّاهِرِ، وَأَحْمَدُ بْنُ عِيسَى، جَمِيعًا عَنِ ابْنِ وَهْبٍ، - قَالَ هَارُونُ حَدَّثَنَا ابْنُ وَهْبٍ، - أَخْبَرَنِي عَمْرُو بْنُ الْحَارِثِ، عَنْ بُكَيْرِ بْنِ الأَشَجِّ، أَنَّ أَبَا السَّائِبِ، مَوْلَى هِشَامِ بْنِ زُهْرَةَ حَدَّثَهُ أَنَّهُ، سَمِعَ أَبَا هُرَيْرَةَ، يَقُولُ قَالَ رَسُولُ اللَّهِ صلى الله عليه وسلم ‏ \"‏ لاَ يَغْتَسِلُ أَحَدُكُمْ فِي الْمَاءِ الدَّائِمِ وَهُوَ جُنُبٌ ‏\"‏ ‏.‏ فَقَالَ كَيْفَ يَفْعَلُ يَا أَبَا هُرَيْرَةَ قَالَ يَتَنَاوَلُهُ تَنَاوُلاً ‏.‏",
+    "terjemah": "Dan telah menceritakan kepada kami [Harun bin Sa'id al-Aili] dan [Abu ath-Thahir] serta [Ahmad bin Isa] semuanya dari [Ibnu Wahab], [Harun] berkata, telah menceritakan kepada kami [Ibnu Wahab] telah mengabarkan kepada kami [Amru bin al-Harits] dari [Bukair bin al-Asyajj] bahwa [Abu as-Sa'ib] mantan budak Hisyam bin Zuhrah, telah menceritakan kepadanya, bahwa dia mendengar [Abu Hurairah] berkata, \"Rasulullah shallallahu 'alaihi wasallam bersabda: \"Janganlah salah seorang di antara kalian mandi dalam air yang menggenang (diam), sedang dia dalam keadaan junub.\" Seseorang lalu bertanya, \"Apa yang mesti dia perbuat wahai Abu Hurairah?\" Abu Hurairah menjawab, \"Hendaklah dia menciduk (untuk menyiramkannya)",
+    "status": "sahih",
+    "rawi_awal": "Abu Hurairah رضي الله عنه",
+    "sources": [
+      "Muslim No. 658"
+    ],
+    "sanad": [
+      {
+        "name_ar": "الرسول محمد ﷺ",
+        "name_translit": "al-Rasūl Muḥammad ﷺ",
+        "role": "Muballigh Al-Wahyu",
+        "status": "ma'shum"
+      },
+      {
+        "name_ar": "أبو هريرة رضي الله عنه",
+        "name_translit": "Abu Hurayrah",
+        "role": "Sahabat",
+        "status": "sahabat"
+      },
+      {
+        "name_ar": "أبو اس-سا'يب",
+        "name_translit": "Abu As-Sa'ib",
+        "role": "Tabi'in Senior",
+        "status": "tsiqah"
+      },
+      {
+        "name_ar": "بوكاير بن الاشاجج",
+        "name_translit": "Bukair bin Al-Asyajj",
+        "role": "Tabi'in",
+        "status": "tsiqah"
+      },
+      {
+        "name_ar": "امرو بن الهاريث",
+        "name_translit": "Amru bin Al-Harits",
+        "role": "Tabi'ut Tabi'in",
+        "status": "tsiqah"
+      },
+      {
+        "name_ar": "هارون",
+        "name_translit": "Harun",
+        "role": "Tabi'ut Tabi'in",
+        "status": "tsiqah"
+      },
+      {
+        "name_ar": "ابن واهاب",
+        "name_translit": "Ibnu Wahab",
+        "role": "Tabi'ut Tabi'in",
+        "status": "tsiqah"
+      },
+      {
+        "name_ar": "اهماد بن يسا",
+        "name_translit": "Ahmad bin Isa",
+        "role": "Tabi'ut Tabi'in",
+        "status": "tsiqah"
+      },
+      {
+        "name_ar": "أبو اط-طاهير",
+        "name_translit": "Abu Ath-Thahir",
+        "role": "Tabi'ut Tabi'in",
+        "status": "tsiqah"
+      },
+      {
+        "name_ar": "هارون بن سا'يد الايلي",
+        "name_translit": "Harun bin Sa'id Al-Aili",
+        "role": "Guru Muslim",
+        "status": "tsiqah"
+      }
+    ],
+    "hukum_detail": "Hadis ini diriwayatkan oleh Imam Muslim dalam kitab Shahihnya dan memiliki derajat kesahihan tertinggi karena disepakati oleh para ulama hadis secara konsensus (ijma') mengenai keotentikan jalur sanad dan kebenaran matannya.",
+    "ulama": [
+      {
+        "n": "Imam Muslim",
+        "v": "Shahih (Ijma')",
+        "s": "sahih"
+      },
+      {
+        "n": "Al-Minasa Al-Hadithiyyah",
+        "v": "Shahih",
+        "s": "sahih"
+      },
+      {
+        "n": "Syaikh al-Albani",
+        "v": "Shahih",
+        "s": "sahih"
+      }
+    ],
+    "mukhrij": [
+      {
+        "n_ar": "الإمام مسلم",
+        "n_translit": "al-Imām Muslim",
+        "b_ar": "كتاب المساجد ومواضع الصلاة - باب جواز الجماعة في النافلة، والصلاة على حصير وخمرة وثوب، وغيرها من الطاهرات",
+        "b_translit": "Kitab al-Masājid Wamwada' al-Shalat - Bab Jwaz al-Jama'ah Fi an-Nafalaha، wa-al-Salah 'ala Hasir Wakhamarah Wathuba، Waghiraha Man at-Taharat",
+        "b": "Shalat: Meluruskan barisan dan keutamaan shaf pertama",
+        "no": "658",
+        "url": "https://shamela.ws/search?q=%D9%88%D8%AD%D8%AF%D8%AB%D9%86%D8%A7%20%D9%87%D8%A7%D8%B1%D9%88%D9%86%20%D8%B3%D8%B9%D9%8A%D8%AF%20%D8%A7%D9%84%D8%A3%D9%8A%D9%84%D9%8A%D8%8C"
+      }
+    ],
+    "id": 16075
+  },
+  {
+    "arabic": "وَحَدَّثَنَا قُتَيْبَةُ بْنُ سَعِيدٍ، حَدَّثَنَا حَمَّادٌ، - وَهُوَ ابْنُ زَيْدٍ - عَنْ ثَابِتٍ، عَنْ أَنَسٍ، أَنَّ أَعْرَابِيًّا، بَالَ فِي الْمَسْجِدِ فَقَامَ إِلَيْهِ بَعْضُ الْقَوْمِ فَقَالَ رَسُولُ اللَّهِ صلى الله عليه وسلم ‏ \"‏ دَعُوهُ وَلاَ تُزْرِمُوهُ ‏\"‏ ‏.‏ قَالَ فَلَمَّا فَرَغَ دَعَا بِدَلْوٍ مِنْ مَاءٍ فَصَبَّهُ عَلَيْهِ ‏.‏",
+    "terjemah": "Dan telah menceritakan kepada kami [Qutaibah bin Sa'id] telah menceritakan kepada kami [Hammad] -yaitu Ibnu Zaid- dari [Tsabit] dari [Anas] bahwa seorang Badui kencing di masjid sehingga sebagian sahabat menghampirinya (untuk menghajarnya). Lalu Rasulullah shallallahu 'alaihi wasallam bersabda: \"Tinggalkan dia, dan janganlah kalian menghalanginya.\" Anas berkata, \"Ketika dia telah selesai kencing, maka Rasulullah meminta setimba air, lalu menyiramkan di atasnya",
+    "status": "sahih",
+    "rawi_awal": "Anas رضي الله عنه",
+    "sources": [
+      "Muslim No. 659"
+    ],
+    "sanad": [
+      {
+        "name_ar": "الرسول محمد ﷺ",
+        "name_translit": "al-Rasūl Muḥammad ﷺ",
+        "role": "Muballigh Al-Wahyu",
+        "status": "ma'shum"
+      },
+      {
+        "name_ar": "اناس",
+        "name_translit": "Anas",
+        "role": "Sahabat",
+        "status": "sahabat"
+      },
+      {
+        "name_ar": "ثابيت",
+        "name_translit": "Tsabit",
+        "role": "Tabi'in Senior",
+        "status": "tsiqah"
+      },
+      {
+        "name_ar": "هامماد",
+        "name_translit": "Hammad",
+        "role": "Tabi'in",
+        "status": "tsiqah"
+      },
+      {
+        "name_ar": "قتيبة بن سعيد",
+        "name_translit": "Qutaibah bin Sa'id",
+        "role": "Guru Muslim",
+        "status": "tsiqah"
+      }
+    ],
+    "hukum_detail": "Hadis ini diriwayatkan oleh Imam Muslim dalam kitab Shahihnya dan memiliki derajat kesahihan tertinggi karena disepakati oleh para ulama hadis secara konsensus (ijma') mengenai keotentikan jalur sanad dan kebenaran matannya.",
+    "ulama": [
+      {
+        "n": "Imam Muslim",
+        "v": "Shahih (Ijma')",
+        "s": "sahih"
+      },
+      {
+        "n": "Al-Minasa Al-Hadithiyyah",
+        "v": "Shahih",
+        "s": "sahih"
+      },
+      {
+        "n": "Syaikh al-Albani",
+        "v": "Shahih",
+        "s": "sahih"
+      }
+    ],
+    "mukhrij": [
+      {
+        "n_ar": "الإمام مسلم",
+        "n_translit": "al-Imām Muslim",
+        "b_ar": "كتاب المساجد ومواضع الصلاة - باب جواز الجماعة في النافلة، والصلاة على حصير وخمرة وثوب، وغيرها من الطاهرات",
+        "b_translit": "Kitab al-Masājid Wamwada' al-Shalat - Bab Jwaz al-Jama'ah Fi an-Nafalaha، wa-al-Salah 'ala Hasir Wakhamarah Wathuba، Waghiraha Man at-Taharat",
+        "b": "Shalat: Meluruskan barisan dan keutamaan shaf pertama",
+        "no": "659",
+        "url": "https://shamela.ws/search?q=%D9%88%D8%AD%D8%AF%D8%AB%D9%86%D8%A7%20%D9%82%D8%AA%D9%8A%D8%A8%D8%A9%20%D8%B3%D8%B9%D9%8A%D8%AF%D8%8C%20%D8%AD%D8%AF%D8%AB%D9%86%D8%A7"
+      }
+    ],
+    "id": 16076
+  },
+  {
+    "arabic": "حَدَّثَنَا مُحَمَّدُ بْنُ الْمُثَنَّى، حَدَّثَنَا يَحْيَى بْنُ سَعِيدٍ الْقَطَّانُ، عَنْ يَحْيَى بْنِ سَعِيدٍ الأَنْصَارِيِّ، ح وَحَدَّثَنَا يَحْيَى بْنُ يَحْيَى، وَقُتَيْبَةُ بْنُ سَعِيدٍ، جَمِيعًا عَنِ الدَّرَاوَرْدِيِّ، - قَالَ يَحْيَى بْنُ يَحْيَى أَخْبَرَنَا عَبْدُ الْعَزِيزِ بْنُ مُحَمَّدٍ الْمَدَنِيُّ، - عَنْ يَحْيَى بْنِ سَعِيدٍ، أَنَّهُ سَمِعَ أَنَسَ بْنَ مَالِكٍ، يَذْكُرُ أَنَّ أَعْرَابِيًّا، قَامَ إِلَى نَاحِيَةٍ فِي الْمَسْجِدِ فَبَالَ فِيهَا فَصَاحَ بِهِ النَّاسُ فَقَالَ رَسُولُ اللَّهِ صلى الله عليه وسلم ‏ \"‏ دَعُوهُ ‏\"‏ ‏.‏ فَلَمَّا فَرَغَ أَمَرَ رَسُولُ اللَّهِ صلى الله عليه وسلم بِذَنُوبٍ فَصُبَّ عَلَى بَوْلِهِ ‏.‏",
+    "terjemah": "Telah menceritakan kepada kami [Muhammad bin al-Mutsanna] telah menceritakan kepada kami [Yahya bin Sa'id al-Qaththan] dari [Yahya bin Sa'id al-Anshari]. (dalam riwayat lain disebutkan) Dan telah menceritakan kepada kami [Yahya bin Yahya] dan [Qutaibah bin Sa'id] semuanya dari [ad-Darawardi], [Yahya bin Yahya] berkata, telah mengabarkan kepada kami [Abdul Aziz bin Muhammad al-Madani] dari [Yahya bin Sa'id] bahwa dia mendengar [Anas bin Malik] menyebutkan, bahwa seorang Badui beranjak menuju salah satu sudut masjid, lalu dia kencing di dalamnya. Maka orang-orang berteriak kepadanya, lalu Rasulullah shallallahu 'alaihi wasallam bersabda: 'Biarkanlah dia! ', ketika dia telah selesai, maka Rasulullah shallallahu 'alaihi wasallam meminta air satu timba, beliau menyiram bekas kencingnya dengan air tersebut",
+    "status": "sahih",
+    "rawi_awal": "Yahya bin Sa'id Al-Anshari رضي الله عنه",
+    "sources": [
+      "Muslim No. 660"
+    ],
+    "sanad": [
+      {
+        "name_ar": "الرسول محمد ﷺ",
+        "name_translit": "al-Rasūl Muḥammad ﷺ",
+        "role": "Muballigh Al-Wahyu",
+        "status": "ma'shum"
+      },
+      {
+        "name_ar": "يحيى بن سعيد الأنصاري",
+        "name_translit": "Yahya bin Sa'id al-Anshari",
+        "role": "Tabi'in",
+        "status": "tsiqah"
+      },
+      {
+        "name_ar": "ياهيا بن سا'يد القاططان",
+        "name_translit": "Yahya bin Sa'id Al-Qaththan",
+        "role": "Tabi'in Senior",
+        "status": "tsiqah"
+      },
+      {
+        "name_ar": "موهامماد بن الموثاننا",
+        "name_translit": "Muhammad bin Al-Mutsanna",
+        "role": "Guru Muslim",
+        "status": "tsiqah"
+      }
+    ],
+    "hukum_detail": "Hadis ini diriwayatkan oleh Imam Muslim dalam kitab Shahihnya dan memiliki derajat kesahihan tertinggi karena disepakati oleh para ulama hadis secara konsensus (ijma') mengenai keotentikan jalur sanad dan kebenaran matannya.",
+    "ulama": [
+      {
+        "n": "Imam Muslim",
+        "v": "Shahih (Ijma')",
+        "s": "sahih"
+      },
+      {
+        "n": "Al-Minasa Al-Hadithiyyah",
+        "v": "Shahih",
+        "s": "sahih"
+      },
+      {
+        "n": "Syaikh al-Albani",
+        "v": "Shahih",
+        "s": "sahih"
+      }
+    ],
+    "mukhrij": [
+      {
+        "n_ar": "الإمام مسلم",
+        "n_translit": "al-Imām Muslim",
+        "b_ar": "كتاب المساجد ومواضع الصلاة - باب جواز الجماعة في النافلة، والصلاة على حصير وخمرة وثوب، وغيرها من الطاهرات",
+        "b_translit": "Kitab al-Masājid Wamwada' al-Shalat - Bab Jwaz al-Jama'ah Fi an-Nafalaha، wa-al-Salah 'ala Hasir Wakhamarah Wathuba، Waghiraha Man at-Taharat",
+        "b": "Shalat: Meluruskan barisan dan keutamaan shaf pertama",
+        "no": "660",
+        "url": "https://shamela.ws/search?q=%D8%AD%D8%AF%D8%AB%D9%86%D8%A7%20%D9%85%D8%AD%D9%85%D8%AF%20%D8%A7%D9%84%D9%85%D8%AB%D9%86%D9%89%D8%8C%20%D8%AD%D8%AF%D8%AB%D9%86%D8%A7"
+      }
+    ],
+    "id": 16077
+  },
+  {
+    "arabic": "حَدَّثَنَا زُهَيْرُ بْنُ حَرْبٍ، حَدَّثَنَا عُمَرُ بْنُ يُونُسَ الْحَنَفِيُّ، حَدَّثَنَا عِكْرِمَةُ بْنُ عَمَّارٍ، حَدَّثَنَا إِسْحَاقُ بْنُ أَبِي طَلْحَةَ، حَدَّثَنِي أَنَسُ بْنُ مَالِكٍ، - وَهُوَ عَمُّ إِسْحَاقَ - قَالَ بَيْنَمَا نَحْنُ فِي الْمَسْجِدِ مَعَ رَسُولِ اللَّهِ صلى الله عليه وسلم إِذْ جَاءَ أَعْرَابِيٌّ فَقَامَ يَبُولُ فِي الْمَسْجِدِ فَقَالَ أَصْحَابُ رَسُولِ اللَّهِ صلى الله عليه وسلم مَهْ مَهْ ‏.‏ قَالَ قَالَ رَسُولُ اللَّهِ صلى الله عليه وسلم ‏\"‏ لاَ تُزْرِمُوهُ دَعُوهُ ‏\"‏ ‏.‏ فَتَرَكُوهُ حَتَّى بَالَ ‏.‏ ثُمَّ إِنَّ رَسُولَ اللَّهِ صلى الله عليه وسلم دَعَاهُ فَقَالَ لَهُ ‏\"‏ إِنَّ هَذِهِ الْمَسَاجِدَ لاَ تَصْلُحُ لِشَىْءٍ مِنْ هَذَا الْبَوْلِ وَلاَ الْقَذَرِ إِنَّمَا هِيَ لِذِكْرِ اللَّهِ عَزَّ وَجَلَّ وَالصَّلاَةِ وَقِرَاءَةِ الْقُرْآنِ ‏\"‏ ‏.‏ أَوْ كَمَا قَالَ رَسُولُ اللَّهِ صلى الله عليه وسلم ‏.‏ قَالَ فَأَمَرَ رَجُلاً مِنَ الْقَوْمِ فَجَاءَ بِدَلْوٍ مِنْ مَاءٍ فَشَنَّهُ عَلَيْهِ ‏.‏",
+    "terjemah": "Telah menceritakan kepada kami [Zuhair bin Harb] telah menceritakan kepada kami [Umar bin Yunus Al Hanafi] telah menceritakan kepada kami [Ikrimah bin Ammar] telah menceritakan kepada kami [Ishaq bin Abu Thalhah] telah menceritakan kepada kami [Anas bin Malik] -yaitu pamannya Ishaq- dia berkata, \"Ketika kami berada di masjid bersama Rasulullah shallallahu 'alaihi wasallam, tiba-tiba datanglah seorang Badui yang kemudian berdiri dan kencing di masjid. Maka para sahabat Rasulullah shallallahu 'alaihi wasallam berkata, 'Cukup, cukup'.\" Anas berkata, \"Rasulullah shallallahu 'alaihi wasallam lantas bersabda: \"Janganlah kalian menghentikan kencingnya, biarkanlah dia hingga dia selesai kencing.\" Kemudian Rasulullah memanggilnya seraya berkata kepadanya: \"Sesungguhnya masjid ini tidak layak dari kencing ini dan tidak pula kotoran tersebut. Ia hanya untuk berdzikir kepada Allah, shalat, dan membaca al-Qur'an, \" atau sebagaimana yang dikatakan Rasulullah shallallahu 'alaihi wasallam. Anas melanjutkan ucapannya, \"Lalu beliau memerintahkan seorang laki-laki dari para sahabat (mengambil air), lalu dia membawa air satu ember dan mengguyurnya",
+    "status": "sahih",
+    "rawi_awal": "Anas bin Malik رضي الله عنه",
+    "sources": [
+      "Muslim No. 661"
+    ],
+    "sanad": [
+      {
+        "name_ar": "الرسول محمد ﷺ",
+        "name_translit": "al-Rasūl Muḥammad ﷺ",
+        "role": "Muballigh Al-Wahyu",
+        "status": "ma'shum"
+      },
+      {
+        "name_ar": "أنس بن malik رضي الله عنه",
+        "name_translit": "Anas bin Malik",
+        "role": "Sahabat",
+        "status": "sahabat"
+      },
+      {
+        "name_ar": "يصاق بن أبو طالهاه",
+        "name_translit": "Ishaq bin Abu Thalhah",
+        "role": "Tabi'in Senior",
+        "status": "tsiqah"
+      },
+      {
+        "name_ar": "يكريماه بن اممار",
+        "name_translit": "Ikrimah bin Ammar",
+        "role": "Tabi'in",
+        "status": "tsiqah"
+      },
+      {
+        "name_ar": "ومار بن يونوس ال هانافي",
+        "name_translit": "Umar bin Yunus Al Hanafi",
+        "role": "Tabi'ut Tabi'in",
+        "status": "tsiqah"
+      },
+      {
+        "name_ar": "زوهاير بن هارب",
+        "name_translit": "Zuhair bin Harb",
+        "role": "Guru Muslim",
+        "status": "tsiqah"
+      }
+    ],
+    "hukum_detail": "Hadis ini diriwayatkan oleh Imam Muslim dalam kitab Shahihnya dan memiliki derajat kesahihan tertinggi karena disepakati oleh para ulama hadis secara konsensus (ijma') mengenai keotentikan jalur sanad dan kebenaran matannya.",
+    "ulama": [
+      {
+        "n": "Imam Muslim",
+        "v": "Shahih (Ijma')",
+        "s": "sahih"
+      },
+      {
+        "n": "Al-Minasa Al-Hadithiyyah",
+        "v": "Shahih",
+        "s": "sahih"
+      },
+      {
+        "n": "Syaikh al-Albani",
+        "v": "Shahih",
+        "s": "sahih"
+      }
+    ],
+    "mukhrij": [
+      {
+        "n_ar": "الإمام مسلم",
+        "n_translit": "al-Imām Muslim",
+        "b_ar": "كتاب المساجد ومواضع الصلاة - باب جواز الجماعة في النافلة، والصلاة على حصير وخمرة وثوب، وغيرها من الطاهرات",
+        "b_translit": "Kitab al-Masājid Wamwada' al-Shalat - Bab Jwaz al-Jama'ah Fi an-Nafalaha، wa-al-Salah 'ala Hasir Wakhamarah Wathuba، Waghiraha Man at-Taharat",
+        "b": "Shalat: Meluruskan barisan dan keutamaan shaf pertama",
+        "no": "661",
+        "url": "https://shamela.ws/search?q=%D8%AD%D8%AF%D8%AB%D9%86%D8%A7%20%D8%B2%D9%87%D9%8A%D8%B1%20%D8%AD%D8%B1%D8%A8%D8%8C%20%D8%AD%D8%AF%D8%AB%D9%86%D8%A7"
+      }
+    ],
+    "id": 16078
+  },
+  {
+    "arabic": "حَدَّثَنَا أَبُو بَكْرِ بْنُ أَبِي شَيْبَةَ، وَأَبُو كُرَيْبٍ قَالاَ حَدَّثَنَا عَبْدُ اللَّهِ بْنُ نُمَيْرٍ، حَدَّثَنَا هِشَامٌ، عَنْ أَبِيهِ، عَنْ عَائِشَةَ، زَوْجِ النَّبِيِّ صلى الله عليه وسلم أَنَّ رَسُولَ اللَّهِ صلى الله عليه وسلم كَانَ يُؤْتَى بِالصِّبْيَانِ فَيُبَرِّكُ عَلَيْهِمْ وَيُحَنِّكُهُمْ فَأُتِيَ بِصَبِيٍّ فَبَالَ عَلَيْهِ فَدَعَا بِمَاءٍ فَأَتْبَعَهُ بَوْلَهُ وَلَمْ يَغْسِلْهُ ‏.‏",
+    "terjemah": "Telah menceritakan kepada kami [Abu Bakar bin Abu Syaibah] dan [Abu Kuraib] keduanya berkata, telah menceritakan kepada kami [Abdullah bin Numair] telah menceritakan kepada kami [Hisyam] dari [bapaknya] dari [Aisyah] isteri Nabi shallallahu 'alaihi wasallam, bahwa Rasulullah pernah diserahi beberapa bayi supaya Rasulullah mendoakan mereka dengan keberkatan serta mentahnik (memberi asupan pertama) mereka. Beliau lalu diserahi seorang bayi yang kemudian tersebut mengencinginya, beliau lalu meminta sedikit air kemudian mencipratkan air pada bekas air kencing tersebut tanpa membasuhnya",
+    "status": "sahih",
+    "rawi_awal": "Aisyah رضي الله عنها",
+    "sources": [
+      "Muslim No. 662"
+    ],
+    "sanad": [
+      {
+        "name_ar": "الرسول محمد ﷺ",
+        "name_translit": "al-Rasūl Muḥammad ﷺ",
+        "role": "Muballigh Al-Wahyu",
+        "status": "ma'shum"
+      },
+      {
+        "name_ar": "عائشة بنت أبي بكر رضي الله عنها",
+        "name_translit": "Aisyah bint Abi Bakr",
+        "role": "Sahabat",
+        "status": "sahabat"
+      },
+      {
+        "name_ar": "باباكنيا",
+        "name_translit": "Bapaknya",
+        "role": "Tabi'in Senior",
+        "status": "tsiqah"
+      },
+      {
+        "name_ar": "هيشام",
+        "name_translit": "Hisyam",
+        "role": "Tabi'in",
+        "status": "tsiqah"
+      },
+      {
+        "name_ar": "ابدوللاه بن نوماير",
+        "name_translit": "Abdullah bin Numair",
+        "role": "Tabi'ut Tabi'in",
+        "status": "tsiqah"
+      },
+      {
+        "name_ar": "أبو كورايب",
+        "name_translit": "Abu Kuraib",
+        "role": "Tabi'ut Tabi'in",
+        "status": "tsiqah"
+      },
+      {
+        "name_ar": "أبو بكر بن أبي شيبة",
+        "name_translit": "Abu Bakr bin Abi Shaybah",
+        "role": "Guru Muslim",
+        "status": "tsiqah"
+      }
+    ],
+    "hukum_detail": "Hadis ini diriwayatkan oleh Imam Muslim dalam kitab Shahihnya dan memiliki derajat kesahihan tertinggi karena disepakati oleh para ulama hadis secara konsensus (ijma') mengenai keotentikan jalur sanad dan kebenaran matannya.",
+    "ulama": [
+      {
+        "n": "Imam Muslim",
+        "v": "Shahih (Ijma')",
+        "s": "sahih"
+      },
+      {
+        "n": "Al-Minasa Al-Hadithiyyah",
+        "v": "Shahih",
+        "s": "sahih"
+      },
+      {
+        "n": "Syaikh al-Albani",
+        "v": "Shahih",
+        "s": "sahih"
+      }
+    ],
+    "mukhrij": [
+      {
+        "n_ar": "الإمام مسلم",
+        "n_translit": "al-Imām Muslim",
+        "b_ar": "كتاب المساجد ومواضع الصلاة - باب فضل كثرة الخطا إلى المساجد",
+        "b_translit": "Kitab al-Masājid Wamwada' al-Shalat - Bab Fadhl Katharah al-Khata Ila al-Masājid",
+        "b": "Shalat: Meluruskan barisan dan keutamaan shaf pertama",
+        "no": "662",
+        "url": "https://shamela.ws/search?q=%D8%AD%D8%AF%D8%AB%D9%86%D8%A7%20%D8%A3%D8%A8%D9%88%20%D8%A8%D9%83%D8%B1%20%D8%A3%D8%A8%D9%8A"
+      }
+    ],
+    "id": 16079
+  },
+  {
+    "arabic": "وَحَدَّثَنَا زُهَيْرُ بْنُ حَرْبٍ، حَدَّثَنَا جَرِيرٌ، عَنْ هِشَامٍ، عَنْ أَبِيهِ، عَنْ عَائِشَةَ، قَالَتْ أُتِيَ رَسُولُ اللَّهِ صلى الله عليه وسلم بِصَبِيٍّ يَرْضَعُ فَبَالَ فِي حِجْرِهِ فَدَعَا بِمَاءٍ فَصَبَّهُ عَلَيْهِ ‏.‏",
+    "terjemah": "Dan telah menceritakan kepada kami [Zuhair bin Harb] telah menceritakan kepada kami [Jarir] dari [Hisyam] dari [bapaknya] dari [Aisyah] dia berkata, \"Dibawakan kepada Nabi shallallahu 'alaihi wasallam seorang bayi yang masih menyusu yang kemudian ia kencing dalam timangannya. Beliau kemudian minta air seraya menuangkannya pada bekas air kencing tersebut.\" Dan telah menceritakan kepada kami [Ishaq bin Ibrahim] telah mengabarkan kepada [Isa] telah menceritakan kepada kami [Hisyam] dengan sanad ini semisal hadits Ibnu Numair",
+    "status": "sahih",
+    "rawi_awal": "Isa رضي الله عنه",
+    "sources": [
+      "Muslim No. 663"
+    ],
+    "sanad": [
+      {
+        "name_ar": "الرسول محمد ﷺ",
+        "name_translit": "al-Rasūl Muḥammad ﷺ",
+        "role": "Muballigh Al-Wahyu",
+        "status": "ma'shum"
+      },
+      {
+        "name_ar": "يسا",
+        "name_translit": "Isa",
+        "role": "Sahabat",
+        "status": "sahabat"
+      },
+      {
+        "name_ar": "يصاق بن يبراهيم",
+        "name_translit": "Ishaq bin Ibrahim",
+        "role": "Tabi'in Senior",
+        "status": "tsiqah"
+      },
+      {
+        "name_ar": "عائشة بنت أبي بكر رضي الله عنها",
+        "name_translit": "Aisyah bint Abi Bakr",
+        "role": "Sahabat",
+        "status": "sahabat"
+      },
+      {
+        "name_ar": "باباكنيا",
+        "name_translit": "Bapaknya",
+        "role": "Tabi'ut Tabi'in",
+        "status": "tsiqah"
+      },
+      {
+        "name_ar": "هيشام",
+        "name_translit": "Hisyam",
+        "role": "Tabi'ut Tabi'in",
+        "status": "tsiqah"
+      },
+      {
+        "name_ar": "جارير",
+        "name_translit": "Jarir",
+        "role": "Tabi'ut Tabi'in",
+        "status": "tsiqah"
+      },
+      {
+        "name_ar": "زوهاير بن هارب",
+        "name_translit": "Zuhair bin Harb",
+        "role": "Guru Muslim",
+        "status": "tsiqah"
+      }
+    ],
+    "hukum_detail": "Hadis ini diriwayatkan oleh Imam Muslim dalam kitab Shahihnya dan memiliki derajat kesahihan tertinggi karena disepakati oleh para ulama hadis secara konsensus (ijma') mengenai keotentikan jalur sanad dan kebenaran matannya.",
+    "ulama": [
+      {
+        "n": "Imam Muslim",
+        "v": "Shahih (Ijma')",
+        "s": "sahih"
+      },
+      {
+        "n": "Al-Minasa Al-Hadithiyyah",
+        "v": "Shahih",
+        "s": "sahih"
+      },
+      {
+        "n": "Syaikh al-Albani",
+        "v": "Shahih",
+        "s": "sahih"
+      }
+    ],
+    "mukhrij": [
+      {
+        "n_ar": "الإمام مسلم",
+        "n_translit": "al-Imām Muslim",
+        "b_ar": "كتاب المساجد ومواضع الصلاة - باب فضل كثرة الخطا إلى المساجد",
+        "b_translit": "Kitab al-Masājid Wamwada' al-Shalat - Bab Fadhl Katharah al-Khata Ila al-Masājid",
+        "b": "Shalat: Meluruskan barisan dan keutamaan shaf pertama",
+        "no": "663",
+        "url": "https://shamela.ws/search?q=%D9%88%D8%AD%D8%AF%D8%AB%D9%86%D8%A7%20%D8%B2%D9%87%D9%8A%D8%B1%20%D8%AD%D8%B1%D8%A8%D8%8C%20%D8%AD%D8%AF%D8%AB%D9%86%D8%A7"
+      }
+    ],
+    "id": 16080
+  },
+  {
+    "arabic": "وَحَدَّثَنَا إِسْحَاقُ بْنُ إِبْرَاهِيمَ، أَخْبَرَنَا عِيسَى، حَدَّثَنَا هِشَامٌ، بِهَذَا الإِسْنَادِ مِثْلَ حَدِيثِ ابْنِ نُمَيْرٍ ‏.‏",
+    "terjemah": "",
+    "status": "sahih",
+    "rawi_awal": "Seorang Sahabat رضي الله عنه",
+    "sources": [
+      "Muslim No. 664"
+    ],
+    "sanad": [
+      {
+        "name_ar": "الرسول محمد ﷺ",
+        "name_translit": "al-Rasūl Muḥammad ﷺ",
+        "role": "Muballigh Al-Wahyu",
+        "status": "ma'shum"
+      }
+    ],
+    "hukum_detail": "Hadis ini diriwayatkan oleh Imam Muslim dalam kitab Shahihnya dan memiliki derajat kesahihan tertinggi karena disepakati oleh para ulama hadis secara konsensus (ijma') mengenai keotentikan jalur sanad dan kebenaran matannya.",
+    "ulama": [
+      {
+        "n": "Imam Muslim",
+        "v": "Shahih (Ijma')",
+        "s": "sahih"
+      },
+      {
+        "n": "Al-Minasa Al-Hadithiyyah",
+        "v": "Shahih",
+        "s": "sahih"
+      },
+      {
+        "n": "Syaikh al-Albani",
+        "v": "Shahih",
+        "s": "sahih"
+      }
+    ],
+    "mukhrij": [
+      {
+        "n_ar": "الإمام مسلم",
+        "n_translit": "al-Imām Muslim",
+        "b_ar": "كتاب المساجد ومواضع الصلاة - باب فضل كثرة الخطا إلى المساجد",
+        "b_translit": "Kitab al-Masājid Wamwada' al-Shalat - Bab Fadhl Katharah al-Khata Ila al-Masājid",
+        "b": "Shalat: Meluruskan barisan dan keutamaan shaf pertama",
+        "no": "664",
+        "url": "https://shamela.ws/search?q=%D9%88%D8%AD%D8%AF%D8%AB%D9%86%D8%A7%20%D8%A5%D8%B3%D8%AD%D8%A7%D9%82%20%D8%A5%D8%A8%D8%B1%D8%A7%D9%87%D9%8A%D9%85%D8%8C%20%D8%A3%D8%AE%D8%A8%D8%B1%D9%86%D8%A7"
+      }
+    ],
+    "id": 16081
+  },
+  {
+    "arabic": "حَدَّثَنَا مُحَمَّدُ بْنُ رُمْحِ بْنِ الْمُهَاجِرِ، أَخْبَرَنَا اللَّيْثُ، عَنِ ابْنِ شِهَابٍ، عَنْ عُبَيْدِ اللَّهِ بْنِ عَبْدِ اللَّهِ، عَنْ أُمِّ قَيْسٍ بِنْتِ مِحْصَنٍ، أَنَّهَا أَتَتْ رَسُولَ اللَّهِ صلى الله عليه وسلم بِابْنٍ لَهَا لَمْ يَأْكُلِ الطَّعَامَ فَوَضَعَتْهُ فِي حِجْرِهِ فَبَالَ - قَالَ - فَلَمْ يَزِدْ عَلَى أَنْ نَضَحَ بِالْمَاءِ ‏.‏",
+    "terjemah": "Telah menceritakan kepada kami [Muhammad bin Rumh bin al-Muhajir] telah mengabarkan kepada kami [al-Laits] dari [Ibnu Syihab] dari [Ubaidullah bin Abdullah] dari [Ummu Qais binti Mihshan] bahwa dia mendatangi Rasulullah shallallahu 'alaihi wasallam dengan membawa seorang anak laki-lakinya yang belum makan makanan, lalu dia meletakkannya di pangkuan beliau. Kemudian bayi tersebut kencing.\" Ubaidullah berkata, \"Tidaklah beliau melakukan sesuatu kecuali hanya sekedar memercikkan air (pada bekas kencingnya).\" Dan telah menceritakan kepada kami [Yahya bin Yahya] dan [Abu Bakar bin Abu Syaibah] dan [Amru an-Naqid] serta [Zuhair bin Harb] semuanya dari [Ibnu Uyainah] dari [az-Zuhri] dengan sanad ini. Dan dia sebutkan, \"Lalu beliau meminta air, lalu menyiramnya",
+    "status": "sahih",
+    "rawi_awal": "Az-Zuhri رضي الله عنه",
+    "sources": [
+      "Muslim No. 665"
+    ],
+    "sanad": [
+      {
+        "name_ar": "الرسول محمد ﷺ",
+        "name_translit": "al-Rasūl Muḥammad ﷺ",
+        "role": "Muballigh Al-Wahyu",
+        "status": "ma'shum"
+      },
+      {
+        "name_ar": "محمد بن مسلم بن شهاب الزهري",
+        "name_translit": "Muhammad bin Muslim bin Shihab az-Zuhri",
+        "role": "Tabi'in",
+        "status": "tsiqah"
+      },
+      {
+        "name_ar": "ابن ويايناه",
+        "name_translit": "Ibnu Uyainah",
+        "role": "Tabi'in Senior",
+        "status": "tsiqah"
+      },
+      {
+        "name_ar": "زوهاير بن هارب",
+        "name_translit": "Zuhair bin Harb",
+        "role": "Tabi'in",
+        "status": "tsiqah"
+      },
+      {
+        "name_ar": "امرو ان-ناقيد",
+        "name_translit": "Amru An-Naqid",
+        "role": "Tabi'ut Tabi'in",
+        "status": "tsiqah"
+      },
+      {
+        "name_ar": "أبو بكر بن أبي شيبة",
+        "name_translit": "Abu Bakr bin Abi Shaybah",
+        "role": "Tabi' at-Tabi'in",
+        "status": "tsiqah"
+      },
+      {
+        "name_ar": "ياهيا بن ياهيا",
+        "name_translit": "Yahya bin Yahya",
+        "role": "Tabi'ut Tabi'in",
+        "status": "tsiqah"
+      },
+      {
+        "name_ar": "وممو قايس بنت ميهصان",
+        "name_translit": "Ummu Qais binti Mihshan",
+        "role": "Tabi'ut Tabi'in",
+        "status": "tsiqah"
+      },
+      {
+        "name_ar": "وبايدوللاه بن ابدوللاه",
+        "name_translit": "Ubaidullah bin Abdullah",
+        "role": "Tabi'ut Tabi'in",
+        "status": "tsiqah"
+      },
+      {
+        "name_ar": "محمد بن مسلم بن شهاب الزهري",
+        "name_translit": "Muhammad bin Muslim bin Shihab az-Zuhri",
+        "role": "Tabi'in",
+        "status": "tsiqah"
+      },
+      {
+        "name_ar": "اللايث",
+        "name_translit": "Al-Laits",
+        "role": "Tabi'ut Tabi'in",
+        "status": "tsiqah"
+      },
+      {
+        "name_ar": "موهامماد بن رومه بن الموهاجير",
+        "name_translit": "Muhammad bin Rumh bin Al-Muhajir",
+        "role": "Guru Muslim",
+        "status": "tsiqah"
+      }
+    ],
+    "hukum_detail": "Hadis ini diriwayatkan oleh Imam Muslim dalam kitab Shahihnya dan memiliki derajat kesahihan tertinggi karena disepakati oleh para ulama hadis secara konsensus (ijma') mengenai keotentikan jalur sanad dan kebenaran matannya.",
+    "ulama": [
+      {
+        "n": "Imam Muslim",
+        "v": "Shahih (Ijma')",
+        "s": "sahih"
+      },
+      {
+        "n": "Al-Minasa Al-Hadithiyyah",
+        "v": "Shahih",
+        "s": "sahih"
+      },
+      {
+        "n": "Syaikh al-Albani",
+        "v": "Shahih",
+        "s": "sahih"
+      }
+    ],
+    "mukhrij": [
+      {
+        "n_ar": "الإمام مسلم",
+        "n_translit": "al-Imām Muslim",
+        "b_ar": "كتاب المساجد ومواضع الصلاة - باب فضل كثرة الخطا إلى المساجد",
+        "b_translit": "Kitab al-Masājid Wamwada' al-Shalat - Bab Fadhl Katharah al-Khata Ila al-Masājid",
+        "b": "Shalat: Perintah untuk wanita yang shalat di belakang kaum laki-laki u",
+        "no": "665",
+        "url": "https://shamela.ws/search?q=%D8%AD%D8%AF%D8%AB%D9%86%D8%A7%20%D9%85%D8%AD%D9%85%D8%AF%20%D8%B1%D9%85%D8%AD%20%D8%A7%D9%84%D9%85%D9%87%D8%A7%D8%AC%D8%B1%D8%8C"
+      }
+    ],
+    "id": 16082
+  },
+  {
+    "arabic": "وَحَدَّثَنَاهُ يَحْيَى بْنُ يَحْيَى، وَأَبُو بَكْرِ بْنُ أَبِي شَيْبَةَ وَعَمْرٌو النَّاقِدُ وَزُهَيْرُ بْنُ حَرْبٍ جَمِيعًا عَنِ ابْنِ عُيَيْنَةَ، عَنِ الزُّهْرِيِّ، بِهَذَا الإِسْنَادِ وَقَالَ فَدَعَا بِمَاءٍ فَرَشَّهُ ‏.‏",
+    "terjemah": "",
+    "status": "sahih",
+    "rawi_awal": "Seorang Sahabat رضي الله عنه",
+    "sources": [
+      "Muslim No. 666"
+    ],
+    "sanad": [
+      {
+        "name_ar": "الرسول محمد ﷺ",
+        "name_translit": "al-Rasūl Muḥammad ﷺ",
+        "role": "Muballigh Al-Wahyu",
+        "status": "ma'shum"
+      }
+    ],
+    "hukum_detail": "Hadis ini diriwayatkan oleh Imam Muslim dalam kitab Shahihnya dan memiliki derajat kesahihan tertinggi karena disepakati oleh para ulama hadis secara konsensus (ijma') mengenai keotentikan jalur sanad dan kebenaran matannya.",
+    "ulama": [
+      {
+        "n": "Imam Muslim",
+        "v": "Shahih (Ijma')",
+        "s": "sahih"
+      },
+      {
+        "n": "Al-Minasa Al-Hadithiyyah",
+        "v": "Shahih",
+        "s": "sahih"
+      },
+      {
+        "n": "Syaikh al-Albani",
+        "v": "Shahih",
+        "s": "sahih"
+      }
+    ],
+    "mukhrij": [
+      {
+        "n_ar": "الإمام مسلم",
+        "n_translit": "al-Imām Muslim",
+        "b_ar": "كتاب المساجد ومواضع الصلاة - باب المشي إلى الصلاة تمحى به الخطايا، وترفع به الدرجات",
+        "b_translit": "Kitab al-Masājid Wamwada' al-Shalat - Bab al-Mashi Ila al-Shalat Tamaha Bah al-Khataya، Watarafa' Bah ad-Darajat",
+        "b": "Shalat: Keluarnya wanita ke masjid jika tidak ada fitnah",
+        "no": "666",
+        "url": "https://shamela.ws/search?q=%D9%88%D8%AD%D8%AF%D8%AB%D9%86%D8%A7%D9%87%20%D9%8A%D8%AD%D9%8A%D9%89%20%D9%8A%D8%AD%D9%8A%D9%89%D8%8C%20%D9%88%D8%A3%D8%A8%D9%88"
+      }
+    ],
+    "id": 16083
+  },
+  {
+    "arabic": "وَحَدَّثَنِيهِ حَرْمَلَةُ بْنُ يَحْيَى، أَخْبَرَنَا ابْنُ وَهْبٍ، أَخْبَرَنِي يُونُسُ بْنُ يَزِيدَ، أَنَّ ابْنَ شِهَابٍ، أَخْبَرَهُ قَالَ أَخْبَرَنِي عُبَيْدُ اللَّهِ بْنُ عَبْدِ اللَّهِ بْنِ عُتْبَةَ بْنِ مَسْعُودٍ، أَنَّ أَمَّ قَيْسٍ بِنْتَ مِحْصَنٍ، - وَكَانَتْ مِنَ الْمُهَاجِرَاتِ الأُوَلِ اللاَّتِي بَايَعْنَ رَسُولَ اللَّهِ صلى الله عليه وسلم وَهِيَ أُخْتُ عُكَّاشَةَ بْنِ مِحْصَنٍ أَحَدُ بَنِي أَسَدِ بْنِ خُزَيْمَةَ - قَالَ أَخْبَرَتْنِي أَنَّهَا أَتَتْ رَسُولَ اللَّهِ صلى الله عليه وسلم بِابْنٍ لَهَا لَمْ يَبْلُغْ أَنْ يَأْكُلَ الطَّعَامَ - قَالَ عُبَيْدُ اللَّهِ - أَخْبَرَتْنِي أَنَّ ابْنَهَا ذَاكَ بَالَ فِي حِجْرِ رَسُولِ اللَّهِ صلى الله عليه وسلم فَدَعَا رَسُولُ اللَّهِ صلى الله عليه وسلم بِمَاءٍ فَنَضَحَهُ عَلَى ثَوْبِهِ وَلَمْ يَغْسِلْهُ غَسْلاً ‏.‏",
+    "terjemah": "Dan telah menceritakan kepada kami [Harmalah bin Yahya] telah mengabarkan kepada kami [Ibnu Wahab] telah mengabarkan kepada kami [Yunus bin Yazid] bahwa [Ibnu Syihab] telah mengabarkan kepadanya, dia berkata, telah mengabarkan kepadaku [Ubaidullah bin Abdullah bin Utbah bin Mas'ud] bahwa [Ummu Qais binti Mihshan] -seorang wanitayang pernah hijrah pertama-tama dan berbaiat kepada Rasulullah shallallahu 'alaihi wasallam, dan dia adalah saudari Ukkasyah bin Mihshan, salah seorang dari bani Asad bin Khuzaimah-, Ubaidullah berkata, \"Ummu Qais telah mengabarkan kepadaku bahwa dia pernah datang kepada Rasulullah shallallahu 'alaihi wasallam dengan membawa bayi laki-lakinya yang belum makan makanan.\" Ubaidullah melanjutkan ucapannya, \"Ummu Qais kemudian mengabarkan kepadaku bahwa bayinya kencing pada pangkuan Rasulullah shallallahu 'alaihi wasallam, Rasulullah shallallahu 'alaihi wasallam lalu meminta air seraya memercikkannya pada bajunya, dan beliau tidak mencucinya dengan sebenar-benarnya mencuci",
+    "status": "sahih",
+    "rawi_awal": "Ummu Qais binti Mihshan رضي الله عنه",
+    "sources": [
+      "Muslim No. 667"
+    ],
+    "sanad": [
+      {
+        "name_ar": "الرسول محمد ﷺ",
+        "name_translit": "al-Rasūl Muḥammad ﷺ",
+        "role": "Muballigh Al-Wahyu",
+        "status": "ma'shum"
+      },
+      {
+        "name_ar": "وممو قايس بنت ميهصان",
+        "name_translit": "Ummu Qais binti Mihshan",
+        "role": "Sahabat",
+        "status": "sahabat"
+      },
+      {
+        "name_ar": "وبايدوللاه بن ابدوللاه بن وتباه بن ماس'ود",
+        "name_translit": "Ubaidullah bin Abdullah bin Utbah bin Mas'ud",
+        "role": "Tabi'in Senior",
+        "status": "tsiqah"
+      },
+      {
+        "name_ar": "محمد بن مسلم بن شهاب الزهري",
+        "name_translit": "Muhammad bin Muslim bin Shihab az-Zuhri",
+        "role": "Tabi'in",
+        "status": "tsiqah"
+      },
+      {
+        "name_ar": "يونوس بن يازيد",
+        "name_translit": "Yunus bin Yazid",
+        "role": "Tabi'ut Tabi'in",
+        "status": "tsiqah"
+      },
+      {
+        "name_ar": "ابن واهاب",
+        "name_translit": "Ibnu Wahab",
+        "role": "Tabi'ut Tabi'in",
+        "status": "tsiqah"
+      },
+      {
+        "name_ar": "هارمالاه بن ياهيا",
+        "name_translit": "Harmalah bin Yahya",
+        "role": "Guru Muslim",
+        "status": "tsiqah"
+      }
+    ],
+    "hukum_detail": "Hadis ini diriwayatkan oleh Imam Muslim dalam kitab Shahihnya dan memiliki derajat kesahihan tertinggi karena disepakati oleh para ulama hadis secara konsensus (ijma') mengenai keotentikan jalur sanad dan kebenaran matannya.",
+    "ulama": [
+      {
+        "n": "Imam Muslim",
+        "v": "Shahih (Ijma')",
+        "s": "sahih"
+      },
+      {
+        "n": "Al-Minasa Al-Hadithiyyah",
+        "v": "Shahih",
+        "s": "sahih"
+      },
+      {
+        "n": "Syaikh al-Albani",
+        "v": "Shahih",
+        "s": "sahih"
+      }
+    ],
+    "mukhrij": [
+      {
+        "n_ar": "الإمام مسلم",
+        "n_translit": "al-Imām Muslim",
+        "b_ar": "كتاب المساجد ومواضع الصلاة - باب المشي إلى الصلاة تمحى به الخطايا، وترفع به الدرجات",
+        "b_translit": "Kitab al-Masājid Wamwada' al-Shalat - Bab al-Mashi Ila al-Shalat Tamaha Bah al-Khataya، Watarafa' Bah ad-Darajat",
+        "b": "Shalat: Keluarnya wanita ke masjid jika tidak ada fitnah",
+        "no": "667",
+        "url": "https://shamela.ws/search?q=%D9%88%D8%AD%D8%AF%D8%AB%D9%86%D9%8A%D9%87%20%D8%AD%D8%B1%D9%85%D9%84%D8%A9%20%D9%8A%D8%AD%D9%8A%D9%89%D8%8C%20%D8%A3%D8%AE%D8%A8%D8%B1%D9%86%D8%A7"
+      }
+    ],
+    "id": 16084
+  },
+  {
+    "arabic": "وَحَدَّثَنَا يَحْيَى بْنُ يَحْيَى، أَخْبَرَنَا خَالِدُ بْنُ عَبْدِ اللَّهِ، عَنْ خَالِدٍ، عَنْ أَبِي مَعْشَرٍ، عَنْ إِبْرَاهِيمَ، عَنْ عَلْقَمَةَ، وَالأَسْوَدِ، أَنَّ رَجُلاً، نَزَلَ بِعَائِشَةَ فَأَصْبَحَ يَغْسِلُ ثَوْبَهُ فَقَالَتْ عَائِشَةُ إِنَّمَا كَانَ يُجْزِئُكَ إِنْ رَأَيْتَهُ أَنْ تَغْسِلَ مَكَانَهُ فَإِنْ لَمْ تَرَ نَضَحْتَ حَوْلَهُ وَلَقَدْ رَأَيْتُنِي أَفْرُكُهُ مِنْ ثَوْبِ رَسُولِ اللَّهِ صلى الله عليه وسلم فَرْكًا فَيُصَلِّي فِيهِ ‏.‏",
+    "terjemah": "Telah menceritakan kepada kami [Yahya bin Yahya] telah mengabarkan kepada kami [Khalid bin Abdullah] dari [Khalid] dari [Abu Ma'syar] dari [Ibrahim] dari [Alqamah] dan [al-Aswad] bahwa seorang laki-laki singgah di tempat Aisyah, lalu pada pagi harinya dia mencuci pakaiannya. Maka [Aisyah] berkata, 'Sepatutnya kamu membasuh sebagiannya saja, jika kamu melihat kotorannya, maka basuhlah tempat kotor tersebut. Sebaliknya jika kamu tidak melihatnya, cukuplah kamu memercikkan air di sekitarnya saja. Sesungguhnya aku pernah menggaruk air mani yang terdapat pada pakaian Rasulullah shallallahu 'alaihi wasallam, lalu beliau menggunakan pakaian tersebut untuk mendirikan shalat",
+    "status": "sahih",
+    "rawi_awal": "Aisyah رضي الله عنها",
+    "sources": [
+      "Muslim No. 668"
+    ],
+    "sanad": [
+      {
+        "name_ar": "الرسول محمد ﷺ",
+        "name_translit": "al-Rasūl Muḥammad ﷺ",
+        "role": "Muballigh Al-Wahyu",
+        "status": "ma'shum"
+      },
+      {
+        "name_ar": "عائشة بنت أبي بكر رضي الله عنها",
+        "name_translit": "Aisyah bint Abi Bakr",
+        "role": "Sahabat",
+        "status": "sahabat"
+      },
+      {
+        "name_ar": "الاسواد",
+        "name_translit": "Al-Aswad",
+        "role": "Tabi'in Senior",
+        "status": "tsiqah"
+      },
+      {
+        "name_ar": "القاماه",
+        "name_translit": "Alqamah",
+        "role": "Tabi'in",
+        "status": "tsiqah"
+      },
+      {
+        "name_ar": "يبراهيم",
+        "name_translit": "Ibrahim",
+        "role": "Tabi'ut Tabi'in",
+        "status": "tsiqah"
+      },
+      {
+        "name_ar": "أبو ما'شار",
+        "name_translit": "Abu Ma'syar",
+        "role": "Tabi'ut Tabi'in",
+        "status": "tsiqah"
+      },
+      {
+        "name_ar": "خاليد",
+        "name_translit": "Khalid",
+        "role": "Tabi'ut Tabi'in",
+        "status": "tsiqah"
+      },
+      {
+        "name_ar": "خاليد بن ابدوللاه",
+        "name_translit": "Khalid bin Abdullah",
+        "role": "Tabi'ut Tabi'in",
+        "status": "tsiqah"
+      },
+      {
+        "name_ar": "ياهيا بن ياهيا",
+        "name_translit": "Yahya bin Yahya",
+        "role": "Guru Muslim",
+        "status": "tsiqah"
+      }
+    ],
+    "hukum_detail": "Hadis ini diriwayatkan oleh Imam Muslim dalam kitab Shahihnya dan memiliki derajat kesahihan tertinggi karena disepakati oleh para ulama hadis secara konsensus (ijma') mengenai keotentikan jalur sanad dan kebenaran matannya.",
+    "ulama": [
+      {
+        "n": "Imam Muslim",
+        "v": "Shahih (Ijma')",
+        "s": "sahih"
+      },
+      {
+        "n": "Al-Minasa Al-Hadithiyyah",
+        "v": "Shahih",
+        "s": "sahih"
+      },
+      {
+        "n": "Syaikh al-Albani",
+        "v": "Shahih",
+        "s": "sahih"
+      }
+    ],
+    "mukhrij": [
+      {
+        "n_ar": "الإمام مسلم",
+        "n_translit": "al-Imām Muslim",
+        "b_ar": "كتاب المساجد ومواضع الصلاة - باب المشي إلى الصلاة تمحى به الخطايا، وترفع به الدرجات",
+        "b_translit": "Kitab al-Masājid Wamwada' al-Shalat - Bab al-Mashi Ila al-Shalat Tamaha Bah al-Khataya، Watarafa' Bah ad-Darajat",
+        "b": "Shalat: Keluarnya wanita ke masjid jika tidak ada fitnah",
+        "no": "668",
+        "url": "https://shamela.ws/search?q=%D9%88%D8%AD%D8%AF%D8%AB%D9%86%D8%A7%20%D9%8A%D8%AD%D9%8A%D9%89%20%D9%8A%D8%AD%D9%8A%D9%89%D8%8C%20%D8%A3%D8%AE%D8%A8%D8%B1%D9%86%D8%A7"
+      }
+    ],
+    "id": 16085
+  },
+  {
+    "arabic": "وَحَدَّثَنَا عُمَرُ بْنُ حَفْصِ بْنِ غِيَاثٍ، حَدَّثَنَا أَبِي، عَنِ الأَعْمَشِ، عَنْ إِبْرَاهِيمَ، عَنِ الأَسْوَدِ، وَهَمَّامٍ، عَنْ عَائِشَةَ، فِي الْمَنِيِّ قَالَتْ كُنْتُ أَفْرُكُهُ مِنْ ثَوْبِ رَسُولِ اللَّهِ صلى الله عليه وسلم ‏.‏",
+    "terjemah": "",
+    "status": "sahih",
+    "rawi_awal": "Seorang Sahabat رضي الله عنه",
+    "sources": [
+      "Muslim No. 669"
+    ],
+    "sanad": [
+      {
+        "name_ar": "الرسول محمد ﷺ",
+        "name_translit": "al-Rasūl Muḥammad ﷺ",
+        "role": "Muballigh Al-Wahyu",
+        "status": "ma'shum"
+      }
+    ],
+    "hukum_detail": "Hadis ini diriwayatkan oleh Imam Muslim dalam kitab Shahihnya dan memiliki derajat kesahihan tertinggi karena disepakati oleh para ulama hadis secara konsensus (ijma') mengenai keotentikan jalur sanad dan kebenaran matannya.",
+    "ulama": [
+      {
+        "n": "Imam Muslim",
+        "v": "Shahih (Ijma')",
+        "s": "sahih"
+      },
+      {
+        "n": "Al-Minasa Al-Hadithiyyah",
+        "v": "Shahih",
+        "s": "sahih"
+      },
+      {
+        "n": "Syaikh al-Albani",
+        "v": "Shahih",
+        "s": "sahih"
+      }
+    ],
+    "mukhrij": [
+      {
+        "n_ar": "الإمام مسلم",
+        "n_translit": "al-Imām Muslim",
+        "b_ar": "كتاب المساجد ومواضع الصلاة - باب المشي إلى الصلاة تمحى به الخطايا، وترفع به الدرجات",
+        "b_translit": "Kitab al-Masājid Wamwada' al-Shalat - Bab al-Mashi Ila al-Shalat Tamaha Bah al-Khataya، Watarafa' Bah ad-Darajat",
+        "b": "Buku Umum: Buku Umum",
+        "no": "669",
+        "url": "https://shamela.ws/search?q=%D9%88%D8%AD%D8%AF%D8%AB%D9%86%D8%A7%20%D8%B9%D9%85%D8%B1%20%D8%AD%D9%81%D8%B5%20%D8%BA%D9%8A%D8%A7%D8%AB%D8%8C"
+      }
+    ],
+    "id": 16086
+  },
+  {
+    "arabic": "حَدَّثَنَا قُتَيْبَةُ بْنُ سَعِيدٍ، حَدَّثَنَا حَمَّادٌ، - يَعْنِي ابْنَ زَيْدٍ - عَنْ هِشَامِ بْنِ حَسَّانَ، ح وَحَدَّثَنَا إِسْحَاقُ بْنُ إِبْرَاهِيمَ، أَخْبَرَنَا عَبْدَةُ بْنُ سُلَيْمَانَ، حَدَّثَنَا ابْنُ أَبِي عَرُوبَةَ، جَمِيعًا عَنْ أَبِي مَعْشَرٍ، ح وَحَدَّثَنَا أَبُو بَكْرِ بْنُ أَبِي شَيْبَةَ، حَدَّثَنَا هُشَيْمٌ، عَنْ مُغِيرَةَ، ح وَحَدَّثَنِي مُحَمَّدُ بْنُ حَاتِمٍ، حَدَّثَنَا عَبْدُ الرَّحْمَنِ بْنُ مَهْدِيٍّ، عَنْ مَهْدِيِّ بْنِ مَيْمُونٍ، عَنْ وَاصِلٍ الأَحْدَبِ، ح وَحَدَّثَنِي ابْنُ حَاتِمٍ، حَدَّثَنَا إِسْحَاقُ بْنُ مَنْصُورٍ، حَدَّثَنَا إِسْرَائِيلُ، عَنْ مَنْصُورٍ، وَمُغِيرَةَ، كُلُّ هَؤُلاَءِ عَنْ إِبْرَاهِيمَ، عَنِ الأَسْوَدِ، عَنْ عَائِشَةَ، فِي حَتِّ الْمَنِيِّ مِنْ ثَوْبِ رَسُولِ اللَّهِ صلى الله عليه وسلم نَحْوَ حَدِيثِ خَالِدٍ عَنْ أَبِي مَعْشَرٍ ‏.‏",
+    "terjemah": "Dan telah menceritakan kepada kami [Umar bin Hafs bin Ghiyats] telah menceritakan kepada kami [bapakku] dari [al-A'masy] dari [Ibrahim] dari [al-Aswad], dan [Hammam] dari [Aisyah] tentang air mani, dia berkata, \"Saya pernah mengerik mani dari baju Rasulullah shallallahu 'alaihi wasallam.\" Telah menceritakan kepada kami [Qutaibah bin Sa'id] telah menceritakan kepada kami [Hammad] -yaitu Ibnu Zaid- dari [Hisyam bin Hassan]. (dalam riwayat lain disebutkan) Dan telah menceritakan kepada kami [Ishaq bin Ibrahim] telah mengabarkan kepada kami ['Abdah bin Sulaiman] telah menceritakan kepada kami [Ibnu Abu 'Arubah] semuanya (meriwayatkan) dari [Abu Ma'syar]. (dalam riwayat lain disebutkan) Dan telah menceritakan kepada kami [Abu Bakar bin Abu Syaibah] telah menceritakan kepada kami [Husyaim] dari [Mughirah]. (dalam riwayat lain disebutkan) Dan telah menceritakan kepadaku [Muhammad bin Hatim] telah menceritakan kepada kami [Abdurrahman bin Mahdi] dari [Mahdi bin Maimun] dari [Wasil bin al-Ahdab]. (dalam riwayat lain disebutkan) telah menceritakan kepadaku [Ibnu Hatim] telah menceritakan kepada kami [Ishaq bin Manshur] telah menceritakan kepada kami [Israil] dari [Manshur] dan [Mughirah] mereka semuanya meriwayatkan dari [Ibrahim] dari [al-Aswad] dari [Aisyah] dalam hal memenggosok mani dari baju Rasulullah shallallahu 'alaihi wasallam, ' semisal hadits Khalid dari Abu Ma'syar.\" Dan telah menceritakan kepadaku [Muhammad bin Hatim] telah menceritakan kepada kami [Ibnu Uyainah] dari [Manshur] dari [Ibrahim] dari [Hammam] dari [Aisyah] semisal hadits mereka",
+    "status": "sahih",
+    "rawi_awal": "Hisyam bin Hassan رضي الله عنه",
+    "sources": [
+      "Muslim No. 670"
+    ],
+    "sanad": [
+      {
+        "name_ar": "الرسول محمد ﷺ",
+        "name_translit": "al-Rasūl Muḥammad ﷺ",
+        "role": "Muballigh Al-Wahyu",
+        "status": "ma'shum"
+      },
+      {
+        "name_ar": "هيشام بن هاسسان",
+        "name_translit": "Hisyam bin Hassan",
+        "role": "Sahabat",
+        "status": "sahabat"
+      },
+      {
+        "name_ar": "هامماد",
+        "name_translit": "Hammad",
+        "role": "Tabi'in Senior",
+        "status": "tsiqah"
+      },
+      {
+        "name_ar": "قتيبة بن سعيد",
+        "name_translit": "Qutaibah bin Sa'id",
+        "role": "Tabi' at-Tabi'in",
+        "status": "tsiqah"
+      },
+      {
+        "name_ar": "عائشة بنت أبي بكر رضي الله عنها",
+        "name_translit": "Aisyah bint Abi Bakr",
+        "role": "Sahabat",
+        "status": "sahabat"
+      },
+      {
+        "name_ar": "هاممام",
+        "name_translit": "Hammam",
+        "role": "Tabi'ut Tabi'in",
+        "status": "tsiqah"
+      },
+      {
+        "name_ar": "الاسواد",
+        "name_translit": "Al-Aswad",
+        "role": "Tabi'ut Tabi'in",
+        "status": "tsiqah"
+      },
+      {
+        "name_ar": "يبراهيم",
+        "name_translit": "Ibrahim",
+        "role": "Tabi'ut Tabi'in",
+        "status": "tsiqah"
+      },
+      {
+        "name_ar": "الا'ماش",
+        "name_translit": "Al-A'masy",
+        "role": "Tabi'ut Tabi'in",
+        "status": "tsiqah"
+      },
+      {
+        "name_ar": "باباككو",
+        "name_translit": "Bapakku",
+        "role": "Tabi'ut Tabi'in",
+        "status": "tsiqah"
+      },
+      {
+        "name_ar": "ومار بن هافس بن غياث",
+        "name_translit": "Umar bin Hafs bin Ghiyats",
+        "role": "Guru Muslim",
+        "status": "tsiqah"
+      }
+    ],
+    "hukum_detail": "Hadis ini diriwayatkan oleh Imam Muslim dalam kitab Shahihnya dan memiliki derajat kesahihan tertinggi karena disepakati oleh para ulama hadis secara konsensus (ijma') mengenai keotentikan jalur sanad dan kebenaran matannya.",
+    "ulama": [
+      {
+        "n": "Imam Muslim",
+        "v": "Shahih (Ijma')",
+        "s": "sahih"
+      },
+      {
+        "n": "Al-Minasa Al-Hadithiyyah",
+        "v": "Shahih",
+        "s": "sahih"
+      },
+      {
+        "n": "Syaikh al-Albani",
+        "v": "Shahih",
+        "s": "sahih"
+      }
+    ],
+    "mukhrij": [
+      {
+        "n_ar": "الإمام مسلم",
+        "n_translit": "al-Imām Muslim",
+        "b_ar": "كتاب المساجد ومواضع الصلاة - باب فضل الجلوس في مصلاه بعد الصبح، وفضل المساجد",
+        "b_translit": "Kitab al-Masājid Wamwada' al-Shalat - Bab Fadhl al-Jalus Fi Masalah Ba'ad as-Sabaha، wa-Fadhl al-Masājid",
+        "b": "Shalat: Keluarnya wanita ke masjid jika tidak ada fitnah",
+        "no": "670",
+        "url": "https://shamela.ws/search?q=%D8%AD%D8%AF%D8%AB%D9%86%D8%A7%20%D9%82%D8%AA%D9%8A%D8%A8%D8%A9%20%D8%B3%D8%B9%D9%8A%D8%AF%D8%8C%20%D8%AD%D8%AF%D8%AB%D9%86%D8%A7"
+      }
+    ],
+    "id": 16087
+  },
+  {
+    "arabic": "وَحَدَّثَنِي مُحَمَّدُ بْنُ حَاتِمٍ، حَدَّثَنَا ابْنُ عُيَيْنَةَ، عَنْ مَنْصُورٍ، عَنْ إِبْرَاهِيمَ، عَنْ هَمَّامٍ، عَنْ عَائِشَةَ، بِنَحْوِ حَدِيثِهِمْ ‏.‏",
+    "terjemah": "",
+    "status": "sahih",
+    "rawi_awal": "Seorang Sahabat رضي الله عنه",
+    "sources": [
+      "Muslim No. 671"
+    ],
+    "sanad": [
+      {
+        "name_ar": "الرسول محمد ﷺ",
+        "name_translit": "al-Rasūl Muḥammad ﷺ",
+        "role": "Muballigh Al-Wahyu",
+        "status": "ma'shum"
+      }
+    ],
+    "hukum_detail": "Hadis ini diriwayatkan oleh Imam Muslim dalam kitab Shahihnya dan memiliki derajat kesahihan tertinggi karena disepakati oleh para ulama hadis secara konsensus (ijma') mengenai keotentikan jalur sanad dan kebenaran matannya.",
+    "ulama": [
+      {
+        "n": "Imam Muslim",
+        "v": "Shahih (Ijma')",
+        "s": "sahih"
+      },
+      {
+        "n": "Al-Minasa Al-Hadithiyyah",
+        "v": "Shahih",
+        "s": "sahih"
+      },
+      {
+        "n": "Syaikh al-Albani",
+        "v": "Shahih",
+        "s": "sahih"
+      }
+    ],
+    "mukhrij": [
+      {
+        "n_ar": "الإمام مسلم",
+        "n_translit": "al-Imām Muslim",
+        "b_ar": "كتاب المساجد ومواضع الصلاة - باب فضل الجلوس في مصلاه بعد الصبح، وفضل المساجد",
+        "b_translit": "Kitab al-Masājid Wamwada' al-Shalat - Bab Fadhl al-Jalus Fi Masalah Ba'ad as-Sabaha، wa-Fadhl al-Masājid",
+        "b": "Shalat: Keluarnya wanita ke masjid jika tidak ada fitnah",
+        "no": "671",
+        "url": "https://shamela.ws/search?q=%D9%88%D8%AD%D8%AF%D8%AB%D9%86%D9%8A%20%D9%85%D8%AD%D9%85%D8%AF%20%D8%AD%D8%A7%D8%AA%D9%85%D8%8C%20%D8%AD%D8%AF%D8%AB%D9%86%D8%A7"
+      }
+    ],
+    "id": 16088
+  },
+  {
+    "arabic": "وَحَدَّثَنَا أَبُو بَكْرِ بْنُ أَبِي شَيْبَةَ، حَدَّثَنَا مُحَمَّدُ بْنُ بِشْرٍ، عَنْ عَمْرِو بْنِ مَيْمُونٍ، قَالَ سَأَلْتُ سُلَيْمَانَ بْنَ يَسَارٍ عَنِ الْمَنِيِّ، يُصِيبُ ثَوْبَ الرَّجُلِ أَيَغْسِلُهُ أَمْ يَغْسِلُ الثَّوْبَ فَقَالَ أَخْبَرَتْنِي عَائِشَةُ أَنَّ رَسُولَ اللَّهِ صلى الله عليه وسلم كَانَ يَغْسِلُ الْمَنِيَّ ثُمَّ يَخْرُجُ إِلَى الصَّلاَةِ فِي ذَلِكَ الثَّوْبِ وَأَنَا أَنْظُرُ إِلَى أَثَرِ الْغَسْلِ فِيهِ ‏.‏",
+    "terjemah": "Telah menceritakan kepada kami [Abu Bakar bin Abu Syaibah] telah menceritakan kepada kami [Muhammad bin Bisyr] dari [Amru bin Maimun] dia berkata, \"Saya bertanya kepada [Sulaiman bin Yasar] tentang mani yang mengenai baju seorang laki-laki, apakah dia harus mencucinya (bekasnya) atau mencuci bajunya?\" Maka dia menjawab, \" [Aisyah] telah mengabarkan kepadaku, bahwa Rasulullah shallallahu 'alaihi wasallam dahulu mencuci mani kemudian keluar menuju shalat dengan mengenakan baju tersebut, sedangkan saya melihat bekas cuciannya itu.\" Dan telah menceritakan kepada kami [Abu Kamil al-Jahdari] telah menceritakan kepada kami [Abdul Wahid] -yaitu Ibnu Ziyad-. (dalam riwayat lain disebutkan) Dan telah menceritakan kepada kami [Abu Kuraib] telah mengabarkan kepada kami [Ibnu al-Mubarak] dan [Ibnu Abu Zaidah] mereka semua meriwayatkan dari [Amru bin Maimun] dengan isnad ini, sedangkan Ibnu Abu Zaidah maka haditsnya sebagaimana Ibnu Bisyr mengatakan, \"Bahwa Rasulullah shallallahu 'alaihi wasallam mencuci mani.\" Sedangkan Ibnu al-Mubarak dan Abdul Wahid, maka dalam hadits mereka berdua Aisyah berkata, \"Saya dahulu mencuci mani dari baju Rasulullah shallallahu 'alaihi wasallam",
+    "status": "sahih",
+    "rawi_awal": "Abdul Wahid رضي الله عنه",
+    "sources": [
+      "Muslim No. 672"
+    ],
+    "sanad": [
+      {
+        "name_ar": "الرسول محمد ﷺ",
+        "name_translit": "al-Rasūl Muḥammad ﷺ",
+        "role": "Muballigh Al-Wahyu",
+        "status": "ma'shum"
+      },
+      {
+        "name_ar": "عبد ال واهيد",
+        "name_translit": "Abdul Wahid",
+        "role": "Sahabat",
+        "status": "sahabat"
+      },
+      {
+        "name_ar": "أبو كاميل الجاهداري",
+        "name_translit": "Abu Kamil Al-Jahdari",
+        "role": "Tabi'in Senior",
+        "status": "tsiqah"
+      },
+      {
+        "name_ar": "عائشة بنت أبي بكر رضي الله عنها",
+        "name_translit": "Aisyah bint Abi Bakr",
+        "role": "Sahabat",
+        "status": "sahabat"
+      },
+      {
+        "name_ar": "سولايمان بن ياسار",
+        "name_translit": "Sulaiman bin Yasar",
+        "role": "Tabi'ut Tabi'in",
+        "status": "tsiqah"
+      },
+      {
+        "name_ar": "امرو بن مايمون",
+        "name_translit": "Amru bin Maimun",
+        "role": "Tabi'ut Tabi'in",
+        "status": "tsiqah"
+      },
+      {
+        "name_ar": "موهامماد بن بيشر",
+        "name_translit": "Muhammad bin Bisyr",
+        "role": "Tabi'ut Tabi'in",
+        "status": "tsiqah"
+      },
+      {
+        "name_ar": "أبو بكر بن أبي شيبة",
+        "name_translit": "Abu Bakr bin Abi Shaybah",
+        "role": "Guru Muslim",
+        "status": "tsiqah"
+      }
+    ],
+    "hukum_detail": "Hadis ini diriwayatkan oleh Imam Muslim dalam kitab Shahihnya dan memiliki derajat kesahihan tertinggi karena disepakati oleh para ulama hadis secara konsensus (ijma') mengenai keotentikan jalur sanad dan kebenaran matannya.",
+    "ulama": [
+      {
+        "n": "Imam Muslim",
+        "v": "Shahih (Ijma')",
+        "s": "sahih"
+      },
+      {
+        "n": "Al-Minasa Al-Hadithiyyah",
+        "v": "Shahih",
+        "s": "sahih"
+      },
+      {
+        "n": "Syaikh al-Albani",
+        "v": "Shahih",
+        "s": "sahih"
+      }
+    ],
+    "mukhrij": [
+      {
+        "n_ar": "الإمام مسلم",
+        "n_translit": "al-Imām Muslim",
+        "b_ar": "كتاب المساجد ومواضع الصلاة - باب من أحق بالإمامة",
+        "b_translit": "Kitab al-Masājid Wamwada' al-Shalat - Bab Man Ahaq BalImamah",
+        "b": "Shalat: Keluarnya wanita ke masjid jika tidak ada fitnah",
+        "no": "672",
+        "url": "https://shamela.ws/search?q=%D9%88%D8%AD%D8%AF%D8%AB%D9%86%D8%A7%20%D8%A3%D8%A8%D9%88%20%D8%A8%D9%83%D8%B1%20%D8%A3%D8%A8%D9%8A"
+      }
+    ],
+    "id": 16089
+  },
+  {
+    "arabic": "وَحَدَّثَنَا أَبُو كَامِلٍ الْجَحْدَرِيُّ، حَدَّثَنَا عَبْدُ الْوَاحِدِ، - يَعْنِي ابْنَ زِيَادٍ ح وَحَدَّثَنَا أَبُو كُرَيْبٍ، أَخْبَرَنَا ابْنُ الْمُبَارَكِ، وَابْنُ أَبِي زَائِدَةَ، كُلُّهُمْ عَنْ عَمْرِو بْنِ مَيْمُونٍ، بِهَذَا الإِسْنَادِ أَمَّا ابْنُ أَبِي زَائِدَةَ فَحَدِيثُهُ كَمَا قَالَ ابْنُ بِشْرٍ أَنَّ رَسُولَ اللَّهِ صلى الله عليه وسلم كَانَ يَغْسِلُ الْمَنِيَّ وَأَمَّا ابْنُ الْمُبَارَكِ وَعَبْدُ الْوَاحِدِ فَفِي حَدِيثِهِمَا قَالَتْ كُنْتُ أَغْسِلُهُ مِنْ ثَوْبِ رَسُولِ اللَّهِ صلى الله عليه وسلم ‏.‏",
+    "terjemah": "",
+    "status": "sahih",
+    "rawi_awal": "Seorang Sahabat رضي الله عنه",
+    "sources": [
+      "Muslim No. 673"
+    ],
+    "sanad": [
+      {
+        "name_ar": "الرسول محمد ﷺ",
+        "name_translit": "al-Rasūl Muḥammad ﷺ",
+        "role": "Muballigh Al-Wahyu",
+        "status": "ma'shum"
+      }
+    ],
+    "hukum_detail": "Hadis ini diriwayatkan oleh Imam Muslim dalam kitab Shahihnya dan memiliki derajat kesahihan tertinggi karena disepakati oleh para ulama hadis secara konsensus (ijma') mengenai keotentikan jalur sanad dan kebenaran matannya.",
+    "ulama": [
+      {
+        "n": "Imam Muslim",
+        "v": "Shahih (Ijma')",
+        "s": "sahih"
+      },
+      {
+        "n": "Al-Minasa Al-Hadithiyyah",
+        "v": "Shahih",
+        "s": "sahih"
+      },
+      {
+        "n": "Syaikh al-Albani",
+        "v": "Shahih",
+        "s": "sahih"
+      }
+    ],
+    "mukhrij": [
+      {
+        "n_ar": "الإمام مسلم",
+        "n_translit": "al-Imām Muslim",
+        "b_ar": "كتاب المساجد ومواضع الصلاة - باب من أحق بالإمامة",
+        "b_translit": "Kitab al-Masājid Wamwada' al-Shalat - Bab Man Ahaq BalImamah",
+        "b": "Shalat: Keluarnya wanita ke masjid jika tidak ada fitnah",
+        "no": "673",
+        "url": "https://shamela.ws/search?q=%D9%88%D8%AD%D8%AF%D8%AB%D9%86%D8%A7%20%D8%A3%D8%A8%D9%88%20%D9%83%D8%A7%D9%85%D9%84%20%D8%A7%D9%84%D8%AC%D8%AD%D8%AF%D8%B1%D9%8A%D8%8C"
+      }
+    ],
+    "id": 16090
+  },
+  {
+    "arabic": "وَحَدَّثَنَا أَحْمَدُ بْنُ جَوَّاسٍ الْحَنَفِيُّ أَبُو عَاصِمٍ، حَدَّثَنَا أَبُو الأَحْوَصِ، عَنْ شَبِيبِ بْنِ غَرْقَدَةَ، عَنْ عَبْدِ اللَّهِ بْنِ شِهَابٍ الْخَوْلاَنِيِّ، قَالَ كُنْتُ نَازِلاً عَلَى عَائِشَةَ فَاحْتَلَمْتُ فِي ثَوْبَىَّ فَغَمَسْتُهُمَا فِي الْمَاءِ فَرَأَتْنِي جَارِيَةٌ لِعَائِشَةَ فَأَخْبَرَتْهَا فَبَعَثَتْ إِلَىَّ عَائِشَةُ فَقَالَتْ مَا حَمَلَكَ عَلَى مَا صَنَعْتَ بِثَوْبَيْكَ قَالَ قُلْتُ رَأَيْتُ مَا يَرَى النَّائِمُ فِي مَنَامِهِ ‏.‏ قَالَتْ هَلْ رَأَيْتَ فِيهِمَا شَيْئًا ‏.‏ قُلْتُ لاَ ‏.‏ قَالَتْ فَلَوْ رَأَيْتَ شَيْئًا غَسَلْتَهُ لَقَدْ رَأَيْتُنِي وَإِنِّي لأَحُكُّهُ مِنْ ثَوْبِ رَسُولِ اللَّهِ صلى الله عليه وسلم يَابِسًا بِظُفُرِي ‏.‏",
+    "terjemah": "Dan telah menceritakan kepada kami [Ahmad bin Jawwas al-Hanafi Abu Ashim] telah menceritakan kepada kami [Abu al-Ahwash] dari [Syabib bin Gharqadah] dari [Abdullah bin Syihab al-Khaulani] dia berkata, \"Aku mengunjungi [Aisyah], lalu aku bermimpi dan mengeluarkan mani pada bajuku, lalu aku mencelupkannya pada air, saat budak Aisyah melihat tindakanku hingga ia pun mengabarkannya kepada Aisyah. Aisyah kemudian mengutusnya kembali untuk menemuiku seranya berkata, 'Apa yang mendorongmu untuk mencelupkan kedua bajumu? ' Abdullah berkata, \"Aku lalu menjawab, 'Aku telah bermimpi basah sebagaimana orang yang tidur bermimpi.' Aisyah bertanya, 'Apakah kamu telah melihat sesuatu padanya? ' Aku menjawab, 'Tidak.' Aisyah berkata, 'Kalau kamu melihat sesuatu yang telah kamu cuci (mani), maka sungguh aku mengeriknya (mani) yangtelah kering dari baju Rasulullah shallallahu 'alaihi wasallam dengan kukuku",
+    "status": "sahih",
+    "rawi_awal": "Aisyah رضي الله عنها",
+    "sources": [
+      "Muslim No. 674"
+    ],
+    "sanad": [
+      {
+        "name_ar": "الرسول محمد ﷺ",
+        "name_translit": "al-Rasūl Muḥammad ﷺ",
+        "role": "Muballigh Al-Wahyu",
+        "status": "ma'shum"
+      },
+      {
+        "name_ar": "عائشة بنت أبي بكر رضي الله عنها",
+        "name_translit": "Aisyah bint Abi Bakr",
+        "role": "Sahabat",
+        "status": "sahabat"
+      },
+      {
+        "name_ar": "ابدوللاه بن شيهاب الخاولاني",
+        "name_translit": "Abdullah bin Syihab Al-Khaulani",
+        "role": "Tabi'in Senior",
+        "status": "tsiqah"
+      },
+      {
+        "name_ar": "شابيب بن غارقاداه",
+        "name_translit": "Syabib bin Gharqadah",
+        "role": "Tabi'in",
+        "status": "tsiqah"
+      },
+      {
+        "name_ar": "أبو الاهواص",
+        "name_translit": "Abu Al-Ahwash",
+        "role": "Tabi'ut Tabi'in",
+        "status": "tsiqah"
+      },
+      {
+        "name_ar": "اهماد بن جاواس الهانافي أبو اصيم",
+        "name_translit": "Ahmad bin Jawwas Al-Hanafi Abu Ashim",
+        "role": "Guru Muslim",
+        "status": "tsiqah"
+      }
+    ],
+    "hukum_detail": "Hadis ini diriwayatkan oleh Imam Muslim dalam kitab Shahihnya dan memiliki derajat kesahihan tertinggi karena disepakati oleh para ulama hadis secara konsensus (ijma') mengenai keotentikan jalur sanad dan kebenaran matannya.",
+    "ulama": [
+      {
+        "n": "Imam Muslim",
+        "v": "Shahih (Ijma')",
+        "s": "sahih"
+      },
+      {
+        "n": "Al-Minasa Al-Hadithiyyah",
+        "v": "Shahih",
+        "s": "sahih"
+      },
+      {
+        "n": "Syaikh al-Albani",
+        "v": "Shahih",
+        "s": "sahih"
+      }
+    ],
+    "mukhrij": [
+      {
+        "n_ar": "الإمام مسلم",
+        "n_translit": "al-Imām Muslim",
+        "b_ar": "كتاب المساجد ومواضع الصلاة - باب من أحق بالإمامة",
+        "b_translit": "Kitab al-Masājid Wamwada' al-Shalat - Bab Man Ahaq BalImamah",
+        "b": "Shalat: Keluarnya wanita ke masjid jika tidak ada fitnah",
+        "no": "674",
+        "url": "https://shamela.ws/search?q=%D9%88%D8%AD%D8%AF%D8%AB%D9%86%D8%A7%20%D8%A3%D8%AD%D9%85%D8%AF%20%D8%AC%D9%88%D8%A7%D8%B3%20%D8%A7%D9%84%D8%AD%D9%86%D9%81%D9%8A"
+      }
+    ],
+    "id": 16091
+  },
+  {
+    "arabic": "وَحَدَّثَنَا أَبُو بَكْرِ بْنُ أَبِي شَيْبَةَ، حَدَّثَنَا وَكِيعٌ، حَدَّثَنَا هِشَامُ بْنُ عُرْوَةَ، ح وَحَدَّثَنِي مُحَمَّدُ بْنُ حَاتِمٍ، - وَاللَّفْظُ لَهُ - حَدَّثَنَا يَحْيَى بْنُ سَعِيدٍ، عَنْ هِشَامِ بْنِ عُرْوَةَ، قَالَ حَدَّثَتْنِي فَاطِمَةُ، عَنْ أَسْمَاءَ، قَالَتْ جَاءَتِ امْرَأَةٌ إِلَى النَّبِيِّ صلى الله عليه وسلم فَقَالَتْ إِحْدَانَا يُصِيبُ ثَوْبَهَا مِنْ دَمِ الْحَيْضَةِ كَيْفَ تَصْنَعُ بِهِ قَالَ ‏ \"‏ تَحُتُّهُ ثُمَّ تَقْرُصُهُ بِالْمَاءِ ثُمَّ تَنْضَحُهُ ثُمَّ تُصَلِّي فِيهِ ‏\"‏ ‏.‏",
+    "terjemah": "Dan telah menceritakan kepada kami [Abu Bakar bin Abu Syaibah] telah menceritakan kepada kami [Waki'] telah menceritakan kepada kami [Hisyam bin Urwah]. (dalam riwayat lain disebutkan) Dan telah menceritakan kepada kami [Muhammad bin Hatim] dan lafazh tersebut miliknya, telah menceritakan kepada kami [Yahya bin Sa'id] dari [Hisyam bin Urwah] dia berkata, telah menceritakan kepada kami [Fatimah] dari [Asma'] dia berkata, \"Seorang perempuan datang menemui Nabi shallallahu 'alaihi wasallam seraya berkata, 'Pakaian salah seorang dari kalangan kami terkena darah haid. Apa yang harus dia lakukan? ' Beliau bersabda: \"Keriklah darah itu (terlebih dahulu), kemudian bilaslah ia dengan air, kemudian siramlah ia. Setelah itu (kamu boleh) menggunakannya untuk mendirikan shalat.\" Dan telah menceritakan kepada kami [Abu Kuraib] telah menceritakan kepada kami [Ibnu Numair]. (dalam riwayat lain disebutkan) Dan telah menceritakan kepada kami [Abu ath-Thahir] telah mengabarkan kepada kami [Ibnu Wahab] telah mengabarkan kepada kami [Yahya bin Abdullah bin Salim] dan [Malik bin Anas] serta [Amru bin al-Harits] semuanya dari [Hisyam bin Urwah] dengan sanad ini seperti hadits Yahya bin Sa'id",
+    "status": "sahih",
+    "rawi_awal": "Hisyam bin Urwah رضي الله عنه",
+    "sources": [
+      "Muslim No. 675"
+    ],
+    "sanad": [
+      {
+        "name_ar": "الرسول محمد ﷺ",
+        "name_translit": "al-Rasūl Muḥammad ﷺ",
+        "role": "Muballigh Al-Wahyu",
+        "status": "ma'shum"
+      },
+      {
+        "name_ar": "هيشام بن ورواه",
+        "name_translit": "Hisyam bin Urwah",
+        "role": "Sahabat",
+        "status": "sahabat"
+      },
+      {
+        "name_ar": "وكيع بن الجراح",
+        "name_translit": "Waki' bin al-Jarrah",
+        "role": "Tabi' at-Tabi'in",
+        "status": "tsiqah"
+      },
+      {
+        "name_ar": "أبو بكر بن أبي شيبة",
+        "name_translit": "Abu Bakr bin Abi Shaybah",
+        "role": "Guru Muslim",
+        "status": "tsiqah"
+      }
+    ],
+    "hukum_detail": "Hadis ini diriwayatkan oleh Imam Muslim dalam kitab Shahihnya dan memiliki derajat kesahihan tertinggi karena disepakati oleh para ulama hadis secara konsensus (ijma') mengenai keotentikan jalur sanad dan kebenaran matannya.",
+    "ulama": [
+      {
+        "n": "Imam Muslim",
+        "v": "Shahih (Ijma')",
+        "s": "sahih"
+      },
+      {
+        "n": "Al-Minasa Al-Hadithiyyah",
+        "v": "Shahih",
+        "s": "sahih"
+      },
+      {
+        "n": "Syaikh al-Albani",
+        "v": "Shahih",
+        "s": "sahih"
+      }
+    ],
+    "mukhrij": [
+      {
+        "n_ar": "الإمام مسلم",
+        "n_translit": "al-Imām Muslim",
+        "b_ar": "كتاب المساجد ومواضع الصلاة - باب استحباب القنوت في جميع الصلاة إذا نزلت بالمسلمين نازلة",
+        "b_translit": "Kitab al-Masājid Wamwada' al-Shalat - Bab Istiḥbāb al-Qanut Fi Jami' al-Shalat Idhā Nazalat Balamasalamin Nazalah",
+        "b": "Shalat: Keluarnya wanita ke masjid jika tidak ada fitnah",
+        "no": "675",
+        "url": "https://shamela.ws/search?q=%D9%88%D8%AD%D8%AF%D8%AB%D9%86%D8%A7%20%D8%A3%D8%A8%D9%88%20%D8%A8%D9%83%D8%B1%20%D8%A3%D8%A8%D9%8A"
+      }
+    ],
+    "id": 16092
+  },
+  {
+    "arabic": "وَحَدَّثَنَا أَبُو كُرَيْبٍ، حَدَّثَنَا ابْنُ نُمَيْرٍ، ح وَحَدَّثَنِي أَبُو الطَّاهِرِ، أَخْبَرَنِي ابْنُ وَهْبٍ، أَخْبَرَنِي يَحْيَى بْنُ عَبْدِ اللَّهِ بْنِ سَالِمٍ، وَمَالِكُ بْنُ أَنَسٍ، وَعَمْرُو بْنُ الْحَارِثِ، كُلُّهُمْ عَنْ هِشَامِ بْنِ عُرْوَةَ، بِهَذَا الإِسْنَادِ مِثْلَ حَدِيثِ يَحْيَى بْنِ سَعِيدٍ ‏.‏",
+    "terjemah": "",
+    "status": "sahih",
+    "rawi_awal": "Seorang Sahabat رضي الله عنه",
+    "sources": [
+      "Muslim No. 676"
+    ],
+    "sanad": [
+      {
+        "name_ar": "الرسول محمد ﷺ",
+        "name_translit": "al-Rasūl Muḥammad ﷺ",
+        "role": "Muballigh Al-Wahyu",
+        "status": "ma'shum"
+      }
+    ],
+    "hukum_detail": "Hadis ini diriwayatkan oleh Imam Muslim dalam kitab Shahihnya dan memiliki derajat kesahihan tertinggi karena disepakati oleh para ulama hadis secara konsensus (ijma') mengenai keotentikan jalur sanad dan kebenaran matannya.",
+    "ulama": [
+      {
+        "n": "Imam Muslim",
+        "v": "Shahih (Ijma')",
+        "s": "sahih"
+      },
+      {
+        "n": "Al-Minasa Al-Hadithiyyah",
+        "v": "Shahih",
+        "s": "sahih"
+      },
+      {
+        "n": "Syaikh al-Albani",
+        "v": "Shahih",
+        "s": "sahih"
+      }
+    ],
+    "mukhrij": [
+      {
+        "n_ar": "الإمام مسلم",
+        "n_translit": "al-Imām Muslim",
+        "b_ar": "كتاب المساجد ومواضع الصلاة - باب استحباب القنوت في جميع الصلاة إذا نزلت بالمسلمين نازلة",
+        "b_translit": "Kitab al-Masājid Wamwada' al-Shalat - Bab Istiḥbāb al-Qanut Fi Jami' al-Shalat Idhā Nazalat Balamasalamin Nazalah",
+        "b": "Shalat: Keluarnya wanita ke masjid jika tidak ada fitnah",
+        "no": "676",
+        "url": "https://shamela.ws/search?q=%D9%88%D8%AD%D8%AF%D8%AB%D9%86%D8%A7%20%D8%A3%D8%A8%D9%88%20%D9%83%D8%B1%D9%8A%D8%A8%D8%8C%20%D8%AD%D8%AF%D8%AB%D9%86%D8%A7"
+      }
+    ],
+    "id": 16093
+  },
+  {
+    "arabic": "وَحَدَّثَنَا أَبُو سَعِيدٍ الأَشَجُّ، وَأَبُو كُرَيْبٍ مُحَمَّدُ بْنُ الْعَلاَءِ وَإِسْحَاقُ بْنُ إِبْرَاهِيمَ قَالَ إِسْحَاقُ أَخْبَرَنَا وَقَالَ الآخَرَانِ، حَدَّثَنَا وَكِيعٌ، حَدَّثَنَا الأَعْمَشُ، قَالَ سَمِعْتُ مُجَاهِدًا، يُحَدِّثُ عَنْ طَاوُسٍ، عَنِ ابْنِ عَبَّاسٍ، قَالَ مَرَّ رَسُولُ اللَّهِ صلى الله عليه وسلم عَلَى قَبْرَيْنِ فَقَالَ ‏\"‏ أَمَا إِنَّهُمَا لَيُعَذَّبَانِ وَمَا يُعَذَّبَانِ فِي كَبِيرٍ أَمَّا أَحَدُهُمَا فَكَانَ يَمْشِي بِالنَّمِيمَةِ وَأَمَّا الآخَرُ فَكَانَ لاَ يَسْتَتِرُ مِنْ بَوْلِهِ ‏\"‏ ‏.‏ قَالَ فَدَعَا بِعَسِيبٍ رَطْبٍ فَشَقَّهُ بِاثْنَيْنِ ثُمَّ غَرَسَ عَلَى هَذَا وَاحِدًا وَعَلَى هَذَا وَاحِدًا ثُمَّ قَالَ ‏\"‏ لَعَلَّهُ أَنْ يُخَفَّفَ عَنْهُمَا مَا لَمْ يَيْبَسَا ‏\"‏ ‏.‏",
+    "terjemah": "Dan telah menceritakan kepada kami [Abu Sa'id al-Asyaj] dan [Abu Kuraib Muhammad bin al-Ala'] serta [Ishaq bin Ibrahim], Ishaq berkata, telah mengabarkan kepada kami, sedangkan dua orang lainnya berkata, telah menceritakan kepada kami [Waki'] telah menceritakan kepada kami [al-A'masy] dia berkata, saya mendengar [Mujahid] menceritakan dari [Thawus] dari [Ibnu Abbas] dia berkata, \"Rasulullah shallallahu 'alaihi wasallam melewati dua kuburan, beliau lalu bersabda: \"Ketahuilah, sesungguhnya dua mayat ini sedang disiksa. Dan mereka berdua disiksa bukan karena melakukan dosa besar. Salah seorang di antara mereka disiksa karena suka mengadu-domba sedangkan yang lainnya disiksa karena tidak memasang satir saat kencing.\" Kemudian beliau meminta pelepah kurma basah, lalu membelahnya menjadi dua. Kemudian beliau menanam salah satunya pada kubur yang pertama dan yang satu lagi pada kubur yang kedua sambil bersabda: \"Semoga pelepah ini bisa meringankan siksa keduanya, selama ia belum kering.\" Telah menceritakan kepadaku tentangnya [Ahmad bin Yusuf al-Azdi] telah menceritakan kepada kami [Mu'alla bin Asad] telah menceritakan kepada kami [Abdul Wahid] dari [Sulaiman al-A'masy] dengan sanad ini, hanya saja dia menyebutkan, \"Sedangkan yang lain tidak berhati-hati (membersihkan) saat kencing",
+    "status": "sahih",
+    "rawi_awal": "Sulaiman Al-A'masy رضي الله عنه",
+    "sources": [
+      "Muslim No. 677"
+    ],
+    "sanad": [
+      {
+        "name_ar": "الرسول محمد ﷺ",
+        "name_translit": "al-Rasūl Muḥammad ﷺ",
+        "role": "Muballigh Al-Wahyu",
+        "status": "ma'shum"
+      },
+      {
+        "name_ar": "سولايمان الا'ماش",
+        "name_translit": "Sulaiman Al-A'masy",
+        "role": "Sahabat",
+        "status": "sahabat"
+      },
+      {
+        "name_ar": "عبد ال واهيد",
+        "name_translit": "Abdul Wahid",
+        "role": "Tabi'in Senior",
+        "status": "tsiqah"
+      },
+      {
+        "name_ar": "مو'اللا بن اساد",
+        "name_translit": "Mu'alla bin Asad",
+        "role": "Tabi'in",
+        "status": "tsiqah"
+      },
+      {
+        "name_ar": "اهماد بن يوسوف الازدي",
+        "name_translit": "Ahmad bin Yusuf Al-Azdi",
+        "role": "Tabi'ut Tabi'in",
+        "status": "tsiqah"
+      },
+      {
+        "name_ar": "عبد الله بن عباس رضي الله عنه",
+        "name_translit": "Abdullah bin Abbas",
+        "role": "Sahabat",
+        "status": "sahabat"
+      },
+      {
+        "name_ar": "طاوس",
+        "name_translit": "Thawus",
+        "role": "Tabi'ut Tabi'in",
+        "status": "tsiqah"
+      },
+      {
+        "name_ar": "موجاهيد",
+        "name_translit": "Mujahid",
+        "role": "Tabi'ut Tabi'in",
+        "status": "tsiqah"
+      },
+      {
+        "name_ar": "الا'ماش",
+        "name_translit": "Al-A'masy",
+        "role": "Tabi'ut Tabi'in",
+        "status": "tsiqah"
+      },
+      {
+        "name_ar": "وكيع بن الجراح",
+        "name_translit": "Waki' bin al-Jarrah",
+        "role": "Tabi' at-Tabi'in",
+        "status": "tsiqah"
+      },
+      {
+        "name_ar": "يصاق بن يبراهيم",
+        "name_translit": "Ishaq bin Ibrahim",
+        "role": "Tabi'ut Tabi'in",
+        "status": "tsiqah"
+      },
+      {
+        "name_ar": "أبو كورايب موهامماد بن الالا'",
+        "name_translit": "Abu Kuraib Muhammad bin Al-Ala'",
+        "role": "Tabi'ut Tabi'in",
+        "status": "tsiqah"
+      },
+      {
+        "name_ar": "أبو سا'يد الاشاج",
+        "name_translit": "Abu Sa'id Al-Asyaj",
+        "role": "Guru Muslim",
+        "status": "tsiqah"
+      }
+    ],
+    "hukum_detail": "Hadis ini diriwayatkan oleh Imam Muslim dalam kitab Shahihnya dan memiliki derajat kesahihan tertinggi karena disepakati oleh para ulama hadis secara konsensus (ijma') mengenai keotentikan jalur sanad dan kebenaran matannya.",
+    "ulama": [
+      {
+        "n": "Imam Muslim",
+        "v": "Shahih (Ijma')",
+        "s": "sahih"
+      },
+      {
+        "n": "Al-Minasa Al-Hadithiyyah",
+        "v": "Shahih",
+        "s": "sahih"
+      },
+      {
+        "n": "Syaikh al-Albani",
+        "v": "Shahih",
+        "s": "sahih"
+      }
+    ],
+    "mukhrij": [
+      {
+        "n_ar": "الإمام مسلم",
+        "n_translit": "al-Imām Muslim",
+        "b_ar": "كتاب المساجد ومواضع الصلاة - باب استحباب القنوت في جميع الصلاة إذا نزلت بالمسلمين نازلة",
+        "b_translit": "Kitab al-Masājid Wamwada' al-Shalat - Bab Istiḥbāb al-Qanut Fi Jami' al-Shalat Idhā Nazalat Balamasalamin Nazalah",
+        "b": "Shalat: Sedang dalam memperpanjang bacaan dalam shalat yang bacaannya",
+        "no": "677",
+        "url": "https://shamela.ws/search?q=%D9%88%D8%AD%D8%AF%D8%AB%D9%86%D8%A7%20%D8%A3%D8%A8%D9%88%20%D8%B3%D8%B9%D9%8A%D8%AF%20%D8%A7%D9%84%D8%A3%D8%B4%D8%AC%D8%8C"
+      }
+    ],
+    "id": 16094
+  },
+  {
+    "arabic": "حَدَّثَنِيهِ أَحْمَدُ بْنُ يُوسُفَ الأَزْدِيُّ، حَدَّثَنَا مُعَلَّى بْنُ أَسَدٍ، حَدَّثَنَا عَبْدُ الْوَاحِدِ، عَنْ سُلَيْمَانَ الأَعْمَشِ، بِهَذَا الإِسْنَادِ غَيْرَ أَنَّهُ قَالَ ‏ \"‏ وَكَانَ الآخَرُ لاَ يَسْتَنْزِهُ عَنِ الْبَوْلِ أَوْ مِنَ الْبَوْلِ ‏\"‏ ‏.‏",
+    "terjemah": "",
+    "status": "sahih",
+    "rawi_awal": "Seorang Sahabat رضي الله عنه",
+    "sources": [
+      "Muslim No. 678"
+    ],
+    "sanad": [
+      {
+        "name_ar": "الرسول محمد ﷺ",
+        "name_translit": "al-Rasūl Muḥammad ﷺ",
+        "role": "Muballigh Al-Wahyu",
+        "status": "ma'shum"
+      }
+    ],
+    "hukum_detail": "Hadis ini diriwayatkan oleh Imam Muslim dalam kitab Shahihnya dan memiliki derajat kesahihan tertinggi karena disepakati oleh para ulama hadis secara konsensus (ijma') mengenai keotentikan jalur sanad dan kebenaran matannya.",
+    "ulama": [
+      {
+        "n": "Imam Muslim",
+        "v": "Shahih (Ijma')",
+        "s": "sahih"
+      },
+      {
+        "n": "Al-Minasa Al-Hadithiyyah",
+        "v": "Shahih",
+        "s": "sahih"
+      },
+      {
+        "n": "Syaikh al-Albani",
+        "v": "Shahih",
+        "s": "sahih"
+      }
+    ],
+    "mukhrij": [
+      {
+        "n_ar": "الإمام مسلم",
+        "n_translit": "al-Imām Muslim",
+        "b_ar": "كتاب المساجد ومواضع الصلاة - باب استحباب القنوت في جميع الصلاة إذا نزلت بالمسلمين نازلة",
+        "b_translit": "Kitab al-Masājid Wamwada' al-Shalat - Bab Istiḥbāb al-Qanut Fi Jami' al-Shalat Idhā Nazalat Balamasalamin Nazalah",
+        "b": "Shalat: Sedang dalam memperpanjang bacaan dalam shalat yang bacaannya",
+        "no": "678",
+        "url": "https://shamela.ws/search?q=%D8%AD%D8%AF%D8%AB%D9%86%D9%8A%D9%87%20%D8%A3%D8%AD%D9%85%D8%AF%20%D9%8A%D9%88%D8%B3%D9%81%20%D8%A7%D9%84%D8%A3%D8%B2%D8%AF%D9%8A%D8%8C"
+      }
+    ],
+    "id": 16095
+  },
+  {
+    "arabic": "حَدَّثَنَا أَبُو بَكْرِ بْنُ أَبِي شَيْبَةَ، وَزُهَيْرُ بْنُ حَرْبٍ، وَإِسْحَاقُ بْنُ إِبْرَاهِيمَ، قَالَ إِسْحَاقُ أَخْبَرَنَا وَقَالَ الآخَرَانِ، حَدَّثَنَا جَرِيرٌ، عَنْ مَنْصُورٍ، عَنْ إِبْرَاهِيمَ، عَنِ الأَسْوَدِ، عَنْ عَائِشَةَ، قَالَتْ كَانَ إِحْدَانَا إِذَا كَانَتْ حَائِضًا أَمَرَهَا رَسُولُ اللَّهِ صلى الله عليه وسلم فَتَأْتَزِرُ بِإِزَارٍ ثُمَّ يُبَاشِرُهَا ‏.‏",
+    "terjemah": "Telah menceritakan kepada kami [Abu Bakar bin Abu Syaibah] dan [Zuhair bin Harb] serta [Ishaq bin Ibrahim], Ishaq berkata, telah mengabarkan kepada kami, sedangkan dua orang lainnya berkata, telah menceritakan kepada kami [Jarir] dari [Manshur] dari [Ibrahim] dari [al-Aswad] dari [Aisyah] dia berkata, \"Rasulullah shallallahu 'alaihi wasallam memerintahkan salah seorang di antara kami yang sedang haid supaya memakai sarung sebagai pelapis, kemudian beliau mencumbunya",
+    "status": "sahih",
+    "rawi_awal": "Aisyah رضي الله عنها",
+    "sources": [
+      "Muslim No. 679"
+    ],
+    "sanad": [
+      {
+        "name_ar": "الرسول محمد ﷺ",
+        "name_translit": "al-Rasūl Muḥammad ﷺ",
+        "role": "Muballigh Al-Wahyu",
+        "status": "ma'shum"
+      },
+      {
+        "name_ar": "عائشة بنت أبي بكر رضي الله عنها",
+        "name_translit": "Aisyah bint Abi Bakr",
+        "role": "Sahabat",
+        "status": "sahabat"
+      },
+      {
+        "name_ar": "الاسواد",
+        "name_translit": "Al-Aswad",
+        "role": "Tabi'in Senior",
+        "status": "tsiqah"
+      },
+      {
+        "name_ar": "يبراهيم",
+        "name_translit": "Ibrahim",
+        "role": "Tabi'in",
+        "status": "tsiqah"
+      },
+      {
+        "name_ar": "مانصور",
+        "name_translit": "Manshur",
+        "role": "Tabi'ut Tabi'in",
+        "status": "tsiqah"
+      },
+      {
+        "name_ar": "جارير",
+        "name_translit": "Jarir",
+        "role": "Tabi'ut Tabi'in",
+        "status": "tsiqah"
+      },
+      {
+        "name_ar": "يصاق بن يبراهيم",
+        "name_translit": "Ishaq bin Ibrahim",
+        "role": "Tabi'ut Tabi'in",
+        "status": "tsiqah"
+      },
+      {
+        "name_ar": "زوهاير بن هارب",
+        "name_translit": "Zuhair bin Harb",
+        "role": "Tabi'ut Tabi'in",
+        "status": "tsiqah"
+      },
+      {
+        "name_ar": "أبو بكر بن أبي شيبة",
+        "name_translit": "Abu Bakr bin Abi Shaybah",
+        "role": "Guru Muslim",
+        "status": "tsiqah"
+      }
+    ],
+    "hukum_detail": "Hadis ini diriwayatkan oleh Imam Muslim dalam kitab Shahihnya dan memiliki derajat kesahihan tertinggi karena disepakati oleh para ulama hadis secara konsensus (ijma') mengenai keotentikan jalur sanad dan kebenaran matannya.",
+    "ulama": [
+      {
+        "n": "Imam Muslim",
+        "v": "Shahih (Ijma')",
+        "s": "sahih"
+      },
+      {
+        "n": "Al-Minasa Al-Hadithiyyah",
+        "v": "Shahih",
+        "s": "sahih"
+      },
+      {
+        "n": "Syaikh al-Albani",
+        "v": "Shahih",
+        "s": "sahih"
+      }
+    ],
+    "mukhrij": [
+      {
+        "n_ar": "الإمام مسلم",
+        "n_translit": "al-Imām Muslim",
+        "b_ar": "كتاب المساجد ومواضع الصلاة - باب استحباب القنوت في جميع الصلاة إذا نزلت بالمسلمين نازلة",
+        "b_translit": "Kitab al-Masājid Wamwada' al-Shalat - Bab Istiḥbāb al-Qanut Fi Jami' al-Shalat Idhā Nazalat Balamasalamin Nazalah",
+        "b": "Shalat: Mendengar bacaan",
+        "no": "679",
+        "url": "https://shamela.ws/search?q=%D8%AD%D8%AF%D8%AB%D9%86%D8%A7%20%D8%A3%D8%A8%D9%88%20%D8%A8%D9%83%D8%B1%20%D8%A3%D8%A8%D9%8A"
+      }
+    ],
+    "id": 16096
+  },
+  {
+    "arabic": "وَحَدَّثَنَا أَبُو بَكْرِ بْنُ أَبِي شَيْبَةَ، حَدَّثَنَا عَلِيُّ بْنُ مُسْهِرٍ، عَنِ الشَّيْبَانِيِّ، ح وَحَدَّثَنِي عَلِيُّ بْنُ حُجْرٍ السَّعْدِيُّ، - وَاللَّفْظُ لَهُ - أَخْبَرَنَا عَلِيُّ بْنُ مُسْهِرٍ، أَخْبَرَنَا أَبُو إِسْحَاقَ، عَنْ عَبْدِ الرَّحْمَنِ بْنِ الأَسْوَدِ، عَنْ أَبِيهِ، عَنْ عَائِشَةَ، قَالَتْ كَانَ إِحْدَانَا إِذَا كَانَتْ حَائِضًا أَمَرَهَا رَسُولُ اللَّهِ صلى الله عليه وسلم أَنْ تَأْتَزِرَ فِي فَوْرِ حَيْضَتِهَا ثُمَّ يُبَاشِرُهَا ‏.‏ قَالَتْ وَأَيُّكُمْ يَمْلِكُ إِرْبَهُ كَمَا كَانَ رَسُولُ اللَّهِ صلى الله عليه وسلم يَمْلِكُ إِرْبَهُ ‏.‏",
+    "terjemah": "Dan telah menceritakan kepada kami [Abu Bakar bin Abu Syaibah] telah menceritakan kepada kami [Ali bin Mushir] dari [asy-Syaibani]. (dalam riwayat lain disebutkan) Dan telah menceritakan kepada kami [Ali bin Hujr as-Sa'di] dan lafazh tersebut miliknya, telah mengabarkan kepada kami [Ali bin Mushir] telah mengabarkan kepada kami [Abu Ishaq] dari [Abdurrahman bin al-Aswad] dari [bapaknya] dari [Aisyah] dia berkata, \"Dahulu apabila salah seorang dari kami haid, maka Rasulullah shallallahu 'alaihi wasallam memerintahkan kepadanya untuk memakai sarung, kemudian beliau mencumbunya.\" Aisyah berkata lagi, \"Siapakah di antara kalian yang mampu menahan syahwatnya sebagaimana Rasulullah shallallahu 'alaihi wasallam menahan syahwatnya",
+    "status": "sahih",
+    "rawi_awal": "Asy-Syaibani رضي الله عنه",
+    "sources": [
+      "Muslim No. 680"
+    ],
+    "sanad": [
+      {
+        "name_ar": "الرسول محمد ﷺ",
+        "name_translit": "al-Rasūl Muḥammad ﷺ",
+        "role": "Muballigh Al-Wahyu",
+        "status": "ma'shum"
+      },
+      {
+        "name_ar": "اش-شايباني",
+        "name_translit": "Asy-Syaibani",
+        "role": "Sahabat",
+        "status": "sahabat"
+      },
+      {
+        "name_ar": "الي بن موصير",
+        "name_translit": "Ali bin Mushir",
+        "role": "Tabi'in Senior",
+        "status": "tsiqah"
+      },
+      {
+        "name_ar": "أبو بكر بن أبي شيبة",
+        "name_translit": "Abu Bakr bin Abi Shaybah",
+        "role": "Guru Muslim",
+        "status": "tsiqah"
+      }
+    ],
+    "hukum_detail": "Hadis ini diriwayatkan oleh Imam Muslim dalam kitab Shahihnya dan memiliki derajat kesahihan tertinggi karena disepakati oleh para ulama hadis secara konsensus (ijma') mengenai keotentikan jalur sanad dan kebenaran matannya.",
+    "ulama": [
+      {
+        "n": "Imam Muslim",
+        "v": "Shahih (Ijma')",
+        "s": "sahih"
+      },
+      {
+        "n": "Al-Minasa Al-Hadithiyyah",
+        "v": "Shahih",
+        "s": "sahih"
+      },
+      {
+        "n": "Syaikh al-Albani",
+        "v": "Shahih",
+        "s": "sahih"
+      }
+    ],
+    "mukhrij": [
+      {
+        "n_ar": "الإمام مسلم",
+        "n_translit": "al-Imām Muslim",
+        "b_ar": "كتاب المساجد ومواضع الصلاة - باب قضاء الصلاة الفائتة، واستحباب تعجيل قضائها",
+        "b_translit": "Kitab al-Masājid Wamwada' al-Shalat - Bab Qada' al-Shalat al-Fa'ataha، wa-Istiḥbāb Ta'ajil Qada'aha",
+        "b": "Shalat: Mendengar bacaan",
+        "no": "680",
+        "url": "https://shamela.ws/search?q=%D9%88%D8%AD%D8%AF%D8%AB%D9%86%D8%A7%20%D8%A3%D8%A8%D9%88%20%D8%A8%D9%83%D8%B1%20%D8%A3%D8%A8%D9%8A"
+      }
+    ],
+    "id": 16097
+  },
+  {
+    "arabic": "حَدَّثَنَا يَحْيَى بْنُ يَحْيَى، أَخْبَرَنَا خَالِدُ بْنُ عَبْدِ اللَّهِ، عَنِ الشَّيْبَانِيِّ، عَنْ عَبْدِ اللَّهِ بْنِ شَدَّادٍ، عَنْ مَيْمُونَةَ، قَالَتْ كَانَ رَسُولُ اللَّهِ صلى الله عليه وسلم يُبَاشِرُ نِسَاءَهُ فَوْقَ الإِزَارِ وَهُنَّ حُيَّضٌ ‏.‏",
+    "terjemah": "Telah menceritakan kepada kami [Yahya bin Yahya] telah mengabarkan kepada kami [Khalid bin Abdullah] dari [asy-Syaibani] dari [Abdullah bin Syaddad] dari [Maimunah] dia berkata, \"Rasulullah shallallahu 'alaihi wasallam mencumbu isteri-isterinya di atas (berlapiskan) sarung, sedangkan mereka dalam keadaan haid",
+    "status": "sahih",
+    "rawi_awal": "Maimunah رضي الله عنه",
+    "sources": [
+      "Muslim No. 681"
+    ],
+    "sanad": [
+      {
+        "name_ar": "الرسول محمد ﷺ",
+        "name_translit": "al-Rasūl Muḥammad ﷺ",
+        "role": "Muballigh Al-Wahyu",
+        "status": "ma'shum"
+      },
+      {
+        "name_ar": "مايموناه",
+        "name_translit": "Maimunah",
+        "role": "Sahabat",
+        "status": "sahabat"
+      },
+      {
+        "name_ar": "ابدوللاه بن شادداد",
+        "name_translit": "Abdullah bin Syaddad",
+        "role": "Tabi'in Senior",
+        "status": "tsiqah"
+      },
+      {
+        "name_ar": "اش-شايباني",
+        "name_translit": "Asy-Syaibani",
+        "role": "Tabi'in",
+        "status": "tsiqah"
+      },
+      {
+        "name_ar": "خاليد بن ابدوللاه",
+        "name_translit": "Khalid bin Abdullah",
+        "role": "Tabi'ut Tabi'in",
+        "status": "tsiqah"
+      },
+      {
+        "name_ar": "ياهيا بن ياهيا",
+        "name_translit": "Yahya bin Yahya",
+        "role": "Guru Muslim",
+        "status": "tsiqah"
+      }
+    ],
+    "hukum_detail": "Hadis ini diriwayatkan oleh Imam Muslim dalam kitab Shahihnya dan memiliki derajat kesahihan tertinggi karena disepakati oleh para ulama hadis secara konsensus (ijma') mengenai keotentikan jalur sanad dan kebenaran matannya.",
+    "ulama": [
+      {
+        "n": "Imam Muslim",
+        "v": "Shahih (Ijma')",
+        "s": "sahih"
+      },
+      {
+        "n": "Al-Minasa Al-Hadithiyyah",
+        "v": "Shahih",
+        "s": "sahih"
+      },
+      {
+        "n": "Syaikh al-Albani",
+        "v": "Shahih",
+        "s": "sahih"
+      }
+    ],
+    "mukhrij": [
+      {
+        "n_ar": "الإمام مسلم",
+        "n_translit": "al-Imām Muslim",
+        "b_ar": "كتاب المساجد ومواضع الصلاة - باب قضاء الصلاة الفائتة، واستحباب تعجيل قضائها",
+        "b_translit": "Kitab al-Masājid Wamwada' al-Shalat - Bab Qada' al-Shalat al-Fa'ataha، wa-Istiḥbāb Ta'ajil Qada'aha",
+        "b": "Shalat: Mengeraskan bacaan dalam shalat subuh dan membaca untuk jin",
+        "no": "681",
+        "url": "https://shamela.ws/search?q=%D8%AD%D8%AF%D8%AB%D9%86%D8%A7%20%D9%8A%D8%AD%D9%8A%D9%89%20%D9%8A%D8%AD%D9%8A%D9%89%D8%8C%20%D8%A3%D8%AE%D8%A8%D8%B1%D9%86%D8%A7"
+      }
+    ],
+    "id": 16098
+  },
+  {
+    "arabic": "حَدَّثَنِي أَبُو الطَّاهِرِ، أَخْبَرَنَا ابْنُ وَهْبٍ، عَنْ مَخْرَمَةَ، ح وَحَدَّثَنَا هَارُونُ بْنُ سَعِيدٍ الأَيْلِيُّ، وَأَحْمَدُ بْنُ عِيسَى، قَالاَ حَدَّثَنَا ابْنُ وَهْبٍ، أَخْبَرَنِي مَخْرَمَةُ، عَنْ أَبِيهِ، عَنْ كُرَيْبٍ، مَوْلَى ابْنِ عَبَّاسٍ قَالَ سَمِعْتُ مَيْمُونَةَ، زَوْجَ النَّبِيِّ صلى الله عليه وسلم قَالَتْ كَانَ رَسُولُ اللَّهِ صلى الله عليه وسلم يَضْطَجِعُ مَعِي وَأَنَا حَائِضٌ وَبَيْنِي وَبَيْنَهُ ثَوْبٌ ‏.‏",
+    "terjemah": "Telah menceritakan kepada kami [Abu ath-Thahir] telah mengabarkan kepada kami [Ibnu Wahab] dari [Makhramah]. (dalam riwayat lain disebutkan) telah menceritakan kepada kami [Harun bin Sa'id al-Aili] dan [Ahmad bin Isa] keduanya berkata, telah menceritakan kepada kami [Ibnu Wahab] telah mengabarkan kepadaku [Makhramah] dari [bapaknya] dari [Kuraib] mantan budak Ibnu Abbas, dia berkata, saya mendengar [Maimunah] isteri Nabi shallallahu 'alaihi wasallam, berkata, \"Rasulullah shallallahu 'alaihi wasallam berbaring bersamaku sedangkan aku dalam keadaan haid, dan antara aku dan dia ada kain",
+    "status": "sahih",
+    "rawi_awal": "Makhramah رضي الله عنه",
+    "sources": [
+      "Muslim No. 682"
+    ],
+    "sanad": [
+      {
+        "name_ar": "الرسول محمد ﷺ",
+        "name_translit": "al-Rasūl Muḥammad ﷺ",
+        "role": "Muballigh Al-Wahyu",
+        "status": "ma'shum"
+      },
+      {
+        "name_ar": "ماخراماه",
+        "name_translit": "Makhramah",
+        "role": "Sahabat",
+        "status": "sahabat"
+      },
+      {
+        "name_ar": "ابن واهاب",
+        "name_translit": "Ibnu Wahab",
+        "role": "Tabi'in Senior",
+        "status": "tsiqah"
+      },
+      {
+        "name_ar": "أبو اط-طاهير",
+        "name_translit": "Abu Ath-Thahir",
+        "role": "Guru Muslim",
+        "status": "tsiqah"
+      }
+    ],
+    "hukum_detail": "Hadis ini diriwayatkan oleh Imam Muslim dalam kitab Shahihnya dan memiliki derajat kesahihan tertinggi karena disepakati oleh para ulama hadis secara konsensus (ijma') mengenai keotentikan jalur sanad dan kebenaran matannya.",
+    "ulama": [
+      {
+        "n": "Imam Muslim",
+        "v": "Shahih (Ijma')",
+        "s": "sahih"
+      },
+      {
+        "n": "Al-Minasa Al-Hadithiyyah",
+        "v": "Shahih",
+        "s": "sahih"
+      },
+      {
+        "n": "Syaikh al-Albani",
+        "v": "Shahih",
+        "s": "sahih"
+      }
+    ],
+    "mukhrij": [
+      {
+        "n_ar": "الإمام مسلم",
+        "n_translit": "al-Imām Muslim",
+        "b_ar": "كتاب المساجد ومواضع الصلاة - باب قضاء الصلاة الفائتة، واستحباب تعجيل قضائها",
+        "b_translit": "Kitab al-Masājid Wamwada' al-Shalat - Bab Qada' al-Shalat al-Fa'ataha، wa-Istiḥbāb Ta'ajil Qada'aha",
+        "b": "Shalat: Mengeraskan bacaan dalam shalat subuh dan membaca untuk jin",
+        "no": "682",
+        "url": "https://shamela.ws/search?q=%D8%AD%D8%AF%D8%AB%D9%86%D9%8A%20%D8%A3%D8%A8%D9%88%20%D8%A7%D9%84%D8%B7%D8%A7%D9%87%D8%B1%D8%8C%20%D8%A3%D8%AE%D8%A8%D8%B1%D9%86%D8%A7"
+      }
+    ],
+    "id": 16099
+  },
+  {
+    "arabic": "حَدَّثَنَا مُحَمَّدُ بْنُ الْمُثَنَّى، حَدَّثَنَا مُعَاذُ بْنُ هِشَامٍ، حَدَّثَنِي أَبِي، عَنْ يَحْيَى بْنِ أَبِي كَثِيرٍ، حَدَّثَنَا أَبُو سَلَمَةَ بْنُ عَبْدِ الرَّحْمَنِ، أَنَّ زَيْنَبَ بِنْتَ أُمِّ سَلَمَةَ، حَدَّثَتْهُ أَنَّ أُمَّ سَلَمَةَ حَدَّثَتْهَا قَالَتْ، بَيْنَمَا أَنَا مُضْطَجِعَةٌ، مَعَ رَسُولِ اللَّهِ صلى الله عليه وسلم فِي الْخَمِيلَةِ إِذْ حِضْتُ فَانْسَلَلْتُ فَأَخَذْتُ ثِيَابَ حَيْضَتِي فَقَالَ لِي رَسُولُ اللَّهِ صلى الله عليه وسلم ‏ \"‏ أَنُفِسْتِ ‏\"‏ ‏.‏ قُلْتُ نَعَمْ ‏.‏ فَدَعَانِي فَاضْطَجَعْتُ مَعَهُ فِي الْخَمِيلَةِ ‏.‏ قَالَتْ وَكَانَتْ هِيَ وَرَسُولُ اللَّهِ صلى الله عليه وسلم يَغْتَسِلاَنِ فِي الإِنَاءِ الْوَاحِدِ مِنَ الْجَنَابَةِ ‏.‏",
+    "terjemah": "Telah menceritakan kepada kami [Muhammad bin al-Mutsanna] telah menceritakan kepada kami [Muadz bin Hisyam] telah menceritakan kepadaku [Bapakku] dari [Yahya bin Abu Katsir] telah menceritakan kepada kami [Abu Salamah bin Abdurrahman] bahwa [Zainab binti Ummu Salamah] telah menceritakan kepadanya, bahwa [Ummu Salamah] telah menceritakan kepadanya, dia berkata, \"Ketika aku berbaring bersama Rasulullah shallallahu 'alaihi wasallam dalam satu selimut, tiba-tiba aku haid, lantas aku keluar secara perlahan-lahan untuk mengambil pakaian khas untuk masa haid. Maka Rasulullah shallallahu 'alaihi wasallam bertanya kepadaku: 'Apakah kamu sedang haid? ' Aku menjawab, 'Ya'. Lalu beliau memanggilku, lalu aku berbaring lagi bersama beliau dalam satu selimut.\" Zainab berkata, \"Ummu Salamah dan Rasulullah shallallahu 'alaihi wasallam mandi besar dengan menggunakan satu wadah air",
+    "status": "sahih",
+    "rawi_awal": "Ummu Salamah رضي الله عنه",
+    "sources": [
+      "Muslim No. 683"
+    ],
+    "sanad": [
+      {
+        "name_ar": "الرسول محمد ﷺ",
+        "name_translit": "al-Rasūl Muḥammad ﷺ",
+        "role": "Muballigh Al-Wahyu",
+        "status": "ma'shum"
+      },
+      {
+        "name_ar": "وممو سالاماه",
+        "name_translit": "Ummu Salamah",
+        "role": "Sahabat",
+        "status": "sahabat"
+      },
+      {
+        "name_ar": "زايناب بنت وممو سالاماه",
+        "name_translit": "Zainab binti Ummu Salamah",
+        "role": "Tabi'in Senior",
+        "status": "tsiqah"
+      },
+      {
+        "name_ar": "أبو سالاماه بن ابدورراهمان",
+        "name_translit": "Abu Salamah bin Abdurrahman",
+        "role": "Tabi'in",
+        "status": "tsiqah"
+      },
+      {
+        "name_ar": "ياهيا بن أبو كاثير",
+        "name_translit": "Yahya bin Abu Katsir",
+        "role": "Tabi'ut Tabi'in",
+        "status": "tsiqah"
+      },
+      {
+        "name_ar": "باباككو",
+        "name_translit": "Bapakku",
+        "role": "Tabi'ut Tabi'in",
+        "status": "tsiqah"
+      },
+      {
+        "name_ar": "مواذ بن هيشام",
+        "name_translit": "Muadz bin Hisyam",
+        "role": "Tabi'ut Tabi'in",
+        "status": "tsiqah"
+      },
+      {
+        "name_ar": "موهامماد بن الموثاننا",
+        "name_translit": "Muhammad bin Al-Mutsanna",
+        "role": "Guru Muslim",
+        "status": "tsiqah"
+      }
+    ],
+    "hukum_detail": "Hadis ini diriwayatkan oleh Imam Muslim dalam kitab Shahihnya dan memiliki derajat kesahihan tertinggi karena disepakati oleh para ulama hadis secara konsensus (ijma') mengenai keotentikan jalur sanad dan kebenaran matannya.",
+    "ulama": [
+      {
+        "n": "Imam Muslim",
+        "v": "Shahih (Ijma')",
+        "s": "sahih"
+      },
+      {
+        "n": "Al-Minasa Al-Hadithiyyah",
+        "v": "Shahih",
+        "s": "sahih"
+      },
+      {
+        "n": "Syaikh al-Albani",
+        "v": "Shahih",
+        "s": "sahih"
+      }
+    ],
+    "mukhrij": [
+      {
+        "n_ar": "الإمام مسلم",
+        "n_translit": "al-Imām Muslim",
+        "b_ar": "كتاب المساجد ومواضع الصلاة - باب قضاء الصلاة الفائتة، واستحباب تعجيل قضائها",
+        "b_translit": "Kitab al-Masājid Wamwada' al-Shalat - Bab Qada' al-Shalat al-Fa'ataha، wa-Istiḥbāb Ta'ajil Qada'aha",
+        "b": "Shalat: Mengeraskan bacaan dalam shalat subuh dan membaca untuk jin",
+        "no": "683",
+        "url": "https://shamela.ws/search?q=%D8%AD%D8%AF%D8%AB%D9%86%D8%A7%20%D9%85%D8%AD%D9%85%D8%AF%20%D8%A7%D9%84%D9%85%D8%AB%D9%86%D9%89%D8%8C%20%D8%AD%D8%AF%D8%AB%D9%86%D8%A7"
+      }
+    ],
+    "id": 16100
+  },
+  {
+    "arabic": "حَدَّثَنَا يَحْيَى بْنُ يَحْيَى، قَالَ قَرَأْتُ عَلَى مَالِكٍ عَنِ ابْنِ شِهَابٍ، عَنْ عُرْوَةَ، عَنْ عَمْرَةَ، عَنْ عَائِشَةَ، قَالَتْ كَانَ النَّبِيُّ صلى الله عليه وسلم إِذَا اعْتَكَفَ يُدْنِي إِلَىَّ رَأْسَهُ فَأُرَجِّلُهُ وَكَانَ لاَ يَدْخُلُ الْبَيْتَ إِلاَّ لِحَاجَةِ الإِنْسَانِ ‏.‏",
+    "terjemah": "Telah menceritakan kepada kami [Yahya bin Yahya] dia berkata; bacakan di hadapan [Malik]; dari [Ibnu Syihab] dari [Urwah] dari ['Amrah] dari [Aisyah] dia berkata, \"Dahulu Nabi shallallahu 'alaihi wasallam apabila beri'tikaf, maka dia mendekatkan kepalanya kepadaku, lalu aku menyisirnya, dan beliau tidak masuk rumah kecuali untuk buang hajat",
+    "status": "sahih",
+    "rawi_awal": "Aisyah رضي الله عنها",
+    "sources": [
+      "Muslim No. 684"
+    ],
+    "sanad": [
+      {
+        "name_ar": "الرسول محمد ﷺ",
+        "name_translit": "al-Rasūl Muḥammad ﷺ",
+        "role": "Muballigh Al-Wahyu",
+        "status": "ma'shum"
+      },
+      {
+        "name_ar": "عائشة بنت أبي بكر رضي الله عنها",
+        "name_translit": "Aisyah bint Abi Bakr",
+        "role": "Sahabat",
+        "status": "sahabat"
+      },
+      {
+        "name_ar": "'امراه",
+        "name_translit": "'Amrah",
+        "role": "Tabi'in Senior",
+        "status": "tsiqah"
+      },
+      {
+        "name_ar": "ورواه",
+        "name_translit": "Urwah",
+        "role": "Tabi'in",
+        "status": "tsiqah"
+      },
+      {
+        "name_ar": "محمد بن مسلم بن شهاب الزهري",
+        "name_translit": "Muhammad bin Muslim bin Shihab az-Zuhri",
+        "role": "Tabi'in",
+        "status": "tsiqah"
+      },
+      {
+        "name_ar": "مالك بن أنس",
+        "name_translit": "Malik bin Anas",
+        "role": "Tabi' at-Tabi'in",
+        "status": "tsiqah"
+      },
+      {
+        "name_ar": "ياهيا بن ياهيا",
+        "name_translit": "Yahya bin Yahya",
+        "role": "Guru Muslim",
+        "status": "tsiqah"
+      }
+    ],
+    "hukum_detail": "Hadis ini diriwayatkan oleh Imam Muslim dalam kitab Shahihnya dan memiliki derajat kesahihan tertinggi karena disepakati oleh para ulama hadis secara konsensus (ijma') mengenai keotentikan jalur sanad dan kebenaran matannya.",
+    "ulama": [
+      {
+        "n": "Imam Muslim",
+        "v": "Shahih (Ijma')",
+        "s": "sahih"
+      },
+      {
+        "n": "Al-Minasa Al-Hadithiyyah",
+        "v": "Shahih",
+        "s": "sahih"
+      },
+      {
+        "n": "Syaikh al-Albani",
+        "v": "Shahih",
+        "s": "sahih"
+      }
+    ],
+    "mukhrij": [
+      {
+        "n_ar": "الإمام مسلم",
+        "n_translit": "al-Imām Muslim",
+        "b_ar": "كتاب المساجد ومواضع الصلاة - باب قضاء الصلاة الفائتة، واستحباب تعجيل قضائها",
+        "b_translit": "Kitab al-Masājid Wamwada' al-Shalat - Bab Qada' al-Shalat al-Fa'ataha، wa-Istiḥbāb Ta'ajil Qada'aha",
+        "b": "Shalat: Mengeraskan bacaan dalam shalat subuh dan membaca untuk jin",
+        "no": "684",
+        "url": "https://shamela.ws/search?q=%D8%AD%D8%AF%D8%AB%D9%86%D8%A7%20%D9%8A%D8%AD%D9%8A%D9%89%20%D9%8A%D8%AD%D9%8A%D9%89%D8%8C%20%D9%82%D8%A7%D9%84"
+      }
+    ],
+    "id": 16101
+  },
+  {
+    "arabic": "وَحَدَّثَنَا قُتَيْبَةُ بْنُ سَعِيدٍ، حَدَّثَنَا لَيْثٌ، ح وَحَدَّثَنَا مُحَمَّدُ بْنُ رُمْحٍ، قَالَ أَخْبَرَنَا اللَّيْثُ، عَنِ ابْنِ شِهَابٍ، عَنْ عُرْوَةَ، وَعَمْرَةَ بِنْتِ عَبْدِ الرَّحْمَنِ، أَنَّ عَائِشَةَ، زَوْجَ النَّبِيِّ صلى الله عليه وسلم قَالَتْ إِنْ كُنْتُ لأَدْخُلُ الْبَيْتَ لِلْحَاجَةِ وَالْمَرِيضُ فِيهِ فَمَا أَسْأَلُ عَنْهُ إِلاَّ وَأَنَا مَارَّةٌ وَإِنْ كَانَ رَسُولُ اللَّهِ صلى الله عليه وسلم لَيُدْخِلُ عَلَىَّ رَأْسَهُ وَهُوَ فِي الْمَسْجِدِ فَأُرَجِّلُهُ وَكَانَ لاَ يَدْخُلُ الْبَيْتَ إِلاَّ لِحَاجَةٍ إِذَا كَانَ مُعْتَكِفًا ‏.‏ وَقَالَ ابْنُ رُمْحٍ إِذَا كَانُوا مُعْتَكِفِينَ ‏.‏",
+    "terjemah": "Dan telah menceritakan kepada kami [Qutaibah bin Sa'id] telah menceritakan kepada kami [Laits]. (dalam riwayat lain disebutkan) Dan telah menceritakan kepada kami [Muhammad bin Rumh] dia berkata, telah mengabarkan kepada kami [al-Laits] dari [Ibnu Syihab] dari [Urwah] dan ['Amrah binti Abdurrahman] bahwa [Aisyah] isteri nabi shallallahu 'alaihi wasallam berkata, \"Sungguh, aku masuk rumah untuk suatu keperluan sementara di dalam ada orang yang sedang sakit, dan aku tidak bertanya tentangnya melainkan hanya lewat saja. Dan sungguh, Rasulullah pernah memasukkan kepalanya kepadaku hingga aku dapat menyisirnya, sementara beliau di masjid. Jika sedang meakukan iktikaf, maka beliau tidak masuk rumah kecuali untuk suatu keperluan.\" [Ibnu Rumh] berkata, \"Apabila mereka beriktikaf",
+    "status": "sahih",
+    "rawi_awal": "Laits رضي الله عنه",
+    "sources": [
+      "Muslim No. 685"
+    ],
+    "sanad": [
+      {
+        "name_ar": "الرسول محمد ﷺ",
+        "name_translit": "al-Rasūl Muḥammad ﷺ",
+        "role": "Muballigh Al-Wahyu",
+        "status": "ma'shum"
+      },
+      {
+        "name_ar": "لايث",
+        "name_translit": "Laits",
+        "role": "Sahabat",
+        "status": "sahabat"
+      },
+      {
+        "name_ar": "قتيبة بن سعيد",
+        "name_translit": "Qutaibah bin Sa'id",
+        "role": "Guru Muslim",
+        "status": "tsiqah"
+      }
+    ],
+    "hukum_detail": "Hadis ini diriwayatkan oleh Imam Muslim dalam kitab Shahihnya dan memiliki derajat kesahihan tertinggi karena disepakati oleh para ulama hadis secara konsensus (ijma') mengenai keotentikan jalur sanad dan kebenaran matannya.",
+    "ulama": [
+      {
+        "n": "Imam Muslim",
+        "v": "Shahih (Ijma')",
+        "s": "sahih"
+      },
+      {
+        "n": "Al-Minasa Al-Hadithiyyah",
+        "v": "Shahih",
+        "s": "sahih"
+      },
+      {
+        "n": "Syaikh al-Albani",
+        "v": "Shahih",
+        "s": "sahih"
+      }
+    ],
+    "mukhrij": [
+      {
+        "n_ar": "الإمام مسلم",
+        "n_translit": "al-Imām Muslim",
+        "b_ar": "كتاب صلاة المسافرين وقصرها - باب صلاة المسافرين وقصرها",
+        "b_translit": "Kitab Salah al-Musāfirīn wa-Qasrihā - Bab Salah al-Musāfirīn wa-Qasrihā",
+        "b": "Shalat: Bacaan dalam shalat zhuhur dan asar",
+        "no": "685",
+        "url": "https://shamela.ws/search?q=%D9%88%D8%AD%D8%AF%D8%AB%D9%86%D8%A7%20%D9%82%D8%AA%D9%8A%D8%A8%D8%A9%20%D8%B3%D8%B9%D9%8A%D8%AF%D8%8C%20%D8%AD%D8%AF%D8%AB%D9%86%D8%A7"
+      }
+    ],
+    "id": 16102
+  },
+  {
+    "arabic": "وَحَدَّثَنِي هَارُونُ بْنُ سَعِيدٍ الأَيْلِيُّ، حَدَّثَنَا ابْنُ وَهْبٍ، أَخْبَرَنِي عَمْرُو بْنُ الْحَارِثِ، عَنْ مُحَمَّدِ بْنِ عَبْدِ الرَّحْمَنِ بْنِ نَوْفَلٍ، عَنْ عُرْوَةَ بْنِ الزُّبَيْرِ، عَنْ عَائِشَةَ، زَوْجِ النَّبِيِّ صلى الله عليه وسلم أَنَّهَا قَالَتْ كَانَ رَسُولُ اللَّهِ صلى الله عليه وسلم يُخْرِجُ إِلَىَّ رَأْسَهُ مِنَ الْمَسْجِدِ وَهُوَ مُجَاوِرٌ فَأَغْسِلُهُ وَأَنَا حَائِضٌ ‏.‏",
+    "terjemah": "Dan telah menceritakan kepadaku [Harun bin Sa'id al-Aili] telah menceritakan kepada kami [Ibnu Wahab] telah mengabarkan kepadaku [Amru bin al-Harits] dari [Muhammad bin Abdurrahman bin Naufal] dari [Urwah bin az-Zubair] dari [Aisyah] isteri Nabi shallallahu 'alaihi wasallam, bahwa dia berkata, \"Rasulullah pernah mengeluarkan kepalanya dari sisi masjid ke arahku, kemudian aku mencucinya (keramas) sedangkan aku dalam keadaan haid",
+    "status": "sahih",
+    "rawi_awal": "Aisyah رضي الله عنها",
+    "sources": [
+      "Muslim No. 686"
+    ],
+    "sanad": [
+      {
+        "name_ar": "الرسول محمد ﷺ",
+        "name_translit": "al-Rasūl Muḥammad ﷺ",
+        "role": "Muballigh Al-Wahyu",
+        "status": "ma'shum"
+      },
+      {
+        "name_ar": "عائشة بنت أبي بكر رضي الله عنها",
+        "name_translit": "Aisyah bint Abi Bakr",
+        "role": "Sahabat",
+        "status": "sahabat"
+      },
+      {
+        "name_ar": "ورواه بن از-زوباير",
+        "name_translit": "Urwah bin Az-Zubair",
+        "role": "Tabi'in Senior",
+        "status": "tsiqah"
+      },
+      {
+        "name_ar": "موهامماد بن ابدورراهمان بن ناوفال",
+        "name_translit": "Muhammad bin Abdurrahman bin Naufal",
+        "role": "Tabi'in",
+        "status": "tsiqah"
+      },
+      {
+        "name_ar": "امرو بن الهاريث",
+        "name_translit": "Amru bin Al-Harits",
+        "role": "Tabi'ut Tabi'in",
+        "status": "tsiqah"
+      },
+      {
+        "name_ar": "ابن واهاب",
+        "name_translit": "Ibnu Wahab",
+        "role": "Tabi'ut Tabi'in",
+        "status": "tsiqah"
+      },
+      {
+        "name_ar": "هارون بن سا'يد الايلي",
+        "name_translit": "Harun bin Sa'id Al-Aili",
+        "role": "Guru Muslim",
+        "status": "tsiqah"
+      }
+    ],
+    "hukum_detail": "Hadis ini diriwayatkan oleh Imam Muslim dalam kitab Shahihnya dan memiliki derajat kesahihan tertinggi karena disepakati oleh para ulama hadis secara konsensus (ijma') mengenai keotentikan jalur sanad dan kebenaran matannya.",
+    "ulama": [
+      {
+        "n": "Imam Muslim",
+        "v": "Shahih (Ijma')",
+        "s": "sahih"
+      },
+      {
+        "n": "Al-Minasa Al-Hadithiyyah",
+        "v": "Shahih",
+        "s": "sahih"
+      },
+      {
+        "n": "Syaikh al-Albani",
+        "v": "Shahih",
+        "s": "sahih"
+      }
+    ],
+    "mukhrij": [
+      {
+        "n_ar": "الإمام مسلم",
+        "n_translit": "al-Imām Muslim",
+        "b_ar": "كتاب صلاة المسافرين وقصرها - باب صلاة المسافرين وقصرها",
+        "b_translit": "Kitab Salah al-Musāfirīn wa-Qasrihā - Bab Salah al-Musāfirīn wa-Qasrihā",
+        "b": "Shalat: Bacaan dalam shalat zhuhur dan asar",
+        "no": "686",
+        "url": "https://shamela.ws/search?q=%D9%88%D8%AD%D8%AF%D8%AB%D9%86%D9%8A%20%D9%87%D8%A7%D8%B1%D9%88%D9%86%20%D8%B3%D8%B9%D9%8A%D8%AF%20%D8%A7%D9%84%D8%A3%D9%8A%D9%84%D9%8A%D8%8C"
+      }
+    ],
+    "id": 16103
+  },
+  {
+    "arabic": "وَحَدَّثَنَا يَحْيَى بْنُ يَحْيَى، أَخْبَرَنَا أَبُو خَيْثَمَةَ، عَنْ هِشَامٍ، أَخْبَرَنَا عُرْوَةُ، عَنْ عَائِشَةَ، أَنَّهَا قَالَتْ كَانَ رَسُولُ اللَّهِ صلى الله عليه وسلم يُدْنِي إِلَىَّ رَأْسَهُ وَأَنَا فِي حُجْرَتِي فَأُرَجِّلُ رَأْسَهُ وَأَنَا حَائِضٌ ‏.‏",
+    "terjemah": "Dan telah menceritakan kepada kami [Yahya bin Yahya] telah mengabarkan kepada kami [Abu Khaitsamah] dari [Hisyam] telah mengabarkan kepada kami [Urwah] dari [Aisyah] bahwa dia berkata, \"Rasulullah shallallahu 'alaihi wasallam mendekatkan kepalanya kepadaku yang saat itu aku berada di kamarku, lalu aku menyisir rambutnya mekipun dalam keadaan haid",
+    "status": "sahih",
+    "rawi_awal": "Aisyah رضي الله عنها",
+    "sources": [
+      "Muslim No. 687"
+    ],
+    "sanad": [
+      {
+        "name_ar": "الرسول محمد ﷺ",
+        "name_translit": "al-Rasūl Muḥammad ﷺ",
+        "role": "Muballigh Al-Wahyu",
+        "status": "ma'shum"
+      },
+      {
+        "name_ar": "عائشة بنت أبي بكر رضي الله عنها",
+        "name_translit": "Aisyah bint Abi Bakr",
+        "role": "Sahabat",
+        "status": "sahabat"
+      },
+      {
+        "name_ar": "ورواه",
+        "name_translit": "Urwah",
+        "role": "Tabi'in Senior",
+        "status": "tsiqah"
+      },
+      {
+        "name_ar": "هيشام",
+        "name_translit": "Hisyam",
+        "role": "Tabi'in",
+        "status": "tsiqah"
+      },
+      {
+        "name_ar": "أبو خايثاماه",
+        "name_translit": "Abu Khaitsamah",
+        "role": "Tabi'ut Tabi'in",
+        "status": "tsiqah"
+      },
+      {
+        "name_ar": "ياهيا بن ياهيا",
+        "name_translit": "Yahya bin Yahya",
+        "role": "Guru Muslim",
+        "status": "tsiqah"
+      }
+    ],
+    "hukum_detail": "Hadis ini diriwayatkan oleh Imam Muslim dalam kitab Shahihnya dan memiliki derajat kesahihan tertinggi karena disepakati oleh para ulama hadis secara konsensus (ijma') mengenai keotentikan jalur sanad dan kebenaran matannya.",
+    "ulama": [
+      {
+        "n": "Imam Muslim",
+        "v": "Shahih (Ijma')",
+        "s": "sahih"
+      },
+      {
+        "n": "Al-Minasa Al-Hadithiyyah",
+        "v": "Shahih",
+        "s": "sahih"
+      },
+      {
+        "n": "Syaikh al-Albani",
+        "v": "Shahih",
+        "s": "sahih"
+      }
+    ],
+    "mukhrij": [
+      {
+        "n_ar": "الإمام مسلم",
+        "n_translit": "al-Imām Muslim",
+        "b_ar": "كتاب صلاة المسافرين وقصرها - باب صلاة المسافرين وقصرها",
+        "b_translit": "Kitab Salah al-Musāfirīn wa-Qasrihā - Bab Salah al-Musāfirīn wa-Qasrihā",
+        "b": "Shalat: Bacaan dalam shalat zhuhur dan asar",
+        "no": "687",
+        "url": "https://shamela.ws/search?q=%D9%88%D8%AD%D8%AF%D8%AB%D9%86%D8%A7%20%D9%8A%D8%AD%D9%8A%D9%89%20%D9%8A%D8%AD%D9%8A%D9%89%D8%8C%20%D8%A3%D8%AE%D8%A8%D8%B1%D9%86%D8%A7"
+      }
+    ],
+    "id": 16104
+  },
+  {
+    "arabic": "حَدَّثَنَا أَبُو بَكْرِ بْنُ أَبِي شَيْبَةَ، حَدَّثَنَا حُسَيْنُ بْنُ عَلِيٍّ، عَنْ زَائِدَةَ، عَنْ مَنْصُورٍ، عَنْ إِبْرَاهِيمَ، عَنِ الأَسْوَدِ، عَنْ عَائِشَةَ، قَالَتْ كُنْتُ أَغْسِلُ رَأْسَ رَسُولِ اللَّهِ صلى الله عليه وسلم وَأَنَا حَائِضٌ ‏.‏",
+    "terjemah": "Telah menceritakan kepada kami [Abu Bakar bin Abu Syaibah] telah menceritakan kepada kami [Husain bin Ali] dari [Zaidah] dari [Manshur] dari [Ibrahim] dari [al-Aswad] dari [Aisyah] dia berkata, \"Saya mencuci kepala Rasulullah shallallahu 'alaihi wasallam, sedangkan aku dalam keadaan haid",
+    "status": "sahih",
+    "rawi_awal": "Aisyah رضي الله عنها",
+    "sources": [
+      "Muslim No. 688"
+    ],
+    "sanad": [
+      {
+        "name_ar": "الرسول محمد ﷺ",
+        "name_translit": "al-Rasūl Muḥammad ﷺ",
+        "role": "Muballigh Al-Wahyu",
+        "status": "ma'shum"
+      },
+      {
+        "name_ar": "عائشة بنت أبي بكر رضي الله عنها",
+        "name_translit": "Aisyah bint Abi Bakr",
+        "role": "Sahabat",
+        "status": "sahabat"
+      },
+      {
+        "name_ar": "الاسواد",
+        "name_translit": "Al-Aswad",
+        "role": "Tabi'in Senior",
+        "status": "tsiqah"
+      },
+      {
+        "name_ar": "يبراهيم",
+        "name_translit": "Ibrahim",
+        "role": "Tabi'in",
+        "status": "tsiqah"
+      },
+      {
+        "name_ar": "مانصور",
+        "name_translit": "Manshur",
+        "role": "Tabi'ut Tabi'in",
+        "status": "tsiqah"
+      },
+      {
+        "name_ar": "زايداه",
+        "name_translit": "Zaidah",
+        "role": "Tabi'ut Tabi'in",
+        "status": "tsiqah"
+      },
+      {
+        "name_ar": "هوساين بن الي",
+        "name_translit": "Husain bin Ali",
+        "role": "Tabi'ut Tabi'in",
+        "status": "tsiqah"
+      },
+      {
+        "name_ar": "أبو بكر بن أبي شيبة",
+        "name_translit": "Abu Bakr bin Abi Shaybah",
+        "role": "Guru Muslim",
+        "status": "tsiqah"
+      }
+    ],
+    "hukum_detail": "Hadis ini diriwayatkan oleh Imam Muslim dalam kitab Shahihnya dan memiliki derajat kesahihan tertinggi karena disepakati oleh para ulama hadis secara konsensus (ijma') mengenai keotentikan jalur sanad dan kebenaran matannya.",
+    "ulama": [
+      {
+        "n": "Imam Muslim",
+        "v": "Shahih (Ijma')",
+        "s": "sahih"
+      },
+      {
+        "n": "Al-Minasa Al-Hadithiyyah",
+        "v": "Shahih",
+        "s": "sahih"
+      },
+      {
+        "n": "Syaikh al-Albani",
+        "v": "Shahih",
+        "s": "sahih"
+      }
+    ],
+    "mukhrij": [
+      {
+        "n_ar": "الإمام مسلم",
+        "n_translit": "al-Imām Muslim",
+        "b_ar": "كتاب صلاة المسافرين وقصرها - باب صلاة المسافرين وقصرها",
+        "b_translit": "Kitab Salah al-Musāfirīn wa-Qasrihā - Bab Salah al-Musāfirīn wa-Qasrihā",
+        "b": "Shalat: Bacaan dalam shalat zhuhur dan asar",
+        "no": "688",
+        "url": "https://shamela.ws/search?q=%D8%AD%D8%AF%D8%AB%D9%86%D8%A7%20%D8%A3%D8%A8%D9%88%20%D8%A8%D9%83%D8%B1%20%D8%A3%D8%A8%D9%8A"
+      }
+    ],
+    "id": 16105
+  },
+  {
+    "arabic": "وَحَدَّثَنَا يَحْيَى بْنُ يَحْيَى، وَأَبُو بَكْرِ بْنُ أَبِي شَيْبَةَ وَأَبُو كُرَيْبٍ قَالَ يَحْيَى أَخْبَرَنَا وَقَالَ الآخَرَانِ، حَدَّثَنَا أَبُو مُعَاوِيَةَ، عَنِ الأَعْمَشِ، عَنْ ثَابِتِ بْنِ عُبَيْدٍ، عَنِ الْقَاسِمِ بْنِ مُحَمَّدٍ، عَنْ عَائِشَةَ، قَالَتْ قَالَ لِي رَسُولُ اللَّهِ صلى الله عليه وسلم ‏\"‏ نَاوِلِينِي الْخُمْرَةَ مِنَ الْمَسْجِدِ ‏\"‏ ‏.‏ قَالَتْ فَقُلْتُ إِنِّي حَائِضٌ ‏.‏ فَقَالَ ‏\"‏ إِنَّ حَيْضَتَكِ لَيْسَتْ فِي يَدِكِ ‏\"‏ ‏.‏",
+    "terjemah": "Dan telah menceritakan kepada kami [Yahya bin Yahya] dan [Abu Bakar bin Abu Syaibah] serta [Abu Kuraib], Yahya berkata, telah mengabarkan kepada kami, sedangkan dua orang lainnya berkata, telah menceritakan kepada kami [Abu Mu'awiyah] dari [al-A'masy] dari [Tsabit bin Ubaid] dari [al-Qasim bin Muhammad] dari [Aisyah] dia berkata, \"Rasulullah shallallahu 'alaihi wasallam berkata kepadaku: \"Ambillah untukku minyak wangi dari masjid.\" Aisyah lalu menjawab, \"Sesungguhnya aku sedang haid!\" Beliau pun bersabda: \"Sesungguhnya haidmu tidak terletak pada tanganmu (maksudnya tidak akan mengotori)",
+    "status": "sahih",
+    "rawi_awal": "Aisyah رضي الله عنها",
+    "sources": [
+      "Muslim No. 689"
+    ],
+    "sanad": [
+      {
+        "name_ar": "الرسول محمد ﷺ",
+        "name_translit": "al-Rasūl Muḥammad ﷺ",
+        "role": "Muballigh Al-Wahyu",
+        "status": "ma'shum"
+      },
+      {
+        "name_ar": "عائشة بنت أبي بكر رضي الله عنها",
+        "name_translit": "Aisyah bint Abi Bakr",
+        "role": "Sahabat",
+        "status": "sahabat"
+      },
+      {
+        "name_ar": "القاسيم بن موهامماد",
+        "name_translit": "Al-Qasim bin Muhammad",
+        "role": "Tabi'in Senior",
+        "status": "tsiqah"
+      },
+      {
+        "name_ar": "ثابيت بن وبايد",
+        "name_translit": "Tsabit bin Ubaid",
+        "role": "Tabi'in",
+        "status": "tsiqah"
+      },
+      {
+        "name_ar": "الا'ماش",
+        "name_translit": "Al-A'masy",
+        "role": "Tabi'ut Tabi'in",
+        "status": "tsiqah"
+      },
+      {
+        "name_ar": "أبو مو'اوياه",
+        "name_translit": "Abu Mu'awiyah",
+        "role": "Tabi'ut Tabi'in",
+        "status": "tsiqah"
+      },
+      {
+        "name_ar": "أبو كورايب",
+        "name_translit": "Abu Kuraib",
+        "role": "Tabi'ut Tabi'in",
+        "status": "tsiqah"
+      },
+      {
+        "name_ar": "أبو بكر بن أبي شيبة",
+        "name_translit": "Abu Bakr bin Abi Shaybah",
+        "role": "Tabi' at-Tabi'in",
+        "status": "tsiqah"
+      },
+      {
+        "name_ar": "ياهيا بن ياهيا",
+        "name_translit": "Yahya bin Yahya",
+        "role": "Guru Muslim",
+        "status": "tsiqah"
+      }
+    ],
+    "hukum_detail": "Hadis ini diriwayatkan oleh Imam Muslim dalam kitab Shahihnya dan memiliki derajat kesahihan tertinggi karena disepakati oleh para ulama hadis secara konsensus (ijma') mengenai keotentikan jalur sanad dan kebenaran matannya.",
+    "ulama": [
+      {
+        "n": "Imam Muslim",
+        "v": "Shahih (Ijma')",
+        "s": "sahih"
+      },
+      {
+        "n": "Al-Minasa Al-Hadithiyyah",
+        "v": "Shahih",
+        "s": "sahih"
+      },
+      {
+        "n": "Syaikh al-Albani",
+        "v": "Shahih",
+        "s": "sahih"
+      }
+    ],
+    "mukhrij": [
+      {
+        "n_ar": "الإمام مسلم",
+        "n_translit": "al-Imām Muslim",
+        "b_ar": "كتاب صلاة المسافرين وقصرها - باب صلاة المسافرين وقصرها",
+        "b_translit": "Kitab Salah al-Musāfirīn wa-Qasrihā - Bab Salah al-Musāfirīn wa-Qasrihā",
+        "b": "Shalat: Bacaan dalam shalat zhuhur dan asar",
+        "no": "689",
+        "url": "https://shamela.ws/search?q=%D9%88%D8%AD%D8%AF%D8%AB%D9%86%D8%A7%20%D9%8A%D8%AD%D9%8A%D9%89%20%D9%8A%D8%AD%D9%8A%D9%89%D8%8C%20%D9%88%D8%A3%D8%A8%D9%88"
+      }
+    ],
+    "id": 16106
+  },
+  {
+    "arabic": "حَدَّثَنَا أَبُو كُرَيْبٍ، حَدَّثَنَا ابْنُ أَبِي زَائِدَةَ، عَنْ حَجَّاجٍ، وَابْنِ أَبِي غَنِيَّةَ، عَنْ ثَابِتِ بْنِ عُبَيْدٍ، عَنِ الْقَاسِمِ بْنِ مُحَمَّدٍ، عَنْ عَائِشَةَ، قَالَتْ أَمَرَنِي رَسُولُ اللَّهِ صلى الله عليه وسلم أَنْ أُنَاوِلَهُ الْخُمْرَةَ مِنَ الْمَسْجِدِ ‏.‏ فَقُلْتُ إِنِّي حَائِضٌ ‏.‏ فَقَالَ ‏ \"‏ تَنَاوَلِيهَا فَإِنَّ الْحَيْضَةَ لَيْسَتْ فِي يَدِكِ ‏\"‏ ‏.‏",
+    "terjemah": "Telah menceritakan kepadaku [Abu Kuraib] telah menceritakan kepada kami [Ibnu Abi Zaidah] dari [Hajjaj] dan [Ibnu Abi Ghaniyyah] dari [Tsabit bin Ubaid] dari [al Qasim bin Muhammad] dari [Aisyah] dia berkata; 'Rasulullah memerintahkanku untuk mengambilkan minyak wangi dari masjid. Aku jawab; 'Aku sedang haid.' Beliau menjawab: \"Ambillah karena (darah) haid tidak berada di tanganmu",
+    "status": "sahih",
+    "rawi_awal": "Aisyah رضي الله عنها",
+    "sources": [
+      "Muslim No. 690"
+    ],
+    "sanad": [
+      {
+        "name_ar": "الرسول محمد ﷺ",
+        "name_translit": "al-Rasūl Muḥammad ﷺ",
+        "role": "Muballigh Al-Wahyu",
+        "status": "ma'shum"
+      },
+      {
+        "name_ar": "عائشة بنت أبي بكر رضي الله عنها",
+        "name_translit": "Aisyah bint Abi Bakr",
+        "role": "Sahabat",
+        "status": "sahabat"
+      },
+      {
+        "name_ar": "ال قاسيم بن موهامماد",
+        "name_translit": "Al Qasim bin Muhammad",
+        "role": "Tabi'in Senior",
+        "status": "tsiqah"
+      },
+      {
+        "name_ar": "ثابيت بن وبايد",
+        "name_translit": "Tsabit bin Ubaid",
+        "role": "Tabi'in",
+        "status": "tsiqah"
+      },
+      {
+        "name_ar": "ابن ابي غانياه",
+        "name_translit": "Ibnu Abi Ghaniyyah",
+        "role": "Tabi'ut Tabi'in",
+        "status": "tsiqah"
+      },
+      {
+        "name_ar": "هاججاج",
+        "name_translit": "Hajjaj",
+        "role": "Tabi'ut Tabi'in",
+        "status": "tsiqah"
+      },
+      {
+        "name_ar": "ابن ابي زايداه",
+        "name_translit": "Ibnu Abi Zaidah",
+        "role": "Tabi'ut Tabi'in",
+        "status": "tsiqah"
+      },
+      {
+        "name_ar": "أبو كورايب",
+        "name_translit": "Abu Kuraib",
+        "role": "Guru Muslim",
+        "status": "tsiqah"
+      }
+    ],
+    "hukum_detail": "Hadis ini diriwayatkan oleh Imam Muslim dalam kitab Shahihnya dan memiliki derajat kesahihan tertinggi karena disepakati oleh para ulama hadis secara konsensus (ijma') mengenai keotentikan jalur sanad dan kebenaran matannya.",
+    "ulama": [
+      {
+        "n": "Imam Muslim",
+        "v": "Shahih (Ijma')",
+        "s": "sahih"
+      },
+      {
+        "n": "Al-Minasa Al-Hadithiyyah",
+        "v": "Shahih",
+        "s": "sahih"
+      },
+      {
+        "n": "Syaikh al-Albani",
+        "v": "Shahih",
+        "s": "sahih"
+      }
+    ],
+    "mukhrij": [
+      {
+        "n_ar": "الإمام مسلم",
+        "n_translit": "al-Imām Muslim",
+        "b_ar": "كتاب صلاة المسافرين وقصرها - باب صلاة المسافرين وقصرها",
+        "b_translit": "Kitab Salah al-Musāfirīn wa-Qasrihā - Bab Salah al-Musāfirīn wa-Qasrihā",
+        "b": "Shalat: Bacaan dalam shalat zhuhur dan asar",
+        "no": "690",
+        "url": "https://shamela.ws/search?q=%D8%AD%D8%AF%D8%AB%D9%86%D8%A7%20%D8%A3%D8%A8%D9%88%20%D9%83%D8%B1%D9%8A%D8%A8%D8%8C%20%D8%AD%D8%AF%D8%AB%D9%86%D8%A7"
+      }
+    ],
+    "id": 16107
+  },
+  {
+    "arabic": "وَحَدَّثَنِي زُهَيْرُ بْنُ حَرْبٍ، وَأَبُو كَامِلٍ وَمُحَمَّدُ بْنُ حَاتِمٍ كُلُّهُمْ عَنْ يَحْيَى بْنِ سَعِيدٍ، - قَالَ زُهَيْرٌ حَدَّثَنَا يَحْيَى، - عَنْ يَزِيدَ بْنِ كَيْسَانَ، عَنْ أَبِي حَازِمٍ، عَنْ أَبِي هُرَيْرَةَ، قَالَ بَيْنَمَا رَسُولُ اللَّهِ صلى الله عليه وسلم فِي الْمَسْجِدِ فَقَالَ ‏\"‏ يَا عَائِشَةُ نَاوِلِينِي الثَّوْبَ ‏\"‏ ‏.‏ فَقَالَتْ إِنِّي حَائِضٌ ‏.‏ فَقَالَ ‏\"‏ إِنَّ حَيْضَتَكِ لَيْسَتْ فِي يَدِكِ ‏\"‏ فَنَاوَلَتْهُ ‏.‏",
+    "terjemah": "Dan telah menceritakan kepada kami [Zuhair bin Harb] dan [Abu Kamil] serta [Muhammad bin Hatim] semuanya dari [Yahya bin Sa'id] berkata [Zuhair] telah menceritakan kepada kami [Yahya] dari [Yazid bin Kaisan] dari [Abu Hazim] dari [Abu Hurairah] dia berkata; Ketika Rasulullah shallallahu 'alaihi wasallam di masjid, beliau berkata; \"Wahai Aisyah, ambilkan baju untukku.\" Aisyah menyahut; ' aku sedang haid.' Beliau menjawab: \" Haidmu bukan di tanganmu.\" Maka dia mengambilnya",
+    "status": "sahih",
+    "rawi_awal": "Abu Hurairah رضي الله عنه",
+    "sources": [
+      "Muslim No. 691"
+    ],
+    "sanad": [
+      {
+        "name_ar": "الرسول محمد ﷺ",
+        "name_translit": "al-Rasūl Muḥammad ﷺ",
+        "role": "Muballigh Al-Wahyu",
+        "status": "ma'shum"
+      },
+      {
+        "name_ar": "أبو هريرة رضي الله عنه",
+        "name_translit": "Abu Hurayrah",
+        "role": "Sahabat",
+        "status": "sahabat"
+      },
+      {
+        "name_ar": "أبو هازيم",
+        "name_translit": "Abu Hazim",
+        "role": "Tabi'in Senior",
+        "status": "tsiqah"
+      },
+      {
+        "name_ar": "يازيد بن كايسان",
+        "name_translit": "Yazid bin Kaisan",
+        "role": "Tabi'in",
+        "status": "tsiqah"
+      },
+      {
+        "name_ar": "ياهيا",
+        "name_translit": "Yahya",
+        "role": "Tabi'ut Tabi'in",
+        "status": "tsiqah"
+      },
+      {
+        "name_ar": "زوهاير",
+        "name_translit": "Zuhair",
+        "role": "Tabi'ut Tabi'in",
+        "status": "tsiqah"
+      },
+      {
+        "name_ar": "ياهيا بن سا'يد",
+        "name_translit": "Yahya bin Sa'id",
+        "role": "Tabi'ut Tabi'in",
+        "status": "tsiqah"
+      },
+      {
+        "name_ar": "موهامماد بن هاتيم",
+        "name_translit": "Muhammad bin Hatim",
+        "role": "Tabi'ut Tabi'in",
+        "status": "tsiqah"
+      },
+      {
+        "name_ar": "أبو كاميل",
+        "name_translit": "Abu Kamil",
+        "role": "Tabi'ut Tabi'in",
+        "status": "tsiqah"
+      },
+      {
+        "name_ar": "زوهاير بن هارب",
+        "name_translit": "Zuhair bin Harb",
+        "role": "Guru Muslim",
+        "status": "tsiqah"
+      }
+    ],
+    "hukum_detail": "Hadis ini diriwayatkan oleh Imam Muslim dalam kitab Shahihnya dan memiliki derajat kesahihan tertinggi karena disepakati oleh para ulama hadis secara konsensus (ijma') mengenai keotentikan jalur sanad dan kebenaran matannya.",
+    "ulama": [
+      {
+        "n": "Imam Muslim",
+        "v": "Shahih (Ijma')",
+        "s": "sahih"
+      },
+      {
+        "n": "Al-Minasa Al-Hadithiyyah",
+        "v": "Shahih",
+        "s": "sahih"
+      },
+      {
+        "n": "Syaikh al-Albani",
+        "v": "Shahih",
+        "s": "sahih"
+      }
+    ],
+    "mukhrij": [
+      {
+        "n_ar": "الإمام مسلم",
+        "n_translit": "al-Imām Muslim",
+        "b_ar": "كتاب صلاة المسافرين وقصرها - باب صلاة المسافرين وقصرها",
+        "b_translit": "Kitab Salah al-Musāfirīn wa-Qasrihā - Bab Salah al-Musāfirīn wa-Qasrihā",
+        "b": "Shalat: Bacaan dalam shalat zhuhur dan asar",
+        "no": "691",
+        "url": "https://shamela.ws/search?q=%D9%88%D8%AD%D8%AF%D8%AB%D9%86%D9%8A%20%D8%B2%D9%87%D9%8A%D8%B1%20%D8%AD%D8%B1%D8%A8%D8%8C%20%D9%88%D8%A3%D8%A8%D9%88"
+      }
+    ],
+    "id": 16108
+  },
+  {
+    "arabic": "حَدَّثَنَا أَبُو بَكْرِ بْنُ أَبِي شَيْبَةَ، وَزُهَيْرُ بْنُ حَرْبٍ، قَالاَ حَدَّثَنَا وَكِيعٌ، عَنْ مِسْعَرٍ، وَسُفْيَانَ، عَنِ الْمِقْدَامِ بْنِ شُرَيْحٍ، عَنْ أَبِيهِ، عَنْ عَائِشَةَ، قَالَتْ كُنْتُ أَشْرَبُ وَأَنَا حَائِضٌ، ثُمَّ أُنَاوِلُهُ النَّبِيَّ صلى الله عليه وسلم فَيَضَعُ فَاهُ عَلَى مَوْضِعِ فِيَّ فَيَشْرَبُ وَأَتَعَرَّقُ الْعَرْقَ وَأَنَا حَائِضٌ ثُمَّ أُنَاوِلُهُ النَّبِيَّ صلى الله عليه وسلم فَيَضَعُ فَاهُ عَلَى مَوْضِعِ فِيَّ ‏.‏ وَلَمْ يَذْكُرْ زُهَيْرٌ فَيَشْرَبُ ‏.‏",
+    "terjemah": "Telah menceritakan kepada kami [Abu Bakar bin Abi Syaibah] dan [Zuhair bin Harb] keduanya berkata, telah menceritakan kepada kami [Waki'] dari [Mis'ar] dan [Sufyan] dari [al Miqdam bin Syuraih] dari [bapaknya] dari [Aisyah] dia berkata, \"Aku minum ketika aku sedang dalam keadaan haid, kemudian aku memberikannya kepada Nabi Shallallahu'alaihiwasallam, lalu beliau meletakkan mulutnya pada tempat mulutku (ketika minum) \". Dan Zuhair tidak menyebutkan, \"Lalu beliau minum",
+    "status": "sahih",
+    "rawi_awal": "Aisyah رضي الله عنها",
+    "sources": [
+      "Muslim No. 692"
+    ],
+    "sanad": [
+      {
+        "name_ar": "الرسول محمد ﷺ",
+        "name_translit": "al-Rasūl Muḥammad ﷺ",
+        "role": "Muballigh Al-Wahyu",
+        "status": "ma'shum"
+      },
+      {
+        "name_ar": "عائشة بنت أبي بكر رضي الله عنها",
+        "name_translit": "Aisyah bint Abi Bakr",
+        "role": "Sahabat",
+        "status": "sahabat"
+      },
+      {
+        "name_ar": "باباكنيا",
+        "name_translit": "Bapaknya",
+        "role": "Tabi'in Senior",
+        "status": "tsiqah"
+      },
+      {
+        "name_ar": "ال ميقدام بن شورايه",
+        "name_translit": "Al Miqdam bin Syuraih",
+        "role": "Tabi'in",
+        "status": "tsiqah"
+      },
+      {
+        "name_ar": "سفيان الثوري",
+        "name_translit": "Sufyan ats-Tsauri",
+        "role": "Tabi' at-Tabi'in",
+        "status": "tsiqah"
+      },
+      {
+        "name_ar": "ميس'ار",
+        "name_translit": "Mis'ar",
+        "role": "Tabi'ut Tabi'in",
+        "status": "tsiqah"
+      },
+      {
+        "name_ar": "وكيع بن الجراح",
+        "name_translit": "Waki' bin al-Jarrah",
+        "role": "Tabi' at-Tabi'in",
+        "status": "tsiqah"
+      },
+      {
+        "name_ar": "زوهاير بن هارب",
+        "name_translit": "Zuhair bin Harb",
+        "role": "Tabi'ut Tabi'in",
+        "status": "tsiqah"
+      },
+      {
+        "name_ar": "أبو بكر بن أبي شيبة",
+        "name_translit": "Abu Bakr bin Abi Shaybah",
+        "role": "Guru Muslim",
+        "status": "tsiqah"
+      }
+    ],
+    "hukum_detail": "Hadis ini diriwayatkan oleh Imam Muslim dalam kitab Shahihnya dan memiliki derajat kesahihan tertinggi karena disepakati oleh para ulama hadis secara konsensus (ijma') mengenai keotentikan jalur sanad dan kebenaran matannya.",
+    "ulama": [
+      {
+        "n": "Imam Muslim",
+        "v": "Shahih (Ijma')",
+        "s": "sahih"
+      },
+      {
+        "n": "Al-Minasa Al-Hadithiyyah",
+        "v": "Shahih",
+        "s": "sahih"
+      },
+      {
+        "n": "Syaikh al-Albani",
+        "v": "Shahih",
+        "s": "sahih"
+      }
+    ],
+    "mukhrij": [
+      {
+        "n_ar": "الإمام مسلم",
+        "n_translit": "al-Imām Muslim",
+        "b_ar": "كتاب صلاة المسافرين وقصرها - باب صلاة المسافرين وقصرها",
+        "b_translit": "Kitab Salah al-Musāfirīn wa-Qasrihā - Bab Salah al-Musāfirīn wa-Qasrihā",
+        "b": "Shalat: Bacaan dalam shalat zhuhur dan asar",
+        "no": "692",
+        "url": "https://shamela.ws/search?q=%D8%AD%D8%AF%D8%AB%D9%86%D8%A7%20%D8%A3%D8%A8%D9%88%20%D8%A8%D9%83%D8%B1%20%D8%A3%D8%A8%D9%8A"
+      }
+    ],
+    "id": 16109
+  },
+  {
+    "arabic": "حَدَّثَنَا يَحْيَى بْنُ يَحْيَى، أَخْبَرَنَا دَاوُدُ بْنُ عَبْدِ الرَّحْمَنِ الْمَكِّيُّ، عَنْ مَنْصُورٍ، عَنْ أُمِّهِ، عَنْ عَائِشَةَ، أَنَّهَا قَالَتْ كَانَ رَسُولُ اللَّهِ صلى الله عليه وسلم يَتَّكِئُ فِي حِجْرِي وَأَنَا حَائِضٌ فَيَقْرَأُ الْقُرْآنَ ‏.‏",
+    "terjemah": "",
+    "status": "sahih",
+    "rawi_awal": "Seorang Sahabat رضي الله عنه",
+    "sources": [
+      "Muslim No. 693"
+    ],
+    "sanad": [
+      {
+        "name_ar": "الرسول محمد ﷺ",
+        "name_translit": "al-Rasūl Muḥammad ﷺ",
+        "role": "Muballigh Al-Wahyu",
+        "status": "ma'shum"
+      }
+    ],
+    "hukum_detail": "Hadis ini diriwayatkan oleh Imam Muslim dalam kitab Shahihnya dan memiliki derajat kesahihan tertinggi karena disepakati oleh para ulama hadis secara konsensus (ijma') mengenai keotentikan jalur sanad dan kebenaran matannya.",
+    "ulama": [
+      {
+        "n": "Imam Muslim",
+        "v": "Shahih (Ijma')",
+        "s": "sahih"
+      },
+      {
+        "n": "Al-Minasa Al-Hadithiyyah",
+        "v": "Shahih",
+        "s": "sahih"
+      },
+      {
+        "n": "Syaikh al-Albani",
+        "v": "Shahih",
+        "s": "sahih"
+      }
+    ],
+    "mukhrij": [
+      {
+        "n_ar": "الإمام مسلم",
+        "n_translit": "al-Imām Muslim",
+        "b_ar": "كتاب صلاة المسافرين وقصرها - باب صلاة المسافرين وقصرها",
+        "b_translit": "Kitab Salah al-Musāfirīn wa-Qasrihā - Bab Salah al-Musāfirīn wa-Qasrihā",
+        "b": "Shalat: Bacaan dalam shalat subuh",
+        "no": "693",
+        "url": "https://shamela.ws/search?q=%D8%AD%D8%AF%D8%AB%D9%86%D8%A7%20%D9%8A%D8%AD%D9%8A%D9%89%20%D9%8A%D8%AD%D9%8A%D9%89%D8%8C%20%D8%A3%D8%AE%D8%A8%D8%B1%D9%86%D8%A7"
+      }
+    ],
+    "id": 16110
+  },
+  {
+    "arabic": "وَحَدَّثَنِي زُهَيْرُ بْنُ حَرْبٍ، حَدَّثَنَا عَبْدُ الرَّحْمَنِ بْنُ مَهْدِيٍّ، حَدَّثَنَا حَمَّادُ بْنُ سَلَمَةَ، حَدَّثَنَا ثَابِتٌ، عَنْ أَنَسٍ، أَنَّ الْيَهُودَ، كَانُوا إِذَا حَاضَتِ الْمَرْأَةُ فِيهِمْ لَمْ يُؤَاكِلُوهَا وَلَمْ يُجَامِعُوهُنَّ فِي الْبُيُوتِ فَسَأَلَ أَصْحَابُ النَّبِيِّ صلى الله عليه وسلم النَّبِيَّ صلى الله عليه وسلم فَأَنْزَلَ اللَّهُ تَعَالَى ‏{‏ وَيَسْأَلُونَكَ عَنِ الْمَحِيضِ قُلْ هُوَ أَذًى فَاعْتَزِلُوا النِّسَاءَ فِي الْمَحِيضِ‏}‏ إِلَى آخِرِ الآيَةِ فَقَالَ رَسُولُ اللَّهِ صلى الله عليه وسلم ‏\"‏ اصْنَعُوا كُلَّ شَىْءٍ إِلاَّ النِّكَاحَ ‏\"‏ ‏.‏ فَبَلَغَ ذَلِكَ الْيَهُودَ فَقَالُوا مَا يُرِيدُ هَذَا الرَّجُلُ أَنْ يَدَعَ مِنْ أَمْرِنَا شَيْئًا إِلاَّ خَالَفَنَا فِيهِ فَجَاءَ أُسَيْدُ بْنُ حُضَيْرٍ وَعَبَّادُ بْنُ بِشْرٍ فَقَالاَ يَا رَسُولَ اللَّهِ إِنَّ الْيَهُودَ تَقُولُ كَذَا وَكَذَا ‏.‏ فَلاَ نُجَامِعُهُنَّ فَتَغَيَّرَ وَجْهُ رَسُولِ اللَّهِ صلى الله عليه وسلم حَتَّى ظَنَنَّا أَنْ قَدْ وَجَدَ عَلَيْهِمَا فَخَرَجَا فَاسْتَقْبَلَهُمَا هَدِيَّةٌ مِنْ لَبَنٍ إِلَى النَّبِيِّ صلى الله عليه وسلم فَأَرْسَلَ فِي آثَارِهِمَا فَسَقَاهُمَا فَعَرَفَا أَنْ لَمْ يَجِدْ عَلَيْهِمَا ‏.‏",
+    "terjemah": "Telah menceritakan kepadaku [Zuhair bin Harb] telah menceritakan kepada kami [Abdurrahman bin Mahdi] telah menceritakan kepada kami [Hammad bin Salamah] telah menceritakan kepada kami [Tsabit] dari [Anas] bahwa kaum Yahudi dahulu apabila kaum wanita mereka, mereka tidak memberinya makan dan tidak mempergaulinya di rumah. Maka para sahabat Nabi shallallahu 'alaihi wasallam bertanya kepada Nabi Shallallahu'alaihiwasallam. Lalu Allah menurunkan, \"Mereka bertanya kepadamu tentang haidh. Katakanlah, 'Haidh itu adalah suatu kotoran'. Oleh sebab itu, hendaklah kamu menjauhkan diri dari wanita di waktu haidh; dan janganlah kamu mendekati mereka, sebelum mereka suci. Apabila mereka telah suci, maka campurilah mereka itu di tempat yang diperintahkan Allah kepadamu. Allah menyukai orang-orang yang taubat dan menyukai orang-orang yang mensucikan diri.\" (al-Baqarah: 222) maka Rasulullah shallallahu 'alaihi wasallam bersabda, \"Perbuatlah segala sesuatu kecuali nikah\". Maka hal tersebut sampai kepada kaum Yahudi, maka mereka berkata, \"Laki-laki ini tidak ingin meninggalkan sesuatu dari perkara kita melainkan dia menyelisihi kita padanya.\" Lalu Usaid bin Hudhair dan Abbad bin Bisyr berkata, \"Wahai Rasulullah, sesungguhnya kaum Yahudi berkata demikian dan demikian, maka kami tidak menyenggamai kaum wanita.\" Raut wajah Rasulullah shallallahu 'alaihi wasallam spontan berubah hingga kami mengira bahwa beliau telah marah pada keduanya, lalu keduanya keluar, keduanya pergi bertepatan ada hadiah susu yang diperuntukkan Nabi shallallahu 'alaihi wasallam, Maka beliau kirim utusan untuk menyusul kepergian keduanya, dan beliau suguhkan minuman untuk keduanya. Keduanya pun sadar bahwa beliau tidak marah atas keduanya",
+    "status": "sahih",
+    "rawi_awal": "Anas رضي الله عنه",
+    "sources": [
+      "Muslim No. 694"
+    ],
+    "sanad": [
+      {
+        "name_ar": "الرسول محمد ﷺ",
+        "name_translit": "al-Rasūl Muḥammad ﷺ",
+        "role": "Muballigh Al-Wahyu",
+        "status": "ma'shum"
+      },
+      {
+        "name_ar": "اناس",
+        "name_translit": "Anas",
+        "role": "Sahabat",
+        "status": "sahabat"
+      },
+      {
+        "name_ar": "ثابيت",
+        "name_translit": "Tsabit",
+        "role": "Tabi'in Senior",
+        "status": "tsiqah"
+      },
+      {
+        "name_ar": "هامماد بن سالاماه",
+        "name_translit": "Hammad bin Salamah",
+        "role": "Tabi'in",
+        "status": "tsiqah"
+      },
+      {
+        "name_ar": "عبد الرحمن بن مهدي",
+        "name_translit": "Abdurrahman bin Mahdi",
+        "role": "Tabi' at-Tabi'in",
+        "status": "tsiqah"
+      },
+      {
+        "name_ar": "زوهاير بن هارب",
+        "name_translit": "Zuhair bin Harb",
+        "role": "Guru Muslim",
+        "status": "tsiqah"
+      }
+    ],
+    "hukum_detail": "Hadis ini diriwayatkan oleh Imam Muslim dalam kitab Shahihnya dan memiliki derajat kesahihan tertinggi karena disepakati oleh para ulama hadis secara konsensus (ijma') mengenai keotentikan jalur sanad dan kebenaran matannya.",
+    "ulama": [
+      {
+        "n": "Imam Muslim",
+        "v": "Shahih (Ijma')",
+        "s": "sahih"
+      },
+      {
+        "n": "Al-Minasa Al-Hadithiyyah",
+        "v": "Shahih",
+        "s": "sahih"
+      },
+      {
+        "n": "Syaikh al-Albani",
+        "v": "Shahih",
+        "s": "sahih"
+      }
+    ],
+    "mukhrij": [
+      {
+        "n_ar": "الإمام مسلم",
+        "n_translit": "al-Imām Muslim",
+        "b_ar": "كتاب صلاة المسافرين وقصرها - باب قصر الصلاة بمنى",
+        "b_translit": "Kitab Salah al-Musāfirīn wa-Qasrihā - Bab Qasar al-Shalat Bamana",
+        "b": "Shalat: Bacaan dalam shalat subuh",
+        "no": "694",
+        "url": "https://shamela.ws/search?q=%D9%88%D8%AD%D8%AF%D8%AB%D9%86%D9%8A%20%D8%B2%D9%87%D9%8A%D8%B1%20%D8%AD%D8%B1%D8%A8%D8%8C%20%D8%AD%D8%AF%D8%AB%D9%86%D8%A7"
+      }
+    ],
+    "id": 16111
+  },
+  {
+    "arabic": "حَدَّثَنَا أَبُو بَكْرِ بْنُ أَبِي شَيْبَةَ، حَدَّثَنَا وَكِيعٌ، وَأَبُو مُعَاوِيَةَ وَهُشَيْمٌ عَنِ الأَعْمَشِ، عَنْ مُنْذِرِ بْنِ يَعْلَى، - وَيُكْنَى أَبَا يَعْلَى - عَنِ ابْنِ الْحَنَفِيَّةِ، عَنْ عَلِيٍّ، قَالَ كُنْتُ رَجُلاً مَذَّاءً وَكُنْتُ أَسْتَحْيِي أَنْ أَسْأَلَ النَّبِيَّ صلى الله عليه وسلم لِمَكَانِ ابْنَتِهِ فَأَمَرْتُ الْمِقْدَادَ بْنَ الأَسْوَدِ فَسَأَلَهُ فَقَالَ ‏ \"‏ يَغْسِلُ ذَكَرَهُ وَيَتَوَضَّأُ ‏\"‏ ‏.‏",
+    "terjemah": "Telah menceritakan kepada kami [Abu Bakar bin Abi Syaibah] telah menceritakan kepada kami [Waki'] dan [Abu Muawiyah] serta [Husyaim] dari [al-A'masy] dari [Mundzir bin Ya'la], dan dia diberi gelar Abu Ya'la dari [Ibnu al-Hanafiyyah] dari [Ali] dia berkata, \"Aku adalah lelaki yang sering keluar madzi, tetapi aku malu untuk bertanya Nabi Shallallahu'alaihiwasallam karena puteri beliau adalah istriku sendiri. Maka kusuruh al-Miqdad bin al-Aswad supaya bertanya beliau, lalu beliau bersabda, \"Hendaklah dia membasuh kemaluannya dan berwudhu",
+    "status": "sahih",
+    "rawi_awal": "Ali bin Abi Thalib رضي الله عنه",
+    "sources": [
+      "Muslim No. 695"
+    ],
+    "sanad": [
+      {
+        "name_ar": "الرسول محمد ﷺ",
+        "name_translit": "al-Rasūl Muḥammad ﷺ",
+        "role": "Muballigh Al-Wahyu",
+        "status": "ma'shum"
+      },
+      {
+        "name_ar": "علي bin أبي طالب رضي الله عنه",
+        "name_translit": "Ali bin Abi Thalib",
+        "role": "Sahabat",
+        "status": "sahabat"
+      },
+      {
+        "name_ar": "ابن الهانافياه",
+        "name_translit": "Ibnu Al-Hanafiyyah",
+        "role": "Tabi'in Senior",
+        "status": "tsiqah"
+      },
+      {
+        "name_ar": "مونذير بن يا'لا",
+        "name_translit": "Mundzir bin Ya'la",
+        "role": "Tabi'in",
+        "status": "tsiqah"
+      },
+      {
+        "name_ar": "الا'ماش",
+        "name_translit": "Al-A'masy",
+        "role": "Tabi'ut Tabi'in",
+        "status": "tsiqah"
+      },
+      {
+        "name_ar": "هوشايم",
+        "name_translit": "Husyaim",
+        "role": "Tabi'ut Tabi'in",
+        "status": "tsiqah"
+      },
+      {
+        "name_ar": "أبو مواوياه",
+        "name_translit": "Abu Muawiyah",
+        "role": "Tabi'ut Tabi'in",
+        "status": "tsiqah"
+      },
+      {
+        "name_ar": "وكيع بن الجراح",
+        "name_translit": "Waki' bin al-Jarrah",
+        "role": "Tabi' at-Tabi'in",
+        "status": "tsiqah"
+      },
+      {
+        "name_ar": "أبو بكر بن أبي شيبة",
+        "name_translit": "Abu Bakr bin Abi Shaybah",
+        "role": "Guru Muslim",
+        "status": "tsiqah"
+      }
+    ],
+    "hukum_detail": "Hadis ini diriwayatkan oleh Imam Muslim dalam kitab Shahihnya dan memiliki derajat kesahihan tertinggi karena disepakati oleh para ulama hadis secara konsensus (ijma') mengenai keotentikan jalur sanad dan kebenaran matannya.",
+    "ulama": [
+      {
+        "n": "Imam Muslim",
+        "v": "Shahih (Ijma')",
+        "s": "sahih"
+      },
+      {
+        "n": "Al-Minasa Al-Hadithiyyah",
+        "v": "Shahih",
+        "s": "sahih"
+      },
+      {
+        "n": "Syaikh al-Albani",
+        "v": "Shahih",
+        "s": "sahih"
+      }
+    ],
+    "mukhrij": [
+      {
+        "n_ar": "الإمام مسلم",
+        "n_translit": "al-Imām Muslim",
+        "b_ar": "كتاب صلاة المسافرين وقصرها - باب قصر الصلاة بمنى",
+        "b_translit": "Kitab Salah al-Musāfirīn wa-Qasrihā - Bab Qasar al-Shalat Bamana",
+        "b": "Shalat: Bacaan dalam shalat subuh",
+        "no": "695",
+        "url": "https://shamela.ws/search?q=%D8%AD%D8%AF%D8%AB%D9%86%D8%A7%20%D8%A3%D8%A8%D9%88%20%D8%A8%D9%83%D8%B1%20%D8%A3%D8%A8%D9%8A"
+      }
+    ],
+    "id": 16112
+  },
+  {
+    "arabic": "وَحَدَّثَنَا يَحْيَى بْنُ حَبِيبٍ الْحَارِثِيُّ، حَدَّثَنَا خَالِدٌ، - يَعْنِي ابْنَ الْحَارِثِ - حَدَّثَنَا شُعْبَةُ، أَخْبَرَنِي سُلَيْمَانُ، قَالَ سَمِعْتُ مُنْذِرًا، عَنْ مُحَمَّدِ بْنِ عَلِيٍّ، عَنْ عَلِيٍّ، أَنَّهُ قَالَ اسْتَحْيَيْتُ أَنْ أَسْأَلَ، النَّبِيَّ صلى الله عليه وسلم عَنِ الْمَذْىِ مِنْ أَجْلِ فَاطِمَةَ فَأَمَرْتُ الْمِقْدَادَ فَسَأَلَهُ فَقَالَ ‏ \"‏ مِنْهُ الْوُضُوءُ ‏\"‏ ‏.‏",
+    "terjemah": "Dan telah menceritakan kepada kami [Yahya bin Habib al-Haritsi] telah menceritakan kepada kami [Khalid, yaitu bin Harits] telah menceritakan kepada kami [Syu'bah] telah mengabarkan kepadaku [Sulaiman] dia berkata, Saya mendengar [Mundzir] dari [Muhammad bin Ali] dari [Ali] bahwa dia berkata, \"Saya malu untuk bertanya Nabi shallallahu 'alaihi wasallam tentang madzi karena (posisiku sebagai suami) Fathimah. Maka saya perintahkan al-Miqdad, lalu dia bertanya kepada beliau. Maka beliau bersabda, 'Karena madzi, juga harus berwudhu",
+    "status": "sahih",
+    "rawi_awal": "Ali bin Abi Thalib رضي الله عنه",
+    "sources": [
+      "Muslim No. 696"
+    ],
+    "sanad": [
+      {
+        "name_ar": "الرسول محمد ﷺ",
+        "name_translit": "al-Rasūl Muḥammad ﷺ",
+        "role": "Muballigh Al-Wahyu",
+        "status": "ma'shum"
+      },
+      {
+        "name_ar": "علي bin أبي طالب رضي الله عنه",
+        "name_translit": "Ali bin Abi Thalib",
+        "role": "Sahabat",
+        "status": "sahabat"
+      },
+      {
+        "name_ar": "موهامماد بن الي",
+        "name_translit": "Muhammad bin Ali",
+        "role": "Tabi'in Senior",
+        "status": "tsiqah"
+      },
+      {
+        "name_ar": "مونذير",
+        "name_translit": "Mundzir",
+        "role": "Tabi'in",
+        "status": "tsiqah"
+      },
+      {
+        "name_ar": "سولايمان",
+        "name_translit": "Sulaiman",
+        "role": "Tabi'ut Tabi'in",
+        "status": "tsiqah"
+      },
+      {
+        "name_ar": "شعبة بن الحجاج",
+        "name_translit": "Syu'bah bin al-Hajjaj",
+        "role": "Tabi' at-Tabi'in",
+        "status": "tsiqah"
+      },
+      {
+        "name_ar": "خاليد, يايتو بن هاريث",
+        "name_translit": "Khalid, Yaitu bin Harits",
+        "role": "Tabi'ut Tabi'in",
+        "status": "tsiqah"
+      },
+      {
+        "name_ar": "ياهيا بن هابيب الهاريثي",
+        "name_translit": "Yahya bin Habib Al-Haritsi",
+        "role": "Guru Muslim",
+        "status": "tsiqah"
+      }
+    ],
+    "hukum_detail": "Hadis ini diriwayatkan oleh Imam Muslim dalam kitab Shahihnya dan memiliki derajat kesahihan tertinggi karena disepakati oleh para ulama hadis secara konsensus (ijma') mengenai keotentikan jalur sanad dan kebenaran matannya.",
+    "ulama": [
+      {
+        "n": "Imam Muslim",
+        "v": "Shahih (Ijma')",
+        "s": "sahih"
+      },
+      {
+        "n": "Al-Minasa Al-Hadithiyyah",
+        "v": "Shahih",
+        "s": "sahih"
+      },
+      {
+        "n": "Syaikh al-Albani",
+        "v": "Shahih",
+        "s": "sahih"
+      }
+    ],
+    "mukhrij": [
+      {
+        "n_ar": "الإمام مسلم",
+        "n_translit": "al-Imām Muslim",
+        "b_ar": "كتاب صلاة المسافرين وقصرها - باب قصر الصلاة بمنى",
+        "b_translit": "Kitab Salah al-Musāfirīn wa-Qasrihā - Bab Qasar al-Shalat Bamana",
+        "b": "Shalat: Bacaan dalam shalat subuh",
+        "no": "696",
+        "url": "https://shamela.ws/search?q=%D9%88%D8%AD%D8%AF%D8%AB%D9%86%D8%A7%20%D9%8A%D8%AD%D9%8A%D9%89%20%D8%AD%D8%A8%D9%8A%D8%A8%20%D8%A7%D9%84%D8%AD%D8%A7%D8%B1%D8%AB%D9%8A%D8%8C"
+      }
+    ],
+    "id": 16113
+  },
+  {
+    "arabic": "وَحَدَّثَنِي هَارُونُ بْنُ سَعِيدٍ الأَيْلِيُّ، وَأَحْمَدُ بْنُ عِيسَى، قَالاَ حَدَّثَنَا ابْنُ وَهْبٍ، أَخْبَرَنِي مَخْرَمَةُ بْنُ بُكَيْرٍ، عَنْ أَبِيهِ، عَنْ سُلَيْمَانَ بْنِ يَسَارٍ، عَنِ ابْنِ عَبَّاسٍ، قَالَ قَالَ عَلِيُّ بْنُ أَبِي طَالِبٍ أَرْسَلْنَا الْمِقْدَادَ بْنَ الأَسْوَدِ إِلَى رَسُولِ اللَّهِ صلى الله عليه وسلم فَسَأَلَهُ عَنِ الْمَذْىِ يَخْرُجُ مِنَ الإِنْسَانِ كَيْفَ يَفْعَلُ بِهِ فَقَالَ رَسُولُ اللَّهِ صلى الله عليه وسلم ‏ \"‏ تَوَضَّأْ وَانْضَحْ فَرْجَكَ ‏\"‏ ‏.‏",
+    "terjemah": "Telah menceritakan kepadaku [Harun bin Sa'id al-Aili] dan [Ahmad bin Isa] keduanya berkata, telah menceritakan kepada kami [Ibnu Wahb] telah mengabarkan kepadaku [Makhramah bin Bukair] dari [bapaknya] dari [Sulaiman bin Yasar] dari [Ibnu Abbas] dia berkata, \" [Ali bin Abi Thalib] berkata, 'Kami mengutus al-Miqdad bin al-Aswad kepada Rasulullah Shallallahu'alaihiwasallam, lalu dia menanyakan beliau tentang madzi yang keluar dari manusia, apa yang (harus) ia perbuat? ' Maka Rasulullah shallallahu 'alaihi wasallam bersabda, 'Berwudhulah, dan siramlah kemaluanmu",
+    "status": "sahih",
+    "rawi_awal": "Ali bin Abi Thalib رضي الله عنه",
+    "sources": [
+      "Muslim No. 697"
+    ],
+    "sanad": [
+      {
+        "name_ar": "الرسول محمد ﷺ",
+        "name_translit": "al-Rasūl Muḥammad ﷺ",
+        "role": "Muballigh Al-Wahyu",
+        "status": "ma'shum"
+      },
+      {
+        "name_ar": "الي بن ابي طاليب",
+        "name_translit": "Ali bin Abi Thalib",
+        "role": "Sahabat",
+        "status": "sahabat"
+      },
+      {
+        "name_ar": "عبد الله بن عباس رضي الله عنه",
+        "name_translit": "Abdullah bin Abbas",
+        "role": "Sahabat",
+        "status": "sahabat"
+      },
+      {
+        "name_ar": "سولايمان بن ياسار",
+        "name_translit": "Sulaiman bin Yasar",
+        "role": "Tabi'in",
+        "status": "tsiqah"
+      },
+      {
+        "name_ar": "باباكنيا",
+        "name_translit": "Bapaknya",
+        "role": "Tabi'ut Tabi'in",
+        "status": "tsiqah"
+      },
+      {
+        "name_ar": "ماخراماه بن بوكاير",
+        "name_translit": "Makhramah bin Bukair",
+        "role": "Tabi'ut Tabi'in",
+        "status": "tsiqah"
+      },
+      {
+        "name_ar": "ابن واهب",
+        "name_translit": "Ibnu Wahb",
+        "role": "Tabi'ut Tabi'in",
+        "status": "tsiqah"
+      },
+      {
+        "name_ar": "اهماد بن يسا",
+        "name_translit": "Ahmad bin Isa",
+        "role": "Tabi'ut Tabi'in",
+        "status": "tsiqah"
+      },
+      {
+        "name_ar": "هارون بن سا'يد الايلي",
+        "name_translit": "Harun bin Sa'id Al-Aili",
+        "role": "Guru Muslim",
+        "status": "tsiqah"
+      }
+    ],
+    "hukum_detail": "Hadis ini diriwayatkan oleh Imam Muslim dalam kitab Shahihnya dan memiliki derajat kesahihan tertinggi karena disepakati oleh para ulama hadis secara konsensus (ijma') mengenai keotentikan jalur sanad dan kebenaran matannya.",
+    "ulama": [
+      {
+        "n": "Imam Muslim",
+        "v": "Shahih (Ijma')",
+        "s": "sahih"
+      },
+      {
+        "n": "Al-Minasa Al-Hadithiyyah",
+        "v": "Shahih",
+        "s": "sahih"
+      },
+      {
+        "n": "Syaikh al-Albani",
+        "v": "Shahih",
+        "s": "sahih"
+      }
+    ],
+    "mukhrij": [
+      {
+        "n_ar": "الإمام مسلم",
+        "n_translit": "al-Imām Muslim",
+        "b_ar": "كتاب صلاة المسافرين وقصرها - باب الصلاة في الرحال في المطر",
+        "b_translit": "Kitab Salah al-Musāfirīn wa-Qasrihā - Bab al-Shalat Fi ar-Rahal Fi al-Matar",
+        "b": "Shalat: Bacaan dalam shalat subuh",
+        "no": "697",
+        "url": "https://shamela.ws/search?q=%D9%88%D8%AD%D8%AF%D8%AB%D9%86%D9%8A%20%D9%87%D8%A7%D8%B1%D9%88%D9%86%20%D8%B3%D8%B9%D9%8A%D8%AF%20%D8%A7%D9%84%D8%A3%D9%8A%D9%84%D9%8A%D8%8C"
+      }
+    ],
+    "id": 16114
+  },
+  {
+    "arabic": "حَدَّثَنَا أَبُو بَكْرِ بْنُ أَبِي شَيْبَةَ، وَأَبُو كُرَيْبٍ قَالاَ حَدَّثَنَا وَكِيعٌ، عَنْ سُفْيَانَ، عَنْ سَلَمَةَ بْنِ كُهَيْلٍ، عَنْ كُرَيْبٍ، عَنِ ابْنِ عَبَّاسٍ، أَنَّ النَّبِيَّ صلى الله عليه وسلم قَامَ مِنَ اللَّيْلِ فَقَضَى حَاجَتَهُ ثُمَّ غَسَلَ وَجْهَهُ وَيَدَيْهِ ثُمَّ نَامَ ‏.‏",
+    "terjemah": "Telah menceritakan kepada kami [Abu Bakar bin Abi Syaibah] dan [Abu Kuraib] keduanya berkata, telah menceritakan kepada kami [Waki'] dari [Sufyan] dari [Salamah bin Kuhail] dari [Kuraib] dari [Ibnu Abbas], bahwa Nabi shallallahu 'alaihi wasallam pernah bangun di suatu malam untuk buang hajat, lalu beliau membasuh wajahnya dan mencuci tangannya kemudian tidur lagi",
+    "status": "sahih",
+    "rawi_awal": "Ibnu Abbas رضي الله عنه",
+    "sources": [
+      "Muslim No. 698"
+    ],
+    "sanad": [
+      {
+        "name_ar": "الرسول محمد ﷺ",
+        "name_translit": "al-Rasūl Muḥammad ﷺ",
+        "role": "Muballigh Al-Wahyu",
+        "status": "ma'shum"
+      },
+      {
+        "name_ar": "عبد الله بن عباس رضي الله عنه",
+        "name_translit": "Abdullah bin Abbas",
+        "role": "Sahabat",
+        "status": "sahabat"
+      },
+      {
+        "name_ar": "كورايب",
+        "name_translit": "Kuraib",
+        "role": "Tabi'in Senior",
+        "status": "tsiqah"
+      },
+      {
+        "name_ar": "سالاماه بن كوهايل",
+        "name_translit": "Salamah bin Kuhail",
+        "role": "Tabi'in",
+        "status": "tsiqah"
+      },
+      {
+        "name_ar": "سفيان الثوري",
+        "name_translit": "Sufyan ats-Tsauri",
+        "role": "Tabi' at-Tabi'in",
+        "status": "tsiqah"
+      },
+      {
+        "name_ar": "وكيع بن الجراح",
+        "name_translit": "Waki' bin al-Jarrah",
+        "role": "Tabi' at-Tabi'in",
+        "status": "tsiqah"
+      },
+      {
+        "name_ar": "أبو كورايب",
+        "name_translit": "Abu Kuraib",
+        "role": "Tabi'ut Tabi'in",
+        "status": "tsiqah"
+      },
+      {
+        "name_ar": "أبو بكر بن أبي شيبة",
+        "name_translit": "Abu Bakr bin Abi Shaybah",
+        "role": "Guru Muslim",
+        "status": "tsiqah"
+      }
+    ],
+    "hukum_detail": "Hadis ini diriwayatkan oleh Imam Muslim dalam kitab Shahihnya dan memiliki derajat kesahihan tertinggi karena disepakati oleh para ulama hadis secara konsensus (ijma') mengenai keotentikan jalur sanad dan kebenaran matannya.",
+    "ulama": [
+      {
+        "n": "Imam Muslim",
+        "v": "Shahih (Ijma')",
+        "s": "sahih"
+      },
+      {
+        "n": "Al-Minasa Al-Hadithiyyah",
+        "v": "Shahih",
+        "s": "sahih"
+      },
+      {
+        "n": "Syaikh al-Albani",
+        "v": "Shahih",
+        "s": "sahih"
+      }
+    ],
+    "mukhrij": [
+      {
+        "n_ar": "الإمام مسلم",
+        "n_translit": "al-Imām Muslim",
+        "b_ar": "كتاب صلاة المسافرين وقصرها - باب الصلاة في الرحال في المطر",
+        "b_translit": "Kitab Salah al-Musāfirīn wa-Qasrihā - Bab al-Shalat Fi ar-Rahal Fi al-Matar",
+        "b": "Shalat: Bacaan dalam shalat subuh",
+        "no": "698",
+        "url": "https://shamela.ws/search?q=%D8%AD%D8%AF%D8%AB%D9%86%D8%A7%20%D8%A3%D8%A8%D9%88%20%D8%A8%D9%83%D8%B1%20%D8%A3%D8%A8%D9%8A"
+      }
+    ],
+    "id": 16115
+  },
+  {
+    "arabic": "حَدَّثَنَا يَحْيَى بْنُ يَحْيَى التَّمِيمِيُّ، وَمُحَمَّدُ بْنُ رُمْحٍ، قَالاَ أَخْبَرَنَا اللَّيْثُ، ح وَحَدَّثَنَا قُتَيْبَةُ بْنُ سَعِيدٍ، حَدَّثَنَا لَيْثٌ، عَنِ ابْنِ شِهَابٍ، عَنْ أَبِي سَلَمَةَ بْنِ عَبْدِ الرَّحْمَنِ، عَنْ عَائِشَةَ، أَنَّ رَسُولَ اللَّهِ صلى الله عليه وسلم كَانَ إِذَا أَرَادَ أَنْ يَنَامَ وَهُوَ جُنُبٌ تَوَضَّأَ وُضُوءَهُ لِلصَّلاَةِ قَبْلَ أَنْ يَنَامَ ‏.‏",
+    "terjemah": "Telah menceritakan kepada kami [Yahya bin Yahya at-Tamimi] dan [Muhammad bin Rumh] keduanya berkata, telah mengabarkan kepada kami [al-Laits] --lewat jalur periwayatan lain-- dan telah menceritakan kepada kami [Qutaibah bin Sa'id] telah menceritakan kepada kami [Laits] dari [Ibnu Syihab] dari [Abu Salamah bin Abdurrahman] dari [Aisyah] bahwa Rasulullah shallallahu 'alaihi wasallam berkata, \"Apabila Rasulullah Shallallahu'alaihiwasallam ingin tidur, sedangkan beliau masih dalam keadaan berjunub, maka beliau berwudhu dengan wudhu untuk mengerjakan shalat sebelum tidur",
+    "status": "sahih",
+    "rawi_awal": "Aisyah رضي الله عنها",
+    "sources": [
+      "Muslim No. 699"
+    ],
+    "sanad": [
+      {
+        "name_ar": "الرسول محمد ﷺ",
+        "name_translit": "al-Rasūl Muḥammad ﷺ",
+        "role": "Muballigh Al-Wahyu",
+        "status": "ma'shum"
+      },
+      {
+        "name_ar": "عائشة بنت أبي بكر رضي الله عنها",
+        "name_translit": "Aisyah bint Abi Bakr",
+        "role": "Sahabat",
+        "status": "sahabat"
+      },
+      {
+        "name_ar": "أبو سالاماه بن ابدورراهمان",
+        "name_translit": "Abu Salamah bin Abdurrahman",
+        "role": "Tabi'in Senior",
+        "status": "tsiqah"
+      },
+      {
+        "name_ar": "محمد بن مسلم بن شهاب الزهري",
+        "name_translit": "Muhammad bin Muslim bin Shihab az-Zuhri",
+        "role": "Tabi'in",
+        "status": "tsiqah"
+      },
+      {
+        "name_ar": "لايث",
+        "name_translit": "Laits",
+        "role": "Tabi'ut Tabi'in",
+        "status": "tsiqah"
+      },
+      {
+        "name_ar": "قتيبة بن سعيد",
+        "name_translit": "Qutaibah bin Sa'id",
+        "role": "Tabi' at-Tabi'in",
+        "status": "tsiqah"
+      },
+      {
+        "name_ar": "اللايث",
+        "name_translit": "Al-Laits",
+        "role": "Tabi'ut Tabi'in",
+        "status": "tsiqah"
+      },
+      {
+        "name_ar": "موهامماد بن رومه",
+        "name_translit": "Muhammad bin Rumh",
+        "role": "Tabi'ut Tabi'in",
+        "status": "tsiqah"
+      },
+      {
+        "name_ar": "ياهيا بن ياهيا ات-تاميمي",
+        "name_translit": "Yahya bin Yahya At-Tamimi",
+        "role": "Guru Muslim",
+        "status": "tsiqah"
+      }
+    ],
+    "hukum_detail": "Hadis ini diriwayatkan oleh Imam Muslim dalam kitab Shahihnya dan memiliki derajat kesahihan tertinggi karena disepakati oleh para ulama hadis secara konsensus (ijma') mengenai keotentikan jalur sanad dan kebenaran matannya.",
+    "ulama": [
+      {
+        "n": "Imam Muslim",
+        "v": "Shahih (Ijma')",
+        "s": "sahih"
+      },
+      {
+        "n": "Al-Minasa Al-Hadithiyyah",
+        "v": "Shahih",
+        "s": "sahih"
+      },
+      {
+        "n": "Syaikh al-Albani",
+        "v": "Shahih",
+        "s": "sahih"
+      }
+    ],
+    "mukhrij": [
+      {
+        "n_ar": "الإمام مسلم",
+        "n_translit": "al-Imām Muslim",
+        "b_ar": "كتاب صلاة المسافرين وقصرها - باب الصلاة في الرحال في المطر",
+        "b_translit": "Kitab Salah al-Musāfirīn wa-Qasrihā - Bab al-Shalat Fi ar-Rahal Fi al-Matar",
+        "b": "Shalat: Bacaan dalam shalat subuh",
+        "no": "699",
+        "url": "https://shamela.ws/search?q=%D8%AD%D8%AF%D8%AB%D9%86%D8%A7%20%D9%8A%D8%AD%D9%8A%D9%89%20%D9%8A%D8%AD%D9%8A%D9%89%20%D8%A7%D9%84%D8%AA%D9%85%D9%8A%D9%85%D9%8A%D8%8C"
+      }
+    ],
+    "id": 16116
+  },
+  {
+    "arabic": "حَدَّثَنَا أَبُو بَكْرِ بْنُ أَبِي شَيْبَةَ، حَدَّثَنَا ابْنُ عُلَيَّةَ، وَوَكِيعٌ، وَغُنْدَرٌ، عَنْ شُعْبَةَ، عَنِ الْحَكَمِ، عَنْ إِبْرَاهِيمَ، عَنِ الأَسْوَدِ، عَنْ عَائِشَةَ، قَالَتْ كَانَ رَسُولُ اللَّهِ صلى الله عليه وسلم إِذَا كَانَ جُنُبًا فَأَرَادَ أَنْ يَأْكُلَ أَوْ يَنَامَ تَوَضَّأَ وُضُوءَهُ لِلصَّلاَةِ ‏.‏",
+    "terjemah": "Telah menceritakan kepada kami [Abu Bakar bin Abi Syaibah] telah menceritakan kepada kami [Ibnu Ulayyah] dan [Waki'] serta [Ghundar] dari [Syu'bah] dari [al-Hakam] dari [Ibrahim] dari [al-Aswad] dari [Aisyah] dia berkata, \"Rasulullah shallallahu 'alaihi wasallam apabila dalam keadaan junub, lalu ingin makan atau tidur, maka beliau berwudhu dengan wudhu untuk shalat.\" Telah menceritakan kepada kami [Muhammad bin al-Mutsanna] dan [Ibnu Basysyar] keduanya berkata, telah menceritakan kepada kami [Muhammad bin Ja'far] --lewat jalur periwayatan lain-- dan telah menceritakan kepada kami [Ubaidullah bin Mu'adz] dia berkata, telah menceritakan kepada kami [bapakku] keduanya berkata, telah menceritakan kepada kami [Syu'bah] dengan sanad ini, berkata [Ibnu al-Mutsanna] dalam haditsnya, telah menceritakan kepada kami [al-Hakami] saya mendengar [Ibrahim] menceritakannya",
+    "status": "sahih",
+    "rawi_awal": "Al-Hakami رضي الله عنه",
+    "sources": [
+      "Muslim No. 700"
+    ],
+    "sanad": [
+      {
+        "name_ar": "الرسول محمد ﷺ",
+        "name_translit": "al-Rasūl Muḥammad ﷺ",
+        "role": "Muballigh Al-Wahyu",
+        "status": "ma'shum"
+      },
+      {
+        "name_ar": "الهاكامي",
+        "name_translit": "Al-Hakami",
+        "role": "Sahabat",
+        "status": "sahabat"
+      },
+      {
+        "name_ar": "ابن الموثاننا",
+        "name_translit": "Ibnu Al-Mutsanna",
+        "role": "Tabi'in Senior",
+        "status": "tsiqah"
+      },
+      {
+        "name_ar": "باباككو",
+        "name_translit": "Bapakku",
+        "role": "Tabi'in",
+        "status": "tsiqah"
+      },
+      {
+        "name_ar": "وبايدوللاه بن مو'اذ",
+        "name_translit": "Ubaidullah bin Mu'adz",
+        "role": "Tabi'ut Tabi'in",
+        "status": "tsiqah"
+      },
+      {
+        "name_ar": "موهامماد بن جا'فار",
+        "name_translit": "Muhammad bin Ja'far",
+        "role": "Tabi'ut Tabi'in",
+        "status": "tsiqah"
+      },
+      {
+        "name_ar": "ابن باششار",
+        "name_translit": "Ibnu Basysyar",
+        "role": "Tabi'ut Tabi'in",
+        "status": "tsiqah"
+      },
+      {
+        "name_ar": "موهامماد بن الموثاننا",
+        "name_translit": "Muhammad bin Al-Mutsanna",
+        "role": "Tabi'ut Tabi'in",
+        "status": "tsiqah"
+      },
+      {
+        "name_ar": "عائشة بنت أبي بكر رضي الله عنها",
+        "name_translit": "Aisyah bint Abi Bakr",
+        "role": "Sahabat",
+        "status": "sahabat"
+      },
+      {
+        "name_ar": "الاسواد",
+        "name_translit": "Al-Aswad",
+        "role": "Tabi'ut Tabi'in",
+        "status": "tsiqah"
+      },
+      {
+        "name_ar": "يبراهيم",
+        "name_translit": "Ibrahim",
+        "role": "Tabi'ut Tabi'in",
+        "status": "tsiqah"
+      },
+      {
+        "name_ar": "الحكم بن عتيبة",
+        "name_translit": "al-Hakam bin Utaibah",
+        "role": "Tabi'in",
+        "status": "tsiqah"
+      },
+      {
+        "name_ar": "شعبة بن الحجاج",
+        "name_translit": "Syu'bah bin al-Hajjaj",
+        "role": "Tabi' at-Tabi'in",
+        "status": "tsiqah"
+      },
+      {
+        "name_ar": "غوندار",
+        "name_translit": "Ghundar",
+        "role": "Tabi'ut Tabi'in",
+        "status": "tsiqah"
+      },
+      {
+        "name_ar": "وكيع بن الجراح",
+        "name_translit": "Waki' bin al-Jarrah",
+        "role": "Tabi' at-Tabi'in",
+        "status": "tsiqah"
+      },
+      {
+        "name_ar": "ابن ولاياه",
+        "name_translit": "Ibnu Ulayyah",
+        "role": "Tabi'ut Tabi'in",
+        "status": "tsiqah"
+      },
+      {
+        "name_ar": "أبو بكر بن أبي شيبة",
+        "name_translit": "Abu Bakr bin Abi Shaybah",
+        "role": "Guru Muslim",
+        "status": "tsiqah"
+      }
+    ],
+    "hukum_detail": "Hadis ini diriwayatkan oleh Imam Muslim dalam kitab Shahihnya dan memiliki derajat kesahihan tertinggi karena disepakati oleh para ulama hadis secara konsensus (ijma') mengenai keotentikan jalur sanad dan kebenaran matannya.",
+    "ulama": [
+      {
+        "n": "Imam Muslim",
+        "v": "Shahih (Ijma')",
+        "s": "sahih"
+      },
+      {
+        "n": "Al-Minasa Al-Hadithiyyah",
+        "v": "Shahih",
+        "s": "sahih"
+      },
+      {
+        "n": "Syaikh al-Albani",
+        "v": "Shahih",
+        "s": "sahih"
+      }
+    ],
+    "mukhrij": [
+      {
+        "n_ar": "الإمام مسلم",
+        "n_translit": "al-Imām Muslim",
+        "b_ar": "كتاب صلاة المسافرين وقصرها - باب جواز صلاة النافلة على الدابة في السفر حيث توجهت",
+        "b_translit": "Kitab Salah al-Musāfirīn wa-Qasrihā - Bab Jwaz Salah an-Nafalah 'ala ad-Dabah Fi as-Safar Hith Tujahat",
+        "b": "Shalat: Bacaan dalam shalat subuh",
+        "no": "700",
+        "url": "https://shamela.ws/search?q=%D8%AD%D8%AF%D8%AB%D9%86%D8%A7%20%D8%A3%D8%A8%D9%88%20%D8%A8%D9%83%D8%B1%20%D8%A3%D8%A8%D9%8A"
+      }
+    ],
+    "id": 16117
   }
 ];
