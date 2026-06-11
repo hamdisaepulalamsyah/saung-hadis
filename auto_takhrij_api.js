@@ -299,8 +299,133 @@ async function getPuterInstance() {
   return puterInstance;
 }
 
+let CACHED_CDN_HADITHS = null;
+
+const FAWAZ_BOOK_MAP = {
+  'bukhari': 'bukhari',
+  'muslim': 'muslim',
+  'tirmidzi': 'tirmidhi',
+  'nasai': 'nasai',
+  'abudaud': 'abudawud',
+  'ibnumajah': 'ibnmajah',
+  'ahmad': 'ahmad',
+  'darimi': 'darimi',
+  'malik': 'malik'
+};
+
+function downloadFile(url, destPath) {
+  return new Promise((resolve, reject) => {
+    const file = fs.createWriteStream(destPath);
+    const options = {
+      headers: {
+        'User-Agent': 'Mozilla/5.0 (Windows NT 10.0; Win64; x64)'
+      }
+    };
+    https.get(url, options, (response) => {
+      if (response.statusCode !== 200) {
+        reject(new Error(`Gagal mengunduh (${response.statusCode})`));
+        return;
+      }
+      response.pipe(file);
+      file.on('finish', () => {
+        file.close();
+        resolve();
+      });
+    }).on('error', (err) => {
+      fs.unlink(destPath, () => {});
+      reject(err);
+    });
+  });
+}
+
+async function ensureFawazData(book) {
+  const fawazBook = FAWAZ_BOOK_MAP[book] || book;
+  const indPath = path.join(__dirname, `temp_fawaz_${fawazBook}_ind.json`);
+  const araPath = path.join(__dirname, `temp_fawaz_${fawazBook}_ara.json`);
+  
+  try {
+    if (!fs.existsSync(indPath)) {
+      const urls = [
+        `https://cdn.jsdelivr.net/gh/fawazahmed0/hadith-api@1/editions/ind-${fawazBook}.json`,
+        `https://raw.githubusercontent.com/fawazahmed0/hadith-api/1/editions/ind-${fawazBook}.json`
+      ];
+      let success = false;
+      for (const url of urls) {
+        try {
+          console.log(`[CDN] Mengunduh database terjemahan Bahasa Indonesia untuk ${fawazBook} dari ${url}...`);
+          await downloadFile(url, indPath);
+          success = true;
+          break;
+        } catch (err) {
+          console.warn(`[CDN Peringatan] Gagal mengunduh dari ${url}: ${err.message}`);
+        }
+      }
+      if (!success) throw new Error("Semua URL CDN terjemahan Bahasa Indonesia gagal.");
+    }
+    
+    if (!fs.existsSync(araPath)) {
+      const urls = [
+        `https://cdn.jsdelivr.net/gh/fawazahmed0/hadith-api@1/editions/ara-${fawazBook}.json`,
+        `https://raw.githubusercontent.com/fawazahmed0/hadith-api/1/editions/ara-${fawazBook}.json`
+      ];
+      let success = false;
+      for (const url of urls) {
+        try {
+          console.log(`[CDN] Mengunduh database teks Arab untuk ${fawazBook} dari ${url}...`);
+          await downloadFile(url, araPath);
+          success = true;
+          break;
+        } catch (err) {
+          console.warn(`[CDN Peringatan] Gagal mengunduh dari ${url}: ${err.message}`);
+        }
+      }
+      if (!success) throw new Error("Semua URL CDN teks Arab gagal.");
+    }
+    
+    const indData = JSON.parse(fs.readFileSync(indPath, 'utf8'));
+    const araData = JSON.parse(fs.readFileSync(araPath, 'utf8'));
+    
+    const mappedHadiths = [];
+    const len = Math.min(indData.hadiths.length, araData.hadiths.length);
+    for (let i = 0; i < len; i++) {
+      const indH = indData.hadiths[i];
+      const araH = araData.hadiths[i];
+      mappedHadiths.push({
+        number: indH.hadithnumber || (i + 1),
+        arab: araH.text,
+        id: indH.text
+      });
+    }
+    
+    return {
+      available: len,
+      name: indData.metadata.name || book,
+      hadiths: mappedHadiths
+    };
+  } catch (err) {
+    console.error(`[CDN Error] Gagal memproses data dari CDN: ${err.message}`);
+    return null;
+  }
+}
+
+async function fallbackToCdn(book, start, end) {
+  console.log(`[Offline Fallback] Mencoba memuat hadis dari CDN untuk rentang ${start}-${end}...`);
+  const fawazData = await ensureFawazData(book);
+  if (fawazData) {
+    CACHED_CDN_HADITHS = fawazData.hadiths;
+    console.log(`[CDN] Berhasil memuat ${fawazData.available} hadis untuk ${fawazData.name}.`);
+    const slice = CACHED_CDN_HADITHS.filter(h => h.number >= start && h.number <= end);
+    return slice;
+  }
+  return null;
+}
+
 // Fetch hadiths from Gading Hadith API
 function fetchHadithsFromApi(book, start, end) {
+  if (CACHED_CDN_HADITHS) {
+    const slice = CACHED_CDN_HADITHS.filter(h => h.number >= start && h.number <= end);
+    return Promise.resolve(slice);
+  }
   return new Promise((resolve) => {
     const url = `https://api.hadith.gading.dev/books/${book}?range=${start}-${end}`;
     console.log(`Mengunduh data hadis dari API: ${url}`);
@@ -308,10 +433,11 @@ function fetchHadithsFromApi(book, start, end) {
     const options = {
       headers: {
         'User-Agent': 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36'
-      }
+      },
+      timeout: 10000
     };
     
-    https.get(url, options, (res) => {
+    const req = https.get(url, options, (res) => {
       let data = '';
       res.on('data', (chunk) => { data += chunk; });
       res.on('end', () => {
@@ -321,16 +447,24 @@ function fetchHadithsFromApi(book, start, end) {
             resolve(rawData.data.hadiths);
           } else {
             console.error(`API Error: ${rawData.message}`);
-            resolve(null);
+            fallbackToCdn(book, start, end).then(resolve);
           }
         } catch (e) {
           console.error(`Gagal melakukan parse respons API: ${e.message}`);
-          resolve(null);
+          fallbackToCdn(book, start, end).then(resolve);
         }
       });
-    }).on('error', (err) => {
+    });
+    
+    req.on('error', (err) => {
       console.error(`Gagal menghubungi API Hadis: ${err.message}`);
-      resolve(null);
+      fallbackToCdn(book, start, end).then(resolve);
+    });
+    
+    req.on('timeout', () => {
+      req.destroy();
+      console.error(`Gagal menghubungi API Hadis: Koneksi Timeout (10s)`);
+      fallbackToCdn(book, start, end).then(resolve);
     });
   });
 }
@@ -1181,7 +1315,7 @@ async function main() {
   // Fetch book metadata to get total available hadiths
   console.log(`Mengambil metadata kitab untuk ${book}...`);
   const metaUrl = `https://api.hadith.gading.dev/books/${book}?range=1-1`;
-  const metaData = await new Promise((resolve) => {
+  let metaData = await new Promise((resolve) => {
     const options = { headers: { 'User-Agent': 'Mozilla/5.0' } };
     https.get(metaUrl, options, (res) => {
       let data = '';
@@ -1198,7 +1332,20 @@ async function main() {
   });
 
   if (!metaData) {
-    console.error("Error: Kitab tidak ditemukan atau API Gading offline.");
+    console.log(`[Offline Fallback] API Gading offline atau tidak terjangkau. Mencoba menggunakan CDN JSDelivr...`);
+    const fawazData = await ensureFawazData(book);
+    if (fawazData) {
+      metaData = {
+        available: fawazData.available,
+        name: fawazData.name
+      };
+      CACHED_CDN_HADITHS = fawazData.hadiths;
+      console.log(`[CDN] Berhasil memuat ${fawazData.available} hadis untuk ${fawazData.name}.`);
+    }
+  }
+
+  if (!metaData) {
+    console.error("Error: Kitab tidak ditemukan, API Gading offline, dan gagal memuat dari CDN.");
     process.exit(1);
   }
 

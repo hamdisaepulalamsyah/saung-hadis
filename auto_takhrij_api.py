@@ -11,6 +11,109 @@ import subprocess
 GOOGLE_API_KEY = "AQ.Ab8RN6Jc0Q7efVV1JFG_dFsa5UhKMmZWATOlyX-T10cczn3P6w"
 genai.configure(api_key=GOOGLE_API_KEY)
 
+CACHED_CDN_HADITHS = None
+
+FAWAZ_BOOK_MAP = {
+    'bukhari': 'bukhari',
+    'muslim': 'muslim',
+    'tirmidzi': 'tirmidhi',
+    'nasai': 'nasai',
+    'abudaud': 'abudawud',
+    'ibnumajah': 'ibnmajah',
+    'ahmad': 'ahmad',
+    'darimi': 'darimi',
+    'malik': 'malik'
+}
+
+def download_file(url, dest_path):
+    headers = {
+        'User-Agent': 'Mozilla/5.0 (Windows NT 10.0; Win64; x64)'
+    }
+    req = urllib.request.Request(url, headers=headers)
+    with urllib.request.urlopen(req, timeout=15) as response:
+        with open(dest_path, 'wb') as f:
+            f.write(response.read())
+
+def ensure_fawaz_data(book):
+    fawaz_book = FAWAZ_BOOK_MAP.get(book, book)
+    ind_path = os.path.join(os.path.dirname(__file__), f"temp_fawaz_{fawaz_book}_ind.json")
+    ara_path = os.path.join(os.path.dirname(__file__), f"temp_fawaz_{fawaz_book}_ara.json")
+    
+    try:
+        if not os.path.exists(ind_path):
+            urls = [
+                f"https://cdn.jsdelivr.net/gh/fawazahmed0/hadith-api@1/editions/ind-{fawaz_book}.json",
+                f"https://raw.githubusercontent.com/fawazahmed0/hadith-api/1/editions/ind-{fawaz_book}.json"
+            ]
+            success = False
+            for url in urls:
+                try:
+                    print(f"[CDN] Mengunduh database terjemahan Bahasa Indonesia untuk {fawaz_book} dari {url}...")
+                    download_file(url, ind_path)
+                    success = True
+                    break
+                except Exception as e:
+                    print(f"[CDN Peringatan] Gagal mengunduh dari {url}: {e}")
+            if not success:
+                raise Exception("Semua URL CDN terjemahan Bahasa Indonesia gagal.")
+                
+        if not os.path.exists(ara_path):
+            urls = [
+                f"https://cdn.jsdelivr.net/gh/fawazahmed0/hadith-api@1/editions/ara-{fawaz_book}.json",
+                f"https://raw.githubusercontent.com/fawazahmed0/hadith-api/1/editions/ara-{fawaz_book}.json"
+            ]
+            success = False
+            for url in urls:
+                try:
+                    print(f"[CDN] Mengunduh database teks Arab untuk {fawaz_book} dari {url}...")
+                    download_file(url, ara_path)
+                    success = True
+                    break
+                except Exception as e:
+                    print(f"[CDN Peringatan] Gagal mengunduh dari {url}: {e}")
+            if not success:
+                raise Exception("Semua URL CDN teks Arab gagal.")
+                
+        with open(ind_path, "r", encoding="utf-8") as f:
+            ind_data = json.load(f)
+        with open(ara_path, "r", encoding="utf-8") as f:
+            ara_data = json.load(f)
+            
+        mapped_hadiths = []
+        len_hadiths = min(len(ind_data["hadiths"]), len(ara_data["hadiths"]))
+        for i in range(len_hadiths):
+            ind_h = ind_data["hadiths"][i]
+            ara_h = ara_data["hadiths"][i]
+            mapped_hadiths.append({
+                "number": ind_h.get("hadithnumber") or (i + 1),
+                "arab": ara_h["text"],
+                "id": ind_h["text"]
+            })
+            
+        return {
+            "available": len_hadiths,
+            "name": ind_data.get("metadata", {}).get("name") or book,
+            "hadiths": mapped_hadiths
+        }
+    except Exception as e:
+        print(f"[CDN Error] Gagal memproses data dari CDN: {e}")
+        return None
+
+def fallback_to_cdn(book, start, end):
+    global CACHED_CDN_HADITHS
+    if CACHED_CDN_HADITHS is not None:
+        slice_hadiths = [h for h in CACHED_CDN_HADITHS if start <= h["number"] <= end]
+        return slice_hadiths
+        
+    print(f"[Offline Fallback] Mencoba memuat hadis dari CDN untuk rentang {start}-{end}...")
+    fawaz_data = ensure_fawaz_data(book)
+    if fawaz_data:
+        CACHED_CDN_HADITHS = fawaz_data["hadiths"]
+        print(f"[CDN] Berhasil memuat {fawaz_data['available']} hadis untuk {fawaz_data['name']}.")
+        slice_hadiths = [h for h in CACHED_CDN_HADITHS if start <= h["number"] <= end]
+        return slice_hadiths
+    return None
+
 def fetch_hadiths_from_api(book, start, end):
     url = f"https://api.hadith.gading.dev/books/{book}?range={start}-{end}"
     print(f"Mengunduh data hadis dari API: {url}")
@@ -21,7 +124,7 @@ def fetch_hadiths_from_api(book, start, end):
     req = urllib.request.Request(url, headers=headers)
     
     try:
-        with urllib.request.urlopen(req) as response:
+        with urllib.request.urlopen(req, timeout=10) as response:
             if response.status == 200:
                 raw_data = json.loads(response.read().decode('utf-8'))
                 if raw_data.get("code") == 200:
@@ -32,7 +135,8 @@ def fetch_hadiths_from_api(book, start, end):
                 print(f"HTTP Error: Status {response.status}")
     except Exception as e:
         print(f"Gagal menghubungi API Hadis: {e}")
-    return None
+        
+    return fallback_to_cdn(book, start, end)
 
 def proses_hadis_dengan_ai(book_title, num, arab_text, id_text):
     import re

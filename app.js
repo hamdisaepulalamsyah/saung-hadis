@@ -166,6 +166,7 @@ const FALLBACK_HADIS_DB = [
 let isDatabaseLoaded = false;
 let pendingSearchQuery = null;
 let HADIS_DB = [...FALLBACK_HADIS_DB];
+let GROUPED_BOOKS = {};
 let currentTriviaIndex = -1;
 let triviaTimer = null;
 let activePage = 'beranda';
@@ -378,6 +379,14 @@ function loadExtraHadithInfo(h) {
         console.warn("Dorar.net evaluations fetch failed:", err);
         dorarEl.innerHTML = '<span style="color:var(--apple-grey)">Gagal memuat data evaluasi kritis secara daring. Silakan periksa koneksi internet Anda.</span>';
       });
+  }
+  
+  // 3. Fetch Dorar.net Syarah
+  const dorarSyarahEl = document.getElementById('dorar-syarah-' + h.id);
+  const hasLoadedDorarSyarah = dorarSyarahEl && !dorarSyarahEl.innerHTML.includes('db-loading-spinner') && !dorarSyarahEl.innerHTML.includes('Menghubungkan');
+  
+  if (dorarSyarahEl && !hasLoadedDorarSyarah) {
+    window.fetchDorarSyarah(h, dorarSyarahEl);
   }
 }
 
@@ -914,7 +923,7 @@ function getBadgeTranslitLabel(status) {
 }
 
 function getCredLabel(status) {
-  if (!status) return '';
+  if (!status || typeof status !== 'string') return '';
   const norm = status.toLowerCase().trim();
   if (norm === 'ma\'shum' || norm === 'mashum') return 'Ma‘ṣūm';
   if (norm === 'sahabat') return 'Ṣaḥābah';
@@ -1213,6 +1222,7 @@ function getBadgeLabel(status) {
 }
 
 function getCredNodeClass(cred) {
+  if (!cred || typeof cred !== 'string') return 'rc-imam';
   const norm = cred.toLowerCase();
   if (norm.includes('ma\'shum')) return 'rc-mashum';
   if (norm.includes('sahabat')) return 'rc-sahabat';
@@ -1452,6 +1462,7 @@ function buildCardDetailContent(h, q = "") {
         <button class="tab-btn active" onclick="switchTab('matan', this)">Matan <span class="hide-mobile">& Terjemah</span></button>
         <button class="tab-btn" onclick="switchTab('sanad', this)"><span class="hide-mobile">Silsilah </span>Sanad</button>
         <button class="tab-btn" onclick="switchTab('hukum', this)"><span class="hide-mobile">Status </span>Hukum</button>
+        <button class="tab-btn" onclick="switchTab('syarah', this)">Syarah <span class="hide-mobile">Hadis</span></button>
         <button class="tab-btn" onclick="switchTab('mukhrij', this)"><span class="hide-mobile">Katalog </span>Mukhrij</button>
       </div>
       <button class="export-btn" onclick="copyTakhrijReport('${h.id}')" title="Salin Laporan Takhrij Lengkap">
@@ -1517,6 +1528,16 @@ function buildCardDetailContent(h, q = "") {
         <div class="section-label" style="margin-top: 2rem;">Penilaian Kritikus Ulama Klasik</div>
         <div class="ulama-list">${ulamaHtml}</div>
       ` : ''}
+    </div>
+
+    <div class="tab-panel tab-panel-syarah">
+      <div class="section-label" style="margin-bottom: 1.25rem;">Penjelasan Detail & Syarah Hadis (Dorar.net)</div>
+      <div id="dorar-syarah-${h.id}">
+        <div style="display: flex; align-items: center; gap: 8px; justify-content: center; color: var(--apple-grey); font-size: 12px; padding: 2rem;">
+          <div class="db-loading-spinner" style="border: 2px solid rgba(184,134,11,0.1); border-top: 2px solid var(--accent-gold); width: 14px; height: 14px; border-radius: 50%; animation: db-spin 0.8s linear infinite;"></div>
+          <span>Menghubungkan ke Dorar.net untuk memuat Syarah...</span>
+        </div>
+      </div>
     </div>
 
     <div class="tab-panel tab-panel-mukhrij">
@@ -2755,7 +2776,7 @@ function initTheme() {
 // ==========================================================================
 // DYNAMIC DATABASE LOADING HANDLERS
 // ==========================================================================
-let GROUPED_BOOKS = {};
+
 
 function groupHadithsByBook() {
   GROUPED_BOOKS = {};
@@ -4642,14 +4663,14 @@ function exportSanadToPNG() {
 
     // Status Label
     ctx.font = 'bold 9px sans-serif';
-    if (credClass === 'c-sahih' || credClass === 'c-mashum') {
+    if (credClass === 'rc-tsiqah' || credClass === 'rc-mashum') {
       ctx.fillStyle = '#2ecc71';
-    } else if (credClass === 'c-dhaif') {
-      ctx.fillStyle = '#e74c3c';
-    } else if (credClass === 'c-shaduq') {
-      ctx.fillStyle = '#f1c40f';
-    } else if (credClass === 'c-sahabat') {
-      ctx.fillStyle = '#b8860b';
+    } else if (credClass === 'rc-dhaif') {
+      ctx.fillStyle = '#dc3545';
+    } else if (credClass === 'rc-shaduq') {
+      ctx.fillStyle = isDark ? '#4da3ff' : '#0066cc';
+    } else if (credClass === 'rc-sahabat') {
+      ctx.fillStyle = isDark ? '#e5b842' : '#b8860b';
     } else {
       ctx.fillStyle = '#8e8e93';
     }
@@ -4677,3 +4698,125 @@ function drawRoundedRect(ctx, x, y, width, height, radius) {
   ctx.stroke();
   ctx.fill();
 }
+
+// ==========================================================================
+// DORAR.NET SYARAH & AI TRANSLATION INTEGRATION HELPERS
+// ==========================================================================
+
+window.switchSyarahTab = function(btn, tab) {
+  const container = btn.closest('.tab-panel-syarah');
+  if (!container) return;
+  
+  // Switch tab button styles
+  container.querySelectorAll('.syarah-tab-btn').forEach(b => {
+    b.classList.remove('active');
+    b.style.border = '1px solid var(--apple-border)';
+    b.style.background = 'none';
+    b.style.color = 'var(--apple-grey)';
+  });
+  btn.classList.add('active');
+  btn.style.border = '1px solid var(--accent-gold)';
+  btn.style.background = 'rgba(184, 134, 11, 0.05)';
+  btn.style.color = 'var(--accent-gold)';
+  
+  // Switch panels visibility
+  container.querySelectorAll('.syarah-content-panel').forEach(p => {
+    p.style.display = 'none';
+    p.classList.remove('active');
+  });
+  
+  const panel = container.querySelector('.panel-' + tab);
+  if (panel) {
+    panel.style.display = 'block';
+    panel.classList.add('active');
+  }
+};
+
+window.retrySyarahTranslation = function(hadithId) {
+  const dorarSyarahEl = document.getElementById('dorar-syarah-' + hadithId);
+  if (!dorarSyarahEl) return;
+  
+  dorarSyarahEl.innerHTML = `
+    <div style="display: flex; align-items: center; gap: 8px; justify-content: center; color: var(--apple-grey); font-size: 12px; padding: 2rem;">
+      <div class="db-loading-spinner" style="border: 2px solid rgba(184,134,11,0.1); border-top: 2px solid var(--accent-gold); width: 14px; height: 14px; border-radius: 50%; animation: db-spin 0.8s linear infinite;"></div>
+      <span>Menerjemahkan ulang Syarah dari Dorar.net...</span>
+    </div>
+  `;
+  
+  const h = findHadith(hadithId);
+  if (h) {
+    window.fetchDorarSyarah(h, dorarSyarahEl, true);
+  }
+};
+
+window.fetchDorarSyarah = function(h, el, forceRetry = false) {
+  if (!h || !h.arabic) return;
+  
+  const cleanAr = normalizeArabic(h.arabic);
+  const words = cleanAr.split(/\s+/).filter(w => w.length > 2);
+  const query = words.slice(0, 8).join(' ');
+  
+  if (!query) {
+    el.innerHTML = '<span style="color:var(--apple-grey)">Tidak dapat mengidentifikasi teks hadis untuk mencari syarah.</span>';
+    return;
+  }
+  
+  const url = `/api/dorar?sharhQuery=${encodeURIComponent(query)}` + (forceRetry ? '&retry=true' : '');
+  
+  fetch(url)
+    .then(res => {
+      if (!res.ok) throw new Error("Gagal mengambil data syarah dari Dorar.net.");
+      return res.json();
+    })
+    .then(data => {
+      if (data.error && !data.sharh_ar) {
+        throw new Error(data.error);
+      }
+      
+      if (!data.sharh_ar) {
+        el.innerHTML = '<span style="color:var(--apple-grey)">Penjelasan syarah untuk riwayat ini belum tersedia di Dorar.net.</span>';
+        return;
+      }
+      
+      if (data.error || !data.sharh_id) {
+        // Translation failed but we have Arabic text
+        el.innerHTML = `
+          <div class="warning-banner" style="background: rgba(220,53,69,0.05); border: 1px solid rgba(220,53,69,0.15); color: #dc3545; padding: 10px 14px; border-radius: 8px; font-size: 13px; margin-bottom: 12px; display: flex; justify-content: space-between; align-items: center;">
+            <span>⚠️ Gagal menerjemahkan Syarah secara otomatis. Menampilkan teks Arab asli.</span>
+            <button onclick="retrySyarahTranslation('${h.id}')" style="background: var(--apple-dark); color: white; border: none; padding: 4px 10px; border-radius: 6px; font-size: 11px; cursor: pointer; font-weight: 600;">Coba Lagi</button>
+          </div>
+          <div class="syarah-content-panel panel-arab active" style="font-size: 18px; line-height: 1.7; color: var(--apple-dark); direction: rtl; text-align: right; font-family: 'Scheherazade New', serif;">
+            <p style="margin: 0;">${escapeHtml(data.sharh_ar)}</p>
+          </div>
+        `;
+        return;
+      }
+      
+      // Render beautiful tabbed layout
+      el.innerHTML = `
+        <div class="syarah-tabs" style="display: flex; gap: 8px; margin-bottom: 12px; border-bottom: 1px solid var(--apple-border); padding-bottom: 8px;">
+          <button class="syarah-tab-btn active" onclick="switchSyarahTab(this, 'indo')" style="font-size: 12px; font-weight: 600; padding: 6px 12px; border-radius: 6px; border: 1px solid var(--accent-gold); background: rgba(184,134,11,0.05); color: var(--accent-gold); cursor: pointer; outline: none; transition: all 0.2s;">Terjemahan Indonesia (AI)</button>
+          <button class="syarah-tab-btn" onclick="switchSyarahTab(this, 'arab')" style="font-size: 12px; font-weight: 600; padding: 6px 12px; border-radius: 6px; border: 1px solid var(--apple-border); background: none; color: var(--apple-grey); cursor: pointer; outline: none; transition: all 0.2s;">Teks Arab Asli</button>
+        </div>
+        <div class="syarah-content-panel panel-indo active" style="font-size: 14px; line-height: 1.6; color: var(--apple-dark); text-align: justify;">
+          <p style="margin: 0;">${escapeHtml(data.sharh_id)}</p>
+        </div>
+        <div class="syarah-content-panel panel-arab" style="display: none; font-size: 18px; line-height: 1.7; color: var(--apple-dark); direction: rtl; text-align: right; font-family: 'Scheherazade New', serif;">
+          <p style="margin: 0;">${escapeHtml(data.sharh_ar)}</p>
+        </div>
+        <div style="font-size: 11px; color: var(--apple-grey); margin-top: 12px; padding-top: 8px; border-top: 1px dashed var(--apple-border); display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 6px;">
+          <span>Sumber: Dorar.net (Mawsūʿa al-Ḥadīthiyya)</span>
+          <span>Penerjemah: Gemini AI (High-Accuracy)</span>
+        </div>
+      `;
+    })
+    .catch(err => {
+      console.warn("Dorar.net Syarah fetch failed:", err);
+      el.innerHTML = `
+        <div style="display: flex; flex-direction: column; align-items: center; gap: 8px; justify-content: center; padding: 1.5rem; text-align: center;">
+          <span style="color:var(--apple-grey)">⚠️ Gagal memuat Syarah dari Dorar.net.</span>
+          <button onclick="retrySyarahTranslation('${h.id}')" style="background: none; border: 1px solid var(--apple-border); color: var(--apple-grey); padding: 4px 12px; border-radius: 6px; font-size: 12px; cursor: pointer; font-weight: 600; margin-top: 6px;">Coba Lagi ↻</button>
+        </div>
+      `;
+    });
+};
