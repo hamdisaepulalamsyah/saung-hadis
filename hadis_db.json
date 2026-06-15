@@ -1589303,5 +1589303,378 @@
       }
     ],
     "id": 19609
+  },
+  {
+    "arabic": "حَدَّثَنَا أَبُو بَكْرِ بْنُ أَبِي شَيْبَةَ، حَدَّثَنَا عَبَّادُ بْنُ الْعَوَّامِ، عَنْ حُصَيْنٍ، عَنِ الشَّعْبِيِّ، قَالَ سَمِعْتُ النُّعْمَانَ بْنَ بَشِيرٍ، ح وَحَدَّثَنَا يَحْيَى بْنُ يَحْيَى، - وَاللَّفْظُ لَهُ - أَخْبَرَنَا أَبُو الأَحْوَصِ، عَنْ حُصَيْنٍ، عَنِ الشَّعْبِيِّ، عَنِ النُّعْمَانِ بْنِ بَشِيرٍ، قَالَ تَصَدَّقَ عَلَىَّ أَبِي بِبَعْضِ مَالِهِ فَقَالَتْ أُمِّي عَمْرَةُ بِنْتُ رَوَاحَةَ لاَ أَرْضَى حَتَّى تُشْهِدَ رَسُولَ اللَّهِ صلى الله عليه وسلم ‏.‏ فَانْطَلَقَ أَبِي إِلَى النَّبِيِّ صلى الله عليه وسلم لِيُشْهِدَهُ عَلَى صَدَقَتِي فَقَالَ لَهُ رَسُولُ اللَّهِ صلى الله عليه وسلم ‏\"‏ أَفَعَلْتَ هَذَا بِوَلَدِكَ كُلِّهِمْ ‏\"‏ ‏.‏ قَالَ لاَ ‏.‏ قَالَ ‏\"‏ اتَّقُوا اللَّهَ وَاعْدِلُوا فِي أَوْلاَدِكُمْ ‏\"‏ ‏.‏ فَرَجَعَ أَبِي فَرَدَّ تِلْكَ الصَّدَقَةَ ‏.‏",
+    "terjemah": "Telah menceritakan kepada kami [Abu Bakar bin Abu Syaibah] telah menceritakan kepada kami ['Ubbad bin 'Awwam] dari [Hushain] dari [Asy Sya'bi] dia berkata; saya mendengar [An Nu'man bin Basyir]. (dalam jalur lain disebutkan) Telah menceritakan kepada kami [Yahya bin Yahya] dan ini adalah lafadznya, telah mengabarkan kepada kami [Abu Al Ahwash] dari [Hushain] dari [As Sya'bi] dari [An Nu'man bin Basyir] dia berkata, \"Ayahku pernah memberikan sebagian hartanya kepadaku, lantas Ummu 'Amrah binti Rawahah berkata, \"Saya tidak akan rela akan hal ini sampai kamu meminta Rasulullah shallallahu 'alaihi wasallam sebagai saksinya.\" Setelah itu saya bersama ayahku pergi menemui Nabi shallallahu 'alaihi wasallam untuk memberitahukan pemberian ayahku kepadaku, maka Rasulullah shallallahu 'alaihi wasallam bersabda kepadanya: \"Apakah kamu berbuat demikian kepada anak-anakmu?\" dia menjawab, \"Tidak.\" Beliau bersabda: \"Bertakwalah kepada Allah dan berbuat adillah terhadap anak-anakmu.\" Kemudian ayahku pulang dan meminta kembali pemberiannya itu",
+    "status": "sahih",
+    "rawi_awal": "An Nu'man bin Basyir رضي الله عنه",
+    "sources": [
+      "Muslim No. 4181"
+    ],
+    "sanad": [
+      {
+        "name_ar": "الرسول محمد ﷺ",
+        "name_translit": "al-Rasūl Muḥammad ﷺ",
+        "role": "Muballigh Al-Wahyu",
+        "status": "ma'shum"
+      },
+      {
+        "name_ar": "ان نو'مان بن باشير",
+        "name_translit": "An Nu'man bin Basyir",
+        "role": "Sahabat",
+        "status": "sahabat"
+      },
+      {
+        "name_ar": "اش شا'بي",
+        "name_translit": "Asy Sya'bi",
+        "role": "Tabi'in Senior",
+        "status": "tsiqah"
+      },
+      {
+        "name_ar": "هوصاين",
+        "name_translit": "Hushain",
+        "role": "Tabi'in",
+        "status": "tsiqah"
+      },
+      {
+        "name_ar": "'وبباد بن 'اوام",
+        "name_translit": "'Ubbad bin 'Awwam",
+        "role": "Tabi'ut Tabi'in",
+        "status": "tsiqah"
+      },
+      {
+        "name_ar": "أبو بكر بن أبي شيبة",
+        "name_translit": "Abu Bakr bin Abi Shaybah",
+        "role": "Guru Muslim",
+        "status": "tsiqah"
+      }
+    ],
+    "hukum_detail": "Hadis ini diriwayatkan oleh Imam Muslim dalam kitab Shahihnya dan memiliki derajat kesahihan tertinggi karena disepakati oleh para ulama hadis secara konsensus (ijma') mengenai keotentikan jalur sanad dan kebenaran matannya.",
+    "ulama": [
+      {
+        "n": "Imam Muslim",
+        "v": "Shahih (Ijma')",
+        "s": "sahih"
+      },
+      {
+        "n": "Al-Minasa Al-Hadithiyyah",
+        "v": "Shahih",
+        "s": "sahih"
+      },
+      {
+        "n": "Syaikh al-Albani",
+        "v": "Shahih",
+        "s": "sahih"
+      }
+    ],
+    "mukhrij": [
+      {
+        "n_ar": "الإمام مسلم",
+        "n_translit": "al-Imām Muslim",
+        "b_ar": "كتاب التفسير - باب في قوله تعالى: {هذان خصمان اختصموا في ربهم",
+        "b_translit": "Kitab at-Tafasir - Bab Fi Qawluh Ta'ala: {Hadhan Khasaman Akhatasamwa Fi Rabaham",
+        "b": "Lafadz termasuk dari adab dan yang lainnya: Makruhnya seseorang mengat",
+        "no": "4181",
+        "url": "https://shamela.ws/search?q=%D8%AD%D8%AF%D8%AB%D9%86%D8%A7%20%D8%A3%D8%A8%D9%88%20%D8%A8%D9%83%D8%B1%20%D8%A3%D8%A8%D9%8A"
+      }
+    ],
+    "id": 19610
+  },
+  {
+    "arabic": "حَدَّثَنَا أَبُو بَكْرِ بْنُ أَبِي شَيْبَةَ، حَدَّثَنَا عَلِيُّ بْنُ مُسْهِرٍ، عَنْ أَبِي حَيَّانَ، عَنِ الشَّعْبِيِّ، عَنِ النُّعْمَانِ بْنِ بَشِيرٍ، ح. وَحَدَّثَنَا مُحَمَّدُ بْنُ عَبْدِ اللَّهِ بْنِ نُمَيْرٍ، - وَاللَّفْظُ لَهُ - حَدَّثَنَا مُحَمَّدُ بْنُ بِشْرٍ، حَدَّثَنَا أَبُو حَيَّانَ التَّيْمِيُّ، عَنِ الشَّعْبِيِّ، حَدَّثَنِي النُّعْمَانُ بْنُ بَشِيرٍ، أَنَّ أُمَّهُ بِنْتَ رَوَاحَةَ، سَأَلَتْ أَبَاهُ بَعْضَ الْمَوْهِبَةِ مِنْ مَالِهِ لاِبْنِهَا فَالْتَوَى بِهَا سَنَةً ثُمَّ بَدَا لَهُ فَقَالَتْ لاَ أَرْضَى حَتَّى تُشْهِدَ رَسُولَ اللَّهِ صلى الله عليه وسلم عَلَى مَا وَهَبْتَ لاِبْنِي ‏.‏ فَأَخَذَ أَبِي بِيَدِي وَأَنَا يَوْمَئِذٍ غُلاَمٌ فَأَتَى رَسُولَ اللَّهِ صلى الله عليه وسلم فَقَالَ يَا رَسُولَ اللَّهِ إِنَّ أُمَّ هَذَا بِنْتَ رَوَاحَةَ أَعْجَبَهَا أَنْ أُشْهِدَكَ عَلَى الَّذِي وَهَبْتُ لاِبْنِهَا ‏.‏ فَقَالَ رَسُولُ اللَّهِ صلى الله عليه وسلم ‏\"‏ يَا بَشِيرُ أَلَكَ وَلَدٌ سِوَى هَذَا ‏\"‏ ‏.‏ قَالَ نَعَمْ ‏.‏ فَقَالَ ‏\"‏ أَكُلَّهُمْ وَهَبْتَ لَهُ مِثْلَ هَذَا ‏\"‏ ‏.‏ قَالَ لاَ ‏.‏ قَالَ ‏\"‏ فَلاَ تُشْهِدْنِي إِذًا فَإِنِّي لاَ أَشْهَدُ عَلَى جَوْرٍ ‏\"‏ ‏.‏",
+    "terjemah": "Telah menceritakan kepada kami [Abu Bakar bin Abu Syaibah] telah menceritakan kepada kami [Ali bin Mushir] dari [Abu Hayyan] dari [As Sya'bi] dari [An Nu'man bin Basyir]. (dalam jalur lain disebutkan) Telah menceritakan kepada kami [Muhammad bin Abdullah bin Numair] dan ini adalah lafadznya, telah menceritakan kepada kami [Muhammad bin Basyir] telah menceritakan kepada kami [Abu Hayyan At Taimi] dari [As Sya'bi] telah menceritakan kepadaku [An Nu'man bin Basyir], bahwa ibunya, binti Rawahah, pernah meminta kepada ayahnya sebagian dari hartanya untuk diberikan kepada anaknya, saat itu ayah menangguhkannya sampai setahun, sesudah itu barulah diberikan. Kata ibu, \"Saya tidak suka sebelum pemberian itu disaksikan oleh Rasulullah shallallahu 'alaihi wasallam. Lalu ayah menggandeng tanganku dan mengajakku menemui Rasulullah shallallahu 'alaihi wasallam, sedangkan waktu itu saya masih kanak-kanak. Ayah berkata kepada beliau, \"Ibu anak ini, binti Rawahah, memandang perlu untuk minta persaksian kepada anda atas pemberian yang saya berikan kepada anaknya.\" Rasulullah shallallahu 'alaihi wasallam bertanya: \"Wahai Basyir, apakah kamu memiliki anak selain anak ini?\" Ayahku menjawab, \"Ya.\" Beliau bersabda: \"Apakah mereka semua kamu beri pemberian seperti itu?\" Ayahku menjawab, \"Tidak.\" Sabda beliau: \"Kalau begitu, saya tidak mau menjadi saksi atas pemberian yang kurang adil (zhalim) ini",
+    "status": "sahih",
+    "rawi_awal": "An Nu'man bin Basyir رضي الله عنه",
+    "sources": [
+      "Muslim No. 4182"
+    ],
+    "sanad": [
+      {
+        "name_ar": "الرسول محمد ﷺ",
+        "name_translit": "al-Rasūl Muḥammad ﷺ",
+        "role": "Muballigh Al-Wahyu",
+        "status": "ma'shum"
+      },
+      {
+        "name_ar": "ان نو'مان بن باشير",
+        "name_translit": "An Nu'man bin Basyir",
+        "role": "Sahabat",
+        "status": "sahabat"
+      },
+      {
+        "name_ar": "اس شا'بي",
+        "name_translit": "As Sya'bi",
+        "role": "Tabi'in Senior",
+        "status": "tsiqah"
+      },
+      {
+        "name_ar": "أبو هايان",
+        "name_translit": "Abu Hayyan",
+        "role": "Tabi'in",
+        "status": "tsiqah"
+      },
+      {
+        "name_ar": "الي بن موصير",
+        "name_translit": "Ali bin Mushir",
+        "role": "Tabi'ut Tabi'in",
+        "status": "tsiqah"
+      },
+      {
+        "name_ar": "أبو بكر بن أبي شيبة",
+        "name_translit": "Abu Bakr bin Abi Shaybah",
+        "role": "Guru Muslim",
+        "status": "tsiqah"
+      }
+    ],
+    "hukum_detail": "Hadis ini diriwayatkan oleh Imam Muslim dalam kitab Shahihnya dan memiliki derajat kesahihan tertinggi karena disepakati oleh para ulama hadis secara konsensus (ijma') mengenai keotentikan jalur sanad dan kebenaran matannya.",
+    "ulama": [
+      {
+        "n": "Imam Muslim",
+        "v": "Shahih (Ijma')",
+        "s": "sahih"
+      },
+      {
+        "n": "Al-Minasa Al-Hadithiyyah",
+        "v": "Shahih",
+        "s": "sahih"
+      },
+      {
+        "n": "Syaikh al-Albani",
+        "v": "Shahih",
+        "s": "sahih"
+      }
+    ],
+    "mukhrij": [
+      {
+        "n_ar": "الإمام مسلم",
+        "n_translit": "al-Imām Muslim",
+        "b_ar": "كتاب التفسير - باب في قوله تعالى: {هذان خصمان اختصموا في ربهم",
+        "b_translit": "Kitab at-Tafasir - Bab Fi Qawluh Ta'ala: {Hadhan Khasaman Akhatasamwa Fi Rabaham",
+        "b": "Lafadz termasuk dari adab dan yang lainnya: Memakai minyak misik, sesu",
+        "no": "4182",
+        "url": "https://shamela.ws/search?q=%D8%AD%D8%AF%D8%AB%D9%86%D8%A7%20%D8%A3%D8%A8%D9%88%20%D8%A8%D9%83%D8%B1%20%D8%A3%D8%A8%D9%8A"
+      }
+    ],
+    "id": 19611
+  },
+  {
+    "arabic": "حَدَّثَنَا ابْنُ نُمَيْرٍ، حَدَّثَنِي أَبِي، حَدَّثَنَا إِسْمَاعِيلُ، عَنِ الشَّعْبِيِّ، عَنِ النُّعْمَانِ بْنِ بَشِيرٍ، أَنَّ رَسُولَ اللَّهِ صلى الله عليه وسلم قَالَ ‏\"‏ أَلَكَ بَنُونَ سِوَاهُ ‏\"‏ ‏.‏ قَالَ نَعَمْ ‏.‏ قَالَ ‏\"‏ فَكُلَّهُمْ أَعْطَيْتَ مِثْلَ هَذَا ‏\"‏ ‏.‏ قَالَ لاَ ‏.‏ قَالَ ‏\"‏ فَلاَ أَشْهَدُ عَلَى جَوْرٍ ‏\"‏ ‏.‏",
+    "terjemah": "Telah menceritakan kepada kami [Ibnu Numair] telah menceritakan kepadaku [Ayahku] telah menceritakan kepada kami [Isma'il] dari [As Sya'bi] dari [An Nu'man bin Basyir], bahwa Rasulullah shallallahu 'alaihi wasallam pernah bersabda: \"Apakah kamu memiliki anak selain dia?\" Ayahku menjawab, \"Ya.\" Beliau bertanya lagi: \"Apakah kamu telah memberi mereka semua seperti ini?\" Ayahku menjawab, \"Tidak.\" Beliau bersabda: \"Kalau begitu, saya tidak mau menjadi saksi atas pemberian yang kurang adil (zhalim) ini",
+    "status": "sahih",
+    "rawi_awal": "An Nu'man bin Basyir رضي الله عنه",
+    "sources": [
+      "Muslim No. 4183"
+    ],
+    "sanad": [
+      {
+        "name_ar": "الرسول محمد ﷺ",
+        "name_translit": "al-Rasūl Muḥammad ﷺ",
+        "role": "Muballigh Al-Wahyu",
+        "status": "ma'shum"
+      },
+      {
+        "name_ar": "ان نو'مان بن باشير",
+        "name_translit": "An Nu'man bin Basyir",
+        "role": "Sahabat",
+        "status": "sahabat"
+      },
+      {
+        "name_ar": "اس شا'بي",
+        "name_translit": "As Sya'bi",
+        "role": "Tabi'in Senior",
+        "status": "tsiqah"
+      },
+      {
+        "name_ar": "يسما'يل",
+        "name_translit": "Isma'il",
+        "role": "Tabi'in",
+        "status": "tsiqah"
+      },
+      {
+        "name_ar": "اياهكو",
+        "name_translit": "Ayahku",
+        "role": "Tabi'ut Tabi'in",
+        "status": "tsiqah"
+      },
+      {
+        "name_ar": "ابن نوماير",
+        "name_translit": "Ibnu Numair",
+        "role": "Guru Muslim",
+        "status": "tsiqah"
+      }
+    ],
+    "hukum_detail": "Hadis ini diriwayatkan oleh Imam Muslim dalam kitab Shahihnya dan memiliki derajat kesahihan tertinggi karena disepakati oleh para ulama hadis secara konsensus (ijma') mengenai keotentikan jalur sanad dan kebenaran matannya.",
+    "ulama": [
+      {
+        "n": "Imam Muslim",
+        "v": "Shahih (Ijma')",
+        "s": "sahih"
+      },
+      {
+        "n": "Al-Minasa Al-Hadithiyyah",
+        "v": "Shahih",
+        "s": "sahih"
+      },
+      {
+        "n": "Syaikh al-Albani",
+        "v": "Shahih",
+        "s": "sahih"
+      }
+    ],
+    "mukhrij": [
+      {
+        "n_ar": "الإمام مسلم",
+        "n_translit": "al-Imām Muslim",
+        "b_ar": "كتاب التفسير - باب في قوله تعالى: {هذان خصمان اختصموا في ربهم",
+        "b_translit": "Kitab at-Tafasir - Bab Fi Qawluh Ta'ala: {Hadhan Khasaman Akhatasamwa Fi Rabaham",
+        "b": "Lafadz termasuk dari adab dan yang lainnya: Memakai minyak misik, sesu",
+        "no": "4183",
+        "url": "https://shamela.ws/search?q=%D8%AD%D8%AF%D8%AB%D9%86%D8%A7%20%D8%A7%D8%A8%D9%86%20%D9%86%D9%85%D9%8A%D8%B1%D8%8C%20%D8%AD%D8%AF%D8%AB%D9%86%D9%8A"
+      }
+    ],
+    "id": 19612
+  },
+  {
+    "arabic": "حَدَّثَنَا إِسْحَاقُ بْنُ إِبْرَاهِيمَ، أَخْبَرَنَا جَرِيرٌ، عَنْ عَاصِمٍ الأَحْوَلِ، عَنِ الشَّعْبِيِّ، عَنِ النُّعْمَانِ بْنِ بَشِيرٍ، أَنَّ رَسُولَ اللَّهِ صلى الله عليه وسلم قَالَ لأَبِيهِ ‏ \"‏ لاَ تُشْهِدْنِي عَلَى جَوْرٍ ‏\"‏ ‏.‏",
+    "terjemah": "Telah menceritakan kepada kami [Ishaq bin Ibrahim] telah mengabarkan kepada kami [Jarir] dari ['Ashim Al Ahwal] dari [As Sya'bi] dari [An Nu'man bin Basyir], bahwa Rasulullah shallallahu 'alaihi wasallam pernah bersabda kepada ayahnya: \"Janganlah kamu menjadikanku saksi atas pemberian yang kurang adil (zhalim) ini",
+    "status": "sahih",
+    "rawi_awal": "An Nu'man bin Basyir رضي الله عنه",
+    "sources": [
+      "Muslim No. 4184"
+    ],
+    "sanad": [
+      {
+        "name_ar": "الرسول محمد ﷺ",
+        "name_translit": "al-Rasūl Muḥammad ﷺ",
+        "role": "Muballigh Al-Wahyu",
+        "status": "ma'shum"
+      },
+      {
+        "name_ar": "ان نو'مان بن باشير",
+        "name_translit": "An Nu'man bin Basyir",
+        "role": "Sahabat",
+        "status": "sahabat"
+      },
+      {
+        "name_ar": "اس شا'بي",
+        "name_translit": "As Sya'bi",
+        "role": "Tabi'in Senior",
+        "status": "tsiqah"
+      },
+      {
+        "name_ar": "'اصيم ال اهوال",
+        "name_translit": "'Ashim Al Ahwal",
+        "role": "Tabi'in",
+        "status": "tsiqah"
+      },
+      {
+        "name_ar": "جارير",
+        "name_translit": "Jarir",
+        "role": "Tabi'ut Tabi'in",
+        "status": "tsiqah"
+      },
+      {
+        "name_ar": "يصاق بن يبراهيم",
+        "name_translit": "Ishaq bin Ibrahim",
+        "role": "Guru Muslim",
+        "status": "tsiqah"
+      }
+    ],
+    "hukum_detail": "Hadis ini diriwayatkan oleh Imam Muslim dalam kitab Shahihnya dan memiliki derajat kesahihan tertinggi karena disepakati oleh para ulama hadis secara konsensus (ijma') mengenai keotentikan jalur sanad dan kebenaran matannya.",
+    "ulama": [
+      {
+        "n": "Imam Muslim",
+        "v": "Shahih (Ijma')",
+        "s": "sahih"
+      },
+      {
+        "n": "Al-Minasa Al-Hadithiyyah",
+        "v": "Shahih",
+        "s": "sahih"
+      },
+      {
+        "n": "Syaikh al-Albani",
+        "v": "Shahih",
+        "s": "sahih"
+      }
+    ],
+    "mukhrij": [
+      {
+        "n_ar": "الإمام مسلم",
+        "n_translit": "al-Imām Muslim",
+        "b_ar": "كتاب التفسير - باب في قوله تعالى: {هذان خصمان اختصموا في ربهم",
+        "b_translit": "Kitab at-Tafasir - Bab Fi Qawluh Ta'ala: {Hadhan Khasaman Akhatasamwa Fi Rabaham",
+        "b": "Lafadz termasuk dari adab dan yang lainnya: Memakai minyak misik, sesu",
+        "no": "4184",
+        "url": "https://shamela.ws/search?q=%D8%AD%D8%AF%D8%AB%D9%86%D8%A7%20%D8%A5%D8%B3%D8%AD%D8%A7%D9%82%20%D8%A5%D8%A8%D8%B1%D8%A7%D9%87%D9%8A%D9%85%D8%8C%20%D8%A3%D8%AE%D8%A8%D8%B1%D9%86%D8%A7"
+      }
+    ],
+    "id": 19613
+  },
+  {
+    "arabic": "حَدَّثَنَا مُحَمَّدُ بْنُ الْمُثَنَّى، حَدَّثَنَا عَبْدُ الْوَهَّابِ، وَعَبْدُ الأَعْلَى، ح وَحَدَّثَنَا إِسْحَاقُ، بْنُ إِبْرَاهِيمَ وَيَعْقُوبُ الدَّوْرَقِيُّ جَمِيعًا عَنِ ابْنِ عُلَيَّةَ، - وَاللَّفْظُ لِيَعْقُوبَ - قَالَ حَدَّثَنَا إِسْمَاعِيلُ، بْنُ إِبْرَاهِيمَ عَنْ دَاوُدَ بْنِ أَبِي هِنْدٍ، عَنِ الشَّعْبِيِّ، عَنِ النُّعْمَانِ بْنِ بَشِيرٍ، قَالَ انْطَلَقَ بِي أَبِي يَحْمِلُنِي إِلَى رَسُولِ اللَّهِ صلى الله عليه وسلم فَقَالَ يَا رَسُولَ اللَّهِ اشْهَدْ أَنِّي قَدْ نَحَلْتُ النُّعْمَانَ كَذَا وَكَذَا مِنْ مَالِي ‏.‏ فَقَالَ ‏\"‏ أَكُلَّ بَنِيكَ قَدْ نَحَلْتَ مِثْلَ مَا نَحَلْتَ النُّعْمَانَ ‏\"‏ ‏.‏ قَالَ لاَ ‏.‏ قَالَ ‏\"‏ فَأَشْهِدْ عَلَى هَذَا غَيْرِي - ثُمَّ قَالَ - أَيَسُرُّكَ أَنْ يَكُونُوا إِلَيْكَ فِي الْبِرِّ سَوَاءً ‏\"‏ ‏.‏ قَالَ بَلَى ‏.‏ قَالَ ‏\"‏ فَلاَ إِذًا ‏\"‏ ‏.‏",
+    "terjemah": "Telah menceritakan kepada kami [Muhammad bin Al Mutsanna] telah menceritakan kepada kami [Abdul Wahhab] dan [Abdul A'la]. (dalam jalur lain disebutkan) Telah menceritakan kepada kami [Ishaq bin Ibrahim] dan [Ya'qub Ad Dauraqi] semuanya dari [Ibnu 'Ulayyah] dan ini adalah lafadz Ya'qub, dia berkata; telah menceritakan kepada kami [Isma'il bin Ibrahim] dari [Daud bin Abu Hind] dari [As Sya'bi] dari [An Nu'man bin Basyir] dia berkata, \"Ayahku pernah membawaku menemui Rasulullah shallallahu 'alaihi wasallam, ayahku lalu berkata, \"Wahai Rasulullah, saksikanlah bahwa saya telah memberikan ini dan ini dari hartaku kepada Nu'man.\" Beliau bertanya: \"Apakah semua anak-anakmu telah kamu beri sebagaimana pemberianmu kepada Nu'man?\" Ayahku menjawab, \"Tidak.\" Beliau bersabda: \"Mintalah saksi kepada orang lain selainku.\" Beliau melanjutkan sabdanya: \"Apakah kamu tidak ingin mereka berbakti kepadamu dengan kadar yang sama?\" ayahku menjawab, \"Tentu.\" Beliau bersabda: \"Jika begitu, janganlah lakukan perbuatan itu lagi",
+    "status": "sahih",
+    "rawi_awal": "Abdul A'la رضي الله عنه",
+    "sources": [
+      "Muslim No. 4185"
+    ],
+    "sanad": [
+      {
+        "name_ar": "الرسول محمد ﷺ",
+        "name_translit": "al-Rasūl Muḥammad ﷺ",
+        "role": "Muballigh Al-Wahyu",
+        "status": "ma'shum"
+      },
+      {
+        "name_ar": "عبد ال ا'لا",
+        "name_translit": "Abdul A'la",
+        "role": "Sahabat",
+        "status": "sahabat"
+      },
+      {
+        "name_ar": "عبد ال واههاب",
+        "name_translit": "Abdul Wahhab",
+        "role": "Tabi'in Senior",
+        "status": "tsiqah"
+      },
+      {
+        "name_ar": "موهامماد بن ال موثاننا",
+        "name_translit": "Muhammad bin Al Mutsanna",
+        "role": "Guru Muslim",
+        "status": "tsiqah"
+      }
+    ],
+    "hukum_detail": "Hadis ini diriwayatkan oleh Imam Muslim dalam kitab Shahihnya dan memiliki derajat kesahihan tertinggi karena disepakati oleh para ulama hadis secara konsensus (ijma') mengenai keotentikan jalur sanad dan kebenaran matannya.",
+    "ulama": [
+      {
+        "n": "Imam Muslim",
+        "v": "Shahih (Ijma')",
+        "s": "sahih"
+      },
+      {
+        "n": "Al-Minasa Al-Hadithiyyah",
+        "v": "Shahih",
+        "s": "sahih"
+      },
+      {
+        "n": "Syaikh al-Albani",
+        "v": "Shahih",
+        "s": "sahih"
+      }
+    ],
+    "mukhrij": [
+      {
+        "n_ar": "الإمام مسلم",
+        "n_translit": "al-Imām Muslim",
+        "b_ar": "كتاب التفسير - باب في قوله تعالى: {هذان خصمان اختصموا في ربهم",
+        "b_translit": "Kitab at-Tafasir - Bab Fi Qawluh Ta'ala: {Hadhan Khasaman Akhatasamwa Fi Rabaham",
+        "b": "Syair: Bab",
+        "no": "4185",
+        "url": "https://shamela.ws/search?q=%D8%AD%D8%AF%D8%AB%D9%86%D8%A7%20%D9%85%D8%AD%D9%85%D8%AF%20%D8%A7%D9%84%D9%85%D8%AB%D9%86%D9%89%D8%8C%20%D8%AD%D8%AF%D8%AB%D9%86%D8%A7"
+      }
+    ],
+    "id": 19614
   }
 ]
