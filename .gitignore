@@ -4,3 +4,8 @@ node_modules/
 .groq_key
 
 .vercel
+
+temp_fawaz_*.json
+__pycache__/
+hadis_mentah.txt
+test_load.js

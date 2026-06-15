@@ -279,14 +279,14 @@ function restoreState(state) {
 function loadExtraHadithInfo(h) {
   if (!h || !h.arabic) return;
   
-  const syarahEl = document.getElementById('syarah-content-' + h.id);
+  const hadeethencEl = document.getElementById('syarah-hadeethenc-' + h.id);
   const dorarEl = document.getElementById('dorar-evals-' + h.id);
   
-  // If either of them is not showing the loading spinner text, it means we already loaded it!
-  const hasLoadedSyarah = syarahEl && !syarahEl.innerHTML.includes('db-loading-spinner') && !syarahEl.innerHTML.includes('Menghubungkan');
+  // Check if already loaded
+  const hasLoadedHadeethenc = hadeethencEl && !hadeethencEl.innerHTML.includes('syarah-loading') && !hadeethencEl.innerHTML.includes('Menghubungkan');
   const hasLoadedDorar = dorarEl && !dorarEl.innerHTML.includes('db-loading-spinner') && !dorarEl.innerHTML.includes('Menghubungkan');
   
-  if (hasLoadedSyarah && hasLoadedDorar) {
+  if (hasLoadedHadeethenc && hasLoadedDorar) {
     return; // Already loaded!
   }
   
@@ -296,13 +296,13 @@ function loadExtraHadithInfo(h) {
   const query = words.slice(0, 8).join(' ');
   
   if (!query) {
-    if (syarahEl) syarahEl.innerHTML = '<span style="color:var(--apple-grey)">Tidak dapat mengidentifikasi teks hadis untuk mencari syarah.</span>';
+    if (hadeethencEl) hadeethencEl.innerHTML = '<div class="syarah-empty">Tidak dapat mengidentifikasi teks hadis untuk mencari syarah.</div>';
     if (dorarEl) dorarEl.innerHTML = '<span style="color:var(--apple-grey)">Tidak dapat mengidentifikasi teks hadis untuk memuat kritik perawi.</span>';
     return;
   }
   
-  // 1. Fetch HadeethEnc Syarah
-  if (syarahEl && !hasLoadedSyarah) {
+  // 1. Fetch HadeethEnc Syarah → renders into the Syarah tab
+  if (hadeethencEl && !hasLoadedHadeethenc) {
     fetch('/api/hadeethenc?query=' + encodeURIComponent(query))
       .then(res => {
         if (!res.ok) throw new Error("Gagal mengambil data syarah");
@@ -310,16 +310,25 @@ function loadExtraHadithInfo(h) {
       })
       .then(data => {
         if (!data || !data.explanation) {
-          syarahEl.innerHTML = '<span style="color:var(--apple-grey)">Penjelasan syarah untuk riwayat ini belum tersedia di HadeethEnc secara daring.</span>';
+          hadeethencEl.innerHTML = '<div class="syarah-empty">Penjelasan syarah untuk riwayat ini belum tersedia di HadeethEnc.</div>';
           return;
         }
         
-        // Render detailed syarah beautifully
-        syarahEl.innerHTML = `
-          <div style="font-weight: 700; color: var(--accent-gold); margin-bottom: 8px;">Penjelasan (Syarah):</div>
-          <p style="margin: 0 0 12px 0; font-size: 13.5px; line-height: 1.55; color: var(--apple-dark);">${data.explanation}</p>
-          <div style="font-size: 11px; color: var(--apple-grey); display: flex; flex-wrap: wrap; gap: 10px; padding-top: 8px; border-top: 1px dashed var(--apple-border);">
-            <span><strong>Derajat (HadeethEnc):</strong> ${data.grade || '-'}</span>
+        const explanationText = escapeHtml(data.explanation);
+        const isLong = explanationText.length > 500;
+        
+        hadeethencEl.innerHTML = `
+          <div class="syarah-accordion ${isLong ? 'collapsed' : 'expanded'}">
+            <div class="syarah-accordion-content">
+              <div class="syarah-text"><p>${explanationText}</p></div>
+            </div>
+            ${isLong ? `<button class="syarah-accordion-trigger" onclick="toggleSyarahAccordion(this)">
+              <span>Tampilkan selengkapnya</span>
+              <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 12 15 18 9"></polyline></svg>
+            </button>` : ''}
+          </div>
+          <div class="syarah-hadeethenc-meta">
+            <span><strong>Derajat:</strong> ${data.grade || '-'}</span>
             <span><strong>Perawi:</strong> ${data.attribution || '-'}</span>
             <span><strong>Referensi:</strong> ${data.reference || '-'}</span>
           </div>
@@ -327,11 +336,14 @@ function loadExtraHadithInfo(h) {
       })
       .catch(err => {
         console.warn("HadeethEnc fetch failed:", err);
-        syarahEl.innerHTML = '<span style="color:var(--apple-grey)">Gagal memuat syarah secara daring. Silakan periksa koneksi internet Anda.</span>';
+        hadeethencEl.innerHTML = `<div class="syarah-error">
+          <span class="syarah-error-text">⚠️ Gagal memuat syarah dari HadeethEnc.</span>
+          <button class="syarah-error-retry" onclick="retryHadeethencSyarah('${h.id}')">Coba Lagi ↻</button>
+        </div>`;
       });
   }
   
-  // 2. Fetch Dorar.net evaluations
+  // 2. Fetch Dorar.net evaluations (still in Status Hukum tab)
   if (dorarEl && !hasLoadedDorar) {
     fetch('/api/dorar?value=' + encodeURIComponent(query))
       .then(res => {
@@ -381,13 +393,7 @@ function loadExtraHadithInfo(h) {
       });
   }
   
-  // 3. Fetch Dorar.net Syarah
-  const dorarSyarahEl = document.getElementById('dorar-syarah-' + h.id);
-  const hasLoadedDorarSyarah = dorarSyarahEl && !dorarSyarahEl.innerHTML.includes('db-loading-spinner') && !dorarSyarahEl.innerHTML.includes('Menghubungkan');
-  
-  if (dorarSyarahEl && !hasLoadedDorarSyarah) {
-    window.fetchDorarSyarah(h, dorarSyarahEl);
-  }
+  // Dorar.net Syarah fetch removed
 }
 
 
@@ -1506,15 +1512,6 @@ function buildCardDetailContent(h, q = "") {
       </div>
       <div class="hukum-desc" style="margin-top: 1rem;">${h.hukum_detail}</div>
       
-      <!-- Penjelasan Mendalam (Syarah Hadis) dari HadeethEnc -->
-      <div class="section-label" style="margin-top: 2rem;">Penjelasan Mendalam & Syarah Hadis</div>
-      <div id="syarah-content-${h.id}" style="padding: 1rem 1.25rem; border-radius: 8px; background: rgba(0, 0, 0, 0.02); border: 1px solid var(--apple-border); font-size: 13.5px; line-height: 1.55; color: var(--apple-dark);">
-        <div style="display: flex; align-items: center; gap: 8px; justify-content: center; color: var(--apple-grey); font-size: 12px;">
-          <div class="db-loading-spinner" style="border: 2px solid rgba(184,134,11,0.1); border-top: 2px solid var(--accent-gold); width: 14px; height: 14px; border-radius: 50%; animation: db-spin 0.8s linear infinite;"></div>
-          <span>Menghubungkan ke HadeethEnc.com...</span>
-        </div>
-      </div>
-
       <!-- Penilaian Lintas Kritikus Hadis dari Dorar.net -->
       <div class="section-label" style="margin-top: 2rem;">Penilaian Lintas Kritikus Hadis (Dorar.net)</div>
       <div id="dorar-evals-${h.id}" style="padding: 1rem 1.25rem; border-radius: 8px; background: rgba(0, 0, 0, 0.02); border: 1px solid var(--apple-border); font-size: 13px; line-height: 1.5; color: var(--apple-dark);">
@@ -1531,11 +1528,23 @@ function buildCardDetailContent(h, q = "") {
     </div>
 
     <div class="tab-panel tab-panel-syarah">
-      <div class="section-label" style="margin-bottom: 1.25rem;">Penjelasan Detail & Syarah Hadis (Dorar.net)</div>
-      <div id="dorar-syarah-${h.id}">
-        <div style="display: flex; align-items: center; gap: 8px; justify-content: center; color: var(--apple-grey); font-size: 12px; padding: 2rem;">
-          <div class="db-loading-spinner" style="border: 2px solid rgba(184,134,11,0.1); border-top: 2px solid var(--accent-gold); width: 14px; height: 14px; border-radius: 50%; animation: db-spin 0.8s linear infinite;"></div>
-          <span>Menghubungkan ke Dorar.net untuk memuat Syarah...</span>
+      <div class="section-label" style="margin-bottom: 1.25rem;">Penjelasan Detail & Syarah Hadis</div>
+      <div class="syarah-container">
+        <!-- HadeethEnc Syarah Card -->
+        <div class="syarah-source-card syarah-card-hadeethenc">
+          <div class="syarah-source-header">
+            <div class="syarah-source-header-left">
+              <div class="syarah-source-icon">📖</div>
+              <span class="syarah-source-label">HadeethEnc</span>
+            </div>
+            <span class="syarah-source-badge">Bahasa Indonesia</span>
+          </div>
+          <div class="syarah-source-body" id="syarah-hadeethenc-${h.id}">
+            <div class="syarah-loading">
+              <div class="syarah-loading-spinner"></div>
+              <span>Menghubungkan ke HadeethEnc.com...</span>
+            </div>
+          </div>
         </div>
       </div>
     </div>
@@ -4704,41 +4713,40 @@ function drawRoundedRect(ctx, x, y, width, height, radius) {
 // ==========================================================================
 
 window.switchSyarahTab = function(btn, tab) {
-  const container = btn.closest('.tab-panel-syarah');
+  const container = btn.closest('.syarah-source-body');
   if (!container) return;
   
-  // Switch tab button styles
-  container.querySelectorAll('.syarah-tab-btn').forEach(b => {
-    b.classList.remove('active');
-    b.style.border = '1px solid var(--apple-border)';
-    b.style.background = 'none';
-    b.style.color = 'var(--apple-grey)';
-  });
+  // Switch tab button styles using CSS classes
+  container.querySelectorAll('.syarah-lang-tab').forEach(b => b.classList.remove('active'));
   btn.classList.add('active');
-  btn.style.border = '1px solid var(--accent-gold)';
-  btn.style.background = 'rgba(184, 134, 11, 0.05)';
-  btn.style.color = 'var(--accent-gold)';
   
-  // Switch panels visibility
-  container.querySelectorAll('.syarah-content-panel').forEach(p => {
-    p.style.display = 'none';
-    p.classList.remove('active');
-  });
+  // Switch panels visibility using CSS classes
+  container.querySelectorAll('.syarah-panel').forEach(p => p.classList.remove('active'));
+  const panel = container.querySelector('.syarah-panel-' + tab);
+  if (panel) panel.classList.add('active');
+};
+
+window.toggleSyarahAccordion = function(btn) {
+  const accordion = btn.closest('.syarah-accordion');
+  if (!accordion) return;
   
-  const panel = container.querySelector('.panel-' + tab);
-  if (panel) {
-    panel.style.display = 'block';
-    panel.classList.add('active');
+  const isCollapsed = accordion.classList.contains('collapsed');
+  accordion.classList.toggle('collapsed', !isCollapsed);
+  accordion.classList.toggle('expanded', isCollapsed);
+  
+  const label = btn.querySelector('span');
+  if (label) {
+    label.textContent = isCollapsed ? 'Sembunyikan' : 'Tampilkan selengkapnya';
   }
 };
 
 window.retrySyarahTranslation = function(hadithId) {
-  const dorarSyarahEl = document.getElementById('dorar-syarah-' + hadithId);
+  const dorarSyarahEl = document.getElementById('syarah-dorar-' + hadithId);
   if (!dorarSyarahEl) return;
   
   dorarSyarahEl.innerHTML = `
-    <div style="display: flex; align-items: center; gap: 8px; justify-content: center; color: var(--apple-grey); font-size: 12px; padding: 2rem;">
-      <div class="db-loading-spinner" style="border: 2px solid rgba(184,134,11,0.1); border-top: 2px solid var(--accent-gold); width: 14px; height: 14px; border-radius: 50%; animation: db-spin 0.8s linear infinite;"></div>
+    <div class="syarah-loading">
+      <div class="syarah-loading-spinner"></div>
       <span>Menerjemahkan ulang Syarah dari Dorar.net...</span>
     </div>
   `;
@@ -4746,6 +4754,24 @@ window.retrySyarahTranslation = function(hadithId) {
   const h = findHadith(hadithId);
   if (h) {
     window.fetchDorarSyarah(h, dorarSyarahEl, true);
+  }
+};
+
+window.retryHadeethencSyarah = function(hadithId) {
+  const el = document.getElementById('syarah-hadeethenc-' + hadithId);
+  if (!el) return;
+  
+  el.innerHTML = `
+    <div class="syarah-loading">
+      <div class="syarah-loading-spinner"></div>
+      <span>Menghubungkan ulang ke HadeethEnc.com...</span>
+    </div>
+  `;
+  
+  const h = findHadith(hadithId);
+  if (h) {
+    // Re-trigger loadExtraHadithInfo which will refetch HadeethEnc
+    loadExtraHadithInfo(h);
   }
 };
 
@@ -4757,7 +4783,7 @@ window.fetchDorarSyarah = function(h, el, forceRetry = false) {
   const query = words.slice(0, 8).join(' ');
   
   if (!query) {
-    el.innerHTML = '<span style="color:var(--apple-grey)">Tidak dapat mengidentifikasi teks hadis untuk mencari syarah.</span>';
+    el.innerHTML = '<div class="syarah-empty">Tidak dapat mengidentifikasi teks hadis untuk mencari syarah.</div>';
     return;
   }
   
@@ -4769,53 +4795,89 @@ window.fetchDorarSyarah = function(h, el, forceRetry = false) {
       return res.json();
     })
     .then(data => {
-      if (data.error && !data.sharh_ar) {
+      if (data.error && !data.sharh_ar && !data.sharh_id) {
         throw new Error(data.error);
       }
       
-      if (!data.sharh_ar) {
-        el.innerHTML = '<span style="color:var(--apple-grey)">Penjelasan syarah untuk riwayat ini belum tersedia di Dorar.net.</span>';
+      if (!data.sharh_ar && !data.sharh_id) {
+        el.innerHTML = '<div class="syarah-empty">Penjelasan syarah untuk riwayat ini belum tersedia.</div>';
         return;
       }
       
-      if (data.error || !data.sharh_id) {
-        // Translation failed but we have Arabic text
+      const isGeminiSource = data.source === 'gemini-ai';
+      
+      // Case: Gemini AI generated syarah (no Arabic text, only Indonesian)
+      if (isGeminiSource && data.sharh_id) {
+        const escapedId = escapeHtml(data.sharh_id);
+        const isLong = escapedId.length > 500;
+        
         el.innerHTML = `
-          <div class="warning-banner" style="background: rgba(220,53,69,0.05); border: 1px solid rgba(220,53,69,0.15); color: #dc3545; padding: 10px 14px; border-radius: 8px; font-size: 13px; margin-bottom: 12px; display: flex; justify-content: space-between; align-items: center;">
-            <span>⚠️ Gagal menerjemahkan Syarah secara otomatis. Menampilkan teks Arab asli.</span>
-            <button onclick="retrySyarahTranslation('${h.id}')" style="background: var(--apple-dark); color: white; border: none; padding: 4px 10px; border-radius: 6px; font-size: 11px; cursor: pointer; font-weight: 600;">Coba Lagi</button>
+          <div class="syarah-accordion ${isLong ? 'collapsed' : 'expanded'}">
+            <div class="syarah-accordion-content">
+              <div class="syarah-text"><p>${escapedId}</p></div>
+            </div>
+            ${isLong ? `<button class="syarah-accordion-trigger" onclick="toggleSyarahAccordion(this)">
+              <span>Tampilkan selengkapnya</span>
+              <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 12 15 18 9"></polyline></svg>
+            </button>` : ''}
           </div>
-          <div class="syarah-content-panel panel-arab active" style="font-size: 18px; line-height: 1.7; color: var(--apple-dark); direction: rtl; text-align: right; font-family: 'Scheherazade New', serif;">
-            <p style="margin: 0;">${escapeHtml(data.sharh_ar)}</p>
+          <div class="syarah-meta">
+            <span class="syarah-meta-item">🤖 Sumber: Gemini AI (Syarah Otomatis)</span>
+            <span class="syarah-meta-item" style="font-style: italic;">Dorar.net tidak tersedia — syarah di-generate oleh AI</span>
           </div>
         `;
         return;
       }
       
-      // Render beautiful tabbed layout
+      const escapedAr = data.sharh_ar ? escapeHtml(data.sharh_ar) : '';
+      
+      if (data.error || !data.sharh_id) {
+        // Translation failed but we have Arabic text — show fallback with retry
+        el.innerHTML = `
+          <div class="syarah-retry-banner">
+            <span>⚠️ Gagal menerjemahkan Syarah secara otomatis. Menampilkan teks Arab asli.</span>
+            <button class="syarah-retry-btn" onclick="retrySyarahTranslation('${h.id}')">Coba Lagi</button>
+          </div>
+          <div class="syarah-arabic-text"><p>${escapedAr}</p></div>
+        `;
+        return;
+      }
+      
+      const escapedId = escapeHtml(data.sharh_id);
+      const isLong = escapedId.length > 500;
+      
+      // Render premium tabbed layout with CSS classes (Dorar source)
       el.innerHTML = `
-        <div class="syarah-tabs" style="display: flex; gap: 8px; margin-bottom: 12px; border-bottom: 1px solid var(--apple-border); padding-bottom: 8px;">
-          <button class="syarah-tab-btn active" onclick="switchSyarahTab(this, 'indo')" style="font-size: 12px; font-weight: 600; padding: 6px 12px; border-radius: 6px; border: 1px solid var(--accent-gold); background: rgba(184,134,11,0.05); color: var(--accent-gold); cursor: pointer; outline: none; transition: all 0.2s;">Terjemahan Indonesia (AI)</button>
-          <button class="syarah-tab-btn" onclick="switchSyarahTab(this, 'arab')" style="font-size: 12px; font-weight: 600; padding: 6px 12px; border-radius: 6px; border: 1px solid var(--apple-border); background: none; color: var(--apple-grey); cursor: pointer; outline: none; transition: all 0.2s;">Teks Arab Asli</button>
+        <div class="syarah-lang-tabs">
+          <button class="syarah-lang-tab active" onclick="switchSyarahTab(this, 'indo')">Terjemahan Indonesia (AI)</button>
+          <button class="syarah-lang-tab" onclick="switchSyarahTab(this, 'arab')">Teks Arab Asli</button>
         </div>
-        <div class="syarah-content-panel panel-indo active" style="font-size: 14px; line-height: 1.6; color: var(--apple-dark); text-align: justify;">
-          <p style="margin: 0;">${escapeHtml(data.sharh_id)}</p>
+        <div class="syarah-panel syarah-panel-indo active">
+          <div class="syarah-accordion ${isLong ? 'collapsed' : 'expanded'}">
+            <div class="syarah-accordion-content">
+              <div class="syarah-text"><p>${escapedId}</p></div>
+            </div>
+            ${isLong ? `<button class="syarah-accordion-trigger" onclick="toggleSyarahAccordion(this)">
+              <span>Tampilkan selengkapnya</span>
+              <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 12 15 18 9"></polyline></svg>
+            </button>` : ''}
+          </div>
         </div>
-        <div class="syarah-content-panel panel-arab" style="display: none; font-size: 18px; line-height: 1.7; color: var(--apple-dark); direction: rtl; text-align: right; font-family: 'Scheherazade New', serif;">
-          <p style="margin: 0;">${escapeHtml(data.sharh_ar)}</p>
+        <div class="syarah-panel syarah-panel-arab">
+          <div class="syarah-arabic-text"><p>${escapedAr}</p></div>
         </div>
-        <div style="font-size: 11px; color: var(--apple-grey); margin-top: 12px; padding-top: 8px; border-top: 1px dashed var(--apple-border); display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 6px;">
-          <span>Sumber: Dorar.net (Mawsūʿa al-Ḥadīthiyya)</span>
-          <span>Penerjemah: Gemini AI (High-Accuracy)</span>
+        <div class="syarah-meta">
+          <span class="syarah-meta-item">📚 Sumber: Dorar.net (Mawsūʿa al-Ḥadīthiyya)</span>
+          <span class="syarah-meta-item">🤖 Penerjemah: Gemini AI (High-Accuracy)</span>
         </div>
       `;
     })
     .catch(err => {
       console.warn("Dorar.net Syarah fetch failed:", err);
       el.innerHTML = `
-        <div style="display: flex; flex-direction: column; align-items: center; gap: 8px; justify-content: center; padding: 1.5rem; text-align: center;">
-          <span style="color:var(--apple-grey)">⚠️ Gagal memuat Syarah dari Dorar.net.</span>
-          <button onclick="retrySyarahTranslation('${h.id}')" style="background: none; border: 1px solid var(--apple-border); color: var(--apple-grey); padding: 4px 12px; border-radius: 6px; font-size: 12px; cursor: pointer; font-weight: 600; margin-top: 6px;">Coba Lagi ↻</button>
+        <div class="syarah-error">
+          <span class="syarah-error-text">⚠️ Gagal memuat Syarah.</span>
+          <button class="syarah-error-retry" onclick="retrySyarahTranslation('${h.id}')">Coba Lagi ↻</button>
         </div>
       `;
     });

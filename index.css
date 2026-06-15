@@ -3409,3 +3409,346 @@ body.dark-theme .chain-tab-btn.active {
   background: rgba(184, 134, 11, 0.05);
   transform: translateY(-1px);
 }
+
+/* ==========================================================================
+   SYARAH HADIS COMPONENTS
+   ========================================================================== */
+
+/* Container */
+.syarah-container {
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+}
+
+/* Source Card */
+.syarah-source-card {
+  background: var(--apple-white);
+  border: 1px solid var(--apple-border);
+  border-left: 3px solid var(--accent-gold);
+  border-radius: var(--radius-md);
+  overflow: hidden;
+  transition: border-color 0.3s ease, box-shadow 0.3s ease;
+}
+.syarah-source-card:hover {
+  box-shadow: var(--shadow-sm);
+}
+.syarah-source-card.syarah-card-hadeethenc {
+  border-left-color: var(--accent-green);
+}
+.syarah-source-card.syarah-card-dorar {
+  border-left-color: var(--accent-gold);
+}
+
+/* Source Header */
+.syarah-source-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  padding: 12px 16px;
+  background: rgba(0, 0, 0, 0.015);
+  border-bottom: 1px solid var(--apple-border);
+}
+body.dark-theme .syarah-source-header {
+  background: rgba(255, 255, 255, 0.02);
+}
+.syarah-source-header-left {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+.syarah-source-icon {
+  width: 28px;
+  height: 28px;
+  border-radius: 7px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  font-size: 14px;
+}
+.syarah-card-hadeethenc .syarah-source-icon {
+  background: var(--accent-green-light);
+  color: var(--accent-green);
+  border: 1px solid rgba(72, 160, 106, 0.15);
+}
+.syarah-card-dorar .syarah-source-icon {
+  background: var(--accent-gold-light);
+  color: var(--accent-gold);
+  border: 1px solid rgba(184, 134, 11, 0.15);
+}
+.syarah-source-label {
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  color: var(--apple-grey);
+}
+.syarah-source-badge {
+  font-size: 10px;
+  font-weight: 700;
+  padding: 3px 8px;
+  border-radius: var(--radius-pill);
+  letter-spacing: 0.03em;
+  text-transform: uppercase;
+}
+.syarah-card-hadeethenc .syarah-source-badge {
+  background: var(--accent-green-light);
+  color: var(--accent-green);
+  border: 1px solid rgba(72, 160, 106, 0.15);
+}
+.syarah-card-dorar .syarah-source-badge {
+  background: var(--accent-gold-light);
+  color: var(--accent-gold);
+  border: 1px solid rgba(184, 134, 11, 0.15);
+}
+
+/* Source Body */
+.syarah-source-body {
+  padding: 16px;
+}
+
+/* Text Styling */
+.syarah-text {
+  font-size: 13.5px;
+  line-height: 1.65;
+  color: var(--apple-dark);
+  text-align: justify;
+  hyphens: auto;
+}
+.syarah-text p {
+  margin: 0 0 10px 0;
+}
+.syarah-text p:last-child {
+  margin-bottom: 0;
+}
+.syarah-arabic-text {
+  font-family: var(--font-arabic);
+  font-size: 18px;
+  line-height: 1.8;
+  color: var(--apple-dark);
+  direction: rtl;
+  text-align: right;
+}
+.syarah-arabic-text p {
+  margin: 0;
+}
+
+/* Language Tabs */
+.syarah-lang-tabs {
+  display: flex;
+  gap: 6px;
+  margin-bottom: 14px;
+}
+.syarah-lang-tab {
+  font-size: 11.5px;
+  font-weight: 600;
+  padding: 5px 12px;
+  border-radius: 6px;
+  border: 1px solid var(--apple-border);
+  background: none;
+  color: var(--apple-grey);
+  cursor: pointer;
+  outline: none;
+  transition: all 0.2s ease;
+  font-family: var(--font-latin);
+}
+.syarah-lang-tab:hover {
+  border-color: var(--apple-grey);
+  color: var(--apple-dark);
+}
+.syarah-lang-tab.active {
+  border-color: var(--accent-gold);
+  background: rgba(184, 134, 11, 0.05);
+  color: var(--accent-gold);
+}
+body.dark-theme .syarah-lang-tab.active {
+  background: rgba(229, 184, 66, 0.1);
+}
+
+/* Syarah Panels */
+.syarah-panel {
+  display: none;
+}
+.syarah-panel.active {
+  display: block;
+  animation: syarahFadeIn 0.25s ease;
+}
+@keyframes syarahFadeIn {
+  from { opacity: 0; transform: translateY(4px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+/* Accordion for Long Text */
+.syarah-accordion {
+  position: relative;
+}
+.syarah-accordion.collapsed .syarah-accordion-content {
+  max-height: 200px;
+  overflow: hidden;
+  -webkit-mask-image: linear-gradient(to bottom, black 55%, transparent 100%);
+  mask-image: linear-gradient(to bottom, black 55%, transparent 100%);
+}
+.syarah-accordion.expanded .syarah-accordion-content {
+  max-height: none;
+}
+.syarah-accordion-trigger {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  width: 100%;
+  padding: 8px 0;
+  margin-top: 4px;
+  background: none;
+  border: none;
+  border-top: 1px dashed var(--apple-border);
+  color: var(--accent-gold);
+  font-size: 12px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.2s ease;
+  font-family: var(--font-latin);
+}
+.syarah-accordion-trigger:hover {
+  color: var(--apple-dark);
+}
+.syarah-accordion-trigger svg {
+  transition: transform 0.3s ease;
+}
+.syarah-accordion.expanded .syarah-accordion-trigger svg {
+  transform: rotate(180deg);
+}
+
+/* Metadata Footer */
+.syarah-meta {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 6px;
+  font-size: 11px;
+  color: var(--apple-grey);
+  margin-top: 14px;
+  padding-top: 10px;
+  border-top: 1px dashed var(--apple-border);
+}
+.syarah-meta-item {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+}
+
+/* Retry Banner */
+.syarah-retry-banner {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  padding: 10px 14px;
+  border-radius: var(--radius-sm);
+  background: rgba(220, 53, 69, 0.04);
+  border: 1px solid rgba(220, 53, 69, 0.12);
+  color: var(--accent-red);
+  font-size: 12.5px;
+  margin-bottom: 12px;
+}
+body.dark-theme .syarah-retry-banner {
+  background: rgba(255, 82, 82, 0.08);
+  border-color: rgba(255, 82, 82, 0.2);
+}
+.syarah-retry-btn {
+  background: var(--apple-dark);
+  color: var(--apple-white);
+  border: none;
+  padding: 5px 12px;
+  border-radius: 6px;
+  font-size: 11px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.2s ease;
+  white-space: nowrap;
+  font-family: var(--font-latin);
+}
+.syarah-retry-btn:hover {
+  opacity: 0.85;
+  transform: scale(1.02);
+}
+
+/* Loading State */
+.syarah-loading {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  justify-content: center;
+  color: var(--apple-grey);
+  font-size: 12px;
+  padding: 2rem;
+}
+.syarah-loading-spinner {
+  border: 2px solid rgba(184, 134, 11, 0.1);
+  border-top: 2px solid var(--accent-gold);
+  width: 14px;
+  height: 14px;
+  border-radius: 50%;
+  animation: db-spin 0.8s linear infinite;
+}
+
+/* Empty State */
+.syarah-empty {
+  color: var(--apple-grey);
+  font-size: 13px;
+  text-align: center;
+  padding: 1.5rem;
+  line-height: 1.5;
+}
+
+/* Error Fetch State */
+.syarah-error {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 8px;
+  justify-content: center;
+  padding: 1.5rem;
+  text-align: center;
+}
+.syarah-error-text {
+  color: var(--apple-grey);
+  font-size: 13px;
+}
+.syarah-error-retry {
+  background: none;
+  border: 1px solid var(--apple-border);
+  color: var(--apple-grey);
+  padding: 5px 14px;
+  border-radius: 6px;
+  font-size: 12px;
+  cursor: pointer;
+  font-weight: 600;
+  margin-top: 4px;
+  transition: all 0.2s ease;
+  font-family: var(--font-latin);
+}
+.syarah-error-retry:hover {
+  border-color: var(--apple-dark);
+  color: var(--apple-dark);
+}
+
+/* HadeethEnc extra metadata row */
+.syarah-hadeethenc-meta {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+  font-size: 11.5px;
+  color: var(--apple-grey);
+  padding-top: 10px;
+  margin-top: 12px;
+  border-top: 1px dashed var(--apple-border);
+}
+.syarah-hadeethenc-meta strong {
+  color: var(--apple-dark);
+  font-weight: 600;
+}
+
