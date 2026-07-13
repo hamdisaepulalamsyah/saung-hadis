@@ -520,7 +520,7 @@ async function ensureHadithDetails(h) {
   if (h.sanad && h.ulama && h.mukhrij) {
     return h;
   }
-  const chunkIdx = Math.floor((h.id - 1) / 100);
+  const chunkIdx = Math.floor((h.id - 1) / 500);
   let chunkData = null;
   if (chunkCache[chunkIdx]) {
     chunkData = chunkCache[chunkIdx];

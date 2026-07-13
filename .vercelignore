@@ -2,7 +2,6 @@ node_modules/
 hadis_db.js
 hadis_db.json
 hadis_search_index.json
-chunks/*.json
 *.py
 hadis_mentah.txt
 push.bat
@@ -10,3 +9,16 @@ push.bat
 .vercel
 .gemini_key
 .puter_token
+temp_fawaz_*.json
+__pycache__/
+test_load.js
+auto_takhrij_api.js
+auto_takhrij_api.py
+auto_takhrij.py
+enrich_database_local.py
+enrich_takhrij_v2.py
+extract_shamela_chapters.py
+cleanup_takhrij.py
+shamela_chapters.json
+DESIGN.md
+*.bat
