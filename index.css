@@ -1350,7 +1350,7 @@
       padding: 1.25rem 1.75rem;
       box-shadow: var(--shadow-sm);
     }
-    .clickable-takhrij:hover {
+    .clickable-mukhrij:hover {
       background: rgba(184, 134, 11, 0.06) !important;
       border-color: rgba(184, 134, 11, 0.35) !important;
       transform: translateX(4px);

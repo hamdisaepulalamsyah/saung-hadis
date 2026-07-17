@@ -1125,7 +1125,7 @@ function openHadithFromDorar(bookName, number, skipPush = false) {
           { name_ar: bestMatch.mohdith, name_translit: bestMatch.mohdith, role: "Muhaddith (Penilai)", status: "tsiqah" },
           { name_ar: bestMatch.book, name_translit: bestMatch.book, role: "Mukhrij (Sumber Kitab)", status: "imam" }
         ],
-        hukum_detail: `Hadis ini diunduh secara dinamis dari Dorar.net. Takhrij detail menurut Kitab ${bestMatch.book} (Halaman/Nomor: ${bestMatch.numberOrPage}). Diperiksa oleh ${bestMatch.mohdith} dengan kesimpulan: ${bestMatch.grade}.`,
+        hukum_detail: `Hadis ini diunduh secara dinamis dari Dorar.net. Detail menurut Kitab ${bestMatch.book} (Halaman/Nomor: ${bestMatch.numberOrPage}). Diperiksa oleh ${bestMatch.mohdith} dengan kesimpulan: ${bestMatch.grade}.`,
         ulama: [
           { n: bestMatch.mohdith, v: bestMatch.grade, s: status }
         ],
@@ -1257,7 +1257,7 @@ function buildCard(h, q = "") {
   const detailHtml = hasDetails ? buildCardDetailContent(h, q) : `
     <div class="api-notice" style="margin: 1.5rem auto; text-align: center; color: var(--apple-grey);">
       <div class="db-loading-spinner" style="margin: 0 auto 12px; border: 3px solid rgba(184,134,11,0.1); border-top: 3px solid var(--accent-gold); width: 24px; height: 24px; border-radius: 50%; animation: db-spin 0.8s linear infinite;"></div>
-      Memuat silsilah sanad & takhrij detail...
+      Memuat silsilah sanad & detail hadis...
     </div>
   `;
 
@@ -1377,7 +1377,7 @@ function buildCardDetailContent(h, q = "") {
     
     if (matchedHadith) {
       return `
-        <div class="mukhrij-item clickable-takhrij" onclick="event.stopPropagation(); openHadithFromJelajah('${matchedHadith.id}')" style="padding: 10px 14px; margin-bottom: 6px; border-radius: 8px; background: rgba(255, 255, 255, 0.03); border: 1px solid rgba(184, 134, 11, 0.15); font-size: 13.5px; line-height: 1.5; color: var(--text-muted); cursor: pointer; transition: all 0.2s ease;">
+        <div class="mukhrij-item clickable-mukhrij" onclick="event.stopPropagation(); openHadithFromJelajah('${matchedHadith.id}')" style="padding: 10px 14px; margin-bottom: 6px; border-radius: 8px; background: rgba(255, 255, 255, 0.03); border: 1px solid rgba(184, 134, 11, 0.15); font-size: 13.5px; line-height: 1.5; color: var(--text-muted); cursor: pointer; transition: all 0.2s ease;">
           <span style="color: var(--accent-gold); margin-right: 8px;">•</span>
           <span>
             <strong>${bookName}</strong>, bab <span class="translit-placeholder" data-arabic="${babAr || kitabAr}" data-fallback="${babFallback || kitabFallback}">${babFallback || kitabFallback}</span>, no. ${m.no} <span style="font-size: 11px; color: var(--accent-gold); margin-left: 6px; font-weight: 600;">(Lihat Hadis ➔)</span>
@@ -1386,7 +1386,7 @@ function buildCardDetailContent(h, q = "") {
       `;
     } else if (apiBookId) {
       return `
-        <div class="mukhrij-item clickable-takhrij" onclick="event.stopPropagation(); openHadithDynamic('${apiBookId}', '${m.no}', '${bookName}')" style="padding: 10px 14px; margin-bottom: 6px; border-radius: 8px; background: rgba(255, 255, 255, 0.03); border: 1px solid rgba(184, 134, 11, 0.15); font-size: 13.5px; line-height: 1.5; color: var(--text-muted); cursor: pointer; transition: all 0.2s ease;">
+        <div class="mukhrij-item clickable-mukhrij" onclick="event.stopPropagation(); openHadithDynamic('${apiBookId}', '${m.no}', '${bookName}')" style="padding: 10px 14px; margin-bottom: 6px; border-radius: 8px; background: rgba(255, 255, 255, 0.03); border: 1px solid rgba(184, 134, 11, 0.15); font-size: 13.5px; line-height: 1.5; color: var(--text-muted); cursor: pointer; transition: all 0.2s ease;">
           <span style="color: var(--accent-gold); margin-right: 8px;">•</span>
           <span>
             <strong>${bookName}</strong>, bab <span class="translit-placeholder" data-arabic="${babAr || kitabAr}" data-fallback="${babFallback || kitabFallback}">${babFallback || kitabFallback}</span>, no. ${m.no} <span style="font-size: 11px; color: var(--accent-gold); margin-left: 6px; font-weight: 600;">(Lihat Online ➔)</span>
@@ -1395,7 +1395,7 @@ function buildCardDetailContent(h, q = "") {
       `;
     } else {
       return `
-        <div class="mukhrij-item clickable-takhrij" onclick="event.stopPropagation(); openHadithFromDorar('${m.n_ar || bookName}', '${m.no}')" style="padding: 10px 14px; margin-bottom: 6px; border-radius: 8px; background: rgba(255, 255, 255, 0.03); border: 1px solid rgba(184, 134, 11, 0.15); font-size: 13.5px; line-height: 1.5; color: var(--text-muted); cursor: pointer; transition: all 0.2s ease;">
+        <div class="mukhrij-item clickable-mukhrij" onclick="event.stopPropagation(); openHadithFromDorar('${m.n_ar || bookName}', '${m.no}')" style="padding: 10px 14px; margin-bottom: 6px; border-radius: 8px; background: rgba(255, 255, 255, 0.03); border: 1px solid rgba(184, 134, 11, 0.15); font-size: 13.5px; line-height: 1.5; color: var(--text-muted); cursor: pointer; transition: all 0.2s ease;">
           <span style="color: var(--accent-gold); margin-right: 8px;">•</span>
           <span>
             <strong>${bookName}</strong>, bab <span class="translit-placeholder" data-arabic="${babAr || kitabAr}" data-fallback="${babFallback || kitabFallback}">${babFallback || kitabFallback}</span>, no. ${m.no} <span style="font-size: 11px; color: var(--accent-gold); margin-left: 6px; font-weight: 600;">(Lihat Online ➔)</span>
@@ -1471,12 +1471,12 @@ function buildCardDetailContent(h, q = "") {
         <button class="tab-btn" onclick="switchTab('syarah', this)">Syarah <span class="hide-mobile">Hadis</span></button>
         <button class="tab-btn" onclick="switchTab('mukhrij', this)"><span class="hide-mobile">Katalog </span>Mukhrij</button>
       </div>
-      <button class="export-btn" onclick="copyTakhrijReport('${h.id}')" title="Salin Laporan Takhrij Lengkap">
+      <button class="export-btn" onclick="copyHadithReport('${h.id}')" title="Salin Laporan Hadis Lengkap">
         <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" style="margin-right: 6px;">
           <rect x="9" y="9" width="13" height="13" rx="2" ry="2"></rect>
           <path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path>
         </svg>
-        Salin Laporan Takhrij
+        Salin Laporan Hadis
       </button>
     </div>
 
@@ -1551,7 +1551,7 @@ function buildCardDetailContent(h, q = "") {
 
     <div class="tab-panel tab-panel-mukhrij">
       <div class="section-label" style="margin-bottom: 1rem;">
-        <span>Takhrij Lintas Kitab</span>
+        <span>Katalog Mukhrij</span>
       </div>
       <div class="mukhrij-list">${mukHtml}</div>
     </div>
@@ -2454,7 +2454,7 @@ function showToast(message) {
   }, 3500);
 }
 
-async function copyTakhrijReport(id) {
+async function copyHadithReport(id) {
   const h = findHadith(id);
   if (!h) return;
   
@@ -2494,7 +2494,7 @@ async function copyTakhrijReport(id) {
   }
   
   const reportText = `===========================================
-LAPORAN TAKHRIJ HADIS — SAUNG HADIS
+LAPORAN HADIS — SAUNG HADIS
 ===========================================
 
 [REDAKSI MATAN ARAB]
@@ -2521,7 +2521,7 @@ Diunduh dari Saung Hadis. Created by ILHA24.
 ===========================================`;
 
   navigator.clipboard.writeText(reportText).then(() => {
-    showToast("Laporan Takhrij disalin ke clipboard!");
+    showToast("Laporan Hadis disalin ke clipboard!");
   }).catch(err => {
     console.error("Gagal menyalin laporan:", err);
     showToast("Gagal menyalin laporan ke clipboard.");
@@ -3772,7 +3772,7 @@ function renderSearchHistory() {
     container.innerHTML = `
       <div class="empty">
         <div class="empty-icon">🔍</div>
-        <h3>Mulai Pencarian Takhrij</h3>
+        <h3>Mulai Pencarian Hadis</h3>
         <p>Ketik kata kunci potongan hadis atau nama sahabat dalam bahasa Arab maupun terjemahan Indonesia di kolom atas.</p>
       </div>
     `;

@@ -1,4 +1,4 @@
-const CACHE_NAME = 'saung-hadis-cache-v9';
+const CACHE_NAME = 'saung-hadis-cache-v10';
 const ASSETS_TO_CACHE = [
   './',
   './index.html',
