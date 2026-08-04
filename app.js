@@ -277,7 +277,7 @@ function restoreState(state) {
 }
 
 function loadExtraHadithInfo(h) {
-  if (!h || !h.arabic) return;
+  return; // Fitur Syarah & API eksternal dinonaktifkan (mode luring)
   
   const hadeethencEl = document.getElementById('syarah-hadeethenc-' + h.id);
   const dorarEl = document.getElementById('dorar-evals-' + h.id);
@@ -705,35 +705,13 @@ function transliterateArabic(text) {
 // ==========================================================================
 async function getRomanization(arabicText, fallbackText) {
   if (!arabicText) return "";
-  
+
   // Return from local cache if hit (Instant load, 0 network request)
   if (TRANSLIT_CACHE[arabicText]) {
     return TRANSLIT_CACHE[arabicText];
   }
-  
-  try {
-    const controller = new AbortController();
-    const timeoutId = setTimeout(() => controller.abort(), 2000);
-    
-    const response = await fetch('https://romanize-arabic.camel-lab.com/romanize?txt=' + encodeURIComponent(arabicText), {
-      signal: controller.signal
-    });
-    
-    clearTimeout(timeoutId);
-    
-    if (response.ok) {
-      const data = await response.text();
-      if (data && data.trim()) {
-        const trimmed = data.trim();
-        TRANSLIT_CACHE[arabicText] = trimmed;
-        saveTranslitCacheToStorage();
-        return trimmed;
-      }
-    }
-  } catch (err) {
-    console.warn("CAMeL Lab API fetch failed or blocked by CORS. Using local fallback.", err);
-  }
-  
+
+  // Mode luring: transliterasi hanya menggunakan aturan lokal (tanpa API eksternal)
   const fb = fallbackText || transliterateArabic(arabicText);
   TRANSLIT_CACHE[arabicText] = fb;
   saveTranslitCacheToStorage();
@@ -1386,7 +1364,7 @@ function buildCardDetailContent(h, q = "") {
       `;
     } else if (apiBookId) {
       return `
-        <div class="mukhrij-item clickable-mukhrij" onclick="event.stopPropagation(); openHadithDynamic('${apiBookId}', '${m.no}', '${bookName}')" style="padding: 10px 14px; margin-bottom: 6px; border-radius: 8px; background: rgba(255, 255, 255, 0.03); border: 1px solid rgba(184, 134, 11, 0.15); font-size: 13.5px; line-height: 1.5; color: var(--text-muted); cursor: pointer; transition: all 0.2s ease;">
+        <div class="mukhrij-item clickable-mukhrij" onclick="event.stopPropagation(); window.open('${m.url || ''}', '_blank')" style="padding: 10px 14px; margin-bottom: 6px; border-radius: 8px; background: rgba(255, 255, 255, 0.03); border: 1px solid rgba(184, 134, 11, 0.15); font-size: 13.5px; line-height: 1.5; color: var(--text-muted); cursor: pointer; transition: all 0.2s ease;">
           <span style="color: var(--accent-gold); margin-right: 8px;">•</span>
           <span>
             <strong>${bookName}</strong>, bab <span class="translit-placeholder" data-arabic="${babAr || kitabAr}" data-fallback="${babFallback || kitabFallback}">${babFallback || kitabFallback}</span>, no. ${m.no} <span style="font-size: 11px; color: var(--accent-gold); margin-left: 6px; font-weight: 600;">(Lihat Online ➔)</span>
@@ -1395,7 +1373,7 @@ function buildCardDetailContent(h, q = "") {
       `;
     } else {
       return `
-        <div class="mukhrij-item clickable-mukhrij" onclick="event.stopPropagation(); openHadithFromDorar('${m.n_ar || bookName}', '${m.no}')" style="padding: 10px 14px; margin-bottom: 6px; border-radius: 8px; background: rgba(255, 255, 255, 0.03); border: 1px solid rgba(184, 134, 11, 0.15); font-size: 13.5px; line-height: 1.5; color: var(--text-muted); cursor: pointer; transition: all 0.2s ease;">
+        <div class="mukhrij-item clickable-mukhrij" onclick="event.stopPropagation(); window.open('${m.url || ''}', '_blank')" style="padding: 10px 14px; margin-bottom: 6px; border-radius: 8px; background: rgba(255, 255, 255, 0.03); border: 1px solid rgba(184, 134, 11, 0.15); font-size: 13.5px; line-height: 1.5; color: var(--text-muted); cursor: pointer; transition: all 0.2s ease;">
           <span style="color: var(--accent-gold); margin-right: 8px;">•</span>
           <span>
             <strong>${bookName}</strong>, bab <span class="translit-placeholder" data-arabic="${babAr || kitabAr}" data-fallback="${babFallback || kitabFallback}">${babFallback || kitabFallback}</span>, no. ${m.no} <span style="font-size: 11px; color: var(--accent-gold); margin-left: 6px; font-weight: 600;">(Lihat Online ➔)</span>
@@ -3732,9 +3710,7 @@ function toggleSpeech(hadithId) {
   showToast('Membacakan matan Arab hadis...');
 }
 
-if (typeof window !== 'undefined' && window.speechSynthesis) {
-  window.speechSynthesis.getVoices();
-}
+// TTS (Text-to-Speech) dinonaktifkan atas permintaan
 
 // ==========================================================================
 // SEARCH HISTORY (RIWAYAT PENCARIAN) LOGIC
@@ -4776,7 +4752,8 @@ window.retryHadeethencSyarah = function(hadithId) {
 };
 
 window.fetchDorarSyarah = function(h, el, forceRetry = false) {
-  if (!h || !h.arabic) return;
+  if (el) el.innerHTML = '<div class="syarah-empty">Fitur Syarah dinonaktifkan (mode luring).</div>';
+  return;
   
   const cleanAr = normalizeArabic(h.arabic);
   const words = cleanAr.split(/\s+/).filter(w => w.length > 2);

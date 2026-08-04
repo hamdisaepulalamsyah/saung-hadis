@@ -333,14 +333,14 @@
       </div>
     </div>
 
-    <div class="section-label" style="margin-top:2.5rem">Simulator Tipe Sanad & Musthalah Hadis</div>
+    <div class="section-label" style="margin-top:2.5rem">Musthalah Hadis (Istilah Sanad)</div>
     
-    <div class="about-section sim-grid" style="padding: 1.5rem; border-radius: var(--radius-lg); background: var(--apple-white); border: 1px solid var(--apple-border);">
+    <div class="about-section" style="padding: 1.5rem; border-radius: var(--radius-lg); background: var(--apple-white); border: 1px solid var(--apple-border);">
       
       <!-- Panel Kiri: Kontrol & Definisi -->
       <div style="display: flex; flex-direction: column; gap: 14px;">
         <p style="font-size: 13.5px; color: var(--apple-grey); margin-top: 0; margin-bottom: 0.25rem; line-height: 1.5;">
-          Glosarium interaktif keilmuan sanad. Ketuk salah satu istilah musthalah hadis di bawah untuk melihat visualisasi keterhubungan perawi dan status hukumnya:
+          Glosarium interaktif keilmuan sanad. Ketuk salah satu istilah musthalah hadis di bawah untuk melihat penjelasan dan status hukumnya:
         </p>
         <div style="display: flex; flex-direction: column; gap: 8px;">
           <button class="musthalah-btn active" onclick="selectMusthalahTerm('muttasil', this)">
@@ -377,7 +377,7 @@
       </div>
       
       <!-- Panel Kanan: Visualisasi Pohon Sanad Interaktif -->
-      <div class="sim-visualizer">
+      <div class="sim-visualizer" style="display:none;" aria-hidden="true">
         
         <!-- Node 1: Rasulullah -->
         <div class="sim-node sim-node-connected" id="sim-node-rasul">
