@@ -1,4 +1,4 @@
-const CACHE_NAME = 'saung-hadis-cache-v12';
+const CACHE_NAME = 'saung-hadis-cache-v13';
 const ASSETS_TO_CACHE = [
   './',
   './index.html',
@@ -36,16 +36,12 @@ self.addEventListener('activate', (e) => {
 self.addEventListener('fetch', (e) => {
   const url = new URL(e.request.url);
   
-  // Network-first for index.html / root path to ensure updates are fetched immediately when online
+  // Network-first untuk index.html/root dengan cache-bust (?swv) agar tidak pernah menyajikan
+  // copy lama (mem-bypass cache/proxy). Tidak di-cache agar selalu fresh saat online.
   if (url.pathname === '/' || url.pathname.endsWith('/index.html') || url.pathname === '/index.html') {
+    const bustedUrl = e.request.url + (e.request.url.includes('?') ? '&' : '?') + 'swv=13';
     e.respondWith(
-      fetch(e.request).then((networkResponse) => {
-        if (networkResponse && networkResponse.status === 200) {
-          const responseClone = networkResponse.clone();
-          caches.open(CACHE_NAME).then((cache) => {
-            cache.put(e.request, responseClone);
-          });
-        }
+      fetch(bustedUrl).then((networkResponse) => {
         return networkResponse;
       }).catch(() => {
         return caches.match(e.request);
