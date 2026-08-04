@@ -1,4 +1,4 @@
-const CACHE_NAME = 'saung-hadis-cache-v11';
+const CACHE_NAME = 'saung-hadis-cache-v12';
 const ASSETS_TO_CACHE = [
   './',
   './index.html',
@@ -77,23 +77,21 @@ self.addEventListener('fetch', (e) => {
     return;
   }
   
-  // Cache-first for main static assets, network-first fallback for others
+  // NETWORK-FIRST untuk aset statis utama (app.js, index.css, manifest, dll)
+  // -> pembaruan langsung terlihat saat online; fallback cache saat offline
   e.respondWith(
-    caches.match(e.request).then((cachedResponse) => {
-      if (cachedResponse) {
-        return cachedResponse;
+    fetch(e.request).then((networkResponse) => {
+      if (e.request.method === 'GET' && networkResponse.status === 200 && !url.protocol.startsWith('chrome-extension')) {
+        const responseClone = networkResponse.clone();
+        caches.open(CACHE_NAME).then((cache) => {
+          cache.put(e.request, responseClone);
+        });
       }
-      return fetch(e.request).then((networkResponse) => {
-        // Cache other successful GET requests dynamically
-        if (e.request.method === 'GET' && networkResponse.status === 200 && !url.protocol.startsWith('chrome-extension')) {
-          const responseClone = networkResponse.clone();
-          caches.open(CACHE_NAME).then((cache) => {
-            cache.put(e.request, responseClone);
-          });
-        }
-        return networkResponse;
-      }).catch((err) => {
-        console.warn("Fetch failed, offline fallback:", err);
+      return networkResponse;
+    }).catch(() => {
+      return caches.match(e.request).then((cachedResponse) => {
+        if (cachedResponse) return cachedResponse;
+        return new Response('', { status: 503, statusText: 'Offline' });
       });
     })
   );
