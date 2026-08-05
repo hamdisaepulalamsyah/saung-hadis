@@ -960,11 +960,12 @@
     .matan-block {
       background: var(--apple-white);
       border: 1px solid var(--apple-border);
+      border-left: 4px solid var(--accent-gold);
       border-radius: var(--radius-lg);
       padding: 2rem;
       font-family: var(--font-arabic);
-      font-size: 28px; 
-      line-height: 1.8;
+      font-size: 30px; 
+      line-height: 1.9;
       direction: rtl; 
       text-align: right;
       color: var(--apple-dark); 
@@ -1244,6 +1245,17 @@
     @keyframes flowDash {
       to {
         stroke-dashoffset: -18;
+      }
+    }
+
+    /* Gentle entrance for the sanad chain (respects reduced-motion) */
+    @media (prefers-reduced-motion: no-preference) {
+      .rawi-node, .tree-connector {
+        animation: rawi-fade 0.5s ease both;
+      }
+      @keyframes rawi-fade {
+        from { opacity: 0; }
+        to   { opacity: 1; }
       }
     }
 
