@@ -894,7 +894,7 @@ function runSearch(q) {
       console.error("Kesalahan pencarian:", err);
       container.innerHTML = `
         <div class="empty">
-          <div class="empty-icon">⚠️</div>
+          <div class="empty-icon"><svg width="38" height="38" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M10.29 3.86L1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0z"/><line x1="12" y1="9" x2="12" y2="13"/><line x1="12" y1="17" x2="12.01" y2="17"/></svg></div>
           <h3>Terjadi Kesalahan</h3>
           <p>Gagal memproses pencarian: ${err.message}</p>
         </div>`;
@@ -914,7 +914,7 @@ function renderResults(container) {
   if (!currentSearchResults.length) {
     container.innerHTML = `
       <div class="empty">
-        <div class="empty-icon">📭</div>
+        <div class="empty-icon"><svg width="38" height="38" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/><line x1="8" y1="11" x2="14" y2="11"/></svg></div>
         <h3>Tidak Ditemukan Hasil</h3>
         <p>Tidak ada hadis yang cocok dengan kata kunci "<span style="font-weight:600; color:var(--apple-dark);">${currentSearchQuery}</span>".<br>Coba hapus harakat, periksa ejaan Arab, atau ubah filter derajat hadis.</p>
       </div>`;
@@ -1053,7 +1053,7 @@ function buildCardDetailContent(h, q = "") {
     notesHtml = `
       <div class="notes-section" style="margin-top: 2rem; padding-top: 1.5rem; border-top: 1px dashed var(--apple-border);">
         <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 8px;">
-          <div class="trans-label" style="margin-bottom: 0; color: var(--accent-gold); font-weight: 700;">✍️ Catatan Kajian Pribadi</div>
+          <div class="trans-label" style="margin-bottom: 0; color: var(--accent-gold); font-weight: 700;">Catatan Kajian Pribadi</div>
           <span id="save-status-${h.id}" style="font-size: 11px; color: var(--apple-grey); opacity: 0; transition: opacity 0.3s ease; font-weight: 600;"></span>
         </div>
         <textarea class="notes-textarea" placeholder="Tulis refleksi, catatan pelajaran, atau target hafalan untuk hadis ini..." oninput="saveNote('${h.id}', this.value)">${escapeHtml(currentNote)}</textarea>
@@ -1214,6 +1214,8 @@ function buildCardDetailContent(h, q = "") {
         <button class="tab-btn" onclick="switchTab('hukum', this)"><span class="hide-mobile">Status </span>Hukum</button>
         <button class="tab-btn" onclick="switchTab('mukhrij', this)"><span class="hide-mobile">Katalog </span>Mukhrij</button>
       </div>
+      <button class="export-btn" onclick="shareWhatsApp('${h.id}')" title="Bagikan ke WhatsApp"><svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor" style="margin-right:6px;"><path d="M.057 24l1.687-6.163a11.867 11.867 0 0 1-1.587-5.946C.16 5.335 5.495 0 12.05 0a11.82 11.82 0 0 1 8.413 3.488 11.82 11.82 0 0 1 3.48 8.414c-.003 6.557-5.338 11.892-11.893 11.892a11.9 11.9 0 0 1-5.688-1.448L.057 24zM12.05 21.84c1.79 0 3.462-.476 4.96-1.31l.35-.21 3.556 1.868-.953-3.39.232-.383a9.84 9.84 0 0 0 1.62-5.43c-.003-5.45-4.44-9.888-9.89-9.888-2.645 0-5.13 1.03-7.008 2.908a9.83 9.83 0 0 0-2.88 7.01c.003 5.45 4.44 9.888 9.89 9.888z"/></svg>WhatsApp</button>
+      <button class="export-btn" onclick="shareHadith('${h.id}')" title="Bagikan / Salin Teks"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" style="margin-right:6px;"><circle cx="18" cy="5" r="3"></circle><circle cx="6" cy="12" r="3"></circle><circle cx="18" cy="19" r="3"></circle><line x1="8.59" y1="13.51" x2="15.42" y2="17.49"></line><line x1="15.41" y1="6.51" x2="8.59" y2="10.49"></line></svg>Bagikan</button>
       <button class="export-btn" onclick="copyHadithReport('${h.id}')" title="Salin Laporan Hadis Lengkap">
         <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" style="margin-right: 6px;">
           <rect x="9" y="9" width="13" height="13" rx="2" ry="2"></rect>
@@ -1310,7 +1312,7 @@ async function toggleCard(headerEl) {
         } catch (err) {
           det.innerHTML = `
             <div class="api-notice" style="margin: 1.5rem auto; text-align: center; color: #dc3545;">
-              ⚠️ Gagal memuat detail: ${err.message}. Ketuk untuk coba lagi.
+              Gagal memuat detail: ${err.message}. Ketuk untuk coba lagi.
             </div>
           `;
           det.setAttribute('data-loaded', 'false');
@@ -1738,7 +1740,7 @@ function toggleBookmark(id, event) {
           div.style.cssText = 'margin-top: 2rem; padding-top: 1.5rem; border-top: 1px dashed var(--apple-border);';
           div.innerHTML = `
             <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 8px;">
-              <div class="trans-label" style="margin-bottom: 0; color: var(--accent-gold); font-weight: 700;">✍️ Catatan Kajian Pribadi</div>
+          <div class="trans-label" style="margin-bottom: 0; color: var(--accent-gold); font-weight: 700;">Catatan Kajian Pribadi</div>
               <span id="save-status-${strId}" style="font-size: 11px; color: var(--apple-grey); opacity: 0; transition: opacity 0.3s ease; font-weight: 600;"></span>
             </div>
             <textarea class="notes-textarea" placeholder="Tulis refleksi, catatan pelajaran, atau target hafalan untuk hadis ini..." oninput="saveNote('${strId}', this.value)">${escapeHtml(getNote(strId))}</textarea>
@@ -1870,7 +1872,7 @@ function renderJelajah() {
         </div>
       </div>
       <div class="book-search-container">
-        <span class="book-search-icon">🔍</span>
+        <span class="book-search-icon"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg></span>
         <input type="text" id="book-search-input" class="book-search-input" placeholder="Cari nomor hadis atau kata kunci..." value="${bookSearchQuery}" oninput="filterBookHadiths(this.value)">
       </div>
       <div class="hadith-num-grid" id="book-hadith-num-grid" style="border-top: none; padding-top: 0; margin-top: 0;">
@@ -1934,7 +1936,7 @@ function renderBookHadithsGrid(grid, totalCount) {
   if (currentBookFilteredList.length === 0) {
     grid.innerHTML = `
       <div class="empty-search-state" style="grid-column: 1 / -1; width: 100%;">
-        <div class="empty-search-icon">🔍</div>
+        <div class="empty-search-icon"><svg width="40" height="40" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg></div>
         <h4>Tidak ada hadis yang cocok</h4>
         <p>Coba gunakan kata kunci lain atau periksa kembali nomor hadis yang dicari.</p>
       </div>
@@ -2111,13 +2113,40 @@ async function openHadithFromJelajah(id, skipPush = false) {
         } catch (err) {
           det.innerHTML = `
             <div class="api-notice" style="margin: 1.5rem auto; text-align: center; color: #dc3545;">
-              ⚠️ Gagal memuat detail: ${err.message}. Ketuk untuk coba lagi.
+              Gagal memuat detail: ${err.message}. Ketuk untuk coba lagi.
             </div>
           `;
           det.setAttribute('data-loaded', 'false');
         }
       }
     }
+  }
+}
+
+function shareWhatsApp(id) {
+  const h = findHadith(id);
+  if (!h) return;
+  const src = (h.sources && h.sources.length) ? h.sources.join(', ') : 'Saung Hadis';
+  const text = `${h.arabic}\n\n${h.terjemah}\n\n— ${src}\n\nvia Saung Hadis`;
+  window.open('https://wa.me/?text=' + encodeURIComponent(text), '_blank', 'noopener');
+}
+
+function shareHadith(id) {
+  const h = findHadith(id);
+  if (!h) return;
+  const src = (h.sources && h.sources.length) ? h.sources.join(', ') : 'Saung Hadis';
+  const text = `${h.arabic}\n\n${h.terjemah}\n\n— ${src}\n\nvia Saung Hadis`;
+
+  if (navigator.share) {
+    navigator.share({ title: 'Hadis dari Saung Hadis', text: text }).catch(() => {});
+    return;
+  }
+  if (navigator.clipboard && navigator.clipboard.writeText) {
+    navigator.clipboard.writeText(text)
+      .then(() => showToast('Teks hadis disalin ke clipboard'))
+      .catch(() => showToast('Gagal menyalin teks'));
+  } else {
+    showToast('Berbagi tidak didukung di peramban ini');
   }
 }
 
@@ -2290,7 +2319,7 @@ function showRawiDetail(nameTr, nameAr, role, status) {
     
     <div style="display: flex; gap: 12px;">
       <button class="pg-btn" style="flex: 1; padding: 12px; font-size: 13.5px; font-weight: 600; display: flex; align-items: center; justify-content: center; gap: 6px;" onclick="searchHadithByRawi('${nameTr.replace(/'/g, "\\'")}')">
-        🔍 Cari Riwayat Perawi Ini
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg> Cari Riwayat Perawi Ini
       </button>
       <button class="export-btn" style="padding: 12px 18px; font-size: 13.5px; font-weight: 600; border: 1px solid var(--apple-border); background: var(--apple-white); color: var(--apple-dark);" onclick="closeRawiModal()">
         Tutup
@@ -2460,7 +2489,7 @@ function openHadithDynamic(bookKey, number, bookName, skipPush = false) {
       if (container) {
         container.innerHTML = `
           <div class="empty">
-            <div class="empty-icon">⚠️</div>
+          <div class="empty-icon"><svg width="38" height="38" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M10.29 3.86L1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0z"/><line x1="12" y1="9" x2="12" y2="13"/><line x1="12" y1="17" x2="12.01" y2="17"/></svg></div>
             <h3>Hadis Belum Tersedia Offline</h3>
             <p>Hadis nomor ${number} dari ${bookName} belum tersedia secara luring. Buka kembali Saung Hadis saat terhubung ke internet.</p>
             <button class="back-btn" style="margin-top:1.5rem;" onclick="popNavigationStack()">Kembali</button>
@@ -3373,7 +3402,7 @@ function renderSearchHistory() {
   if (history.length === 0) {
     container.innerHTML = `
       <div class="empty">
-        <div class="empty-icon">🔍</div>
+        <div class="empty-icon"><svg width="38" height="38" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg></div>
         <h3>Mulai Pencarian Hadis</h3>
         <p>Ketik kata kunci potongan hadis atau nama sahabat dalam bahasa Arab maupun terjemahan Indonesia di kolom atas.</p>
       </div>
@@ -3386,9 +3415,9 @@ function renderSearchHistory() {
   }).join('');
 
   container.innerHTML = `
-    <div class="empty" style="padding-top: 2.5rem;">
-      <div class="empty-icon">🔍</div>
-      <h3>Saung Hadis</h3>
+      <div class="empty" style="padding-top: 2.5rem;">
+        <div class="empty-icon"><svg width="38" height="38" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg></div>
+        <h3>Saung Hadis</h3>
       <p style="margin-bottom: 2rem;">Ketik kata kunci potongan hadis dalam bahasa Arab maupun Indonesia di kolom atas.</p>
       
       <div class="history-wrap" style="max-width: 500px; margin: 0 auto; text-align: center;">
@@ -3454,3 +3483,22 @@ function clearSearchInput(inputId) {
 }
 
 // ==========================================================================
+// GLOBAL KEYBOARD SHORTCUTS (Power-user & Accessibility QoL)
+// ==========================================================================
+document.addEventListener('keydown', (e) => {
+  // "/" focuses the search box unless already typing in a field or a search box
+  if (e.key === '/' && !e.metaKey && !e.ctrlKey && !e.altKey) {
+    const t = e.target;
+    const tag = t && t.tagName ? t.tagName : '';
+    const editing = tag === 'INPUT' || tag === 'TEXTAREA' || (t && t.isContentEditable);
+    const inSearch = t && /q-home|q-search/i.test(t.id || '');
+    if (!editing && !inSearch) {
+      const el = document.getElementById('q-home') || document.getElementById('q-search');
+      if (el) {
+        e.preventDefault();
+        el.focus();
+      }
+    }
+  }
+});
+
