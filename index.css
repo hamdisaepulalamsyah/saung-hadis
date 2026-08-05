@@ -56,7 +56,7 @@
       --shadow-lg: 0 12px 40px rgba(0, 0, 0, 0.1);
       
       /* Fonts */
-      --font-latin: 'Inter', -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      --font-latin: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
       --font-arabic: 'Scheherazade New', serif;
     }
 
@@ -252,7 +252,6 @@
       padding: 6px 16px; 
       margin-bottom: 1.5rem;
       letter-spacing: -0.01em;
-      animation: welcomePulse 3s infinite ease-in-out;
     }
     @keyframes welcomePulse {
       0%, 100% { transform: scale(1); opacity: 0.95; }
@@ -260,15 +259,15 @@
     }
     .hero h1 { 
       font-size: 46px; 
-      font-weight: 700; 
+      font-weight: 800; 
       color: var(--apple-dark); 
       margin-bottom: 0.5rem; 
-      letter-spacing: -0.03em;
+      letter-spacing: -0.035em;
     }
     .hero-arabic {
       font-family: var(--font-arabic);
       font-size: 36px; 
-      color: var(--accent-green); 
+      color: var(--accent-gold); 
       margin-bottom: 1.2rem;
       direction: rtl; 
       line-height: 1.3;
@@ -421,6 +420,22 @@
       justify-content: center; 
       margin-top: 3.5rem;
     }
+
+    /* Hero entrance — collapses to static under reduced-motion */
+    @media (prefers-reduced-motion: no-preference) {
+      @keyframes hero-rise {
+        from { opacity: 0; transform: translateY(14px); }
+        to   { opacity: 1; transform: translateY(0); }
+      }
+      .hero-badge, .hero h1, .hero-arabic, .hero p, .search-wrap, .stats-row {
+        animation: hero-rise 0.7s cubic-bezier(0.16, 1, 0.3, 1) both;
+      }
+      .hero h1 { animation-delay: 0.08s; }
+      .hero-arabic { animation-delay: 0.14s; }
+      .hero p { animation-delay: 0.20s; }
+      .search-wrap { animation-delay: 0.26s; }
+      .stats-row { animation-delay: 0.32s; }
+    }
     .stat { 
       text-align: center; 
       position: relative;
@@ -490,11 +505,15 @@
     .hero-bg-overlay {
       position: absolute;
       inset: 0;
-      background: linear-gradient(180deg, rgba(245, 245, 247, 0.2) 0%, rgba(245, 245, 247, 0.65) 60%, var(--apple-bg) 100%);
+      background:
+        radial-gradient(55% 45% at 50% 0%, rgba(184, 134, 11, 0.10), transparent 70%),
+        linear-gradient(180deg, rgba(245, 245, 247, 0.2) 0%, rgba(245, 245, 247, 0.65) 60%, var(--apple-bg) 100%);
       transition: background 0.3s ease;
     }
     body.dark-theme .hero-bg-overlay {
-      background: linear-gradient(180deg, rgba(18, 18, 20, 0.3) 0%, rgba(18, 18, 20, 0.75) 60%, var(--apple-bg) 100%);
+      background:
+        radial-gradient(55% 45% at 50% 0%, rgba(229, 184, 66, 0.12), transparent 70%),
+        linear-gradient(180deg, rgba(18, 18, 20, 0.3) 0%, rgba(18, 18, 20, 0.75) 60%, var(--apple-bg) 100%);
     }
     .hero .search-box {
       background: rgba(255, 255, 255, 0.75);
@@ -514,6 +533,9 @@
     }
     .bento-card {
       position: relative;
+      --card-accent: var(--accent-gold);
+      --card-accent-light: var(--accent-gold-light);
+      --card-glow: rgba(184, 134, 11, 0.12);
       background: rgba(255, 255, 255, 0.7);
       backdrop-filter: blur(20px);
       -webkit-backdrop-filter: blur(20px);
@@ -536,64 +558,13 @@
       border-color: rgba(255, 255, 255, 0.08);
     }
 
-    /* Bento Card Accent Colors */
+    /* Single brand accent (gold) for every bento card — Color Consistency Lock */
     .bento-featured {
-      --card-accent: var(--accent-gold);
-      --card-accent-light: var(--accent-gold-light);
-      --card-glow: rgba(184, 134, 11, 0.12);
-    }
-    .bento-card:has(.text-green) {
-      --card-accent: var(--accent-green);
-      --card-accent-light: var(--accent-green-light);
-      --card-glow: rgba(26, 71, 42, 0.12);
-    }
-    .bento-card:has(.text-gold) {
-      --card-accent: var(--accent-gold);
-      --card-accent-light: var(--accent-gold-light);
-      --card-glow: rgba(184, 134, 11, 0.12);
-    }
-    .bento-card:has(.text-blue) {
-      --card-accent: var(--accent-blue);
-      --card-accent-light: var(--accent-blue-light);
-      --card-glow: rgba(0, 102, 204, 0.12);
-    }
-    .bento-red {
-      --card-accent: var(--accent-red);
-      --card-accent-light: var(--accent-red-light);
-      --card-glow: rgba(211, 47, 47, 0.12);
-    }
-    .bento-orange {
-      --card-accent: var(--accent-orange);
-      --card-accent-light: var(--accent-orange-light);
-      --card-glow: rgba(237, 108, 2, 0.12);
-    }
-    .bento-purple {
-      --card-accent: var(--accent-purple);
-      --card-accent-light: var(--accent-purple-light);
-      --card-glow: rgba(156, 39, 176, 0.12);
+      --card-glow: rgba(184, 134, 11, 0.14);
     }
 
-    /* Dark theme overrides for glows */
-    body.dark-theme .bento-featured {
+    body.dark-theme .bento-card {
       --card-glow: rgba(229, 184, 66, 0.18);
-    }
-    body.dark-theme .bento-card:has(.text-green) {
-      --card-glow: rgba(72, 160, 106, 0.18);
-    }
-    body.dark-theme .bento-card:has(.text-gold) {
-      --card-glow: rgba(229, 184, 66, 0.18);
-    }
-    body.dark-theme .bento-card:has(.text-blue) {
-      --card-glow: rgba(77, 163, 255, 0.18);
-    }
-    body.dark-theme .bento-red {
-      --card-glow: rgba(255, 82, 82, 0.18);
-    }
-    body.dark-theme .bento-orange {
-      --card-glow: rgba(255, 152, 0, 0.18);
-    }
-    body.dark-theme .bento-purple {
-      --card-glow: rgba(224, 64, 251, 0.18);
     }
 
     .bento-card:hover {
@@ -685,40 +656,38 @@
     .bento-card:hover .bento-icon-wrapper {
       transform: scale(1.1) rotate(-3deg);
     }
-    .bento-icon-wrapper.text-green {
-      color: var(--accent-green);
-      background: var(--accent-green-light);
-      border-color: rgba(72, 160, 106, 0.12);
-    }
-    .bento-icon-wrapper.text-gold {
+    .bento-icon-wrapper.text-green,
+    .bento-icon-wrapper.text-gold,
+    .bento-icon-wrapper.text-blue,
+    .bento-icon-wrapper.text-red,
+    .bento-icon-wrapper.text-orange,
+    .bento-icon-wrapper.text-purple {
       color: var(--accent-gold);
       background: var(--accent-gold-light);
-      border-color: rgba(229, 184, 66, 0.12);
-    }
-    .bento-icon-wrapper.text-blue {
-      color: var(--accent-blue);
-      background: var(--accent-blue-light);
-      border-color: rgba(77, 163, 255, 0.12);
-    }
-    .bento-icon-wrapper.text-red {
-      color: var(--accent-red);
-      background: var(--accent-red-light);
-      border-color: rgba(255, 82, 82, 0.12);
-    }
-    .bento-icon-wrapper.text-orange {
-      color: var(--accent-orange);
-      background: var(--accent-orange-light);
-      border-color: rgba(255, 152, 0, 0.12);
-    }
-    .bento-icon-wrapper.text-purple {
-      color: var(--accent-purple);
-      background: var(--accent-purple-light);
-      border-color: rgba(224, 64, 251, 0.12);
+      border-color: rgba(229, 184, 66, 0.15);
     }
     .bento-icon-wrapper svg {
       width: 20px;
       height: 20px;
       stroke-width: 2.2;
+    }
+
+    /* Subtle entrance motion — gated so it collapses to static under reduced-motion */
+    @media (prefers-reduced-motion: no-preference) {
+      @keyframes bento-fade {
+        from { opacity: 0; transform: translateY(14px); }
+        to   { opacity: 1; transform: translateY(0); }
+      }
+      .bento-card {
+        animation: bento-fade 0.6s cubic-bezier(0.16, 1, 0.3, 1) both;
+      }
+      .bento-card:nth-child(1) { animation-delay: 0.05s; }
+      .bento-card:nth-child(2) { animation-delay: 0.11s; }
+      .bento-card:nth-child(3) { animation-delay: 0.17s; }
+      .bento-card:nth-child(4) { animation-delay: 0.23s; }
+      .bento-card:nth-child(5) { animation-delay: 0.29s; }
+      .bento-card:nth-child(6) { animation-delay: 0.35s; }
+      .bento-card:nth-child(7) { animation-delay: 0.41s; }
     }
     .bento-meta {
       font-size: 11px;
@@ -801,7 +770,7 @@
     .quick-card {
       background: var(--apple-white); 
       border: 1px solid var(--apple-border);
-      border-radius: var(--radius-md); 
+      border-radius: var(--radius-lg); 
       padding: 1.5rem;
       cursor: pointer; 
       transition: all 0.3s cubic-bezier(0.25, 1, 0.5, 1);
@@ -818,6 +787,13 @@
     .qc-icon { 
       font-size: 24px; 
       margin-bottom: 12px; 
+      color: var(--accent-gold); 
+      line-height: 0;
+    }
+    .qc-icon svg { 
+      width: 26px; 
+      height: 26px; 
+      display: block; 
     }
     .qc-title { 
       font-size: 15px; 
@@ -828,7 +804,7 @@
     .qc-arabic { 
       font-family: var(--font-arabic); 
       font-size: 19px; 
-      color: var(--accent-green); 
+      color: var(--accent-gold); 
       direction: rtl; 
       text-align: right;
       margin-top: auto;
@@ -849,7 +825,14 @@
     }
     .result-card:hover { 
       box-shadow: var(--shadow-md); 
-      border-color: var(--apple-grey);
+      border-color: var(--apple-grey); 
+    }
+    .result-card:has(.card-detail.open) {
+      border-color: rgba(184, 134, 11, 0.4);
+      box-shadow: var(--shadow-md), 0 0 0 1px rgba(184, 134, 11, 0.15);
+    }
+    body.dark-theme .result-card:has(.card-detail.open) {
+      border-color: rgba(229, 184, 66, 0.45);
     }
     
     .card-header {
@@ -1474,6 +1457,12 @@
       color: var(--accent-gold);
       font-size: 16px;
       flex-shrink: 0;
+      line-height: 0;
+    }
+    .toast-icon svg {
+      width: 16px;
+      height: 16px;
+      display: block;
     }
 
     /* Virtual Arabic Keyboard Styling */

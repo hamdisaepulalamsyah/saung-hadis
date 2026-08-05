@@ -921,7 +921,7 @@ function renderResults(container) {
     return;
   }
 
-  const notice = `<div class="api-notice">✦ Saung Hadis — Menampilkan visualisasi silsilah transmisi sanad dan derajat keotentikan hadis terkelola.</div>`;
+    const notice = `<div class="api-notice">Saung Hadis — Menampilkan visualisasi silsilah transmisi sanad dan derajat keotentikan hadis terkelola.</div>`;
   const header = `<div class="section-label">${currentSearchResults.length} Hadis Ditemukan untuk: "${currentSearchQuery}"</div>`;
   
   const endIdx = currentSearchPage * SEARCH_PAGE_SIZE;
@@ -2044,7 +2044,7 @@ async function openHadithFromJelajah(id, skipPush = false) {
   container.style.display = 'block';
   const hadis = findHadith(id);
   if (hadis) {
-    const notice = `<div class="api-notice">✦ Saung Hadis — Menampilkan visualisasi silsilah transmisi sanad dan derajat keotentikan hadis terkelola.</div>`;
+  const notice = `<div class="api-notice">Saung Hadis — Menampilkan visualisasi silsilah transmisi sanad dan derajat keotentikan hadis terkelola.</div>`;
     
     // Add back button. Priority: history stack, then active book in Jelajah.
     let backBtnHtml = "";
@@ -2128,7 +2128,7 @@ function showToast(message) {
   const toast = document.createElement('div');
   toast.className = 'toast';
   toast.innerHTML = `
-    <span class="toast-icon">✦</span>
+    <span class="toast-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6L9 17l-5-5"/></svg></span>
     <span class="toast-text">${message}</span>
   `;
   
@@ -2342,7 +2342,7 @@ function openHadithDynamic(bookKey, number, bookName, skipPush = false) {
   }
   
   container.innerHTML = backBtnHtml + `
-    <div class="api-notice">✦ Saung Hadis — Mengambil data dari Server Referensi Hadis Online...</div>
+    <div class="api-notice">Saung Hadis — Mengambil data dari Server Referensi Hadis Online...</div>
     <div style="display:flex; flex-direction:column; align-items:center; justify-content:center; padding: 6rem 2rem; gap: 1.5rem;">
       <div class="spinner" style="width: 36px; height: 36px; border: 3px solid rgba(184, 134, 11, 0.15); border-top-color: var(--accent-gold); border-radius: 50%; animation: db-loading-spin 1s infinite linear;"></div>
       <div style="font-size: 14px; color: var(--apple-grey); font-weight: 500;">Menghubungkan ke API ${bookName} No. ${number}...</div>
@@ -3062,7 +3062,12 @@ function renderPopularHadiths() {
     let arSnippet = arWords.slice(0, 5).join(' ');
     if (arWords.length > 5) arSnippet += '...';
     
-    const icons = ['📖', '✨', '✦', '📜'];
+    const icons = [
+      '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20M4 19.5A2.5 2.5 0 0 0 6.5 22H20M4 19.5V3.5A2.5 2.5 0 0 1 6.5 1H20v21H6.5a2.5 2.5 0 0 1-2.5-2.5z"/></svg>',
+      '<svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2l2.4 5.8L20 9l-5.6 1.6L12 16l-2.4-5.4L4 9l5.6-1.2z"/></svg>',
+      '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l2.2 5.2 5.8.6-4.4 4 1.3 5.8L12 15.9 7.1 18.6 8.4 12.8 4 8.8l5.8-.6z"/></svg>',
+      '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M14 3H6a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h11a2 2 0 0 0 2-2V8l-7-5z"/><path d="M14 3v5h5"/></svg>'
+    ];
     const icon = icons[index % icons.length];
     
     const searchVal = h.sources && h.sources.length > 0 ? h.sources[0] : h.arabic.split(' ').slice(0, 3).join(' ');
