@@ -1,21 +1,29 @@
-const CACHE_NAME = 'saung-hadis-cache-v13';
-const ASSETS_TO_CACHE = [
+const CACHE_NAME = 'saung-hadis-cache-v14';
+
+// Core app shell — cached at install so the PWA opens instantly, even offline.
+const APP_ASSETS = [
   './',
   './index.html',
-  './index.css',
-  './app.js',
+  './index.css?v=12',
+  './app.js?v=12',
   './manifest.json',
   './hadith_library_bg.webp',
   './icon_512.png'
 ];
 
+// Cross-origin origins that should be cached for a fully styled offline experience.
+const FONT_ORIGINS = ['https://fonts.googleapis.com', 'https://fonts.gstatic.com'];
+
+// Huge data files are handled by the app via IndexedDB — never let the SW cache
+// them, otherwise we duplicate ~115 MB and risk exhausting the storage quota.
+const NO_CACHE_PATTERNS = ['/hadis_db.json', '/hadis_search_index.json'];
+
 self.addEventListener('install', (e) => {
   e.waitUntil(
-    caches.open(CACHE_NAME).then((cache) => {
-      return cache.addAll(ASSETS_TO_CACHE);
-    })
+    caches.open(CACHE_NAME)
+      .then((cache) => cache.addAll(APP_ASSETS))
+      .then(() => self.skipWaiting())
   );
-  self.skipWaiting();
 });
 
 self.addEventListener('activate', (e) => {
@@ -28,67 +36,103 @@ self.addEventListener('activate', (e) => {
           }
         })
       );
-    })
+    }).then(() => self.clients.claim())
   );
-  self.clients.claim();
 });
 
 self.addEventListener('fetch', (e) => {
-  const url = new URL(e.request.url);
-  
-  // Network-first untuk index.html/root dengan cache-bust (?swv) agar tidak pernah menyajikan
-  // copy lama (mem-bypass cache/proxy). Tidak di-cache agar selalu fresh saat online.
-  if (url.pathname === '/' || url.pathname.endsWith('/index.html') || url.pathname === '/index.html') {
-    const bustedUrl = e.request.url + (e.request.url.includes('?') ? '&' : '?') + 'swv=13';
+  const req = e.request;
+  if (req.method !== 'GET') return;
+
+  const url = new URL(req.url);
+
+  // Big database files: let the request pass through untouched (IndexedDB owns them).
+  if (NO_CACHE_PATTERNS.some((p) => url.pathname.endsWith(p))) {
+    return;
+  }
+
+  // Web fonts: stale-while-revalidate so offline keeps the real typography.
+  if (FONT_ORIGINS.includes(url.origin)) {
+    e.respondWith(staleWhileRevalidate(req, CACHE_NAME));
+    return;
+  }
+
+  // HTML navigations: network-first, fall back to the cached app shell when offline.
+  if (req.mode === 'navigate') {
     e.respondWith(
-      fetch(bustedUrl).then((networkResponse) => {
-        return networkResponse;
-      }).catch(() => {
-        return caches.match(e.request);
-      })
+      fetch(req).catch(() =>
+        caches.match('./index.html').then((r) => r || offlineFallback())
+      )
     );
     return;
   }
 
-  // Dynamic cache for chunks and external hadith APIs
-  if (url.pathname.includes('/chunks/') || url.pathname.includes('/books/')) {
-    e.respondWith(
-      caches.open(CACHE_NAME).then((cache) => {
-        return cache.match(e.request).then((cachedResponse) => {
-          if (cachedResponse) return cachedResponse;
-          return fetch(e.request).then((networkResponse) => {
-            if (networkResponse && networkResponse.status === 200) {
-              cache.put(e.request, networkResponse.clone());
-            }
-            return networkResponse;
-          }).catch(() => {
-            // Fallback response when offline
-            return new Response(JSON.stringify({ error: "Offline" }), {
-              headers: { 'Content-Type': 'application/json' }
-            });
-          });
-        });
-      })
-    );
+  // Sanad/hadith detail chunks: cache-first (works offline for previously opened hadiths).
+  if (url.pathname.includes('/chunks/')) {
+    e.respondWith(cacheFirst(req, CACHE_NAME));
     return;
   }
-  
-  // NETWORK-FIRST untuk aset statis utama (app.js, index.css, manifest, dll)
-  // -> pembaruan langsung terlihat saat online; fallback cache saat offline
-  e.respondWith(
-    fetch(e.request).then((networkResponse) => {
-      if (e.request.method === 'GET' && networkResponse.status === 200 && !url.protocol.startsWith('chrome-extension')) {
-        const responseClone = networkResponse.clone();
-        caches.open(CACHE_NAME).then((cache) => {
-          cache.put(e.request, responseClone);
-        });
-      }
-      return networkResponse;
-    }).catch(() => {
-      return caches.match(e.request).then((cachedResponse) => {
-        if (cachedResponse) return cachedResponse;
-        return new Response('', { status: 503, statusText: 'Offline' });
-      });
-    })
-  );
+
+  // Static assets (app.js, index.css, images): network-first with cache fallback.
+  e.respondWith(networkFirst(req, CACHE_NAME));
 });
+
+async function networkFirst(req, cacheName) {
+  const cache = await caches.open(cacheName);
+  try {
+    const network = await fetch(req);
+    if (network && network.status === 200) {
+      cache.put(req, network.clone());
+    }
+    return network;
+  } catch (err) {
+    const cached = await cache.match(req);
+    return cached || new Response('', { status: 503, statusText: 'Offline' });
+  }
+}
+
+async function cacheFirst(req, cacheName) {
+  const cache = await caches.open(cacheName);
+  const cached = await cache.match(req);
+  if (cached) return cached;
+  try {
+    const network = await fetch(req);
+    if (network && network.status === 200) {
+      cache.put(req, network.clone());
+    }
+    return network;
+  } catch (err) {
+    // Let the app's own IndexedDB fallback handle missing chunks cleanly.
+    return new Response('', { status: 503, statusText: 'Offline' });
+  }
+}
+
+async function staleWhileRevalidate(req, cacheName) {
+  const cache = await caches.open(cacheName);
+  const cached = await cache.match(req);
+  const network = fetch(req)
+    .then((res) => {
+      if (res && (res.status === 200 || res.type === 'opaque')) {
+        cache.put(req, res.clone());
+      }
+      return res;
+    })
+    .catch(() => cached);
+  return cached || network;
+}
+
+function offlineFallback() {
+  return new Response(
+    '<!DOCTYPE html><html lang="id"><head><meta charset="UTF-8">' +
+    '<meta name="viewport" content="width=device-width, initial-scale=1.0">' +
+    '<title>Saung Hadis — Offline</title>' +
+    '<style>body{font-family:system-ui,sans-serif;background:#f5f5f7;color:#1d1d1f;' +
+    'display:flex;min-height:100vh;align-items:center;justify-content:center;text-align:center;margin:0}' +
+    '.box{padding:2rem;max-width:360px}.em{font-size:3rem;margin-bottom:1rem}</style></head>' +
+    '<body><div class="box"><div class="em">📴</div>' +
+    '<h1>Sedang Offline</h1>' +
+    '<p>Sambungan internet terputus. Buka kembali Saung Hadis saat Anda kembali online, ' +
+    'atau gunakan hadis yang sudah dimuat sebelumnya.</p></div></body></html>',
+    { headers: { 'Content-Type': 'text/html; charset=utf-8' }, status: 503, statusText: 'Offline' }
+  );
+}
