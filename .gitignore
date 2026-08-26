@@ -9,3 +9,4 @@ temp_fawaz_*.json
 __pycache__/
 hadis_mentah.txt
 test_load.js
+.env*
