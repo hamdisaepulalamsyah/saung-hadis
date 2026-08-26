@@ -1201,7 +1201,7 @@ function buildCardDetailContent(h, q = "") {
       </div>
       <div class="sanad-info-cell">
         <div class="sanad-info-label">Mushannif Akhir</div>
-        <div class="sanad-info-val">${h.sanad[h.sanad.length - 1].name_translit}</div>
+        <div class="sanad-info-val">${h.sanad.length > 0 ? h.sanad[h.sanad.length - 1].name_translit : '—'}</div>
       </div>
     </div>
   `;
@@ -2190,7 +2190,7 @@ async function copyHadithReport(id) {
     return;
   }
   
-  const sanadChain = h.sanad.map(r => r.name_translit).reverse().join(' ➔ ');
+  const sanadChain = (h.sanad && h.sanad.length > 0) ? h.sanad.map(r => (r && r.name_translit) || '').reverse().join(' ➔ ') : 'Sanad belum tersedia';
   const mukhrijList = h.mukhrij.map((m) => {
     const bookName = getIndoBookName(m.n_translit, m.n_ar);
     
