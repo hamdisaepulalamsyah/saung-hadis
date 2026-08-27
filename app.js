@@ -492,6 +492,29 @@ function findHadithByMukhrij(m) {
   return null;
 }
 
+// Temukan riwayat paralel / syawahid & mutaba'at: hadits lain yang tertera
+// dalam mukhrij hadits ini (kitab+nomor sama) tapi id berbeda.
+function findParallelRiwayat(h) {
+  if (!h || !h.mukhrij || !h.mukhrij.length) return [];
+  const results = [];
+  const seenIds = new Set([h.id]);
+  h.mukhrij.forEach(m => {
+    const bKey = classifyMukhrijBook(m.n_translit);
+    if (!bKey) return;
+    const targetNo = m.no.toString().trim();
+    const key = buildSourceKey(bKey, targetNo);
+    const id = SOURCE_LOOKUP[key];
+    if (id !== undefined && !seenIds.has(id)) {
+      const other = HADIS_ID_MAP[id];
+      if (other) {
+        seenIds.add(id);
+        results.push({ hadith: other, source: m });
+      }
+    }
+  });
+  return results;
+}
+
 let TRANSLIT_CACHE = {};
 try {
   const stored = safeGetLocalStorage(TRANSLIT_CACHE_KEY);
@@ -1152,6 +1175,42 @@ function buildCardDetailContent(h, q = "") {
     }
   }).join('');
 
+  // ============ RIWAYAT PARALEL / SYAWAHID & MUTABA'AT ============
+  let parallelRiwayatHtml = "";
+  try {
+    const parallel = findParallelRiwayat(h);
+    if (parallel.length > 0) {
+      parallelRiwayatHtml = `
+        <div style="margin-top: 2.5rem; padding-top: 1.5rem; border-top: 1px solid var(--apple-border);">
+          <div class="section-label" style="margin-bottom: 1rem;">
+            <span>Riwayat Paralel (Syāhid & Mutāba'āt)</span>
+            <span style="font-size: 10px; color: var(--apple-grey); font-weight: 500; display: block; margin-top: 2px;">Hadis yang diriwayatkan juga dalam kitab lain</span>
+          </div>
+          <div style="display:flex; flex-direction:column; gap:8px;">
+            ${parallel.map(p => {
+              const ph = p.hadith;
+              const otherBook = getIndoBookName(p.source.n_translit, p.source.n_ar);
+              const snippet = (ph.terjemah || "").substring(0, 90) + ((ph.terjemah || "").length > 90 ? '...' : '');
+              return `
+                <div class="mukhrij-item clickable-mukhrij" onclick="event.stopPropagation(); openHadithFromJelajah('${ph.id}', false)" style="padding: 10px 14px; border-radius: 8px; background: rgba(184, 134, 11, 0.06); border: 1px solid rgba(184, 134, 11, 0.2); font-size: 13px; line-height: 1.5; color: var(--text-muted); cursor: pointer; transition: all 0.2s ease;">
+                  <div style="display:flex; justify-content:space-between; gap:8px; align-items:center;">
+                    <strong style="color: var(--accent-gold);">${otherBook} No. ${p.source.no}</strong>
+                    <span style="font-size: 11px; font-weight: 600; color: var(--accent-gold); white-space:nowrap;">Lihat ➔</span>
+                  </div>
+                  <div class="arabic" style="margin-top:6px; font-size:12.5px; line-height:1.7; color: var(--text); opacity:0.85;">${(ph.arabic || "").split(" ").slice(0,8).join(" ")}...</div>
+                  <div style="margin-top:4px; font-size:11.5px; color: var(--apple-grey);">${snippet}</div>
+                </div>
+              `;
+            }).join('')}
+          </div>
+        </div>
+      `;
+    }
+  } catch (e) {
+    console.warn("Gagal render riwayat paralel:", e);
+    parallelRiwayatHtml = "";
+  }
+
   // GENERATE INTERACTIVE SANAD TREE DIAGRAM (Node & Connector Loop)
   let sanadTreeHtml = '<div class="sanad-container"><div class="direction-label">Alur Transmisi Hadis (Muballigh ke Mushannif) <span style="font-size:9px; text-transform:none; color:var(--accent-gold); display:block; margin-top:2px;">(Klik perawi untuk detail & pencarian)</span></div>';
   
@@ -1226,6 +1285,10 @@ function buildCardDetailContent(h, q = "") {
         </svg>
         Salin Laporan Hadis
       </button>
+      <button class="export-btn" onclick="openInDorar('${h.id}')" title="Buka di Dorar.net (Takhrij Online)" style="border-color: rgba(184,134,11,0.4); color: var(--accent-gold);">
+        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" style="margin-right:6px;"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" y1="14" x2="21" y2="3"/></svg>
+        Dorar
+      </button>
     </div>
 
     <div class="tab-panel active tab-panel-matan" style="position: relative;">
@@ -1264,6 +1327,8 @@ function buildCardDetailContent(h, q = "") {
       </div>
       <div class="mukhrij-list">${mukHtml}</div>
     </div>
+    
+    ${parallelRiwayatHtml}
     
     ${notesHtml}
   `;
@@ -2132,6 +2197,17 @@ function shareWhatsApp(id) {
   const src = (h.sources && h.sources.length) ? h.sources.join(', ') : 'Saung Hadis';
   const text = `${h.arabic}\n\n${h.terjemah}\n\n— ${src}\n\nvia Saung Hadis`;
   window.open('https://wa.me/?text=' + encodeURIComponent(text), '_blank', 'noopener');
+}
+
+function openInDorar(id) {
+  const h = findHadith(id);
+  if (!h) return;
+  // Buka pencarian Dorar berdasarkan teks Arab hadits (ambil 6 kata pertama)
+  const arabic = (h.arabic || '').trim();
+  const q = arabic.split(/\s+/).slice(0, 6).join(' ');
+  if (!q) { showToast('Teks Arab hadis kosong.'); return; }
+  const url = 'https://dorar.net/hadith/search?q=' + encodeURIComponent(q) + '&st=w';
+  window.open(url, '_blank', 'noopener');
 }
 
 function shareHadith(id) {
@@ -3077,6 +3153,37 @@ function updateHomeStats() {
   }
   if (ulamaCountEl) {
     ulamaCountEl.textContent = totalUlamaVerdicts > 0 ? totalUlamaVerdicts.toLocaleString('id-ID') : "0";
+  }
+
+  // ============ DISTRIBUSI DERAJAT (ala Dorar) ============
+  const gradeRow = document.getElementById('grade-dist-row');
+  if (gradeRow) {
+    const counts = { sahih: 0, hasan: 0, dhaif: 0, maudu: 0 };
+    HADIS_DB.forEach(h => {
+      const ns = normalizeStatus(h.status);
+      if (ns === 'sahih' || ns === 'hasan_sahih') counts.sahih++;
+      else if (ns === 'hasan') counts.hasan++;
+      else if (ns === 'dhaif' || ns === 'dhaif_jiddan' || ns === 'munkar') counts.dhaif++;
+      else if (ns === 'maudu') counts.maudu++;
+    });
+    const total = counts.sahih + counts.hasan + counts.dhaif + counts.maudu;
+    if (total > 0) {
+      const pct = n => Math.round((n / total) * 100);
+      const chips = [
+        { label: 'Ṣaḥīḥ', n: counts.sahih, color: '#2e7d32', cls: 'b-sahih' },
+        { label: 'Ḥasan', n: counts.hasan, color: '#f9a825', cls: 'b-hasan' },
+        { label: 'Ḍa‘īf', n: counts.dhaif, color: '#c62828', cls: 'b-dhaif' },
+        { label: 'Mawḍū‘', n: counts.maudu, color: '#6a1b9a', cls: 'b-maudu' }
+      ];
+      gradeRow.innerHTML = chips.map(c => `
+        <div class="grade-chip" style="display:inline-flex; align-items:center; gap:7px; padding:6px 13px; border-radius:999px; background:${c.color}14; border:1px solid ${c.color}40; font-size:12.5px; font-weight:600; color:var(--text);">
+          <span class="badge ${c.cls}" style="font-size:10.5px; padding:2px 9px;">${c.label}</span>
+          <span style="color:var(--text);">${c.n.toLocaleString('id-ID')}</span>
+          <span style="font-size:10.5px; color:var(--apple-grey);">(${pct(c.n)}%)</span>
+        </div>
+      `).join('');
+      gradeRow.style.display = 'flex';
+    }
   }
 }
 
