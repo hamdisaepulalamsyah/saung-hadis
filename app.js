@@ -283,7 +283,8 @@ const GADING_BOOK_MAP = {
   an_nasai: 'nasai',
   ibn_majah: 'ibnu-majah',
   darimi: 'darimi',
-  ahmad: 'ahmad'
+  ahmad: 'ahmad',
+  malik: 'malik'
 };
 
 // Caching layer for API Romanization
@@ -310,10 +311,11 @@ function classifyMukhrijBook(n_translit) {
   if (name.includes("muslim")) return "muslim";
   if (name.includes("tirmidhi") || name.includes("tirmidzi")) return "tirmidhi";
   if (name.includes("dawud") || name.includes("daud")) return "abi_dawud";
-  if (name.includes("nasai")) return "an_nasai";
+  if (name.includes("nasai") || name.includes("nasa'i") || name.includes("nasa\u2019i")) return "an_nasai";
   if (name.includes("majah")) return "ibn_majah";
   if (name.includes("darimi")) return "darimi";
   if (name.includes("ahmad") || name.includes("musnad")) return "ahmad";
+  if (name.includes("malik") || name.includes("muwat") || name.includes("mua") || name.includes("muvat")) return "malik";
   return null;
 }
 
@@ -474,6 +476,7 @@ function extractSourceBookKey(sourceStr) {
   if (lower.includes('majah')) return 'ibn_majah';
   if (lower.includes('darimi')) return 'darimi';
   if (lower.includes('ahmad') || lower.includes('musnad')) return 'ahmad';
+  if (lower.includes('malik') || lower.includes('muwat') || lower.includes('muaa')) return 'malik';
   return null;
 }
 
@@ -2357,6 +2360,25 @@ function openHadithDynamic(bookKey, number, bookName, skipPush = false) {
   }
   showPage('cari');
   const container = document.getElementById('results-container');
+  
+  // === FIX: cari dulu di data lokal (chunks/index) sebelum API eksternal ===
+  const localId = SOURCE_LOOKUP[buildSourceKey(bookKey, number.toString().trim())];
+  if (localId !== undefined) {
+    const localHadith = HADIS_ID_MAP[localId];
+    if (localHadith) {
+      // tampilkan detail langsung dari data lokal (lengkap: sanad, mukhrij, ulama, fawaid)
+      container.innerHTML = `
+        <div style="display:flex; align-items:center; justify-content:space-between; gap:12px; margin-bottom:1rem; flex-wrap:wrap;">
+          ${resultsNavigationStack.length > 1 ? `<button class="back-btn" onclick="popNavigationStack()"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" style="margin-right:2px"><line x1="19" y1="12" x2="5" y2="12"></line><polyline points="12 19 5 12 12 5"></polyline></svg> Kembali</button>` : ''}
+        </div>
+        <div class="api-notice" style="margin-bottom:1rem;">${bookName} No. ${number}</div>
+        <div class="result-card"></div>
+      `;
+      const card = container.querySelector('.result-card');
+      openHadithFromJelajah(localHadith.id, true, card);
+      return;
+    }
+  }
   
   let backBtnHtml = "";
   if (resultsNavigationStack.length > 1) {
