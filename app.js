@@ -1948,6 +1948,34 @@ function renderBookmarks() {
   resolveTransliterationPlaceholders();
 }
 
+const BOOK_INFO = {
+  "Ṣaḥīḥ al-Bukhārī": { imam: "al-Imām Muḥammad ibn Ismā'īl al-Bukhārī", wafat: "256 H / 870 M", desc: "Kitab hadis paling sahih (Ashahh al-Kutub), memuat ±7.300 hadis dengan pengulangan. Disusun selama 16 tahun." },
+  "Ṣaḥīḥ Muslim": { imam: "al-Imām Muslim ibn al-Ḥajjāj al-Naysābūrī", wafat: "261 H / 875 M", desc: "Kitab sahih kedua setelah Bukhari. Terkenal dengan sistematika penyusunan yang rapi dan pemilihan hadis yang ketat." },
+  "Jāmi‘ at-Tirmidhī": { imam: "al-Imām Abū 'Īsā Muḥammad al-Tirmidhī", wafat: "279 H / 892 M", desc: "Sunan dengan pembahasan fiqih dan penjelasan derajat hadis (sahih/hasan/gharib). Unik karena mencantumkan komentar ulama." },
+  "Sunan Abī Dāwud": { imam: "al-Imām Abū Dāwud Sulaymān al-Sijistānī", wafat: "275 H / 889 M", desc: "Kitab hadis hukum yang menjadi rujukan utama fiqih. Imam Ahmad memujinya sebagai kitab paling bermanfaat." },
+  "Sunan an-Nasā'ī": { imam: "al-Imām Aḥmad ibn Shu'ayb al-Nasā'ī", wafat: "303 H / 915 M", desc: "Disebut 'as-Sunan al-Mujtabā' (terpilih) — dinilai paling sedikit hadis dha'ifnya di antara sunan empat." },
+  "Sunan Ibn Mājah": { imam: "al-Imām Muḥammad ibn Yazīd Ibn Mājah", wafat: "273 H / 887 M", desc: "Melengkapi kutubus sittah. Memuat hadis-hadis hukum tambahan yang tidak ada di kitab lain." },
+  "Musnad Aḥmad": { imam: "al-Imām Aḥmad ibn Ḥanbal", wafat: "241 H / 855 M", desc: "Kitab hadis terbesar dari 6 kitab utama (±28.000 hadis), disusun berdasarkan nama sahabat (musnad)." },
+  "Sunan ad-Dārimī": { imam: "al-Imām 'Abd Allāh ibn 'Abd al-Raḥmān al-Dārimī", wafat: "255 H / 869 M", desc: "Musnad-sunan karya al-Dārimī, berisi hadis-hadis yang disertai penjelasan fiqih para tabi'in." },
+  "Muwaṭṭa' Mālik": { imam: "al-Imām Mālik ibn Anas", wafat: "179 H / 795 M", desc: "Kitab hadis+fiqih paling awal yang lengkap. Disusun ±40 tahun; Imam Syafi'i menyebutnya kitab paling sahih di zamannya." }
+};
+
+function _normBookKey(s) {
+  return (s || '').toLowerCase().replace(/[-'`’‘'\u2018\u2019]/g, "").normalize("NFD").replace(/[\u0300-\u036f]/g, "").replace(/\s+/g, " ").trim();
+}
+
+function getBookInfo(bookName) {
+  if (!bookName) return null;
+  // exact match dulu
+  if (BOOK_INFO[bookName]) return BOOK_INFO[bookName];
+  // fuzzy match (normalisasi apostrophe/diacritic)
+  const target = _normBookKey(bookName);
+  for (const k of Object.keys(BOOK_INFO)) {
+    if (_normBookKey(k) === target) return BOOK_INFO[k];
+  }
+  return null;
+}
+
 function standardizeBookName(name) {
   if (!name) return "Lainnya";
   const lower = name.toLowerCase().replace(/[-'`’‘]/g, "").normalize("NFD").replace(/[\u0300-\u036f]/g, "");
@@ -1983,6 +2011,7 @@ function renderJelajah() {
     Object.keys(GROUPED_BOOKS).forEach(bookName => {
       const list = GROUPED_BOOKS[bookName];
       const escapedBookName = escapeJsString(bookName);
+      const bookInfo = getBookInfo(bookName);
       
       // Hitung distribusi derajat
       let cS=0, cH=0, cD=0;
@@ -2008,6 +2037,7 @@ function renderJelajah() {
             </div>
           </div>
           <div style="display:flex; gap:10px; margin-top:10px; align-items:center;">${gradeChips}</div>
+          ${bookInfo ? `<div class="book-desc" style="font-size:12.5px; color:var(--apple-grey); line-height:1.55; margin-top:8px; padding-top:8px; border-top:1px solid var(--apple-border);">${bookInfo.imam} <span style="color:var(--accent-gold);">• ${bookInfo.wafat}</span><br><span style="font-size:11.5px; opacity:0.9;">${bookInfo.desc}</span></div>` : ''}
           <div class="book-card-action">
             Buka Kitab 
             <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" style="margin-left: 2px;"><line x1="5" y1="12" x2="19" y2="12"></line><polyline points="12 5 19 12 12 19"></polyline></svg>
@@ -2020,6 +2050,7 @@ function renderJelajah() {
   } else {
     // Render Book Detail View
     const list = GROUPED_BOOKS[selectedBookName] || [];
+    const dBookInfo = getBookInfo(selectedBookName);
     
     container.innerHTML = `
       <div class="back-btn-container">
@@ -2028,6 +2059,11 @@ function renderJelajah() {
           Kembali
         </button>
       </div>
+      ${dBookInfo ? `<div style="padding:14px 16px; border-radius:12px; background:rgba(184,134,11,0.06); border:1px solid rgba(184,134,11,0.22); margin-bottom:14px;">
+        <div style="font-size:13.5px; font-weight:700; color:var(--apple-dark); margin-bottom:4px;">${dBookInfo.imam}</div>
+        <div style="font-size:12px; color:var(--accent-gold); font-weight:600; margin-bottom:6px;">Wafat ${dBookInfo.wafat}</div>
+        <div style="font-size:12.5px; color:var(--apple-grey); line-height:1.55;">${dBookInfo.desc}</div>
+      </div>` : ''}
       <div class="book-detail-header">
         <div class="book-detail-meta">
           <span class="book-detail-title">${selectedBookName}</span>
