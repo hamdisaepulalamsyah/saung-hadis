@@ -17,7 +17,7 @@
   <!-- Google Fonts: Optimized weights (Inter & Scheherazade New) -->
   <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Scheherazade+New:wght@400;500;600&display=swap" rel="stylesheet">
   
-  <link rel="stylesheet" href="index.css?v=14">
+  <link rel="stylesheet" href="index.css?v=15">
   
   <!-- PWA & Apple Web App support -->
   <link rel="manifest" href="manifest.json">
@@ -159,6 +159,22 @@
     <div class="section-label">Pencarian Hadis Populer</div>
     <div class="quick-grid" id="popular-hadiths-grid">
       <!-- Filled dynamically by JavaScript -->
+    </div>
+
+    <!-- QUICK TAKHRIJ CHECK (ala Dorar) -->
+    <div class="quick-takhrij-card" id="quick-takhrij-card" style="margin-top:2.5rem; padding:1.25rem; border-radius:16px; background: linear-gradient(135deg, rgba(184,134,11,0.08), rgba(184,134,11,0.02)); border:1px solid rgba(184,134,11,0.25);">
+      <div style="display:flex; align-items:center; gap:10px; margin-bottom:12px;">
+        <span style="font-size:20px;">🔎</span>
+        <div>
+          <div style="font-weight:800; font-size:14.5px; color:var(--accent-gold); letter-spacing:0.01em;">Takhrij Cepat (Quick Check)</div>
+          <div style="font-size:11.5px; color:var(--apple-grey); margin-top:2px;">Tempel potongan teks Arab hadis — sistem akan mendeteksi derajat & kitab sumbernya</div>
+        </div>
+      </div>
+      <div style="display:flex; gap:8px; flex-wrap:wrap;">
+        <textarea id="quick-takhrij-input" rows="2" placeholder="الصائم عبادة — tempel teks Arab di sini..." style="flex:1; min-width:220px; background:rgba(255,255,255,0.06); border:1px solid rgba(184,134,11,0.25); border-radius:10px; padding:10px 12px; font-size:15px; font-family:'Scheherazade New',serif; color:var(--text); resize:vertical;"></textarea>
+        <button class="search-btn" onclick="quickTakhrijCheck()" style="align-self:stretch; white-space:nowrap;">Cek Status</button>
+      </div>
+      <div id="quick-takhrij-result" style="margin-top:10px;"></div>
     </div>
 
     <div class="section-label" style="margin-top:2.5rem">Koleksi Utama (Bento Grid)</div>
@@ -553,7 +569,7 @@
   </div>
 </footer>
 
-<script src="app.js?v=14" defer></script>
+<script src="app.js?v=15" defer></script>
 
 <!-- Mobile Bottom Navigation -->
 <nav class="mobile-bottom-nav">

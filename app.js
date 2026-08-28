@@ -763,6 +763,86 @@ function setFilter(el, val) {
 // ==========================================================================
 // SEARCH LOGIC & SHIMMER LOADING EFFECT
 // ==========================================================================
+// QUICK TAKHRIJ CHECK (ala Dorar) — tempel teks Arab, deteksi derajat & sumber
+// ==========================================================================
+function quickTakhrijCheck() {
+  const input = document.getElementById('quick-takhrij-input');
+  const resultEl = document.getElementById('quick-takhrij-result');
+  if (!input || !resultEl) return;
+  const q = input.value.trim();
+  if (!q) {
+    resultEl.innerHTML = '<div style="font-size:12.5px; color:var(--apple-grey);">Masukkan potongan teks Arab hadis terlebih dahulu.</div>';
+    return;
+  }
+  if (!isDatabaseLoaded) {
+    resultEl.innerHTML = '<div style="font-size:12.5px; color:var(--apple-grey);">Database masih dimuat, coba lagi sebentar...</div>';
+    pendingSearchQuery = q;
+    setFilter(document.querySelector('.chip[data-filter="all"]') || document.querySelector('.chip'), 'all');
+    return;
+  }
+  const normQ = normalizeArabic(q);
+  if (!normQ) {
+    resultEl.innerHTML = '<div style="font-size:12.5px; color:var(--apple-grey);">Tidak dapat memproses teks tersebut.</div>';
+    return;
+  }
+  // Scoring: cari hadits yang _normArabic mengandung potongan teks
+  const terms = normQ.split(/\s+/).filter(t => t.length > 1);
+  if (terms.length === 0) {
+    resultEl.innerHTML = '<div style="font-size:12.5px; color:var(--apple-grey);">Teks terlalu pendek.</div>';
+    return;
+  }
+  let best = null;
+  let bestScore = 0;
+  let foundList = [];
+  for (let i = 0; i < HADIS_DB.length; i++) {
+    const h = HADIS_DB[i];
+    if (!h._normArabic) continue;
+    const normA = h._normArabic;
+    // cepat: harus mengandung seluruh query (di-loose kan: minimal 60% term match)
+    let hit = 0;
+    for (const t of terms) {
+      if (normA.includes(t)) hit++;
+    }
+    const ratio = hit / terms.length;
+    if (ratio >= 0.6) {
+      const score = ratio * 100 + (normA.includes(normQ) ? 50 : 0);
+      foundList.push({ h, score });
+      if (score > bestScore) {
+        bestScore = score;
+        best = h;
+      }
+    }
+  }
+  foundList.sort((a, b) => b.score - a.score);
+  
+  if (!best) {
+    resultEl.innerHTML = `
+      <div style="padding:12px 14px; border-radius:10px; background:rgba(198,40,40,0.08); border:1px solid rgba(198,40,40,0.25); font-size:13px; color:var(--text);">
+        <strong style="color:#c62828;">Tidak ditemukan</strong> — teks ini tidak terindeks di 38.932 hadis Saung Hadis. Coba potongan yang lebih pendek/persis.
+      </div>`;
+    return;
+  }
+  
+  const h = best;
+  const statusLabel = getBadgeTranslitLabel(h.status);
+  const statusCls = getBadgeClass(h.status);
+  const srcList = (h.sources || []).join(' • ');
+  const snippetAr = (h.arabic || '').split(/\s+/).slice(0, 10).join(' ') + '...';
+  const matchedCount = foundList.length;
+  
+  resultEl.innerHTML = `
+    <div style="padding:12px 14px; border-radius:10px; background:rgba(46,125,50,0.06); border:1px solid rgba(184,134,11,0.25); font-size:13px; color:var(--text);">
+      <div style="display:flex; align-items:center; gap:8px; flex-wrap:wrap; margin-bottom:6px;">
+        <span class="badge ${statusCls}" style="font-size:12px; padding:3px 12px;">${statusLabel}</span>
+        <span style="font-size:11.5px; color:var(--apple-grey);">${matchedCount} hadis mirip</span>
+      </div>
+      <div class="arabic" style="font-size:15px; line-height:1.8; margin-bottom:6px;">${snippetAr}</div>
+      <div style="font-size:12px; color:var(--apple-grey); margin-bottom:8px;">📚 ${srcList}</div>
+      <button class="pg-btn" onclick="openHadithFromJelajah('${h.id}')" style="font-size:12.5px; padding:8px 16px;">Buka Detail Hadis ➔</button>
+    </div>`;
+}
+
+// ==========================================================================
 function quickSearch(q, id = null) {
   const qHome = document.getElementById('q-home');
   const qSearch = document.getElementById('q-search');
@@ -1898,11 +1978,25 @@ function renderJelajah() {
   }
 
   if (selectedBookName === null) {
-    // Render Book Grid (Daftar Kitab)
+    // Render Book Grid (Daftar Kitab) + distribusi derajat per kitab
     let html = '<div class="book-grid">';
     Object.keys(GROUPED_BOOKS).forEach(bookName => {
       const list = GROUPED_BOOKS[bookName];
       const escapedBookName = escapeJsString(bookName);
+      
+      // Hitung distribusi derajat
+      let cS=0, cH=0, cD=0;
+      list.forEach(item => {
+        const ns = normalizeStatus(item.hadis && item.hadis.status);
+        if (ns === 'sahih' || ns === 'hasan_sahih') cS++;
+        else if (ns === 'hasan') cH++;
+        else if (ns === 'dhaif' || ns === 'dhaif_jiddan' || ns === 'munkar') cD++;
+      });
+      const gradeChips = `
+        <span style="font-size:10px; color:#2e7d32; font-weight:700;">Ṣ ${cS}</span>
+        <span style="font-size:10px; color:#f9a825; font-weight:700;">Ḥ ${cH}</span>
+        <span style="font-size:10px; color:#c62828; font-weight:700;">Ḍ ${cD}</span>
+      `;
       
       html += `
         <div class="book-card clickable" onclick="selectBook('${escapedBookName}')">
@@ -1913,6 +2007,7 @@ function renderJelajah() {
               <div class="book-count">${list.length} Hadis Terindeks</div>
             </div>
           </div>
+          <div style="display:flex; gap:10px; margin-top:10px; align-items:center;">${gradeChips}</div>
           <div class="book-card-action">
             Buka Kitab 
             <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" style="margin-left: 2px;"><line x1="5" y1="12" x2="19" y2="12"></line><polyline points="12 5 19 12 12 19"></polyline></svg>
