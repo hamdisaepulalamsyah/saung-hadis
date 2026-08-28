@@ -2022,9 +2022,11 @@ function renderJelajah() {
         else if (ns === 'dhaif' || ns === 'dhaif_jiddan' || ns === 'munkar') cD++;
       });
       const gradeChips = `
-        <span style="font-size:10px; color:#2e7d32; font-weight:700;">Ṣ ${cS}</span>
-        <span style="font-size:10px; color:#f9a825; font-weight:700;">Ḥ ${cH}</span>
-        <span style="font-size:10px; color:#c62828; font-weight:700;">Ḍ ${cD}</span>
+        <div class="book-grade-chips">
+          <span class="book-grade-chip sahih">Ṣaḥīḥ ${cS}</span>
+          <span class="book-grade-chip hasan">Ḥasan ${cH}</span>
+          <span class="book-grade-chip dhaif">Ḍa‘īf ${cD}</span>
+        </div>
       `;
       
       html += `
@@ -2036,8 +2038,8 @@ function renderJelajah() {
               <div class="book-count">${list.length} Hadis Terindeks</div>
             </div>
           </div>
-          <div style="display:flex; gap:10px; margin-top:10px; align-items:center;">${gradeChips}</div>
-          ${bookInfo ? `<div class="book-desc" style="font-size:12.5px; color:var(--apple-grey); line-height:1.55; margin-top:8px; padding-top:8px; border-top:1px solid var(--apple-border);">${bookInfo.imam} <span style="color:var(--accent-gold);">• ${bookInfo.wafat}</span><br><span style="font-size:11.5px; opacity:0.9;">${bookInfo.desc}</span></div>` : ''}
+          ${gradeChips}
+          ${bookInfo ? `<div class="book-desc">${bookInfo.imam} <span style="color:var(--accent-gold);">• ${bookInfo.wafat}</span><br><span style="font-size:11.5px; opacity:0.9;">${bookInfo.desc}</span></div>` : ''}
           <div class="book-card-action">
             Buka Kitab 
             <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" style="margin-left: 2px;"><line x1="5" y1="12" x2="19" y2="12"></line><polyline points="12 5 19 12 12 19"></polyline></svg>

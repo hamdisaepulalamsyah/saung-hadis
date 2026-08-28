@@ -3115,3 +3115,200 @@ body.dark-theme .clear-btn:hover {
   }
 }
 
+/* ==========================================================================
+   UI/UX POLISH — elemen baru & penyempurnaan visual (v15)
+   ========================================================================== */
+
+/* Quick Takhrij Check card — konsisten dgn design system */
+.quick-takhrij-card {
+  background: linear-gradient(135deg, rgba(184, 134, 11, 0.07), rgba(184, 134, 11, 0.02));
+  border: 1px solid rgba(184, 134, 11, 0.22);
+  border-radius: 18px;
+  padding: 1.4rem 1.5rem;
+  margin-top: 2.5rem;
+  transition: border-color 0.3s ease, box-shadow 0.3s ease;
+}
+.quick-takhrij-card:focus-within {
+  border-color: rgba(184, 134, 11, 0.45);
+  box-shadow: 0 0 0 4px rgba(184, 134, 11, 0.08);
+}
+.quick-takhrij-title {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 14px;
+  font-weight: 700;
+  color: var(--apple-dark);
+  margin-bottom: 4px;
+}
+.quick-takhrij-sub {
+  font-size: 12px;
+  color: var(--apple-grey);
+  margin-bottom: 12px;
+  line-height: 1.45;
+}
+.quick-takhrij-badge {
+  font-size: 10px;
+  font-weight: 600;
+  color: var(--accent-gold);
+  background: rgba(184, 134, 11, 0.1);
+  padding: 2px 9px;
+  border-radius: 999px;
+  border: 1px solid rgba(184, 134, 11, 0.2);
+  margin-left: 2px;
+}
+.quick-takhrij-box {
+  display: flex;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+.quick-takhrij-input {
+  flex: 1;
+  min-width: 220px;
+  background: var(--apple-white);
+  border: 1px solid var(--apple-border);
+  border-radius: 12px;
+  padding: 11px 14px;
+  font-size: 15px;
+  font-family: var(--font-arabic), serif;
+  color: var(--apple-dark);
+  resize: vertical;
+  line-height: 1.7;
+  outline: none;
+  transition: border-color 0.2s ease, box-shadow 0.2s ease;
+}
+.quick-takhrij-input:focus {
+  border-color: rgba(184, 134, 11, 0.5);
+  box-shadow: 0 0 0 3px rgba(184, 134, 11, 0.1);
+}
+.quick-takhrij-btn {
+  background: var(--apple-dark);
+  color: var(--apple-white);
+  border: none;
+  border-radius: 12px;
+  padding: 12px 22px;
+  font-size: 13.5px;
+  font-weight: 600;
+  cursor: pointer;
+  white-space: nowrap;
+  transition: transform 0.15s ease, background 0.2s ease;
+}
+.quick-takhrij-btn:hover { background: var(--apple-dark-hover); transform: scale(1.02); }
+.quick-takhrij-btn:active { transform: scale(0.97); }
+.quick-takhrij-result { margin-top: 12px; }
+
+/* Book card — Info Kitab ala Shamela */
+.book-desc {
+  font-size: 12.5px;
+  color: var(--apple-grey);
+  line-height: 1.55;
+  margin-top: 10px;
+  padding-top: 10px;
+  border-top: 1px solid var(--apple-border);
+}
+.book-grade-chips {
+  display: flex;
+  gap: 14px;
+  margin-top: 10px;
+  align-items: center;
+  flex-wrap: wrap;
+}
+.book-grade-chip {
+  font-size: 10.5px;
+  font-weight: 700;
+  padding: 3px 10px;
+  border-radius: var(--radius-pill);
+  background: rgba(0, 0, 0, 0.03);
+  border: 1px solid var(--apple-border);
+  letter-spacing: 0.02em;
+}
+.book-grade-chip.sahih { color: #2e7d32; background: rgba(46, 125, 50, 0.08); border-color: rgba(46, 125, 50, 0.2); }
+.book-grade-chip.hasan { color: #b8860b; background: rgba(184, 134, 11, 0.1); border-color: rgba(184, 134, 11, 0.25); }
+.book-grade-chip.dhaif { color: #c62828; background: rgba(198, 40, 40, 0.08); border-color: rgba(198, 40, 40, 0.2); }
+
+/* Kitab info banner di detail kitab */
+.book-info-banner {
+  padding: 14px 16px;
+  border-radius: 14px;
+  background: rgba(184, 134, 11, 0.05);
+  border: 1px solid rgba(184, 134, 11, 0.2);
+  margin-bottom: 14px;
+}
+.book-info-imam {
+  font-size: 13.5px;
+  font-weight: 700;
+  color: var(--apple-dark);
+  margin-bottom: 4px;
+}
+.book-info-wafat {
+  font-size: 12px;
+  color: var(--accent-gold);
+  font-weight: 600;
+  margin-bottom: 6px;
+}
+.book-info-desc {
+  font-size: 12.5px;
+  color: var(--apple-grey);
+  line-height: 1.55;
+}
+
+/* Riwayat Paralel — tampilan compact & rapi */
+.parallel-item {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  padding: 10px 12px;
+  border-radius: 10px;
+  background: rgba(0, 0, 0, 0.02);
+  border: 1px solid var(--apple-border);
+  margin-bottom: 6px;
+  cursor: pointer;
+  transition: background 0.2s ease, transform 0.2s ease;
+}
+.parallel-item:hover {
+  background: rgba(184, 134, 11, 0.06);
+  transform: translateX(2px);
+}
+body.dark-theme .parallel-item {
+  background: rgba(255, 255, 255, 0.03);
+}
+
+/* Grade distribution di beranda */
+.grade-dist-row {
+  display: flex;
+  gap: 8px;
+  flex-wrap: wrap;
+  margin-top: 12px;
+}
+.grade-dist-pill {
+  font-size: 11px;
+  font-weight: 700;
+  padding: 4px 12px;
+  border-radius: var(--radius-pill);
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+}
+.grade-dist-pill.sahih { background: rgba(46, 125, 50, 0.1); color: #2e7d32; }
+.grade-dist-pill.hasan { background: rgba(184, 134, 11, 0.12); color: #b8860b; }
+.grade-dist-pill.dhaif { background: rgba(198, 40, 40, 0.1); color: #c62828; }
+.grade-dist-pill.maudu { background: rgba(109, 76, 65, 0.1); color: #6d4c41; }
+body.dark-theme .grade-dist-pill.sahih { background: rgba(81, 196, 114, 0.12); color: #51c472; }
+body.dark-theme .grade-dist-pill.hasan { background: rgba(229, 184, 66, 0.14); color: #e5b842; }
+body.dark-theme .grade-dist-pill.dhaif { background: rgba(198, 40, 40, 0.15); color: #ef5350; }
+
+/* Focus ring konsisten utk aksesibilitas */
+button:focus-visible, a:focus-visible {
+  outline: 2px solid rgba(184, 134, 11, 0.6);
+  outline-offset: 2px;
+}
+
+/* Reduced motion */
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    transition-duration: 0.01ms !important;
+  }
+}
+
