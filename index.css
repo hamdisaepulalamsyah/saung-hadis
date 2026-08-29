@@ -3304,6 +3304,47 @@ button:focus-visible, a:focus-visible {
   outline-offset: 2px;
 }
 
+/* ==========================================================================
+   VERIFIKASI RESMI SUNNAH.COM (badge + grade di dalam web)
+   ========================================================================== */
+.verif-block {
+  margin-top: 8px;
+  padding: 8px 10px;
+  border-radius: 10px;
+  background: rgba(46, 125, 50, 0.06);
+  border: 1px solid rgba(46, 125, 50, 0.22);
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+body.dark-theme .verif-block {
+  background: rgba(81, 196, 114, 0.08);
+  border-color: rgba(81, 196, 114, 0.25);
+}
+.verif-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 12px;
+  font-weight: 700;
+  color: #2e7d32;
+}
+body.dark-theme .verif-badge { color: #51c472; }
+.verif-grades {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 5px;
+}
+.verif-grade {
+  font-size: 10.5px;
+  font-weight: 600;
+  padding: 2px 9px;
+  border-radius: 999px;
+  background: rgba(0, 0, 0, 0.04);
+  border: 1px solid var(--apple-border);
+}
+.verif-grade b { font-weight: 800; }
+
 /* Reduced motion */
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after {

@@ -319,6 +319,146 @@ function classifyMukhrijBook(n_translit) {
   return null;
 }
 
+// ============================================================================
+// VERIFIKASI RESMI SUNNAH.COM — data teks asli + derajat ulama ditanam di web
+// (verification_<book>.js di-lazy-load per kitab; hasil = TLS + grade asli)
+// ============================================================================
+const VERIFICATION_LOADED = {};  // bookKey -> Promise
+const VERIFICATION_INDEX = {};   // bookKey -> { dbNo: match }
+
+function ensureVerificationLoaded(bookKey) {
+  if (!bookKey) return Promise.resolve(false);
+  if (VERIFICATION_INDEX[bookKey]) return Promise.resolve(true);
+  if (VERIFICATION_LOADED[bookKey]) return VERIFICATION_LOADED[bookKey];
+
+  VERIFICATION_LOADED[bookKey] = new Promise((resolve) => {
+    const indexData = () => {
+      try {
+        VERIFICATION_INDEX[bookKey] = {};
+        const list = (typeof VERIFICATION_DATA !== 'undefined' && VERIFICATION_DATA[bookKey]) ? VERIFICATION_DATA[bookKey] : [];
+        for (const m of list) {
+          const no = String(m.no).trim();
+          if (!VERIFICATION_INDEX[bookKey][no]) VERIFICATION_INDEX[bookKey][no] = m;
+        }
+        resolve(VERIFICATION_INDEX[bookKey] ? Object.keys(VERIFICATION_INDEX[bookKey]).length > 0 : false);
+      } catch (e) {
+        console.warn('Gagal index verifikasi', bookKey, e);
+        resolve(false);
+      }
+    };
+    if (typeof VERIFICATION_DATA !== 'undefined' && VERIFICATION_DATA[bookKey]) {
+      indexData();
+      return;
+    }
+    const s = document.createElement('script');
+    s.src = 'verification_' + bookKey + '.js';
+    s.onload = indexData;
+    s.onerror = () => { console.warn('Gagal load verifikasi', bookKey); resolve(false); };
+    document.head.appendChild(s);
+  });
+  return VERIFICATION_LOADED[bookKey];
+}
+
+function getVerificationSync(m) {
+  const bk = classifyMukhrijBook(m.n_translit);
+  if (!bk || !VERIFICATION_INDEX[bk]) return null;
+  return VERIFICATION_INDEX[bk][String(m.no).trim()] || null;
+}
+
+function getHadithBookKeys(h) {
+  const keys = [];
+  for (const m of (h.mukhrij || [])) {
+    const bk = classifyMukhrijBook(m.n_translit);
+    if (bk && !keys.includes(bk)) keys.push(bk);
+  }
+  return keys;
+}
+
+function verifBadgeHtml(v, bookKey) {
+  if (!v) return '';
+  const simPct = Math.round((v.sim || 0) * 100);
+  const gradeHtml = (v.g && v.g.length)
+    ? `<div class="verif-grades">${v.g.map(g => `<span class="verif-grade chip-${normalizeStatus(g.grade || '')}">${escapeHtml(g.name || '')}: <b>${escapeHtml(g.grade || '')}</b></span>`).join('')}</div>`
+    : '';
+  // Verifikasi berbasis TEKS (jujur: tidak klaim nomor edisi — nomor antar-edisi bisa berbeda)
+  return `
+    <div class="verif-block">
+      <div class="verif-badge">
+        <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"></polyline></svg>
+        Terverifikasi — Teks Cocok ${bookKey ? ('Sunnah.com · Kecocokan ' + simPct + '%') : ('· Kecocokan ' + simPct + '%')}
+      </div>
+      ${gradeHtml}
+    </div>`;
+}
+
+function buildMukhrijListHtml(h) {
+  return h.mukhrij.map((m) => {
+    let kitabAr = "";
+    let babAr = "";
+    if (m.b_ar) {
+      const partsAr = m.b_ar.split(" - ");
+      if (partsAr.length >= 2) {
+        kitabAr = partsAr[0].trim();
+        babAr = partsAr[1].trim();
+      } else {
+        kitabAr = m.b_ar.trim();
+      }
+    }
+
+    let kitabFallback = "";
+    let babFallback = "";
+    if (m.b_translit) {
+      const partsTr = m.b_translit.split(" - ");
+      if (partsTr.length >= 2) {
+        kitabFallback = partsTr[0].trim();
+        babFallback = partsTr[1].trim();
+      } else {
+        kitabFallback = m.b_translit.trim();
+      }
+    }
+
+    if (kitabFallback) kitabFallback = kitabFallback.replace(/\s*\([^)]*\)/g, "").trim();
+    if (babFallback) babFallback = babFallback.replace(/\s*\([^)]*\)/g, "").trim();
+
+    if (kitabFallback.toLowerCase() === "kitab aam" || kitabAr === "كتاب عام") {
+      kitabAr = "كتاب عام";
+      kitabFallback = "Kitab Aam";
+    }
+
+    const bookName = getIndoBookName(m.n_translit, m.n_ar);
+    const matchedHadith = findHadithByMukhrij(m);
+    const bKey = classifyMukhrijBook(m.n_translit);
+    const vMatch = getVerificationSync(m);
+    const vHtml = verifBadgeHtml(vMatch, bKey);
+
+    const clickAttr = matchedHadith
+      ? `onclick="event.stopPropagation(); openHadithFromJelajah('${matchedHadith.id}')"`
+      : `onclick="event.stopPropagation(); window.open('${(m.url || 'https://dorar.net').replace(/'/g, "\\'")}', '_blank')"`;
+
+    return `
+      <div class="mukhrij-item clickable-mukhrij" ${clickAttr} style="padding: 10px 14px; margin-bottom: 6px; border-radius: 8px; background: rgba(255, 255, 255, 0.03); border: 1px solid rgba(184, 134, 11, 0.15); font-size: 13.5px; line-height: 1.5; color: var(--text-muted); cursor: pointer; transition: all 0.2s ease;">
+        <span style="color: var(--accent-gold); margin-right: 8px;">•</span>
+        <span>
+          <strong>${bookName}</strong>, bab <span class="translit-placeholder" data-arabic="${babAr || kitabAr}" data-fallback="${babFallback || kitabFallback}">${babFallback || kitabFallback}</span>, no. ${m.no} <span style="font-size: 11px; color: var(--accent-gold); margin-left: 6px; font-weight: 600;">${matchedHadith ? '(Lihat Hadis ➔)' : '(Sumber ➔)'}</span>
+        </span>
+        ${vHtml}
+      </div>
+    `;
+  }).join('');
+}
+
+function renderMukhrijVerification(h, container) {
+  const keys = getHadithBookKeys(h);
+  keys.forEach(k => {
+    ensureVerificationLoaded(k).then(() => {
+      try {
+        const listEl = container.querySelector('.mukhrij-list');
+        if (listEl) listEl.innerHTML = buildMukhrijListHtml(h);
+      } catch (e) { console.warn('Refresh verifikasi gagal', e); }
+    });
+  });
+}
+
 const DYNAMIC_HADITH_CACHE = {};
 const chunkCache = {};
 
@@ -822,23 +962,37 @@ function quickTakhrijCheck() {
       </div>`;
     return;
   }
-  
-  const h = best;
-  const statusLabel = getBadgeTranslitLabel(h.status);
-  const statusCls = getBadgeClass(h.status);
-  const srcList = (h.sources || []).join(' • ');
-  const snippetAr = (h.arabic || '').split(/\s+/).slice(0, 10).join(' ') + '...';
-  const matchedCount = foundList.length;
-  
+
+  // Tampilkan TOP 3 kandidat terbaik (ala takhrij: semua kemungkinan + skor)
+  const topCandidates = foundList.slice(0, 3);
+  const candHtml = topCandidates.map((c, idx) => {
+    const hh = c.h;
+    const stLabel = getBadgeTranslitLabel(hh.status);
+    const stCls = getBadgeClass(hh.status);
+    const srcList = (hh.sources || []).slice(0, 3).join(' • ');
+    const snipAr = (hh.arabic || '').split(/\s+/).slice(0, 7).join(' ');
+    const exact = c.score >= 150 ? '✔ cocok' : (c.score >= 100 ? '≈ mirip' : '~ agak mirip');
+    const borderColor = idx === 0 ? 'rgba(46,125,50,0.4)' : 'var(--apple-border)';
+    const bgColor = idx === 0 ? 'rgba(46,125,50,0.05)' : 'rgba(0,0,0,0.02)';
+    return `
+      <div style="padding:10px 12px; border-radius:10px; background:${bgColor}; border:1px solid ${borderColor}; font-size:12.5px; color:var(--text); margin-bottom:6px;">
+        <div style="display:flex; align-items:center; gap:8px; flex-wrap:wrap; margin-bottom:4px;">
+          <span class="badge ${stCls}" style="font-size:11px; padding:2px 10px;">${stLabel}</span>
+          <span style="font-size:11px; color:var(--apple-grey);">${exact} · skor ${Math.round(c.score)}</span>
+        </div>
+        <div class="arabic" style="font-size:13.5px; line-height:1.7; margin-bottom:4px; direction:rtl; text-align:right;">${snipAr}…</div>
+        <div style="font-size:11.5px; color:var(--apple-grey); margin-bottom:6px;">📚 ${srcList}</div>
+        <button class="pg-btn" onclick="openHadithFromJelajah('${hh.id}')" style="font-size:11.5px; padding:6px 12px;">Buka Detail + Verifikasi Resmi ➔</button>
+      </div>`;
+  }).join('');
+
   resultEl.innerHTML = `
-    <div style="padding:12px 14px; border-radius:10px; background:rgba(46,125,50,0.06); border:1px solid rgba(184,134,11,0.25); font-size:13px; color:var(--text);">
-      <div style="display:flex; align-items:center; gap:8px; flex-wrap:wrap; margin-bottom:6px;">
-        <span class="badge ${statusCls}" style="font-size:12px; padding:3px 12px;">${statusLabel}</span>
-        <span style="font-size:11.5px; color:var(--apple-grey);">${matchedCount} hadis mirip</span>
+    <div style="padding:12px 14px; border-radius:10px; background:rgba(184,134,11,0.05); border:1px solid rgba(184,134,11,0.25); font-size:13px; color:var(--text);">
+      <div style="display:flex; align-items:center; gap:8px; flex-wrap:wrap; margin-bottom:8px;">
+        <strong style="color:var(--accent-gold);">🔎 ${foundList.length} hadis mirip ditemukan</strong>
+        <span style="font-size:11px; color:var(--apple-grey);">— buka detail untuk verifikasi teks asli & derajat ulama (sunnah.com)</span>
       </div>
-      <div class="arabic" style="font-size:15px; line-height:1.8; margin-bottom:6px;">${snippetAr}</div>
-      <div style="font-size:12px; color:var(--apple-grey); margin-bottom:8px;">📚 ${srcList}</div>
-      <button class="pg-btn" onclick="openHadithFromJelajah('${h.id}')" style="font-size:12.5px; padding:8px 16px;">Buka Detail Hadis ➔</button>
+      ${candHtml}
     </div>`;
 }
 
@@ -1181,79 +1335,7 @@ function buildCardDetailContent(h, q = "") {
   const minasaVerdict = minasaVerdictObj ? minasaVerdictObj.v : getBadgeTranslitLabel(h.status);
   const minasaStatus = minasaVerdictObj ? minasaVerdictObj.s : h.status;
   
-  // BOOK COMPILERS / MUKHRIJ (utilizing perfect direct transliterations)
-  const mukHtml = h.mukhrij.map((m) => {
-    let kitabAr = "";
-    let babAr = "";
-    if (m.b_ar) {
-      const partsAr = m.b_ar.split(" - ");
-      if (partsAr.length >= 2) {
-        kitabAr = partsAr[0].trim();
-        babAr = partsAr[1].trim();
-      } else {
-        kitabAr = m.b_ar.trim();
-      }
-    }
-    
-    let kitabFallback = "";
-    let babFallback = "";
-    if (m.b_translit) {
-      const partsTr = m.b_translit.split(" - ");
-      if (partsTr.length >= 2) {
-        kitabFallback = partsTr[0].trim();
-        babFallback = partsTr[1].trim();
-      } else {
-        kitabFallback = m.b_translit.trim();
-      }
-    }
-    
-    if (kitabFallback) {
-      kitabFallback = kitabFallback.replace(/\s*\([^)]*\)/g, "").trim();
-    }
-    if (babFallback) {
-      babFallback = babFallback.replace(/\s*\([^)]*\)/g, "").trim();
-    }
-    
-    if (kitabFallback.toLowerCase() === "kitab aam" || kitabAr === "كتاب عام") {
-      kitabAr = "كتاب عام";
-      kitabFallback = "Kitab Aam";
-    }
-    
-    const bookName = getIndoBookName(m.n_translit, m.n_ar);
-    const matchedHadith = findHadithByMukhrij(m);
-    
-    const bKey = classifyMukhrijBook(m.n_translit);
-    const apiBookId = bKey ? GADING_BOOK_MAP[bKey] : null;
-    
-    if (matchedHadith) {
-      return `
-        <div class="mukhrij-item clickable-mukhrij" onclick="event.stopPropagation(); openHadithFromJelajah('${matchedHadith.id}')" style="padding: 10px 14px; margin-bottom: 6px; border-radius: 8px; background: rgba(255, 255, 255, 0.03); border: 1px solid rgba(184, 134, 11, 0.15); font-size: 13.5px; line-height: 1.5; color: var(--text-muted); cursor: pointer; transition: all 0.2s ease;">
-          <span style="color: var(--accent-gold); margin-right: 8px;">•</span>
-          <span>
-            <strong>${bookName}</strong>, bab <span class="translit-placeholder" data-arabic="${babAr || kitabAr}" data-fallback="${babFallback || kitabFallback}">${babFallback || kitabFallback}</span>, no. ${m.no} <span style="font-size: 11px; color: var(--accent-gold); margin-left: 6px; font-weight: 600;">(Lihat Hadis ➔)</span>
-          </span>
-        </div>
-      `;
-    } else if (apiBookId) {
-      return `
-        <div class="mukhrij-item clickable-mukhrij" onclick="event.stopPropagation(); window.open('${m.url || ''}', '_blank')" style="padding: 10px 14px; margin-bottom: 6px; border-radius: 8px; background: rgba(255, 255, 255, 0.03); border: 1px solid rgba(184, 134, 11, 0.15); font-size: 13.5px; line-height: 1.5; color: var(--text-muted); cursor: pointer; transition: all 0.2s ease;">
-          <span style="color: var(--accent-gold); margin-right: 8px;">•</span>
-          <span>
-            <strong>${bookName}</strong>, bab <span class="translit-placeholder" data-arabic="${babAr || kitabAr}" data-fallback="${babFallback || kitabFallback}">${babFallback || kitabFallback}</span>, no. ${m.no} <span style="font-size: 11px; color: var(--accent-gold); margin-left: 6px; font-weight: 600;">(Lihat Online ➔)</span>
-          </span>
-        </div>
-      `;
-    } else {
-      return `
-        <div class="mukhrij-item clickable-mukhrij" onclick="event.stopPropagation(); window.open('${m.url || ''}', '_blank')" style="padding: 10px 14px; margin-bottom: 6px; border-radius: 8px; background: rgba(255, 255, 255, 0.03); border: 1px solid rgba(184, 134, 11, 0.15); font-size: 13.5px; line-height: 1.5; color: var(--text-muted); cursor: pointer; transition: all 0.2s ease;">
-          <span style="color: var(--accent-gold); margin-right: 8px;">•</span>
-          <span>
-            <strong>${bookName}</strong>, bab <span class="translit-placeholder" data-arabic="${babAr || kitabAr}" data-fallback="${babFallback || kitabFallback}">${babFallback || kitabFallback}</span>, no. ${m.no} <span style="font-size: 11px; color: var(--accent-gold); margin-left: 6px; font-weight: 600;">(Lihat Online ➔)</span>
-          </span>
-        </div>
-      `;
-    }
-  }).join('');
+  // BOOK COMPILERS / MUKHRIJ — dirender via buildMukhrijListHtml(h) (dgn verifikasi sunnah.com)
 
   // ============ RIWAYAT PARALEL / SYAWAHID & MUTABA'AT ============
   let parallelRiwayatHtml = "";
@@ -1405,7 +1487,7 @@ function buildCardDetailContent(h, q = "") {
       <div class="section-label" style="margin-bottom: 1rem;">
         <span>Katalog Mukhrij</span>
       </div>
-      <div class="mukhrij-list">${mukHtml}</div>
+      <div class="mukhrij-list">${buildMukhrijListHtml(h)}</div>
     </div>
     
     ${parallelRiwayatHtml}
@@ -1457,6 +1539,8 @@ async function toggleCard(headerEl) {
           det.setAttribute('data-loaded', 'true');
           // Resolve transliterations inside the newly rendered tabs
           resolveTransliterationPlaceholders();
+          // Lazy-load verifikasi resmi sunnah.com per kitab (badge muncul setelah siap)
+          renderMukhrijVerification(h, det);
         } catch (err) {
           det.innerHTML = `
             <div class="api-notice" style="margin: 1.5rem auto; text-align: center; color: #dc3545;">
