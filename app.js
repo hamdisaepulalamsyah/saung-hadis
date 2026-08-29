@@ -2881,13 +2881,23 @@ async function copyHadithText(id, event) {
     console.warn("Failed to load details for copy:", err);
   }
   
-  const textToCopy = `[ARAB]
+  const textToCopy = `[HADIS No. ${h.id}]
+━━━━━━━━━━━━━━━━━━━━━━
+Teks Arab:
 ${h.arabic}
 
-[TERJEMAH]
-"${h.terjemah}"
+Terjemahan:
+${h.terjemah}
 
-Reference: ${h.sources.join(', ')} (Grade: ${getBadgeTranslitLabel(h.status)})`;
+Derajat: ${getBadgeTranslitLabel(h.status)}
+Sumber: ${h.sources.join(' · ')}
+Sanad: ${h.sanad.map(r => r.name_translit).join(' → ')}
+${h.rawi_awal ? 'Rawi Awal: ' + h.rawi_awal : ''}
+${h.mukhrij && h.mukhrij.length > 0 ? 'Mukhrij: ' + h.mukhrij.map(m => (m.b_translit || '') + ' No. ' + (m.no || '?')).join(', ') : ''}
+
+─────
+Saung Hadis — Digital Takhrij Encyclopedia
+saunghadis.web.id`;
 
   navigator.clipboard.writeText(textToCopy).then(() => {
     showToast("Matan dan Terjemah Hadis disalin!");

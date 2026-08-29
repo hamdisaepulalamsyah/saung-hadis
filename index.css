@@ -737,6 +737,42 @@
       grid-row: span 1;
     }
 
+    /* Bento color accents */
+    .bento-red { border-left: 3px solid #e74c3c; }
+    .bento-red:hover { box-shadow: 0 8px 24px rgba(231,76,60,.15); }
+    .bento-orange { border-left: 3px solid #f39c12; }
+    .bento-orange:hover { box-shadow: 0 8px 24px rgba(243,156,18,.15); }
+    .bento-purple { border-left: 3px solid #8e44ad; }
+    .bento-purple:hover { box-shadow: 0 8px 24px rgba(142,68,173,.15); }
+    body.dark-theme .bento-red { border-left-color: #ff6b6b; }
+    body.dark-theme .bento-orange { border-left-color: #ffc078; }
+    body.dark-theme .bento-purple { border-left-color: #c084fc; }
+
+    /* Typography utilities */
+    .text-sm { font-size: 0.875rem; }
+    .text-xs { font-size: 0.75rem; }
+
+    /* Rawi explorer filter & search */
+    .rawi-filter-row {
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+      margin-bottom: 1.25rem;
+    }
+    .rawi-search-box {
+      width: 100%;
+      padding: 0.65rem 1rem 0.65rem 2.5rem;
+      border-radius: 10px;
+      border: 1px solid var(--apple-border);
+      background: var(--apple-white);
+      font-size: 0.95rem;
+      transition: box-shadow .2s;
+    }
+    .rawi-search-box:focus {
+      outline: none;
+      box-shadow: 0 0 0 2px var(--apple-accent, #b8860b);
+    }
+
     @media (max-width: 768px) {
       .bento-grid {
         grid-template-columns: 1fr;
