@@ -4242,6 +4242,9 @@ function selectMusthalahTerm(term, btn) {
 function initializeApp() {
   initTheme();
   loadDynamicHadithsFromStorage();
+  // Eager-load terjemah AI (non-blocking) biar fallback kepakai sejak render pertama
+  ensureAiTranslationsLoaded();
+  ensureRawiBiosLoaded().catch(() => {});
   ['q-home', 'q-search'].forEach(id => {
     const el = document.getElementById(id);
     if (el) {
