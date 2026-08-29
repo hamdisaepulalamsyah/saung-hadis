@@ -632,26 +632,56 @@ function findHadithByMukhrij(m) {
   return null;
 }
 
+let PARALLEL_INDEX = null;
+let PARALLEL_INDEX_LOADING = null;
+function ensureParallelIndexLoaded() {
+  if (typeof PARALLEL_INDEX !== 'undefined' && PARALLEL_INDEX) return Promise.resolve();
+  if (PARALLEL_INDEX_LOADING) return PARALLEL_INDEX_LOADING;
+  PARALLEL_INDEX_LOADING = new Promise((resolve, reject) => {
+    const script = document.createElement('script');
+    script.src = 'parallel_index.js';
+    script.onload = () => { console.log("Parallel index dimuat:", Object.keys(PARALLEL_INDEX || {}).length, "hadits"); resolve(); };
+    script.onerror = (e) => { console.warn("Gagal memuat parallel_index.js:", e); PARALLEL_INDEX = null; resolve(); };
+    document.head.appendChild(script);
+  });
+  return PARALLEL_INDEX_LOADING;
+}
+
 // Temukan riwayat paralel / syawahid & mutaba'at: hadits lain yang tertera
 // dalam mukhrij hadits ini (kitab+nomor sama) tapi id berbeda.
 function findParallelRiwayat(h) {
-  if (!h || !h.mukhrij || !h.mukhrij.length) return [];
+  if (!h) return [];
   const results = [];
   const seenIds = new Set([h.id]);
-  h.mukhrij.forEach(m => {
-    const bKey = classifyMukhrijBook(m.n_translit);
-    if (!bKey) return;
-    const targetNo = m.no.toString().trim();
-    const key = buildSourceKey(bKey, targetNo);
-    const id = SOURCE_LOOKUP[key];
-    if (id !== undefined && !seenIds.has(id)) {
-      const other = HADIS_ID_MAP[id];
-      if (other) {
-        seenIds.add(id);
-        results.push({ hadith: other, source: m });
+  // 1) Jalur lama: riwayat sesumber-kitab & nomor sama (dari SOURCE_LOOKUP)
+  if (h.mukhrij && h.mukhrij.length) {
+    h.mukhrij.forEach(m => {
+      const bKey = classifyMukhrijBook(m.n_translit);
+      if (!bKey) return;
+      const targetNo = m.no.toString().trim();
+      const key = buildSourceKey(bKey, targetNo);
+      const id = SOURCE_LOOKUP[key];
+      if (id !== undefined && !seenIds.has(id)) {
+        const other = HADIS_ID_MAP[id];
+        if (other) {
+          seenIds.add(id);
+          results.push({ hadith: other, source: m, sim: 1, mode: 'source-sama' });
+        }
       }
+    });
+  }
+  // 2) Jalur baru: index kemiripan matan Arab (Syāhid & Mutāba'ah lintas kitab)
+  if (typeof PARALLEL_INDEX !== 'undefined' && PARALLEL_INDEX[h.id]) {
+    const entries = PARALLEL_INDEX[h.id];
+    for (const [pid, sim] of entries) {
+      if (seenIds.has(pid)) continue;
+      const other = HADIS_ID_MAP[pid] || findHadith(pid);
+      if (!other) continue;
+      seenIds.add(pid);
+      const src = (other.mukhrij && other.mukhrij[0]) ? other.mukhrij[0] : null;
+      results.push({ hadith: other, source: src, sim: sim, mode: 'kemiripan-teks' });
     }
-  });
+  }
   return results;
 }
 
@@ -1342,22 +1372,30 @@ function buildCardDetailContent(h, q = "") {
   try {
     const parallel = findParallelRiwayat(h);
     if (parallel.length > 0) {
+      const simCount = parallel.filter(p => p.mode === 'kemiripan-teks').length;
+      const sourceCount = parallel.filter(p => p.mode === 'source-sama').length;
       parallelRiwayatHtml = `
         <div style="margin-top: 2.5rem; padding-top: 1.5rem; border-top: 1px solid var(--apple-border);">
           <div class="section-label" style="margin-bottom: 1rem;">
             <span>Riwayat Paralel (Syāhid & Mutāba'āt)</span>
-            <span style="font-size: 10px; color: var(--apple-grey); font-weight: 500; display: block; margin-top: 2px;">Hadis yang diriwayatkan juga dalam kitab lain</span>
+            <span style="font-size: 10px; color: var(--apple-grey); font-weight: 500; display: block; margin-top: 2px;">Hadis yang diriwayatkan juga dalam kitab lain (${parallel.length} riwayat${sourceCount ? ` · ${sourceCount} sesumber` : ''}${simCount ? ` · ${simCount} serupa matan` : ''})</span>
           </div>
           <div style="display:flex; flex-direction:column; gap:8px;">
             ${parallel.map(p => {
               const ph = p.hadith;
-              const otherBook = getIndoBookName(p.source.n_translit, p.source.n_ar);
+              const otherBook = p.source ? getIndoBookName(p.source.n_translit, p.source.n_ar) : 'Hadis';
+              const noLabel = p.source && p.source.no ? ` No. ${p.source.no}` : '';
               const snippet = (ph.terjemah || "").substring(0, 90) + ((ph.terjemah || "").length > 90 ? '...' : '');
+              const simPct = Math.round((p.sim || 1) * 100);
+              const modeTag = p.mode === 'source-sama'
+                ? '<span style="background:rgba(184,134,11,0.15); color:var(--accent-gold); padding:2px 8px; border-radius:20px; font-size:10px; font-weight:700; white-space:nowrap;">Sesumber</span>'
+                : `<span style="background:rgba(46,125,50,0.12); color:#2e7d32; padding:2px 8px; border-radius:20px; font-size:10px; font-weight:700; white-space:nowrap;">Kemiripan ${simPct}%</span>`;
+              const cls = p.sim >= 0.7 ? 'mutabaah' : (p.sim >= 0.5 ? 'syahid' : 'gharib');
               return `
-                <div class="mukhrij-item clickable-mukhrij" onclick="event.stopPropagation(); openHadithFromJelajah('${ph.id}', false)" style="padding: 10px 14px; border-radius: 8px; background: rgba(184, 134, 11, 0.06); border: 1px solid rgba(184, 134, 11, 0.2); font-size: 13px; line-height: 1.5; color: var(--text-muted); cursor: pointer; transition: all 0.2s ease;">
-                  <div style="display:flex; justify-content:space-between; gap:8px; align-items:center;">
-                    <strong style="color: var(--accent-gold);">${otherBook} No. ${p.source.no}</strong>
-                    <span style="font-size: 11px; font-weight: 600; color: var(--accent-gold); white-space:nowrap;">Lihat ➔</span>
+                <div class="mukhrij-item clickable-mukhrij parallel-item parallel-${cls}" onclick="event.stopPropagation(); openHadithFromJelajah('${ph.id}', false)" style="padding: 10px 14px; border-radius: 8px; background: rgba(184, 134, 11, 0.06); border: 1px solid rgba(184, 134, 11, 0.2); font-size: 13px; line-height: 1.5; color: var(--text-muted); cursor: pointer; transition: all 0.2s ease;">
+                  <div style="display:flex; justify-content:space-between; gap:8px; align-items:center; flex-wrap:wrap;">
+                    <strong style="color: var(--accent-gold);">${otherBook}${noLabel}</strong>
+                    <span style="display:flex; gap:6px; align-items:center;">${modeTag}<span style="font-size: 11px; font-weight: 600; color: var(--accent-gold); white-space:nowrap;">Lihat ➔</span></span>
                   </div>
                   <div class="arabic" style="margin-top:6px; font-size:12.5px; line-height:1.7; color: var(--text); opacity:0.85;">${(ph.arabic || "").split(" ").slice(0,8).join(" ")}...</div>
                   <div style="margin-top:4px; font-size:11.5px; color: var(--apple-grey);">${snippet}</div>
@@ -2395,6 +2433,16 @@ async function openHadithFromJelajah(id, skipPush = false) {
           det.innerHTML = content;
           det.setAttribute('data-loaded', 'true');
           resolveTransliterationPlaceholders();
+          // Lazy-load parallel index lalu re-render riwayat paralel (syāhid/mutāba'ah)
+          ensureParallelIndexLoaded().then(() => {
+            const curDet = card.querySelector('.card-detail');
+            if (curDet && curDet === det && document.body.contains(det)) {
+              const content2 = buildCardDetailContent(hadis, q);
+              det.innerHTML = content2;
+              det.setAttribute('data-loaded', 'true');
+              resolveTransliterationPlaceholders();
+            }
+          });
         } catch (err) {
           det.innerHTML = `
             <div class="api-notice" style="margin: 1.5rem auto; text-align: center; color: #dc3545;">

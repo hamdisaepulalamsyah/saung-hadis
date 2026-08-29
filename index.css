@@ -3298,6 +3298,13 @@ body.dark-theme .grade-dist-pill.sahih { background: rgba(81, 196, 114, 0.12); c
 body.dark-theme .grade-dist-pill.hasan { background: rgba(229, 184, 66, 0.14); color: #e5b842; }
 body.dark-theme .grade-dist-pill.dhaif { background: rgba(198, 40, 40, 0.15); color: #ef5350; }
 
+/* Riwayat Pararel — label Syāhid/Mutāba'ah */
+.parallel-item { transition: all 0.2s ease; }
+.parallel-item:hover { transform: translateY(-1px); box-shadow: 0 2px 8px rgba(0,0,0,0.05); }
+.parallel-mutabaah { border-left: 3px solid #2e7d32 !important; }
+.parallel-syahid { border-left: 3px solid #b8860b !important; }
+.parallel-gharib { border-left: 3px solid #90a4ae !important; }
+
 /* Focus ring konsisten utk aksesibilitas */
 button:focus-visible, a:focus-visible {
   outline: 2px solid rgba(184, 134, 11, 0.6);
