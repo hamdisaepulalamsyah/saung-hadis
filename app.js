@@ -1740,10 +1740,6 @@ function buildCardDetailContent(h, q = "") {
         </svg>
         Salin Laporan Hadis
       </button>
-      <button class="export-btn" onclick="openInDorar('${h.id}')" title="Buka di Dorar.net (Takhrij Online)" style="border-color: rgba(184,134,11,0.4); color: var(--accent-gold);">
-        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" style="margin-right:6px;"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" y1="14" x2="21" y2="3"/></svg>
-        Dorar
-      </button>
     </div>
 
     <div class="tab-panel active tab-panel-matan" style="position: relative;">
@@ -3122,16 +3118,7 @@ function shareWhatsApp(id) {
   window.open('https://wa.me/?text=' + encodeURIComponent(text), '_blank', 'noopener');
 }
 
-function openInDorar(id) {
-  const h = findHadith(id);
-  if (!h) return;
-  // Buka pencarian Dorar berdasarkan teks Arab hadits (ambil 6 kata pertama)
-  const arabic = (h.arabic || '').trim();
-  const q = arabic.split(/\s+/).slice(0, 6).join(' ');
-  if (!q) { showToast('Teks Arab hadis kosong.'); return; }
-  const url = 'https://dorar.net/hadith/search?q=' + encodeURIComponent(q) + '&st=w';
-  window.open(url, '_blank', 'noopener');
-}
+
 
 function shareHadith(id) {
   const h = findHadith(id);
