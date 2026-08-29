@@ -682,7 +682,7 @@ function findHadithByMukhrij(m) {
   return null;
 }
 
-let PARALLEL_INDEX = null;
+let PARALLEL_INDEX = (typeof window !== 'undefined' && window.PARALLEL_INDEX) ? window.PARALLEL_INDEX : null;
 let PARALLEL_INDEX_LOADING = null;
 function ensureParallelIndexLoaded() {
   if (typeof PARALLEL_INDEX !== 'undefined' && PARALLEL_INDEX) return Promise.resolve();
@@ -2383,9 +2383,9 @@ function standardizeBookName(name) {
 // ==========================================================================
 // RAWI EXPLORER (Jelajah Perawi)
 // ==========================================================================
-let RAWI_INDEX = null;
-let RAWI_BIOS = null;
-let AI_TRANSLATIONS_BY_ID = null;
+let RAWI_INDEX = (typeof RAWI_INDEX_COMPACT !== 'undefined') ? RAWI_INDEX_COMPACT : (typeof window !== 'undefined' && window.RAWI_INDEX_COMPACT ? window.RAWI_INDEX_COMPACT : null);
+let RAWI_BIOS = (typeof window !== 'undefined' && window.RAWI_BIOS) ? window.RAWI_BIOS : null;
+let AI_TRANSLATIONS_BY_ID = (typeof window !== 'undefined' && window.AI_TRANSLATIONS_BY_ID) ? window.AI_TRANSLATIONS_BY_ID : null;
 let rawiFilter = 'all';
 let rawiSearchQ = '';
 
