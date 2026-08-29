@@ -4033,6 +4033,10 @@ async function loadHadisDatabase() {
 }
 
 function setLoadProgress(percent, statusText) {
+  const overlay = document.getElementById('db-loading-overlay');
+  if (overlay && overlay.style.display === 'none') {
+    overlay.style.display = 'flex';
+  }
   const bar = document.getElementById('db-loading-bar');
   const statusEl = document.getElementById('db-loading-status');
   const percentEl = document.getElementById('db-loading-percent');

@@ -7,6 +7,10 @@
   <meta name="description" content="Pencarian, verifikasi, dan visualisasi silsilah sanad hadis dari sumber terpercaya.">
   
   <!-- Dynamic Database Script for CORS-free local loading -->
+  <script src="hadis_search_index_slim.js?v=2" defer></script>
+  <script src="parallel_index.js?v=2" defer></script>
+  <script src="rawi_bios.js?v=2" defer></script>
+  <script src="ai_translations_by_id.js?v=2" defer></script>
   
   
   
@@ -17,7 +21,7 @@
   <!-- Google Fonts: Optimized weights (Inter & Scheherazade New) -->
   <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Scheherazade+New:wght@400;500;600&display=swap" rel="stylesheet">
   
-  <link rel="stylesheet" href="index.css?v=30">
+  <link rel="stylesheet" href="index.css?v=31">
   
   <!-- PWA & Apple Web App support -->
   <link rel="manifest" href="manifest.json">
@@ -30,7 +34,7 @@
 <body>
 
 <!-- Database Loading Screen Overlay (Apple Glassmorphism style - Floating Corner Widget) -->
-<div id="db-loading-overlay" style="position: fixed; bottom: 80px; left: 24px; width: 320px; background: rgba(255, 255, 255, 0.85); backdrop-filter: blur(20px); -webkit-backdrop-filter: blur(20px); border: 1px solid rgba(0, 0, 0, 0.08); border-radius: 16px; box-shadow: 0 10px 40px rgba(0, 0, 0, 0.1); padding: 16px; z-index: 99999; display: flex; flex-direction: row; align-items: center; gap: 14px; transition: opacity 0.4s ease, transform 0.4s cubic-bezier(0.16, 1, 0.3, 1);">
+<div id="db-loading-overlay" style="position: fixed; bottom: 80px; left: 24px; width: 320px; background: rgba(255, 255, 255, 0.85); backdrop-filter: blur(20px); -webkit-backdrop-filter: blur(20px); border: 1px solid rgba(0, 0, 0, 0.08); border-radius: 16px; box-shadow: 0 10px 40px rgba(0, 0, 0, 0.1); padding: 16px; z-index: 99999; display: none; flex-direction: row; align-items: center; gap: 14px; transition: opacity 0.4s ease, transform 0.4s cubic-bezier(0.16, 1, 0.3, 1);">
   <div id="db-loading-icon-box" style="width: 40px; height: 40px; background: #1d1d1f; border-radius: 10px; display: flex; align-items: center; justify-content: center; color: #ffffff; flex-shrink: 0; position: relative;">
     <div class="db-spinner" style="position: absolute; width: 100%; height: 100%; border: 2.5px solid transparent; border-top-color: #ffffff; border-radius: 50%; animation: db-spin 1s linear infinite;"></div>
     <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" style="z-index: 1;">
@@ -596,10 +600,7 @@
   </div>
 </footer>
 
-<script src="parallel_index.js?v=2" defer></script>
-<script src="rawi_bios.js?v=2" defer></script>
-<script src="ai_translations_by_id.js?v=2" defer></script>
-<script src="app.js?v=32" defer></script>
+<script src="app.js?v=33" defer></script>
 
 <!-- Mobile Bottom Navigation -->
 <nav class="mobile-bottom-nav">
