@@ -681,9 +681,9 @@ function findParallelRiwayat(h) {
       seenIds.add(pid);
       const src = (other.mukhrij && other.mukhrij[0]) ? other.mukhrij[0] : null;
       // Klasifikasi ilmiah: Mutāba'ah bila rawi awal (sahabat) SAMA — penguat jalur;
-      // Syāhid bila rawi awal BEDA — penguat dari sahabat lain.
+      // Syāhid bila rawi awal BEDA — penguat dari sahabat lain. (Fuzzy: varian nama & honorifik dibuang)
       const otherRawi = normalizeRawiAwal(other.rawi_awal || (other.sanad && other.sanad[1] ? other.sanad[1].name_translit : ''));
-      const chainType = (utamaRawi && otherRawi && utamaRawi === otherRawi) ? 'mutabaah' : 'syahid';
+      const chainType = (utamaRawi && otherRawi && rawiSamePerson(utamaRawi, otherRawi)) ? 'mutabaah' : 'syahid';
       results.push({ hadith: other, source: src, sim: sim, mode: 'kemiripan-teks', chain: chainType });
     }
   }
@@ -692,7 +692,26 @@ function findParallelRiwayat(h) {
 
 function normalizeRawiAwal(s) {
   if (!s) return '';
-  return s.toLowerCase()
+  let t = s;
+  // Buang doa penghormatan (Arab + translit) yang beda-beda antar riwayat
+  const HONORIFICS = [
+    'رضي الله عنه', 'رضي الله عنها', 'رضي الله عنهم', 'رضي الله عنهما', 'رضي الله عنهن',
+    'رضى الله عنه', 'رضى الله عنها', 'رضى الله عنهم', 'رضى الله عنهما',
+    'عليه السلام', 'عليه الصلاة والسلام', 'صلى الله عليه وسلم', 'صلى الله عليه و سلم',
+    'صلعم', 'عليه افضل الصلاة و السلام', 'عليه الصلاة و السلام',
+    'radhiallahu anhu', 'radhiallahu anha', 'radhiallahu anhuma', 'radhiallahu anhum',
+    'radiallahu anhu', 'radiallahu anha', 'radiallahu anhuma', 'radiallahu anhum',
+    'ra', 'r.a', 'r.a.', 'rah', 'rh', 'raa', 'radhiyallahu anhu', 'radhiyallahu anha',
+    'semoga allah meridhainya', 'semoga allah merahmatinya', 'semoga allah memberkahinya',
+    'radhiyallahu anhuma', 'radhiyallahu anhum',
+  ];
+  for (const hf of HONORIFICS) {
+    t = t.split(hf).join(' ');
+  }
+  // Buang fragmen berbahasa Arab tersisa (kalau ada kata-kata honorifik yang belum ke-catch)
+  t = t.replace(/\b(رضي|الله|عنه|عنها|عنهم|عليه|السلام|صلى|وسلم)\b/g, ' ');
+  // Normalisasi huruf + spasi
+  return t.toLowerCase()
     .replace(/[\u064B-\u0652\u0640]/g, '')
     .replace(/[إأآٱ]/g, 'ا')
     .replace(/[ىي]/g, 'ي')
@@ -700,6 +719,65 @@ function normalizeRawiAwal(s) {
     .replace(/[^a-z\u0600-\u06FF ]/g, '')
     .replace(/\s+/g, ' ')
     .trim();
+}
+
+function jaroWinkler(s1, s2) {
+  if (s1 === s2) return 1;
+  if (!s1 || !s2) return 0;
+  const A = s1, B = s2;
+  const mWindow = Math.max(A.length, B.length) / 2 - 1;
+  // match chars
+  let matchesA = new Array(A.length).fill(false);
+  let matchesB = new Array(B.length).fill(false);
+  let matches = 0;
+  for (let i = 0; i < A.length; i++) {
+    const lo = Math.max(0, i - mWindow), hi = Math.min(i + mWindow + 1, B.length);
+    for (let j = lo; j < hi; j++) {
+      if (!matchesB[j] && A[i] === B[j]) {
+        matchesA[i] = true; matchesB[j] = true; matches++; break;
+      }
+    }
+  }
+  if (matches === 0) return 0;
+  // transpositions
+  let trans = 0, k = 0;
+  for (let i = 0; i < A.length; i++) {
+    if (matchesA[i]) {
+      while (!matchesB[k]) k++;
+      if (A[i] !== B[k]) trans++;
+      k++;
+    }
+  }
+  trans /= 2;
+  const jaro = (matches / A.length + matches / B.length + (matches - trans) / matches) / 3;
+  // prefix scale
+  let prefix = 0;
+  const maxPrefix = Math.min(4, A.length, B.length);
+  for (let i = 0; i < maxPrefix; i++) {
+    if (A[i] === B[i]) prefix++; else break;
+  }
+  return jaro + prefix * 0.1 * (1 - jaro);
+}
+
+// Apakah dua nama perawi (setelah normalize) merujuk orang yang sama?
+function rawiSamePerson(a, b) {
+  if (!a || !b) return false;
+  if (a === b) return true;
+  // 1) Jaro-Winkler tinggi = sangat mirip
+  if (jaroWinkler(a, b) >= 0.88) return true;
+  // 2) Nama pendek (<=5 huruf) yang termuat penuh = referensi yang sama
+  if (a.length <= 5 && b.includes(a)) return true;
+  if (b.length <= 5 && a.includes(b)) return true;
+  // 3) Token inti sama: buang kata sambung umum
+  const STOP = new Set(['bin', 'ibn', 'ibni', 'binti', 'bint', 'abu', 'abi', 'abī', 'umm', 'abd', 'ibnu']);
+  const toks = s => new Set(s.split(/\s+/).filter(w => !STOP.has(w) && w.length >= 3));
+  const ta = toks(a), tb = toks(b);
+  if (!ta.size || !tb.size) return false;
+  let hit = 0;
+  for (const t of ta) if (tb.has(t)) hit++;
+  const minLen = Math.min(ta.size, tb.size);
+  if (minLen > 0 && hit / minLen >= 0.5) return true;
+  return false;
 }
 
 // ==========================================================================
