@@ -632,6 +632,12 @@ async function ensureHadithDetails(h) {
     h.hukum_detail = fullHadith.hukum_detail;
     h.arabic = fullHadith.arabic;
     h.terjemah = fullHadith.terjemah;
+    // Fallback terjemah AI (placeholder → terjemah lengkap) di SUMBER, biar semua
+    // pemakaian h.terjemah (snippet, share, paralel) ikut kebeneran
+    if (AI_TRANSLATIONS_BY_ID && (!h.terjemah || h.terjemah.toLowerCase().includes('belum tersedia'))) {
+      const aiT = AI_TRANSLATIONS_BY_ID[h.id];
+      if (aiT) h.terjemah = aiT.t + (aiT.c ? `\n\n${aiT.c}` : '');
+    }
   }
   return h;
 }
@@ -2392,10 +2398,27 @@ function renderRawiExplorer() {
     return;
   }
 
+  // Kanonikasi role tampilan (role aneh dari data mentah → kategori ilmiah)
+  const canonRole = (r) => {
+    const m = {
+      "Muballigh Al-Wahyu": "Nabi", "Ummul Mukminin": "Sahabat",
+      "Sahabi (paman Harb)": "Sahabat", "sumber dari Nabi": "Sahabat",
+      "Tab'i": "Tabi'in", "Tsiqah": "Rawi", "Muḥaddith": "Rawi",
+      "Muhaddits": "Rawi", "Mubham": "Rawi", "Maula Mughirah": "Rawi",
+      "Mawla Ibnu Abbas": "Rawi", "Mukatib Ummu Salamah": "Rawi",
+      "Murid (Rawī)": "Rawi", "Syuyukh Imam Bukhari": "Rawi",
+      "Syuyukh al-Bukhari": "Rawi", "Syuyukh Muslim": "Rawi",
+      "Syuyukh al-Bukhari wa Muslim": "Rawi", "Syuyukh al-Tirmidzi & Abu Dawud": "Rawi",
+      "Mukhrij's Shaykh": "Rawi", "Sheikh al-Imam Muslim": "Rawi",
+      "Tab'ut Tabi'in": "Tabi'ut Tabi'in",
+    };
+    return m[r] || r || 'Rawi';
+  };
+
   const entries = Object.entries(RAWI_INDEX);
   let list = entries;
   if (rawiFilter !== 'all') {
-    list = list.filter(([, v]) => v[1] === rawiFilter);
+    list = list.filter(([, v]) => canonRole(v[1]) === rawiFilter);
   }
   if (rawiSearchQ) {
     list = list.filter(([k, v]) => {
@@ -2407,6 +2430,10 @@ function renderRawiExplorer() {
   list.sort((a, b) => (b[1][2] || 0) - (a[1][2] || 0));
   const top = list.slice(0, 60);
 
+  // Update label chip "Semua (N)" dinamis
+  const allChip = document.querySelector('.rawi-filter-chip[data-filter="all"]');
+  if (allChip) allChip.textContent = `Semua (${entries.length.toLocaleString()})`;
+
   let html = `<div style="margin-bottom:0.75rem; font-size:12px; color:var(--apple-grey);">Menampilkan ${list.length.toLocaleString()} dari ${entries.length.toLocaleString()} perawi${rawiFilter !== 'all' ? ' (filter: ' + rawiFilter + ')' : ''}</div>`;
   if (!top.length) {
     html += '<div style="text-align:center; padding:2.5rem 1rem; color:var(--apple-grey);">Tidak ada perawi cocok.</div>';
@@ -2414,7 +2441,7 @@ function renderRawiExplorer() {
     html += '<div style="display:grid; grid-template-columns:repeat(auto-fill,minmax(240px,1fr)); gap:10px;">';
     for (const [k, v] of top) {
       const name = v[0] || k;
-      const role = v[1] || '';
+      const role = canonRole(v[1] || '');
       const cnt = v[2] || 0;
       const books = v[3] || [];
       const grades = v[4] || [0,0,0,0];
@@ -2450,7 +2477,22 @@ function openRawiProfile(keyEnc) {
   if (!RAWI_INDEX || !RAWI_INDEX[key]) return;
   const v = RAWI_INDEX[key];
   const name = v[0] || key;
-  const role = v[1] || 'Perawi';
+  const canonRole = (r) => {
+    const m = {
+      "Muballigh Al-Wahyu": "Nabi", "Ummul Mukminin": "Sahabat",
+      "Sahabi (paman Harb)": "Sahabat", "sumber dari Nabi": "Sahabat",
+      "Tab'i": "Tabi'in", "Tsiqah": "Rawi", "Muḥaddith": "Rawi",
+      "Muhaddits": "Rawi", "Mubham": "Rawi", "Maula Mughirah": "Rawi",
+      "Mawla Ibnu Abbas": "Rawi", "Mukatib Ummu Salamah": "Rawi",
+      "Murid (Rawī)": "Rawi", "Syuyukh Imam Bukhari": "Rawi",
+      "Syuyukh al-Bukhari": "Rawi", "Syuyukh Muslim": "Rawi",
+      "Syuyukh al-Bukhari wa Muslim": "Rawi", "Syuyukh al-Tirmidzi & Abu Dawud": "Rawi",
+      "Mukhrij's Shaykh": "Rawi", "Sheikh al-Imam Muslim": "Rawi",
+      "Tab'ut Tabi'in": "Tabi'ut Tabi'in",
+    };
+    return m[r] || r || 'Perawi';
+  };
+  const role = canonRole(v[1]);
   const cnt = v[2] || 0;
   const books = v[3] || [];
   const grades = v[4] || [0,0,0,0];
@@ -2591,7 +2633,12 @@ function loadRawiProfileHadiths(ids, rawiName) {
     const url = `chunks/chunk_${ci}.json`;
     return fetch(url).then(r => r.json()).then(arr => {
       const found = arr.find(x => x.id === id);
-      return found ? { id: found.id, no: found.no, book: (found.mukhrij && found.mukhrij[0]) ? found.mukhrij[0].n_translit : '', arabic: (found.arabic || '').slice(0, 90), status: found.status || '' } : null;
+      if (!found) return null;
+      // field 'no' TIDAK ada di chunk — ambil dari mukhrij[0].no (fallback: id)
+      const firstMk = (found.mukhrij && found.mukhrij[0]) ? found.mukhrij[0] : null;
+      const noLabel = firstMk && firstMk.no ? firstMk.no : id;
+      const bookLabel = firstMk ? (firstMk.n_translit || '') : '';
+      return { id: found.id, no: noLabel, book: bookLabel, arabic: (found.arabic || '').slice(0, 90), status: found.status || '' };
     }).catch(() => null);
   });
   Promise.all(chunkPromises).then(items => {
