@@ -1,11 +1,11 @@
-const CACHE_NAME = 'saung-hadis-cache-v21';
+const CACHE_NAME = 'saung-hadis-cache-v22';
 
 // Core app shell — cached at install so the PWA opens instantly, even offline.
 const APP_ASSETS = [
   './',
   './index.html',
-  './index.css?v=18',
-  './app.js?v=19',
+  './index.css?v=19',
+  './app.js?v=20',
   './manifest.json',
   './hadith_library_bg.webp',
   './icon_512.png'

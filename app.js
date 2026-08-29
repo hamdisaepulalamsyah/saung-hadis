@@ -673,16 +673,69 @@ function findParallelRiwayat(h) {
   // 2) Jalur baru: index kemiripan matan Arab (Syāhid & Mutāba'ah lintas kitab)
   if (typeof PARALLEL_INDEX !== 'undefined' && PARALLEL_INDEX[h.id]) {
     const entries = PARALLEL_INDEX[h.id];
+    const utamaRawi = normalizeRawiAwal(h.rawi_awal || (h.sanad && h.sanad[1] ? h.sanad[1].name_translit : ''));
     for (const [pid, sim] of entries) {
       if (seenIds.has(pid)) continue;
       const other = HADIS_ID_MAP[pid] || findHadith(pid);
       if (!other) continue;
       seenIds.add(pid);
       const src = (other.mukhrij && other.mukhrij[0]) ? other.mukhrij[0] : null;
-      results.push({ hadith: other, source: src, sim: sim, mode: 'kemiripan-teks' });
+      // Klasifikasi ilmiah: Mutāba'ah bila rawi awal (sahabat) SAMA — penguat jalur;
+      // Syāhid bila rawi awal BEDA — penguat dari sahabat lain.
+      const otherRawi = normalizeRawiAwal(other.rawi_awal || (other.sanad && other.sanad[1] ? other.sanad[1].name_translit : ''));
+      const chainType = (utamaRawi && otherRawi && utamaRawi === otherRawi) ? 'mutabaah' : 'syahid';
+      results.push({ hadith: other, source: src, sim: sim, mode: 'kemiripan-teks', chain: chainType });
     }
   }
   return results;
+}
+
+function normalizeRawiAwal(s) {
+  if (!s) return '';
+  return s.toLowerCase()
+    .replace(/[\u064B-\u0652\u0640]/g, '')
+    .replace(/[إأآٱ]/g, 'ا')
+    .replace(/[ىي]/g, 'ي')
+    .replace(/ة/g, 'ه')
+    .replace(/[^a-z\u0600-\u06FF ]/g, '')
+    .replace(/\s+/g, ' ')
+    .trim();
+}
+
+// ==========================================================================
+// PERBANDINGAN MATAN SIDE-BY-SIDE (ala Dorar) — dua riwayat paralel
+// ==========================================================================
+function openParallelCompare(idA, idB) {
+  Promise.all([findHadith(idA), findHadith(idB)]).then(([a, b]) => {
+    if (!a || !b) return;
+    const overlay = document.getElementById('rawi-profile-overlay');
+    const bookA = (a.mukhrij && a.mukhrij[0]) ? `${getIndoBookName(a.mukhrij[0].n_translit, a.mukhrij[0].n_ar)}${a.mukhrij[0].no ? ' No. ' + a.mukhrij[0].no : ''}` : 'Riwayat A';
+    const bookB = (b.mukhrij && b.mukhrij[0]) ? `${getIndoBookName(b.mukhrij[0].n_translit, b.mukhrij[0].n_ar)}${b.mukhrij[0].no ? ' No. ' + b.mukhrij[0].no : ''}` : 'Riwayat B';
+    const statusA = a.status ? `<span class="badge ${getBadgeClass(a.status)}" style="font-size:10px;">${escapeHtml(a.status)}</span>` : '';
+    const statusB = b.status ? `<span class="badge ${getBadgeClass(b.status)}" style="font-size:10px;">${escapeHtml(b.status)}</span>` : '';
+    overlay.innerHTML = `
+      <div class="modal-backdrop" onclick="closeRawiProfile()" style="position:fixed; inset:0; background:rgba(0,0,0,.5); z-index:9998; backdrop-filter:blur(3px);"></div>
+      <div style="position:fixed; top:50%; left:50%; transform:translate(-50%,-50%); z-index:9999; width:min(860px,94vw); max-height:86vh; overflow-y:auto; background:var(--card-bg); border-radius:16px; padding:20px; box-shadow:0 12px 40px rgba(0,0,0,.35); border:1px solid var(--apple-border);">
+        <div style="display:flex; align-items:center; justify-content:space-between; margin-bottom:14px;">
+          <div style="font-size:16px; font-weight:700; color:var(--text-primary);">⇄ Perbandingan Matan (Takhrij Paralel)</div>
+          <button onclick="closeRawiProfile()" style="background:none; border:none; font-size:18px; cursor:pointer; color:var(--apple-grey);">✕</button>
+        </div>
+        <div style="display:grid; grid-template-columns:1fr 1fr; gap:12px;">
+          <div style="border:1px solid rgba(184,134,11,.3); border-radius:12px; padding:14px;">
+            <div style="font-size:12px; font-weight:700; color:#b8860b; margin-bottom:6px;">${escapeHtml(bookA)} ${statusA}</div>
+            <div class="arabic" style="font-size:15px; line-height:2; direction:rtl; text-align:right; color:var(--text-primary);">${a.arabic || ''}</div>
+            <div style="margin-top:10px; padding-top:8px; border-top:1px dashed var(--apple-border); font-size:12px; color:var(--apple-grey); line-height:1.6;">${escapeHtml(a.terjemah || '')}</div>
+          </div>
+          <div style="border:1px solid rgba(25,118,210,.3); border-radius:12px; padding:14px;">
+            <div style="font-size:12px; font-weight:700; color:#1976d2; margin-bottom:6px;">${escapeHtml(bookB)} ${statusB}</div>
+            <div class="arabic" style="font-size:15px; line-height:2; direction:rtl; text-align:right; color:var(--text-primary);">${b.arabic || ''}</div>
+            <div style="margin-top:10px; padding-top:8px; border-top:1px dashed var(--apple-border); font-size:12px; color:var(--apple-grey); line-height:1.6;">${escapeHtml(b.terjemah || '')}</div>
+          </div>
+        </div>
+        <div style="margin-top:14px; font-size:11px; color:var(--apple-grey); text-align:center;">Perbedaan redaksi (lahf) bisa disorot — gunakan untuk analisis ikhtilāf al-riwāyah.</div>
+      </div>`;
+    overlay.style.display = 'block';
+  });
 }
 
 let TRANSLIT_CACHE = {};
@@ -1390,15 +1443,20 @@ function buildCardDetailContent(h, q = "") {
               const noLabel = p.source && p.source.no ? ` No. ${p.source.no}` : '';
               const snippet = (ph.terjemah || "").substring(0, 90) + ((ph.terjemah || "").length > 90 ? '...' : '');
               const simPct = Math.round((p.sim || 1) * 100);
-              const modeTag = p.mode === 'source-sama'
-                ? '<span style="background:rgba(184,134,11,0.15); color:var(--accent-gold); padding:2px 8px; border-radius:20px; font-size:10px; font-weight:700; white-space:nowrap;">Sesumber</span>'
-                : `<span style="background:rgba(46,125,50,0.12); color:#2e7d32; padding:2px 8px; border-radius:20px; font-size:10px; font-weight:700; white-space:nowrap;">Kemiripan ${simPct}%</span>`;
+              // Label ilmiah: Mutāba'ah (rawi awal sama) / Syāhid (rawi awal beda)
+              const chainLabel = p.mode === 'source-sama' ? 'Sesumber'
+                : (p.chain === 'mutabaah' ? 'Mutāba\'ah' : 'Syāhid');
+              const chainColor = p.mode === 'source-sama' ? 'rgba(184,134,11,0.15)'
+                : (p.chain === 'mutabaah' ? 'rgba(46,125,50,0.12)' : 'rgba(25,118,210,0.12)');
+              const chainText = p.mode === 'source-sama' ? 'var(--accent-gold)'
+                : (p.chain === 'mutabaah' ? '#2e7d32' : '#1976d2');
+              const modeTag = `<span style="background:${chainColor}; color:${chainText}; padding:2px 8px; border-radius:20px; font-size:10px; font-weight:700; white-space:nowrap;">${chainLabel} · ${simPct}%</span>`;
               const cls = p.sim >= 0.7 ? 'mutabaah' : (p.sim >= 0.5 ? 'syahid' : 'gharib');
               return `
                 <div class="mukhrij-item clickable-mukhrij parallel-item parallel-${cls}" onclick="event.stopPropagation(); openHadithFromJelajah('${ph.id}', false)" style="padding: 10px 14px; border-radius: 8px; background: rgba(184, 134, 11, 0.06); border: 1px solid rgba(184, 134, 11, 0.2); font-size: 13px; line-height: 1.5; color: var(--text-muted); cursor: pointer; transition: all 0.2s ease;">
                   <div style="display:flex; justify-content:space-between; gap:8px; align-items:center; flex-wrap:wrap;">
                     <strong style="color: var(--accent-gold);">${otherBook}${noLabel}</strong>
-                    <span style="display:flex; gap:6px; align-items:center;">${modeTag}<span style="font-size: 11px; font-weight: 600; color: var(--accent-gold); white-space:nowrap;">Lihat ➔</span></span>
+                    <span style="display:flex; gap:6px; align-items:center;">${modeTag}<button onclick="event.stopPropagation(); openParallelCompare('${h.id}', '${ph.id}')" style="background:transparent; border:1px solid rgba(184,134,11,.4); color:var(--accent-gold); border-radius:6px; padding:2px 8px; font-size:11px; font-weight:600; cursor:pointer;">⇄ Banding</button><span style="font-size: 11px; font-weight: 600; color: var(--accent-gold); white-space:nowrap;">Lihat ➔</span></span>
                   </div>
                   <div class="arabic" style="margin-top:6px; font-size:12.5px; line-height:1.7; color: var(--text); opacity:0.85;">${(ph.arabic || "").split(" ").slice(0,8).join(" ")}...</div>
                   <div style="margin-top:4px; font-size:11.5px; color: var(--apple-grey);">${snippet}</div>
@@ -2120,8 +2178,24 @@ function standardizeBookName(name) {
 // RAWI EXPLORER (Jelajah Perawi)
 // ==========================================================================
 let RAWI_INDEX = null;
+let RAWI_BIOS = null;
 let rawiFilter = 'all';
 let rawiSearchQ = '';
+
+function ensureRawiBiosLoaded() {
+  if (RAWI_BIOS) return Promise.resolve();
+  return new Promise((resolve, reject) => {
+    const s = document.createElement('script');
+    s.src = 'rawi_bios.js?v=1';
+    s.onload = () => {
+      RAWI_BIOS = (typeof RAWI_BIOS !== 'undefined') ? RAWI_BIOS : (typeof window.RAWI_BIOS !== 'undefined' ? window.RAWI_BIOS : null);
+      if (!RAWI_BIOS) { try { const x = eval('RAWI_BIOS_DATA'); RAWI_BIOS = x; } catch(e) {} }
+      resolve();
+    };
+    s.onerror = () => { RAWI_BIOS = {}; resolve(); }; // non-fatal
+    document.head.appendChild(s);
+  });
+}
 
 function ensureRawiIndexLoaded() {
   if (RAWI_INDEX) return Promise.resolve();
@@ -2224,6 +2298,7 @@ function openRawiProfile(keyEnc) {
         </div>
         <button onclick="closeRawiProfile()" style="background:none; border:none; font-size:18px; cursor:pointer; color:var(--apple-grey); padding:4px;">✕</button>
       </div>
+      <div id="rawi-bio-section" style="margin-bottom:1rem;"></div>
       <div style="display:flex; gap:6px; flex-wrap:wrap; margin-bottom:1.25rem;">
         ${books.map(b => `<span style="font-size:11px; padding:3px 10px; border-radius:20px; background:rgba(184,134,11,.1); color:#b8860b; font-weight:600;">${escapeHtml(b)}</span>`).join('')}
       </div>
@@ -2241,6 +2316,95 @@ function openRawiProfile(keyEnc) {
   overlay.innerHTML = `<div class="modal-backdrop" onclick="closeRawiProfile()" style="position:fixed; inset:0; background:rgba(0,0,0,.45); z-index:9998; backdrop-filter:blur(2px);"></div><div class="rawi-profile-modal" style="position:fixed; top:50%; left:50%; transform:translate(-50%,-50%); z-index:9999; width:min(640px,92vw); max-height:82vh; overflow-y:auto; background:var(--card-bg); border-radius:16px; padding:20px; box-shadow:0 12px 40px rgba(0,0,0,.3); border:1px solid var(--apple-border);">${html}</div>`;
   overlay.style.display = 'block';
   loadRawiProfileHadiths(ids, name);
+  renderRawiBio(name);
+}
+
+function findBio(nama) {
+  if (!nama) return null;
+  const bios = RAWI_BIOS || {};
+  // 0) alias manual — nama pendek/umum → kunci bios lengkap
+  const ALIAS = {
+    'aisyah': "'Ā'ishah bint Abī Bakr",
+    'aishah': "'Ā'ishah bint Abī Bakr",
+    'aisha': "'Ā'ishah bint Abī Bakr",
+    'bukhari': "Muḥammad ibn Ismā'īl al-Bukhārī",
+    'al-bukhari': "Muḥammad ibn Ismā'īl al-Bukhārī",
+    'imam bukhari': "Muḥammad ibn Ismā'īl al-Bukhārī",
+    'muslim': "Muslim ibn al-Ḥajjāj",
+    'imam muslim': "Muslim ibn al-Ḥajjāj",
+    'abudawud': "Abū Dāwud al-Sijistānī",
+    'abu dawud': "Abū Dāwud al-Sijistānī",
+    'tirmidzi': "Muḥammad ibn ʿĪsā al-Tirmidhī",
+    'tirmidhi': "Muḥammad ibn ʿĪsā al-Tirmidhī",
+    'nasai': "Aḥmad ibn Shuʿayb al-Nasāʾī",
+    'ibnu majah': "Ibn Mājah",
+    'ibn majah': "Ibn Mājah",
+    'ibnu main': "Yaḥyá ibn Ma'īn",
+    'yahya bin main': "Yaḥyá ibn Ma'īn",
+    'imam malik': "Mālik ibn Anas",
+    'malik bin anas': "Mālik ibn Anas",
+  };
+  const normKey = s => s.toLowerCase().replace(/['’ʿʾ`‘]/g, '').normalize('NFD').replace(/[\u0300-\u036f]/g, '').trim();
+  const nAlias = normKey(nama);
+  for (const a of Object.keys(ALIAS)) {
+    if (normKey(a) === nAlias || nAlias.includes(normKey(a))) {
+      const full = bios[ALIAS[a]];
+      if (full) return full;
+    }
+  }
+  // 1) exact match
+  if (bios[nama]) return bios[nama];
+  // 2) normalize (lowercase, strip diacritics/ʿ/ʾ)
+  const norm = s => s.toLowerCase().replace(/['’ʿʾ`‘]/g, '').normalize('NFD').replace(/[\u0300-\u036f]/g, '').trim();
+  const nNorm = norm(nama);
+  for (const key of Object.keys(bios)) {
+    if (norm(key) === nNorm) return bios[key];
+  }
+  // 3) contains: nama kita mengandung setengah dari nama bios (misal 'Bukhari' vs nama lengkap)
+  const words = nNorm.split(/\s+/).filter(w => w.length >= 4);
+  let best = null, bestScore = 0;
+  for (const key of Object.keys(bios)) {
+    const kNorm = norm(key);
+    const kWords = kNorm.split(/\s+/);
+    const hit = words.filter(w => kWords.includes(w)).length;
+    if (hit > bestScore) { bestScore = hit; best = bios[key]; }
+  }
+  if (bestScore >= 1) return best;
+  return null;
+}
+
+function renderRawiBio(nama) {
+  const sec = document.getElementById('rawi-bio-section');
+  if (!sec) return;
+  ensureRawiBiosLoaded().then(() => {
+    const b = findBio(nama);
+    if (!b) {
+      sec.innerHTML = '<div style="font-size:11px; color:var(--apple-grey); font-style:italic;">(Belum ada biografi otomatis untuk perawi ini)</div>';
+      return;
+    }
+    if (b.raw) {
+      sec.innerHTML = `<div style="font-size:12.5px; color:var(--text-primary); line-height:1.6; background:rgba(184,134,11,.05); border:1px solid rgba(184,134,11,.15); border-radius:10px; padding:10px 12px;">${escapeHtml(String(b.raw))}</div>`;
+      return;
+    }
+    if (b.error) {
+      sec.innerHTML = '<div style="font-size:11px; color:var(--apple-grey); font-style:italic;">(Biografi gagal dimuat)</div>';
+      return;
+    }
+    let bioHtml = `<div style="background:rgba(184,134,11,.05); border:1px solid rgba(184,134,11,.15); border-radius:10px; padding:12px 14px;">
+      <div style="font-size:11px; font-weight:700; text-transform:uppercase; letter-spacing:.5px; color:#b8860b; margin-bottom:8px;">📖 Biografi Ringkas (tarjim rijal)</div>`;
+    if (b.sebutan) bioHtml += `<div style="font-size:12.5px; color:var(--text-primary); line-height:1.6; margin-bottom:8px;">${escapeHtml(String(b.sebutan))}</div>`;
+    const rows = [
+      ['Wafat', b.wafat],
+      ['Generasi', b.generasi],
+      ['Guru', b.guru],
+      ['Murid', b.murid],
+      ['Penilaian', b.penilaian],
+      ['Peran', b.peran],
+    ];
+    bioHtml += rows.filter(r => r[1]).map(([lbl, val]) => `<div style="display:flex; gap:8px; margin-top:5px; font-size:12px;"><span style="color:#b8860b; font-weight:700; min-width:64px;">${lbl}:</span><span style="color:var(--text-secondary); line-height:1.5;">${escapeHtml(String(val))}</span></div>`).join('');
+    bioHtml += `<div style="font-size:10px; color:var(--apple-grey); margin-top:8px; font-style:italic;">Ringkasan AI — untuk penelitian gunakan kitab rijal resmi (Tahdzib al-Kamal dll).</div></div>`;
+    sec.innerHTML = bioHtml;
+  });
 }
 
 function closeRawiProfile() {
@@ -2356,6 +2520,7 @@ function renderJelajah() {
         <div style="font-size:13.5px; font-weight:700; color:var(--apple-dark); margin-bottom:4px;">${dBookInfo.imam}</div>
         <div style="font-size:12px; color:var(--accent-gold); font-weight:600; margin-bottom:6px;">Wafat ${dBookInfo.wafat}</div>
         <div style="font-size:12.5px; color:var(--apple-grey); line-height:1.55;">${dBookInfo.desc}</div>
+        <div id="book-imam-bio"></div>
       </div>` : ''}
       <div class="book-detail-header">
         <div class="book-detail-meta">
@@ -2374,7 +2539,33 @@ function renderJelajah() {
     
     // Initial filter execution to populate the grid
     filterBookHadiths(bookSearchQuery, true);
+    // Muat biografi imam penyusun (tarjim) — ala shamela
+    renderBookImamBio(dBookInfo, selectedBookName);
   }
+}
+
+function renderBookImamBio(dBookInfo, bookName) {
+  if (!dBookInfo) return;
+  // Nama imam dari BOOK_INFO (mis. "al-Imām Muḥammad ibn Ismā'īl al-Bukhārī") → ambil kata kunci
+  const imamName = dBookInfo.imam || '';
+  const namesToTry = [imamName, bookName];
+  ensureRawiBiosLoaded().then(() => {
+    const sec = document.getElementById('book-imam-bio');
+    if (!sec) return;
+    let b = null;
+    for (const n of namesToTry) {
+      b = findBio(n);
+      if (b) break;
+    }
+    if (!b) { sec.innerHTML = ''; return; }
+    let html = `<div style="margin-top:12px; padding-top:10px; border-top:1px dashed rgba(184,134,11,0.25);">
+      <div style="font-size:11px; font-weight:700; text-transform:uppercase; letter-spacing:.5px; color:#b8860b; margin-bottom:6px;">📖 Biografi Imam (tarjim)</div>`;
+    if (b.sebutan) html += `<div style="font-size:12.5px; color:var(--text-primary); line-height:1.6; margin-bottom:6px;">${escapeHtml(String(b.sebutan))}</div>`;
+    const rows = [['Wafat', b.wafat], ['Guru', b.guru], ['Murid', b.murid], ['Penilaian', b.penilaian], ['Peran', b.peran]];
+    html += rows.filter(r => r[1]).map(([lbl, val]) => `<div style="display:flex; gap:8px; margin-top:4px; font-size:12px;"><span style="color:#b8860b; font-weight:700; min-width:64px;">${lbl}:</span><span style="color:var(--text-secondary); line-height:1.5;">${escapeHtml(String(val))}</span></div>`).join('');
+    html += `<div style="font-size:10px; color:var(--apple-grey); margin-top:6px; font-style:italic;">Ringkasan AI — verifikasi dgn kitab rijal resmi.</div></div>`;
+    sec.innerHTML = html;
+  });
 }
 
 function escapeJsString(str) {
