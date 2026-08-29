@@ -626,11 +626,16 @@ async function ensureHadithDetails(h) {
   }
   const fullHadith = chunkData.find(item => item.id === h.id);
   if (fullHadith) {
-    h.sanad = fullHadith.sanad;
-    h.ulama = fullHadith.ulama;
-    h.mukhrij = fullHadith.mukhrij;
-    h.hukum_detail = fullHadith.hukum_detail;
-    h.arabic = fullHadith.arabic;
+    h.sanad = fullHadith.sanad || [];
+    h.ulama = fullHadith.ulama || [];
+    h.mukhrij = fullHadith.mukhrij || [];
+    h.hukum_detail = fullHadith.hukum_detail || '';
+    h.arabic = fullHadith.arabic || h.arabic || '';
+    h.terjemah = fullHadith.terjemah || h.terjemah || '';
+    h.fawaid = fullHadith.fawaid || '';
+    h.rawi_awal = fullHadith.rawi_awal || h.rawi_awal || '';
+    h.sources = fullHadith.sources || h.sources || [];
+    h.status = fullHadith.status || h.status || '';
     h.terjemah = fullHadith.terjemah;
     // Fallback terjemah AI (placeholder → terjemah lengkap) di SUMBER, biar semua
     // pemakaian h.terjemah (snippet, share, paralel) ikut kebeneran
@@ -1474,8 +1479,8 @@ function buildCard(h, q = "") {
   const shortTransText = h.terjemah.substring(0, 130) + (h.terjemah.length > 130 ? '...' : '');
   const highlightedShortTerjemah = q ? highlightIndonesian(shortTransText, q) : escapeHtml(shortTransText);
 
-  const hasDetails = !!(h.sanad && h.ulama && h.mukhrij);
-  const detailHtml = hasDetails ? buildCardDetailContent(h, q) : `
+  const hasDetails = !!(h.sanad && h.ulama && h.mukhrij && h.hukum_detail);
+  const detailHtml = hasDetails ? (() => { try { return buildCardDetailContent(h, q); } catch(e) { console.error('[buildCard] render error:', e); return `<div class="api-notice" style="color:#dc3545;text-align:center;padding:2rem;">Gagal render detail: ${e.message}</div>`; } })() : `
     <div class="api-notice" style="margin: 1.5rem auto; text-align: center; color: var(--apple-grey);">
       <div class="db-loading-spinner" style="margin: 0 auto 12px; border: 3px solid rgba(184,134,11,0.1); border-top: 3px solid var(--accent-gold); width: 24px; height: 24px; border-radius: 50%; animation: db-spin 0.8s linear infinite;"></div>
       Memuat silsilah sanad & detail hadis...
@@ -1763,7 +1768,7 @@ function buildCardDetailContent(h, q = "") {
         </div>
         <span class="badge ${getBadgeClass(minasaStatus)}" style="font-size: 13px; padding: 6px 16px;">${minasaVerdict}</span>
       </div>
-      <div class="hukum-desc" style="margin-top: 1rem;">${h.hukum_detail}</div>
+      <div class="hukum-desc" style="margin-top: 1rem;">${h.hukum_detail || '<em style="color:var(--apple-grey);">Detail hukum belum tersedia.</em>'}</div>
       
       ${ulamaHtml ? `
         <div class="section-label" style="margin-top: 2rem;">Penilaian Kritikus Ulama Klasik</div>
@@ -1803,14 +1808,14 @@ async function toggleCard(headerEl) {
     det.style.display = 'block';
     
     // Load details dynamically if not already loaded
-    if (det.getAttribute('data-loaded') === 'false') {
+    if (det.getAttribute('data-loaded') !== 'true') {
       const id = card.getAttribute('data-id');
       const h = findHadith(id);
       if (h) {
         try {
           await ensureHadithDetails(h);
           
-          // Update the card header preview texts with the full texts
+          // Re-render detail content with full data (hukum_detail, mukhrij, sanad, etc.)
           const q = typeof currentSearchQuery !== 'undefined' ? currentSearchQuery : "";
           const headerArEl = card.querySelector('.hadis-text.arabic');
           const headerTrEl = card.querySelector('.hadis-trans');
@@ -3078,16 +3083,20 @@ async function openHadithFromJelajah(id, skipPush = false) {
           ensureParallelIndexLoaded().then(() => {
             const curDet = card.querySelector('.card-detail');
             if (curDet && curDet === det && document.body.contains(det)) {
-              const content2 = buildCardDetailContent(hadis, q);
-              det.innerHTML = content2;
-              det.setAttribute('data-loaded', 'true');
-              resolveTransliterationPlaceholders();
+              try {
+                const content2 = buildCardDetailContent(hadis, q);
+                det.innerHTML = content2;
+                det.setAttribute('data-loaded', 'true');
+                resolveTransliterationPlaceholders();
+              } catch(e) { console.warn('[parallel re-render error]', e); }
             }
           });
         } catch (err) {
+          console.error('[openHadithFromJelajah] detail load error:', err);
           det.innerHTML = `
             <div class="api-notice" style="margin: 1.5rem auto; text-align: center; color: #dc3545;">
               Gagal memuat detail: ${err.message}. Ketuk untuk coba lagi.
+              <button onclick="openHadithFromJelajah('${hadis.id}')" style="margin-top:10px;padding:8px 16px;border-radius:8px;background:var(--accent-gold);color:#fff;border:none;cursor:pointer;font-weight:600;">Coba Lagi</button>
             </div>
           `;
           det.setAttribute('data-loaded', 'false');
