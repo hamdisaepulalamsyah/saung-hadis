@@ -904,6 +904,9 @@ function showPage(id, keepState = false) {
     }
     renderJelajah();
   }
+  if (id === 'perawi') {
+    renderRawiExplorer();
+  }
   
   activePage = id;
   try {
@@ -2111,6 +2114,172 @@ function standardizeBookName(name) {
   if (lower.includes("ahmad") || lower.includes("musnad")) return "Musnad Aḥmad";
   if (lower.includes("darimi")) return "Sunan ad-Dārimī";
   return name;
+}
+
+// ==========================================================================
+// RAWI EXPLORER (Jelajah Perawi)
+// ==========================================================================
+let RAWI_INDEX = null;
+let rawiFilter = 'all';
+let rawiSearchQ = '';
+
+function ensureRawiIndexLoaded() {
+  if (RAWI_INDEX) return Promise.resolve();
+  return new Promise((resolve, reject) => {
+    const s = document.createElement('script');
+    s.src = 'rawi_index_compact.js?v=1';
+    s.onload = () => {
+      RAWI_INDEX = (typeof RAWI_INDEX_COMPACT !== 'undefined') ? RAWI_INDEX_COMPACT : {};
+      resolve();
+    };
+    s.onerror = reject;
+    document.head.appendChild(s);
+  });
+}
+
+function renderRawiExplorer() {
+  const container = document.getElementById('rawi-explorer-container');
+  if (!container) return;
+  const q = (document.getElementById('rawi-search-input') || {}).value || '';
+  rawiSearchQ = q.trim().toLowerCase();
+  if (!RAWI_INDEX) {
+    container.innerHTML = '<div style="text-align:center; padding:3rem 1rem; color:var(--apple-grey); font-size:14px;">⏳ Memuat indeks 26.000+ perawi…</div>';
+    ensureRawiIndexLoaded().then(() => renderRawiExplorer()).catch(() => {
+      container.innerHTML = '<div style="text-align:center; padding:3rem 1rem; color:#c62828; font-size:14px;">Gagal memuat indeks perawi. Muat ulang halaman.</div>';
+    });
+    return;
+  }
+
+  const entries = Object.entries(RAWI_INDEX);
+  let list = entries;
+  if (rawiFilter !== 'all') {
+    list = list.filter(([, v]) => v[1] === rawiFilter);
+  }
+  if (rawiSearchQ) {
+    list = list.filter(([k, v]) => {
+      const nm = (v[0] || k).toLowerCase();
+      return nm.includes(rawiSearchQ) || k.includes(rawiSearchQ);
+    });
+  }
+  // Sort by frequency desc
+  list.sort((a, b) => (b[1][2] || 0) - (a[1][2] || 0));
+  const top = list.slice(0, 60);
+
+  let html = `<div style="margin-bottom:0.75rem; font-size:12px; color:var(--apple-grey);">Menampilkan ${list.length.toLocaleString()} dari ${entries.length.toLocaleString()} perawi${rawiFilter !== 'all' ? ' (filter: ' + rawiFilter + ')' : ''}</div>`;
+  if (!top.length) {
+    html += '<div style="text-align:center; padding:2.5rem 1rem; color:var(--apple-grey);">Tidak ada perawi cocok.</div>';
+  } else {
+    html += '<div style="display:grid; grid-template-columns:repeat(auto-fill,minmax(240px,1fr)); gap:10px;">';
+    for (const [k, v] of top) {
+      const name = v[0] || k;
+      const role = v[1] || '';
+      const cnt = v[2] || 0;
+      const books = v[3] || [];
+      const grades = v[4] || [0,0,0,0];
+      const roleBadge = role === 'Nabi' ? '🟢' : role === 'Sahabat' ? '🔵' : role === "Tabi'in" ? '🟡' : role === "Tabi'ut Tabi'in" ? '🟠' : '⚪';
+      html += `
+        <div class="rawi-card" onclick="openRawiProfile('${encodeURIComponent(k)}')" style="cursor:pointer; padding:12px 14px; border-radius:12px; border:1px solid var(--apple-border); background:var(--card-bg); transition:all .2s ease;">
+          <div style="font-weight:600; font-size:13.5px; color:var(--text-primary); line-height:1.4; margin-bottom:4px;">${escapeHtml(name)}</div>
+          <div style="font-size:11.5px; color:var(--apple-grey); margin-bottom:8px;">${roleBadge} ${role || 'Perawi'} · ${cnt} riwayat</div>
+          <div style="display:flex; gap:4px; flex-wrap:wrap;">
+            ${(books || []).map(b => `<span style="font-size:10px; padding:2px 7px; border-radius:20px; background:rgba(184,134,11,.1); color:#b8860b; font-weight:600;">${escapeHtml(b)}</span>`).join('')}
+          </div>
+          <div style="display:flex; gap:6px; margin-top:8px; font-size:10.5px;">
+            <span style="color:#2e7d32;">Ṣ ${grades[0]}</span>
+            <span style="color:#f9a825;">Ḥ ${grades[1]}</span>
+            <span style="color:#c62828;">Ḍ ${grades[2]}</span>
+          </div>
+        </div>`;
+    }
+    html += '</div>';
+  }
+  container.innerHTML = html;
+}
+
+function filterRawiExplorer(f, el) {
+  rawiFilter = f;
+  document.querySelectorAll('.rawi-filter-chip').forEach(c => c.classList.remove('active'));
+  if (el) el.classList.add('active');
+  renderRawiExplorer();
+}
+
+function openRawiProfile(keyEnc) {
+  const key = decodeURIComponent(keyEnc);
+  if (!RAWI_INDEX || !RAWI_INDEX[key]) return;
+  const v = RAWI_INDEX[key];
+  const name = v[0] || key;
+  const role = v[1] || 'Perawi';
+  const cnt = v[2] || 0;
+  const books = v[3] || [];
+  const grades = v[4] || [0,0,0,0];
+  const ids = v[5] || [];
+
+  let html = `
+    <div class="rawi-profile" style="padding: 0;">
+      <div style="display:flex; align-items:flex-start; gap:14px; margin-bottom:1rem;">
+        <div style="font-size:2rem; line-height:1;">${role === 'Nabi' ? '🟢' : role === 'Sahabat' ? '🔵' : '🟡'}</div>
+        <div style="flex:1;">
+          <div style="font-size:16px; font-weight:700; color:var(--text-primary); line-height:1.35;">${escapeHtml(name)}</div>
+          <div style="font-size:12.5px; color:var(--apple-grey); margin-top:2px;">${role} · ${cnt} riwayat dalam database</div>
+        </div>
+        <button onclick="closeRawiProfile()" style="background:none; border:none; font-size:18px; cursor:pointer; color:var(--apple-grey); padding:4px;">✕</button>
+      </div>
+      <div style="display:flex; gap:6px; flex-wrap:wrap; margin-bottom:1.25rem;">
+        ${books.map(b => `<span style="font-size:11px; padding:3px 10px; border-radius:20px; background:rgba(184,134,11,.1); color:#b8860b; font-weight:600;">${escapeHtml(b)}</span>`).join('')}
+      </div>
+      <div style="display:flex; gap:16px; margin-bottom:1.25rem;">
+        <div style="font-size:12px;"><span style="color:#2e7d32; font-weight:700;">Ṣaḥīḥ ${grades[0]}</span></div>
+        <div style="font-size:12px;"><span style="color:#f9a825; font-weight:700;">Ḥasan ${grades[1]}</span></div>
+        <div style="font-size:12px;"><span style="color:#c62828; font-weight:700;">Ḍa'īf ${grades[2]}</span></div>
+        <div style="font-size:12px;"><span style="color:var(--apple-grey); font-weight:700;">Lain ${grades[3]}</span></div>
+      </div>
+      <div style="font-size:12px; font-weight:600; color:var(--text-primary); margin-bottom:8px;">Daftar hadis yang diriwayatkan (${ids.length} ditampilkan)</div>
+      <div id="rawi-profile-hadith-list" style="display:flex; flex-direction:column; gap:6px;"></div>
+      <div id="rawi-profile-loading" style="text-align:center; color:var(--apple-grey); font-size:13px; padding:1rem;">Memuat…</div>
+    </div>`;
+  const overlay = document.getElementById('rawi-profile-overlay');
+  overlay.innerHTML = `<div class="modal-backdrop" onclick="closeRawiProfile()" style="position:fixed; inset:0; background:rgba(0,0,0,.45); z-index:9998; backdrop-filter:blur(2px);"></div><div class="rawi-profile-modal" style="position:fixed; top:50%; left:50%; transform:translate(-50%,-50%); z-index:9999; width:min(640px,92vw); max-height:82vh; overflow-y:auto; background:var(--card-bg); border-radius:16px; padding:20px; box-shadow:0 12px 40px rgba(0,0,0,.3); border:1px solid var(--apple-border);">${html}</div>`;
+  overlay.style.display = 'block';
+  loadRawiProfileHadiths(ids, name);
+}
+
+function closeRawiProfile() {
+  const overlay = document.getElementById('rawi-profile-overlay');
+  overlay.style.display = 'none';
+  overlay.innerHTML = '';
+}
+
+function loadRawiProfileHadiths(ids, rawiName) {
+  const listEl = document.getElementById('rawi-profile-hadith-list');
+  const loadingEl = document.getElementById('rawi-profile-loading');
+  if (!listEl) return;
+  loadingEl.style.display = 'block';
+  const chunkPromises = ids.slice(0, 40).map(id => {
+    const ci = Math.floor((id - 1) / 500);
+    const url = `chunks/chunk_${ci}.json`;
+    return fetch(url).then(r => r.json()).then(arr => {
+      const found = arr.find(x => x.id === id);
+      return found ? { id: found.id, no: found.no, book: (found.mukhrij && found.mukhrij[0]) ? found.mukhrij[0].n_translit : '', arabic: (found.arabic || '').slice(0, 90), status: found.status || '' } : null;
+    }).catch(() => null);
+  });
+  Promise.all(chunkPromises).then(items => {
+    const valid = items.filter(Boolean);
+    if (loadingEl) loadingEl.style.display = 'none';
+    if (!listEl) return;
+    if (!valid.length) {
+      listEl.innerHTML = '<div style="color:var(--apple-grey); font-size:13px;">Tidak ada hadis ditemukan.</div>';
+      return;
+    }
+    listEl.innerHTML = valid.map(it => `
+      <div style="display:flex; align-items:center; gap:10px; padding:8px 10px; border-radius:8px; border:1px solid var(--apple-border); cursor:pointer;" onclick="closeRawiProfile(); openHadithFromJelajah(${it.id}, true);">
+        <div style="font-size:10.5px; color:var(--apple-grey); font-weight:700; min-width:32px;">No. ${it.no}</div>
+        <div style="flex:1; min-width:0;">
+          <div style="font-size:11px; color:#b8860b; font-weight:600; margin-bottom:2px;">${escapeHtml(it.book || '')}</div>
+          <div style="font-size:12px; color:var(--text-primary); direction:rtl; text-align:right; white-space:nowrap; overflow:hidden; text-overflow:ellipsis;">${it.arabic || ''}</div>
+        </div>
+        <div style="font-size:10px; color:var(--apple-grey);">${escapeHtml(it.status || '')}</div>
+      </div>`).join('');
+  });
 }
 
 function renderJelajah() {

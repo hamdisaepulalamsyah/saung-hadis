@@ -3305,6 +3305,42 @@ body.dark-theme .grade-dist-pill.dhaif { background: rgba(198, 40, 40, 0.15); co
 .parallel-syahid { border-left: 3px solid #b8860b !important; }
 .parallel-gharib { border-left: 3px solid #90a4ae !important; }
 
+/* Rawi Explorer */
+.rawi-filter-chip {
+  font-size: 12px;
+  font-weight: 600;
+  padding: 7px 14px;
+  border-radius: 20px;
+  border: 1px solid var(--apple-border);
+  background: var(--card-bg);
+  color: var(--text-secondary);
+  cursor: pointer;
+  transition: all 0.2s ease;
+  font-family: inherit;
+}
+.rawi-filter-chip:hover {
+  border-color: var(--accent-gold);
+  color: var(--accent-gold);
+}
+.rawi-filter-chip.active {
+  background: var(--accent-gold);
+  border-color: var(--accent-gold);
+  color: #fff;
+}
+.rawi-card {
+  cursor: pointer;
+  padding: 12px 14px;
+  border-radius: 12px;
+  border: 1px solid var(--apple-border);
+  background: var(--card-bg);
+  transition: all 0.2s ease;
+}
+.rawi-card:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 4px 16px rgba(0,0,0,0.08);
+  border-color: rgba(184,134,11,0.4);
+}
+
 /* Focus ring konsisten utk aksesibilitas */
 button:focus-visible, a:focus-visible {
   outline: 2px solid rgba(184, 134, 11, 0.6);
