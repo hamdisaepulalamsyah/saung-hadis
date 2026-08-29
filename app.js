@@ -1615,9 +1615,24 @@ function buildCardDetailContent(h, q = "") {
     parallelRiwayatHtml = "";
   }
 
-  // GENERATE INTERACTIVE SANAD TREE DIAGRAM (Node & Connector Loop)
+  // ============ GENERATE INTERACTIVE SANAD TREE — BRANCHING MULTI-PATH ============
+  // Kumpulkan jalur sanad dari hadis paralel (Mutāba'ah/Syāhid) utk branching
+  let branchChains = [];
+  try {
+    const parallels = findParallelRiwayat(h);
+    for (const p of parallels.slice(0, 5)) { // max 5 cabang
+      if (p.hadith && p.hadith.sanad && p.hadith.sanad.length >= 3) {
+        const src = p.source;
+        const label = src ? `${getIndoBookName(src.n_translit, src.n_ar)} No. ${src.no}` : `Hadis #${p.hadith.id}`;
+        branchChains.push({ chain: p.hadith.sanad, label, mode: p.chain || 'syahid', sim: p.sim });
+      }
+    }
+  } catch(_) {}
+
   let sanadTreeHtml = '<div class="sanad-container"><div class="direction-label">Alur Transmisi Hadis (Muballigh ke Mushannif) <span style="font-size:9px; text-transform:none; color:var(--accent-gold); display:block; margin-top:2px;">(Klik perawi untuk detail & pencarian)</span></div>';
-  
+
+  // === JALUR UTAMA (vertical) ===
+  sanadTreeHtml += '<div class="sanad-primary-path">';
   for (let i = 0; i < h.sanad.length; i++) {
     const r = h.sanad[i];
     const cleanNameTr = (r.name_translit || "").replace(/'/g, "\\'");
@@ -1625,7 +1640,6 @@ function buildCardDetailContent(h, q = "") {
     const cleanRole = (r.role || "").replace(/'/g, "\\'");
     const cleanStatus = (r.status || "").replace(/'/g, "\\'");
 
-    // Add rawi node with dynamic CAMeL Lab placeholders and click handler
     sanadTreeHtml += `
       <div class="rawi-node ${getCredNodeClass(r.status)}-border" onclick="event.stopPropagation(); showRawiDetail('${cleanNameTr}', '${cleanNameAr}', '${cleanRole}', '${cleanStatus}')" style="cursor: pointer;">
         <div class="rawi-details">
@@ -1641,8 +1655,6 @@ function buildCardDetailContent(h, q = "") {
         </div>
       </div>
     `;
-    
-    // Add animated connector line if not the last narrator
     if (i < h.sanad.length - 1) {
       sanadTreeHtml += `
         <div class="tree-connector">
@@ -1654,9 +1666,43 @@ function buildCardDetailContent(h, q = "") {
       `;
     }
   }
-  
-  sanadTreeHtml += `</div>
-    <div class="sanad-info-grid">
+  sanadTreeHtml += '</div>';
+
+  // === JALUR CABANG (dari hadis paralel) ===
+  if (branchChains.length > 0) {
+    sanadTreeHtml += '<div class="sanad-branches">';
+    for (const branch of branchChains) {
+      const modeColor = branch.mode === 'mutabaah' ? '#2e7d32' : '#1976d2';
+      const modeLabel = branch.mode === 'mutabaah' ? "Mutāba'ah" : 'Syāhid';
+      const simPct = Math.round((branch.sim || 0.5) * 100);
+      sanadTreeHtml += `
+        <div class="sanad-branch-chain" style="border-left: 3px solid ${modeColor}; padding-left: 12px; margin-left: 8px; margin-bottom: 16px;">
+          <div style="display:flex; align-items:center; gap:6px; margin-bottom:6px;">
+            <span style="background:${modeColor}18; color:${modeColor}; padding:2px 8px; border-radius:12px; font-size:10px; font-weight:700;">${modeLabel}</span>
+            <span style="font-size:11px; font-weight:600; color:var(--accent-gold);">${branch.label}</span>
+            <span style="font-size:10px; color:var(--apple-grey);">(${simPct}% serupa)</span>
+          </div>
+          <div class="sanad-branch-nodes">
+      `;
+      // Render jalur cabang secara compact (horizontal chips)
+      for (let i = 0; i < Math.min(branch.chain.length, 8); i++) {
+        const r = branch.chain[i];
+        const chipColor = getCredNodeClass(r.status) === 'cred-sahih' ? '#2e7d32'
+          : getCredNodeClass(r.status) === 'cred-hasan' ? '#f57c00'
+          : getCredNodeClass(r.status) === 'cred-daif' ? '#c62828' : '#666';
+        sanadTreeHtml += `<span class="sanad-branch-chip" onclick="event.stopPropagation(); showRawiDetail('${(r.name_translit||'').replace(/'/g,"\\'")}', '${(r.name_ar||'').replace(/'/g,"\\'")}', '${(r.role||'').replace(/'/g,"\\'")}', '${(r.status||'').replace(/'/g,"\\'")}')" style="display:inline-flex; align-items:center; gap:3px; padding:2px 7px; margin:2px; border-radius:10px; font-size:10px; background:${chipColor}12; color:${chipColor}; border:1px solid ${chipColor}30; cursor:pointer; white-space:nowrap; transition:all .2s;">${r.name_translit||''}</span>`;
+        if (i < branch.chain.length - 1 && i < 7) {
+          sanadTreeHtml += '<span style="color:var(--apple-grey); font-size:9px;">→</span>';
+        }
+      }
+      if (branch.chain.length > 8) sanadTreeHtml += '<span style="font-size:9px;color:var(--apple-grey);">…</span>';
+      sanadTreeHtml += '</div></div>';
+    }
+    sanadTreeHtml += '</div>';
+  }
+
+  sanadTreeHtml += `
+    <div class="sanad-info-grid" style="margin-top: 1rem;">
       <div class="sanad-info-cell">
         <div class="sanad-info-label">Rantai Kedalaman</div>
         <div class="sanad-info-val">${h.sanad.length} Tingkat Periwayatan</div>
@@ -3766,7 +3812,8 @@ async function loadHadisDatabase() {
   // 2. If not found in IndexedDB, fetch from hadis_search_index.json with progress tracking
   try {
     setLoadProgress(15, "Menghubungkan ke server database...");
-    const response = await fetch('hadis_search_index.json');
+    setLoadProgress(40, "Mengambil database hadis (versi ringan)...");
+    const response = await fetch('hadis_search_index_slim.json');
     if (response.ok) {
       // Use ReadableStream to monitor progress
       const reader = response.body.getReader();
@@ -3904,9 +3951,9 @@ async function loadHadisDatabase() {
     return;
   }
   
-  setLoadProgress(90, "Memuat berkas cadangan lokal (hadis_search_index.js)...");
+  setLoadProgress(90, "Memuat berkas cadangan lokal (versi ringan)...");
   const script = document.createElement('script');
-  script.src = "hadis_search_index.js";
+  script.src = "hadis_search_index_slim.js";
   script.onload = () => {
     if (typeof DYNAMIC_HADIS_INDEX !== 'undefined' && Array.isArray(DYNAMIC_HADIS_INDEX) && DYNAMIC_HADIS_INDEX.length > 0) {
       processSearchIndex(DYNAMIC_HADIS_INDEX);

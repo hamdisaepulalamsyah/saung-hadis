@@ -3440,3 +3440,35 @@ body.dark-theme .verif-badge { color: #51c472; }
   }
 }
 
+
+/* ============ SANAD TREE BRANCHING ============ */
+.sanad-primary-path {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+}
+.sanad-branches {
+  margin-top: 1rem;
+  padding-top: 1rem;
+  border-top: 1px dashed var(--apple-border);
+}
+.sanad-branch-chain {
+  transition: all 0.2s ease;
+}
+.sanad-branch-chain:hover {
+  background: rgba(255,255,255,0.03);
+  border-radius: 8px;
+}
+.sanad-branch-nodes {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 2px;
+}
+.sanad-branch-chip {
+  transition: all 0.2s ease;
+}
+.sanad-branch-chip:hover {
+  transform: scale(1.05);
+  box-shadow: 0 2px 8px rgba(0,0,0,0.15);
+}
