@@ -837,21 +837,21 @@ function openParallelCompare(idA, idB) {
     const statusA = a.status ? `<span class="badge ${getBadgeClass(a.status)}" style="font-size:10px;">${escapeHtml(a.status)}</span>` : '';
     const statusB = b.status ? `<span class="badge ${getBadgeClass(b.status)}" style="font-size:10px;">${escapeHtml(b.status)}</span>` : '';
     overlay.innerHTML = `
-      <div class="modal-backdrop" onclick="closeRawiProfile()" style="position:fixed; inset:0; background:rgba(0,0,0,.5); z-index:9998; backdrop-filter:blur(3px);"></div>
-      <div style="position:fixed; top:50%; left:50%; transform:translate(-50%,-50%); z-index:9999; width:min(860px,94vw); max-height:86vh; overflow-y:auto; background:var(--card-bg); border-radius:16px; padding:20px; box-shadow:0 12px 40px rgba(0,0,0,.35); border:1px solid var(--apple-border);">
+      <div class="modal-backdrop" onclick="closeRawiProfile()" style="position:fixed; inset:0; background:rgba(0,0,0,0.55); z-index:9998;"></div>
+      <div style="position:fixed; top:50%; left:50%; transform:translate(-50%,-50%); z-index:9999; width:min(860px,94vw); max-height:86vh; overflow-y:auto; background:var(--apple-white); border-radius:16px; padding:20px; box-shadow:0 12px 40px rgba(0,0,0,.35); border:1px solid var(--apple-border); opacity:1;">
         <div style="display:flex; align-items:center; justify-content:space-between; margin-bottom:14px;">
-          <div style="font-size:16px; font-weight:700; color:var(--text-primary);">⇄ Perbandingan Matan (Takhrij Paralel)</div>
+          <div style="font-size:16px; font-weight:700; color:var(--apple-dark);">⇄ Perbandingan Matan (Takhrij Paralel)</div>
           <button onclick="closeRawiProfile()" style="background:none; border:none; font-size:18px; cursor:pointer; color:var(--apple-grey);">✕</button>
         </div>
         <div style="display:grid; grid-template-columns:1fr 1fr; gap:12px;">
-          <div style="border:1px solid rgba(184,134,11,.3); border-radius:12px; padding:14px;">
+          <div style="border:1px solid rgba(184,134,11,.3); border-radius:12px; padding:14px; background:var(--apple-white);">
             <div style="font-size:12px; font-weight:700; color:#b8860b; margin-bottom:6px;">${escapeHtml(bookA)} ${statusA}</div>
-            <div class="arabic" style="font-size:15px; line-height:2; direction:rtl; text-align:right; color:var(--text-primary);">${a.arabic || ''}</div>
+            <div class="arabic" style="font-size:15px; line-height:2; direction:rtl; text-align:right; color:var(--apple-dark);">${a.arabic || ''}</div>
             <div style="margin-top:10px; padding-top:8px; border-top:1px dashed var(--apple-border); font-size:12px; color:var(--apple-grey); line-height:1.6;">${escapeHtml(a.terjemah || '')}</div>
           </div>
-          <div style="border:1px solid rgba(25,118,210,.3); border-radius:12px; padding:14px;">
+          <div style="border:1px solid rgba(25,118,210,.3); border-radius:12px; padding:14px; background:var(--apple-white);">
             <div style="font-size:12px; font-weight:700; color:#1976d2; margin-bottom:6px;">${escapeHtml(bookB)} ${statusB}</div>
-            <div class="arabic" style="font-size:15px; line-height:2; direction:rtl; text-align:right; color:var(--text-primary);">${b.arabic || ''}</div>
+            <div class="arabic" style="font-size:15px; line-height:2; direction:rtl; text-align:right; color:var(--apple-dark);">${b.arabic || ''}</div>
             <div style="margin-top:10px; padding-top:8px; border-top:1px dashed var(--apple-border); font-size:12px; color:var(--apple-grey); line-height:1.6;">${escapeHtml(b.terjemah || '')}</div>
           </div>
         </div>
@@ -2523,7 +2523,7 @@ function openRawiProfile(keyEnc) {
       <div id="rawi-profile-loading" style="text-align:center; color:var(--apple-grey); font-size:13px; padding:1rem;">Memuat…</div>
     </div>`;
   const overlay = document.getElementById('rawi-profile-overlay');
-  overlay.innerHTML = `<div class="modal-backdrop" onclick="closeRawiProfile()" style="position:fixed; inset:0; background:rgba(0,0,0,.45); z-index:9998; backdrop-filter:blur(2px);"></div><div class="rawi-profile-modal" style="position:fixed; top:50%; left:50%; transform:translate(-50%,-50%); z-index:9999; width:min(640px,92vw); max-height:82vh; overflow-y:auto; background:var(--card-bg); border-radius:16px; padding:20px; box-shadow:0 12px 40px rgba(0,0,0,.3); border:1px solid var(--apple-border);">${html}</div>`;
+  overlay.innerHTML = `<div class="modal-backdrop" onclick="closeRawiProfile()" style="position:fixed; inset:0; background:rgba(0,0,0,0.45); z-index:9998;"></div><div class="rawi-profile-modal" style="position:fixed; top:50%; left:50%; transform:translate(-50%,-50%); z-index:9999; width:min(640px,92vw); max-height:82vh; overflow-y:auto; background:var(--card-bg); border-radius:16px; padding:20px; box-shadow:0 12px 40px rgba(0,0,0,.3); border:1px solid var(--apple-border);">${html}</div>`;
   overlay.style.display = 'block';
   loadRawiProfileHadiths(ids, name);
   renderRawiBio(name);
