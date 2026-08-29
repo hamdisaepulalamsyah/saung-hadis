@@ -17,7 +17,7 @@
   <!-- Google Fonts: Optimized weights (Inter & Scheherazade New) -->
   <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Scheherazade+New:wght@400;500;600&display=swap" rel="stylesheet">
   
-  <link rel="stylesheet" href="index.css?v=20">
+  <link rel="stylesheet" href="index.css?v=21">
   
   <!-- PWA & Apple Web App support -->
   <link rel="manifest" href="manifest.json">
@@ -415,11 +415,13 @@
         <input type="text" id="rawi-search-input" placeholder="Cari perawi (mis. Abu Hurairah, Ibnu Umar, Aisyah)…" oninput="renderRawiExplorer()" style="width:100%; padding:12px 16px; border-radius:12px; border:1px solid var(--apple-border); background:var(--card-bg); color:var(--text-primary); font-size:14px; outline:none;">
       </div>
       <div class="rawi-filter-row" style="display:flex; gap:8px; flex-wrap:wrap; margin-bottom:1.25rem;" id="rawi-filter-row">
-        <button class="rawi-filter-chip active" data-filter="all" onclick="filterRawiExplorer('all', this)">Semua (26.418)</button>
+        <button class="rawi-filter-chip active" data-filter="all" onclick="filterRawiExplorer('all', this)">Semua (26.351)</button>
+        <button class="rawi-filter-chip" data-filter="Nabi" onclick="filterRawiExplorer('Nabi', this)">Nabi</button>
         <button class="rawi-filter-chip" data-filter="Sahabat" onclick="filterRawiExplorer('Sahabat', this)">Sahabat</button>
         <button class="rawi-filter-chip" data-filter="Tabi'in" onclick="filterRawiExplorer('Tabi\'in', this)">Tabi'in</button>
         <button class="rawi-filter-chip" data-filter="Tabi'ut Tabi'in" onclick="filterRawiExplorer('Tabi\'ut Tabi\'in', this)">Tabi'ut Tabi'in</button>
-        <button class="rawi-filter-chip" data-filter="Nabi" onclick="filterRawiExplorer('Nabi', this)">Nabi</button>
+        <button class="rawi-filter-chip" data-filter="Rawi" onclick="filterRawiExplorer('Rawi', this)">Rawi</button>
+        <button class="rawi-filter-chip" data-filter="Mukhrij" onclick="filterRawiExplorer('Mukhrij', this)">Mukhrij</button>
       </div>
       <div id="rawi-explorer-container">
         <!-- rendered by JS -->
@@ -594,7 +596,7 @@
   </div>
 </footer>
 
-<script src="app.js?v=21" defer></script>
+<script src="app.js?v=22" defer></script>
 
 <!-- Mobile Bottom Navigation -->
 <nav class="mobile-bottom-nav">
