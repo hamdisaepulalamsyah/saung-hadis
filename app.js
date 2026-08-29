@@ -3041,7 +3041,15 @@ async function openHadithFromJelajah(id, skipPush = false) {
     
     const header = `<div class="section-label">Menampilkan Detail Hadis Pilihan</div>`;
     
-    // Render card template immediately (no blocking await!)
+    // CRITICAL FIX: Load chunk data SEBELUM render card
+    // Sehingga hukum_detail, mukhrij, sanad sudah tersedia saat buildCard dipanggil
+    try {
+      await ensureHadithDetails(hadis);
+    } catch (e) {
+      console.warn('[openHadithFromJelajah] chunk load gagal, render dengan slim data:', e.message);
+    }
+    
+    // Render card template dengan data LENGKAP (bukan slim!)
     const cardHtml = buildCard(hadis);
     container.innerHTML = notice + backBtnHtml + header + cardHtml;
     
