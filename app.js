@@ -721,7 +721,7 @@ function findParallelRiwayat(h) {
     });
   }
   // 2) Jalur baru: index kemiripan matan Arab (Syāhid & Mutāba'ah lintas kitab)
-  if (typeof PARALLEL_INDEX !== 'undefined' && PARALLEL_INDEX[h.id]) {
+  if (typeof PARALLEL_INDEX !== 'undefined' && PARALLEL_INDEX && PARALLEL_INDEX[h.id]) {
     const entries = PARALLEL_INDEX[h.id];
     const utamaRawi = normalizeRawiAwal(h.rawi_awal || (h.sanad && h.sanad[1] ? h.sanad[1].name_translit : ''));
     for (const [pid, sim] of entries) {
@@ -729,7 +729,16 @@ function findParallelRiwayat(h) {
       const other = HADIS_ID_MAP[pid] || findHadith(pid);
       if (!other) continue;
       seenIds.add(pid);
-      const src = (other.mukhrij && other.mukhrij[0]) ? other.mukhrij[0] : null;
+      let src = (other.mukhrij && other.mukhrij[0]) ? other.mukhrij[0] : null;
+      if (!src && other.sources && other.sources.length) {
+        const s0 = other.sources[0];
+        const parts = s0.split(' No. ');
+        src = {
+          n_translit: parts[0] || '',
+          n_ar: '',
+          no: parts[1] || ''
+        };
+      }
       // Klasifikasi ilmiah: Mutāba'ah bila rawi awal (sahabat) SAMA — penguat jalur;
       // Syāhid bila rawi awal BEDA — penguat dari sahabat lain. (Fuzzy: varian nama & honorifik dibuang)
       const otherRawi = normalizeRawiAwal(other.rawi_awal || (other.sanad && other.sanad[1] ? other.sanad[1].name_translit : ''));
@@ -1730,6 +1739,7 @@ function buildCardDetailContent(h, q = "") {
         <button class="tab-btn" onclick="switchTab('sanad', this)"><span class="hide-mobile">Silsilah </span>Sanad</button>
         <button class="tab-btn" onclick="switchTab('hukum', this)"><span class="hide-mobile">Status </span>Hukum</button>
         <button class="tab-btn" onclick="switchTab('mukhrij', this)"><span class="hide-mobile">Katalog </span>Mukhrij</button>
+        <button class="tab-btn" onclick="switchTab('takhrij', this)">Riwayat Paralel</button>
       </div>
       <button class="export-btn" onclick="shareWhatsApp('${h.id}')" title="Bagikan ke WhatsApp"><svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor" style="margin-right:6px;"><path d="M.057 24l1.687-6.163a11.867 11.867 0 0 1-1.587-5.946C.16 5.335 5.495 0 12.05 0a11.82 11.82 0 0 1 8.413 3.488 11.82 11.82 0 0 1 3.48 8.414c-.003 6.557-5.338 11.892-11.893 11.892a11.9 11.9 0 0 1-5.688-1.448L.057 24zM12.05 21.84c1.79 0 3.462-.476 4.96-1.31l.35-.21 3.556 1.868-.953-3.39.232-.383a9.84 9.84 0 0 0 1.62-5.43c-.003-5.45-4.44-9.888-9.89-9.888-2.645 0-5.13 1.03-7.008 2.908a9.83 9.83 0 0 0-2.88 7.01c.003 5.45 4.44 9.888 9.89 9.888z"/></svg>WhatsApp</button>
       <button class="export-btn" onclick="shareHadith('${h.id}')" title="Bagikan / Salin Teks"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" style="margin-right:6px;"><circle cx="18" cy="5" r="3"></circle><circle cx="6" cy="12" r="3"></circle><circle cx="18" cy="19" r="3"></circle><line x1="8.59" y1="13.51" x2="15.42" y2="17.49"></line><line x1="15.41" y1="6.51" x2="8.59" y2="10.49"></line></svg>Bagikan</button>
@@ -1779,7 +1789,13 @@ function buildCardDetailContent(h, q = "") {
       <div class="mukhrij-list">${buildMukhrijListHtml(h)}</div>
     </div>
     
-    ${parallelRiwayatHtml}
+    <div class="tab-panel tab-panel-takhrij">
+      ${parallelRiwayatHtml || `
+        <div class="empty" style="padding: 24px; text-align: center;">
+          <p style="color: var(--apple-grey); margin: 0;">Tidak ditemukan riwayat serupa langsung di kitab lain untuk hadis ini.</p>
+        </div>
+      `}
+    </div>
     
     ${notesHtml}
   `;
