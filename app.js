@@ -167,6 +167,8 @@ let isDatabaseLoaded = false;
 let pendingSearchQuery = null;
 let HADIS_DB = [...FALLBACK_HADIS_DB];
 let GROUPED_BOOKS = {};
+let SOURCE_LOOKUP = {};
+let HADIS_ID_MAP = {};
 let currentTriviaIndex = -1;
 let triviaTimer = null;
 let activePage = 'beranda';
@@ -648,9 +650,7 @@ async function ensureHadithDetails(h) {
 }
 
 // Fast source → hadith ID lookup map, built during groupHadithsByBook
-let SOURCE_LOOKUP = {};
 // Fast id → hadith object map, built during groupHadithsByBook
-let HADIS_ID_MAP = {};
 
 function buildSourceKey(bookKeyword, number) {
   return bookKeyword + '_' + number.toString().trim();
