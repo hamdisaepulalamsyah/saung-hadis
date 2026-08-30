@@ -1,4 +1,4 @@
-const CACHE_NAME = "saung-hadis-cache-v37";
+const CACHE_NAME = "saung-hadis-cache-v38";
 
 // Core app shell — cached at install so the PWA opens instantly, even offline.
 const APP_ASSETS = [
@@ -6,6 +6,11 @@ const APP_ASSETS = [
   './index.html',
   './index.css?v=32',
   './app.js?v=35',
+  './hadis_search_index_slim.js?v=3',
+  './parallel_index.js?v=3',
+  './rawi_index_compact.js?v=3',
+  './rawi_bios.js?v=3',
+  './ai_translations_by_id.js?v=3',
   './manifest.json',
   './hadith_library_bg.webp',
   './icon_512.png'
@@ -32,10 +37,16 @@ self.addEventListener('activate', (e) => {
       return Promise.all(
         keys.map((key) => {
           if (key !== CACHE_NAME) {
+            console.log('[SW] Deleting old cache:', key);
             return caches.delete(key);
           }
         })
       );
+    }).then(() => {
+      // Force all open tabs to reload with new assets
+      return self.clients.matchAll().then(clients => {
+        clients.forEach(client => client.navigate(client.url));
+      });
     }).then(() => self.clients.claim())
   );
 });
