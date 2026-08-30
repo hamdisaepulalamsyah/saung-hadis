@@ -3760,7 +3760,7 @@ async function loadHadisDatabase() {
       pendingSearchQuery = null;
       runSearch(qToRun);
     }
-    setLoadProgress(100, "Siap!");
+    // Langsung sembunyikan overlay tanpa flashing (jangan panggil setLoadProgress)
     hideLoadingOverlay(overlay);
     return;
   }
@@ -4066,25 +4066,40 @@ function updateHomeStats() {
   const hadisCountEl = document.getElementById('stat-hadis-count');
   const kitabCountEl = document.getElementById('stat-kitab-count');
   const ulamaCountEl = document.getElementById('stat-ulama-count');
-  
-  if (hadisCountEl) {
-    hadisCountEl.textContent = HADIS_DB.length > 0 ? HADIS_DB.length.toLocaleString('id-ID') : "0";
+
+  if (hadisCountEl && HADIS_DB.length > 0) {
+    hadisCountEl.textContent = HADIS_DB.length.toLocaleString('id-ID');
   }
-  
-  let totalUlamaVerdicts = 0;
-  HADIS_DB.forEach(h => {
-    if (h.ulama && Array.isArray(h.ulama)) {
-      totalUlamaVerdicts += h.ulama.length;
-    }
-  });
-  
+
+  // Hitung jumlah kitab dari GROUPED_BOOKS
   if (kitabCountEl) {
     const bookNamesCount = Object.keys(GROUPED_BOOKS).length;
-    kitabCountEl.textContent = bookNamesCount > 0 ? bookNamesCount.toLocaleString('id-ID') : "0";
+    if (bookNamesCount > 0) {
+      kitabCountEl.textContent = bookNamesCount.toLocaleString('id-ID');
+    }
   }
-  if (ulamaCountEl) {
-    ulamaCountEl.textContent = totalUlamaVerdicts > 0 ? totalUlamaVerdicts.toLocaleString('id-ID') : "0";
+
+  // Hanya update stat ulama JIKA ada field ulama di database (bukan slim index)
+  // Jika tidak ada, biarkan hardcoded value di HTML (63.379)
+  let hasUlamaData = false;
+  let totalUlamaVerdicts = 0;
+  for (let i = 0; i < Math.min(HADIS_DB.length, 100); i++) {
+    if (HADIS_DB[i].ulama && Array.isArray(HADIS_DB[i].ulama) && HADIS_DB[i].ulama.length > 0) {
+      hasUlamaData = true;
+      break;
+    }
   }
+  if (hasUlamaData) {
+    HADIS_DB.forEach(h => {
+      if (h.ulama && Array.isArray(h.ulama)) {
+        totalUlamaVerdicts += h.ulama.length;
+      }
+    });
+    if (ulamaCountEl) {
+      ulamaCountEl.textContent = totalUlamaVerdicts.toLocaleString('id-ID');
+    }
+  }
+  // Jika tidak ada ulama data (slim index), biarkan hardcoded value di HTML
 
   // ============ DISTRIBUSI DERAJAT (ala Dorar) ============
   const gradeRow = document.getElementById('grade-dist-row');
