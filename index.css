@@ -1070,12 +1070,12 @@
       border-color: var(--primary);
     }
     
-    .tab-panel { 
+    .tab-panel:not(.active) { 
       display: none; 
       animation: fadeIn 0.4s ease;
     }
-    .tab-panel.active { 
-      display: block; 
+    .card-detail .tab-panel.active, .tab-panel.active { 
+      display: block !important; 
     }
     
     @keyframes fadeIn {
