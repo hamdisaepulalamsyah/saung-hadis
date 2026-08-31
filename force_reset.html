@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Saung Hadis - Force Reset</title>
+<style>
+body{font-family:system-ui,sans-serif;background:#f5f5f5;padding:20px;margin:0;text-align:center}
+.card{background:white;border-radius:12px;padding:20px;margin:16px 0;box-shadow:0 2px 8px rgba(0,0,0,.1)}
+.ok{color:#16a34a;font-weight:bold;font-size:18px}
+.loading{color:#b8860b;font-weight:bold;font-size:18px}
+.btn{background:#b8860b;color:white;border:none;padding:14px 28px;border-radius:10px;font-size:16px;font-weight:700;cursor:pointer;margin:8px}
+</style>
+</head>
+<body>
+<h2>🔄 Saung Hadis — Force Reset</h2>
+<div id="status" class="card"><span class="loading">⏳ Membersihkan cache...</span></div>
+<script>
+(async function(){
+  const s = document.getElementById('status');
+  let steps = [];
+  
+  // Step 1: Unregister ALL service workers
+  try {
+    if ('serviceWorker' in navigator) {
+      const regs = await navigator.serviceWorker.getRegistrations();
+      for (const reg of regs) {
+        await reg.unregister();
+        steps.push('✅ Service Worker unregistered: ' + reg.scope);
+      }
+      if (regs.length === 0) steps.push('✅ No Service Workers found');
+    }
+  } catch(e) { steps.push('❌ SW unregister error: ' + e.message); }
+  
+  // Step 2: Delete ALL caches
+  try {
+    if ('caches' in window) {
+      const names = await caches.keys();
+      for (const name of names) {
+        await caches.delete(name);
+        steps.push('✅ Cache deleted: ' + name);
+      }
+      if (names.length === 0) steps.push('✅ No caches found');
+    }
+  } catch(e) { steps.push('❌ Cache delete error: ' + e.message); }
+  
+  // Step 3: Clear localStorage
+  try {
+    localStorage.clear();
+    steps.push('✅ localStorage cleared');
+  } catch(e) { steps.push('❌ localStorage error: ' + e.message); }
+  
+  // Step 4: Clear sessionStorage
+  try {
+    sessionStorage.clear();
+    steps.push('✅ sessionStorage cleared');
+  } catch(e) { steps.push('❌ sessionStorage error: ' + e.message); }
+  
+  // Step 5: Clear IndexedDB
+  try {
+    const dbs = await indexedDB.databases();
+    for (const db of dbs) {
+      indexedDB.deleteDatabase(db.name);
+      steps.push('✅ IndexedDB deleted: ' + db.name);
+    }
+    if (dbs.length === 0) steps.push('✅ No IndexedDB databases');
+  } catch(e) { steps.push('⚠️ IndexedDB: ' + e.message); }
+  
+  // Show results
+  s.innerHTML = '<span class="ok">✅ Semua cache berhasil dibersihkan!</span><br><br>' +
+    steps.join('<br>') +
+    '<br><br><button class="btn" onclick="window.location.href=\'/?v=' + Date.now() + '\'">🚀 Buka Saung Hadis Sekarang</button>' +
+    '<br><br><small style="color:#666">Setelah klik tombol di atas, tunggu 5 detik untuk loading database hadis.</small>';
+})();
+</script>
+</body>
+</html>
