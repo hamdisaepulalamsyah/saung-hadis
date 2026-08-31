@@ -7,7 +7,7 @@
 
 /* --- Style Block 1 --- */
 /* ==========================================================================
-       DESIGN SYSTEM (Apple Aesthetic inspired)
+       DESIGN SYSTEM (shadcn/ui Neutral Theme — see DESIGN.md)
        ========================================================================== */
     *, *::before, *::after { 
       box-sizing: border-box; 
@@ -16,88 +16,153 @@
     }
     
     :root {
-      /* Apple Palette */
-      --apple-bg: #f5f5f7;
-      --apple-white: #ffffff;
-      --apple-dark: #1d1d1f;
-      --apple-grey: #86868b;
-      --apple-light-grey: #e8e8ed;
-      --apple-border: rgba(0, 0, 0, 0.08);
-      --apple-text-secondary: #333336;
-      --apple-dark-hover: #333336;
-      
-      /* Aliases used by inline styles */
-      --card-bg: #ffffff;
-      --text-primary: #1d1d1f;
-      
-      /* Accents */
-      --accent-gold: #b8860b;
-      --accent-gold-light: #fef9ec;
-      --accent-green: #1a472a;
-      --accent-green-light: #eaf4ee;
-      --accent-blue: #0066cc;
-      --accent-blue-light: #f0f7ff;
-      --accent-red: #d32f2f;
-      --accent-red-light: #ffebee;
-      --accent-orange: #ed6c02;
-      --accent-orange-light: #fff4e5;
-      --accent-purple: #9c27b0;
-      --accent-purple-light: #f3e5f5;
-      
-      /* Dynamic Backgrounds */
-      --header-bg: rgba(255, 255, 255, 0.72);
-      --card-detail-bg: #fafafb;
-      
+      /* shadcn/ui Semantic Tokens — Neutral Theme */
+      --background: hsl(0 0% 100%);
+      --foreground: hsl(240 10% 3.9%);
+      --card: hsl(0 0% 100%);
+      --card-foreground: hsl(240 10% 3.9%);
+      --popover: hsl(0 0% 100%);
+      --popover-foreground: hsl(240 10% 3.9%);
+      --primary: hsl(240 5.9% 10%);
+      --primary-foreground: hsl(0 0% 98%);
+      --secondary: hsl(240 4.8% 95.9%);
+      --secondary-foreground: hsl(240 5.9% 10%);
+      --muted: hsl(240 4.8% 95.9%);
+      --muted-foreground: hsl(240 3.8% 46.1%);
+      --accent: hsl(240 4.8% 95.9%);
+      --accent-foreground: hsl(240 5.9% 10%);
+      --destructive: hsl(0 84.2% 60.2%);
+      --destructive-foreground: hsl(0 0% 98%);
+      --border: hsl(240 5.9% 90%);
+      --input: hsl(240 5.9% 90%);
+      --ring: hsl(240 5.9% 10%);
+      --radius: 0.5rem;
+
+      /* Saung Hadis Brand Accents */
+      --gold: hsl(38 92% 50%);
+      --gold-light: hsl(38 92% 95%);
+      --green: hsl(142 76% 36%);
+      --green-light: hsl(142 76% 95%);
+      --blue: hsl(221 83% 53%);
+      --blue-light: hsl(221 83% 95%);
+      --amber: hsl(38 92% 50%);
+      --red: hsl(0 84% 60%);
+      --red-light: hsl(0 84% 95%);
+      --purple: hsl(280 60% 60%);
+      --purple-light: hsl(280 60% 95%);
+
+      /* Aliases (backward compat) */
+      --apple-bg: hsl(240 4.8% 95.9%);
+      --apple-white: hsl(0 0% 100%);
+      --apple-dark: hsl(240 10% 3.9%);
+      --apple-grey: hsl(240 3.8% 46.1%);
+      --apple-light-grey: hsl(240 5.9% 90%);
+      --apple-border: hsl(240 5.9% 90%);
+      --apple-text-secondary: hsl(240 5% 25%);
+      --apple-dark-hover: hsl(240 5.9% 20%);
+      --card-bg: hsl(0 0% 100%);
+      --text-primary: hsl(240 10% 3.9%);
+      --accent-gold: hsl(38 92% 50%);
+      --accent-gold-light: hsl(38 92% 95%);
+      --accent-green: hsl(142 76% 36%);
+      --accent-green-light: hsl(142 76% 95%);
+      --accent-blue: hsl(221 83% 53%);
+      --accent-blue-light: hsl(221 83% 95%);
+      --accent-red: hsl(0 84% 60%);
+      --accent-red-light: hsl(0 84% 95%);
+      --accent-orange: hsl(25 95% 53%);
+      --accent-orange-light: hsl(25 95% 95%);
+      --accent-purple: hsl(280 60% 60%);
+      --accent-purple-light: hsl(280 60% 95%);
+      --header-bg: hsla(0 0% 100%, 0.8);
+      --card-detail-bg: hsl(240 4.8% 97%);
+
       /* Border Radii */
-      --radius-sm: 8px;
-      --radius-md: 12px;
-      --radius-lg: 20px;
+      --radius-sm: 0.375rem;
+      --radius-md: 0.5rem;
+      --radius-lg: 0.75rem;
+      --radius-xl: 1rem;
       --radius-pill: 9999px;
-      
-      /* Shadows */
-      --shadow-sm: 0 2px 8px rgba(0, 0, 0, 0.04);
-      --shadow-md: 0 8px 30px rgba(0, 0, 0, 0.06);
-      --shadow-lg: 0 12px 40px rgba(0, 0, 0, 0.1);
-      
-      /* Fonts */
+
+      /* Shadows (shadcn-style subtle) */
+      --shadow-xs: 0 1px 2px 0 rgb(0 0 0 / 0.05);
+      --shadow-sm: 0 1px 3px 0 rgb(0 0 0 / 0.1), 0 1px 2px -1px rgb(0 0 0 / 0.1);
+      --shadow-md: 0 4px 6px -1px rgb(0 0 0 / 0.1), 0 2px 4px -2px rgb(0 0 0 / 0.1);
+      --shadow-lg: 0 10px 15px -3px rgb(0 0 0 / 0.1), 0 4px 6px -4px rgb(0 0 0 / 0.1);
+      --shadow-xl: 0 20px 25px -5px rgb(0 0 0 / 0.1), 0 8px 10px -6px rgb(0 0 0 / 0.1);
+
+      /* Fonts (UNCHANGED) */
       --font-latin: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
       --font-arabic: 'Scheherazade New', serif;
     }
 
-    body.dark-theme {
-      --apple-bg: #121214;
-      --apple-white: #1d1d1f;
-      --apple-dark: #f5f5f7;
-      --apple-grey: #98989d;
-      --apple-light-grey: #2c2c2e;
-      --apple-border: rgba(255, 255, 255, 0.1);
-      --apple-text-secondary: #d2d2d7;
-      --apple-dark-hover: #e8e8ed;
-      
+    body.dark-theme, .dark {
+      /* shadcn/ui Dark Theme */
+      --background: hsl(240 10% 3.9%);
+      --foreground: hsl(0 0% 98%);
+      --card: hsl(240 10% 3.9%);
+      --card-foreground: hsl(0 0% 98%);
+      --popover: hsl(240 10% 3.9%);
+      --popover-foreground: hsl(0 0% 98%);
+      --primary: hsl(0 0% 98%);
+      --primary-foreground: hsl(240 5.9% 10%);
+      --secondary: hsl(240 3.7% 15.9%);
+      --secondary-foreground: hsl(0 0% 98%);
+      --muted: hsl(240 3.7% 15.9%);
+      --muted-foreground: hsl(240 5% 64.9%);
+      --accent: hsl(240 3.7% 15.9%);
+      --accent-foreground: hsl(0 0% 98%);
+      --destructive: hsl(0 62.8% 30.6%);
+      --destructive-foreground: hsl(0 0% 98%);
+      --border: hsl(240 3.7% 15.9%);
+      --input: hsl(240 3.7% 15.9%);
+      --ring: hsl(240 4.9% 83.9%);
+
+      /* Brand Accents (Dark) */
+      --gold: hsl(38 80% 60%);
+      --gold-light: hsl(38 50% 15%);
+      --green: hsl(142 60% 50%);
+      --green-light: hsl(142 40% 12%);
+      --blue: hsl(221 80% 60%);
+      --blue-light: hsl(221 50% 12%);
+      --amber: hsl(38 80% 60%);
+      --red: hsl(0 70% 60%);
+      --red-light: hsl(0 40% 12%);
+      --purple: hsl(280 60% 70%);
+      --purple-light: hsl(280 30% 15%);
+
       /* Aliases (dark) */
-      --card-bg: #1d1d1f;
-      --text-primary: #f5f5f7;
-      
-      /* Accents (Adjusted for Dark Mode Contrast) */
-      --accent-gold: #e5b842;
-      --accent-gold-light: #2c2516;
-      --accent-green: #48a06a;
-      --accent-green-light: #162a1c;
-      --accent-blue: #4da3ff;
-      --accent-blue-light: #12253a;
-      --accent-red: #ff5252;
-      --accent-red-light: #3a1616;
-      --accent-orange: #ff9800;
-      --accent-orange-light: #3a2616;
-      --accent-purple: #e040fb;
-      --accent-purple-light: #2c1638;
-      
-      --header-bg: rgba(29, 29, 31, 0.72);
-      --card-detail-bg: #151517;
-      
-      /* Shadows (Softer for dark surfaces) */
-      --shadow-sm: 0 2px 8px rgba(0, 0, 0, 0.2);
-      --shadow-md: 0 8px 30px rgba(0, 0, 0, 0.4);
+      --apple-bg: hsl(240 10% 6%);
+      --apple-white: hsl(240 10% 10%);
+      --apple-dark: hsl(0 0% 98%);
+      --apple-grey: hsl(240 5% 60%);
+      --apple-light-grey: hsl(240 3.7% 16%);
+      --apple-border: hsl(240 3.7% 20%);
+      --apple-text-secondary: hsl(240 5% 80%);
+      --apple-dark-hover: hsl(240 5% 25%);
+      --card-bg: hsl(240 10% 10%);
+      --text-primary: hsl(0 0% 98%);
+      --accent-gold: hsl(38 80% 60%);
+      --accent-gold-light: hsl(38 50% 15%);
+      --accent-green: hsl(142 60% 50%);
+      --accent-green-light: hsl(142 40% 12%);
+      --accent-blue: hsl(221 80% 60%);
+      --accent-blue-light: hsl(221 50% 12%);
+      --accent-red: hsl(0 70% 60%);
+      --accent-red-light: hsl(0 40% 12%);
+      --accent-orange: hsl(25 90% 60%);
+      --accent-orange-light: hsl(25 50% 15%);
+      --accent-purple: hsl(280 60% 70%);
+      --accent-purple-light: hsl(280 30% 15%);
+      --header-bg: hsla(240 10% 6%, 0.85);
+      --card-detail-bg: hsl(240 10% 8%);
+
+      /* Shadows (Dark) */
+      --shadow-xs: 0 1px 2px 0 rgb(0 0 0 / 0.2);
+      --shadow-sm: 0 1px 3px 0 rgb(0 0 0 / 0.3), 0 1px 2px -1px rgb(0 0 0 / 0.3);
+      --shadow-md: 0 4px 6px -1px rgb(0 0 0 / 0.3), 0 2px 4px -2px rgb(0 0 0 / 0.3);
+      --shadow-lg: 0 10px 15px -3px rgb(0 0 0 / 0.4), 0 4px 6px -4px rgb(0 0 0 / 0.3);
+      --shadow-xl: 0 20px 25px -5px rgb(0 0 0 / 0.5), 0 8px 10px -6px rgb(0 0 0 / 0.4);
       --shadow-lg: 0 12px 40px rgba(0, 0, 0, 0.5);
     }
 
@@ -106,14 +171,13 @@
       transition: background-color 0.3s ease, color 0.3s ease, border-color 0.3s ease, box-shadow 0.3s ease;
     }
 
-    body { 
-      font-family: var(--font-latin); 
-      background: var(--apple-bg); 
-      color: var(--apple-dark); 
-      min-height: 100vh; 
-      line-height: 1.5;
+    body {
+      font-family: var(--font-latin);
+      background: var(--background);
+      color: var(--foreground);
+      line-height: 1.6;
       -webkit-font-smoothing: antialiased;
-      overflow-x: hidden;
+      -moz-osx-font-smoothing: grayscale;
     }
 
     .arabic { 
@@ -338,17 +402,23 @@
       color: var(--apple-dark);
     }
     .search-input {
-      flex: 1; 
-      border: none; 
-      outline: none; 
-      background: none;
-      font-size: 18px; 
-      color: var(--apple-dark);
-      padding: 10px 14px;
-      direction: ltr;
-      text-align: left;
       font-family: var(--font-latin);
-      min-width: 0; /* Prevents long placeholder from expanding flex container on mobile */
+      background: var(--background);
+      border: 1px solid var(--input);
+      border-radius: var(--radius);
+      padding: 0.625rem 1rem;
+      font-size: 0.9375rem;
+      color: var(--foreground);
+      transition: border-color 0.15s ease, box-shadow 0.15s ease;
+      width: 100%;
+    }
+    .search-input:focus {
+      outline: none;
+      border-color: var(--ring);
+      box-shadow: 0 0 0 2px hsla(240, 5.9%, 10%, 0.1);
+    }
+    .search-input::placeholder {
+      color: var(--muted-foreground);
     }
     /* Dynamic text-direction based on language input */
     .search-input:placeholder-shown {
@@ -903,19 +973,24 @@
     
     /* Badges */
     .badge {
-      font-size: 11px; 
-      font-weight: 700; 
-      padding: 4px 12px;
-      border-radius: var(--radius-pill); 
-      border: 1px solid transparent;
+      display: inline-flex;
+      align-items: center;
+      gap: 0.25rem;
+      border-radius: var(--radius-pill);
+      padding: 0.125rem 0.625rem;
+      font-size: 0.75rem;
+      font-weight: 600;
       text-transform: uppercase;
-      letter-spacing: 0.02em;
+      letter-spacing: 0.03em;
+      border: 1px solid var(--border);
+      background: var(--secondary);
+      color: var(--secondary-foreground);
     }
     .b-sahih { background: #eafbee; color: #1e7e34; border-color: rgba(30, 126, 52, 0.15); }
-    .b-hasan { background: #fffbe6; color: #d39e00; border-color: rgba(211, 158, 0, 0.15); }
-    .b-dhaif { background: #fdf2f2; color: #dc3545; border-color: rgba(220, 53, 69, 0.15); }
-    .b-maudu { background: #f2f2f5; color: #6c757d; border-color: rgba(108, 117, 125, 0.15); }
-    .b-hasan-sahih { background: linear-gradient(135deg, #fffbe6, #eafbee); color: #8e7806; border-color: rgba(142, 120, 6, 0.2); }
+    .b-hasan { background: var(--gold-light); color: var(--gold); border: 1px solid var(--gold); }
+    .b-dhaif { background: var(--red-light); color: var(--red); border: 1px solid var(--red); }
+    .b-maudu { background: var(--purple-light); color: var(--purple); border: 1px solid var(--purple); }
+    .b-hasan-sahih { background: linear-gradient(135deg, var(--gold-light), var(--green-light)); color: var(--gold); border: 1px solid var(--gold); }
     .b-src { background: var(--apple-bg); color: var(--apple-grey); border-color: var(--apple-light-grey); }
     
     .hadis-text {
@@ -968,23 +1043,31 @@
       max-width: fit-content;
     }
     .tab-btn {
-      padding: 8px 18px; 
-      border-radius: var(--radius-sm);
-      font-size: 13px; 
-      font-weight: 600; 
-      border: none;
-      cursor: pointer; 
-      background: none; 
-      color: var(--apple-grey); 
-      transition: all 0.2s ease;
+      padding: 0.5rem 1rem;
+      font-family: var(--font-latin);
+      font-weight: 500;
+      font-size: 0.8125rem;
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      background: transparent;
+      color: var(--muted-foreground);
+      cursor: pointer;
+      transition: all 0.15s ease;
+      display: inline-flex;
+      align-items: center;
+      gap: 0.375rem;
+    }
+    .tab-btn:hover {
+      background: var(--accent);
+      color: var(--accent-foreground);
     }
     .tab-btn:hover { 
       color: var(--apple-dark); 
     }
-    .tab-btn.active { 
-      background: var(--apple-white); 
-      color: var(--apple-dark);
-      box-shadow: 0 1px 3px rgba(0,0,0,0.1);
+    .tab-btn.active {
+      background: var(--primary);
+      color: var(--primary-foreground);
+      border-color: var(--primary);
     }
     
     .tab-panel { 
@@ -2045,10 +2128,10 @@
 
     /* Dark Mode Badge Overrides */
     body.dark-theme .b-sahih { background: #162f1c !important; color: #51c472 !important; border-color: rgba(81, 196, 114, 0.2) !important; }
-    body.dark-theme .b-hasan { background: #2f2816 !important; color: #ecc448 !important; border-color: rgba(236, 196, 72, 0.2) !important; }
-    body.dark-theme .b-dhaif { background: #3c1e1e !important; color: #ff6b6b !important; border-color: rgba(255, 107, 107, 0.2) !important; }
-    body.dark-theme .b-maudu { background: #242426 !important; color: #a1a1a6 !important; border-color: rgba(161, 161, 166, 0.2) !important; }
-    body.dark-theme .b-hasan-sahih { background: linear-gradient(135deg, #2f2816, #162f1c) !important; color: #dfbe59 !important; border-color: rgba(223, 190, 89, 0.2) !important; }
+    body.dark-theme .b-hasan, .dark .b-hasan { background: var(--gold-light) !important; color: var(--gold) !important; border-color: var(--gold) !important; }
+    body.dark-theme .b-dhaif, .dark .b-dhaif { background: var(--red-light) !important; color: var(--red) !important; border-color: var(--red) !important; }
+    body.dark-theme .b-maudu, .dark .b-maudu { background: var(--purple-light) !important; color: var(--purple) !important; border-color: var(--purple) !important; }
+    body.dark-theme .b-hasan-sahih, .dark .b-hasan-sahih { background: linear-gradient(135deg, var(--gold-light), var(--green-light)) !important; color: var(--gold) !important; border-color: var(--gold) !important; }
     body.dark-theme .api-notice { background: #2c2516 !important; color: #e5b842 !important; border-color: rgba(229, 184, 66, 0.2) !important; }
 
     /* Dark Mode Rawi Node Background overrides */
@@ -2056,12 +2139,12 @@
     body.dark-theme .rawi-node.rc-sahabat-border { background: linear-gradient(to right, rgba(229, 184, 66, 0.08), var(--apple-white)) !important; }
     body.dark-theme .rawi-node.rc-tsiqah-border { background: linear-gradient(to right, rgba(72, 160, 106, 0.08), var(--apple-white)) !important; }
     body.dark-theme .rawi-node.rc-shaduq-border { background: linear-gradient(to right, rgba(77, 163, 255, 0.08), var(--apple-white)) !important; }
-    body.dark-theme .rawi-node.rc-dhaif-border { background: linear-gradient(to right, rgba(255, 107, 107, 0.08), var(--apple-white)) !important; }
+    body.dark-theme .rawi-node.rc-dhaif-border, .dark .rawi-node.rc-dhaif-border { background: linear-gradient(to right, var(--red-light), var(--card)) !important; }
     body.dark-theme .rawi-node.rc-imam-border { background: linear-gradient(to right, rgba(112, 72, 232, 0.08), var(--apple-white)) !important; }
 
     /* Dark Mode Rawi Credibility Badges overrides */
     body.dark-theme .rc-mashum { background: #2f2509 !important; color: #ecc448 !important; }
-    body.dark-theme .rc-dhaif { background: #3c1e1e !important; color: #ff6b6b !important; }
+    body.dark-theme .rc-dhaif, .dark .rc-dhaif { background: var(--red-light) !important; color: var(--red) !important; }
     body.dark-theme .rc-imam { background: #20134a !important; color: #9c82f2 !important; }
     body.dark-theme .rc-sahabat { background: #2f2816 !important; color: #ecc448 !important; }
     body.dark-theme .rc-tsiqah { background: #162f1c !important; color: #51c472 !important; }
@@ -3192,15 +3275,17 @@ body.dark-theme .clear-btn:hover {
   line-height: 1.45;
 }
 .quick-takhrij-badge {
-  font-size: 10px;
-  font-weight: 600;
-  color: var(--accent-gold);
-  background: rgba(184, 134, 11, 0.1);
-  padding: 2px 9px;
-  border-radius: 999px;
-  border: 1px solid rgba(184, 134, 11, 0.2);
-  margin-left: 2px;
-}
+      display: inline-flex;
+      align-items: center;
+      gap: 0.25rem;
+      border-radius: var(--radius-pill);
+      padding: 0.25rem 0.75rem;
+      font-size: 0.75rem;
+      font-weight: 600;
+      background: var(--blue-light);
+      color: var(--blue);
+      border: 1px solid var(--blue);
+    }
 .quick-takhrij-box {
   display: flex;
   gap: 10px;
@@ -3267,7 +3352,7 @@ body.dark-theme .clear-btn:hover {
   letter-spacing: 0.02em;
 }
 .book-grade-chip.sahih { color: #2e7d32; background: rgba(46, 125, 50, 0.08); border-color: rgba(46, 125, 50, 0.2); }
-.book-grade-chip.hasan { color: #b8860b; background: rgba(184, 134, 11, 0.1); border-color: rgba(184, 134, 11, 0.25); }
+.book-grade-chip.hasan { color: var(--gold); background: var(--gold-light); border-color: var(--gold); }
 .book-grade-chip.dhaif { color: #c62828; background: rgba(198, 40, 40, 0.08); border-color: rgba(198, 40, 40, 0.2); }
 
 /* Kitab info banner di detail kitab */
