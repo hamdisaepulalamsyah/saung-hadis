@@ -1030,7 +1030,7 @@
       background: var(--card-detail-bg);
     }
     .card-detail.open { 
-      display: block; 
+      display: block !important; 
     }
     
     .tab-row { 
@@ -1070,12 +1070,12 @@
       border-color: var(--primary);
     }
     
-    .tab-panel:not(.active) { 
-      display: none; 
+    .tab-panel { 
+      display: none !important;
       animation: fadeIn 0.4s ease;
     }
-    .card-detail .tab-panel.active, .tab-panel.active { 
-      display: block !important; 
+    .tab-panel.active { 
+      display: block !important;
     }
     
     @keyframes fadeIn {

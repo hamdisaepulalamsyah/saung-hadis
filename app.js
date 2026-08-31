@@ -1842,6 +1842,11 @@ async function toggleCard(headerEl) {
           const content = buildCardDetailContent(h, q);
           det.innerHTML = content;
           det.setAttribute('data-loaded', 'true');
+          // CRITICAL: Force first tab visible via inline style
+          const firstPanel = det.querySelector('.tab-panel-matan');
+          if (firstPanel) firstPanel.style.display = 'block';
+          const firstBtn = det.querySelector('.tab-btn');
+          if (firstBtn) { firstBtn.classList.add('active'); firstBtn.style.fontWeight = '700'; }
           // Resolve transliterations inside the newly rendered tabs
           resolveTransliterationPlaceholders();
           // Lazy-load verifikasi resmi sunnah.com per kitab (badge muncul setelah siap)
@@ -1865,14 +1870,42 @@ async function toggleCard(headerEl) {
 // TABS SWITCHING
 // ==========================================================================
 function switchTab(tab, btn) {
-  const detail = btn.closest('.card-detail');
-  detail.querySelectorAll('.tab-panel').forEach(p => p.classList.remove('active'));
+  // Defensive: walk up DOM to find card-detail (might be multiple levels up)
+  let detail = btn.closest('.card-detail');
+  if (!detail) {
+    // Fallback: walk up manually
+    let el = btn;
+    while (el && el.parentElement) {
+      el = el.parentElement;
+      if (el.classList && el.classList.contains('card-detail')) { detail = el; break; }
+    }
+  }
+  if (!detail) {
+    console.warn('[switchTab] card-detail not found for tab:', tab);
+    return;
+  }
   
+  // Remove active from ALL tab panels and reset inline styles
+  detail.querySelectorAll('.tab-panel').forEach(p => {
+    p.classList.remove('active');
+    p.style.display = '';
+  });
+  const tabRow = detail.querySelector('.tab-row') || btn.closest('.tab-row');
+  if (tabRow) tabRow.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
+  
+  // Activate the target panel
   const target = detail.querySelector('.tab-panel-' + tab);
-  if (target) target.classList.add('active');
+  if (target) {
+    target.classList.add('active');
+    // Force display via inline style as belt-and-suspenders
+    target.style.display = 'block';
+  } else {
+    console.warn('[switchTab] panel not found:', '.tab-panel-' + tab);
+  }
   
-  btn.closest('.tab-row').querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
+  // Activate the clicked button
   btn.classList.add('active');
+  btn.style.fontWeight = '700';
 }
 
 // ==========================================================================
@@ -3098,6 +3131,11 @@ async function openHadithFromJelajah(id, skipPush = false) {
           const content = buildCardDetailContent(hadis, q);
           det.innerHTML = content;
           det.setAttribute('data-loaded', 'true');
+          // CRITICAL: Force first tab visible via inline style
+          const firstPanel2 = det.querySelector('.tab-panel-matan');
+          if (firstPanel2) firstPanel2.style.display = 'block';
+          const firstBtn2 = det.querySelector('.tab-btn');
+          if (firstBtn2) { firstBtn2.classList.add('active'); firstBtn2.style.fontWeight = '700'; }
           resolveTransliterationPlaceholders();
           // Lazy-load parallel index lalu re-render riwayat paralel (syāhid/mutāba'ah)
           ensureParallelIndexLoaded().then(() => {
@@ -3107,6 +3145,9 @@ async function openHadithFromJelajah(id, skipPush = false) {
                 const content2 = buildCardDetailContent(hadis, q);
                 det.innerHTML = content2;
                 det.setAttribute('data-loaded', 'true');
+                // CRITICAL: Force first tab visible after parallel re-render
+                const fp3 = det.querySelector('.tab-panel-matan');
+                if (fp3) fp3.style.display = 'block';
                 resolveTransliterationPlaceholders();
               } catch(e) { console.warn('[parallel re-render error]', e); }
             }
