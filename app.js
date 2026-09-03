@@ -581,9 +581,8 @@ async function ensureHadithDetails(h) {
   if (typeof h.id === 'string' && h.id.startsWith('dyn_')) {
     return h;
   }
-  // Jangan menganggap detail lengkap hanya karena sanad/ulama/mukhrij ada;
-  // hukum_detail diperlukan agar tab Hukum tidak berhenti pada data indeks ringkas.
-  if (Array.isArray(h.sanad) && Array.isArray(h.ulama) && Array.isArray(h.mukhrij) && h.hukum_detail) {
+  // Metadata detail lengkap sudah tersedia; hukum_detail boleh kosong pada data lama.
+  if (Array.isArray(h.sanad) && Array.isArray(h.ulama) && Array.isArray(h.mukhrij)) {
     return h;
   }
   const chunkIdx = Math.floor((h.id - 1) / 500);
@@ -631,7 +630,8 @@ async function ensureHadithDetails(h) {
       }
     }
   }
-  const fullHadith = chunkData.find(item => item.id === h.id);
+  const items = Array.isArray(chunkData) ? chunkData : (Array.isArray(chunkData?.hadiths) ? chunkData.hadiths : []);
+  const fullHadith = items.find(item => String(item.id) === String(h.id));
   if (fullHadith) {
     h.sanad = fullHadith.sanad || [];
     h.ulama = fullHadith.ulama || [];
