@@ -109,7 +109,7 @@ const FALLBACK_HADIS_DB = [
   },
   {
     id: 4,
-    arabic: "مِنْ حُسْنِ إِسْلَامِ الْمَرْءِ تَرْكُهُ مَا لَا يَعْنِيهِ",
+    arabic: "مِنْ حُسْنِ إِسْلَامِ الْم��رْءِ تَرْكُهُ مَا لَا يَعْنِيهِ",
     terjemah: "Di antara kebaikan Islam seseorang adalah meninggalkan hal-hal yang tidak bermanfaat baginya.",
     status: "hasan",
     rawi_awal: "Abū Hurayrah رضي الله عنه",
@@ -638,7 +638,8 @@ async function ensureHadithDetails(h) {
     h.rawi_awal = fullHadith.rawi_awal || h.rawi_awal || '';
     h.sources = fullHadith.sources || h.sources || [];
     h.status = fullHadith.status || h.status || '';
-    h.terjemah = fullHadith.terjemah;
+    // Jangan menimpa fallback terjemahan dengan undefined dari chunk lama.
+    // Nilai sebelumnya sudah dipertahankan oleh assignment defensif di atas.
     // Fallback terjemah AI (placeholder → terjemah lengkap) di SUMBER, biar semua
     // pemakaian h.terjemah (snippet, share, paralel) ikut kebeneran
     if (AI_TRANSLATIONS_BY_ID && (!h.terjemah || h.terjemah.toLowerCase().includes('belum tersedia'))) {
@@ -730,7 +731,10 @@ function ensureParallelIndexLoaded() {
 function findParallelRiwayat(h) {
   if (!h) return [];
   const results = [];
-  const seenIds = new Set([h.id]);
+  const currentId = String(h.id);
+  const seenIds = new Set([currentId]);
+  const markSeen = (id) => seenIds.add(String(id));
+  const isSeen = (id) => seenIds.has(String(id));
   // 1) Jalur lama: riwayat sesumber-kitab & nomor sama (dari SOURCE_LOOKUP)
   if (h.mukhrij && h.mukhrij.length) {
     h.mukhrij.forEach(m => {
@@ -739,11 +743,11 @@ function findParallelRiwayat(h) {
       const key = buildSourceKey(bKey, m.no);
       if (!key) return;
       const id = SOURCE_LOOKUP[key];
-      if (id !== undefined && !seenIds.has(id)) {
+      if (id !== undefined && !isSeen(id)) {
         const other = HADIS_ID_MAP[id];
         if (other) {
-          seenIds.add(id);
-          results.push({ hadith: other, source: m, sim: 1, mode: 'source-sama' });
+          markSeen(id);
+          results.push({ hadith: other, source: normalizeMukhrijSource(m), sim: 1, mode: 'source-sama' });
         }
       }
     });
@@ -753,10 +757,10 @@ function findParallelRiwayat(h) {
     const entries = PARALLEL_INDEX[h.id];
     const utamaRawi = normalizeRawiAwal(h.rawi_awal || (h.sanad && h.sanad[1] ? h.sanad[1].name_translit : ''));
     for (const [pid, sim] of entries) {
-      if (seenIds.has(pid)) continue;
+      if (isSeen(pid)) continue;
       const other = HADIS_ID_MAP[pid] || findHadith(pid);
       if (!other) continue;
-      seenIds.add(pid);
+      markSeen(pid);
       let src = (other.mukhrij && other.mukhrij[0]) ? normalizeMukhrijSource(other.mukhrij[0]) : null;
       if (!src && other.sources && other.sources.length) {
         src = normalizeMukhrijSource(other.sources[0]);
@@ -2662,7 +2666,7 @@ function findBio(nama) {
     'imam muslim': "Muslim ibn al-Ḥajjāj",
     'abudawud': "Abū Dāwud al-Sijistānī",
     'abu dawud': "Abū Dāwud al-Sijistānī",
-    'tirmidzi': "Muḥammad ibn ʿĪsā al-Tirmidhī",
+    'tirmidzi': "Muḥammad ibn ��Īsā al-Tirmidhī",
     'tirmidhi': "Muḥammad ibn ʿĪsā al-Tirmidhī",
     'nasai': "Aḥmad ibn Shuʿayb al-Nasāʾī",
     'ibnu majah': "Ibn Mājah",
