@@ -1520,7 +1520,10 @@ function buildCard(h, q = "") {
   const shortTransText = h.terjemah.substring(0, 130) + (h.terjemah.length > 130 ? '...' : '');
   const highlightedShortTerjemah = q ? highlightIndonesian(shortTransText, q) : escapeHtml(shortTransText);
 
-  const hasDetails = !!(h.sanad && h.ulama && h.mukhrij && h.hukum_detail);
+  // Detail dapat dirender dari metadata ringkas maupun chunk lengkap.
+  // Jangan menunggu field opsional seperti hukum_detail karena banyak dataset
+  // menyimpannya sebagai status/sources saja.
+  const hasDetails = !!(h && (h.arabic || h.terjemah || h.status || h.sources));
   const detailHtml = hasDetails ? (() => { try { return buildCardDetailContent(h, q); } catch(e) { console.error('[buildCard] render error:', e); return `<div class="api-notice" style="color:#dc3545;text-align:center;padding:2rem;">Gagal render detail: ${e.message}</div>`; } })() : `
     <div class="api-notice" style="margin: 1.5rem auto; text-align: center; color: var(--apple-grey);">
       <div class="db-loading-spinner" style="margin: 0 auto 12px; border: 3px solid rgba(184,134,11,0.1); border-top: 3px solid var(--accent-gold); width: 24px; height: 24px; border-radius: 50%; animation: db-spin 0.8s linear infinite;"></div>
@@ -1565,10 +1568,20 @@ function buildCard(h, q = "") {
 function buildCardDetailContent(h, q = "") {
   h.terjemah = h.terjemah || '';
   h.arabic = h.arabic || '';
-  h.sources = Array.isArray(h.sources) ? h.sources : [];
-  h.ulama = Array.isArray(h.ulama) ? h.ulama : [];
-  h.mukhrij = Array.isArray(h.mukhrij) ? h.mukhrij.filter(Boolean) : [];
+  h.sources = Array.isArray(h.sources) ? h.sources.filter(Boolean) : [];
+  h.ulama = Array.isArray(h.ulama) ? h.ulama.filter(Boolean) : [];
   h.sanad = Array.isArray(h.sanad) ? h.sanad.filter(Boolean) : [];
+  // Dataset ringkas hanya memiliki `sources`; ubah setiap sumber menjadi
+  // entri katalog agar tab Mukhrij selalu terisi.
+  const sourceEntries = h.sources.map((source) => {
+    if (source && typeof source === 'object') return source;
+    const text = String(source || '').trim();
+    const match = text.match(/^(.*?)\s+No\.?\s*(\d+)$/i);
+    const name = (match ? match[1] : text).trim();
+    return { n_translit: name, n_ar: '', b_translit: '', b_ar: '', no: match ? match[2] : '—', url: 'https://dorar.net' };
+  });
+  h.mukhrij = (Array.isArray(h.mukhrij) ? h.mukhrij.filter(Boolean) : []).concat(sourceEntries)
+    .filter((entry, index, list) => list.findIndex((item) => JSON.stringify(item) === JSON.stringify(entry)) === index);
   // Terjemah AI fallback untuk placeholder
   const aiTd = getAiTranslationSync(h);
   if ((!h.terjemah || h.terjemah.toLowerCase().includes('belum tersedia')) && aiTd) {
@@ -1806,7 +1819,7 @@ function buildCardDetailContent(h, q = "") {
         </div>
         <span class="badge ${getBadgeClass(minasaStatus)}" style="font-size: 13px; padding: 6px 16px;">${minasaVerdict}</span>
       </div>
-      <div class="hukum-desc" style="margin-top: 1rem;">${h.hukum_detail || '<em style="color:var(--apple-grey);">Detail hukum belum tersedia.</em>'}</div>
+      <div class="hukum-desc" style="margin-top: 1rem;">${escapeHtml(h.hukum_detail || `Status hadis: ${getBadgeTranslitLabel(h.status)}. Penilaian rinci dari sumber takhrij akan ditampilkan apabila tersedia pada dataset.`)}</div>
       
       ${ulamaHtml ? `
         <div class="section-label" style="margin-top: 2rem;">Penilaian Kritikus Ulama Klasik</div>
