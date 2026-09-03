@@ -369,7 +369,8 @@ function getVerificationSync(m) {
 
 function getHadithBookKeys(h) {
   const keys = [];
-  for (const m of (h.mukhrij || [])) {
+  for (const rawSource of (h.mukhrij || [])) {
+    const m = normalizeMukhrijSource(rawSource);
     const bk = classifyMukhrijBook(m.n_translit);
     if (bk && !keys.includes(bk)) keys.push(bk);
   }
@@ -394,7 +395,9 @@ function verifBadgeHtml(v, bookKey) {
 }
 
 function buildMukhrijListHtml(h) {
-  const base = (h.mukhrij || []).map((m) => {
+  const base = (h.mukhrij || []).map((rawSource) => {
+    // Data lama memakai beberapa nama properti berbeda; satukan sebelum dirender.
+    const m = { ...rawSource, ...normalizeMukhrijSource(rawSource) };
     let kitabAr = "";
     let babAr = "";
     if (m.b_ar) {
@@ -578,7 +581,9 @@ async function ensureHadithDetails(h) {
   if (typeof h.id === 'string' && h.id.startsWith('dyn_')) {
     return h;
   }
-  if (h.sanad && h.ulama && h.mukhrij) {
+  // Jangan menganggap detail lengkap hanya karena sanad/ulama/mukhrij ada;
+  // hukum_detail diperlukan agar tab Hukum tidak berhenti pada data indeks ringkas.
+  if (Array.isArray(h.sanad) && Array.isArray(h.ulama) && Array.isArray(h.mukhrij) && h.hukum_detail) {
     return h;
   }
   const chunkIdx = Math.floor((h.id - 1) / 500);
@@ -736,8 +741,9 @@ function findParallelRiwayat(h) {
   const markSeen = (id) => seenIds.add(String(id));
   const isSeen = (id) => seenIds.has(String(id));
   // 1) Jalur lama: riwayat sesumber-kitab & nomor sama (dari SOURCE_LOOKUP)
-  if (h.mukhrij && h.mukhrij.length) {
-    h.mukhrij.forEach(m => {
+  if (Array.isArray(h.mukhrij) && h.mukhrij.length) {
+    h.mukhrij.forEach(rawSource => {
+      const m = normalizeMukhrijSource(rawSource);
       const bKey = classifyMukhrijBook(m.n_translit);
       if (!bKey) return;
       const key = buildSourceKey(bKey, m.no);
