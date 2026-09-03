@@ -1917,27 +1917,37 @@ function switchTab(tab, btn) {
     return;
   }
   
-  // Remove active from ALL tab panels and reset inline styles
-  detail.querySelectorAll('.tab-panel').forEach(p => {
-    p.classList.remove('active');
-    p.style.display = '';
+  // Toggle visibility explicitly. The detail markup is injected dynamically and
+  // some cached CSS versions apply !important to .tab-panel, so relying only on
+  // the active class can leave the selected panel visually empty.
+  const panels = detail.querySelectorAll('.tab-panel');
+  panels.forEach((panel) => {
+    const isTarget = panel.classList.contains('tab-panel-' + tab);
+    panel.classList.toggle('active', isTarget);
+    panel.hidden = !isTarget;
+    panel.style.setProperty('display', isTarget ? 'block' : 'none', 'important');
+    panel.setAttribute('aria-hidden', String(!isTarget));
   });
+
   const tabRow = detail.querySelector('.tab-row') || btn.closest('.tab-row');
-  if (tabRow) tabRow.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
-  
-  // Activate the target panel
-  const target = detail.querySelector('.tab-panel-' + tab);
-  if (target) {
-    target.classList.add('active');
-    // Force display via inline style as belt-and-suspenders
-    target.style.display = 'block';
-  } else {
-    console.warn('[switchTab] panel not found:', '.tab-panel-' + tab);
+  if (tabRow) {
+    tabRow.querySelectorAll('.tab-btn').forEach((button) => {
+      const isSelected = button === btn;
+      button.classList.toggle('active', isSelected);
+      button.style.fontWeight = isSelected ? '700' : '';
+      button.setAttribute('aria-selected', String(isSelected));
+    });
   }
-  
-  // Activate the clicked button
-  btn.classList.add('active');
-  btn.style.fontWeight = '700';
+
+  const target = detail.querySelector('.tab-panel-' + tab);
+  if (!target) {
+    console.warn('[switchTab] panel not found:', '.tab-panel-' + tab);
+    return;
+  }
+
+  // Keep the selected panel usable for keyboard and screen-reader navigation.
+  target.removeAttribute('hidden');
+  target.scrollIntoView({ block: 'nearest', behavior: 'smooth' });
 }
 
 // ==========================================================================
@@ -3336,7 +3346,7 @@ Diunduh dari Saung Hadis. Created by ILHA24.
 // ==========================================================================
 const CRED_EXPLANATION = {
   "ma'shum": {
-    label: "Ma‘ṣūm (Terjaga dari Dosa & Salah)",
+    label: "Ma‘��ūm (Terjaga dari Dosa & Salah)",
     desc: "Derajat tertinggi dan mutlak, khusus disematkan kepada baginda Rasulullah Muhammad ﷺ. Semua ucapan, perbuatan, dan ketetapan beliau merupakan wahyu yang terhindar dari kekeliruan."
   },
   "sahabat": {
