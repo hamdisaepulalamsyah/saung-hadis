@@ -653,7 +653,34 @@ async function ensureHadithDetails(h) {
 // Fast id → hadith object map, built during groupHadithsByBook
 
 function buildSourceKey(bookKeyword, number) {
-  return bookKeyword + '_' + number.toString().trim();
+  const normalizedBook = String(bookKeyword || '').trim();
+  const normalizedNumber = String(number ?? '').trim();
+  if (!normalizedBook || !normalizedNumber) return null;
+  return normalizedBook + '_' + normalizedNumber;
+}
+
+function inlineHandlerArg(value) {
+  // Encode values passed through legacy inline handlers without breaking quotes.
+  return encodeURIComponent(String(value ?? ''));
+}
+
+function decodeInlineHandlerArg(value) {
+  try { return decodeURIComponent(String(value ?? '')); } catch (_) { return String(value ?? ''); }
+}
+
+function normalizeMukhrijSource(source) {
+  if (!source) return null;
+  if (typeof source === 'object') {
+    return {
+      n_translit: String(source.n_translit || source.book || source.name || ''),
+      n_ar: String(source.n_ar || ''),
+      no: String(source.no ?? source.number ?? '').trim(),
+      url: source.url || ''
+    };
+  }
+  const text = String(source);
+  const match = text.match(/^(.*?)\s+No\.?\s*(.+)$/i);
+  return { n_translit: (match ? match[1] : text).trim(), n_ar: '', no: (match ? match[2] : '').trim(), url: '' };
 }
 
 function extractSourceBookKey(sourceStr) {
@@ -671,10 +698,11 @@ function extractSourceBookKey(sourceStr) {
 }
 
 function findHadithByMukhrij(m) {
-  const bKey = classifyMukhrijBook(m.n_translit);
+  if (!m) return null;
+  const bKey = classifyMukhrijBook(String(m.n_translit || ''));
   if (!bKey) return null;
-  const targetNo = m.no.toString().trim();
-  const key = buildSourceKey(bKey, targetNo);
+  const key = buildSourceKey(bKey, m.no);
+  if (!key) return null;
   const id = SOURCE_LOOKUP[key];
   if (id !== undefined) {
     return HADIS_ID_MAP[id] || null;
@@ -708,8 +736,8 @@ function findParallelRiwayat(h) {
     h.mukhrij.forEach(m => {
       const bKey = classifyMukhrijBook(m.n_translit);
       if (!bKey) return;
-      const targetNo = m.no.toString().trim();
-      const key = buildSourceKey(bKey, targetNo);
+      const key = buildSourceKey(bKey, m.no);
+      if (!key) return;
       const id = SOURCE_LOOKUP[key];
       if (id !== undefined && !seenIds.has(id)) {
         const other = HADIS_ID_MAP[id];
@@ -729,15 +757,9 @@ function findParallelRiwayat(h) {
       const other = HADIS_ID_MAP[pid] || findHadith(pid);
       if (!other) continue;
       seenIds.add(pid);
-      let src = (other.mukhrij && other.mukhrij[0]) ? other.mukhrij[0] : null;
+      let src = (other.mukhrij && other.mukhrij[0]) ? normalizeMukhrijSource(other.mukhrij[0]) : null;
       if (!src && other.sources && other.sources.length) {
-        const s0 = other.sources[0];
-        const parts = s0.split(' No. ');
-        src = {
-          n_translit: parts[0] || '',
-          n_ar: '',
-          no: parts[1] || ''
-        };
+        src = normalizeMukhrijSource(other.sources[0]);
       }
       // Klasifikasi ilmiah: Mutāba'ah bila rawi awal (sahabat) SAMA — penguat jalur;
       // Syāhid bila rawi awal BEDA — penguat dari sahabat lain. (Fuzzy: varian nama & honorifik dibuang)
@@ -896,7 +918,7 @@ function transliterateArabic(text) {
     'ب': 'b', 'ت': 't', 'ث': 'th', 'ج': 'j', 'ح': 'ḥ', 'خ': 'kh',
     'د': 'd', 'ذ': 'dh', 'ر': 'r', 'ز': 'z', 'س': 's', 'ش': 'sh',
     'ص': 'ṣ', 'ض': 'ḍ', 'ط': 'ṭ', 'ظ': 'ẓ', 'ع': '‘', 'غ': 'gh',
-    'ف': 'f', 'ق': 'q', 'ك': 'k', 'ل': 'l', 'م': 'm', 'ن': 'n',
+    '��': 'f', 'ق': 'q', 'ك': 'k', 'ل': 'l', 'م': 'm', 'ن': 'n',
     'ه': 'h', 'و': 'w', 'ي': 'y', 'ة': 'h', 'ى': 'á',
     '\u064E': 'a', '\u064F': 'u', '\u0650': 'i',
     '\u064C': 'un', '\u064B': 'an', '\u064D': 'in',
@@ -1533,10 +1555,10 @@ function buildCard(h, q = "") {
 function buildCardDetailContent(h, q = "") {
   h.terjemah = h.terjemah || '';
   h.arabic = h.arabic || '';
-  h.sources = h.sources || [];
-  h.ulama = h.ulama || [];
-  h.mukhrij = h.mukhrij || [];
-  h.sanad = h.sanad || [];
+  h.sources = Array.isArray(h.sources) ? h.sources : [];
+  h.ulama = Array.isArray(h.ulama) ? h.ulama : [];
+  h.mukhrij = Array.isArray(h.mukhrij) ? h.mukhrij.filter(Boolean) : [];
+  h.sanad = Array.isArray(h.sanad) ? h.sanad.filter(Boolean) : [];
   // Terjemah AI fallback untuk placeholder
   const aiTd = getAiTranslationSync(h);
   if ((!h.terjemah || h.terjemah.toLowerCase().includes('belum tersedia')) && aiTd) {
@@ -1565,18 +1587,18 @@ function buildCardDetailContent(h, q = "") {
   }
 
   // ULAMA VERDICTS
-  const classicalUlama = h.ulama.filter(u => !u.n.toLowerCase().includes('minasa'));
+  const classicalUlama = h.ulama.filter(u => u && String(u.n || '').trim() && !String(u.n).toLowerCase().includes('minasa'));
   const ulamaHtml = classicalUlama.map(u => `
     <div class="ulama-item">
-      <span class="ulama-name">${u.n}</span>
-      <span class="badge ${getBadgeClass(u.s)}">${getBadgeTranslitLabel(u.s)}</span>
+      <span class="ulama-name">${escapeHtml(u.n)}</span>
+      <span class="badge ${getBadgeClass(u.s || '')}">${escapeHtml(getBadgeTranslitLabel(u.s || ''))}</span>
     </div>
   `).join('');
   
   // Extract Al-Minasa verdict
-  const minasaVerdictObj = h.ulama.find(u => u.n.toLowerCase().includes('minasa'));
-  const minasaVerdict = minasaVerdictObj ? minasaVerdictObj.v : getBadgeTranslitLabel(h.status);
-  const minasaStatus = minasaVerdictObj ? minasaVerdictObj.s : h.status;
+  const minasaVerdictObj = h.ulama.find(u => u && String(u.n || '').toLowerCase().includes('minasa'));
+  const minasaVerdict = minasaVerdictObj ? (minasaVerdictObj.v || getBadgeTranslitLabel(minasaVerdictObj.s || h.status)) : getBadgeTranslitLabel(h.status);
+  const minasaStatus = minasaVerdictObj ? (minasaVerdictObj.s || h.status) : h.status;
   
   // BOOK COMPILERS / MUKHRIJ — dirender via buildMukhrijListHtml(h) (dgn verifikasi sunnah.com)
 
