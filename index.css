@@ -2549,6 +2549,14 @@
       }
     }
 
+    /* Emergency tab rendering override: keep dynamically injected detail panels visible. */
+    .card-detail.open .tab-panel { display: none !important; }
+    .card-detail.open .tab-panel.active { display: block !important; visibility: visible !important; opacity: 1 !important; }
+    .card-detail.open .tab-panel[hidden] { display: none !important; }
+    .card-detail.open .tab-panel-mukhrij.active,
+    .card-detail.open .tab-panel-hukum.active,
+    .card-detail.open .tab-panel-takhrij.active { min-height: 72px; }
+
     /* ==========================================================================
        PENJELAJAH KITAB (Book Explorer) STYLES
        ========================================================================== */
