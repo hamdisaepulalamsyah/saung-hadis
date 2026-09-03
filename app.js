@@ -395,7 +395,10 @@ function verifBadgeHtml(v, bookKey) {
 }
 
 function buildMukhrijListHtml(h) {
-  const base = (h.mukhrij || []).map((rawSource) => {
+  const rawSources = Array.isArray(h.mukhrij) && h.mukhrij.length
+    ? h.mukhrij
+    : (Array.isArray(h.sources) ? h.sources : []);
+  const base = rawSources.map((rawSource) => {
     // Data lama memakai beberapa nama properti berbeda; satukan sebelum dirender.
     const m = { ...rawSource, ...normalizeMukhrijSource(rawSource) };
     let kitabAr = "";
@@ -582,7 +585,9 @@ async function ensureHadithDetails(h) {
     return h;
   }
   // Metadata detail lengkap sudah tersedia; hukum_detail boleh kosong pada data lama.
-  if (Array.isArray(h.sanad) && Array.isArray(h.ulama) && Array.isArray(h.mukhrij)) {
+  const hasLoadedDetail = Array.isArray(h.sanad) && Array.isArray(h.ulama) && Array.isArray(h.mukhrij)
+    && (h.sanad.length > 0 || h.ulama.length > 0 || h.mukhrij.length > 0 || h.hukum_detail);
+  if (hasLoadedDetail) {
     return h;
   }
   const chunkIdx = Math.floor((h.id - 1) / 500);
