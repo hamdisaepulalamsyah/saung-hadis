@@ -1,6 +1,4 @@
 node_modules/
-hadis_db.js
-hadis_db.json
 *.py
 hadis_mentah.txt
 push.bat

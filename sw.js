@@ -18,7 +18,7 @@ const APP_ASSETS = [
 ];
 
 const FONT_ORIGINS = ['https://fonts.googleapis.com', 'https://fonts.gstatic.com'];
-const NO_CACHE_PATTERNS = ['/hadis_db.json', '/hadis_search_index.json'];
+const NO_CACHE_PATTERNS = ['/hadis_search_index_slim.json'];
 
 // INSTALL: cache each asset individually so one failure doesn't kill the whole install
 self.addEventListener('install', (e) => {

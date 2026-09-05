@@ -4088,52 +4088,8 @@ async function loadHadisDatabase() {
   } catch (error) {
     console.warn("Gagal fetch hadis_search_index.json. Mencoba memuat via hadis_search_index.js cadangan...", error);
   }
-  
-  // 3. Try hadis_db.json (full database) as second network fallback
-  try {
-    setLoadProgress(50, "Mencoba memuat database lengkap...");
-    const response2 = await fetch('hadis_db.json');
-    if (response2.ok) {
-      const reader2 = response2.body.getReader();
-      const contentLength2 = +response2.headers.get('Content-Length');
-      let receivedLength2 = 0;
-      let chunks2 = [];
-      while(true) {
-        const {done, value} = await reader2.read();
-        if (done) break;
-        chunks2.push(value);
-        receivedLength2 += value.length;
-        const percent2 = contentLength2 ? Math.round((receivedLength2 / contentLength2) * 100) : null;
-        if (percent2 !== null) {
-          setLoadProgress(Math.round(50 + percent2 * 0.4), `Mengunduh database hadis: ${percent2}% (${(receivedLength2/1024/1024).toFixed(1)} MB)...`);
-        }
-      }
-      setLoadProgress(92, "Mengurai data JSON...");
-      let fullAll = new Uint8Array(receivedLength2);
-      let pos2 = 0;
-      for(let chunk of chunks2) { fullAll.set(chunk, pos2); pos2 += chunk.length; }
-      let fullText = new TextDecoder("utf-8").decode(fullAll);
-      const fullData = JSON.parse(fullText);
-      if (Array.isArray(fullData) && fullData.length > 0) {
-        processSearchIndex(fullData);
-        groupHadithsByBook();
-        isDatabaseLoaded = true;
-        console.log("Database lengkap (hadis_db.json) berhasil dimuat. Jumlah:", HADIS_DB.length);
-        updateHomeStats();
-        renderPopularHadiths();
-        shuffleDailyHadith();
-        if (activePage === 'jelajah') renderJelajah();
-        if (pendingSearchQuery) { const q = pendingSearchQuery; pendingSearchQuery = null; runSearch(q); }
-        setLoadProgress(100, "Siap!");
-        hideLoadingOverlay(overlay);
-        return;
-      }
-    }
-  } catch(err2) {
-    console.warn("Gagal fetch hadis_db.json juga. Mencoba JS cadangan...", err2);
-  }
-  
-  // 4. Fallback to loading hadis_search_index.js dynamically
+
+  // 3. Fallback to loading hadis_search_index.js dynamically
   if (typeof DYNAMIC_HADIS_INDEX !== 'undefined' && Array.isArray(DYNAMIC_HADIS_INDEX) && DYNAMIC_HADIS_INDEX.length > 0) {
     processSearchIndex(DYNAMIC_HADIS_INDEX);
     groupHadithsByBook();
@@ -4190,31 +4146,7 @@ async function loadHadisDatabase() {
     }
   };
   script.onerror = () => {
-    console.warn("hadis_search_index.js gagal. Mencoba hadis_db.js...");
-    // 5. Last resort: try the old hadis_db.js (43MB full database)
-    const scriptOld = document.createElement('script');
-    scriptOld.src = "hadis_db.js";
-    scriptOld.onload = () => {
-      if (typeof DYNAMIC_HADIS_DB !== 'undefined' && Array.isArray(DYNAMIC_HADIS_DB) && DYNAMIC_HADIS_DB.length > 0) {
-        processSearchIndex(DYNAMIC_HADIS_DB);
-        groupHadithsByBook();
-        isDatabaseLoaded = true;
-        console.log("Database dimuat dari hadis_db.js (fallback lama). Jumlah:", HADIS_DB.length);
-        updateHomeStats();
-        renderPopularHadiths();
-        shuffleDailyHadith();
-        if (activePage === 'jelajah') renderJelajah();
-        if (pendingSearchQuery) { const q = pendingSearchQuery; pendingSearchQuery = null; runSearch(q); }
-        setLoadProgress(100, "Siap!");
-        hideLoadingOverlay(overlay);
-      } else {
-        setLoadProgress(0, "Gagal memuat semua sumber data.");
-      }
-    };
-    scriptOld.onerror = () => {
-      setLoadProgress(0, "Gagal memuat file database. Pastikan file hadis_search_index.js atau hadis_db.js ada.");
-    };
-    document.head.appendChild(scriptOld);
+    setLoadProgress(0, "Gagal memuat berkas database. Periksa koneksi internet lalu muat ulang halaman.");
   };
   document.head.appendChild(script);
 }
