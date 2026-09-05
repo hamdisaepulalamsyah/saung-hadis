@@ -1861,8 +1861,8 @@ function buildCardDetailContent(h, q = "") {
     <div class="tab-panel tab-panel-hukum">
       <div class="hukum-top" style="display: flex; align-items: center; justify-content: space-between; gap: 12px; margin-bottom: 1.25rem;">
         <div style="display: flex; flex-direction: column; gap: 4px;">
-          <span class="section-label" style="margin-bottom: 0;">Status Hukum (alminasa.ai)</span>
-          <div style="font-size: 12px; color: var(--apple-grey); font-weight: 500;">Diverifikasi oleh Platform Al-Minasa Al-Hadithiyyah</div>
+          <span class="section-label" style="margin-bottom: 0;">Status Hukum</span>
+          <div style="font-size: 12px; color: var(--apple-grey); font-weight: 500;">Kompilasi Saung Hadis · teks diverifikasi silang dengan sunnah.com</div>
         </div>
         <span class="badge ${getBadgeClass(minasaStatus)}" style="font-size: 13px; padding: 6px 16px;">${minasaVerdict}</span>
       </div>
