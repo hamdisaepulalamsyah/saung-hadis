@@ -1589,8 +1589,24 @@ function buildCardDetailContent(h, q = "") {
     const name = (match ? match[1] : text).trim();
     return { n_translit: name, n_ar: '', b_translit: '', b_ar: '', no: match ? match[2] : '—', url: 'https://dorar.net' };
   });
+  // Gabungkan katalog mukhrij lengkap dengan sumber ringkas, lalu buang duplikat
+  // berdasarkan pasangan kitab+nomor (bukan JSON utuh) supaya sumber yang sama
+  // tidak tampil dua kali (satu dengan nama bab, satu lagi bab-nya kosong).
+  const mukhrijKey = (m) => {
+    const book = classifyMukhrijBook(m.n_translit) || normalizeIndonesian(m.n_translit || m.n_ar || '');
+    const no = String(m.no ?? '').trim();
+    return no ? (book + '_' + no) : '';
+  };
+  const seenMukhrij = new Set();
   h.mukhrij = (Array.isArray(h.mukhrij) ? h.mukhrij.filter(Boolean) : []).concat(sourceEntries)
-    .filter((entry, index, list) => list.findIndex((item) => JSON.stringify(item) === JSON.stringify(entry)) === index);
+    .filter((entry) => {
+      const key = mukhrijKey(entry);
+      // Entri tanpa nomor yang jelas tidak dianggap duplikat (biar tetap tampil)
+      if (!key) return true;
+      if (seenMukhrij.has(key)) return false;
+      seenMukhrij.add(key);
+      return true;
+    });
   // Terjemah AI fallback untuk placeholder
   const aiTd = getAiTranslationSync(h);
   if ((!h.terjemah || h.terjemah.toLowerCase().includes('belum tersedia')) && aiTd) {
