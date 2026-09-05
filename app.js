@@ -733,8 +733,7 @@ function findHadithByMukhrij(m) {
 }
 
 let PARALLEL_INDEX = (typeof window !== 'undefined' && window.PARALLEL_INDEX) ? window.PARALLEL_INDEX : null;
-let PARALLEL_INDEX_LOADING = null;
-function ensureParallelIndexLoaded() {
+let PARALLEL_INDEX_LOADING = null;function ensureParallelIndexLoaded() {
   if (typeof PARALLEL_INDEX !== 'undefined' && PARALLEL_INDEX) return Promise.resolve();
   if (PARALLEL_INDEX_LOADING) return PARALLEL_INDEX_LOADING;
   PARALLEL_INDEX_LOADING = new Promise((resolve, reject) => {
@@ -745,6 +744,42 @@ function ensureParallelIndexLoaded() {
     document.head.appendChild(script);
   });
   return PARALLEL_INDEX_LOADING;
+}
+
+// ==========================================================================
+// INDEX PENCARIAN TEKS-PENUH (FTS) — pelengkap opsional
+// Index ringkas hanya menyimpan ±100 karakter pertama tiap hadis, sehingga
+// kata kunci yang muncul di tengah/akhir hadis tidak ditemukan. File
+// hadis_search_fts.js berisi teks Arab & terjemah yang lebih panjang
+// (disarikan dari chunks, sudah dinormalisasi). Dimuat di belakang layar
+// setelah aplikasi siap; pencarian tetap berjalan normal tanpa file ini.
+// ==========================================================================
+let HADIS_FTS = (typeof window !== 'undefined' && window.HADIS_FTS) ? window.HADIS_FTS : null;
+let HADIS_FTS_LOADING = null;
+function ensureFtsIndexLoaded() {
+  if (HADIS_FTS) return Promise.resolve();
+  if (HADIS_FTS_LOADING) return HADIS_FTS_LOADING;
+  HADIS_FTS_LOADING = new Promise((resolve) => {
+    const script = document.createElement('script');
+    script.src = 'hadis_search_fts.js?v=1';
+    script.onload = () => {
+      HADIS_FTS = (typeof window !== 'undefined' && window.HADIS_FTS) ? window.HADIS_FTS : null;
+      console.log('Index teks-penuh dimuat:', HADIS_FTS ? Object.keys(HADIS_FTS).length : 0, 'hadits');
+      resolve();
+    };
+    script.onerror = () => {
+      console.warn('Gagal memuat hadis_search_fts.js — pencarian memakai index ringkas saja');
+      resolve();
+    };
+    document.head.appendChild(script);
+  });
+  return HADIS_FTS_LOADING;
+}
+// Panggil saat browser sedang senggang supaya tidak mengganggu interaksi awal
+function scheduleFtsLoad() {
+  const start = () => { ensureFtsIndexLoaded(); };
+  if ('requestIdleCallback' in window) requestIdleCallback(start, { timeout: 10000 });
+  else setTimeout(start, 4000);
 }
 
 // Temukan riwayat paralel / syawahid & mutaba'at: hadits lain yang tertera
@@ -1220,14 +1255,16 @@ function quickTakhrijCheck() {
     const h = HADIS_DB[i];
     if (!h._normArabic) continue;
     const normA = h._normArabic;
+    // Pelengkap teks-penuh: teks Arab versi panjang (bila index FTS sudah termuat)
+    const ftsSa = (HADIS_FTS && HADIS_FTS[String(h.id)]) ? HADIS_FTS[String(h.id)][0] : '';
     // cepat: harus mengandung seluruh query (di-loose kan: minimal 60% term match)
     let hit = 0;
     for (const t of terms) {
-      if (normA.includes(t)) hit++;
+      if (normA.includes(t) || (ftsSa && ftsSa.includes(t))) hit++;
     }
     const ratio = hit / terms.length;
     if (ratio >= 0.6) {
-      const score = ratio * 100 + (normA.includes(normQ) ? 50 : 0);
+      const score = ratio * 100 + ((normA.includes(normQ) || (ftsSa && ftsSa.includes(normQ))) ? 50 : 0);
       foundList.push({ h, score });
       if (score > bestScore) {
         bestScore = score;
@@ -1392,7 +1429,12 @@ function runSearch(q) {
       currentSearchResults = HADIS_DB.filter(h => {
         let matchQ = !q;
         if (q) {
+          // Pelengkap teks-penuh (opsional): teks Arab & terjemah yang lebih panjang
+          const ftsEntry = (HADIS_FTS && HADIS_FTS[String(h.id)]) || null;
           if (hasArabic && h._normArabic && h._normArabic.includes(normQ)) {
+            matchQ = true;
+          }
+          if (!matchQ && hasArabic && ftsEntry && ftsEntry[0] && ftsEntry[0].includes(normQ)) {
             matchQ = true;
           }
           if (!matchQ && hasIndonesian) {
@@ -1401,6 +1443,8 @@ function runSearch(q) {
             } else if (h._normRawiAwal && h._normRawiAwal.includes(normIdQ)) {
               matchQ = true;
             } else if (h._normSources && h._normSources.some(s => s.includes(normIdQ))) {
+              matchQ = true;
+            } else if (ftsEntry && ftsEntry[1] && ftsEntry[1].includes(normIdQ)) {
               matchQ = true;
             }
           }
@@ -4532,6 +4576,9 @@ function initializeApp() {
   
   // Load local hadis database
   loadHadisDatabase();
+
+  // Muat index teks-penuh di belakang layar (pelengkap pencarian, opsional)
+  scheduleFtsLoad();
   
   // Register PWA Service Worker
   if ('serviceWorker' in navigator) {

@@ -10,3 +10,4 @@ __pycache__/
 hadis_mentah.txt
 test_load.js
 .env*
+hadis_search_fts.json
