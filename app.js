@@ -1872,6 +1872,7 @@ function buildCardDetailContent(h, q = "") {
         <div class="sanad-info-val">${h.sanad.length > 0 ? h.sanad[h.sanad.length - 1].name_translit : '—'}</div>
       </div>
     </div>
+  </div>
   `;
 
   return `
