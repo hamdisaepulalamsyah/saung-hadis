@@ -880,8 +880,19 @@ function rawiSamePerson(a, b) {
 // PERBANDINGAN MATAN SIDE-BY-SIDE (ala Dorar) — dua riwayat paralel
 // ==========================================================================
 function openParallelCompare(idA, idB) {
-  Promise.all([findHadith(idA), findHadith(idB)]).then(([a, b]) => {
+  Promise.all([findHadith(idA), findHadith(idB)]).then(async ([a, b]) => {
     if (!a || !b) return;
+    // Muat data lengkap kedua hadis dari chunk dulu — tanpa ini, teks Arab & terjemah
+    // yang tampil hanyalah potongan ±100 karakter dari index ringkas.
+    try { await Promise.all([ensureHadithDetails(a), ensureHadithDetails(b)]); }
+    catch (e) { console.warn('[openParallelCompare] detail load gagal:', e.message); }
+    // Fallback terjemah AI bila terjemahan utama kosong/placeholder
+    [a, b].forEach((h) => {
+      const aiT = getAiTranslationSync(h);
+      if ((!h.terjemah || h.terjemah.toLowerCase().includes('belum tersedia')) && aiT) {
+        h.terjemah = aiT.t + (aiT.c ? `\n\n${aiT.c}` : '');
+      }
+    });
     const overlay = document.getElementById('rawi-profile-overlay');
     const bookA = (a.mukhrij && a.mukhrij[0]) ? `${getIndoBookName(a.mukhrij[0].n_translit, a.mukhrij[0].n_ar)}${a.mukhrij[0].no ? ' No. ' + a.mukhrij[0].no : ''}` : 'Riwayat A';
     const bookB = (b.mukhrij && b.mukhrij[0]) ? `${getIndoBookName(b.mukhrij[0].n_translit, b.mukhrij[0].n_ar)}${b.mukhrij[0].no ? ' No. ' + b.mukhrij[0].no : ''}` : 'Riwayat B';
