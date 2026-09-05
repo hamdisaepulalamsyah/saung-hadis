@@ -559,7 +559,7 @@ function loadChunkScript(chunkIdx) {
       script.onerror = null;
       script.remove();
       reject(new Error(`Pemuatan script chunks/chunk_${chunkIdx}.js melampaui batas waktu (timeout)`));
-    }, 4000);
+    }, 15000);
     
     script.onload = () => {
       clearTimeout(timeoutId);
@@ -606,8 +606,10 @@ async function ensureHadithDetails(h) {
     }
     if (!chunkData) {
       try {
+        // Timeout longgar (10s): file chunk ±1,5MB — koneksi lambat tapi sah
+        // tidak boleh langsung digugurkan (dulu 1,5s → sering "Gagal memuat detail")
         const controller = new AbortController();
-        const timeoutId = setTimeout(() => controller.abort(), 1500); // 1.5s timeout
+        const timeoutId = setTimeout(() => controller.abort(), 10000);
         const response = await fetch(`chunks/chunk_${chunkIdx}.json`, {
           signal: controller.signal
         });
@@ -775,11 +777,15 @@ function ensureFtsIndexLoaded() {
   });
   return HADIS_FTS_LOADING;
 }
-// Panggil saat browser sedang senggang supaya tidak mengganggu interaksi awal
+// Panggil saat browser benar-benar senggang. File FTS besar (±40MB) — JANGAN
+// diunduh di awal kunjungan: unduhannya menyedot bandwidth dan membuat muat
+// chunk detail (yang ber-timeout pendek) gagal di koneksi lambat.
 function scheduleFtsLoad() {
-  const start = () => { ensureFtsIndexLoaded(); };
-  if ('requestIdleCallback' in window) requestIdleCallback(start, { timeout: 10000 });
-  else setTimeout(start, 4000);
+  const start = () => {
+    setTimeout(() => { ensureFtsIndexLoaded(); }, 60000);
+  };
+  if ('requestIdleCallback' in window) requestIdleCallback(start, { timeout: 20000 });
+  else setTimeout(start, 20000);
 }
 
 // Temukan riwayat paralel / syawahid & mutaba'at: hadits lain yang tertera
