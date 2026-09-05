@@ -656,6 +656,17 @@ async function ensureHadithDetails(h) {
       const aiT = AI_TRANSLATIONS_BY_ID[h.id];
       if (aiT) h.terjemah = aiT.t + (aiT.c ? `\n\n${aiT.c}` : '');
     }
+    // Perkaya peta sumber (kitab+nomor → id hadis) dari katalog mukhrij lengkap.
+    // Data ringkas hanya menyimpan 1 sumber per hadis, sehingga tanpa pengayaan ini
+    // riwayat paralel "sesumber" dan tautan "Lihat Hadis" tidak menjangkau kitab lain.
+    (Array.isArray(h.mukhrij) ? h.mukhrij : []).forEach(rawSource => {
+      const m = normalizeMukhrijSource(rawSource);
+      const bKey = classifyMukhrijBook(m.n_translit);
+      const key = buildSourceKey(bKey, m.no);
+      if (bKey && key && SOURCE_LOOKUP[key] === undefined) {
+        SOURCE_LOOKUP[key] = h.id;
+      }
+    });
   }
   return h;
 }
