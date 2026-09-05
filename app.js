@@ -1525,10 +1525,14 @@ function buildCard(h, q = "") {
   const shortTransText = h.terjemah.substring(0, 130) + (h.terjemah.length > 130 ? '...' : '');
   const highlightedShortTerjemah = q ? highlightIndonesian(shortTransText, q) : escapeHtml(shortTransText);
 
-  // Detail dapat dirender dari metadata ringkas maupun chunk lengkap.
-  // Jangan menunggu field opsional seperti hukum_detail karena banyak dataset
-  // menyimpannya sebagai status/sources saja.
-  const hasDetails = !!(h && (h.arabic || h.terjemah || h.status || h.sources));
+  // Detail dianggap lengkap HANYA bila data takhrij inti (sanad/ulama/mukhrij/hukum)
+  // benar-benar ada. Data ringkas hasil pencarian hanya berisi teks terpotong (±100
+  // karakter) dan 1 sumber, jadi TIDAK boleh ditandai "loaded" — kalau tidak, kartu
+  // hasil pencarian tidak pernah memuat data chunk dan tab Hukum/Mukhrij/Sanad kosong.
+  const hasDetails = !!(h && ((Array.isArray(h.sanad) && h.sanad.length > 0)
+    || (Array.isArray(h.ulama) && h.ulama.length > 0)
+    || (Array.isArray(h.mukhrij) && h.mukhrij.length > 0)
+    || (h.hukum_detail && String(h.hukum_detail).trim().length > 0)));
   const detailHtml = hasDetails ? (() => { try { return buildCardDetailContent(h, q); } catch(e) { console.error('[buildCard] render error:', e); return `<div class="api-notice" style="color:#dc3545;text-align:center;padding:2rem;">Gagal render detail: ${e.message}</div>`; } })() : `
     <div class="api-notice" style="margin: 1.5rem auto; text-align: center; color: var(--apple-grey);">
       <div class="db-loading-spinner" style="margin: 0 auto 12px; border: 3px solid rgba(184,134,11,0.1); border-top: 3px solid var(--accent-gold); width: 24px; height: 24px; border-radius: 50%; animation: db-spin 0.8s linear infinite;"></div>
