@@ -3123,6 +3123,8 @@ function selectBook(bookName) {
   selectedBookName = bookName;
   bookSearchQuery = "";
   renderJelajah();
+  const kode = kitabKodeDari(bookName);
+  if (kode) pushRoute('/kitab/' + kode);
 }
 
 function backToBookGrid() {
@@ -3278,6 +3280,7 @@ function intOrZero(val) {
 async function openHadithFromJelajah(id, skipPush = false) {
   if (!skipPush) {
     pushToNavigationStack({ type: 'detail', id: id });
+    pushRoute('/hadis/' + id);
   }
   showPage('cari');
   const container = document.getElementById('results-container');
@@ -4601,6 +4604,11 @@ function initializeApp() {
 
   // Muat index teks-penuh di belakang layar (pelengkap pencarian, opsional)
   scheduleFtsLoad();
+
+  // Deep-link: setelah database siap, buka halaman sesuai URL (permalink/SEO)
+  (function tungguDbLaluRutekan() {
+    if (isDatabaseLoaded) openRoute(); else setTimeout(tungguDbLaluRutekan, 200);
+  })();
   
   // Register PWA Service Worker
   if ('serviceWorker' in navigator) {
@@ -4612,6 +4620,46 @@ function initializeApp() {
   }
 }
 
+
+// ==========================================================================
+// PERMALINK & DEEP-LINK (/hadis/:id, /kitab/:kode, /perawi/:kunci)
+// ==========================================================================
+function pushRoute(path) {
+  try { history.pushState({ route: path }, '', path); } catch (e) {}
+}
+const KITAB_DISPLAY = {
+  bukhari: 'Ṣaḥīḥ al-Bukhārī', muslim: 'Ṣaḥīḥ Muslim', tirmidhi: 'Jāmi‘ at-Tirmidhī',
+  abi_dawud: 'Sunan Abū Dāwud', an_nasai: 'Sunan an-Nasā’ī', ibn_majah: 'Sunan Ibn Mājah',
+  darimi: 'Sunan ad-Dārimī', ahmad: 'Musnad Aḥmad', malik: 'Muwaṭṭa’ Mālik'
+};
+function kitabKodeDari(nama) {
+  return Object.keys(KITAB_DISPLAY).find(k => KITAB_DISPLAY[k] === nama) || null;
+}
+function openRoute() {
+  // Sumber rute: window.__BOOT (halaman SEO) atau query string (?hadis=1)
+  let boot = (typeof window !== 'undefined' && window.__BOOT) || null;
+  if (!boot) {
+    const p = new URLSearchParams(location.search);
+    if (p.get('hadis')) boot = { view: 'hadis', id: p.get('hadis') };
+    else if (p.get('kitab')) boot = { view: 'kitab', kode: p.get('kitab') };
+    else if (p.get('perawi')) boot = { view: 'perawi', kunci: p.get('perawi') };
+  }
+  if (!boot) return;
+  try {
+    if (boot.view === 'hadis') openHadithFromJelajah(String(boot.id));
+    else if (boot.view === 'kitab') { showPage('jelajah'); selectBook(KITAB_DISPLAY[boot.kode] || boot.kode); }
+    else if (boot.view === 'perawi') { showPage('perawi'); }
+  } catch (e) { console.warn('route boot gagal:', e); }
+}
+window.addEventListener('popstate', () => {
+  const m = location.pathname.match(/^\/hadis\/(\d+)/);
+  if (m) { openHadithFromJelajah(m[1], true); return; }
+  const mk = location.pathname.match(/^\/kitab\/([a-z_]+)/);
+  if (mk) { showPage('jelajah'); selectBook(KITAB_DISPLAY[mk[1]] || mk[1]); return; }
+  showPage(location.pathname === '/' ? 'beranda' : activePage || 'beranda', true);
+});
+
+// ==========================================================================
 if (document.readyState === 'loading') {
   document.addEventListener('DOMContentLoaded', initializeApp);
 } else {

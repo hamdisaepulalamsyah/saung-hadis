@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://saunghadis.web.id/sitemap.xml

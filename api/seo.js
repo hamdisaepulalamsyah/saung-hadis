@@ -1,0 +1,113 @@
+// api/seo.js — Perender SEO untuk deep-link /hadis/:id, /perawi/:kunci, /kitab/:kode.
+// Menghasilkan HTML lengkap (meta per-halaman + konten statis terbaca mesin pencari)
+// dengan aplikasi asli menyala di atasnya (window.__BOOT). Fallback: index.html.
+const fs = require('fs');
+const path = require('path');
+
+const ROOT = path.join(__dirname, '..');
+const KITAB = {
+  bukhari: 'Ṣaḥīḥ al-Bukhārī', muslim: 'Ṣaḥīḥ Muslim', tirmidhi: 'Sunan al-Tirmidhī',
+  abi_dawud: 'Sunan Abū Dāwud', an_nasai: 'Sunan al-Nasā’ī', ibn_majah: 'Sunan Ibn Mājah',
+  darimi: 'Sunan al-Dārimī', ahmad: 'Musnad Aḥmad', malik: 'Muwaṭṭa’ Mālik',
+};
+const esc = (s) => String(s || '').replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
+
+function loadChunk(idx) {
+  const p = path.join(ROOT, 'chunks', `chunk_${idx}.json`);
+  if (!fs.existsSync(p)) return null;
+  return JSON.parse(fs.readFileSync(p, 'utf8'));
+}
+
+function stripHtml(s) { return String(s || '').replace(/<[^>]*>/g, ' ').replace(/\s+/g, ' ').trim(); }
+
+function renderHadis(id) {
+  const chunk = loadChunk(Math.floor((id - 1) / 500));
+  if (!chunk) return null;
+  const h = chunk.find(x => String(x.id) === String(id));
+  if (!h) return null;
+  const mukhrij = (h.mukhrij || []).map(m =>
+    `<li>${esc(m.n_translit)}${m.b || m.b_translit ? ' — ' + esc(m.b || m.b_translit) : ''}${m.no ? ', No. ' + esc(m.no) : ''}</li>`).join('');
+  const sanad = (h.sanad || []).map((n, i) =>
+    `<li>${i + 1}. ${esc(n.name_translit)} <span lang="ar">${esc(n.name_ar)}</span> (${esc(n.role)}${n.status ? ', ' + esc(n.status) : ''})</li>`).join('');
+  const ulama = (h.ulama || []).map(u =>
+    `<li>${esc(u.n)}: ${esc(u.v)} <em>[sumber: belum terverifikasi]</em></li>`).join('');
+  const title = `Hadis ${esc(h.rawi_awal || '')} — Matan, Sanad & Takhrij | Saung Hadis`;
+  const desc = stripHtml(h.terjemah || h.arabic).slice(0, 155);
+  const konten = `
+<section id="seo-content" style="max-width:760px;margin:0 auto;padding:24px;font-family:Georgia,serif;line-height:1.7">
+  <p><a href="/" style="color:#b8860b">← Beranda Saung Hadis</a></p>
+  <h1 style="font-size:22px">Hadis dari ${esc((h.sources && h.sources[0]) || 'Kitab Hadis')}</h1>
+  <p lang="ar" dir="rtl" style="font-size:22px;line-height:2">${esc(h.arabic)}</p>
+  <h2>Terjemahan</h2><p>${esc(h.terjemah)}</p>
+  <h2>Sanad (Rantai Perawi)</h2><ol>${sanad}</ol>
+  <h2>Katalog Mukhrij</h2><ul>${mukhrij}</ul>
+  ${h.hukum_detail ? `<h2>Status Hukum</h2><p>${esc(h.hukum_detail)}</p>` : ''}
+  ${ulama ? `<h2>Penilaian Para Muhaddits</h2><ul>${ulama}</ul>` : ''}
+  <p><em>Catatan: penilaian tanpa atribusi kitab masih menunggu verifikasi sumber.
+  Buka <a href="/?hadis=${id}">versi aplikasi interaktif</a> untuk penilaian terverifikasi, takhrij silang, dan perbandingan matan.</em></p>
+</section>`;
+  return { title, desc, konten, boot: `window.__BOOT = { view: 'hadis', id: ${id} };` };
+}
+
+function renderKitab(kode) {
+  if (!KITAB[kode]) return null;
+  const nama = KITAB[kode];
+  const title = `${nama} — Koleksi Hadis | Saung Hadis`;
+  const desc = `Telusuri koleksi hadis ${nama} di Saung Hadis: matan, terjemahan, sanad, dan takhrij.`;
+  const konten = `
+<section id="seo-content" style="max-width:760px;margin:0 auto;padding:24px;font-family:Georgia,serif">
+  <p><a href="/" style="color:#b8860b">← Beranda Saung Hadis</a></p>
+  <h1>${esc(nama)}</h1>
+  <p>Koleksi hadis dari ${esc(nama)} tersedia di Saung Hadis lengkap dengan matan, terjemahan Indonesia,
+  visualisasi sanad, dan takhrij silang. Buka <a href="/?kitab=${kode}">versi aplikasi interaktif</a> untuk menjelajah.</p>
+</section>`;
+  return { title, desc, konten, boot: `window.__BOOT = { view: 'kitab', kode: '${kode}' };` };
+}
+
+function renderPerawi(k) {
+  const nama = decodeURIComponent(k || '').replace(/-/g, ' ');
+  const title = `Perawi ${esc(nama)} — Profil & Riwayat | Saung Hadis`;
+  const desc = `Profil perawi "${esc(nama)}" di Saung Hadis: riwayat yang diriwayatkan, kitab, dan derajat.`;
+  const konten = `
+<section id="seo-content" style="max-width:760px;margin:0 auto;padding:24px;font-family:Georgia,serif">
+  <p><a href="/" style="color:#b8860b">← Beranda Saung Hadis</a></p>
+  <h1>Perawi: ${esc(nama)}</h1>
+  <p>Profil perawi ini tersedia di Saung Hadis — jelajahi riwayat yang diriwayatkannya lewat
+  <a href="/?perawi=${encodeURIComponent(k || '')}">versi aplikasi interaktif</a>.</p>
+</section>`;
+  return { title, desc, konten, boot: `window.__BOOT = { view: 'perawi', kunci: '${esc(k || '')}' };` };
+}
+
+module.exports = async (req, res) => {
+  try {
+    const q = req.query || {};
+    let hasil = null;
+    if (q.jenis === 'hadis' && q.id) hasil = renderHadis(parseInt(q.id, 10));
+    else if (q.jenis === 'kitab' && q.k) hasil = renderKitab(String(q.k));
+    else if (q.jenis === 'perawi' && q.k) hasil = renderPerawi(String(q.k));
+
+    let html = fs.readFileSync(path.join(ROOT, 'index.html'), 'utf8');
+    const url = `https://saunghadis.web.id${req.url && req.url.startsWith('/') ? req.url.split('?')[0] : ''}`;
+    if (hasil) {
+      html = html.replace(/<title>.*?<\/title>/, `<title>${hasil.title}</title>`)
+                 .replace(/<meta name="description" content="[^"]*">/,
+                          `<meta name="description" content="${esc(hasil.desc)}">`)
+                 .replace('</head>',
+                  `<link rel="canonical" href="${url}">
+   <meta property="og:title" content="${esc(hasil.title)}">
+   <meta property="og:description" content="${esc(hasil.desc)}">
+   <meta property="og:url" content="${url}">
+   ${hasil.konten}
+   <script>${hasil.boot}</script>
+   </head>`);
+    }
+    res.setHeader('Content-Type', 'text/html; charset=utf-8');
+    res.setHeader('Cache-Control', 'public, max-age=0, s-maxage=86400');
+    res.status(200).send(html);
+  } catch (e) {
+    try {
+      res.setHeader('Content-Type', 'text/html; charset=utf-8');
+      res.status(200).send(fs.readFileSync(path.join(ROOT, 'index.html'), 'utf8'));
+    } catch (e2) { res.status(500).send('error'); }
+  }
+};
