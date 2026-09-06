@@ -3662,3 +3662,4 @@ body.dark-theme .verif-badge { color: #51c472; }
 
 /* 8. Hukum: badge status utama tidak membesar sendiri */
 .hukum-top .badge { flex: none; }
+.detail-toolbar .export-btn + .export-btn { margin-left: 0; }

@@ -1815,7 +1815,8 @@ function buildCardDetailContent(h, q = "") {
       const firstM = (ph.mukhrij && ph.mukhrij[0]) ? normalizeMukhrijSource(ph.mukhrij[0]) : null;
       // Label kitab: dari detail hadis bila sudah dimuat, kalau tidak dari etalase
       const otherBook = firstM ? getIndoBookName(firstM.n_translit, firstM.n_ar)
-        : (p.kitab ? getIndoBookName(p.kitab, '') : 'Hadis');
+        : (p.kitab ? getIndoBookName(p.kitab, '')
+          : (ph.sources && ph.sources[0] ? String(ph.sources[0]).replace(/\s*No\..*$/, '') : 'Hadis'));
       const noLabel = firstM && firstM.no ? ` No. ${firstM.no}` : (p.no ? ` No. ${p.no}` : '');
       const snippet = (ph.terjemah || "").substring(0, 90) + ((ph.terjemah || "").length > 90 ? '...' : '');
       const simPct = Math.round((p.skor || 1) * 100);
