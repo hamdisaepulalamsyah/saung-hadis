@@ -1,0 +1,87 @@
+#!/usr/bin/env python3
+# =============================================================================
+# build_etalase.py — Membangun "etalase" JSON statis dari buku besar SQLite.
+# Etalase = yang tayang ke website. Prinsip:
+# - Grading: semua ikut, TAPI setiap entri membawa sumber + status datanya,
+#   supaya frontend bisa menampilkan label jujur (terverifikasi / perlu_verifikasi).
+# - Takhrij: sesumber (terverifikasi) + hasil Dorar + mirip teks >= 0.7 saja
+#   yang disertakan sebagai "riwayat paralel layak tampil"; sisanya tidak.
+# =============================================================================
+import sqlite3, json, os
+
+ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+DB = os.path.join(ROOT, 'data', 'saung_master.db')
+OUT = os.path.join(ROOT, 'data', 'etalase')
+os.makedirs(OUT, exist_ok=True)
+con = sqlite3.connect(DB)
+
+# 1. grading per hadis (lengkap dengan sumber & status)
+grading = {}
+for hid, nama, gk, gm, kutipan, kitab, sumber, status in con.execute(
+        'SELECT hadis_id, nama_penilai, grade_kanonik, grade_mentah, kutipan, kitab_rujukan, sumber, data_status FROM grading'):
+    grading.setdefault(hid, []).append({
+        'penilai': nama, 'grade': gk, 'grade_teks': gm or '', 'kutipan': kutipan or '',
+        'kitab': kitab or '', 'sumber': sumber, 'status': status,
+    })
+json.dump(grading, open(os.path.join(OUT, 'grading.json'), 'w', encoding='utf-8'),
+          ensure_ascii=False, separators=(',', ':'))
+
+# 2. takhrij silang layak tampil
+takhrij = {}
+q = '''
+SELECT t.hadis_a, t.hadis_b, t.tipe, t.skor, t.data_status, h2.status_lama
+FROM takhrij t JOIN hadis h2 ON h2.id = t.hadis_b
+WHERE t.tipe='sesumber' OR (t.tipe='mirip_teks' AND t.skor >= 0.7)'''
+for a, b, tipe, skor, status, status_b in con.execute(q):
+    takhrij.setdefault(a, []).append({'id': b, 'tipe': tipe, 'skor': round(skor or 0, 2),
+                                      'status': status, 'status_hadis': status_b})
+json.dump(takhrij, open(os.path.join(OUT, 'takhrij.json'), 'w', encoding='utf-8'),
+          ensure_ascii=False, separators=(',', ':'))
+
+# 3. takhrij eksternal (Dorar) per hadis
+ext = {}
+for hid, kitab, nomor, muhaddith, grade, url, status in con.execute(
+        'SELECT hadis_id, kitab, nomor, muhaddith, grade, url, data_status FROM takhrij_eksternal'):
+    ext.setdefault(hid, []).append({'kitab': kitab, 'nomor': nomor, 'muhaddith': muhaddith,
+                                    'grade': grade, 'url': url, 'status': status})
+json.dump(ext, open(os.path.join(OUT, 'takhrij_eksternal.json'), 'w', encoding='utf-8'),
+          ensure_ascii=False, separators=(',', ':'))
+
+# 4. profil ringkas rawi (peran + status kanonik + sumber status; bio bila ada)
+rawi = {}
+for rid, k, tr, ar, peran, sk, bio, bio_src, status in con.execute(
+        'SELECT id, kunci, nama_translit, nama_ar, peran, status_kanonik, bio, bio_sumber, data_status FROM rawi'):
+    rawi[str(rid)] = {'nama': tr or ar or k, 'nama_ar': ar or '', 'peran': peran or '',
+                      'status': sk, 'bio': bio or '', 'bio_sumber': bio_src or '', 'status': status}
+json.dump(rawi, open(os.path.join(OUT, 'rawi.json'), 'w', encoding='utf-8'),
+          ensure_ascii=False, separators=(',', ':'))
+
+# 5. sanad per hadis (urutan -> rawi id + status)
+sanad = {}
+for hid, urutan, rid, sk, sm in con.execute(
+        'SELECT hadis_id, urutan, rawi_id, status_kanonik, status_mentah FROM sanad ORDER BY hadis_id, urutan'):
+    sanad.setdefault(str(hid), []).append({'r': rid, 's': sk, 'm': sm})
+json.dump(sanad, open(os.path.join(OUT, 'sanad.json'), 'w', encoding='utf-8'),
+          ensure_ascii=False, separators=(',', ':'))
+
+# 6. bab (untuk struktur kitab)
+bab = {}
+for kode, nomor, kb, b in con.execute('SELECT kitab_kode, nomor, kitab_bab, bab FROM bab'):
+    bab.setdefault(kode, {})[nomor] = {'kitab_bab': kb, 'bab': b}
+json.dump(bab, open(os.path.join(OUT, 'bab.json'), 'w', encoding='utf-8'),
+          ensure_ascii=False, separators=(',', ':'))
+
+# laporan
+rep = {
+    'grading_entri': sum(len(v) for v in grading.values()),
+    'grading_terverifikasi': sum(1 for v in grading.values() for e in v if e['status'] == 'terverifikasi'),
+    'hadis_dengan_grading_terverifikasi': sum(1 for v in grading.values() if any(e['status'] == 'terverifikasi' for e in v)),
+    'takhrij_layak_tampil': sum(len(v) for v in takhrij.values()),
+    'takhrij_dorar': sum(len(v) for v in ext.values()),
+    'rawi': len(rawi), 'sanad_node': sum(len(v) for v in sanad.values()),
+}
+json.dump(rep, open(os.path.join(OUT, 'laporan.json'), 'w', encoding='utf-8'), ensure_ascii=False, indent=1)
+print(json.dumps(rep, ensure_ascii=False, indent=1))
+for f in os.listdir(OUT):
+    p = os.path.join(OUT, f)
+    print(f'{f}: {round(os.path.getsize(p)/1e6, 1)} MB')
