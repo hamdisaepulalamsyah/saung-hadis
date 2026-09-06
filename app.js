@@ -1784,7 +1784,7 @@ function buildCardDetailContent(h, q = "") {
     const etaD = (h._eta && Array.isArray(h._eta.d)) ? h._eta.d : [];
     const parallel = etaT.length ? etaT.map(t => {
       const ph = findHadith(t.id);
-      return ph ? { ph, tipe: t.tipe, skor: t.skor, status: t.status } : null;
+      return ph ? { ph, tipe: t.tipe, skor: t.skor, status: t.status, kitab: t.kitab || '', no: t.no || '' } : null;
     }).filter(Boolean) : findParallelRiwayat(h).map(p => ({
       ph: p.hadith, tipe: p.mode === 'source-sama' ? 'sesumber' : 'mirip_teks',
       skor: p.sim || 1, status: p.mode === 'source-sama' ? 'terverifikasi' : 'perlu_verifikasi'
@@ -1806,8 +1806,10 @@ function buildCardDetailContent(h, q = "") {
     parallel.forEach(p => {
       const ph = p.ph;
       const firstM = (ph.mukhrij && ph.mukhrij[0]) ? normalizeMukhrijSource(ph.mukhrij[0]) : null;
-      const otherBook = firstM ? getIndoBookName(firstM.n_translit, firstM.n_ar) : 'Hadis';
-      const noLabel = firstM && firstM.no ? ` No. ${firstM.no}` : '';
+      // Label kitab: dari detail hadis bila sudah dimuat, kalau tidak dari etalase
+      const otherBook = firstM ? getIndoBookName(firstM.n_translit, firstM.n_ar)
+        : (p.kitab ? getIndoBookName(p.kitab, '') : 'Hadis');
+      const noLabel = firstM && firstM.no ? ` No. ${firstM.no}` : (p.no ? ` No. ${p.no}` : '');
       const snippet = (ph.terjemah || "").substring(0, 90) + ((ph.terjemah || "").length > 90 ? '...' : '');
       const simPct = Math.round((p.skor || 1) * 100);
       const chainLabel = p.tipe === 'sesumber' ? 'Sesumber' : 'Serupa matan';

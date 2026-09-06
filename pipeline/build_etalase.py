@@ -26,15 +26,18 @@ for hid, nama, gk, gm, kutipan, kitab, sumber, status in con.execute(
 json.dump(grading, open(os.path.join(OUT, 'grading.json'), 'w', encoding='utf-8'),
           ensure_ascii=False, separators=(',', ':'))
 
-# 2. takhrij silang layak tampil
+# 2. takhrij silang layak tampil (plus kitab+nomor pasangan agar label langsung siap)
 takhrij = {}
 q = '''
-SELECT t.hadis_a, t.hadis_b, t.tipe, t.skor, t.data_status, h2.status_lama
+SELECT t.hadis_a, t.hadis_b, t.tipe, t.skor, t.data_status, h2.status_lama, m.kitab_nama, m.nomor
 FROM takhrij t JOIN hadis h2 ON h2.id = t.hadis_b
+LEFT JOIN mukhrij m ON m.id = (
+  SELECT m2.id FROM mukhrij m2 WHERE m2.hadis_id = t.hadis_b LIMIT 1)
 WHERE t.tipe='sesumber' OR (t.tipe='mirip_teks' AND t.skor >= 0.7)'''
-for a, b, tipe, skor, status, status_b in con.execute(q):
+for a, b, tipe, skor, status, status_b, kname, kno in con.execute(q):
     takhrij.setdefault(a, []).append({'id': b, 'tipe': tipe, 'skor': round(skor or 0, 2),
-                                      'status': status, 'status_hadis': status_b})
+                                      'status': status, 'status_hadis': status_b,
+                                      'kitab': kname or '', 'no': kno or ''})
 json.dump(takhrij, open(os.path.join(OUT, 'takhrij.json'), 'w', encoding='utf-8'),
           ensure_ascii=False, separators=(',', ':'))
 
