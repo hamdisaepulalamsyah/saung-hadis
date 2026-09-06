@@ -592,7 +592,16 @@ function loadEtaScript(chunkIdx) {
       ETA_CACHE[chunkIdx] = (typeof HADIS_ETA !== 'undefined' && HADIS_ETA[chunkIdx]) ? HADIS_ETA[chunkIdx] : {};
       resolve(ETA_CACHE[chunkIdx]);
     };
-    s.onerror = () => { ETA_CACHE[chunkIdx] = {}; resolve(ETA_CACHE[chunkIdx]); };
+    s.onerror = () => {
+      // Bisa jadi 404 sementara saat propagasi edge Vercel — coba sekali lagi
+      if (!s.dataset.retried) {
+        s.dataset.retried = '1';
+        setTimeout(() => { s.src = 'etalase/g_' + chunkIdx + '.js?r=' + Date.now(); }, 2500);
+        return;
+      }
+      ETA_CACHE[chunkIdx] = {};
+      resolve(ETA_CACHE[chunkIdx]);
+    };
     document.head.appendChild(s);
   });
 }
@@ -1745,8 +1754,8 @@ function buildCardDetailContent(h, q = "") {
   // Sumber data etalase (buku besar): grading lama = perlu_verifikasi,
   // yang cocok sunnah.com / Dorar = terverifikasi. Ditampilkan semua, jujur berlabel.
   const etaG = (h._eta && Array.isArray(h._eta.g) && h._eta.g.length) ? h._eta.g : (h.ulama || []).map(u => ({
-    penilai: u.n, grade: getBadgeTranslitLabel(u.s || ''), grade_teks: u.v || '', kutipan: '',
-    kitab: '', sumber: 'dataset lama (sumber kitab belum teridentifikasi)', status: 'perlu_verifikasi'
+    penilai: u.n, grade: u.s || '', grade_teks: u.v || '', kutipan: '',
+    kitab: '', sumber: 'dataset lama Saung Hadis (sumber kitab belum teridentifikasi)', status: 'perlu_verifikasi'
   }));
   const gradeChip = (g) => `<span class="badge ${getBadgeClass(g)}" style="font-size:10px; padding:2px 8px; white-space:nowrap;">${escapeHtml(getBadgeTranslitLabel(g))}</span>`;
   const GRADE_ORDER = { sahih: 0, hasan_sahih: 1, hasan: 2, dhaif: 3, maudhu: 4, lainnya: 5 };
