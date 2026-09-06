@@ -580,30 +580,26 @@ function loadChunkScript(chunkIdx) {
 }
 
 // Data etalase (grading beratribusi + takhrij layak tampil + takhrij Dorar) per chunk.
-// Dimuat lazily bersama chunk; tanpa ini tab Hukum/Paralel tetap jalan dengan data lama.
+// Dimuat lazily via fetch + batas waktu keras: TIDAK BOLEH menggantung render detail —
+// bila gagal/lewat waktu, tab tetap jalan dengan data lama yang berlabel jujur.
 const ETA_CACHE = {};
 function loadEtaScript(chunkIdx) {
-  return new Promise((resolve) => {
-    if (ETA_CACHE[chunkIdx]) { resolve(ETA_CACHE[chunkIdx]); return; }
-    if (typeof HADIS_ETA !== 'undefined' && HADIS_ETA[chunkIdx]) { ETA_CACHE[chunkIdx] = HADIS_ETA[chunkIdx]; resolve(ETA_CACHE[chunkIdx]); return; }
-    const s = document.createElement('script');
-    s.src = 'etalase/g_' + chunkIdx + '.js';
-    s.onload = () => {
-      ETA_CACHE[chunkIdx] = (typeof HADIS_ETA !== 'undefined' && HADIS_ETA[chunkIdx]) ? HADIS_ETA[chunkIdx] : {};
-      resolve(ETA_CACHE[chunkIdx]);
-    };
-    s.onerror = () => {
-      // Bisa jadi 404 sementara saat propagasi edge Vercel — coba sekali lagi
-      if (!s.dataset.retried) {
-        s.dataset.retried = '1';
-        setTimeout(() => { s.src = 'etalase/g_' + chunkIdx + '.js?r=' + Date.now(); }, 2500);
-        return;
-      }
-      ETA_CACHE[chunkIdx] = {};
-      resolve(ETA_CACHE[chunkIdx]);
-    };
-    document.head.appendChild(s);
-  });
+  if (ETA_CACHE[chunkIdx]) return Promise.resolve(ETA_CACHE[chunkIdx]);
+  ETA_CACHE[chunkIdx] = (async () => {
+    try {
+      const ctrl = new AbortController();
+      const tid = setTimeout(() => ctrl.abort(), 8000);
+      const resp = await fetch('etalase/g_' + chunkIdx + '.js?v=1', { signal: ctrl.signal });
+      clearTimeout(tid);
+      if (!resp.ok) return {};
+      const txt = await resp.text();
+      const s = document.createElement('script');
+      s.textContent = txt;
+      document.head.appendChild(s); s.remove();
+    } catch (e) { /* diam: etalase bersifat pelengkap */ }
+    return (typeof HADIS_ETA !== 'undefined' && HADIS_ETA[chunkIdx]) ? HADIS_ETA[chunkIdx] : {};
+  })();
+  return ETA_CACHE[chunkIdx];
 }
 
 async function ensureHadithDetails(h) {
