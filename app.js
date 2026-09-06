@@ -589,7 +589,9 @@ function loadEtaScript(chunkIdx) {
     try {
       const ctrl = new AbortController();
       const tid = setTimeout(() => ctrl.abort(), 8000);
-      const resp = await fetch('etalase/g_' + chunkIdx + '.js?v=1', { signal: ctrl.signal });
+      // PENTING: tanpa query string — Vercel bisa meng-cache 404 utk URL ber-query
+      // terlalu lama; URL polos pulih sendiri setelah propagasi selesai.
+      const resp = await fetch('etalase/g_' + chunkIdx + '.js', { signal: ctrl.signal });
       clearTimeout(tid);
       if (!resp.ok) return {};
       const txt = await resp.text();
