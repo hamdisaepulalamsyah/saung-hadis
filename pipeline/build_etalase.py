@@ -18,7 +18,7 @@ con = sqlite3.connect(DB)
 # 1. grading per hadis (lengkap dengan sumber & status)
 grading = {}
 for hid, nama, gk, gm, kutipan, kitab, sumber, status in con.execute(
-        'SELECT hadis_id, nama_penilai, grade_kanonik, grade_mentah, kutipan, kitab_rujukan, sumber, data_status FROM grading'):
+        "SELECT hadis_id, nama_penilai, grade_kanonik, grade_mentah, kutipan, kitab_rujukan, sumber, data_status FROM grading WHERE data_status<>'draft'"):
     grading.setdefault(hid, []).append({
         'penilai': nama, 'grade': gk, 'grade_teks': gm or '', 'kutipan': kutipan or '',
         'kitab': kitab or '', 'sumber': sumber, 'status': status,
@@ -33,7 +33,8 @@ SELECT t.hadis_a, t.hadis_b, t.tipe, t.skor, t.data_status, h2.status_lama, m.ki
 FROM takhrij t JOIN hadis h2 ON h2.id = t.hadis_b
 LEFT JOIN mukhrij m ON m.id = (
   SELECT m2.id FROM mukhrij m2 WHERE m2.hadis_id = t.hadis_b LIMIT 1)
-WHERE t.tipe='sesumber' OR (t.tipe='mirip_teks' AND t.skor >= 0.7)'''
+WHERE (t.tipe='sesumber' OR (t.tipe='mirip_teks' AND t.skor >= 0.7)) AND t.data_status<>'draft'
+'''
 for a, b, tipe, skor, status, status_b, kname, kno in con.execute(q):
     takhrij.setdefault(a, []).append({'id': b, 'tipe': tipe, 'skor': round(skor or 0, 2),
                                       'status': status, 'status_hadis': status_b,
@@ -44,7 +45,7 @@ json.dump(takhrij, open(os.path.join(OUT, 'takhrij.json'), 'w', encoding='utf-8'
 # 3. takhrij eksternal (Dorar) per hadis
 ext = {}
 for hid, kitab, nomor, muhaddith, grade, url, status in con.execute(
-        'SELECT hadis_id, kitab, nomor, muhaddith, grade, url, data_status FROM takhrij_eksternal'):
+        "SELECT hadis_id, kitab, nomor, muhaddith, grade, url, data_status FROM takhrij_eksternal WHERE data_status<>'draft'"):
     ext.setdefault(hid, []).append({'kitab': kitab, 'nomor': nomor, 'muhaddith': muhaddith,
                                     'grade': grade, 'url': url, 'status': status})
 json.dump(ext, open(os.path.join(OUT, 'takhrij_eksternal.json'), 'w', encoding='utf-8'),
