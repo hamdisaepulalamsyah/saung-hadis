@@ -3604,3 +3604,61 @@ body.dark-theme .verif-badge { color: #51c472; }
 
 /* Sembunyikan sisa kelas banner lama bila muncul dari string yang belum tersentuh */
 .api-notice:first-child { display: none; }
+
+/* ==========================================================================
+   POLISH EDITORIAL v2 — prinsip: ruang > kotak; garis rambut > border tebal;
+   satu warna aksen; tombol seminimal mungkin. Override terakhir.
+   ========================================================================== */
+
+/* 1. Bilah pencarian tempel: ikut tema (dulu warna terang hard-code = tembus) */
+.sticky-search-container {
+  background: var(--background);
+  border-bottom: 1px solid var(--apple-border);
+  padding: 0.7rem 0;
+  top: 0;
+}
+
+/* 2. Toolbar detail: tab di baris sendiri, aksi rata kanan, tombol hening */
+.detail-toolbar {
+  display: flex; flex-wrap: wrap; align-items: center;
+  gap: 10px 14px; margin-bottom: 1.5rem;
+  padding-bottom: 0.9rem; border-bottom: 1px solid var(--apple-border);
+}
+.detail-toolbar .tab-row { flex: 1 1 100%; margin: 0; }
+.detail-toolbar .export-btn {
+  margin-left: auto; background: transparent; border: 1px solid var(--apple-border);
+  color: var(--text-muted); font-weight: 500; font-size: 12px; padding: 6px 12px;
+}
+.detail-toolbar .export-btn:hover { color: var(--foreground); border-color: var(--foreground); }
+
+/* 3. Baris takhrij & mukhrij: kartu seragam, garis tenang, naik halus */
+.takhrij-row, .mukhrij-row {
+  padding: 12px 14px; margin-bottom: 8px; border-radius: 10px;
+  border: 1px solid var(--apple-border); background: var(--card-bg);
+  font-size: 13px; line-height: 1.55; color: var(--text-muted);
+}
+.takhrij-row.clickable-mukhrij, .mukhrij-row.clickable-mukhrij { cursor: pointer; transition: border-color .15s ease; }
+.takhrij-row.clickable-mukhrij:hover, .mukhrij-row.clickable-mukhrij:hover { border-color: var(--accent-gold); }
+.takhrij-dorar { border-left: 3px solid #1976d2; }
+.parallel-extra { border-left: 3px solid #2e7d32; }
+
+/* 4. Baris grading: tabel tenang, ikon sejajar */
+.grading-row {
+  display: flex; gap: 10px; align-items: flex-start;
+  padding: 12px 14px; border-bottom: 1px solid var(--apple-border);
+}
+.grading-row:last-child { border-bottom: none; }
+
+/* 5. Chip mode (Sesumber/Serupa): jangan bersaing dengan badge grade */
+.takhrij-row .mode-tag, .parallel-item .mode-tag { opacity: .9; }
+
+/* 6. Kartu hasil: padding lega + pembatas dalam halus */
+.result-card .card-header { padding: 18px 20px; }
+.card-detail { padding: 18px 20px; }
+
+/* 7. Tab: tanpa latar pill, cukup garis bawah (dipertegas dari blok sebelumnya) */
+.tab-btn { background: transparent !important; border: none !important; border-bottom: 2px solid transparent !important; border-radius: 0 !important; padding: 8px 12px !important; }
+.tab-btn.active { border-bottom-color: var(--accent-gold) !important; color: var(--accent-gold) !important; font-weight: 700; }
+
+/* 8. Hukum: badge status utama tidak membesar sendiri */
+.hukum-top .badge { flex: none; }

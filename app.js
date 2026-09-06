@@ -444,7 +444,7 @@ function buildMukhrijListHtml(h) {
       : `onclick="event.stopPropagation(); window.open('${(m.url || 'https://dorar.net').replace(/'/g, "\\'")}', '_blank')"`;
 
     return `
-      <div class="mukhrij-item clickable-mukhrij" ${clickAttr} style="padding: 10px 14px; margin-bottom: 6px; border-radius: 8px; background: rgba(255, 255, 255, 0.03); border: 1px solid rgba(184, 134, 11, 0.15); font-size: 13.5px; line-height: 1.5; color: var(--text-muted); cursor: pointer; transition: all 0.2s ease;">
+      <div class="mukhrij-item clickable-mukhrij mukhrij-row" ${clickAttr}>
         <span style="color: var(--accent-gold); margin-right: 8px;">•</span>
         <span>
           <strong>${bookName}</strong>, bab <span class="translit-placeholder" data-arabic="${babAr || kitabAr}" data-fallback="${babFallback || kitabFallback}">${babFallback || kitabFallback}</span>, no. ${m.no} <span style="font-size: 11px; color: var(--accent-gold); margin-left: 6px; font-weight: 600;">${matchedHadith ? '(Lihat Hadis ➔)' : '(Sumber ➔)'}</span>
@@ -480,7 +480,7 @@ function buildMukhrijListHtml(h) {
         const simPct = Math.round((p.sim || 1) * 100);
         const chainLabel = p.chain === 'mutabaah' ? 'Mutāba\'ah' : 'Syāhid';
         return `
-          <div class="mukhrij-item clickable-mukhrij parallel-extra" onclick="event.stopPropagation(); openHadithFromJelajah('${p.hadith.id}')" style="padding: 10px 14px; margin-bottom: 6px; border-radius: 8px; background: rgba(46,125,50,.06); border: 1px solid rgba(46,125,50,.18); font-size: 13.5px; line-height: 1.5; color: var(--text-muted); cursor: pointer; transition: all 0.2s ease;">
+          <div class="mukhrij-item clickable-mukhrij mukhrij-row parallel-extra" onclick="event.stopPropagation(); openHadithFromJelajah('${p.hadith.id}')">
             <span style="color:#2e7d32; margin-right: 8px;">⇄</span>
             <span>
               <strong>${otherBook}</strong>${noLabel} <span style="font-size:11px; color:#2e7d32; font-weight:600;">(riwayat paralel · ${chainLabel} · ${simPct}%)</span> <span style="font-size:11px; color:var(--accent-gold); font-weight:600;">Lihat ➔</span>
@@ -1765,7 +1765,7 @@ function buildCardDetailContent(h, q = "") {
       ? '<svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" style="color:#2e7d32; flex:none;"><polyline points="20 6 9 17 4 12"/></svg>'
       : '<span style="width:8px; height:8px; border:1.5px solid var(--apple-grey); border-radius:50%; flex:none; display:inline-block;"></span>';
     return `
-      <div style="display:flex; gap:10px; align-items:flex-start; padding:12px 14px; border-bottom:1px solid var(--apple-border);">
+      <div class="grading-row">
         ${mark}
         <div style="flex:1; min-width:0;">
           <div style="display:flex; gap:8px; align-items:center; flex-wrap:wrap; justify-content:space-between;">
@@ -1801,7 +1801,7 @@ function buildCardDetailContent(h, q = "") {
     etaD.forEach(d => {
       const gradeTxt = d.grade ? String(d.grade).replace(/^\[|\]$/g, '') : '';
       rowsHtml.push(`
-        <div class="parallel-item" style="padding: 12px 14px; border-radius: 10px; background: rgba(25,118,210,0.05); border: 1px solid rgba(25,118,210,0.22); font-size: 13px; line-height: 1.55; color: var(--text-muted);">
+        <div class="takhrij-row takhrij-dorar">
           <div style="display:flex; justify-content:space-between; gap:8px; align-items:center; flex-wrap:wrap;">
             <strong style="color:#1976d2;">${escapeHtml(d.kitab || 'Kitab')}${d.nomor ? ' — No. ' + escapeHtml(d.nomor) : ''}</strong>
             ${gradeTxt ? `<span style="background:rgba(25,118,210,0.1); color:#1976d2; padding:2px 8px; border-radius:20px; font-size:10px; font-weight:700;">${escapeHtml(gradeTxt)}</span>` : ''}
@@ -1825,7 +1825,7 @@ function buildCardDetailContent(h, q = "") {
       const verifNote = p.status === 'terverifikasi' ? '' : ' · <span style="font-style:italic;">menunggu verifikasi</span>';
       const modeTag = `<span style="background:${chainColor}; color:${chainText}; padding:2px 8px; border-radius:20px; font-size:10px; font-weight:700; white-space:nowrap;">${chainLabel} · ${simPct}%</span>`;
       rowsHtml.push(`
-        <div class="mukhrij-item clickable-mukhrij parallel-item" onclick="event.stopPropagation(); openHadithFromJelajah('${ph.id}', false)" style="padding: 12px 14px; border-radius: 10px; background: rgba(184, 134, 11, 0.05); border: 1px solid rgba(184, 134, 11, 0.2); font-size: 13px; line-height: 1.5; color: var(--text-muted); cursor: pointer; transition: all 0.2s ease;">
+        <div class="mukhrij-item clickable-mukhrij takhrij-row" onclick="event.stopPropagation(); openHadithFromJelajah('${ph.id}', false)">
           <div style="display:flex; justify-content:space-between; gap:8px; align-items:center; flex-wrap:wrap;">
             <strong style="color: var(--accent-gold);">${otherBook}${noLabel}</strong>
             <span style="display:flex; gap:6px; align-items:center;">${modeTag}<button onclick="event.stopPropagation(); openParallelCompare('${h.id}', '${ph.id}')" style="background:transparent; border:1px solid rgba(184,134,11,.4); color:var(--accent-gold); border-radius:6px; padding:2px 8px; font-size:11px; font-weight:600; cursor:pointer;">Banding</button><span style="font-size: 11px; font-weight: 600; color: var(--accent-gold); white-space:nowrap;">Lihat →</span></span>
@@ -1957,7 +1957,7 @@ function buildCardDetailContent(h, q = "") {
   `;
 
   return `
-    <div style="display: flex; justify-content: space-between; align-items: center; gap: 12px; margin-bottom: 2rem; flex-wrap: wrap;">
+    <div class="detail-toolbar">
       <div class="tab-row" style="margin-bottom: 0;">
         <button class="tab-btn active" onclick="switchTab('matan', this)">Matan <span class="hide-mobile">& Terjemah</span></button>
         <button class="tab-btn" onclick="switchTab('sanad', this)"><span class="hide-mobile">Silsilah </span>Sanad</button>
