@@ -1312,7 +1312,9 @@ function quickTakhrijCheck() {
       if (normA.includes(t) || (ftsSa && ftsSa.includes(t))) hit++;
     }
     const ratio = hit / terms.length;
-    if (ratio >= 0.6) {
+    // ambang 0.75 + minimal 5 kata cocok: dulu 0.6 membuat potongan berisi kata
+    // umum menghasilkan ribuan "hadis mirip" yang menyesatkan
+    if (ratio >= 0.75 && hit >= Math.min(5, terms.length)) {
       const score = ratio * 100 + ((normA.includes(normQ) || (ftsSa && ftsSa.includes(normQ))) ? 50 : 0);
       foundList.push({ h, score });
       if (score > bestScore) {
