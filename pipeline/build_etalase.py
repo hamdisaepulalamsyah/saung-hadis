@@ -70,6 +70,24 @@ for kode, nomor, kb, b in con.execute('SELECT kitab_kode, nomor, kitab_bab, bab 
     bab.setdefault(kode, {})[nomor] = {'kitab_bab': kb, 'bab': b}
 json.dump(bab, open(os.path.join(OUT, 'bab.json'), 'w', encoding='utf-8'),
           ensure_ascii=False, separators=(',', ':'))
+# bab untuk web (etalase di root web agar bisa diakses frontend)
+os.makedirs(os.path.join(ROOT, 'etalase'), exist_ok=True)
+json.dump(bab, open(os.path.join(ROOT, 'etalase', 'bab.json'), 'w', encoding='utf-8'),
+          ensure_ascii=False, separators=(',', ':'))
+
+# 7. file detail per chunk (lazy-load frontend): grading + takhrij + dorar per hadis
+G = {}
+for hid, entries in grading.items():
+    ci = (hid - 1) // 500
+    G.setdefault(ci, {})[str(hid)] = {'g': entries, 't': takhrij.get(hid, []), 'd': ext.get(hid, [])}
+gdir = os.path.join(ROOT, 'etalase', 'g')
+os.makedirs(gdir, exist_ok=True)
+for ci, mapping in G.items():
+    with open(os.path.join(gdir, f'g_{ci}.js'), 'w', encoding='utf-8') as fjs:
+        fjs.write('if (typeof HADIS_ETA === "undefined") HADIS_ETA = {};\n')
+        fjs.write(f'HADIS_ETA[{ci}] = ')
+        json.dump(mapping, fjs, ensure_ascii=False, separators=(',', ':'))
+        fjs.write(';\nif (typeof window !== "undefined") window.HADIS_ETA = HADIS_ETA;\n')
 
 # laporan
 rep = {
@@ -79,6 +97,7 @@ rep = {
     'takhrij_layak_tampil': sum(len(v) for v in takhrij.values()),
     'takhrij_dorar': sum(len(v) for v in ext.values()),
     'rawi': len(rawi), 'sanad_node': sum(len(v) for v in sanad.values()),
+    'file_detail_chunk': len(G),
 }
 json.dump(rep, open(os.path.join(OUT, 'laporan.json'), 'w', encoding='utf-8'), ensure_ascii=False, indent=1)
 print(json.dumps(rep, ensure_ascii=False, indent=1))

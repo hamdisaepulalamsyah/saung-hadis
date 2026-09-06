@@ -3565,3 +3565,42 @@ body.dark-theme .verif-badge { color: #51c472; }
   transform: scale(1.05);
   box-shadow: 0 2px 8px rgba(0,0,0,0.15);
 }
+
+/* ==========================================================================
+   REFINEMENT — menyempurnakan detail agar terasa "naskah/katalog keilmuan",
+   bukan template. Ditulis sebagai override terakhir (sengaja terpisah).
+   ========================================================================== */
+
+/* Kartu hasil & panel: sudut lebih tenang, garis lebih halus */
+.result-card, .card-detail {
+  border-radius: 14px;
+}
+.card-detail {
+  border-top: 1px solid var(--apple-border);
+}
+
+/* Baris tab: seperti tab keilmuan klasik — rata bawah, tanpa pill */
+.tab-row { gap: 2px; }
+.tab-btn {
+  border-radius: 8px 8px 0 0 !important;
+  border-bottom: 2px solid transparent;
+}
+.tab-btn.active {
+  border-bottom-color: var(--accent-gold);
+  background: transparent !important;
+}
+
+/* Judul seksi: huruf renggang kecil, warna tinta redup — kesan katalog */
+.section-label {
+  letter-spacing: 0.09em;
+  font-weight: 700;
+}
+
+/* Matan Arab: beri ruang napas lebih */
+.matan-block.arabic { line-height: 2.15; }
+
+/* Nomor & label kecil: angka tabular agar daftar rapi */
+.card-meta .badge, .mukhrij-item, .parallel-item { font-variant-numeric: tabular-nums; }
+
+/* Sembunyikan sisa kelas banner lama bila muncul dari string yang belum tersentuh */
+.api-notice:first-child { display: none; }

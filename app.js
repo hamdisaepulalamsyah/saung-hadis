@@ -1,4 +1,4 @@
-﻿// ==========================================================================
+// ==========================================================================
 // SAFE LOCAL STORAGE UTILITY WRAPPERS
 // ==========================================================================
 function safeGetLocalStorage(key) {
@@ -579,6 +579,24 @@ function loadChunkScript(chunkIdx) {
   });
 }
 
+// Data etalase (grading beratribusi + takhrij layak tampil + takhrij Dorar) per chunk.
+// Dimuat lazily bersama chunk; tanpa ini tab Hukum/Paralel tetap jalan dengan data lama.
+const ETA_CACHE = {};
+function loadEtaScript(chunkIdx) {
+  return new Promise((resolve) => {
+    if (ETA_CACHE[chunkIdx]) { resolve(ETA_CACHE[chunkIdx]); return; }
+    if (typeof HADIS_ETA !== 'undefined' && HADIS_ETA[chunkIdx]) { ETA_CACHE[chunkIdx] = HADIS_ETA[chunkIdx]; resolve(ETA_CACHE[chunkIdx]); return; }
+    const s = document.createElement('script');
+    s.src = 'etalase/g_' + chunkIdx + '.js';
+    s.onload = () => {
+      ETA_CACHE[chunkIdx] = (typeof HADIS_ETA !== 'undefined' && HADIS_ETA[chunkIdx]) ? HADIS_ETA[chunkIdx] : {};
+      resolve(ETA_CACHE[chunkIdx]);
+    };
+    s.onerror = () => { ETA_CACHE[chunkIdx] = {}; resolve(ETA_CACHE[chunkIdx]); };
+    document.head.appendChild(s);
+  });
+}
+
 async function ensureHadithDetails(h) {
   if (!h) return null;
   if (typeof h.id === 'string' && h.id.startsWith('dyn_')) {
@@ -651,16 +669,11 @@ async function ensureHadithDetails(h) {
     h.sources = fullHadith.sources || h.sources || [];
     h.status = fullHadith.status || h.status || '';
     // Jangan menimpa fallback terjemahan dengan undefined dari chunk lama.
-    // Nilai sebelumnya sudah dipertahankan oleh assignment defensif di atas.
-    // Fallback terjemah AI (placeholder → terjemah lengkap) di SUMBER, biar semua
-    // pemakaian h.terjemah (snippet, share, paralel) ikut kebeneran
     if (AI_TRANSLATIONS_BY_ID && (!h.terjemah || h.terjemah.toLowerCase().includes('belum tersedia'))) {
       const aiT = AI_TRANSLATIONS_BY_ID[h.id];
       if (aiT) h.terjemah = aiT.t + (aiT.c ? `\n\n${aiT.c}` : '');
     }
     // Perkaya peta sumber (kitab+nomor → id hadis) dari katalog mukhrij lengkap.
-    // Data ringkas hanya menyimpan 1 sumber per hadis, sehingga tanpa pengayaan ini
-    // riwayat paralel "sesumber" dan tautan "Lihat Hadis" tidak menjangkau kitab lain.
     (Array.isArray(h.mukhrij) ? h.mukhrij : []).forEach(rawSource => {
       const m = normalizeMukhrijSource(rawSource);
       const bKey = classifyMukhrijBook(m.n_translit);
@@ -669,6 +682,12 @@ async function ensureHadithDetails(h) {
         SOURCE_LOOKUP[key] = h.id;
       }
     });
+    // Data etalase (grading beratribusi, takhrij layak tampil, takhrij Dorar).
+    // Non-fatal: bila gagal, tab tetap dirender dengan data lama.
+    try {
+      const eta = await loadEtaScript(chunkIdx);
+      h._eta = eta[String(h.id)] || {};
+    } catch (e) { h._eta = {}; }
   }
   return h;
 }
@@ -931,6 +950,23 @@ function rawiSamePerson(a, b) {
 // ==========================================================================
 // PERBANDINGAN MATAN SIDE-BY-SIDE (ala Dorar) — dua riwayat paralel
 // ==========================================================================
+// Sorot kata yang berbeda antara dua redaksi matan (level kata, Arab ternormalisasi).
+// Pendekatan himpunan kata — cukup akurat untuk "ikhtilaf al-riwayah" dan ringan.
+function diffArabicHtml(baseText, compareText) {
+  const normW = (s) => String(s || '').split(/\s+/).map(w =>
+    w.replace(/[\u064B-\u0652]/g, '').replace(/[أإآٱ]/g, 'ا').replace(/ى/g, 'ي').replace(/ة/g, 'ه')
+     .replace(/[^\u0600-\u06FF]/g, '')).filter(Boolean);
+  const base = new Set(normW(baseText));
+  return String(compareText || '').split(/(\s+)/).map(tok => {
+    if (/^\s+$/.test(tok) || !tok) return tok;
+    const keys = normW(tok);
+    if (keys.length && !keys.every(k => base.has(k))) {
+      return `<span style="background:rgba(25,118,210,0.14); border-radius:4px; padding:0 3px;">${tok}</span>`;
+    }
+    return tok;
+  }).join('');
+}
+
 function openParallelCompare(idA, idB) {
   Promise.all([findHadith(idA), findHadith(idB)]).then(async ([a, b]) => {
     if (!a || !b) return;
@@ -960,12 +996,12 @@ function openParallelCompare(idA, idB) {
         <div style="display:grid; grid-template-columns:1fr 1fr; gap:12px;">
           <div style="border:1px solid rgba(184,134,11,.3); border-radius:12px; padding:14px; background:var(--apple-white);">
             <div style="font-size:12px; font-weight:700; color:#b8860b; margin-bottom:6px;">${escapeHtml(bookA)} ${statusA}</div>
-            <div class="arabic" style="font-size:15px; line-height:2; direction:rtl; text-align:right; color:var(--apple-dark);">${a.arabic || ''}</div>
+            <div class="arabic" style="font-size:15px; line-height:2; direction:rtl; text-align:right; color:var(--apple-dark);">${diffArabicHtml(b.arabic, a.arabic)}</div>
             <div style="margin-top:10px; padding-top:8px; border-top:1px dashed var(--apple-border); font-size:12px; color:var(--apple-grey); line-height:1.6;">${escapeHtml(a.terjemah || '')}</div>
           </div>
           <div style="border:1px solid rgba(25,118,210,.3); border-radius:12px; padding:14px; background:var(--apple-white);">
             <div style="font-size:12px; font-weight:700; color:#1976d2; margin-bottom:6px;">${escapeHtml(bookB)} ${statusB}</div>
-            <div class="arabic" style="font-size:15px; line-height:2; direction:rtl; text-align:right; color:var(--apple-dark);">${b.arabic || ''}</div>
+            <div class="arabic" style="font-size:15px; line-height:2; direction:rtl; text-align:right; color:var(--apple-dark);">${diffArabicHtml(a.arabic, b.arabic)}</div>
             <div style="margin-top:10px; padding-top:8px; border-top:1px dashed var(--apple-border); font-size:12px; color:var(--apple-grey); line-height:1.6;">${escapeHtml(b.terjemah || '')}</div>
           </div>
         </div>
@@ -1306,15 +1342,15 @@ function quickTakhrijCheck() {
           <span style="font-size:11px; color:var(--apple-grey);">${exact} · skor ${Math.round(c.score)}</span>
         </div>
         <div class="arabic" style="font-size:13.5px; line-height:1.7; margin-bottom:4px; direction:rtl; text-align:right;">${snipAr}…</div>
-        <div style="font-size:11.5px; color:var(--apple-grey); margin-bottom:6px;">📚 ${srcList}</div>
-        <button class="pg-btn" onclick="openHadithFromJelajah('${hh.id}')" style="font-size:11.5px; padding:6px 12px;">Buka Detail + Verifikasi Resmi ➔</button>
+        <div style="font-size:11.5px; color:var(--apple-grey); margin-bottom:6px;">${srcList}</div>
+        <button class="pg-btn" onclick="openHadithFromJelajah('${hh.id}')" style="font-size:11.5px; padding:6px 12px;">Buka Detail →</button>
       </div>`;
   }).join('');
 
   resultEl.innerHTML = `
     <div style="padding:12px 14px; border-radius:10px; background:rgba(184,134,11,0.05); border:1px solid rgba(184,134,11,0.25); font-size:13px; color:var(--text);">
       <div style="display:flex; align-items:center; gap:8px; flex-wrap:wrap; margin-bottom:8px;">
-        <strong style="color:var(--accent-gold);">🔎 ${foundList.length} hadis mirip ditemukan</strong>
+        <strong style="color:var(--accent-gold);">${foundList.length} hadis mirip ditemukan</strong>
         <span style="font-size:11px; color:var(--apple-grey);">— buka detail untuk verifikasi teks asli & derajat ulama (sunnah.com)</span>
       </div>
       ${candHtml}
@@ -1513,7 +1549,6 @@ function renderResults(container) {
     return;
   }
 
-    const notice = `<div class="api-notice">Saung Hadis — Menampilkan visualisasi silsilah transmisi sanad dan derajat keotentikan hadis terkelola.</div>`;
   const header = `<div class="section-label">${currentSearchResults.length} Hadis Ditemukan untuk: "${currentSearchQuery}"</div>`;
   
   const endIdx = currentSearchPage * SEARCH_PAGE_SIZE;
@@ -1530,7 +1565,7 @@ function renderResults(container) {
       </div>`;
   }
   
-  container.innerHTML = notice + header + cards + loadMoreBtn;
+  container.innerHTML = header + cards + loadMoreBtn;
   
   // Resolve CAMeL Lab Romanizations dynamically for page tags
   resolveTransliterationPlaceholders();
@@ -1706,62 +1741,99 @@ function buildCardDetailContent(h, q = "") {
     `;
   }
 
-  // ULAMA VERDICTS
-  const classicalUlama = h.ulama.filter(u => u && String(u.n || '').trim() && !String(u.n).toLowerCase().includes('minasa'));
-  const ulamaHtml = classicalUlama.map(u => `
-    <div class="ulama-item">
-      <span class="ulama-name">${escapeHtml(u.n)}</span>
-      <span class="badge ${getBadgeClass(u.s || '')}">${escapeHtml(getBadgeTranslitLabel(u.s || ''))}</span>
-    </div>
-  `).join('');
-  
-  // Extract Al-Minasa verdict
-  const minasaVerdictObj = h.ulama.find(u => u && String(u.n || '').toLowerCase().includes('minasa'));
-  const minasaVerdict = minasaVerdictObj ? (minasaVerdictObj.v || getBadgeTranslitLabel(minasaVerdictObj.s || h.status)) : getBadgeTranslitLabel(h.status);
-  const minasaStatus = minasaVerdictObj ? (minasaVerdictObj.s || h.status) : h.status;
+  // PENILAIAN (GRADING) — setiap baris membawa penilai, grade, dan SUMBER-nya.
+  // Sumber data etalase (buku besar): grading lama = perlu_verifikasi,
+  // yang cocok sunnah.com / Dorar = terverifikasi. Ditampilkan semua, jujur berlabel.
+  const etaG = (h._eta && Array.isArray(h._eta.g) && h._eta.g.length) ? h._eta.g : (h.ulama || []).map(u => ({
+    penilai: u.n, grade: getBadgeTranslitLabel(u.s || ''), grade_teks: u.v || '', kutipan: '',
+    kitab: '', sumber: 'dataset lama (sumber kitab belum teridentifikasi)', status: 'perlu_verifikasi'
+  }));
+  const gradeChip = (g) => `<span class="badge ${getBadgeClass(g)}" style="font-size:10px; padding:2px 8px; white-space:nowrap;">${escapeHtml(getBadgeTranslitLabel(g))}</span>`;
+  const GRADE_ORDER = { sahih: 0, hasan_sahih: 1, hasan: 2, dhaif: 3, maudhu: 4, lainnya: 5 };
+  const graded = etaG.slice().sort((a, b) =>
+    (a.status === b.status ? ((GRADE_ORDER[a.grade] ?? 9) - (GRADE_ORDER[b.grade] ?? 9)) : (a.status === 'terverifikasi' ? -1 : 1)));
+  const gradingRowsHtml = graded.map(e => {
+    const verif = e.status === 'terverifikasi';
+    const mark = verif
+      ? '<svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" style="color:#2e7d32; flex:none;"><polyline points="20 6 9 17 4 12"/></svg>'
+      : '<span style="width:8px; height:8px; border:1.5px solid var(--apple-grey); border-radius:50%; flex:none; display:inline-block;"></span>';
+    return `
+      <div style="display:flex; gap:10px; align-items:flex-start; padding:12px 14px; border-bottom:1px solid var(--apple-border);">
+        ${mark}
+        <div style="flex:1; min-width:0;">
+          <div style="display:flex; gap:8px; align-items:center; flex-wrap:wrap; justify-content:space-between;">
+            <span style="font-weight:700; font-size:13px; color:var(--apple-dark);">${escapeHtml(e.penilai || '—')}</span>
+            ${gradeChip(e.grade)}
+          </div>
+          ${e.kutipan ? `<div style="font-size:12px; color:var(--text-muted); margin-top:4px; line-height:1.6;">${escapeHtml(e.kutipan)}</div>` : ''}
+          <div style="font-size:11px; color:var(--apple-grey); margin-top:4px; line-height:1.5;">
+            Sumber: ${escapeHtml(e.sumber || '—')}${e.kitab ? ' · ' + escapeHtml(e.kitab) : ''}${verif ? '' : ' · <span style="font-style:italic;">perlu verifikasi sumber</span>'}
+          </div>
+        </div>
+      </div>`;
+  }).join('');
   
   // BOOK COMPILERS / MUKHRIJ — dirender via buildMukhrijListHtml(h) (dgn verifikasi sunnah.com)
 
-  // ============ RIWAYAT PARALEL / SYAWAHID & MUTABA'AT ============
+  // ============ RIWAYAT PARALEL / TAKHRIJ SILANG ============
+  // Sumber utama: data etalase (buku besar) — hanya pasangan layak tampil
+  // (sesumber kitab+nomor, atau kemiripan matan >= 70%) + takhrij resmi Dorar.
   let parallelRiwayatHtml = "";
   try {
-    const parallel = findParallelRiwayat(h);
-    if (parallel.length > 0) {
-      const simCount = parallel.filter(p => p.mode === 'kemiripan-teks').length;
-      const sourceCount = parallel.filter(p => p.mode === 'source-sama').length;
+    const etaT = (h._eta && Array.isArray(h._eta.t)) ? h._eta.t : [];
+    const etaD = (h._eta && Array.isArray(h._eta.d)) ? h._eta.d : [];
+    const parallel = etaT.length ? etaT.map(t => {
+      const ph = findHadith(t.id);
+      return ph ? { ph, tipe: t.tipe, skor: t.skor, status: t.status } : null;
+    }).filter(Boolean) : findParallelRiwayat(h).map(p => ({
+      ph: p.hadith, tipe: p.mode === 'source-sama' ? 'sesumber' : 'mirip_teks',
+      skor: p.sim || 1, status: p.mode === 'source-sama' ? 'terverifikasi' : 'perlu_verifikasi'
+    }));
+    const rowsHtml = [];
+    // Takhrīj resmi Dorar.net — dengan kredit sumber eksplisit
+    etaD.forEach(d => {
+      const gradeTxt = d.grade ? String(d.grade).replace(/^\[|\]$/g, '') : '';
+      rowsHtml.push(`
+        <div class="parallel-item" style="padding: 12px 14px; border-radius: 10px; background: rgba(25,118,210,0.05); border: 1px solid rgba(25,118,210,0.22); font-size: 13px; line-height: 1.55; color: var(--text-muted);">
+          <div style="display:flex; justify-content:space-between; gap:8px; align-items:center; flex-wrap:wrap;">
+            <strong style="color:#1976d2;">${escapeHtml(d.kitab || 'Kitab')}${d.nomor ? ' — No. ' + escapeHtml(d.nomor) : ''}</strong>
+            ${gradeTxt ? `<span style="background:rgba(25,118,210,0.1); color:#1976d2; padding:2px 8px; border-radius:20px; font-size:10px; font-weight:700;">${escapeHtml(gradeTxt)}</span>` : ''}
+          </div>
+          ${d.muhaddith ? `<div style="margin-top:4px; font-size:11.5px;">Penilai: <b>${escapeHtml(d.muhaddith)}</b></div>` : ''}
+          <div style="margin-top:6px; font-size:10.5px; color:var(--apple-grey);">Sumber takhrij: dorar.net${d.url && d.url !== 'https://dorar.net' ? ` · <a href="${escapeHtml(d.url)}" target="_blank" rel="noopener" style="color:#1976d2;">lihat rujukan</a>` : ''}</div>
+        </div>`);
+    });
+    parallel.forEach(p => {
+      const ph = p.ph;
+      const firstM = (ph.mukhrij && ph.mukhrij[0]) ? normalizeMukhrijSource(ph.mukhrij[0]) : null;
+      const otherBook = firstM ? getIndoBookName(firstM.n_translit, firstM.n_ar) : 'Hadis';
+      const noLabel = firstM && firstM.no ? ` No. ${firstM.no}` : '';
+      const snippet = (ph.terjemah || "").substring(0, 90) + ((ph.terjemah || "").length > 90 ? '...' : '');
+      const simPct = Math.round((p.skor || 1) * 100);
+      const chainLabel = p.tipe === 'sesumber' ? 'Sesumber' : 'Serupa matan';
+      const chainColor = p.tipe === 'sesumber' ? 'rgba(184,134,11,0.15)' : 'rgba(46,125,50,0.12)';
+      const chainText = p.tipe === 'sesumber' ? 'var(--accent-gold)' : '#2e7d32';
+      const verifNote = p.status === 'terverifikasi' ? '' : ' · <span style="font-style:italic;">menunggu verifikasi</span>';
+      const modeTag = `<span style="background:${chainColor}; color:${chainText}; padding:2px 8px; border-radius:20px; font-size:10px; font-weight:700; white-space:nowrap;">${chainLabel} · ${simPct}%</span>`;
+      rowsHtml.push(`
+        <div class="mukhrij-item clickable-mukhrij parallel-item" onclick="event.stopPropagation(); openHadithFromJelajah('${ph.id}', false)" style="padding: 12px 14px; border-radius: 10px; background: rgba(184, 134, 11, 0.05); border: 1px solid rgba(184, 134, 11, 0.2); font-size: 13px; line-height: 1.5; color: var(--text-muted); cursor: pointer; transition: all 0.2s ease;">
+          <div style="display:flex; justify-content:space-between; gap:8px; align-items:center; flex-wrap:wrap;">
+            <strong style="color: var(--accent-gold);">${otherBook}${noLabel}</strong>
+            <span style="display:flex; gap:6px; align-items:center;">${modeTag}<button onclick="event.stopPropagation(); openParallelCompare('${h.id}', '${ph.id}')" style="background:transparent; border:1px solid rgba(184,134,11,.4); color:var(--accent-gold); border-radius:6px; padding:2px 8px; font-size:11px; font-weight:600; cursor:pointer;">Banding</button><span style="font-size: 11px; font-weight: 600; color: var(--accent-gold); white-space:nowrap;">Lihat →</span></span>
+          </div>
+          <div class="arabic" style="margin-top:6px; font-size:12.5px; line-height:1.7; color: var(--text); opacity:0.85;">${(ph.arabic || "").split(" ").slice(0,8).join(" ")}...</div>
+          <div style="margin-top:4px; font-size:11.5px; color: var(--apple-grey);">${snippet}${verifNote}</div>
+        </div>`);
+    });
+    if (rowsHtml.length) {
       parallelRiwayatHtml = `
         <div style="margin-top: 2.5rem; padding-top: 1.5rem; border-top: 1px solid var(--apple-border);">
           <div class="section-label" style="margin-bottom: 1rem;">
-            <span>Riwayat Paralel (Syāhid & Mutāba'āt)</span>
-            <span style="font-size: 10px; color: var(--apple-grey); font-weight: 500; display: block; margin-top: 2px;">Hadis yang diriwayatkan juga dalam kitab lain (${parallel.length} riwayat${sourceCount ? ` · ${sourceCount} sesumber` : ''}${simCount ? ` · ${simCount} serupa matan` : ''})</span>
+            <span>Takhrij Silang — Riwayat di Kitab Lain</span>
+            <span style="font-size: 10px; color: var(--apple-grey); font-weight: 500; display: block; margin-top: 2px;">${rowsHtml.length} riwayat${etaD.length ? ` · ${etaD.length} dari takhrij resmi dorar.net` : ''}</span>
           </div>
           <div style="display:flex; flex-direction:column; gap:8px;">
-            ${parallel.map(p => {
-              const ph = p.hadith;
-              const otherBook = p.source ? getIndoBookName(p.source.n_translit, p.source.n_ar) : 'Hadis';
-              const noLabel = p.source && p.source.no ? ` No. ${p.source.no}` : '';
-              const snippet = (ph.terjemah || "").substring(0, 90) + ((ph.terjemah || "").length > 90 ? '...' : '');
-              const simPct = Math.round((p.sim || 1) * 100);
-              // Label ilmiah: Mutāba'ah (rawi awal sama) / Syāhid (rawi awal beda)
-              const chainLabel = p.mode === 'source-sama' ? 'Sesumber'
-                : (p.chain === 'mutabaah' ? 'Mutāba\'ah' : 'Syāhid');
-              const chainColor = p.mode === 'source-sama' ? 'rgba(184,134,11,0.15)'
-                : (p.chain === 'mutabaah' ? 'rgba(46,125,50,0.12)' : 'rgba(25,118,210,0.12)');
-              const chainText = p.mode === 'source-sama' ? 'var(--accent-gold)'
-                : (p.chain === 'mutabaah' ? '#2e7d32' : '#1976d2');
-              const modeTag = `<span style="background:${chainColor}; color:${chainText}; padding:2px 8px; border-radius:20px; font-size:10px; font-weight:700; white-space:nowrap;">${chainLabel} · ${simPct}%</span>`;
-              const cls = p.sim >= 0.7 ? 'mutabaah' : (p.sim >= 0.5 ? 'syahid' : 'gharib');
-              return `
-                <div class="mukhrij-item clickable-mukhrij parallel-item parallel-${cls}" onclick="event.stopPropagation(); openHadithFromJelajah('${ph.id}', false)" style="padding: 10px 14px; border-radius: 8px; background: rgba(184, 134, 11, 0.06); border: 1px solid rgba(184, 134, 11, 0.2); font-size: 13px; line-height: 1.5; color: var(--text-muted); cursor: pointer; transition: all 0.2s ease;">
-                  <div style="display:flex; justify-content:space-between; gap:8px; align-items:center; flex-wrap:wrap;">
-                    <strong style="color: var(--accent-gold);">${otherBook}${noLabel}</strong>
-                    <span style="display:flex; gap:6px; align-items:center;">${modeTag}<button onclick="event.stopPropagation(); openParallelCompare('${h.id}', '${ph.id}')" style="background:transparent; border:1px solid rgba(184,134,11,.4); color:var(--accent-gold); border-radius:6px; padding:2px 8px; font-size:11px; font-weight:600; cursor:pointer;">⇄ Banding</button><span style="font-size: 11px; font-weight: 600; color: var(--accent-gold); white-space:nowrap;">Lihat ➔</span></span>
-                  </div>
-                  <div class="arabic" style="margin-top:6px; font-size:12.5px; line-height:1.7; color: var(--text); opacity:0.85;">${(ph.arabic || "").split(" ").slice(0,8).join(" ")}...</div>
-                  <div style="margin-top:4px; font-size:11.5px; color: var(--apple-grey);">${snippet}</div>
-                </div>
-              `;
-            }).join('')}
+            ${rowsHtml.join('')}
           </div>
         </div>
       `;
@@ -1913,15 +1985,16 @@ function buildCardDetailContent(h, q = "") {
       <div class="hukum-top" style="display: flex; align-items: center; justify-content: space-between; gap: 12px; margin-bottom: 1.25rem;">
         <div style="display: flex; flex-direction: column; gap: 4px;">
           <span class="section-label" style="margin-bottom: 0;">Status Hukum</span>
-          <div style="font-size: 12px; color: var(--apple-grey); font-weight: 500;">Kompilasi Saung Hadis · teks diverifikasi silang dengan sunnah.com</div>
+          <div style="font-size: 12px; color: var(--apple-grey); font-weight: 500;">Setiap penilaian mencantumkan penilai &amp; sumbernya — grade dapat berbeda antar ulama</div>
         </div>
-        <span class="badge ${getBadgeClass(minasaStatus)}" style="font-size: 13px; padding: 6px 16px;">${minasaVerdict}</span>
+        <span class="badge ${getBadgeClass(h.status)}" style="font-size: 13px; padding: 6px 16px;">${getBadgeTranslitLabel(h.status)}</span>
       </div>
       <div class="hukum-desc" style="margin-top: 1rem;">${escapeHtml(h.hukum_detail || `Status hadis: ${getBadgeTranslitLabel(h.status)}. Penilaian rinci dari sumber takhrij akan ditampilkan apabila tersedia pada dataset.`)}</div>
-      
-      ${ulamaHtml ? `
-        <div class="section-label" style="margin-top: 2rem;">Penilaian Kritikus Ulama Klasik</div>
-        <div class="ulama-list">${ulamaHtml}</div>
+      <div style="font-size: 11px; color: var(--apple-grey); margin-top: 6px; font-style: italic;">Catatan kompilasi internal Saung Hadis — bukan kutipan langsung dari kitab.</div>
+
+      ${gradingRowsHtml ? `
+        <div class="section-label" style="margin-top: 2rem;">Penilaian Para Muhaddits</div>
+        <div style="border:1px solid var(--apple-border); border-radius:12px; overflow:hidden; margin-top:0.75rem;">${gradingRowsHtml}</div>
       ` : ''}
     </div>
 
@@ -2917,7 +2990,7 @@ function renderJelajah() {
   if (HADIS_DB.length === 0) {
     container.innerHTML = `
       <div class="empty">
-        <div class="empty-icon">📚</div>
+        <div class="empty-icon"><svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/></svg></div>
         <h3>Database Hadis Kosong</h3>
         <p>Belum ada data hadis terindeks. Gunakan script python importer untuk memasukkan hadis secara otomatis.</p>
       </div>`;
@@ -2951,7 +3024,7 @@ function renderJelajah() {
       html += `
         <div class="book-card clickable" onclick="selectBook('${escapedBookName}')">
           <div class="book-header-row">
-            <div class="book-icon">📚</div>
+            <div class="book-icon"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/></svg></div>
             <div class="book-meta">
               <div class="book-title">${bookName}</div>
               <div class="book-count">${list.length} Hadis Terindeks</div>
@@ -3213,7 +3286,7 @@ async function openHadithFromJelajah(id, skipPush = false) {
     return;
   }
   if (hadis) {
-  const notice = `<div class="api-notice">Saung Hadis — Menampilkan visualisasi silsilah transmisi sanad dan derajat keotentikan hadis terkelola.</div>`;
+  
     
     // Add back button. Priority: history stack, then active book in Jelajah.
     let backBtnHtml = "";
@@ -3249,7 +3322,7 @@ async function openHadithFromJelajah(id, skipPush = false) {
     
     // Render card template dengan data LENGKAP (bukan slim!)
     const cardHtml = buildCard(hadis);
-    container.innerHTML = notice + backBtnHtml + header + cardHtml;
+    container.innerHTML = backBtnHtml + header + cardHtml;
     
     resolveTransliterationPlaceholders();
     
