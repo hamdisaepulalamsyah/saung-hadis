@@ -93,7 +93,8 @@ module.exports = async (req, res) => {
                  .replace(/<meta name="description" content="[^"]*">/,
                           `<meta name="description" content="${esc(hasil.desc)}">`)
                  .replace('</head>',
-                  `<link rel="canonical" href="${url}">
+                  `<base href="/">
+   <link rel="canonical" href="${url}">
    <meta property="og:title" content="${esc(hasil.title)}">
    <meta property="og:description" content="${esc(hasil.desc)}">
    <meta property="og:url" content="${url}">
