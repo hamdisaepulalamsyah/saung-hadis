@@ -93,14 +93,14 @@ module.exports = async (req, res) => {
                  .replace(/<meta name="description" content="[^"]*">/,
                           `<meta name="description" content="${esc(hasil.desc)}">`)
                  .replace('</head>',
-                  `<base href="/">
-   <link rel="canonical" href="${url}">
+                  `<link rel="canonical" href="${url}">
    <meta property="og:title" content="${esc(hasil.title)}">
    <meta property="og:description" content="${esc(hasil.desc)}">
    <meta property="og:url" content="${url}">
    <script>${hasil.boot}</script>
    </head>`)
-                 .replace(/(<body[^>]*>)/, '$1' + hasil.konten);
+                 .replace(/(<body[^>]*>)/, '$1' + hasil.konten)
+                 .replace('<head>', '<head><base href="/">');
     }
     res.setHeader('Content-Type', 'text/html; charset=utf-8');
     res.setHeader('Cache-Control', 'public, max-age=0, s-maxage=86400');
