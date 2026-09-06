@@ -97,9 +97,9 @@ module.exports = async (req, res) => {
    <meta property="og:title" content="${esc(hasil.title)}">
    <meta property="og:description" content="${esc(hasil.desc)}">
    <meta property="og:url" content="${url}">
-   ${hasil.konten}
    <script>${hasil.boot}</script>
-   </head>`);
+   </head>`)
+                 .replace(/(<body[^>]*>)/, '$1' + hasil.konten);
     }
     res.setHeader('Content-Type', 'text/html; charset=utf-8');
     res.setHeader('Cache-Control', 'public, max-age=0, s-maxage=86400');

@@ -4650,6 +4650,9 @@ function openRoute() {
     else if (boot.view === 'kitab') { showPage('jelajah'); selectBook(KITAB_DISPLAY[boot.kode] || boot.kode); }
     else if (boot.view === 'perawi') { showPage('perawi'); }
   } catch (e) { console.warn('route boot gagal:', e); }
+  // Konten statis SEO sudah selesai digantikan tampilan aplikasi
+  const sc = document.getElementById('seo-content');
+  if (sc) sc.remove();
 }
 window.addEventListener('popstate', () => {
   const m = location.pathname.match(/^\/hadis\/(\d+)/);
