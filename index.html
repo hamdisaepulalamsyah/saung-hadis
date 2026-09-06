@@ -465,6 +465,13 @@
           </button>
           <button class="search-btn" onclick="doSearchPage()">Cari</button>
         </div>
+        <div class="filter-row" id="filter-row-cari" style="justify-content:center; margin:0.5rem 0 0;">
+          <button class="chip active" data-filter="all" onclick="setFilter(this,'all')">Semua Derajat</button>
+          <button class="chip" data-filter="sahih" onclick="setFilter(this,'sahih')">Ṣaḥīḥ</button>
+          <button class="chip" data-filter="hasan" onclick="setFilter(this,'hasan')">Ḥasan</button>
+          <button class="chip" data-filter="dhaif" onclick="setFilter(this,'dhaif')">Ḍa‘īf</button>
+          <button class="chip" data-filter="maudu" onclick="setFilter(this,'maudu')">Mawḍū‘</button>
+        </div>
       </div>
     </div>
   </div>
