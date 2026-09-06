@@ -86,7 +86,7 @@ for hid, entries in grading.items():
 gdir = os.path.join(ROOT, 'etalase', 'g')
 os.makedirs(gdir, exist_ok=True)
 for ci, mapping in G.items():
-    with open(os.path.join(gdir, f'g_{ci}.js'), 'w', encoding='utf-8') as fjs:
+    with open(os.path.join(gdir, f'eta_{ci}.js'), 'w', encoding='utf-8') as fjs:
         fjs.write('if (typeof HADIS_ETA === "undefined") HADIS_ETA = {};\n')
         fjs.write(f'HADIS_ETA[{ci}] = ')
         json.dump(mapping, fjs, ensure_ascii=False, separators=(',', ':'))

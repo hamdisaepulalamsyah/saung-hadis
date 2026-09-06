@@ -1,12 +1,12 @@
-const CACHE_NAME = "saung-hadis-cache-v52";
-const EXPECTED_VERSION = "saung-hadis-cache-v52";
+const CACHE_NAME = "saung-hadis-cache-v53";
+const EXPECTED_VERSION = "saung-hadis-cache-v53";
 
 // Core app shell — individually cached so one 404 doesn't block the whole SW install
 const APP_ASSETS = [
   './',
   './index.html',
   './index.css?v=36',
-  './app.js?v=52',
+  './app.js?v=53',
   './hadis_search_index_slim.js?v=3',
   './parallel_index.js?v=3',
   './rawi_index_compact.js?v=3',
