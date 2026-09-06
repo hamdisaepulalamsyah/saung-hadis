@@ -43,6 +43,22 @@ force_reset.html                           → satu-klik bersihkan cache PWA pen
 api/                                       → (dihapus) fungsi serverless tak terpakai
 ```
 
+## Alur data & panel tinjau (lokal)
+
+```
+chunks/ (data asli)  ->  pipeline/build_master.py  ->  data/saung_master.db (SQLite, buku besar)
+                                                        |
+                        pipeline/verify_dorar.py        |  pipeline/import_data.py (input wajib-sumber)
+                        (cocok Dorar, resumable)        |  admin/server.py (panel tinjau http://127.0.0.1:8777)
+                                                        v
+                                     pipeline/build_etalase.py -> etalase/ (JSON yang tayang)
+```
+
+- Data baru = `draft` (tidak tayang). Status: draft -> perlu_verifikasi -> terverifikasi.
+- Kenaikan ke `terverifikasi` WAJIB menyertakan catatan rujukan pengecekan.
+- Semua perubahan status tercatat otomatis di tabel `log`.
+- `admin/` hanya jalan di localhost, tidak ikut deploy (lihat .vercelignore).
+
 ## Deployment
 
 - Push ke `main` → Vercel deploy otomatis (production branch: `main`).
