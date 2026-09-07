@@ -339,6 +339,13 @@ const FALLBACK_HADIS_DB = [
 ];
 
 let isDatabaseLoaded = false;
+if (typeof window !== 'undefined') {
+  Object.defineProperty(window, 'isDatabaseLoaded', {
+    get: () => isDatabaseLoaded,
+    set: (v) => { isDatabaseLoaded = v; },
+    configurable: true
+  });
+}
 let pendingSearchQuery = null;
 let HADIS_DB = [...FALLBACK_HADIS_DB];
 let GROUPED_BOOKS = {};
@@ -350,6 +357,9 @@ let activePage = 'beranda';
 let activeFilter = 'all';
 let currentSearchResults = [];
 let currentSearchPage = 1;
+
+// Initialize initial index structures for instant zero-latency home display
+groupHadithsByBook();
 
 if (typeof DYNAMIC_HADIS_INDEX !== 'undefined' && Array.isArray(DYNAMIC_HADIS_INDEX) && DYNAMIC_HADIS_INDEX.length > 0) {
   processSearchIndex(DYNAMIC_HADIS_INDEX);
@@ -1444,6 +1454,12 @@ function showPage(id, keepState = false) {
     }
   });
 
+  if (id === 'cari' || id === 'jelajah' || id === 'perawi') {
+    if (!isDatabaseLoaded) {
+      loadHadisDatabase();
+    }
+  }
+
   if (id === 'favorit') {
     renderBookmarks();
   }
@@ -1678,6 +1694,7 @@ function runSearch(q) {
 
   if (!isDatabaseLoaded) {
     pendingSearchQuery = q;
+    loadHadisDatabase();
     // Hide regular shimmer and show custom loading inside container
     loadingView.style.display = 'none';
     container.style.display = 'block';
@@ -2461,6 +2478,23 @@ async function toggleCard(headerEl) {
           resolveTransliterationPlaceholders();
           // Lazy-load verifikasi resmi sunnah.com per kitab (badge muncul setelah siap)
           renderMukhrijVerification(h, det);
+          // Lazy-load parallel index in background to populate takhrij cross-references
+          ensureParallelIndexLoaded().then(() => {
+            const curDet = card.querySelector('.card-detail');
+            if (curDet && curDet === det && document.body.contains(det)) {
+              try {
+                const takhrijTab = det.querySelector('.tab-panel-takhrij');
+                if (takhrijTab) {
+                  const newContent = buildCardDetailContent(h, q);
+                  const tmpDiv = document.createElement('div');
+                  tmpDiv.innerHTML = newContent;
+                  const newTakhrij = tmpDiv.querySelector('.tab-panel-takhrij');
+                  if (newTakhrij) takhrijTab.innerHTML = newTakhrij.innerHTML;
+                  resolveTransliterationPlaceholders();
+                }
+              } catch(e) {}
+            }
+          });
         } catch (err) {
           det.innerHTML = `
             <div class="api-notice" style="margin: 1.5rem auto; text-align: center; color: #dc3545;">
@@ -4993,8 +5027,32 @@ function initializeApp() {
   shuffleTrivia();
   startTriviaRotation();
   
-  // Load local hadis database
-  loadHadisDatabase();
+  // Render initial homepage components immediately with fallback data (frame 1)
+  updateHomeStats();
+  renderPopularHadiths();
+  shuffleDailyHadith();
+  
+  // Schedule background database loading when browser is idle (zero main-thread blocking)
+  let dbLoadScheduled = false;
+  const triggerDbLoad = () => {
+    if (dbLoadScheduled || isDatabaseLoaded) return;
+    dbLoadScheduled = true;
+    loadHadisDatabase();
+  };
+
+  if ('requestIdleCallback' in window) {
+    requestIdleCallback(triggerDbLoad, { timeout: 2500 });
+  } else {
+    setTimeout(triggerDbLoad, 800);
+  }
+
+  // Also trigger immediately on user interaction with search
+  const homeInput = document.getElementById('q-home');
+  const searchInput = document.getElementById('q-search');
+  ['focus', 'keydown', 'touchstart'].forEach(evt => {
+    if (homeInput) homeInput.addEventListener(evt, triggerDbLoad, { once: true, passive: true });
+    if (searchInput) searchInput.addEventListener(evt, triggerDbLoad, { once: true, passive: true });
+  });
 
   // Muat index teks-penuh di belakang layar (pelengkap pencarian, opsional)
   scheduleFtsLoad();

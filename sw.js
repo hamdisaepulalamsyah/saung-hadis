@@ -1,17 +1,12 @@
-const CACHE_NAME = "saung-hadis-cache-v62";
-const EXPECTED_VERSION = "saung-hadis-cache-v62";
+const CACHE_NAME = "saung-hadis-cache-v63";
+const EXPECTED_VERSION = "saung-hadis-cache-v63";
 
-// Core app shell — individually cached so one 404 doesn't block the whole SW install
+// Core app shell — lightweight assets only (zero render blocking)
 const APP_ASSETS = [
   './',
   './index.html',
-  './index.css?v=62',
-  './app.js?v=62',
-  './hadis_search_index_slim.js?v=3',
-  './parallel_index.js?v=3',
-  './rawi_index_compact.js?v=3',
-  './rawi_bios.js?v=3',
-  './ai_translations_by_id.js?v=3',
+  './index.css?v=63',
+  './app.js?v=63',
   './manifest.json',
   './hadith_library_bg.webp',
   './icon_512.png'
