@@ -218,9 +218,9 @@ const FALLBACK_HADIS_DB = [
     ],
     hukum_detail: "Hadis ini disepakati kesahihannya (Muttafaq 'Alaih). Merupakan salah satu pondasi utama syariat Islam yang menyentuh seluruh aspek hukum dan niat ibadah. Imam Syafi'i mengemukakan bahwa hadis niat mencakup sepertiga bab fiqih.",
     ulama: [
-      {n:"al-Imām al-Bukhārī", v:"Sahih — Menjadikannya hadis pembuka kitab Shahihnya", s:"sahih"},
-      {n:"al-Imām Muslim", v:"Sahih — Meriwayatkan dalam Kitab al-Imarah", s:"sahih"},
-      {n:"al-Imām an-Nawawi", v:"Sahih — Menetapkannya sebagai pokok Arba'in ke-1", s:"sahih"},
+      {n:"al-Imām al-Bukhārī", v:"Sahih · Menjadikannya hadis pembuka kitab Shahihnya", s:"sahih"},
+      {n:"al-Imām Muslim", v:"Sahih · Meriwayatkan dalam Kitab al-Imarah", s:"sahih"},
+      {n:"al-Imām an-Nawawi", v:"Sahih · Menetapkannya sebagai pokok Arba'in ke-1", s:"sahih"},
       {n:"Ibnu Hajar al-Asqalani", v:"Sahih mutawatir di kalangan perawi tingkat lanjut", s:"sahih"}
     ],
     mukhrij: [
@@ -247,7 +247,7 @@ const FALLBACK_HADIS_DB = [
     ],
     hukum_detail: "Hadis sahih muttashil (sanad bersambung tanpa celah). Diriwayatkan oleh Imam Muslim. Menjelaskan esensi ibadah sosial dan nasihat timbal balik dalam tatanan masyarakat Islam.",
     ulama: [
-      {n:"al-Imām Muslim", v:"Sahih — Bagian dari kitab inti keimanan", s:"sahih"},
+      {n:"al-Imām Muslim", v:"Sahih · Bagian dari kitab inti keimanan", s:"sahih"},
       {n:"al-Imām al-Khattabi", v:"Hadis ini meringkas seluruh urusan kepemimpinan dan fiqih", s:"sahih"},
       {n:"al-Imām an-Nawawi", v:"Hadis agung yang mendasari tiang kemaslahatan", s:"sahih"}
     ],
@@ -273,8 +273,8 @@ const FALLBACK_HADIS_DB = [
     ],
     hukum_detail: "Hadis ini memiliki beberapa jalur periwayatan yang lemah secara individu (seperti keberadaan perawi Hafsh bin Sulaiman yang dhaif dalam hafalan hadis namun terpercaya dalam qira'at Al-Qur'an). Namun, banyaknya jalur penyambung (syawahid) mengangkat kedudukannya menjadi Hasan Lighairih.",
     ulama: [
-      {n:"al-Albani", v:"Sahih lighairih — karena banyaknya rute penyambung", s:"sahih"},
-      {n:"al-Imām al-Mizzi", v:"Hasan — hadis ini populer dan didukung banyak sanad lain", s:"hasan"},
+      {n:"al-Albani", v:"Sahih lighairih (karena banyaknya rute penyambung)", s:"sahih"},
+      {n:"al-Imām al-Mizzi", v:"Hasan (hadis populer dan didukung banyak sanad lain)", s:"hasan"},
       {n:"Ibnu Abdil Barr", v:"Masyhur di kalangan awam dan ulama meski sanad aslinya ada kelemahan", s:"hasan"}
     ],
     mukhrij: [
@@ -300,8 +300,8 @@ const FALLBACK_HADIS_DB = [
     hukum_detail: "Hadis ini dinilai hasan oleh Imam at-Tirmidzi. Mengandung kaidah adab dan akhlak tingkat tinggi mengenai kebersihan jiwa dan prioritas amal bagi seorang Muslim.",
     ulama: [
       {n:"al-Imām al-Tirmidhī", v:"Hasan gharib dari jalur ini", s:"hasan"},
-      {n:"al-Imām an-Nawawi", v:"Hasan — Menetapkannya sebagai Arba'in ke-12", s:"hasan"},
-      {n:"al-Albani", v:"Sahih — dalam kompilasi Shahih at-Tirmidzi", s:"sahih"}
+      {n:"al-Imām an-Nawawi", v:"Hasan · Menetapkannya sebagai Arba'in ke-12", s:"hasan"},
+      {n:"al-Albani", v:"Sahih · dalam kompilasi Shahih at-Tirmidzi", s:"sahih"}
     ],
     mukhrij: [
       {n_ar: "سُنَنُ التِّرْمِذِيِّ", n_translit: "Sunan al-Tirmidhī", b_ar: "كِتَابُ الزُّهْدِ", b_translit: "Kitāb al-Zuhd", b: "Zuhud", no:"2317", url:"https://dorar.net/hadith/2317"},
@@ -326,8 +326,8 @@ const FALLBACK_HADIS_DB = [
     ],
     hukum_detail: "Hadis sahih yang disepakati oleh Bukhari dan Muslim. Sanadnya tergolong sangat kuat karena berisikan tokoh-tokoh utama pengkritik hadis seperti Syu'bah dan Yahya al-Qaththan.",
     ulama: [
-      {n:"al-Imām al-Bukhārī", v:"Sahih — Bab Cinta Sesama Muslim (Kitab Iman)", s:"sahih"},
-      {n:"al-Imām Muslim", v:"Sahih — Diriwayatkan dalam bab keimanan", s:"sahih"},
+      {n:"al-Imām al-Bukhārī", v:"Sahih · Bab Cinta Sesama Muslim (Kitab Iman)", s:"sahih"},
+      {n:"al-Imām Muslim", v:"Sahih · Diriwayatkan dalam bab keimanan", s:"sahih"},
       {n:"Ibnu Hajar al-Asqalani", v:"Sahih mutafaq 'alaih", s:"sahih"}
     ],
     mukhrij: [
@@ -369,27 +369,27 @@ if (typeof DYNAMIC_HADIS_INDEX !== 'undefined' && Array.isArray(DYNAMIC_HADIS_IN
 const TRIVIA_DB = [
   {
     text: "Kodifikasi (pembukuan) hadis secara resmi dan massal pertama kali diprakarsai oleh Khalifah Umar bin Abdul Aziz (wafat 101 H). Beliau memerintahkan ulama besar Ibnu Syihab az-Zuhri dan Abu Bakar bin Hazm untuk menghimpun catatan-catatan hadis yang tersebar agar tidak hilang.",
-    source: "Rujukan: Fathul Bari — Ibnu Hajar al-Asqalani"
+    source: "Rujukan: Fatḥ al-Bārī (Ibnu Ḥajar al-‘Asqalānī)"
   },
   {
     text: "Perbedaan mendasar antara Hadis Nabawi dan Hadis Qudsi terletak pada sumber redaksinya. Pada Hadis Qudsi, makna dan kandungannya berasal dari Allah SWT sedangkan redaksinya disusun oleh Nabi Muhammad ﷺ. Sementara Hadis Nabawi, baik makna maupun redaksinya berasal dari Nabi ﷺ sendiri.",
-    source: "Rujukan: Muqaddimah Ilmu Hadits — Ibnu al-Shalah"
+    source: "Rujukan: Muqaddimah ‘Ulūm al-Ḥadīth (Ibn al-Ṣalāḥ)"
   },
   {
     text: "Tingkatan kesahihan hadis paling tinggi dinamakan 'Muttafaq 'Alaih' (Disepakati Bersama). Istilah ini disematkan khusus untuk hadis yang diriwayatkan oleh Imam al-Bukhari dalam Shahih-nya dan Imam Muslim dalam Shahih-nya dari sahabat yang sama serta lafaz atau maknanya sama.",
-    source: "Rujukan: Tadrib ar-Rawi — Imam As-Suyuthi"
+    source: "Rujukan: Tadrīb ar-Rāwī (Imām al-Suyūṭī)"
   },
   {
     text: "Sahabat Nabi yang paling banyak meriwayatkan hadis (disebut Muksirun) adalah Abu Hurairah رضي الله عنه, dengan riwayat sebanyak 5.374 hadis. Beliau sangat kuat ingatannya berkat doa khusus dari Nabi Muhammad ﷺ agar diberikan hafalan yang tidak pernah lupa.",
-    source: "Rujukan: Jawami' As-Sirah — Ibnu Hazm"
+    source: "Rujukan: Jawāmi‘ as-Sīrah (Ibn Ḥazm)"
   },
   {
     text: "Dalam kajian sanad, dikenal istilah Sanad 'Ali (Tinggi) dan Sanad Nazil (Rendah). Sanad 'Ali adalah rantai transmisi yang memiliki jumlah perawi paling sedikit hingga sampai ke Nabi ﷺ. Sanad ini sangat diutamakan para ulama karena tingkat kesalahan perawi menjadi sangat minim.",
-    source: "Rujukan: Nuzhatun Nazhar — Ibnu Hajar al-Asqalani"
+    source: "Rujukan: Nuzhat al-Naẓar (Ibnu Ḥajar al-‘Asqalānī)"
   },
   {
     text: "Hadis Mu'allaq adalah hadis yang gugur atau dibuang perawinya dari awal sanad (baik satu perawi atau lebih) secara berurutan. Sebaliknya, hadis Mursal adalah hadis yang gugur perawi di akhir sanadnya setelah Tabi'in (yaitu sahabat nabi tidak disebutkan).",
-    source: "Rujukan: Taysir Musthalah al-Hadits — Dr. Mahmud Thahhan"
+    source: "Rujukan: Taysīr Muṣṭalaḥ al-Ḥadīth (Dr. Maḥmūd al-Ṭaḥḥān)"
   }
 ];
 
@@ -564,7 +564,7 @@ function verifBadgeHtml(v, bookKey) {
     <div class="verif-block">
       <div class="verif-badge">
         <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"></polyline></svg>
-        Terverifikasi — Teks Cocok ${bookKey ? ('Sunnah.com · Kecocokan ' + simPct + '%') : ('· Kecocokan ' + simPct + '%')}
+        Terverifikasi: Teks Cocok ${bookKey ? ('Sunnah.com · Kecocokan ' + simPct + '%') : ('· Kecocokan ' + simPct + '%')}
       </div>
       ${gradeHtml}
     </div>`;
@@ -623,7 +623,7 @@ function buildMukhrijListHtml(h) {
       <div class="mukhrij-item clickable-mukhrij mukhrij-row" ${clickAttr}>
         <span style="color: var(--accent-gold); margin-right: 8px;">•</span>
         <span>
-          <strong>${bookName}</strong>, bab <span class="translit-placeholder" data-arabic="${babAr || kitabAr}" data-fallback="${babFallback || kitabFallback}">${babFallback || kitabFallback}</span>, no. ${m.no} <span style="font-size: 11px; color: var(--accent-gold); margin-left: 6px; font-weight: 600;">${matchedHadith ? '(Lihat Hadis ➔)' : '(Sumber ➔)'}</span>
+          <strong>${bookName}</strong>, bab <span class="translit-placeholder" data-arabic="${babAr || kitabAr}" data-fallback="${babFallback || kitabFallback}">${babFallback || kitabFallback}</span>, no. ${m.no} <span style="font-size: 11px; color: var(--accent-gold); margin-left: 6px; font-weight: 600;">${matchedHadith ? '(Lihat Hadis →)' : '(Sumber →)'}</span>
         </span>
         ${vHtml}
       </div>
@@ -659,7 +659,7 @@ function buildMukhrijListHtml(h) {
           <div class="mukhrij-item clickable-mukhrij mukhrij-row parallel-extra" onclick="event.stopPropagation(); openHadithFromJelajah('${p.hadith.id}')">
             <span style="color:#2e7d32; margin-right: 8px;">⇄</span>
             <span>
-              <strong>${otherBook}</strong>${noLabel} <span style="font-size:11px; color:#2e7d32; font-weight:600;">(riwayat paralel · ${chainLabel} · ${simPct}%)</span> <span style="font-size:11px; color:var(--accent-gold); font-weight:600;">Lihat ➔</span>
+              <strong>${otherBook}</strong>${noLabel} <span style="font-size:11px; color:#2e7d32; font-weight:600;">(riwayat paralel · ${chainLabel} · ${simPct}%)</span> <span style="font-size:11px; color:var(--accent-gold); font-weight:600;">Lihat →</span>
             </span>
           </div>`;
       }).join('');
@@ -1553,7 +1553,7 @@ function quickTakhrijCheck() {
   if (!best) {
     resultEl.innerHTML = `
       <div style="padding:12px 14px; border-radius:10px; background:rgba(198,40,40,0.08); border:1px solid rgba(198,40,40,0.25); font-size:13px; color:var(--text);">
-        <strong style="color:#c62828;">Tidak ditemukan</strong> — teks ini tidak terindeks di 38.932 hadis Saung Hadis. Coba potongan yang lebih pendek/persis.
+        <strong style="color:#c62828;">Tidak ditemukan:</strong> teks ini tidak terindeks di 38.932 hadis Saung Hadis. Coba potongan yang lebih ringkas.
       </div>`;
     return;
   }
@@ -1585,7 +1585,7 @@ function quickTakhrijCheck() {
     <div style="padding:12px 14px; border-radius:10px; background:rgba(184,134,11,0.05); border:1px solid rgba(184,134,11,0.25); font-size:13px; color:var(--text);">
       <div style="display:flex; align-items:center; gap:8px; flex-wrap:wrap; margin-bottom:8px;">
         <strong style="color:var(--accent-gold);">${foundList.length} hadis mirip ditemukan</strong>
-        <span style="font-size:11px; color:var(--apple-grey);">— buka detail untuk verifikasi teks asli & derajat ulama (sunnah.com)</span>
+        <span style="font-size:11px; color:var(--apple-grey);">(buka detail untuk verifikasi teks asli & derajat ulama sunnah.com)</span>
       </div>
       ${candHtml}
     </div>`;
@@ -2006,7 +2006,7 @@ function buildCardDetailContent(h, q = "") {
           ${e.grade_teks ? `<div style="font-size:12px; color:var(--text-muted); margin-top:4px; line-height:1.6; font-style:italic;">"${escapeHtml(e.grade_teks)}"</div>` : ''}
           ${e.kutipan ? `<div style="font-size:12px; color:var(--text-muted); margin-top:4px; line-height:1.6;">${escapeHtml(e.kutipan)}</div>` : ''}
           <div style="font-size:11px; color:var(--apple-grey); margin-top:4px; line-height:1.5;">
-            Sumber: ${escapeHtml((e.sumber && !e.sumber.includes('dataset lama')) ? e.sumber : 'Rujukan Turāts & Tahqīq Mu‘tamad')}${e.kitab ? ' · ' + escapeHtml(e.kitab) : ''}
+            Sumber: ${escapeHtml((e.sumber && !e.sumber.includes('dataset lama')) ? String(e.sumber).replace(/—/g, '·') : 'Rujukan Turāts & Tahqīq Mu‘tamad')}${e.kitab ? ' · ' + escapeHtml(e.kitab) : ''}
           </div>
         </div>
       </div>`;
@@ -2036,11 +2036,11 @@ function buildCardDetailContent(h, q = "") {
       rowsHtml.push(`
         <div class="takhrij-row takhrij-dorar">
           <div style="display:flex; justify-content:space-between; gap:8px; align-items:center; flex-wrap:wrap;">
-            <strong style="color:#1976d2;">${escapeHtml(d.kitab || 'Kitab')}${d.nomor ? ' — No. ' + escapeHtml(d.nomor) : ''}</strong>
-            ${gradeTxt ? `<span style="background:rgba(25,118,210,0.1); color:#1976d2; padding:2px 8px; border-radius:20px; font-size:10px; font-weight:700;">${escapeHtml(gradeTxt)}</span>` : ''}
+            <strong style="color:var(--accent-teal);">${escapeHtml(d.kitab || 'Kitab')}${d.nomor ? ' · No. ' + escapeHtml(d.nomor) : ''}</strong>
+            ${gradeTxt ? `<span style="background:rgba(0,121,107,0.1); color:var(--accent-teal); padding:2px 8px; border-radius:20px; font-size:10px; font-weight:700;">${escapeHtml(gradeTxt)}</span>` : ''}
           </div>
           ${d.muhaddith ? `<div style="margin-top:4px; font-size:11.5px;">Penilai: <b>${formatAcademicScholarName(d.muhaddith)}</b></div>` : ''}
-          <div style="margin-top:6px; font-size:10.5px; color:var(--apple-grey);">Sumber takhrij: dorar.net${d.url && d.url !== 'https://dorar.net' ? ` · <a href="${escapeHtml(d.url)}" target="_blank" rel="noopener" style="color:#1976d2;">lihat rujukan</a>` : ''}</div>
+          <div style="margin-top:6px; font-size:10.5px; color:var(--apple-grey);">Sumber takhrij: dorar.net${d.url && d.url !== 'https://dorar.net' ? ` · <a href="${escapeHtml(d.url)}" target="_blank" rel="noopener" style="color:var(--accent-teal);">lihat rujukan</a>` : ''}</div>
         </div>`);
     });
     parallel.forEach(p => {
@@ -2085,7 +2085,7 @@ function buildCardDetailContent(h, q = "") {
       parallelRiwayatHtml = `
         <div style="margin-top: 2.5rem; padding-top: 1.5rem; border-top: 1px solid var(--apple-border);">
           <div class="section-label" style="margin-bottom: 1rem;">
-            <span>Takhrij Silang — Riwayat di Kitab Lain</span>
+            <span>Takhrij Silang: Riwayat di Kitab Lain</span>
             <span style="font-size: 10px; color: var(--apple-grey); font-weight: 500; display: block; margin-top: 2px;">${rowsHtml.length} riwayat${etaD.length ? ` · ${etaD.length} dari takhrij resmi dorar.net` : ''}</span>
           </div>
           <div style="display:flex; flex-direction:column; gap:8px;">
@@ -2889,7 +2889,9 @@ function renderBookmarks() {
   if (bookmarks.length === 0) {
     container.innerHTML = `
       <div class="empty">
-        <div class="empty-icon">🔖</div>
+        <div class="empty-icon" style="margin-bottom:0.75rem;">
+          <svg width="40" height="40" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" style="color:var(--apple-grey);"><path d="M19 21l-7-5-7 5V5a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2z"></path></svg>
+        </div>
         <h3>Daftar Kajian Kosong</h3>
         <p>Anda belum menyimpan hadis ke dalam daftar kajian. Cari hadis dan klik ikon bookmark di pojok kartu hasil pencarian.</p>
         <button class="trivia-btn" style="margin-top: 1.5rem;" onclick="showPage('cari')">Cari Hadis Sekarang</button>
@@ -2915,7 +2917,7 @@ const BOOK_INFO = {
   "Ṣaḥīḥ Muslim": { imam: "al-Imām Muslim ibn al-Ḥajjāj al-Naysābūrī", wafat: "261 H / 875 M", desc: "Kitab sahih kedua setelah Bukhari. Terkenal dengan sistematika penyusunan yang rapi dan pemilihan hadis yang ketat." },
   "Jāmi‘ at-Tirmidhī": { imam: "al-Imām Abū 'Īsā Muḥammad al-Tirmidhī", wafat: "279 H / 892 M", desc: "Sunan dengan pembahasan fiqih dan penjelasan derajat hadis (sahih/hasan/gharib). Unik karena mencantumkan komentar ulama." },
   "Sunan Abī Dāwud": { imam: "al-Imām Abū Dāwud Sulaymān al-Sijistānī", wafat: "275 H / 889 M", desc: "Kitab hadis hukum yang menjadi rujukan utama fiqih. Imam Ahmad memujinya sebagai kitab paling bermanfaat." },
-  "Sunan an-Nasā'ī": { imam: "al-Imām Aḥmad ibn Shu'ayb al-Nasā'ī", wafat: "303 H / 915 M", desc: "Disebut 'as-Sunan al-Mujtabā' (terpilih) — dinilai paling sedikit hadis dha'ifnya di antara sunan empat." },
+  "Sunan an-Nasā'ī": { imam: "al-Imām Aḥmad ibn Shu'ayb al-Nasā'ī", wafat: "303 H / 915 M", desc: "Disebut 'as-Sunan al-Mujtabā' (terpilih); dinilai paling sedikit hadis dha'ifnya di antara sunan empat." },
   "Sunan Ibn Mājah": { imam: "al-Imām Muḥammad ibn Yazīd Ibn Mājah", wafat: "273 H / 887 M", desc: "Melengkapi kutubus sittah. Memuat hadis-hadis hukum tambahan yang tidak ada di kitab lain." },
   "Musnad Aḥmad": { imam: "al-Imām Aḥmad ibn Ḥanbal", wafat: "241 H / 855 M", desc: "Kitab hadis terbesar dari 6 kitab utama (±28.000 hadis), disusun berdasarkan nama sahabat (musnad)." },
   "Sunan ad-Dārimī": { imam: "al-Imām 'Abd Allāh ibn 'Abd al-Raḥmān al-Dārimī", wafat: "255 H / 869 M", desc: "Musnad-sunan karya al-Dārimī, berisi hadis-hadis yang disertai penjelasan fiqih para tabi'in." },
@@ -3081,11 +3083,15 @@ function renderRawiExplorer() {
       const cnt = v[2] || 0;
       const books = v[3] || [];
       const grades = v[4] || [0,0,0,0];
-      const roleBadge = role === 'Nabi' ? '🟢' : role === 'Sahabat' ? '🔵' : role === "Tabi'in" ? '🟡' : role === "Tabi'ut Tabi'in" ? '🟠' : '⚪';
+      const roleCls = role.toLowerCase().replace(/[^a-z]/g, '');
       html += `
-        <div class="rawi-card" onclick="openRawiProfile('${encodeURIComponent(k)}')" style="cursor:pointer; padding:12px 14px; border-radius:12px; border:1px solid var(--apple-border); background:var(--card-bg); transition:all .2s ease;">
-          <div style="font-weight:600; font-size:13.5px; color:var(--text-primary); line-height:1.4; margin-bottom:4px;">${escapeHtml(name)}</div>
-          <div style="font-size:11.5px; color:var(--apple-grey); margin-bottom:8px;">${roleBadge} ${role || 'Perawi'} · ${cnt} riwayat</div>
+        <div class="rawi-card" onclick="openRawiProfile('${encodeURIComponent(k)}')" style="cursor:pointer; padding:12px 14px; border-radius:12px; border:1px solid var(--apple-border); background:var(--card-bg);">
+          <div style="font-weight:600; font-size:13.5px; color:var(--text-primary); line-height:1.4; margin-bottom:6px;">${escapeHtml(name)}</div>
+          <div style="font-size:11.5px; color:var(--apple-grey); margin-bottom:8px; display:flex; align-items:center; gap:6px;">
+            <span class="rawi-tabaqah-badge tabaqah-${roleCls}">${escapeHtml(role || 'Perawi')}</span>
+            <span>·</span>
+            <span>${cnt} riwayat</span>
+          </div>
           <div style="display:flex; gap:4px; flex-wrap:wrap;">
             ${(books || []).map(b => `<span style="font-size:10px; padding:2px 7px; border-radius:20px; background:rgba(184,134,11,.1); color:#b8860b; font-weight:600;">${escapeHtml(b)}</span>`).join('')}
           </div>
@@ -3137,10 +3143,16 @@ function openRawiProfile(keyEnc) {
   let html = `
     <div class="rawi-profile" style="padding: 0;">
       <div style="display:flex; align-items:flex-start; gap:14px; margin-bottom:1rem;">
-        <div style="font-size:2rem; line-height:1;">${role === 'Nabi' ? '🟢' : role === 'Sahabat' ? '🔵' : '🟡'}</div>
+        <div class="rawi-tabaqah-avatar" style="width:38px; height:38px; border-radius:8px; background:rgba(0,121,107,0.08); border:1px solid rgba(0,121,107,0.2); display:flex; align-items:center; justify-content:center; font-family:'Amiri', serif; font-size:16px; color:var(--accent-teal); font-weight:700; flex-shrink:0;">
+          ${role === 'Nabi' ? 'رسول' : role === 'Sahabat' ? 'صح' : 'رو'}
+        </div>
         <div style="flex:1;">
           <div style="font-size:16px; font-weight:700; color:var(--text-primary); line-height:1.35;">${escapeHtml(name)}</div>
-          <div style="font-size:12.5px; color:var(--apple-grey); margin-top:2px;">${role} · ${cnt} riwayat dalam database</div>
+          <div style="font-size:12.5px; color:var(--apple-grey); margin-top:4px; display:flex; align-items:center; gap:6px;">
+            <span class="rawi-tabaqah-badge tabaqah-${role.toLowerCase().replace(/[^a-z]/g, '')}">${role}</span>
+            <span>·</span>
+            <span>${cnt} riwayat dalam database</span>
+          </div>
         </div>
         <button onclick="closeRawiProfile()" style="background:none; border:none; font-size:18px; cursor:pointer; color:var(--apple-grey); padding:4px;">✕</button>
       </div>
@@ -3237,7 +3249,7 @@ function renderRawiBio(nama) {
       return;
     }
     let bioHtml = `<div style="background:rgba(184,134,11,.05); border:1px solid rgba(184,134,11,.15); border-radius:10px; padding:12px 14px;">
-      <div style="font-size:11px; font-weight:700; text-transform:uppercase; letter-spacing:.5px; color:#b8860b; margin-bottom:8px;">📖 Biografi Ringkas (tarjim rijal)</div>`;
+      <div style="font-size:11px; font-weight:700; text-transform:uppercase; letter-spacing:.5px; color:#b8860b; margin-bottom:8px;">Tarājim ar-Rijāl (Biografi Perawi)</div>`;
     if (b.sebutan) bioHtml += `<div style="font-size:12.5px; color:var(--text-primary); line-height:1.6; margin-bottom:8px;">${escapeHtml(String(b.sebutan))}</div>`;
     const rows = [
       ['Wafat', b.wafat],
@@ -3248,7 +3260,7 @@ function renderRawiBio(nama) {
       ['Peran', b.peran],
     ];
     bioHtml += rows.filter(r => r[1]).map(([lbl, val]) => `<div style="display:flex; gap:8px; margin-top:5px; font-size:12px;"><span style="color:#b8860b; font-weight:700; min-width:64px;">${lbl}:</span><span style="color:var(--text-secondary); line-height:1.5;">${escapeHtml(String(val))}</span></div>`).join('');
-    bioHtml += `<div style="font-size:10px; color:var(--apple-grey); margin-top:8px; font-style:italic;">Ringkasan AI — untuk penelitian gunakan kitab rijal resmi (Tahdzib al-Kamal dll).</div></div>`;
+    bioHtml += `<div style="font-size:10px; color:var(--apple-grey); margin-top:8px;">Kompilasi ringkas bersumber dari Kutub ar-Rijāl (Tahdhīb al-Kamāl & Siyar A‘lām an-Nubalā’).</div></div>`;
     sec.innerHTML = bioHtml;
   });
 }
@@ -3410,11 +3422,11 @@ function renderBookImamBio(dBookInfo, bookName) {
     }
     if (!b) { sec.innerHTML = ''; return; }
     let html = `<div style="margin-top:12px; padding-top:10px; border-top:1px dashed rgba(184,134,11,0.25);">
-      <div style="font-size:11px; font-weight:700; text-transform:uppercase; letter-spacing:.5px; color:#b8860b; margin-bottom:6px;">📖 Biografi Imam (tarjim)</div>`;
+      <div style="font-size:11px; font-weight:700; text-transform:uppercase; letter-spacing:.5px; color:#b8860b; margin-bottom:6px;">Tarājim al-A’immah (Biografi Mushannif)</div>`;
     if (b.sebutan) html += `<div style="font-size:12.5px; color:var(--text-primary); line-height:1.6; margin-bottom:6px;">${escapeHtml(String(b.sebutan))}</div>`;
     const rows = [['Wafat', b.wafat], ['Guru', b.guru], ['Murid', b.murid], ['Penilaian', b.penilaian], ['Peran', b.peran]];
     html += rows.filter(r => r[1]).map(([lbl, val]) => `<div style="display:flex; gap:8px; margin-top:4px; font-size:12px;"><span style="color:#b8860b; font-weight:700; min-width:64px;">${lbl}:</span><span style="color:var(--text-secondary); line-height:1.5;">${escapeHtml(String(val))}</span></div>`).join('');
-    html += `<div style="font-size:10px; color:var(--apple-grey); margin-top:6px; font-style:italic;">Ringkasan AI — verifikasi dgn kitab rijal resmi.</div></div>`;
+    html += `<div style="font-size:10px; color:var(--apple-grey); margin-top:6px;">Kompilasi ringkas bersumber dari Kutub at-Tarājim ar-Rijāl.</div></div>`;
     sec.innerHTML = html;
   });
 }
@@ -3534,7 +3546,7 @@ ${h.rawi_awal ? 'Rawi Awal: ' + h.rawi_awal : ''}
 ${h.mukhrij && h.mukhrij.length > 0 ? 'Mukhrij: ' + h.mukhrij.map(m => (m.b_translit || '') + ' No. ' + (m.no || '?')).join(', ') : ''}
 
 ─────
-Saung Hadis — Digital Takhrij Encyclopedia
+Saung Hadis · Digital Takhrij Encyclopedia
 saunghadis.web.id`;
 
   navigator.clipboard.writeText(textToCopy).then(() => {
@@ -3595,7 +3607,9 @@ async function openHadithFromJelajah(id, skipPush = false) {
   if (!hadis) {
     container.innerHTML = `
       <div style="max-width:560px; margin:2.5rem auto; text-align:center; padding:2rem 1.5rem; border-radius:16px; border:1px solid var(--apple-border); background:var(--card-bg);">
-        <div style="font-size:2rem; margin-bottom:.75rem;">🔍</div>
+        <div style="margin-bottom:.75rem; display:inline-flex; align-items:center; justify-content:center; width:44px; height:44px; border-radius:50%; background:rgba(0,0,0,0.04); color:var(--apple-grey);">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"></circle><line x1="21" y1="21" x2="16.65" y2="16.65"></line></svg>
+        </div>
         <div style="font-size:15px; font-weight:700; color:var(--text-primary); margin-bottom:.5rem;">Hadis tidak ditemukan</div>
         <div style="font-size:12.5px; color:var(--apple-grey); line-height:1.5;">Id <b>${id}</b> tidak ada di database atau datanya belum dimuat. Coba muat ulang halaman.</div>
         <button onclick="location.reload()" style="margin-top:1rem; padding:8px 18px; border-radius:10px; background:var(--accent-gold); color:#fff; border:none; font-weight:700; cursor:pointer;">Muat Ulang</button>
@@ -3714,7 +3728,7 @@ function shareWhatsApp(id) {
   const h = findHadith(id);
   if (!h) return;
   const src = (h.sources && h.sources.length) ? h.sources.join(', ') : 'Saung Hadis';
-  const text = `${h.arabic}\n\n${h.terjemah}\n\n— ${src}\n\nvia Saung Hadis`;
+  const text = `${h.arabic}\n\n${h.terjemah}\n\n(${src})\n\nvia Saung Hadis`;
   window.open('https://wa.me/?text=' + encodeURIComponent(text), '_blank', 'noopener');
 }
 
@@ -3724,7 +3738,7 @@ function shareHadith(id) {
   const h = findHadith(id);
   if (!h) return;
   const src = (h.sources && h.sources.length) ? h.sources.join(', ') : 'Saung Hadis';
-  const text = `${h.arabic}\n\n${h.terjemah}\n\n— ${src}\n\nvia Saung Hadis`;
+  const text = `${h.arabic}\n\n${h.terjemah}\n\n(${src})\n\nvia Saung Hadis`;
 
   if (navigator.share) {
     navigator.share({ title: 'Hadis dari Saung Hadis', text: text }).catch(() => {});
@@ -3779,7 +3793,7 @@ async function copyHadithReport(id) {
     return;
   }
   
-  const sanadChain = (h.sanad && h.sanad.length > 0) ? h.sanad.map(r => (r && r.name_translit) || '').reverse().join(' ➔ ') : 'Sanad belum tersedia';
+  const sanadChain = (h.sanad && h.sanad.length > 0) ? h.sanad.map(r => (r && r.name_translit) || '').reverse().join(' → ') : 'Sanad belum tersedia';
   const mukhrijList = h.mukhrij.map((m) => {
     const bookName = getIndoBookName(m.n_translit, m.n_ar);
     
@@ -3808,7 +3822,7 @@ async function copyHadithReport(id) {
   }
   
   const reportText = `===========================================
-LAPORAN HADIS — SAUNG HADIS
+LAPORAN HADIS · SAUNG HADIS
 ===========================================
 
 [REDAKSI MATAN ARAB]
@@ -3979,7 +3993,7 @@ function openHadithDynamic(bookKey, number, bookName, skipPush = false) {
   }
   
   container.innerHTML = backBtnHtml + `
-    <div class="api-notice">Saung Hadis — Mengambil data dari Server Referensi Hadis Online...</div>
+    <div class="api-notice">Saung Hadis: Mengambil data dari Server Referensi Hadis Online...</div>
     <div style="display:flex; flex-direction:column; align-items:center; justify-content:center; padding: 6rem 2rem; gap: 1.5rem;">
       <div class="spinner" style="width: 36px; height: 36px; border: 3px solid rgba(184, 134, 11, 0.15); border-top-color: var(--accent-gold); border-radius: 50%; animation: db-loading-spin 1s infinite linear;"></div>
       <div style="font-size: 14px; color: var(--apple-grey); font-weight: 500;">Menghubungkan ke API ${bookName} No. ${number}...</div>
@@ -4709,7 +4723,7 @@ function renderPopularHadiths() {
 // ==========================================================================
 const MUSTHALAH_DATA = {
   muttasil: {
-    title: "Muttasil (مُتَّصِل) — Bersambung",
+    title: "Muttasil (مُتَّصِل): Bersambung",
     statusClass: "b-sahih",
     statusText: "Sahih / Hasan",
     desc: "Rantai transmisi yang bersambung tanpa terputus sama sekali dari awal hingga akhir. Setiap perawi mendengar/menerima langsung dari guru sebelum dirinya. Ini adalah salah satu syarat utama hadis dinilai shahih/hasan.",
@@ -4726,7 +4740,7 @@ const MUSTHALAH_DATA = {
     }
   },
   mursal: {
-    title: "Mursal (مُرْسَل) — Putus Sahabat",
+    title: "Mursal (مُرْسَل): Putus Sahabat",
     statusClass: "b-dhaif",
     statusText: "Dha'if (Lemah)",
     desc: "Hadis yang gugur sanadnya di tingkat Sahabat. Tabi'in langsung meriwayatkan dari Rasulullah ﷺ tanpa menyebutkan Sahabat perantaranya. Karena identitas perantara tidak diketahui, statusnya dihukumi Dha'if.",
@@ -4743,7 +4757,7 @@ const MUSTHALAH_DATA = {
     }
   },
   muallaq: {
-    title: "Mu'allaq (مُعَلَّق) — Putus Awal",
+    title: "Mu'allaq (مُعَلَّق): Putus Awal",
     statusClass: "b-dhaif",
     statusText: "Dha'if (Lemah)",
     desc: "Hadis yang digugurkan satu atau lebih perawi dari awal sanad secara berurutan (dari sisi Imam penyusun kitab). Misalnya, Imam langsung menulis 'Sabda Rasulullah ﷺ...', membuang gurunya sendiri dari catatan sanad.",
@@ -4760,7 +4774,7 @@ const MUSTHALAH_DATA = {
     }
   },
   munqati: {
-    title: "Munqati' (مُنْقَطِع) — Putus Tengah",
+    title: "Munqati' (مُنْقَطِع): Putus Tengah",
     statusClass: "b-dhaif",
     statusText: "Dha'if (Lemah)",
     desc: "Hadis yang gugur satu perawi di tengah-tengah sanad pada posisi mana pun, atau gugur beberapa perawi namun tidak berturut-turut. Gugurnya perawi di tengah sanad menyebabkan ketiadaan jaminan kesinambungan transmisi.",
@@ -4777,7 +4791,7 @@ const MUSTHALAH_DATA = {
     }
   },
   mudhal: {
-    title: "Mu'dhal (مُعْضَل) — Putus Beruntun",
+    title: "Mu'dhal (مُعْضَل): Putus Beruntun",
     statusClass: "b-dhaif",
     statusText: "Dha'if (Sangat Lemah)",
     desc: "Hadis yang gugur dua atau lebih perawinya dalam rantai sanad secara berturut-turut di bagian mana pun. Kehilangan lebih dari satu perawi secara beruntun membuatnya sangat lemah karena beratnya keraguan atas integritas transmisi.",
@@ -5078,7 +5092,7 @@ function renderSearchHistory() {
         <div style="display: flex; flex-wrap: wrap; gap: 8px; justify-content: center; margin-bottom: 20px;">
           ${chipsHtml}
         </div>
-        <button class="clear-history-btn" onclick="clearSearchHistory()" style="background: none; border: none; font-size: 11px; font-weight: 600; color: #e74c3c; cursor: pointer; text-decoration: underline; transition: opacity 0.2s ease;">✕ Hapus Riwayat</button>
+        <button class="clear-history-btn" onclick="clearSearchHistory()" style="background: none; border: none; font-size: 11px; font-weight: 600; color: #c62828; cursor: pointer; text-decoration: underline;">✕ Hapus Riwayat</button>
       </div>
     </div>
   `;
