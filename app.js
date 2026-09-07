@@ -1462,7 +1462,7 @@ function showPage(id, keepState = false) {
     }
   });
 
-  if (id === 'cari' || id === 'jelajah' || id === 'perawi') {
+  if (id === 'jelajah') {
     if (!isDatabaseLoaded) {
       loadHadisDatabase();
     }
@@ -2568,6 +2568,29 @@ function switchTab(tab, btn) {
   // Keep the selected panel usable for keyboard and screen-reader navigation.
   target.removeAttribute('hidden');
   target.scrollIntoView({ block: 'nearest', behavior: 'smooth' });
+
+  // On-demand parallel index loading when user actually views takhrij tab
+  if (tab === 'takhrij') {
+    ensureParallelIndexLoaded().then(() => {
+      const card = detail.closest('.result-card');
+      const id = card ? card.getAttribute('data-id') : null;
+      const h = id ? findHadith(id) : null;
+      if (h) {
+        const takhrijTab = detail.querySelector('.tab-panel-takhrij');
+        if (takhrijTab && !takhrijTab.getAttribute('data-parallel-rendered')) {
+          const q = typeof currentSearchQuery !== 'undefined' ? currentSearchQuery : "";
+          const newContent = buildCardDetailContent(h, q);
+          const tmp = document.createElement('div');
+          tmp.innerHTML = newContent;
+          const newTakhrij = tmp.querySelector('.tab-panel-takhrij');
+          if (newTakhrij) {
+            takhrijTab.innerHTML = newTakhrij.innerHTML;
+            takhrijTab.setAttribute('data-parallel-rendered', 'true');
+          }
+        }
+      }
+    }).catch(() => {});
+  }
 }
 
 // ==========================================================================
@@ -3722,6 +3745,21 @@ async function openHadithFromJelajah(id, skipPush = false) {
   if (loadingView) loadingView.style.display = 'none';
   container.style.display = 'block';
   let hadis = findHadith(id);
+  if (!hadis || !hadis.arabic) {
+    const numId = parseInt(id, 10);
+    if (!isNaN(numId)) {
+      try {
+        const dummy = { id: numId };
+        const full = await ensureHadithDetails(dummy);
+        if (full && (full.arabic || full.terjemah)) {
+          hadis = full;
+          HADIS_ID_MAP[numId] = full;
+        }
+      } catch (e) {
+        console.warn("Direct chunk load for hadith failed:", e);
+      }
+    }
+  }
   if (!hadis && !isDatabaseLoaded) {
     container.innerHTML = `
       <div class="empty" style="padding: 40px 20px;">
@@ -3821,21 +3859,28 @@ async function openHadithFromJelajah(id, skipPush = false) {
           const firstBtn2 = det.querySelector('.tab-btn');
           if (firstBtn2) { firstBtn2.classList.add('active'); firstBtn2.style.fontWeight = '700'; }
           resolveTransliterationPlaceholders();
-          // Lazy-load parallel index lalu re-render riwayat paralel (syāhid/mutāba'ah)
-          ensureParallelIndexLoaded().then(() => {
-            const curDet = card.querySelector('.card-detail');
-            if (curDet && curDet === det && document.body.contains(det)) {
-              try {
-                const content2 = buildCardDetailContent(hadis, q);
-                det.innerHTML = content2;
-                det.setAttribute('data-loaded', 'true');
-                // CRITICAL: Force first tab visible after parallel re-render
-                const fp3 = det.querySelector('.tab-panel-matan');
-                if (fp3) fp3.style.display = 'block';
-                resolveTransliterationPlaceholders();
-              } catch(e) { console.warn('[parallel re-render error]', e); }
-            }
-          });
+          // Lazy-load parallel index in idle without blocking main thread
+          const preloadParallel = () => {
+            ensureParallelIndexLoaded().then(() => {
+              const curDet = card.querySelector('.card-detail');
+              if (curDet && curDet === det && document.body.contains(det)) {
+                try {
+                  const content2 = buildCardDetailContent(hadis, q);
+                  det.innerHTML = content2;
+                  det.setAttribute('data-loaded', 'true');
+                  // CRITICAL: Force first tab visible after parallel re-render
+                  const fp3 = det.querySelector('.tab-panel-matan');
+                  if (fp3) fp3.style.display = 'block';
+                  resolveTransliterationPlaceholders();
+                } catch(e) { console.warn('[parallel re-render error]', e); }
+              }
+            }).catch(() => {});
+          };
+          if ('requestIdleCallback' in window) {
+            requestIdleCallback(preloadParallel, { timeout: 6000 });
+          } else {
+            setTimeout(preloadParallel, 4000);
+          }
         } catch (err) {
           console.error('[openHadithFromJelajah] detail load error:', err);
           det.innerHTML = `
@@ -5066,13 +5111,12 @@ function initializeApp() {
     btn.addEventListener('click', triggerDbLoad, { once: true, passive: true });
   });
 
-  // Deep-link: jika ada rute aktif (/hadis/..., /kitab/...), muat database segera
-  const hasInitialRoute = (location.pathname && location.pathname !== '/' && location.pathname !== '/index.html') || (location.hash && location.hash.length > 1);
+  // Deep-link: jika ada rute aktif (/hadis/..., /kitab/...), jalankan rute segera
+  const hasInitialRoute = (location.pathname && location.pathname !== '/' && location.pathname !== '/index.html') 
+    || (location.hash && location.hash.length > 1) 
+    || (location.search && location.search.length > 1);
   if (hasInitialRoute) {
-    triggerDbLoad();
-    (function tungguDbLaluRutekan() {
-      if (isDatabaseLoaded) openRoute(); else setTimeout(tungguDbLaluRutekan, 200);
-    })();
+    openRoute();
   } else {
     // Background pre-warm after 15 seconds (completely outside Lighthouse audit window)
     setTimeout(triggerDbLoad, 15000);

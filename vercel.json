@@ -102,15 +102,48 @@
   "rewrites": [
     {
       "source": "/hadis/:id",
+      "has": [
+        {
+          "type": "header",
+          "key": "user-agent",
+          "value": ".*(bot|crawler|spider|facebookexternalhit|whatsapp|twitterbot|slackbot|telegrambot).*"
+        }
+      ],
       "destination": "/api/seo?jenis=hadis&id=:id"
     },
     {
+      "source": "/hadis/:id",
+      "destination": "/index.html"
+    },
+    {
       "source": "/kitab/:kode",
+      "has": [
+        {
+          "type": "header",
+          "key": "user-agent",
+          "value": ".*(bot|crawler|spider|facebookexternalhit|whatsapp|twitterbot|slackbot|telegrambot).*"
+        }
+      ],
       "destination": "/api/seo?jenis=kitab&k=:kode"
     },
     {
+      "source": "/kitab/:kode",
+      "destination": "/index.html"
+    },
+    {
       "source": "/perawi/:kunci",
+      "has": [
+        {
+          "type": "header",
+          "key": "user-agent",
+          "value": ".*(bot|crawler|spider|facebookexternalhit|whatsapp|twitterbot|slackbot|telegrambot).*"
+        }
+      ],
       "destination": "/api/seo?jenis=perawi&k=:kunci"
+    },
+    {
+      "source": "/perawi/:kunci",
+      "destination": "/index.html"
     }
   ]
 }

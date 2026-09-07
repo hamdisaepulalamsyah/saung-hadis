@@ -1,12 +1,12 @@
-const CACHE_NAME = "saung-hadis-cache-v65";
-const EXPECTED_VERSION = "saung-hadis-cache-v65";
+const CACHE_NAME = "saung-hadis-cache-v66";
+const EXPECTED_VERSION = "saung-hadis-cache-v66";
 
 // Core app shell — lightweight assets only (zero render blocking)
 const APP_ASSETS = [
   './',
   './index.html',
-  './index.css?v=65',
-  './app.js?v=65',
+  './index.css?v=66',
+  './app.js?v=66',
   './manifest.json',
   './hadith_library_bg.webp',
   './icon_512.png'
@@ -32,31 +32,30 @@ self.addEventListener('install', (e) => {
   );
 });
 
-// ACTIVATE: delete old caches + force all tabs to reload
+// ACTIVATE: delete old caches immediately and take control
 self.addEventListener('activate', (e) => {
   e.waitUntil(
-    caches.keys().then((keys) => {
-      return Promise.all(
-        keys.map((key) => {
-          if (key !== CACHE_NAME) {
-            console.log('[SW] Deleting old cache:', key);
-            return caches.delete(key);
-          }
-        })
-      );
-    }).then(() => {
-      return self.clients.matchAll().then(clients => {
-        clients.forEach(client => {
-          // Tell the client to check its version
-          client.postMessage({ type: 'SW_UPDATED', version: EXPECTED_VERSION });
-          client.navigate(client.url);
+    caches.keys()
+      .then((keys) => {
+        return Promise.all(
+          keys
+            .filter((k) => k !== CACHE_NAME)
+            .map((k) => {
+              console.log('[SW] Deleting old cache:', k);
+              return caches.delete(k);
+            })
+        );
+      })
+      .then(() => self.clients.claim())
+      .then(() => {
+        return self.clients.matchAll({ type: 'window' }).then((clients) => {
+          clients.forEach((c) => c.postMessage({ type: 'SW_UPDATED', version: EXPECTED_VERSION }));
         });
-      });
-    }).then(() => self.clients.claim())
+      })
   );
 });
 
-// FETCH: handle different request types
+// FETCH: custom routing strategies
 self.addEventListener('fetch', (e) => {
   const req = e.request;
   if (req.method !== 'GET') return;
@@ -71,20 +70,23 @@ self.addEventListener('fetch', (e) => {
     return;
   }
 
-  // HTML navigations: network-first (always get latest index.html)
+  // HTML navigations: serve cached index.html immediately (instant TTFB < 5ms), update in background
   if (req.mode === 'navigate') {
     e.respondWith(
-      fetch(req)
-        .then(res => {
-          if (res && res.status === 200) {
-            const resCopy = res.clone();
-            caches.open(CACHE_NAME).then(c => {
-              c.put('./index.html', resCopy).catch(() => {});
-            }).catch(() => {});
+      caches.match('./index.html').then((cached) => {
+        const netFetch = fetch('./index.html').then((networkRes) => {
+          if (networkRes && networkRes.status === 200) {
+            const resCopy = networkRes.clone();
+            caches.open(CACHE_NAME).then((cache) => cache.put('./index.html', resCopy).catch(() => {}));
           }
-          return res;
-        })
-        .catch(() => caches.match('./index.html').then((r) => r || offlineFallback()))
+          return networkRes;
+        }).catch(() => null);
+
+        if (cached) {
+          return cached;
+        }
+        return netFetch.then((res) => res || offlineFallback());
+      })
     );
     return;
   }
