@@ -1472,9 +1472,11 @@ function showPage(id, keepState = false) {
     renderBookmarks();
   }
   if (id === 'cari') {
-    const qSearch = document.getElementById('q-search');
-    if (qSearch && !qSearch.value.trim()) {
-      renderSearchHistory();
+    if (typeof isOpeningHadithDetail === 'undefined' || !isOpeningHadithDetail) {
+      const qSearch = document.getElementById('q-search');
+      if (qSearch && !qSearch.value.trim()) {
+        renderSearchHistory();
+      }
     }
   }
   if (id === 'jelajah') {
@@ -3734,7 +3736,10 @@ function intOrZero(val) {
   return isNaN(parsed) ? 0 : parsed;
 }
 
+let isOpeningHadithDetail = false;
+
 async function openHadithFromJelajah(id, skipPush = false) {
+  isOpeningHadithDetail = true;
   if (!skipPush) {
     pushToNavigationStack({ type: 'detail', id: id });
     pushRoute('/hadis/' + id);
@@ -3746,6 +3751,12 @@ async function openHadithFromJelajah(id, skipPush = false) {
   container.style.display = 'block';
   let hadis = findHadith(id);
   if (!hadis || !hadis.arabic) {
+    // Show instant skeleton while loading single chunk
+    container.innerHTML = `
+      <div class="result-card-skeleton" style="max-width:800px; margin:1.5rem auto; padding:2.5rem 1.5rem; border-radius:16px; border:1px solid var(--apple-border); background:var(--card-bg); text-align:center;">
+        <div style="width: 36px; height: 36px; border: 3px solid rgba(184,134,11,0.2); border-top-color: var(--accent-gold, #b8860b); border-radius: 50%; animation: db-spin 0.8s linear infinite; margin: 0 auto 14px;"></div>
+        <div style="font-size: 14px; font-weight: 600; color: var(--apple-grey);">Memuat Hadis #${id}...</div>
+      </div>`;
     const numId = parseInt(id, 10);
     if (!isNaN(numId)) {
       try {
@@ -3770,6 +3781,7 @@ async function openHadithFromJelajah(id, skipPush = false) {
     hadis = findHadith(id);
   }
   if (!hadis) {
+    isOpeningHadithDetail = false;
     container.innerHTML = `
       <div style="max-width:560px; margin:2.5rem auto; text-align:center; padding:2rem 1.5rem; border-radius:16px; border:1px solid var(--apple-border); background:var(--card-bg);">
         <div style="margin-bottom:.75rem; display:inline-flex; align-items:center; justify-content:center; width:44px; height:44px; border-radius:50%; background:rgba(0,0,0,0.04); color:var(--apple-grey);">
@@ -3830,6 +3842,10 @@ async function openHadithFromJelajah(id, skipPush = false) {
         det.style.display = 'block';
         det.classList.add('open');
         tog.classList.add('open');
+        const firstPanel = det.querySelector('.tab-panel-matan');
+        if (firstPanel) firstPanel.style.display = 'block';
+        const firstBtn = det.querySelector('.tab-btn');
+        if (firstBtn) { firstBtn.classList.add('active'); firstBtn.style.fontWeight = '700'; }
       }
       
       // Load details asynchronously if not already loaded
@@ -3894,6 +3910,7 @@ async function openHadithFromJelajah(id, skipPush = false) {
       }
     }
   }
+  isOpeningHadithDetail = false;
 }
 
 function shareWhatsApp(id) {
@@ -5169,7 +5186,7 @@ function openRoute() {
   }
   if (!boot) return;
   try {
-    if (boot.view === 'hadis') openHadithFromJelajah(String(boot.id));
+    if (boot.view === 'hadis') openHadithFromJelajah(String(boot.id), true);
     else if (boot.view === 'kitab') { showPage('jelajah'); selectBook(KITAB_DISPLAY[boot.kode] || boot.kode); }
     else if (boot.view === 'perawi') { showPage('perawi'); }
   } catch (e) { console.warn('route boot gagal:', e); }

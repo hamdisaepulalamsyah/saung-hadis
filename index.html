@@ -18,7 +18,28 @@
     <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Amiri:wght@400;700&family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,600&family=Plus+Jakarta+Sans:wght@400;500;600;700&family=Scheherazade+New:wght@400;700&display=swap">
   </noscript>
   
-  <link rel="stylesheet" href="index.css?v=66">
+  <!-- Preload hadith chunk on direct route for instant render -->
+  <script>
+    (function(){
+      var m = location.pathname.match(/^\/hadis\/(\d+)/) || (location.search && location.search.match(/[?&]hadis=(\d+)/));
+      if (m) {
+        var id = parseInt(m[1], 10);
+        if (!isNaN(id) && id > 0) {
+          var chunkIdx = Math.floor((id - 1) / 500);
+          var link = document.createElement('link');
+          link.rel = 'preload';
+          link.as = 'fetch';
+          link.href = '/chunks/chunk_' + chunkIdx + '.json';
+          link.crossOrigin = 'anonymous';
+          document.head.appendChild(link);
+        }
+      }
+    })();
+  </script>
+  
+  <link rel="icon" type="image/png" href="icon_512.png">
+  <link rel="shortcut icon" href="icon_512.png">
+  <link rel="stylesheet" href="index.css?v=67">
   
   <!-- PWA & Apple Web App support -->
   <link rel="manifest" href="manifest.json">
@@ -592,7 +613,7 @@
   </div>
 </footer>
 
-<script src="app.js?v=66" defer></script>
+<script src="app.js?v=67" defer></script>
 
 <!-- Mobile Bottom Navigation -->
 <nav class="mobile-bottom-nav">
