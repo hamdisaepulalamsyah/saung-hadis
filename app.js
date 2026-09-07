@@ -862,9 +862,17 @@ async function ensureHadithDetails(h) {
     h.sources = fullHadith.sources || h.sources || [];
     h.status = fullHadith.status || h.status || '';
     // Jangan menimpa fallback terjemahan dengan undefined dari chunk lama.
-    if (AI_TRANSLATIONS_BY_ID && (!h.terjemah || h.terjemah.toLowerCase().includes('belum tersedia'))) {
-      const aiT = AI_TRANSLATIONS_BY_ID[h.id];
-      if (aiT) h.terjemah = aiT.t + (aiT.c ? `\n\n${aiT.c}` : '');
+    if (!h.terjemah || h.terjemah.toLowerCase().includes('belum tersedia')) {
+      if (!AI_TRANSLATIONS_BY_ID) {
+        try { await ensureAiTranslationsLoaded(); } catch(e) {}
+      }
+      if (AI_TRANSLATIONS_BY_ID) {
+        const aiT = AI_TRANSLATIONS_BY_ID[String(h.id)];
+        if (aiT) {
+          h.terjemah = aiT.t + (aiT.c ? `\n\n${aiT.c}` : '');
+          h._aiTranslation = true;
+        }
+      }
     }
     // Perkaya peta sumber (kitab+nomor → id hadis) dari katalog mukhrij lengkap.
     (Array.isArray(h.mukhrij) ? h.mukhrij : []).forEach(rawSource => {
@@ -3095,14 +3103,12 @@ function ensureAiTranslationsLoaded() {
   return AI_TRANS_LOADING;
 }
 
-// Sinkron: kembalikan terjemah AI utk hadis ini kalau ada (jangan blok render)
+// Sinkron: kembalikan terjemah AI utk hadis ini kalau sudah dimuat (jangan blok render)
 function getAiTranslationSync(h) {
   if (!h || h.id == null) return null;
   if (AI_TRANSLATIONS_BY_ID && AI_TRANSLATIONS_BY_ID[String(h.id)]) {
     return AI_TRANSLATIONS_BY_ID[String(h.id)];
   }
-  // Data belum dimuat: trigger lazy-load (hasilnya akan kepakai di render berikutnya)
-  ensureAiTranslationsLoaded();
   return null;
 }
 
@@ -4987,9 +4993,6 @@ function selectMusthalahTerm(term, btn) {
 function initializeApp() {
   initTheme();
   loadDynamicHadithsFromStorage();
-  // Eager-load terjemah AI (non-blocking) biar fallback kepakai sejak render pertama
-  ensureAiTranslationsLoaded();
-  ensureRawiBiosLoaded().catch(() => {});
   ['q-home', 'q-search'].forEach(id => {
     const el = document.getElementById(id);
     if (el) {
