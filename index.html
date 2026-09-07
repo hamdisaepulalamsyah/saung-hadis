@@ -20,10 +20,10 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   
-  <!-- Google Fonts: Optimized weights (Inter & Scheherazade New) -->
-  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Scheherazade+New:wght@400;500;600&display=swap" rel="stylesheet">
+  <!-- Google Fonts: Editorial Turāts Typography (Amiri, Scheherazade New, Newsreader, Plus Jakarta Sans) -->
+  <link href="https://fonts.googleapis.com/css2?family=Amiri:ital,wght@0,400;0,700;1,400&family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;0,6..72,600;1,6..72,400&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Scheherazade+New:wght@400;500;600;700&display=swap" rel="stylesheet">
   
-  <link rel="stylesheet" href="index.css?v=36">
+  <link rel="stylesheet" href="index.css?v=60">
   
   <!-- PWA & Apple Web App support -->
   <link rel="manifest" href="manifest.json">
@@ -122,6 +122,7 @@
       <img class="hero-bg-image" src="hadith_library_bg.webp" alt="Library Background">
       <div class="hero-bg-overlay"></div>
     </div>
+    <div class="hero-bismillah">بِسْمِ ٱللَّٰهِ ٱلرَّحْمَٰنِ ٱلرَّحِيمِ</div>
     <h1>Saung Hadis</h1>
     <div class="hero-arabic">البحث والتحقق في الحديث النبوي الشريف</div>
     <p>Telusuri keaslian sabda Rasulullah ﷺ, periksa silsilah perawi secara visual, dan peroleh ketetapan hukum dari rujukan ulama kredibel.</p>
@@ -189,22 +190,16 @@
 
     <div class="section-label" style="margin-top:2.5rem">Kitab Rujukan Utama (Kutubut Tis‘ah)</div>
     <div class="bento-grid">
-      <!-- Large Featured Card (Sahih Al-Bukhari) -->
+      <!-- Sahih Al-Bukhari -->
       <div class="bento-card bento-featured" onclick="selectBook('Ṣaḥīḥ al-Bukhārī'); showPage('jelajah', true);">
-        <div class="bento-featured-bg">
-          <svg class="bento-watermark" viewBox="0 0 100 100" fill="none" xmlns="http://www.w3.org/2000/svg">
-            <path d="M50 10 L90 50 L50 90 L10 50 Z" stroke="var(--accent-gold)" stroke-width="0.5" opacity="0.15"/>
-            <path d="M50 20 L80 50 L50 80 L20 50 Z" stroke="var(--accent-gold)" stroke-width="0.5" opacity="0.1"/>
-          </svg>
-        </div>
         <div class="bento-card-content">
-          <div class="bento-badge">Aṣaḥḥul Kutub</div>
+          <div class="bento-badge">Aṣaḥḥul Kutub · أصح الكتب</div>
           <div>
-            <h3 class="bento-title">Ṣaḥīḥ al-Bukhārī</h3>
-            <p class="bento-desc">Kitab hadis paling otentik, disusun dengan ketelitian sangat tinggi, dilengkapi indeks penomoran dan verifikasi lengkap.</p>
+            <h3 class="bento-title">Ṣaḥīḥ al-Bukhārī <span class="arabic" style="font-size: 17px; margin-left: 8px; color: var(--tadhhib-gold);">صَحِيحُ البُخَارِيِّ</span></h3>
+            <p class="bento-desc">Kitab hadis paling otentik yang dihimpun oleh Al-Imām Muḥammad bin Ismā‘īl al-Bukhārī (w. 256 H) dengan standar seleksi sanad terketat.</p>
           </div>
           <div style="margin-top: 1rem;">
-            <button class="bento-btn">Buka Koleksi</button>
+            <button class="bento-btn">Buka Koleksi Hadis</button>
           </div>
         </div>
       </div>
@@ -213,14 +208,12 @@
       <div class="bento-card bento-secondary" onclick="selectBook('Ṣaḥīḥ Muslim'); showPage('jelajah', true);">
         <div class="bento-card-content">
           <div class="bento-header-row">
-            <div class="bento-icon-wrapper text-green">
-              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20M4 19.5A2.5 2.5 0 0 0 6.5 22H20M4 19.5V3.5A2.5 2.5 0 0 1 6.5 1H20v21H6.5a2.5 2.5 0 0 1-2.5-2.5z"/></svg>
-            </div>
+            <span class="bento-badge" style="margin-bottom:0;">Aṣ-Ṣaḥīḥayn</span>
             <span class="bento-meta">7.500+ Hadis</span>
           </div>
           <div>
-            <h3 class="bento-title">Ṣaḥīḥ Muslim</h3>
-            <p class="bento-desc">Koleksi hadis otentik pendamping Bukhari, terkenal dengan kerapian sistematika bab dan perbandingan jalur sanad.</p>
+            <h3 class="bento-title">Ṣaḥīḥ Muslim <span class="arabic" style="font-size: 16px; margin-left: 6px; color: var(--tadhhib-gold);">صَحِيحُ مُسْلِمٍ</span></h3>
+            <p class="bento-desc">Disusun oleh Al-Imām Muslim bin al-Hajjāj an-Naisābūrī (w. 261 H), termahsyur dengan sistematika bab dan pembandingan matan.</p>
           </div>
         </div>
       </div>
@@ -229,13 +222,11 @@
       <div class="bento-card bento-small" onclick="selectBook('Jāmi‘ at-Tirmidhī'); showPage('jelajah', true);">
         <div class="bento-card-content">
           <div class="bento-header-row">
-            <div class="bento-icon-wrapper text-gold">
-              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"><path d="M12 20h9M3 20v-8a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v8M3 20h8M14 20v-4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v4M14 20h8M9 6a3 3 0 1 1-6 0 3 3 0 0 1 6 0z"/></svg>
-            </div>
+            <span class="bento-meta">Kutub as-Sunan</span>
           </div>
           <div>
-            <h3 class="bento-title text-sm">Jāmi‘ at-Tirmidhī</h3>
-            <p class="bento-desc text-xs">Menyajikan pembahasan fiqih komparatif dan penilaian derajat hadis secara komprehensif.</p>
+            <h3 class="bento-title text-sm">Jāmi‘ at-Tirmidhī <span class="arabic" style="font-size: 15px; margin-left: 6px; color: var(--tadhhib-gold);">جَامِعُ التِّرْمِذِيِّ</span></h3>
+            <p class="bento-desc text-xs">Al-Imām at-Tirmidhī (w. 279 H). Memuat analisis derajat hadis dan komparasi pendapat fiqih para sahabat serta tabi'in.</p>
           </div>
         </div>
       </div>
@@ -244,59 +235,51 @@
       <div class="bento-card bento-small" onclick="selectBook('Sunan Abī Dāwud'); showPage('jelajah', true);">
         <div class="bento-card-content">
           <div class="bento-header-row">
-            <div class="bento-icon-wrapper text-blue">
-              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><path d="M14 2v6h6M16 13H8M16 17H8M10 9H8"/></svg>
-            </div>
+            <span class="bento-meta">Aḥkām al-Fiqhiyyah</span>
           </div>
           <div>
-            <h3 class="bento-title text-sm">Sunan Abī Dāwud</h3>
-            <p class="bento-desc text-xs">Fokus khusus pada hadis-hadis hukum (ahkam) yang menjadi landasan istinbath fiqih para imam mazhab.</p>
+            <h3 class="bento-title text-sm">Sunan Abī Dāwud <span class="arabic" style="font-size: 15px; margin-left: 6px; color: var(--tadhhib-gold);">سُنَنُ أَبِي دَاوُدَ</span></h3>
+            <p class="bento-desc text-xs">Al-Imām Abū Dāwud as-Sijistānī (w. 275 H). Rujukan utama hadis-hadis hukum syariat dan landasan istinbath fuqaha.</p>
           </div>
         </div>
       </div>
 
       <!-- Sunan an-Nasā'ī -->
-      <div class="bento-card bento-small bento-red" onclick="selectBook('Sunan an-Nasā’ī'); showPage('jelajah', true);">
+      <div class="bento-card bento-small" onclick="selectBook('Sunan an-Nasā’ī'); showPage('jelajah', true);">
         <div class="bento-card-content">
           <div class="bento-header-row">
-            <div class="bento-icon-wrapper text-red">
-              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
-            </div>
+            <span class="bento-meta">Al-Mujtabā</span>
           </div>
           <div>
-            <h3 class="bento-title text-sm">Sunan an-Nasā’ī</h3>
-            <p class="bento-desc text-xs">Terkenal dengan penyeleksian perawi yang sangat ketat dan bab-bab yang mendalam.</p>
+            <h3 class="bento-title text-sm">Sunan an-Nasā’ī <span class="arabic" style="font-size: 15px; margin-left: 6px; color: var(--tadhhib-gold);">سُنَنُ النَّسَائِيِّ</span></h3>
+            <p class="bento-desc text-xs">Al-Imām an-Nasā’ī (w. 303 H). Terkenal dengan kritik ‘illat (cacat tersembunyi sanad) yang sangat teliti.</p>
           </div>
         </div>
       </div>
 
       <!-- Sunan Ibn Mājah -->
-      <div class="bento-card bento-small bento-orange" onclick="selectBook('Sunan Ibn Mājah'); showPage('jelajah', true);">
+      <div class="bento-card bento-small" onclick="selectBook('Sunan Ibn Mājah'); showPage('jelajah', true);">
         <div class="bento-card-content">
           <div class="bento-header-row">
-            <div class="bento-icon-wrapper text-orange">
-              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><path d="M12 8v4l3 3"/></svg>
-            </div>
+            <span class="bento-meta">Kutub as-Sittah</span>
           </div>
           <div>
-            <h3 class="bento-title text-sm">Sunan Ibn Mājah</h3>
-            <p class="bento-desc text-xs">Koleksi hadis yang memuat berbagai faedah tambahan hukum fiqih.</p>
+            <h3 class="bento-title text-sm">Sunan Ibn Mājah <span class="arabic" style="font-size: 15px; margin-left: 6px; color: var(--tadhhib-gold);">سُنَنُ ابْنِ مَاجَهْ</span></h3>
+            <p class="bento-desc text-xs">Al-Imām Ibn Mājah al-Qazwīnī (w. 273 H). Memuat faedah tambahan dan hadis-hadis gharib yang melengkapi kutub lainnya.</p>
           </div>
         </div>
       </div>
 
       <!-- Muwaṭṭa’ Mālik -->
-      <div class="bento-card bento-secondary bento-teal" onclick="selectBook('Muwaṭṭa’ Mālik'); showPage('jelajah', true);">
+      <div class="bento-card bento-secondary" onclick="selectBook('Muwaṭṭa’ Mālik'); showPage('jelajah', true);">
         <div class="bento-card-content">
           <div class="bento-header-row">
-            <div class="bento-icon-wrapper text-teal">
-              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"><path d="M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2z"/><path d="M22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z"/></svg>
-            </div>
-            <span class="bento-meta">Karya Fiqih &amp; Hadis Tertua</span>
+            <span class="bento-badge" style="margin-bottom:0;">Turāts Tertua</span>
+            <span class="bento-meta">Imam Daril Hijrah</span>
           </div>
           <div>
-            <h3 class="bento-title">Muwaṭṭa’ Mālik</h3>
-            <p class="bento-desc">Kitab hadis dan fiqih klasik agung yang disusun oleh Imam Malik bin Anas, rujukan utama mazhab Maliki.</p>
+            <h3 class="bento-title">Muwaṭṭa’ Mālik <span class="arabic" style="font-size: 16px; margin-left: 6px; color: var(--tadhhib-gold);">مُوَطَّأُ الإِمَامِ مَالِكٍ</span></h3>
+            <p class="bento-desc">Karya monumentil Al-Imām Mālik bin Anas (w. 179 H), memadukan transmisi hadis nabawi otentik dengan atsar dan amalan ahlul Madinah.</p>
           </div>
         </div>
       </div>
@@ -551,24 +534,24 @@
       <p>Saung Hadis memfasilitasi proses verifikasi hadis yang komprehensif melalui langkah-langkah terstruktur:</p>
       <div class="method-grid">
         <div class="method-card">
-          <div class="method-num">01</div>
-          <h4>Normalisasi Harakat</h4>
+          <div style="font-size: 11px; font-weight: 700; color: var(--tadhhib-gold); margin-bottom: 6px; letter-spacing: 0.02em;">Tahqīq Matn</div>
+          <h4>Normalisasi Harakat & Ejaan</h4>
           <p>Membaca input tulisan Arab dengan atau tanpa syakal (harakat) untuk mencari kecocokan tanpa terganggu perbedaan ejaan.</p>
         </div>
         <div class="method-card">
-          <div class="method-num">02</div>
-          <h4>Peta Silsilah Sanad</h4>
+          <div style="font-size: 11px; font-weight: 700; color: var(--tadhhib-gold); margin-bottom: 6px; letter-spacing: 0.02em;">Ittiṣāl as-Sanad</div>
+          <h4>Peta Silsilah Rantai Transmisi</h4>
           <p>Merangkai daftar perawi ke dalam bagan pohon transmisi genealogis untuk mendeteksi keterhubungan mata rantai secara visual.</p>
         </div>
         <div class="method-card">
-          <div class="method-num">03</div>
-          <h4>Kredibilitas Rawi</h4>
+          <div style="font-size: 11px; font-weight: 700; color: var(--tadhhib-gold); margin-bottom: 6px; letter-spacing: 0.02em;">Jarḥ wa Ta‘dīl</div>
+          <h4>Kredibilitas Rawi Mu‘tamad</h4>
           <p>Memberikan label status terverifikasi (Tsiqah, Shaduq, Dhaif, dll) berdasarkan konsensus ulama Jarh wa Ta'dil terkemuka.</p>
         </div>
         <div class="method-card">
-          <div class="method-num">04</div>
-          <h4>Konsolidasi Mukhrij</h4>
-          <p>Menghubungkan hadis dengan kitab-kitab induk orisinal (Kutubut Tis'ah) beserta nomor hadis yang divalidasi langsung ke pangkalan data Dorar.</p>
+          <div style="font-size: 11px; font-weight: 700; color: var(--tadhhib-gold); margin-bottom: 6px; letter-spacing: 0.02em;">Takhrīj Induk</div>
+          <h4>Konsolidasi Kutubut Tis‘ah</h4>
+          <p>Menghubungkan hadis dengan kitab-kitab induk orisinal (Kutubut Tis‘ah) beserta nomor hadis dan takhrīj mu‘tamad dari ulama turāts.</p>
         </div>
       </div>
     </div>
