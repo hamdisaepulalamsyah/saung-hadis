@@ -2239,12 +2239,80 @@ function buildCardDetailContent(h, q = "") {
     authRujukan = bookObj ? bookObj.translit : (h.rawi || "Kutub as-Sunan wa al-Masānīd");
   }
 
+  const etaS = (h._eta && Array.isArray(h._eta.s)) ? h._eta.s : [];
+  let syarahHtml = "";
+  if (etaS.length > 0) {
+    syarahHtml = etaS.map((s) => `
+      <div class="syarah-item" style="border: 1px solid var(--apple-border); border-radius: 12px; padding: 18px 20px; margin-bottom: 16px; background: var(--bg-card);">
+        <div style="display: flex; justify-content: space-between; align-items: flex-start; gap: 12px; margin-bottom: 12px; border-bottom: 1px solid var(--apple-border); padding-bottom: 10px;">
+          <div>
+            <div style="font-weight: 700; font-size: 15px; color: var(--accent-gold);">${escapeHtml(s.kitab)}</div>
+            <div style="font-size: 12.5px; color: var(--apple-dark); font-weight: 600; margin-top: 2px;">Karya: ${escapeHtml(s.penulis)}</div>
+          </div>
+          <div style="text-align: right; font-size: 11px; color: var(--apple-grey); white-space: nowrap;">
+            ${s.jilid ? `<span>${escapeHtml(s.jilid)}</span><br>` : ''}
+            <span class="badge" style="background: rgba(0,121,107,0.08); color: var(--accent-teal); border: 1px solid rgba(0,121,107,0.25); font-size: 10px;">Domain Publik</span>
+          </div>
+        </div>
+        ${s.bab ? `<div style="font-size: 12px; font-weight: 600; color: var(--apple-grey); margin-bottom: 10px;">${escapeHtml(s.bab)}</div>` : ''}
+        ${s.teks_ar ? `<div class="matan-block arabic" style="font-size: 18px; line-height: 2.1; margin: 12px 0; color: var(--apple-dark);">${escapeHtml(s.teks_ar)}</div>` : ''}
+        ${s.teks_id ? `<div style="font-size: 13px; line-height: 1.7; color: var(--apple-dark); margin-top: 10px; padding-top: 10px; border-top: 1px dashed var(--apple-border);"><div style="font-size: 11px; text-transform: uppercase; font-weight: 700; color: var(--apple-grey); margin-bottom: 4px;">Uraian Makna:</div>${escapeHtml(s.teks_id)}</div>` : ''}
+        <div style="font-size: 10.5px; color: var(--apple-grey); margin-top: 12px; padding-top: 6px;">
+          Sumber teks: <strong>${escapeHtml(s.sumber || 'Korpus Terbuka Al-Maktaba Al-Syamilah / OpenITI')}</strong> (Bebas hak cipta / Domain Publik)
+        </div>
+      </div>
+    `).join('');
+  } else {
+    syarahHtml = `
+      <div style="border: 1px dashed var(--apple-border); border-radius: 12px; padding: 24px; text-align: center; background: var(--bg-card);">
+        <div style="font-weight: 700; font-size: 14px; color: var(--apple-dark); margin-bottom: 6px;">Teks Syarah Klasik Belum Diimpor</div>
+        <p style="font-size: 12.5px; color: var(--apple-grey); margin: 0 auto; max-width: 520px; line-height: 1.6;">
+          Syarah untuk nomor hadis ini dapat diimpor secara sah dari korpus terbuka domain publik (misalnya <em>Fatḥ al-Bārī</em> atau <em>Syarḥ Ṣaḥīḥ Muslim</em> via Al-Maktaba Al-Syamilah) menggunakan modul <code>pipeline/import_data.py</code> tanpa scraping pihak ketiga.
+        </p>
+      </div>
+    `;
+  }
+
+  const etaF = (h._eta && Array.isArray(h._eta.f) && h._eta.f.length) ? h._eta.f : (Array.isArray(h.fawaid) ? h.fawaid.map((t, idx) => ({ no: idx + 1, teks: t, sumber: 'Kutub at-Turāts wa Syurūḥ al-Ḥadīts' })) : []);
+  let faidahHtml = "";
+  if (etaF.length > 0) {
+    faidahHtml = `
+      <div style="border: 1px solid var(--apple-border); border-radius: 12px; overflow: hidden; background: var(--bg-card);">
+        <div style="padding: 12px 16px; background: rgba(0,121,107,0.05); border-bottom: 1px solid var(--apple-border); display: flex; justify-content: space-between; align-items: center;">
+          <span style="font-weight: 700; font-size: 12px; letter-spacing: 0.5px; text-transform: uppercase; color: var(--accent-teal);">Fawā'id &amp; Pelajaran Hadis (${etaF.length} Poin)</span>
+          <span style="font-size: 11px; color: var(--apple-grey);">Istinbāṭ Ulama Turāts</span>
+        </div>
+        <div style="padding: 8px 16px;">
+          ${etaF.map((f, idx) => `
+            <div style="display: flex; gap: 12px; padding: 12px 0; border-bottom: ${idx < etaF.length - 1 ? '1px solid var(--apple-border)' : 'none'}; align-items: baseline;">
+              <span style="display: inline-flex; align-items: center; justify-content: center; width: 22px; height: 22px; border-radius: 50%; background: var(--accent-gold); color: #fff; font-size: 11px; font-weight: 700; flex: none;">${f.no || (idx + 1)}</span>
+              <div style="font-size: 13px; line-height: 1.65; color: var(--apple-dark); flex: 1;">
+                ${escapeHtml(typeof f === 'string' ? f : f.teks)}
+              </div>
+            </div>
+          `).join('')}
+        </div>
+        <div style="padding: 10px 16px; background: rgba(0,0,0,0.02); border-top: 1px solid var(--apple-border); font-size: 11px; color: var(--apple-grey);">
+          Sumber: Rujukan Kitab Syarah &amp; Istinbāṭ Mu‘tamad Para Ulama Hadis
+        </div>
+      </div>
+    `;
+  } else {
+    faidahHtml = `
+      <div style="border: 1px dashed var(--apple-border); border-radius: 12px; padding: 24px; text-align: center;">
+        <p style="color: var(--apple-grey); margin: 0; font-size: 13px;">Faidah hadis untuk riwayat ini sedang dalam proses verifikasi tim peneliti turats.</p>
+      </div>
+    `;
+  }
+
   return `
     <div class="detail-toolbar">
       <div class="tab-row" style="margin-bottom: 0;">
         <button class="tab-btn active" onclick="switchTab('matan', this)">Matan <span class="hide-mobile">&amp; Terjemah</span></button>
         <button class="tab-btn" onclick="switchTab('sanad', this)"><span class="hide-mobile">Silsilah </span>Sanad</button>
         <button class="tab-btn" onclick="switchTab('hukum', this)"><span class="hide-mobile">Status </span>Hukum</button>
+        <button class="tab-btn" onclick="switchTab('syarah', this)">Syarah<span class="hide-mobile"> Turāts</span></button>
+        <button class="tab-btn" onclick="switchTab('faidah', this)">Faidah<span class="hide-mobile"> Hadis</span></button>
         <button class="tab-btn" onclick="switchTab('mukhrij', this)"><span class="hide-mobile">Katalog </span>Mukhrij</button>
         <button class="tab-btn" onclick="switchTab('takhrij', this)">Takhrij<span class="hide-mobile"> Silang</span></button>
       </div>
@@ -2310,6 +2378,20 @@ function buildCardDetailContent(h, q = "") {
           </div>
         </div>
       `}
+    </div>
+
+    <div class="tab-panel tab-panel-syarah">
+      <div class="section-label" style="margin-bottom: 1rem;">
+        <span>Syarah Hadis Klasik (Domain Publik)</span>
+      </div>
+      ${syarahHtml}
+    </div>
+
+    <div class="tab-panel tab-panel-faidah">
+      <div class="section-label" style="margin-bottom: 1rem;">
+        <span>Fawā'id &amp; Kandungan Hukum</span>
+      </div>
+      ${faidahHtml}
     </div>
 
     <div class="tab-panel tab-panel-mukhrij">

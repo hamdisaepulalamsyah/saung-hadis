@@ -68,6 +68,27 @@ for hid, urutan, rid, sk, sm in con.execute(
 json.dump(sanad, open(os.path.join(OUT, 'sanad.json'), 'w', encoding='utf-8'),
           ensure_ascii=False, separators=(',', ':'))
 
+# 5b. syarah per hadis (terverifikasi dari domain publik / korpus sah)
+syarah = {}
+for hid, kitab, penulis, jilid, bab_s, ar, id_txt, sumber, status in con.execute(
+        "SELECT hadis_id, kitab_syarah, penulis_asli, jilid_halaman, bab_syarah, teks_syarah_ar, teks_syarah_id, sumber_korpus, data_status FROM syarah WHERE data_status='terverifikasi'"):
+    syarah.setdefault(hid, []).append({
+        'kitab': kitab, 'penulis': penulis, 'jilid': jilid or '', 'bab': bab_s or '',
+        'teks_ar': ar or '', 'teks_id': id_txt or '', 'sumber': sumber
+    })
+json.dump(syarah, open(os.path.join(OUT, 'syarah.json'), 'w', encoding='utf-8'),
+          ensure_ascii=False, separators=(',', ':'))
+
+# 5c. faidah per hadis (terverifikasi)
+faidah = {}
+for hid, urutan, teks, rujukan, penulis, sumber in con.execute(
+        "SELECT hadis_id, urutan, teks_faidah, kitab_rujukan, penulis_asli, sumber FROM faidah WHERE data_status='terverifikasi' ORDER BY hadis_id, urutan"):
+    faidah.setdefault(hid, []).append({
+        'no': urutan, 'teks': teks, 'kitab': rujukan or '', 'penulis': penulis or '', 'sumber': sumber
+    })
+json.dump(faidah, open(os.path.join(OUT, 'faidah.json'), 'w', encoding='utf-8'),
+          ensure_ascii=False, separators=(',', ':'))
+
 # 6. bab (untuk struktur kitab)
 bab = {}
 for kode, nomor, kb, b in con.execute('SELECT kitab_kode, nomor, kitab_bab, bab FROM bab'):
@@ -79,11 +100,18 @@ os.makedirs(os.path.join(ROOT, 'etalase'), exist_ok=True)
 json.dump(bab, open(os.path.join(ROOT, 'etalase', 'bab.json'), 'w', encoding='utf-8'),
           ensure_ascii=False, separators=(',', ':'))
 
-# 7. file detail per chunk (lazy-load frontend): grading + takhrij + dorar per hadis
+# 7. file detail per chunk (lazy-load frontend): grading + takhrij + dorar + syarah + faidah per hadis
 G = {}
-for hid, entries in grading.items():
+all_hids = set(grading.keys()) | set(takhrij.keys()) | set(ext.keys()) | set(syarah.keys()) | set(faidah.keys())
+for hid in all_hids:
     ci = (hid - 1) // 500
-    G.setdefault(ci, {})[str(hid)] = {'g': entries, 't': takhrij.get(hid, []), 'd': ext.get(hid, [])}
+    G.setdefault(ci, {})[str(hid)] = {
+        'g': grading.get(hid, []),
+        't': takhrij.get(hid, []),
+        'd': ext.get(hid, []),
+        's': syarah.get(hid, []),
+        'f': faidah.get(hid, [])
+    }
 gdir = os.path.join(ROOT, 'etalase', 'g')
 os.makedirs(gdir, exist_ok=True)
 for ci, mapping in G.items():

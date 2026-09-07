@@ -29,8 +29,10 @@ WAJIB = {
     'grading':  {'hadis_id': int, 'penilai': str, 'grade': str, 'sumber': str},
     'rawi_bio': {'kunci_rawi': str, 'bio': str, 'sumber': str},
     'takhrij':  {'hadis_a': int, 'hadis_b': int, 'tipe': str, 'sumber': str},
+    'syarah':   {'hadis_id': int, 'kitab_syarah': str, 'penulis_asli': str, 'sumber_korpus': str},
+    'faidah':   {'hadis_id': int, 'teks_faidah': str, 'sumber': str},
 }
-OPTIONAL = {'kitab_rujukan': str, 'kutipan': str}
+OPTIONAL = {'kitab_rujukan': str, 'kutipan': str, 'jilid_halaman': str, 'bab_syarah': str, 'teks_syarah_ar': str, 'teks_syarah_id': str, 'urutan': int}
 
 def norm(s):
     import unicodedata
@@ -49,10 +51,10 @@ def main():
         tabel = sys.argv[2]; args = sys.argv[3:]
         idv = int(args[args.index('--id') + 1]); status = args[args.index('--status') + 1]
         catatan = args[args.index('--catatan') + 1] if '--catatan' in args else ''
-        if status not in ('perlu_verifikasi', 'terverifikasi', 'draft'):
-            print('status tidak valid'); sys.exit(1)
+        if status not in ('perlu_verifikasi', 'terverifikasi', 'draft', 'perlu_ditinjau_sumbernya'):
+            print('status tidak valid (harus: perlu_verifikasi, terverifikasi, draft, perlu_ditinjau_sumbernya)'); sys.exit(1)
         if status == 'terverifikasi' and not catatan:
-            print('DITOLAK: kenaikan ke terverifikasi wajib menyertakan --catatan (rujukan pengecekan)'); sys.exit(1)
+            print('DITOLAK: kenaikan ke terverifikasi wajib menyertakan --catatan (rujukan kitab/pengecekan)'); sys.exit(1)
         con = sqlite3.connect(DB)
         cur = con.execute(f'UPDATE {tabel} SET data_status=? WHERE id=?', (status, idv))
         con.execute("INSERT INTO log (aksi, detail) VALUES ('promote_manual', ?)",
@@ -95,6 +97,31 @@ def main():
                            VALUES (?,?,?,?,?, 'draft')''',
                         (min(a, b), max(a, b), str(row['tipe']), float(row.get('skor', 1)),
                          f"{row['sumber']} (input manual)"))
+        elif jenis == 'syarah':
+            hid = int(row['hadis_id'])
+            if not con.execute('SELECT 1 FROM hadis WHERE id=?', (hid,)).fetchone():
+                print(f'  DITOLAK baris {i}: hadis_id {hid} tidak ada'); ditolak += 1; continue
+            sumber = str(row['sumber_korpus']).strip()
+            # Cek kepatuhan hak cipta: tolak klaim scraping platform modern
+            is_scraped_modern = any(s in sumber.lower() for s in ['dorar.net', 'alminasa', 'shamela.ws/scrape', 'api.'])
+            status = 'perlu_ditinjau_sumbernya' if is_scraped_modern else 'draft'
+            if is_scraped_modern:
+                print(f'  PERINGATAN baris {i}: sumber terindikasi scraping modern, status disetel "perlu_ditinjau_sumbernya"')
+            con.execute('''INSERT INTO syarah (hadis_id,kitab_syarah,penulis_asli,jilid_halaman,bab_syarah,teks_syarah_ar,teks_syarah_id,sumber_korpus,data_status,catatan)
+                           VALUES (?,?,?,?,?,?,?,?,?,?)''',
+                        (hid, str(row['kitab_syarah']), str(row['penulis_asli']),
+                         str(row.get('jilid_halaman', '')), str(row.get('bab_syarah', '')),
+                         str(row.get('teks_syarah_ar', '')), str(row.get('teks_syarah_id', '')),
+                         sumber, status, str(row.get('catatan', 'input manual sah'))))
+        elif jenis == 'faidah':
+            hid = int(row['hadis_id'])
+            if not con.execute('SELECT 1 FROM hadis WHERE id=?', (hid,)).fetchone():
+                print(f'  DITOLAK baris {i}: hadis_id {hid} tidak ada'); ditolak += 1; continue
+            urutan = int(row.get('urutan', 1))
+            con.execute('''INSERT INTO faidah (hadis_id,urutan,teks_faidah,kitab_rujukan,penulis_asli,sumber,data_status)
+                           VALUES (?,?,?,?,?,?, 'draft')''',
+                        (hid, urutan, str(row['teks_faidah']), str(row.get('kitab_rujukan', '')),
+                         str(row.get('penulis_asli', '')), f"{row['sumber']} (input manual)"))
         masuk += 1
     con.execute("INSERT INTO log (aksi, detail) VALUES ('import_manual', ?)",
                 (json.dumps({'jenis': jenis, 'file': sumber_file, 'masuk': masuk, 'ditolak': ditolak}, ensure_ascii=False),))

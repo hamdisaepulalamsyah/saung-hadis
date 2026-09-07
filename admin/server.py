@@ -54,6 +54,7 @@ PAGE = '''<!DOCTYPE html><html lang="id"><head><meta charset="UTF-8">
 <header><h1>Tinjau Data Saung Hadis</h1><span>lokal · semua perubahan tercatat di log</span></header>
 <nav>
   <button data-tab="grading" class="on">Grading</button>
+  <button data-tab="syarah">Syarah</button>
   <button data-tab="takhrij">Takhrij</button>
   <button data-tab="rawi">Perawi</button>
   <button data-tab="ringkasan">Ringkasan</button>
@@ -129,10 +130,25 @@ class Handler(BaseHTTPRequestHandler):
         like = f'%{cari}%'
         if u.path == '/api/ringkasan':
             d = {}
-            for t in ['grading', 'takhrij', 'rawi']:
-                d[t] = {s: con.execute(f'SELECT COUNT(*) FROM {t} WHERE data_status=?', (s,)).fetchone()[0] for s in ['draft','perlu_verifikasi','terverifikasi']}
+            for t in ['grading', 'syarah', 'takhrij', 'rawi', 'faidah']:
+                d[t] = {s: con.execute(f'SELECT COUNT(*) FROM {t} WHERE data_status=?', (s,)).fetchone()[0] for s in ['draft','perlu_verifikasi','terverifikasi','perlu_ditinjau_sumbernya'] if s in ['draft','perlu_verifikasi','terverifikasi']}
             d['hadis'] = con.execute('SELECT COUNT(*) FROM hadis').fetchone()[0]
             self._json(d); con.close(); return
+
+        if u.path == '/api/syarah':
+            total = con.execute("SELECT COUNT(*) FROM syarah s WHERE (s.kitab_syarah LIKE ? OR s.penulis_asli LIKE ? OR CAST(s.hadis_id AS TEXT) LIKE ?)", (like, like, like)).fetchone()[0]
+            rows = con.execute('''SELECT s.id, s.hadis_id, s.kitab_syarah, s.penulis_asli, s.jilid_halaman, s.sumber_korpus, s.data_status, h.matan_ar, s.teks_syarah_id
+                FROM syarah s JOIN hadis h ON h.id=s.hadis_id
+                WHERE (s.kitab_syarah LIKE ? OR s.penulis_asli LIKE ? OR CAST(s.hadis_id AS TEXT) LIKE ?)
+                ORDER BY s.hadis_id LIMIT 25 OFFSET ?''', (like, like, like, off)).fetchall()
+            html = ''
+            for idr, hid, kitab, penulis, jilid, src, st, matan, teks_id in rows:
+                html += f'''<tr><td>{hid}</td><td><div class="ar">{esc(matan[:90])}…</div></td>
+                <td><b>{esc(kitab)}</b><div>{esc(penulis)} ({esc(jilid)})</div><div style="font-size:12px;margin-top:4px;">{esc((teks_id or '')[:120])}…</div><div class="src">{esc(src)} · status: <span class="tag">{esc(st)}</span></div></td>
+                <td><button class="aksi utama" onclick="ubah('syarah',{idr},'syarah #{idr} — hadis {hid}','terverifikasi')">Terverifikasi</button>
+                <button class="aksi" onclick="ubah('syarah',{idr},'syarah #{idr}','perlu_verifikasi')">Tahan</button>
+                <button class="aksi" onclick="ubah('syarah',{idr},'syarah #{idr}','draft')">Draft</button></td></tr>'''
+            self._json({'total': total, 'status': status, 'html': f'<table><tr><th>ID</th><th>Matan</th><th>Syarah &amp; Atribusi Asli</th><th>Aksi</th></tr>{html}</table>'}); con.close(); return
 
         if u.path == '/api/grading':
             w = 'g.data_status=? AND (g.nama_penilai LIKE ? OR g.sumber LIKE ? OR g.hukum_placeholder IS NULL)'

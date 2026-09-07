@@ -48,13 +48,16 @@ api/                                       → (dihapus) fungsi serverless tak t
 ```
 chunks/ (data asli)  ->  pipeline/build_master.py  ->  data/saung_master.db (SQLite, buku besar)
                                                         |
-                        pipeline/verify_dorar.py        |  pipeline/import_data.py (input wajib-sumber)
-                        (cocok Dorar, resumable)        |  admin/server.py (panel tinjau http://127.0.0.1:8777)
-                                                        v
+                         pipeline/import_data.py        |  admin/server.py (panel tinjau http://127.0.0.1:8777)
+                         (syarah, faidah, grading, bio) v
                                      pipeline/build_etalase.py -> etalase/ (JSON yang tayang)
 ```
 
-- Data baru = `draft` (tidak tayang). Status: draft -> perlu_verifikasi -> terverifikasi.
+- **Kebijakan Hak Cipta & Integritas Sumber (Wajib Dipatuhi):**
+  - Dilarang keras melakukan web scraping masif ke platform modern (Dorar.net, alminasa.ai) tanpa izin resmi. Script `pipeline/verify_dorar.py` telah dinonaktifkan permanen.
+  - Seluruh teks klasik asli (Syarah seperti *Fatḥ al-Bārī*, *Syarḥ Ṣaḥīḥ Muslim*, dll.) berstatus domain publik dan wajib bersumber dari korpus terbuka resmi (**Al-Maktaba Al-Syamilah**, **OpenITI**) atau file teks naskah turats yang disediakan langsung oleh pemilik project.
+  - Atribusi wajib ditampilkan ke **Penulis Asli & Kitab Aslinya** (mis. *Fatḥ al-Bārī*, Al-Ḥāfiẓ Ibn Ḥajar al-‘Asqalānī), bukan platform modern.
+- Data baru = `draft` (tidak tayang). Status: draft -> perlu_verifikasi -> terverifikasi (atau `perlu_ditinjau_sumbernya` bila keabsahan sumber belum terkonfirmasi).
 - Kenaikan ke `terverifikasi` WAJIB menyertakan catatan rujukan pengecekan.
 - Semua perubahan status tercatat otomatis di tabel `log`.
 - `admin/` hanya jalan di localhost, tidak ikut deploy (lihat .vercelignore).
@@ -66,6 +69,3 @@ chunks/ (data asli)  ->  pipeline/build_master.py  ->  data/saung_master.db (SQL
 - `.vercelignore`: mengecualikan `*.py`, script bantu, dan berkas besar tak terpakai.
 - Setelah push, cek dashboard Vercel: status deploy harus **Ready**.
 
-## Rujukan fitur takhrij
-
-Pembanding industri: dorar.net & alminasa.ai — hasil takhrij idealnya menampilkan: teks hadis, kitab + nomor hadis, hukum/derajat + nama penilai, mukhrij (penyusun kitab), dan jalur riwayat lain (mutāba'at/syāhid).

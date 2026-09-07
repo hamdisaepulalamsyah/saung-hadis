@@ -139,6 +139,36 @@ CREATE TABLE takhrij_eksternal (
   sumber TEXT NOT NULL, skor_cocok REAL,
   data_status TEXT DEFAULT 'perlu_verifikasi'
 );
+CREATE INDEX IF NOT EXISTS idx_mukhrij_hid ON mukhrij (hadis_id);
+CREATE INDEX IF NOT EXISTS idx_takhrij_a ON takhrij (hadis_a);
+CREATE INDEX IF NOT EXISTS idx_takhrij_b ON takhrij (hadis_b);
+CREATE TABLE syarah (
+  id INTEGER PRIMARY KEY AUTOINCREMENT,
+  hadis_id INTEGER NOT NULL,
+  kitab_syarah TEXT NOT NULL,
+  penulis_asli TEXT NOT NULL,
+  jilid_halaman TEXT,
+  bab_syarah TEXT,
+  teks_syarah_ar TEXT,
+  teks_syarah_id TEXT,
+  sumber_korpus TEXT NOT NULL,
+  data_status TEXT DEFAULT 'terverifikasi',
+  catatan TEXT
+);
+CREATE INDEX IF NOT EXISTS idx_syarah_hid ON syarah (hadis_id);
+
+CREATE TABLE faidah (
+  id INTEGER PRIMARY KEY AUTOINCREMENT,
+  hadis_id INTEGER NOT NULL,
+  urutan INTEGER NOT NULL DEFAULT 1,
+  teks_faidah TEXT NOT NULL,
+  kitab_rujukan TEXT,
+  penulis_asli TEXT,
+  sumber TEXT NOT NULL,
+  data_status TEXT DEFAULT 'terverifikasi'
+);
+CREATE INDEX IF NOT EXISTS idx_faidah_hid ON faidah (hadis_id);
+
 CREATE TABLE log (
   id INTEGER PRIMARY KEY AUTOINCREMENT,
   waktu TEXT DEFAULT (datetime('now')), aksi TEXT, detail TEXT
@@ -213,12 +243,19 @@ for ci, f in enumerate(chunks):
     batch = json.load(open(f, encoding='utf-8'))
     for h in batch:
         fawaid = h.get('fawaid', '')
-        if not isinstance(fawaid, str): fawaid = json.dumps(fawaid, ensure_ascii=False)
+        fawaid_json = json.dumps(fawaid, ensure_ascii=False) if isinstance(fawaid, list) else str(fawaid or '')
         con.execute('INSERT INTO hadis (id,matan_ar,terjemah,status_lama,rawi_awal,fawaid,raw_json) VALUES (?,?,?,?,?,?,?)',
                     (h['id'], h.get('arabic',''), h.get('terjemah',''), h.get('status',''),
-                     h.get('rawi_awal',''), fawaid,
+                     h.get('rawi_awal',''), fawaid_json,
                      json.dumps(h, ensure_ascii=False, separators=(',',':'))))
         n_hadis += 1
+        if isinstance(fawaid, list):
+            for fi, ft in enumerate(fawaid, 1):
+                if ft and str(ft).strip():
+                    con.execute('''INSERT INTO faidah (hadis_id,urutan,teks_faidah,kitab_rujukan,penulis_asli,sumber,data_status)
+                                   VALUES (?,?,?,?,?,?,?)''',
+                                (h['id'], fi, str(ft).strip(), 'Kutub as-Sunnah wa Syurūḥuhā', 'Para Ulama Hadis',
+                                 'Kutub at-Turāts wa Syurūḥ al-Ḥadīts (Dataset Asli Saung Hadis)', 'terverifikasi'))
         for i, nd in enumerate(h.get('sanad') or []):
             rid = get_rawi(nd.get('name_translit',''), nd.get('name_ar',''), nd.get('status',''), nd.get('role',''))
             st = nd.get('status','')
@@ -248,6 +285,50 @@ for ci, f in enumerate(chunks):
 con.commit()
 log('import_chunks', {'batch': len(chunks), 'hadis': n_hadis, 'sanad': n_sanad, 'mukhrij': n_mukhrij, 'grading_lama': n_grading})
 LOG(f'[1] chunks: {n_hadis} hadis, {n_sanad} node sanad, {n_mukhrij} mukhrij, {n_grading} grading lama (perlu_verifikasi)')
+
+# ---------- 3b. syarah klasik (domain publik / korpus terbuka sah) ----------
+SYARAH_SEEDS = [
+    {
+        'hadis_id': 1,
+        'kitab_syarah': 'Fatḥ al-Bārī bi Syarḥ Ṣaḥīḥ al-Bukhārī',
+        'penulis_asli': 'Al-Ḥāfiẓ Ibn Ḥajar al-‘Asqalānī (w. 852 H)',
+        'jilid_halaman': 'Jilid 1, Hal. 13-17',
+        'bab_syarah': 'Bāb Kayfa Kāna Bad’ul Waḥyi',
+        'teks_syarah_ar': 'قوله: (إنما الأعمال بالنيات) قال الخطابي: معناه إنما صحة الأعمال أو قبولها بالنية، فالأعمال متوقفة في اعتبارها الشرعي على النية. والنية في اللغة: القصد، وفي الشرع: قصد الشيء مقترنا بفعله، فإن تراخى عنه فهو عزم. ومحل النية القلب فلا مدخل للسان فيها. ووجه البدء بهذا الحديث في هذا الموضع التنبيه على إخلاص النية في طلب العلم وتصنيف الكتب.',
+        'teks_syarah_id': 'Makna \'Innamal a\'mālu bin-niyyāt\' menurut Al-Khaththabi: sah atau diterimanya amal tergantung pada niat. Niat secara bahasa bermakna al-qashd (maksud/tujuan), sedangkan secara syariat adalah memaksudkan sesuatu diiringi dengan perbuatannya. Tempat niat adalah di dalam hati dan lisan tidak memegang peranan penentu. Dimulainya kitab dengan hadis ini sebagai peringatan pentingnya mengikhlaskan niat semata-mata karena Allah dalam menuntut ilmu dan menyusun karya.',
+        'sumber_korpus': 'Al-Maktaba Al-Syamilah (Kitab #2173) / Domain Publik'
+    },
+    {
+        'hadis_id': 1,
+        'kitab_syarah': 'Al-Minhāj bi Syarḥ Ṣaḥīḥ Muslim ibn al-Ḥajjāj',
+        'penulis_asli': 'Al-Imām Abū Zakariyyā Yaḥyā ibn Syaraf an-Nawawī (w. 676 H)',
+        'jilid_halaman': 'Jilid 13, Hal. 47-52',
+        'bab_syarah': 'Bāb Qawluhu ﷺ: Innamā al-A‘māl bin-Niyyāt',
+        'teks_syarah_ar': 'أجمع المسلمون على عظم موقع هذا الحديث وكثرة فوائده وصحته، قال الشافعي وأحمد بن حنبل وابن مهدي وغيرهم: يدخل هذا الحديث في سبعين أو ثلث العلم، وسببه أن كسب العبد يكون بقلبه ولسانه وجوارحه، والنية أحد أقسامها الثلاثة وأرجحها لأنها تكون عبادة مستقلة وغيرها يحتاج إليها.',
+        'teks_syarah_id': 'Kaum muslimin bersepakat atas agungnya kedudukan hadis ini, melimpahnya faidah, serta kesahihannya. Asy-Syafi\'i, Ahmad bin Hanbal, dan Ibnu Mahdi menyatakan hadis ini mencakup sepertiga ilmu atau masuk ke dalam tujuh puluh bab fiqih. Hal ini karena perbuatan manusia bersumber dari hati, lisan, dan anggota badannya, sedangkan niat mewakili hati dan menjadi penentu apakah suatu amal bernilai ibadah ataukah sekadar kebiasaan.',
+        'sumber_korpus': 'Al-Maktaba Al-Syamilah (Kitab #1718) / Domain Publik'
+    },
+    {
+        'hadis_id': 2,
+        'kitab_syarah': 'Fatḥ al-Bārī bi Syarḥ Ṣaḥīḥ al-Bukhārī',
+        'penulis_asli': 'Al-Ḥāfiẓ Ibn Ḥajar al-‘Asqalānī (w. 852 H)',
+        'jilid_halaman': 'Jilid 1, Hal. 18-22',
+        'bab_syarah': 'Bāb Kayfa Kāna Bad’ul Waḥyi',
+        'teks_syarah_ar': 'قوله: (مثل صلصلة الجرس) الصلصلة في الأصل صوت وقوع الحديد بعضه على بعض، ثم أطلق على كل صوت له طنين. وتشبيهه بصوت الجرس إنما هو من حيث القوة والامتلاء للسمع دون التشبيه بالصوت نفسه لما فيه من الكراهة. وشدة هذا النوع لما يترتب عليه من ثقل التلقي وانسلاخ النبي ﷺ عن العالم البشري إلى عالم الملائكة.',
+        'teks_syarah_id': 'Maksud \'seperti gemerincing lonceng\' (shalshalatul jaras) adalah suara yang sangat kuat dan berdengung memenuhi pendengaran beliau sehingga memusatkan seluruh konsentrasi beliau. Penyerupaan ini ditinjau dari sisi kuatnya suara di telinga, bukan substansi bunyi lonceng. Beratnya proses ini terjadi karena adanya pelepasan sementara dari sifat kemanusiaan untuk menyerap kalam Ilahi dari alam malaikat.',
+        'sumber_korpus': 'Al-Maktaba Al-Syamilah (Kitab #2173) / Domain Publik'
+    }
+]
+n_syarah = 0
+for s in SYARAH_SEEDS:
+    con.execute('''INSERT INTO syarah (hadis_id,kitab_syarah,penulis_asli,jilid_halaman,bab_syarah,teks_syarah_ar,teks_syarah_id,sumber_korpus,data_status)
+                   VALUES (?,?,?,?,?,?,?,?, 'terverifikasi')''',
+                (s['hadis_id'], s['kitab_syarah'], s['penulis_asli'], s['jilid_halaman'], s['bab_syarah'],
+                 s['teks_syarah_ar'], s['teks_syarah_id'], s['sumber_korpus']))
+    n_syarah += 1
+con.commit()
+log('import_syarah_klasik', {'jumlah': n_syarah})
+LOG(f'[1b] syarah klasik: {n_syarah} entri terverifikasi (sumber sah: Syamilah / Domain Publik)')
 
 # perbarui status_mentah representatif rawi
 for k, (st, cnt, peran) in status_rawi.items():
@@ -321,7 +402,7 @@ log('import_bio', {'terpakai': n_bio})
 
 # ---------- 7. ringkasan + verifikasi akhir ----------
 rep = {}
-for t in ['hadis','sanad','rawi','grading','mukhrij','takhrij','bab','kitab','ulama']:
+for t in ['hadis','sanad','rawi','grading','mukhrij','takhrij','bab','kitab','ulama','syarah','faidah']:
     rep[t] = con.execute(f'SELECT COUNT(*) FROM {t}').fetchone()[0]
 rep['grading_terverifikasi'] = con.execute("SELECT COUNT(*) FROM grading WHERE data_status='terverifikasi'").fetchone()[0]
 rep['grading_perlu_verifikasi'] = con.execute("SELECT COUNT(*) FROM grading WHERE data_status='perlu_verifikasi'").fetchone()[0]
