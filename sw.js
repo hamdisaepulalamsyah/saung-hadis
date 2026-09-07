@@ -1,12 +1,12 @@
-const CACHE_NAME = "saung-hadis-cache-v63";
-const EXPECTED_VERSION = "saung-hadis-cache-v63";
+const CACHE_NAME = "saung-hadis-cache-v64";
+const EXPECTED_VERSION = "saung-hadis-cache-v64";
 
 // Core app shell — lightweight assets only (zero render blocking)
 const APP_ASSETS = [
   './',
   './index.html',
-  './index.css?v=63',
-  './app.js?v=63',
+  './index.css?v=64',
+  './app.js?v=64',
   './manifest.json',
   './hadith_library_bg.webp',
   './icon_512.png'
@@ -74,14 +74,17 @@ self.addEventListener('fetch', (e) => {
   // HTML navigations: network-first (always get latest index.html)
   if (req.mode === 'navigate') {
     e.respondWith(
-      fetch(req).then(res => {
-        // Update the cache with fresh HTML
-        const cache = caches.open(CACHE_NAME);
-        cache.then(c => c.put('./index.html', res.clone()));
-        return res;
-      }).catch(() =>
-        caches.match('./index.html').then((r) => r || offlineFallback())
-      )
+      fetch(req)
+        .then(res => {
+          if (res && res.status === 200) {
+            const resCopy = res.clone();
+            caches.open(CACHE_NAME).then(c => {
+              c.put('./index.html', resCopy).catch(() => {});
+            }).catch(() => {});
+          }
+          return res;
+        })
+        .catch(() => caches.match('./index.html').then((r) => r || offlineFallback()))
     );
     return;
   }
@@ -97,15 +100,15 @@ self.addEventListener('fetch', (e) => {
 });
 
 async function networkFirst(req, cacheName) {
-  const cache = await caches.open(cacheName);
   try {
     const network = await fetch(req);
     if (network && network.status === 200) {
-      cache.put(req, network.clone());
+      const copy = network.clone();
+      caches.open(cacheName).then(cache => cache.put(req, copy).catch(() => {})).catch(() => {});
     }
     return network;
   } catch (err) {
-    const cached = await cache.match(req);
+    const cached = await caches.match(req);
     return cached || new Response('', { status: 503, statusText: 'Offline' });
   }
 }
@@ -114,18 +117,20 @@ async function networkFirst(req, cacheName) {
 async function cacheFirstWithUpdate(req, cacheName) {
   const cache = await caches.open(cacheName);
   const cached = await cache.match(req);
-  // Always try network in background to update cache
-  fetch(req).then(network => {
-    if (network && network.status === 200) {
-      cache.put(req, network.clone());
-    }
-  }).catch(() => {});
-  if (cached) return cached;
+  if (cached) {
+    fetch(req).then(network => {
+      if (network && network.status === 200) {
+        cache.put(req, network).catch(() => {});
+      }
+    }).catch(() => {});
+    return cached;
+  }
   // No cache yet — wait for network
   try {
     const network = await fetch(req);
     if (network && network.status === 200) {
-      cache.put(req, network.clone());
+      const copy = network.clone();
+      cache.put(req, copy).catch(() => {});
     }
     return network;
   } catch (err) {
