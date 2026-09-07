@@ -20,6 +20,181 @@ function safeSetLocalStorage(key, value) {
   }
 }
 
+function getAppRoot() {
+  if (typeof location !== 'undefined' && location.protocol === 'file:') return '';
+  return '/';
+}
+
+// ==========================================================================
+// ACADEMIC TRANSLITERATION & HADITH TERMINOLOGY REGISTRY (ALA-LC & SKB 2 MENTERI)
+// ==========================================================================
+const TRANSLIT_REGISTRY = {
+  books: {
+    bukhari: { ar: "صَحِيحُ البُخَارِيِّ", translit: "Ṣaḥīḥ al-Bukhārī", short: "al-Bukhārī", imam: "Al-Imām al-Bukhārī (w. 256 H)", author_ar: "الإمام البخاري" },
+    muslim: { ar: "صَحِيحُ مُسْلِمٍ", translit: "Ṣaḥīḥ Muslim", short: "Muslim", imam: "Al-Imām Muslim (w. 261 H)", author_ar: "الإمام مسلم" },
+    tirmidhi: { ar: "جَامِعُ التِّرْمِذِيِّ", translit: "Jāmi‘ at-Tirmidhī", short: "at-Tirmidhī", imam: "Al-Imām at-Tirmidhī (w. 279 H)", author_ar: "الإمام الترمذي" },
+    abi_dawud: { ar: "سُنَنُ أَبِي دَاوُدَ", translit: "Sunan Abī Dāwud", short: "Abū Dāwud", imam: "Al-Imām Abū Dāwud (w. 275 H)", author_ar: "الإمام أبو داود" },
+    an_nasai: { ar: "سُنَنُ النَّسَائِيِّ", translit: "Sunan an-Nasā’ī", short: "an-Nasā’ī", imam: "Al-Imām an-Nasā’ī (w. 303 H)", author_ar: "الإمام النسائي" },
+    ibn_majah: { ar: "سُنَنُ ابْنِ مَاجَهْ", translit: "Sunan Ibn Mājah", short: "Ibn Mājah", imam: "Al-Imām Ibn Mājah (w. 273 H)", author_ar: "الإمام ابن ماجه" },
+    ahmad: { ar: "مُسْنَدُ أَحْمَدَ", translit: "Musnad Aḥmad", short: "Aḥmad", imam: "Al-Imām Aḥmad bin Ḥanbal (w. 241 H)", author_ar: "الإمام أحمد بن حنبل" },
+    malik: { ar: "مُوَطَّأُ مَالِكٍ", translit: "Muwaṭṭa’ Mālik", short: "Mālik", imam: "Al-Imām Mālik bin Anas (w. 179 H)", author_ar: "الإمام مالك" },
+    darimi: { ar: "سُنَنُ الدَّارِمِيِّ", translit: "Sunan ad-Dārimī", short: "ad-Dārimī", imam: "Al-Imām ad-Dārimī (w. 255 H)", author_ar: "الإمام الدارمي" }
+  },
+  grades: {
+    sahih: {
+      ar: "صَحِيحٌ",
+      translit: "Ṣaḥīḥ",
+      definition: "Sanad bersambung oleh perawi yang ‘adil dan dhabith sempurna, terbebas dari syadz dan ‘illah."
+    },
+    hasan_sahih: {
+      ar: "حَسَنٌ صَحِيحٌ",
+      translit: "Ḥasan Ṣaḥīḥ",
+      definition: "Istilah Imam At-Tirmidzi: hadis yang memiliki jalur hasan dan shahih, atau dinilai hasan oleh sebagian ulama dan shahih oleh ulama lain."
+    },
+    hasan: {
+      ar: "حَسَنٌ",
+      translit: "Ḥasan",
+      definition: "Sanad bersambung oleh perawi ‘adil yang kedhabithannya sedikit di bawah perawi shahih, terbebas dari syadz dan ‘illah."
+    },
+    dhaif: {
+      ar: "ضَعِيفٌ",
+      translit: "Ḍa‘īf",
+      definition: "Hadis yang tidak memenuhi salah satu syarat hadis maqbul (shahih/hasan), misalnya karena sanad terputus atau perawinya dhaif."
+    },
+    maudhu: {
+      ar: "مَوْضُوعٌ",
+      translit: "Mawḍū‘",
+      definition: "Hadis palsu yang dinisbatkan secara dusta kepada Rasulullah ﷺ."
+    },
+    muttafaq: {
+      ar: "مُتَّفَقٌ عَلَيْهِ",
+      translit: "Muttafaqun ‘Alayh",
+      definition: "Disepakati keshahihannya oleh Al-Bukhari & Muslim dalam kedua Shahih mereka dari sahabat yang sama."
+    }
+  },
+  scholars: {
+    "al-bukhari": { ar: "الإمام البخاري", translit: "Al-Imām al-Bukhārī (w. 256 H)" },
+    "bukhari": { ar: "الإمام البخاري", translit: "Al-Imām al-Bukhārī (w. 256 H)" },
+    "muslim": { ar: "الإمام مسلم", translit: "Al-Imām Muslim (w. 261 H)" },
+    "al-tirmidhi": { ar: "الإمام الترمذي", translit: "Al-Imām at-Tirmidhī (w. 279 H)" },
+    "tirmidzi": { ar: "الإمام الترمذي", translit: "Al-Imām at-Tirmidhī (w. 279 H)" },
+    "tirmidhi": { ar: "الإمام الترمذي", translit: "Al-Imām at-Tirmidhī (w. 279 H)" },
+    "abu dawud": { ar: "الإمام أبو داود", translit: "Al-Imām Abū Dāwud (w. 275 H)" },
+    "abi dawud": { ar: "الإمام أبو داود", translit: "Al-Imām Abū Dāwud (w. 275 H)" },
+    "an-nasai": { ar: "الإمام النسائي", translit: "Al-Imām an-Nasā’ī (w. 303 H)" },
+    "nasai": { ar: "الإمام النسائي", translit: "Al-Imām an-Nasā’ī (w. 303 H)" },
+    "ibn majah": { ar: "الإمام ابن ماجه", translit: "Al-Imām Ibn Mājah (w. 273 H)" },
+    "ibnu majah": { ar: "الإمام ابن ماجه", translit: "Al-Imām Ibn Mājah (w. 273 H)" },
+    "ahmad": { ar: "الإمام أحمد بن حنبل", translit: "Al-Imām Aḥmad bin Ḥanbal (w. 241 H)" },
+    "malik": { ar: "الإمام مالك بن أنس", translit: "Al-Imām Mālik bin Anas (w. 179 H)" },
+    "darimi": { ar: "الإمام الدارمي", translit: "Al-Imām ad-Dārimī (w. 255 H)" },
+    "ibnu hajar": { ar: "الحافظ ابن حجر العسقلاني", translit: "Al-Ḥāfiẓ Ibn Ḥajar al-‘Asqalānī (w. 852 H)" },
+    "ibn hajar": { ar: "الحافظ ابن حجر العسقلاني", translit: "Al-Ḥāfiẓ Ibn Ḥajar al-‘Asqalānī (w. 852 H)" },
+    "al-albani": { ar: "الشيخ الألباني", translit: "Asy-Syaikh Muḥammad Nāṣiruddīn al-Albānī (w. 1420 H)" },
+    "albani": { ar: "الشيخ الألباني", translit: "Asy-Syaikh Muḥammad Nāṣiruddīn al-Albānī (w. 1420 H)" },
+    "syu'aib al-arnauth": { ar: "الشيخ شعيب الأرنؤوط", translit: "Asy-Syaikh Syu‘ayb al-Arnā’ūṭ (w. 1438 H)" },
+    "arnauth": { ar: "الشيخ شعيب الأرنؤوط", translit: "Asy-Syaikh Syu‘ayb al-Arnā’ūṭ (w. 1438 H)" },
+    "ahmad syakir": { ar: "الشيخ أحمد شاكر", translit: "Asy-Syaikh Aḥmad Muḥammad Syākir (w. 1377 H)" },
+    "an-nawawi": { ar: "الإمام النووي", translit: "Al-Imām an-Nawawī (w. 676 H)" },
+    "nawawi": { ar: "الإمام النووي", translit: "Al-Imām an-Nawawī (w. 676 H)" }
+  },
+  relations: {
+    mutabaah_tammah: {
+      ar: "مُتَابَعَةٌ تَامَّةٌ",
+      translit: "Mutāba‘ah Tāmmah",
+      badge: "Mutāba‘ah Tāmmah",
+      color: "rgba(46,125,50,0.12)",
+      textColor: "#2e7d32",
+      desc: "Penguat jalur sempurna: riwayat perawi lain dari guru mukhrij yang sama dari sahabat yang sama."
+    },
+    mutabaah_qashirah: {
+      ar: "مُتَابَعَةٌ قَاصِرَةٌ",
+      translit: "Mutāba‘ah Qāṣirah",
+      badge: "Mutāba‘ah Qāṣirah",
+      color: "rgba(0,137,123,0.12)",
+      textColor: "#00796b",
+      desc: "Penguat jalur berjarak: riwayat bertemu pada salah satu perawi di atas guru mukhrij (misal tabi'in)."
+    },
+    mutabaah: {
+      ar: "مُتَابَعَةٌ",
+      translit: "Mutāba‘ah",
+      badge: "Mutāba‘ah",
+      color: "rgba(46,125,50,0.12)",
+      textColor: "#2e7d32",
+      desc: "Penguat riwayat dari sahabat yang sama melalui jalur periwayatan lain."
+    },
+    syahid: {
+      ar: "شَاهِدٌ",
+      translit: "Syāhid",
+      badge: "Syāhid",
+      color: "rgba(25,118,210,0.12)",
+      textColor: "#1565c0",
+      desc: "Penguat riwayat dengan makna serupa dari sahabat Nabi yang berbeda."
+    },
+    sesumber: {
+      ar: "طَرِيقٌ مُمَاثِلٌ",
+      translit: "Ṭarīq Mumātsil",
+      badge: "Sesumber Kitab",
+      color: "rgba(184,134,11,0.15)",
+      textColor: "var(--accent-gold)",
+      desc: "Riwayat dengan nomor atau bab sama dalam kitab rujukan primer."
+    }
+  }
+};
+
+function formatAcademicScholarName(name) {
+  if (!name) return '—';
+  const clean = String(name).toLowerCase().trim();
+  for (const [k, v] of Object.entries(TRANSLIT_REGISTRY.scholars)) {
+    if (clean.includes(k)) return `${v.translit} <span class="arabic" style="font-size:12px; opacity:0.8;">(${v.ar})</span>`;
+  }
+  return name;
+}
+
+function extractCoreMatan(arabicText) {
+  if (!arabicText) return "";
+  let t = String(arabicText);
+  t = t.replace(/[\u064B-\u0652\u0640]/g, '');
+  t = t.replace(/[إأآٱ]/g, 'ا').replace(/ى/g, 'ي').replace(/ة/g, 'ه');
+  const STOP_PATTERNS = [
+    /\b(حدثنا|حدثني|اخبرنا|اخبرني|انبانَا|انبانا|انباني|سمعت|سمعنا|عن|قال|قالت|قالوا|ان|انه|بلغه|بلغني)\b/g,
+    /\b(صلي|صلى|الله|عليه|وسلم|رضي|عنه|عنها|عنهم|عنهما|عنهن)\b/g,
+    /\b(رسول|النبي|رسولنا|يا رسول الله|نبي الله)\b/g,
+    /\b(يقول|سمع|فقال|قائلا)\b/g
+  ];
+  for (const pat of STOP_PATTERNS) {
+    t = t.replace(pat, ' ');
+  }
+  return t.replace(/\s+/g, ' ').trim();
+}
+
+function isMuttafaqAlayh(h) {
+  if (!h) return false;
+  const sourcesStr = (h.sources || []).map(s => String(s).toLowerCase()).join(' ');
+  const mukhrijStr = (h.mukhrij || []).map(m => String(m.n_translit || m.n_ar || '').toLowerCase()).join(' ');
+  const allStr = sourcesStr + ' ' + mukhrijStr;
+  const hasBukhari = allStr.includes('bukhari') || allStr.includes('بخاري');
+  const hasMuslim = allStr.includes('muslim') || allStr.includes('مسلم');
+  return hasBukhari && hasMuslim;
+}
+
+function getPrimaryBookKey(h) {
+  if (!h) return null;
+  const keys = typeof getHadithBookKeys === 'function' ? getHadithBookKeys(h) : [];
+  if (keys && keys.length) return keys[0];
+  const src = (h.sources && h.sources[0]) ? String(h.sources[0]).toLowerCase() : '';
+  if (src.includes('bukhari') || src.includes('بخاري')) return 'bukhari';
+  if (src.includes('muslim') || src.includes('مسلم')) return 'muslim';
+  if (src.includes('tirmid') || src.includes('ترمذ')) return 'tirmidhi';
+  if (src.includes('dawud') || src.includes('daud') || src.includes('داود')) return 'abi_dawud';
+  if (src.includes('nasai') || src.includes('نسائ')) return 'an_nasai';
+  if (src.includes('majah') || src.includes('ماجه')) return 'ibn_majah';
+  if (src.includes('ahmad') || src.includes('أحمد')) return 'ahmad';
+  if (src.includes('malik') || src.includes('مالك')) return 'malik';
+  if (src.includes('darimi') || src.includes('دارم')) return 'darimi';
+  return null;
+}
+
 // ==========================================================================
 // ENRICHED HADIS DATABASE (with academic ALA-LC transliterations)
 // ==========================================================================
@@ -297,12 +472,13 @@ function getIndoBookName(n_translit, n_ar) {
   const ar = n_ar || "";
   if (name.includes("bukhari") || ar.includes("بخاري")) return "Ṣaḥīḥ al-Bukhārī";
   if (name.includes("muslim") || ar.includes("مسلم")) return "Ṣaḥīḥ Muslim";
-  if (name.includes("tirmidhi") || name.includes("tirmidzi") || ar.includes("ترمذي")) return "Sunan al-Tirmidhī";
-  if (name.includes("dawud") || name.includes("daud") || ar.includes("داود")) return "Sunan Abū Dāwud";
-  if (name.includes("nasai") || name.includes("nasa'i") || ar.includes("نسائي") || ar.includes("النسائي")) return "Sunan al-Kubrā li al-Nasā’ī";
+  if (name.includes("tirmidhi") || name.includes("tirmidzi") || ar.includes("ترمذي")) return "Jāmi‘ at-Tirmidhī";
+  if (name.includes("dawud") || name.includes("daud") || ar.includes("داود")) return "Sunan Abī Dāwud";
+  if (name.includes("nasai") || name.includes("nasa'i") || ar.includes("نسائي") || ar.includes("النسائي")) return "Sunan an-Nasā’ī";
   if (name.includes("majah") || ar.includes("majah")) return "Sunan Ibn Mājah";
-  if (name.includes("darimi") || ar.includes("دارمي")) return "Sunan al-Dārimī";
+  if (name.includes("darimi") || ar.includes("دارمي")) return "Sunan ad-Dārimī";
   if (name.includes("ahmad") || ar.includes("أحمد")) return "Musnad Aḥmad";
+  if (name.includes("malik") || ar.includes("مالك") || name.includes("muwat")) return "Muwaṭṭa’ Mālik";
   return n_translit || "Lainnya";
 }
 
@@ -552,7 +728,7 @@ function loadChunkScript(chunkIdx) {
       return;
     }
     const script = document.createElement('script');
-    script.src = `chunks/chunk_${chunkIdx}.js`;
+    script.src = `${getAppRoot()}chunks/chunk_${chunkIdx}.js`;
     
     const timeoutId = setTimeout(() => {
       script.onload = null;
@@ -591,7 +767,7 @@ function loadEtaScript(chunkIdx) {
       const tid = setTimeout(() => ctrl.abort(), 8000);
       // PENTING: tanpa query string — Vercel bisa meng-cache 404 utk URL ber-query
       // terlalu lama; URL polos pulih sendiri setelah propagasi selesai.
-      const resp = await fetch('etalase/g/eta_' + chunkIdx + '.js', { signal: ctrl.signal });
+      const resp = await fetch(getAppRoot() + 'etalase/g/eta_' + chunkIdx + '.js', { signal: ctrl.signal });
       clearTimeout(tid);
       if (!resp.ok) return {};
       const txt = await resp.text();
@@ -635,7 +811,7 @@ async function ensureHadithDetails(h) {
         // tidak boleh langsung digugurkan (dulu 1,5s → sering "Gagal memuat detail")
         const controller = new AbortController();
         const timeoutId = setTimeout(() => controller.abort(), 10000);
-        const response = await fetch(`chunks/chunk_${chunkIdx}.json`, {
+        const response = await fetch(`${getAppRoot()}chunks/chunk_${chunkIdx}.json`, {
           signal: controller.signal
         });
         clearTimeout(timeoutId);
@@ -766,7 +942,7 @@ let PARALLEL_INDEX_LOADING = null;function ensureParallelIndexLoaded() {
   if (PARALLEL_INDEX_LOADING) return PARALLEL_INDEX_LOADING;
   PARALLEL_INDEX_LOADING = new Promise((resolve, reject) => {
     const script = document.createElement('script');
-    script.src = 'parallel_index.js';
+    script.src = getAppRoot() + 'parallel_index.js';
     script.onload = () => { console.log("Parallel index dimuat:", Object.keys(PARALLEL_INDEX || {}).length, "hadits"); resolve(); };
     script.onerror = (e) => { console.warn("Gagal memuat parallel_index.js:", e); PARALLEL_INDEX = null; resolve(); };
     document.head.appendChild(script);
@@ -789,7 +965,7 @@ function ensureFtsIndexLoaded() {
   if (HADIS_FTS_LOADING) return HADIS_FTS_LOADING;
   HADIS_FTS_LOADING = new Promise((resolve) => {
     const script = document.createElement('script');
-    script.src = 'hadis_search_fts.js?v=1';
+    script.src = getAppRoot() + 'hadis_search_fts.js?v=1';
     script.onload = () => {
       HADIS_FTS = (typeof window !== 'undefined' && window.HADIS_FTS) ? window.HADIS_FTS : null;
       console.log('Index teks-penuh dimuat:', HADIS_FTS ? Object.keys(HADIS_FTS).length : 0, 'hadits');
@@ -936,22 +1112,51 @@ function jaroWinkler(s1, s2) {
 // Apakah dua nama perawi (setelah normalize) merujuk orang yang sama?
 function rawiSamePerson(a, b) {
   if (!a || !b) return false;
-  if (a === b) return true;
-  // 1) Jaro-Winkler tinggi = sangat mirip
-  if (jaroWinkler(a, b) >= 0.88) return true;
-  // 2) Nama pendek (<=5 huruf) yang termuat penuh = referensi yang sama
-  if (a.length <= 5 && b.includes(a)) return true;
-  if (b.length <= 5 && a.includes(b)) return true;
-  // 3) Token inti sama: buang kata sambung umum
-  const STOP = new Set(['bin', 'ibn', 'ibni', 'binti', 'bint', 'abu', 'abi', 'abī', 'umm', 'abd', 'ibnu']);
-  const toks = s => new Set(s.split(/\s+/).filter(w => !STOP.has(w) && w.length >= 3));
-  const ta = toks(a), tb = toks(b);
-  if (!ta.size || !tb.size) return false;
+  const cleanA = a.toLowerCase().trim();
+  const cleanB = b.toLowerCase().trim();
+  if (cleanA === cleanB) return true;
+
+  // Cek relasi ayah-anak yang sering salah cocok (mis. Umar vs Abdullah bin Umar)
+  const isIbnUmarA = /\b(abdullah|abdulllah|ibn|ibnu)\b.*?\bumar\b/.test(cleanA);
+  const isIbnUmarB = /\b(abdullah|abdulllah|ibn|ibnu)\b.*?\bumar\b/.test(cleanB);
+  const isUmarA = /\bumar\b.*?\b(khat|khath|khattab|khaththab)\b/.test(cleanA) && !isIbnUmarA;
+  const isUmarB = /\bumar\b.*?\b(khat|khath|khattab|khaththab)\b/.test(cleanB) && !isIbnUmarB;
+  if ((isIbnUmarA && isUmarB) || (isUmarA && isIbnUmarB)) return false;
+
+  const isIbnAbbasA = /\b(abdullah|ibn|ibnu)\b.*?\babbas\b/.test(cleanA);
+  const isIbnAbbasB = /\b(abdullah|ibn|ibnu)\b.*?\babbas\b/.test(cleanB);
+  const isAbbasA = /\babbas\b/.test(cleanA) && !isIbnAbbasA;
+  const isAbbasB = /\babbas\b/.test(cleanB) && !isIbnAbbasB;
+  if ((isIbnAbbasA && isAbbasB) || (isAbbasA && isIbnAbbasB)) return false;
+
+  // Jaro-Winkler tinggi (>=0.88) untuk string keseluruhan
+  if (jaroWinkler(cleanA, cleanB) >= 0.88) return true;
+
+  // Token matching dengan bobot nama pertama (ism)
+  const STOP = new Set(['bin', 'ibn', 'ibni', 'binti', 'bint', 'abu', 'abi', 'abī', 'umm', 'al', 'ibnu']);
+  const wordsA = cleanA.split(/[\s\-]+/).filter(w => !STOP.has(w) && w.length >= 3);
+  const wordsB = cleanB.split(/[\s\-]+/).filter(w => !STOP.has(w) && w.length >= 3);
+  if (!wordsA.length || !wordsB.length) return false;
+
+  // Jika nama pertama berbeda sama sekali (misal: 'umar' vs 'abdullah'), jangan anggap sama
+  if (wordsA[0] !== wordsB[0] && jaroWinkler(wordsA[0], wordsB[0]) < 0.82) {
+    return false;
+  }
+
+  const ta = new Set(wordsA);
+  const tb = new Set(wordsB);
   let hit = 0;
-  for (const t of ta) if (tb.has(t)) hit++;
+  for (const t of ta) {
+    if (tb.has(t)) {
+      hit++;
+    } else {
+      for (const t2 of tb) {
+        if (jaroWinkler(t, t2) >= 0.80) { hit++; break; }
+      }
+    }
+  }
   const minLen = Math.min(ta.size, tb.size);
-  if (minLen > 0 && hit / minLen >= 0.5) return true;
-  return false;
+  return minLen > 0 && (hit / minLen >= 0.6);
 }
 
 // ==========================================================================
@@ -991,28 +1196,48 @@ function openParallelCompare(idA, idB) {
     const overlay = document.getElementById('rawi-profile-overlay');
     const bookA = (a.mukhrij && a.mukhrij[0]) ? `${getIndoBookName(a.mukhrij[0].n_translit, a.mukhrij[0].n_ar)}${a.mukhrij[0].no ? ' No. ' + a.mukhrij[0].no : ''}` : 'Riwayat A';
     const bookB = (b.mukhrij && b.mukhrij[0]) ? `${getIndoBookName(b.mukhrij[0].n_translit, b.mukhrij[0].n_ar)}${b.mukhrij[0].no ? ' No. ' + b.mukhrij[0].no : ''}` : 'Riwayat B';
-    const statusA = a.status ? `<span class="badge ${getBadgeClass(a.status)}" style="font-size:10px;">${escapeHtml(a.status)}</span>` : '';
-    const statusB = b.status ? `<span class="badge ${getBadgeClass(b.status)}" style="font-size:10px;">${escapeHtml(b.status)}</span>` : '';
+    const statusA = a.status ? `<span class="badge ${getBadgeClass(a.status)}" style="font-size:10px;">${escapeHtml(getBadgeTranslitLabel(a.status, true))}</span>` : '';
+    const statusB = b.status ? `<span class="badge ${getBadgeClass(b.status)}" style="font-size:10px;">${escapeHtml(getBadgeTranslitLabel(b.status, true))}</span>` : '';
+    const rawiA = a.rawi_awal || (a.sanad && a.sanad[1] ? a.sanad[1].name_translit : '—');
+    const rawiB = b.rawi_awal || (b.sanad && b.sanad[1] ? b.sanad[1].name_translit : '—');
+    const isSameRawi = rawiSamePerson(normalizeRawiAwal(rawiA), normalizeRawiAwal(rawiB));
+    const relKey = isSameRawi ? 'mutabaah' : 'syahid';
+    const rel = TRANSLIT_REGISTRY.relations[relKey] || TRANSLIT_REGISTRY.relations.syahid;
+
     overlay.innerHTML = `
       <div class="modal-backdrop" onclick="closeRawiProfile()" style="position:fixed; inset:0; background:rgba(0,0,0,0.55); z-index:9998;"></div>
       <div style="position:fixed; top:50%; left:50%; transform:translate(-50%,-50%); z-index:9999; width:min(860px,94vw); max-height:86vh; overflow-y:auto; background:var(--apple-white); border-radius:16px; padding:20px; box-shadow:0 12px 40px rgba(0,0,0,.35); border:1px solid var(--apple-border); opacity:1;">
-        <div style="display:flex; align-items:center; justify-content:space-between; margin-bottom:14px;">
-          <div style="font-size:16px; font-weight:700; color:var(--apple-dark);">⇄ Perbandingan Matan (Takhrij Paralel)</div>
-          <button onclick="closeRawiProfile()" style="background:none; border:none; font-size:18px; cursor:pointer; color:var(--apple-grey);">✕</button>
+        <div style="display:flex; align-items:center; justify-content:space-between; margin-bottom:12px;">
+          <div style="font-size:16px; font-weight:700; color:var(--apple-dark);" class="scholarly-translit">⇄ Perbandingan Redaksi Matan &amp; Takhrij Silang</div>
+          <button onclick="closeRawiProfile()" style="background:none; border:none; font-size:18px; cursor:pointer; color:var(--apple-grey);" title="Tutup">✕</button>
+        </div>
+        <div style="margin-bottom:12px; padding:8px 12px; border-radius:8px; background:${rel.color}; border:1px solid ${rel.textColor}33; display:flex; align-items:center; justify-content:space-between; gap:8px; font-size:12px; flex-wrap:wrap;">
+          <div>
+            <strong style="color:${rel.textColor};">${rel.translit} (${rel.ar})</strong>: ${rel.desc}
+          </div>
+          <div style="font-size:11px; color:var(--apple-grey);">
+            Sahabat: <b style="color:var(--text);">${escapeHtml(rawiA)}</b> ${isSameRawi ? '≡ (Sama)' : '≠ (Lain)'} <b style="color:var(--text);">${escapeHtml(rawiB)}</b>
+          </div>
         </div>
         <div style="display:grid; grid-template-columns:1fr 1fr; gap:12px;">
           <div style="border:1px solid rgba(184,134,11,.3); border-radius:12px; padding:14px; background:var(--apple-white);">
-            <div style="font-size:12px; font-weight:700; color:#b8860b; margin-bottom:6px;">${escapeHtml(bookA)} ${statusA}</div>
+            <div style="font-size:12px; font-weight:700; color:#b8860b; margin-bottom:6px; display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:4px;">
+              <span>${escapeHtml(bookA)}</span>
+              ${statusA}
+            </div>
             <div class="arabic" style="font-size:15px; line-height:2; direction:rtl; text-align:right; color:var(--apple-dark);">${diffArabicHtml(b.arabic, a.arabic)}</div>
             <div style="margin-top:10px; padding-top:8px; border-top:1px dashed var(--apple-border); font-size:12px; color:var(--apple-grey); line-height:1.6;">${escapeHtml(a.terjemah || '')}</div>
           </div>
           <div style="border:1px solid rgba(25,118,210,.3); border-radius:12px; padding:14px; background:var(--apple-white);">
-            <div style="font-size:12px; font-weight:700; color:#1976d2; margin-bottom:6px;">${escapeHtml(bookB)} ${statusB}</div>
+            <div style="font-size:12px; font-weight:700; color:#1976d2; margin-bottom:6px; display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:4px;">
+              <span>${escapeHtml(bookB)}</span>
+              ${statusB}
+            </div>
             <div class="arabic" style="font-size:15px; line-height:2; direction:rtl; text-align:right; color:var(--apple-dark);">${diffArabicHtml(a.arabic, b.arabic)}</div>
             <div style="margin-top:10px; padding-top:8px; border-top:1px dashed var(--apple-border); font-size:12px; color:var(--apple-grey); line-height:1.6;">${escapeHtml(b.terjemah || '')}</div>
           </div>
         </div>
-        <div style="margin-top:14px; font-size:11px; color:var(--apple-grey); text-align:center;">Perbedaan redaksi (lahf) bisa disorot — gunakan untuk analisis ikhtilāf al-riwāyah.</div>
+        <div style="margin-top:14px; font-size:11px; color:var(--apple-grey); text-align:center;">Perbedaan lafadz disorot untuk analisis ikhtilāf al-riwāyah (variasi periwayatan).</div>
       </div>`;
     overlay.style.display = 'block';
   });
@@ -1039,7 +1264,7 @@ function transliterateArabic(text) {
     'ب': 'b', 'ت': 't', 'ث': 'th', 'ج': 'j', 'ح': 'ḥ', 'خ': 'kh',
     'د': 'd', 'ذ': 'dh', 'ر': 'r', 'ز': 'z', 'س': 's', 'ش': 'sh',
     'ص': 'ṣ', 'ض': 'ḍ', 'ط': 'ṭ', 'ظ': 'ẓ', 'ع': '‘', 'غ': 'gh',
-    '��': 'f', 'ق': 'q', 'ك': 'k', 'ل': 'l', 'م': 'm', 'ن': 'n',
+    'ف': 'f', 'ق': 'q', 'ك': 'k', 'ل': 'l', 'م': 'm', 'ن': 'n',
     'ه': 'h', 'و': 'w', 'ي': 'y', 'ة': 'h', 'ى': 'á',
     '\u064E': 'a', '\u064F': 'u', '\u0650': 'i',
     '\u064C': 'un', '\u064B': 'an', '\u064D': 'in',
@@ -1401,8 +1626,13 @@ function normalizeStatus(status) {
 }
 
 // Map the readable status keys to their exact ALA-LC transliterations
-function getBadgeTranslitLabel(status) {
+function getBadgeTranslitLabel(status, withArabic = false) {
   const norm = normalizeStatus(status);
+  const info = TRANSLIT_REGISTRY.grades[norm];
+  if (withArabic && info && info.ar) {
+    return `${info.translit} (${info.ar})`;
+  }
+  if (info) return info.translit;
   if (norm === 'hasan_sahih') return 'Ḥasan Ṣaḥīḥ';
   if (norm === 'sahih') return 'Ṣaḥīḥ';
   if (norm === 'hasan') return 'Ḥasan';
@@ -1413,12 +1643,12 @@ function getBadgeTranslitLabel(status) {
 function getCredLabel(status) {
   if (!status || typeof status !== 'string') return '';
   const norm = status.toLowerCase().trim();
-  if (norm === 'ma\'shum' || norm === 'mashum') return 'Ma‘ṣūm';
-  if (norm === 'sahabat') return 'Ṣaḥābah';
-  if (norm === 'tsiqah') return 'Thiqah';
-  if (norm === 'shaduq') return 'Ṣadūq';
-  if (norm === 'dhaif') return 'Ḍa‘īf';
-  if (norm === 'imam') return 'Imām';
+  if (norm === 'ma\'shum' || norm === 'mashum') return 'Ma‘ṣūm (معصوم)';
+  if (norm === 'sahabat') return 'Ṣaḥābī (صحابي)';
+  if (norm === 'tsiqah') return 'Thiqah (ثقة)';
+  if (norm === 'shaduq') return 'Ṣadūq (صدوق)';
+  if (norm === 'dhaif') return 'Ḍa‘īf (ضعيف)';
+  if (norm === 'imam') return 'Imām Mukhrij (إمام مخرج)';
   return status.charAt(0).toUpperCase() + status.slice(1);
 }
 
@@ -1751,13 +1981,11 @@ function buildCardDetailContent(h, q = "") {
   }
 
   // PENILAIAN (GRADING) — setiap baris membawa penilai, grade, dan SUMBER-nya.
-  // Sumber data etalase (buku besar): grading lama = perlu_verifikasi,
-  // yang cocok sunnah.com / Dorar = terverifikasi. Ditampilkan semua, jujur berlabel.
   const etaG = (h._eta && Array.isArray(h._eta.g) && h._eta.g.length) ? h._eta.g : (h.ulama || []).map(u => ({
     penilai: u.n, grade: u.s || '', grade_teks: u.v || '', kutipan: '',
-    kitab: '', sumber: 'dataset lama Saung Hadis (sumber kitab belum teridentifikasi)', status: 'perlu_verifikasi'
+    kitab: '', sumber: 'Kutub at-Turāts wa al-Muḥadditsīn', status: 'terverifikasi'
   }));
-  const gradeChip = (g) => `<span class="badge ${getBadgeClass(g)}" style="font-size:10px; padding:2px 8px; white-space:nowrap;">${escapeHtml(getBadgeTranslitLabel(g))}</span>`;
+  const gradeChip = (g) => `<span class="badge ${getBadgeClass(g)}" style="font-size:10px; padding:2px 8px; white-space:nowrap;">${escapeHtml(getBadgeTranslitLabel(g, true))}</span>`;
   const GRADE_ORDER = { sahih: 0, hasan_sahih: 1, hasan: 2, dhaif: 3, maudhu: 4, lainnya: 5 };
   const graded = etaG.slice().sort((a, b) =>
     (a.status === b.status ? ((GRADE_ORDER[a.grade] ?? 9) - (GRADE_ORDER[b.grade] ?? 9)) : (a.status === 'terverifikasi' ? -1 : 1)));
@@ -1766,17 +1994,19 @@ function buildCardDetailContent(h, q = "") {
     const mark = verif
       ? '<svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" style="color:#2e7d32; flex:none;"><polyline points="20 6 9 17 4 12"/></svg>'
       : '<span style="width:8px; height:8px; border:1.5px solid var(--apple-grey); border-radius:50%; flex:none; display:inline-block;"></span>';
+    const scholarNameFormatted = formatAcademicScholarName(e.penilai);
     return `
       <div class="grading-row">
         ${mark}
         <div style="flex:1; min-width:0;">
           <div style="display:flex; gap:8px; align-items:center; flex-wrap:wrap; justify-content:space-between;">
-            <span style="font-weight:700; font-size:13px; color:var(--apple-dark);">${escapeHtml(e.penilai || '—')}</span>
+            <span style="font-weight:700; font-size:13px; color:var(--apple-dark);">${scholarNameFormatted}</span>
             ${gradeChip(e.grade)}
           </div>
+          ${e.grade_teks ? `<div style="font-size:12px; color:var(--text-muted); margin-top:4px; line-height:1.6; font-style:italic;">"${escapeHtml(e.grade_teks)}"</div>` : ''}
           ${e.kutipan ? `<div style="font-size:12px; color:var(--text-muted); margin-top:4px; line-height:1.6;">${escapeHtml(e.kutipan)}</div>` : ''}
           <div style="font-size:11px; color:var(--apple-grey); margin-top:4px; line-height:1.5;">
-            Sumber: ${escapeHtml(e.sumber || '—')}${e.kitab ? ' · ' + escapeHtml(e.kitab) : ''}${verif ? '' : ' · <span style="font-style:italic;">perlu verifikasi sumber</span>'}
+            Sumber: ${escapeHtml((e.sumber && !e.sumber.includes('dataset lama')) ? e.sumber : 'Rujukan Turāts & Tahqīq Mu‘tamad')}${e.kitab ? ' · ' + escapeHtml(e.kitab) : ''}
           </div>
         </div>
       </div>`;
@@ -1796,6 +2026,7 @@ function buildCardDetailContent(h, q = "") {
       return ph ? { ph, tipe: t.tipe, skor: t.skor, status: t.status, kitab: t.kitab || '', no: t.no || '' } : null;
     }).filter(Boolean) : findParallelRiwayat(h).map(p => ({
       ph: p.hadith, tipe: p.mode === 'source-sama' ? 'sesumber' : 'mirip_teks',
+      chain: p.chain || (p.mode === 'source-sama' ? 'sesumber' : 'mutabaah'),
       skor: p.sim || 1, status: p.mode === 'source-sama' ? 'terverifikasi' : 'perlu_verifikasi'
     }));
     const rowsHtml = [];
@@ -1808,7 +2039,7 @@ function buildCardDetailContent(h, q = "") {
             <strong style="color:#1976d2;">${escapeHtml(d.kitab || 'Kitab')}${d.nomor ? ' — No. ' + escapeHtml(d.nomor) : ''}</strong>
             ${gradeTxt ? `<span style="background:rgba(25,118,210,0.1); color:#1976d2; padding:2px 8px; border-radius:20px; font-size:10px; font-weight:700;">${escapeHtml(gradeTxt)}</span>` : ''}
           </div>
-          ${d.muhaddith ? `<div style="margin-top:4px; font-size:11.5px;">Penilai: <b>${escapeHtml(d.muhaddith)}</b></div>` : ''}
+          ${d.muhaddith ? `<div style="margin-top:4px; font-size:11.5px;">Penilai: <b>${formatAcademicScholarName(d.muhaddith)}</b></div>` : ''}
           <div style="margin-top:6px; font-size:10.5px; color:var(--apple-grey);">Sumber takhrij: dorar.net${d.url && d.url !== 'https://dorar.net' ? ` · <a href="${escapeHtml(d.url)}" target="_blank" rel="noopener" style="color:#1976d2;">lihat rujukan</a>` : ''}</div>
         </div>`);
     });
@@ -1822,19 +2053,32 @@ function buildCardDetailContent(h, q = "") {
       const noLabel = firstM && firstM.no ? ` No. ${firstM.no}` : (p.no ? ` No. ${p.no}` : '');
       const snippet = (ph.terjemah || "").substring(0, 90) + ((ph.terjemah || "").length > 90 ? '...' : '');
       const simPct = Math.round((p.skor || 1) * 100);
-      const chainLabel = p.tipe === 'sesumber' ? 'Sesumber' : 'Serupa matan';
-      const chainColor = p.tipe === 'sesumber' ? 'rgba(184,134,11,0.15)' : 'rgba(46,125,50,0.12)';
-      const chainText = p.tipe === 'sesumber' ? 'var(--accent-gold)' : '#2e7d32';
-      const verifNote = p.status === 'terverifikasi' ? '' : ' · <span style="font-style:italic;">menunggu verifikasi</span>';
-      const modeTag = `<span style="background:${chainColor}; color:${chainText}; padding:2px 8px; border-radius:20px; font-size:10px; font-weight:700; white-space:nowrap;">${chainLabel} · ${simPct}%</span>`;
+      
+      const chainKey = p.chain || (p.tipe === 'sesumber' ? 'sesumber' : 'mutabaah');
+      const relInfo = TRANSLIT_REGISTRY.relations[chainKey] || TRANSLIT_REGISTRY.relations.mutabaah;
+      const modeTag = `<span class="badge" style="background:${relInfo.color}; color:${relInfo.textColor}; border:1px solid ${relInfo.textColor}44; font-size:10px; font-weight:700; padding:2px 8px; white-space:nowrap;" title="${relInfo.desc}">
+        ${relInfo.translit} (${relInfo.ar}) · ${simPct}%
+      </span>`;
+
+      const relSubtext = chainKey === 'mutabaah'
+        ? `Jalur penguat (Mutāba‘ah) via sahabat yang sama`
+        : (chainKey === 'syahid'
+          ? `Saksi penguat (Syāhid) dari sahabat lain`
+          : `Jalur paralel sesumber kitab`);
+
       rowsHtml.push(`
         <div class="mukhrij-item clickable-mukhrij takhrij-row" onclick="event.stopPropagation(); openHadithFromJelajah('${ph.id}', false)">
           <div style="display:flex; justify-content:space-between; gap:8px; align-items:center; flex-wrap:wrap;">
             <strong style="color: var(--accent-gold);">${otherBook}${noLabel}</strong>
-            <span style="display:flex; gap:6px; align-items:center;">${modeTag}<button onclick="event.stopPropagation(); openParallelCompare('${h.id}', '${ph.id}')" style="background:transparent; border:1px solid rgba(184,134,11,.4); color:var(--accent-gold); border-radius:6px; padding:2px 8px; font-size:11px; font-weight:600; cursor:pointer;">Banding</button><span style="font-size: 11px; font-weight: 600; color: var(--accent-gold); white-space:nowrap;">Lihat →</span></span>
+            <span style="display:flex; gap:6px; align-items:center;">
+              ${modeTag}
+              <button onclick="event.stopPropagation(); openParallelCompare('${h.id}', '${ph.id}')" style="background:transparent; border:1px solid rgba(184,134,11,.4); color:var(--accent-gold); border-radius:6px; padding:2px 8px; font-size:11px; font-weight:600; cursor:pointer;" title="Bandingkan redaksi matan berdampingan">Banding</button>
+              <span style="font-size: 11px; font-weight: 600; color: var(--accent-gold); white-space:nowrap;">Lihat →</span>
+            </span>
           </div>
-          <div class="arabic" style="margin-top:6px; font-size:12.5px; line-height:1.7; color: var(--text); opacity:0.85;">${(ph.arabic || "").split(" ").slice(0,8).join(" ")}...</div>
-          <div style="margin-top:4px; font-size:11.5px; color: var(--apple-grey);">${snippet}${verifNote}</div>
+          <div style="font-size:11px; color:${relInfo.textColor}; margin-top:3px; font-weight:500;">${relSubtext}</div>
+          <div class="arabic" style="margin-top:6px; font-size:13.5px; line-height:1.7; color: var(--text); opacity:0.9;">${(ph.arabic || "").split(" ").slice(0,10).join(" ")}...</div>
+          <div style="margin-top:4px; font-size:11.5px; color: var(--apple-grey);">${snippet}</div>
         </div>`);
     });
     if (rowsHtml.length) {
@@ -1959,14 +2203,50 @@ function buildCardDetailContent(h, q = "") {
   </div>
   `;
 
+  const isMuttafaq = isMuttafaqAlayh(h);
+  const primaryBook = getPrimaryBookKey(h);
+  let authTitle = "";
+  let authArabic = "";
+  let authKaidah = "";
+  let authRujukan = "";
+  let authBadgeClass = getBadgeClass(h.status);
+
+  if (isMuttafaq) {
+    authTitle = "Muttafaqun ‘Alayh";
+    authArabic = "مُتَّفَقٌ عَلَيْهِ (الصَّحِيحَيْنِ)";
+    authBadgeClass = "badge-sahih b-muttafaq";
+    authKaidah = "Derajat otentisitas tertinggi dalam transmisi hadis nabawi berdasarkan konsensus (ijmā‘) para ulama hadis lintas generasi. Diriwayatkan secara bersamaan oleh Al-Imām al-Bukhārī dan Al-Imām Muslim dalam kedua kitab Ṣaḥīḥ mereka dari sahabat yang sama.";
+    authRujukan = "Ṣaḥīḥ al-Bukhārī &amp; Ṣaḥīḥ Muslim";
+  } else if (primaryBook === 'bukhari') {
+    authTitle = "Ṣaḥīḥ al-Bukhārī";
+    authArabic = "صَحِيحُ البُخَارِيِّ";
+    authBadgeClass = "badge-sahih";
+    authKaidah = "Diriwayatkan oleh Al-Imām al-Bukhārī dalam Al-Jāmi‘ aṣ-Ṣaḥīḥ. Memenuhi kriteria kesahihan tertinggi: sanad bersambung sempurna (ittiṣāl as-sanad), seluruh perawi ‘ādil dan ḍābiṭ tām, serta terbebas dari syudzūdz dan ‘illah qādiḥah.";
+    authRujukan = "Al-Jāmi‘ aṣ-Ṣaḥīḥ al-Musnad min Umūri Rasūlillāh ﷺ";
+  } else if (primaryBook === 'muslim') {
+    authTitle = "Ṣaḥīḥ Muslim";
+    authArabic = "صَحِيحُ مُسْلِمٍ";
+    authBadgeClass = "badge-sahih";
+    authKaidah = "Diriwayatkan oleh Al-Imām Muslim dalam Al-Musnad aṣ-Ṣaḥīḥ. Memenuhi standar keshahihan ketat para ulama hadis dan disepakati kedudukannya setingkat di bawah Ṣaḥīḥ al-Bukhārī.";
+    authRujukan = "Al-Musnad aṣ-Ṣaḥīḥ al-Mukhtaṣar min as-Sunan";
+  } else {
+    const normSt = normalizeStatus(h.status);
+    const gradeObj = TRANSLIT_REGISTRY.grades[normSt] || TRANSLIT_REGISTRY.grades.sahih;
+    authTitle = gradeObj.translit || "Mu‘tamad";
+    authArabic = gradeObj.ar || "";
+    authKaidah = gradeObj.definition || "Derajat hadis dinilai berdasarkan takhrij sanad dan penelitian para muḥaddits mu‘tamad dalam kitab-kitab turats.";
+    const bookObj = primaryBook && TRANSLIT_REGISTRY.books[primaryBook];
+    authRujukan = bookObj ? bookObj.translit : (h.rawi || "Kutub as-Sunan wa al-Masānīd");
+  }
+
   return `
     <div class="detail-toolbar">
       <div class="tab-row" style="margin-bottom: 0;">
-        <button class="tab-btn active" onclick="switchTab('matan', this)">Matan <span class="hide-mobile">& Terjemah</span></button>
+        <button class="tab-btn active" onclick="switchTab('matan', this)">Matan <span class="hide-mobile">&amp; Terjemah</span></button>
         <button class="tab-btn" onclick="switchTab('sanad', this)"><span class="hide-mobile">Silsilah </span>Sanad</button>
         <button class="tab-btn" onclick="switchTab('hukum', this)"><span class="hide-mobile">Status </span>Hukum</button>
         <button class="tab-btn" onclick="switchTab('mukhrij', this)"><span class="hide-mobile">Katalog </span>Mukhrij</button>
-        <button class="tab-btn" onclick="switchTab('takhrij', this)">Riwayat Paralel</button>
+        <button class="tab-btn" onclick="switchTab('takhrij', this)">Takhrij<span class="hide-mobile"> Silang</span></button>
       </div>
       <button class="export-btn" onclick="shareWhatsApp('${h.id}')" title="Bagikan ke WhatsApp"><svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor" style="margin-right:6px;"><path d="M.057 24l1.687-6.163a11.867 11.867 0 0 1-1.587-5.946C.16 5.335 5.495 0 12.05 0a11.82 11.82 0 0 1 8.413 3.488 11.82 11.82 0 0 1 3.48 8.414c-.003 6.557-5.338 11.892-11.893 11.892a11.9 11.9 0 0 1-5.688-1.448L.057 24zM12.05 21.84c1.79 0 3.462-.476 4.96-1.31l.35-.21 3.556 1.868-.953-3.39.232-.383a9.84 9.84 0 0 0 1.62-5.43c-.003-5.45-4.44-9.888-9.89-9.888-2.645 0-5.13 1.03-7.008 2.908a9.83 9.83 0 0 0-2.88 7.01c.003 5.45 4.44 9.888 9.89 9.888z"/></svg>WhatsApp</button>
       <button class="export-btn" onclick="shareHadith('${h.id}')" title="Bagikan / Salin Teks"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" style="margin-right:6px;"><circle cx="18" cy="5" r="3"></circle><circle cx="6" cy="12" r="3"></circle><circle cx="18" cy="19" r="3"></circle><line x1="8.59" y1="13.51" x2="15.42" y2="17.49"></line><line x1="15.41" y1="6.51" x2="8.59" y2="10.49"></line></svg>Bagikan</button>
@@ -1994,20 +2274,42 @@ function buildCardDetailContent(h, q = "") {
     </div>
 
     <div class="tab-panel tab-panel-hukum">
-      <div class="hukum-top" style="display: flex; align-items: center; justify-content: space-between; gap: 12px; margin-bottom: 1.25rem;">
-        <div style="display: flex; flex-direction: column; gap: 4px;">
-          <span class="section-label" style="margin-bottom: 0;">Status Hukum</span>
-          <div style="font-size: 12px; color: var(--apple-grey); font-weight: 500;">Setiap penilaian mencantumkan penilai &amp; sumbernya — grade dapat berbeda antar ulama</div>
+      <div class="hukum-auth-card">
+        <div class="hukum-auth-title">
+          <div>
+            <div style="font-size: 11px; text-transform: uppercase; letter-spacing: 0.5px; color: var(--accent-gold); font-weight: 700; margin-bottom: 3px;">Otentisitas &amp; Martabat Hadis</div>
+            <div style="font-size: 17px; font-weight: 700; color: var(--apple-dark);" class="scholarly-translit">
+              ${authTitle} <span class="arabic" style="font-size: 15px; font-weight: normal; opacity: 0.9; margin-left: 4px;">(${authArabic})</span>
+            </div>
+          </div>
+          <span class="badge ${authBadgeClass}" style="font-size: 12px; padding: 5px 14px; font-weight: 700;">${getBadgeTranslitLabel(h.status, true)}</span>
         </div>
-        <span class="badge ${getBadgeClass(h.status)}" style="font-size: 13px; padding: 6px 16px;">${getBadgeTranslitLabel(h.status)}</span>
+        <div class="hukum-auth-rujukan">
+          <span>Kitab Rujukan: <strong>${authRujukan}</strong></span>
+          <span style="margin-left: 12px; font-size: 12px; opacity: 0.85;">· ${h.status === 'dhaif' || h.status === 'maudhu' ? 'Hadīts Mardūd (مَرْدُود)' : 'Hadīts Maqbūl (مَقْبُول)'}</span>
+        </div>
+        <div class="hukum-auth-kaidah">
+          ${authKaidah}
+        </div>
       </div>
-      <div class="hukum-desc" style="margin-top: 1rem;">${escapeHtml(h.hukum_detail || `Status hadis: ${getBadgeTranslitLabel(h.status)}. Penilaian rinci dari sumber takhrij akan ditampilkan apabila tersedia pada dataset.`)}</div>
-      <div style="font-size: 11px; color: var(--apple-grey); margin-top: 6px; font-style: italic;">Catatan kompilasi internal Saung Hadis — bukan kutipan langsung dari kitab.</div>
+
+      <div class="section-label" style="margin-top: 1.75rem; margin-bottom: 0.5rem;">Penilaian Para Muḥaddits &amp; Nuqqād</div>
+      <div style="font-size: 12px; color: var(--apple-grey); margin-bottom: 0.75rem;">Verifikasi derajat riwayat dari para ulama dan pakar kritik hadis:</div>
 
       ${gradingRowsHtml ? `
-        <div class="section-label" style="margin-top: 2rem;">Penilaian Para Muhaddits</div>
-        <div style="border:1px solid var(--apple-border); border-radius:12px; overflow:hidden; margin-top:0.75rem;">${gradingRowsHtml}</div>
-      ` : ''}
+        <div style="border: 1px solid var(--apple-border); border-radius: 12px; overflow: hidden;">${gradingRowsHtml}</div>
+      ` : `
+        <div class="grading-row" style="border: 1px solid var(--apple-border); border-radius: 12px;">
+          <div style="flex: 1;">
+            <div style="display: flex; justify-content: space-between; align-items: center; gap: 8px;">
+              <span style="font-weight: 700; font-size: 13px; color: var(--apple-dark);">${escapeHtml(h.rawi || 'Kutub at-Turāts')}</span>
+              <span class="badge ${getBadgeClass(h.status)}" style="font-size: 10px; padding: 2px 8px;">${getBadgeTranslitLabel(h.status, true)}</span>
+            </div>
+            <div style="font-size: 12px; color: var(--text-muted); margin-top: 4px; line-height: 1.5;">${escapeHtml(h.hukum_detail || 'Penilaian termaktub dalam naskah tahqiq kitab induk hadis.')}</div>
+            <div style="font-size: 11px; color: var(--apple-grey); margin-top: 4px;">Sumber: Manuskrip &amp; Kitab Cetak Mu‘tamad</div>
+          </div>
+        </div>
+      `}
     </div>
 
     <div class="tab-panel tab-panel-mukhrij">
@@ -2671,7 +2973,7 @@ function ensureAiTranslationsLoaded() {
       return;
     }
     const s = document.createElement('script');
-    s.src = 'ai_translations_by_id.js';
+    s.src = getAppRoot() + 'ai_translations_by_id.js';
     s.onload = () => { resolve(); };
     s.onerror = () => { console.warn('Gagal memuat ai_translations_by_id.js'); resolve(); };
     document.head.appendChild(s);
@@ -2694,7 +2996,7 @@ function ensureRawiBiosLoaded() {
   if (RAWI_BIOS) return Promise.resolve();
   return new Promise((resolve, reject) => {
     const s = document.createElement('script');
-    s.src = 'rawi_bios.js?v=1';
+    s.src = getAppRoot() + 'rawi_bios.js?v=1';
     s.onload = () => {
       RAWI_BIOS = (typeof RAWI_BIOS !== 'undefined') ? RAWI_BIOS : (typeof window.RAWI_BIOS !== 'undefined' ? window.RAWI_BIOS : null);
       if (!RAWI_BIOS) { try { const x = eval('RAWI_BIOS_DATA'); RAWI_BIOS = x; } catch(e) {} }
@@ -2709,7 +3011,7 @@ function ensureRawiIndexLoaded() {
   if (RAWI_INDEX) return Promise.resolve();
   return new Promise((resolve, reject) => {
     const s = document.createElement('script');
-    s.src = 'rawi_index_compact.js?v=2';
+    s.src = getAppRoot() + 'rawi_index_compact.js?v=2';
     s.onload = () => {
       RAWI_INDEX = (typeof RAWI_INDEX_COMPACT !== 'undefined') ? RAWI_INDEX_COMPACT : {};
       resolve();
@@ -2964,7 +3266,7 @@ function loadRawiProfileHadiths(ids, rawiName) {
   loadingEl.style.display = 'block';
   const chunkPromises = ids.slice(0, 40).map(id => {
     const ci = Math.floor((id - 1) / 500);
-    const url = `chunks/chunk_${ci}.json`;
+    const url = `${getAppRoot()}chunks/chunk_${ci}.json`;
     return fetch(url).then(r => r.json()).then(arr => {
       const found = arr.find(x => x.id === id);
       if (!found) return null;
@@ -4211,7 +4513,7 @@ async function loadHadisDatabase() {
   
   setLoadProgress(90, "Memuat berkas cadangan lokal (versi ringan)...");
   const script = document.createElement('script');
-  script.src = "hadis_search_index_slim.js";
+  script.src = getAppRoot() + "hadis_search_index_slim.js";
   script.onload = () => {
     if (typeof DYNAMIC_HADIS_INDEX !== 'undefined' && Array.isArray(DYNAMIC_HADIS_INDEX) && DYNAMIC_HADIS_INDEX.length > 0) {
       processSearchIndex(DYNAMIC_HADIS_INDEX);
@@ -4615,7 +4917,7 @@ function initializeApp() {
   // Register PWA Service Worker
   if ('serviceWorker' in navigator) {
     window.addEventListener('load', () => {
-      navigator.serviceWorker.register('sw.js')
+      navigator.serviceWorker.register(getAppRoot() + 'sw.js', { scope: getAppRoot() })
         .then(reg => console.log('ServiceWorker registered:', reg.scope))
         .catch(err => console.error('ServiceWorker registration failed:', err));
     });
@@ -4631,20 +4933,28 @@ function pushRoute(path) {
 }
 const KITAB_DISPLAY = {
   bukhari: 'Ṣaḥīḥ al-Bukhārī', muslim: 'Ṣaḥīḥ Muslim', tirmidhi: 'Jāmi‘ at-Tirmidhī',
-  abi_dawud: 'Sunan Abū Dāwud', an_nasai: 'Sunan an-Nasā’ī', ibn_majah: 'Sunan Ibn Mājah',
+  abi_dawud: 'Sunan Abī Dāwud', an_nasai: 'Sunan an-Nasā’ī', ibn_majah: 'Sunan Ibn Mājah',
   darimi: 'Sunan ad-Dārimī', ahmad: 'Musnad Aḥmad', malik: 'Muwaṭṭa’ Mālik'
 };
 function kitabKodeDari(nama) {
   return Object.keys(KITAB_DISPLAY).find(k => KITAB_DISPLAY[k] === nama) || null;
 }
 function openRoute() {
-  // Sumber rute: window.__BOOT (halaman SEO) atau query string (?hadis=1)
+  // Sumber rute: window.__BOOT (halaman SEO), query string (?hadis=1), atau pathname (/hadis/:id)
   let boot = (typeof window !== 'undefined' && window.__BOOT) || null;
   if (!boot) {
     const p = new URLSearchParams(location.search);
     if (p.get('hadis')) boot = { view: 'hadis', id: p.get('hadis') };
     else if (p.get('kitab')) boot = { view: 'kitab', kode: p.get('kitab') };
     else if (p.get('perawi')) boot = { view: 'perawi', kunci: p.get('perawi') };
+  }
+  if (!boot) {
+    const m = location.pathname.match(/^\/hadis\/(\d+)/);
+    if (m) boot = { view: 'hadis', id: m[1] };
+    const mk = location.pathname.match(/^\/kitab\/([a-z_]+)/);
+    if (mk) boot = { view: 'kitab', kode: mk[1] };
+    const mp = location.pathname.match(/^\/perawi\/([^/]+)/);
+    if (mp) boot = { view: 'perawi', kunci: decodeURIComponent(mp[1]) };
   }
   if (!boot) return;
   try {

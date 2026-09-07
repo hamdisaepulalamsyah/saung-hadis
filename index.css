@@ -1,4 +1,4 @@
-﻿
+
 
 /* ==========================================================================
    EXTRACTED STYLES FROM INDEX.HTML
@@ -3663,3 +3663,82 @@ body.dark-theme .verif-badge { color: #51c472; }
 /* 8. Hukum: badge status utama tidak membesar sendiri */
 .hukum-top .badge { flex: none; }
 .detail-toolbar .export-btn + .export-btn { margin-left: 0; }
+
+/* 9. Standarisasi Transliterasi Ilmiah & Status Otentisitas Hadis */
+.scholarly-translit {
+  font-family: var(--font-latin);
+  font-style: italic;
+  letter-spacing: 0.01em;
+}
+
+.b-muttafaq {
+  background: rgba(0, 137, 123, 0.12);
+  color: #00796b;
+  border: 1px solid rgba(0, 137, 123, 0.3);
+}
+body.dark-theme .b-muttafaq {
+  background: rgba(0, 137, 123, 0.25) !important;
+  color: #80cbc4 !important;
+  border-color: rgba(128, 203, 196, 0.35) !important;
+}
+
+.b-mutabaah {
+  background: rgba(46, 125, 50, 0.12);
+  color: #2e7d32;
+  border: 1px solid rgba(46, 125, 50, 0.3);
+}
+body.dark-theme .b-mutabaah {
+  background: rgba(46, 125, 50, 0.25) !important;
+  color: #81c784 !important;
+  border-color: rgba(129, 199, 132, 0.35) !important;
+}
+
+.b-syahid {
+  background: rgba(25, 118, 210, 0.12);
+  color: #1976d2;
+  border: 1px solid rgba(25, 118, 210, 0.3);
+}
+body.dark-theme .b-syahid {
+  background: rgba(25, 118, 210, 0.25) !important;
+  color: #90caf9 !important;
+  border-color: rgba(144, 202, 249, 0.35) !important;
+}
+
+.hukum-auth-card {
+  border: 1px solid var(--apple-border);
+  border-radius: 12px;
+  padding: 16px 18px;
+  background: rgba(184, 134, 11, 0.04);
+  margin-bottom: 16px;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.02);
+}
+body.dark-theme .hukum-auth-card {
+  background: rgba(255, 255, 255, 0.03);
+  border-color: rgba(255, 255, 255, 0.1);
+}
+.hukum-auth-title {
+  font-size: 15px;
+  font-weight: 700;
+  color: var(--apple-dark);
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+.hukum-auth-rujukan {
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--accent-gold);
+  margin-top: 6px;
+  line-height: 1.5;
+}
+.hukum-auth-kaidah {
+  font-size: 12px;
+  line-height: 1.6;
+  color: var(--apple-grey);
+  margin-top: 10px;
+  padding-top: 10px;
+  border-top: 1px dashed var(--apple-border);
+}
+
