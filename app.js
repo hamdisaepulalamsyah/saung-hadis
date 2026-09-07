@@ -143,7 +143,7 @@ const TRANSLIT_REGISTRY = {
 };
 
 function formatAcademicScholarName(name) {
-  if (!name) return '—';
+  if (!name) return '-';
   const clean = String(name).toLowerCase().trim();
   for (const [k, v] of Object.entries(TRANSLIT_REGISTRY.scholars)) {
     if (clean.includes(k)) return `${v.translit} <span class="arabic" style="font-size:12px; opacity:0.8;">(${v.ar})</span>`;
@@ -972,7 +972,7 @@ function ensureFtsIndexLoaded() {
       resolve();
     };
     script.onerror = () => {
-      console.warn('Gagal memuat hadis_search_fts.js — pencarian memakai index ringkas saja');
+      console.warn('Gagal memuat hadis_search_fts.js · pencarian memakai index ringkas saja');
       resolve();
     };
     document.head.appendChild(script);
@@ -1198,8 +1198,8 @@ function openParallelCompare(idA, idB) {
     const bookB = (b.mukhrij && b.mukhrij[0]) ? `${getIndoBookName(b.mukhrij[0].n_translit, b.mukhrij[0].n_ar)}${b.mukhrij[0].no ? ' No. ' + b.mukhrij[0].no : ''}` : 'Riwayat B';
     const statusA = a.status ? `<span class="badge ${getBadgeClass(a.status)}" style="font-size:10px;">${escapeHtml(getBadgeTranslitLabel(a.status, true))}</span>` : '';
     const statusB = b.status ? `<span class="badge ${getBadgeClass(b.status)}" style="font-size:10px;">${escapeHtml(getBadgeTranslitLabel(b.status, true))}</span>` : '';
-    const rawiA = a.rawi_awal || (a.sanad && a.sanad[1] ? a.sanad[1].name_translit : '—');
-    const rawiB = b.rawi_awal || (b.sanad && b.sanad[1] ? b.sanad[1].name_translit : '—');
+    const rawiA = a.rawi_awal || (a.sanad && a.sanad[1] ? a.sanad[1].name_translit : '-');
+    const rawiB = b.rawi_awal || (b.sanad && b.sanad[1] ? b.sanad[1].name_translit : '-');
     const isSameRawi = rawiSamePerson(normalizeRawiAwal(rawiA), normalizeRawiAwal(rawiB));
     const relKey = isSameRawi ? 'mutabaah' : 'syahid';
     const rel = TRANSLIT_REGISTRY.relations[relKey] || TRANSLIT_REGISTRY.relations.syahid;
@@ -1414,7 +1414,6 @@ function showPage(id, keepState = false) {
     p.classList.remove('active');
     p.style.display = 'none';
     p.style.opacity = '0';
-    p.style.transform = 'translateY(12px)';
   });
   
   const targetPage = document.getElementById('pg-' + id);
@@ -1426,7 +1425,6 @@ function showPage(id, keepState = false) {
     
     targetPage.classList.add('active');
     targetPage.style.opacity = '1';
-    targetPage.style.transform = 'translateY(0)';
   }
   
   // Highlight Active Link in Navbar (Dynamic matching by data-page attribute)
@@ -1933,7 +1931,7 @@ function buildCardDetailContent(h, q = "") {
     const text = String(source || '').trim();
     const match = text.match(/^(.*?)\s+No\.?\s*(\d+)$/i);
     const name = (match ? match[1] : text).trim();
-    return { n_translit: name, n_ar: '', b_translit: '', b_ar: '', no: match ? match[2] : '—', url: 'https://dorar.net' };
+    return { n_translit: name, n_ar: '', b_translit: '', b_ar: '', no: match ? match[2] : '-', url: 'https://dorar.net' };
   });
   // Gabungkan katalog mukhrij lengkap dengan sumber ringkas, lalu buang duplikat
   // berdasarkan pasangan kitab+nomor (bukan JSON utuh) supaya sumber yang sama
@@ -2003,7 +2001,7 @@ function buildCardDetailContent(h, q = "") {
             <span style="font-weight:700; font-size:13px; color:var(--apple-dark);">${scholarNameFormatted}</span>
             ${gradeChip(e.grade)}
           </div>
-          ${e.grade_teks ? `<div style="font-size:12px; color:var(--text-muted); margin-top:4px; line-height:1.6; font-style:italic;">"${escapeHtml(e.grade_teks)}"</div>` : ''}
+          ${e.grade_teks ? `<div style="font-size:12px; color:var(--text-muted); margin-top:4px; line-height:1.6; ">"${escapeHtml(e.grade_teks)}"</div>` : ''}
           ${e.kutipan ? `<div style="font-size:12px; color:var(--text-muted); margin-top:4px; line-height:1.6;">${escapeHtml(e.kutipan)}</div>` : ''}
           <div style="font-size:11px; color:var(--apple-grey); margin-top:4px; line-height:1.5;">
             Sumber: ${escapeHtml((e.sumber && !e.sumber.includes('dataset lama')) ? String(e.sumber).replace(/—/g, '·') : 'Rujukan Turāts & Tahqīq Mu‘tamad')}${e.kitab ? ' · ' + escapeHtml(e.kitab) : ''}
@@ -2197,7 +2195,7 @@ function buildCardDetailContent(h, q = "") {
       </div>
       <div class="sanad-info-cell">
         <div class="sanad-info-label">Mushannif Akhir</div>
-        <div class="sanad-info-val">${h.sanad.length > 0 ? h.sanad[h.sanad.length - 1].name_translit : '—'}</div>
+        <div class="sanad-info-val">${h.sanad.length > 0 ? h.sanad[h.sanad.length - 1].name_translit : '-'}</div>
       </div>
     </div>
   </div>
@@ -2539,7 +2537,6 @@ function displayTrivia(index) {
   
   // Transition Fade-out
   wrap.style.opacity = '0';
-  wrap.style.transform = 'translateY(4px)';
   
   setTimeout(() => {
     document.getElementById('trivia-text').textContent = TRIVIA_DB[index].text;
@@ -2547,7 +2544,6 @@ function displayTrivia(index) {
     
     // Transition Fade-in
     wrap.style.opacity = '1';
-    wrap.style.transform = 'translateY(0)';
   }, 250);
 }
 
@@ -3319,7 +3315,7 @@ function renderRawiBio(nama) {
   ensureRawiBiosLoaded().then(() => {
     const b = findBio(nama);
     if (!b) {
-      sec.innerHTML = '<div style="font-size:11px; color:var(--apple-grey); font-style:italic;">(Belum ada biografi otomatis untuk perawi ini)</div>';
+      sec.innerHTML = '<div style="font-size:11px; color:var(--apple-grey); ">(Belum ada biografi otomatis untuk perawi ini)</div>';
       return;
     }
     if (b.raw) {
@@ -3327,7 +3323,7 @@ function renderRawiBio(nama) {
       return;
     }
     if (b.error) {
-      sec.innerHTML = '<div style="font-size:11px; color:var(--apple-grey); font-style:italic;">(Biografi gagal dimuat)</div>';
+      sec.innerHTML = '<div style="font-size:11px; color:var(--apple-grey); ">(Biografi gagal dimuat)</div>';
       return;
     }
     let bioHtml = `<div style="background:rgba(184,134,11,.05); border:1px solid rgba(184,134,11,.15); border-radius:10px; padding:12px 14px;">
@@ -3856,7 +3852,6 @@ function showToast(message) {
   // Auto remove after 3.5 seconds
   setTimeout(() => {
     toast.classList.remove('show');
-    toast.style.transform = 'translateY(10px)';
     toast.style.opacity = '0';
     setTimeout(() => {
       toast.remove();
@@ -4667,7 +4662,6 @@ function setLoadProgress(percent, statusText) {
 function hideLoadingOverlay(overlay) {
   if (overlay) {
     overlay.style.opacity = '0';
-    overlay.style.transform = 'translateY(20px)';
     setTimeout(() => {
       overlay.remove();
     }, 500);

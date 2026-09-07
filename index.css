@@ -1,5 +1,5 @@
 /* ==========================================================================
-   SAUNG HADIS — EDITORIAL TURĀTS DESIGN SYSTEM (v60)
+   SAUNG HADIS · EDITORIAL TURĀTS DESIGN SYSTEM (v60)
    Naskhah & Makhṭūṭāt Classical Islamic Heritage Typography
    Eliminating AI-Clichés: Genuine Editorial Manuscripts, Real Contrast,
    Restrained Motion, Dignified Hierarchy, Authentic Scholarly Palette
@@ -105,8 +105,8 @@
 }
 
 /* --------------------------------------------------------------------------
-   DARK MODE — KHITĀNA (NIGHT MANUSCRIPT READING ROOM)
-   Warm soot-charcoal & parchment chalk — NOT neon, NOT pitch black
+   DARK MODE · KHITĀNA (NIGHT MANUSCRIPT READING ROOM)
+   Warm soot-charcoal & parchment chalk · NOT neon, NOT pitch black
    -------------------------------------------------------------------------- */
 body.dark-theme, .dark {
   --ink-primary: #f5f2eb;
@@ -703,7 +703,6 @@ body.dark-theme .search-btn:hover {
 .quick-card:hover {
   border-color: var(--tadhhib-gold);
   box-shadow: var(--shadow-sm);
-  transform: translateY(-2px);
 }
 .qc-icon {
   width: 28px;
@@ -797,17 +796,18 @@ body.dark-theme .search-btn:hover {
 .quick-takhrij-btn {
   background: var(--ink-primary);
   color: var(--paper-bg);
-  border: none;
+  border: 1px solid var(--ink-primary);
   border-radius: 8px;
   padding: 12px 20px;
   font-size: 13px;
   font-weight: 600;
   cursor: pointer;
   white-space: nowrap;
-  transition: opacity 0.15s ease;
+  transition: background 0.15s ease, border-color 0.15s ease;
 }
 .quick-takhrij-btn:hover {
-  opacity: 0.9;
+  background: var(--ink-secondary);
+  border-color: var(--ink-secondary);
 }
 .quick-takhrij-result {
   margin-top: 12px;
@@ -815,68 +815,67 @@ body.dark-theme .search-btn:hover {
 
 /* --------------------------------------------------------------------------
    CANONICAL HADITH LIBRARIES (KUTUBUT TIS'AH FOLIO SHELVES)
-   Replacing messy bento boxes with a structured, dignified catalog ledger
+   Structured classical manuscript ledger catalog (Kutubut Tis‘ah)
    -------------------------------------------------------------------------- */
-.bento-grid {
+.kutub-grid {
   display: grid;
   grid-template-columns: repeat(3, 1fr);
   gap: 14px;
   margin-bottom: 2.5rem;
 }
 
-.bento-card {
+.kutub-card {
   background: var(--paper-surface);
   border: 1px solid var(--line-ruling);
   border-radius: 8px;
   padding: 1.25rem;
   cursor: pointer;
-  transition: all 0.2s ease;
+  transition: border-color 0.2s ease, box-shadow 0.2s ease;
   display: flex;
   flex-direction: column;
   justify-content: space-between;
   min-height: 160px;
   position: relative;
 }
-.bento-card:hover {
+.kutub-card:hover {
   border-color: var(--tadhhib-gold);
   box-shadow: var(--shadow-sm);
-  transform: translateY(-2px);
 }
-.bento-card-content {
+.kutub-card-content {
   display: flex;
   flex-direction: column;
   height: 100%;
 }
-.bento-featured {
+.kutub-featured {
   grid-column: span 2;
   border-left: 3px solid var(--tadhhib-gold);
-  background: linear-gradient(135deg, var(--paper-surface) 0%, var(--paper-subtle) 100%);
+  background: var(--paper-surface);
 }
-.bento-secondary {
+.kutub-secondary {
   grid-column: span 1;
 }
-.bento-small {
+.kutub-small {
   grid-column: span 1;
 }
-.bento-badge {
+.kutub-badge {
   font-size: 11px;
   font-weight: 700;
   color: var(--tadhhib-gold);
   margin-bottom: 8px;
   display: inline-block;
 }
-.bento-title {
+.kutub-title {
   font-size: 15px;
   font-weight: 700;
   color: var(--ink-primary);
   margin-bottom: 6px;
 }
-.bento-desc {
+.kutub-desc {
   font-size: 12.5px;
   color: var(--ink-secondary);
   line-height: 1.5;
 }
-.bento-btn {
+.kutub-btn {
   margin-top: auto;
   padding: 6px 14px;
   background: var(--paper-surface);
@@ -886,33 +885,35 @@ body.dark-theme .search-btn:hover {
   font-weight: 600;
   color: var(--ink-primary);
   cursor: pointer;
+  transition: background 0.15s ease, border-color 0.15s ease, color 0.15s ease;
 }
-.bento-btn:hover {
+.kutub-btn:hover {
   border-color: var(--tadhhib-gold);
   color: var(--tadhhib-gold);
+  background: var(--paper-subtle);
 }
-.bento-header-row {
+.kutub-header-row {
   display: flex;
   justify-content: space-between;
   align-items: center;
   margin-bottom: 8px;
 }
-.bento-icon-wrapper {
+.kutub-icon-wrapper {
   color: var(--tadhhib-gold);
   width: 28px;
   height: 28px;
 }
-.bento-icon-wrapper svg {
+.kutub-icon-wrapper svg {
   width: 22px;
   height: 22px;
   stroke: currentColor;
 }
-.bento-meta {
+.kutub-meta {
   font-size: 11px;
   font-weight: 600;
   color: var(--ink-muted);
 }
-.bento-watermark { display: none; }
+.kutub-watermark { display: none; }
 
 /* --------------------------------------------------------------------------
    DAILY HADITH & TRIVIA PANELS (ḤĀSYIYAH / MARGINALIA)
@@ -1091,7 +1092,7 @@ body.dark-theme .card-header:hover {
   font-size: 15px;
   color: var(--ink-secondary);
   line-height: 1.65;
-  font-style: italic;
+  font-style: normal;
 }
 
 .card-actions {
@@ -1211,8 +1212,8 @@ body.dark-theme .card-header:hover {
   display: block;
 }
 @keyframes tabFade {
-  from { opacity: 0; transform: translateY(3px); }
-  to { opacity: 1; transform: translateY(0); }
+  from { opacity: 0; }
+  to { opacity: 1; }
 }
 
 /* Matan & Translation in Tab View */
@@ -1295,7 +1296,6 @@ body.dark-theme .card-header:hover {
 .rawi-node:hover {
   border-color: var(--tadhhib-gold);
   box-shadow: 0 4px 12px rgba(146, 101, 20, 0.08);
-  transform: translateY(-2px);
 }
 .rawi-details {
   display: flex;
@@ -1482,7 +1482,6 @@ body.dark-theme .card-header:hover {
 .book-card:hover {
   border-color: var(--tadhhib-gold);
   box-shadow: var(--shadow-sm);
-  transform: translateY(-2px);
 }
 .book-header-row {
   display: flex;
@@ -1655,7 +1654,7 @@ body.dark-theme .card-header:hover {
 }
 
 /* --------------------------------------------------------------------------
-   ABOUT PAGE (TENTANG KAMI) — RESTRUCTURED WITHOUT 01/02/03 BADGES
+   ABOUT PAGE (TENTANG KAMI) · RESTRUCTURED WITHOUT 01/02/03 BADGES
    -------------------------------------------------------------------------- */
 .about-wrap {
   max-width: 800px;
@@ -1933,10 +1932,10 @@ body.dark-theme .card-header:hover {
   .nav {
     display: none;
   }
-  .bento-grid {
+  .kutub-grid {
     grid-template-columns: 1fr;
   }
-  .bento-featured, .bento-secondary, .bento-small {
+  .kutub-featured, .kutub-secondary, .kutub-small {
     grid-column: span 1;
   }
   .stats-row {
