@@ -2,6 +2,22 @@
 <html lang="id" dir="ltr">
 <head>
   <meta charset="UTF-8">
+  <script>
+    (function() {
+      try {
+        var saved = localStorage.getItem('saung_hadis_theme');
+        var prefersLight = window.matchMedia && window.matchMedia('(prefers-color-scheme: light)').matches;
+        var theme = saved || (prefersLight ? 'light' : 'dark');
+        if (theme === 'light') {
+          document.documentElement.classList.add('light-theme');
+          document.documentElement.setAttribute('data-theme', 'light');
+        } else {
+          document.documentElement.classList.remove('light-theme');
+          document.documentElement.setAttribute('data-theme', 'dark');
+        }
+      } catch(e) {}
+    })();
+  </script>
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Saung Hadis · Ensiklopedia & Verifikasi Hadis</title>
   <meta name="description" content="Pencarian, verifikasi, dan visualisasi silsilah sanad hadis dari sumber terpercaya.">
@@ -39,7 +55,7 @@
   
   <link rel="icon" type="image/png" href="icon_512.png">
   <link rel="shortcut icon" href="icon_512.png">
-  <link rel="stylesheet" href="index.css?v=70">
+  <link rel="stylesheet" href="index.css?v=71">
   
   <!-- PWA & Apple Web App support -->
   <link rel="manifest" href="manifest.json">
@@ -148,7 +164,7 @@
     <div class="hero-bismillah">بِسْمِ ٱللَّٰهِ ٱلرَّحْمَٰنِ ٱلرَّحِيمِ</div>
     <h1>Saung Hadis</h1>
     <div class="hero-arabic">البحث والتحقق في الحديث النبوي الشريف</div>
-    <p>Telusuri keaslian sabda Rasulullah ﷺ, periksa silsilah perawi secara visual, dan peroleh ketetapan hukum dari rujukan ulama kredibel.</p>
+    <p>Telusuri keaslian sabda Rasulullah <span class="sallallahu" lang="ar" dir="rtl">ﷺ</span>, periksa silsilah perawi secara visual, dan peroleh ketetapan hukum dari rujukan ulama kredibel.</p>
 
     <div class="search-wrap">
       <div class="search-box">
@@ -434,9 +450,9 @@
         <div class="sim-flow-chain">
           <!-- Node 1: Rasulullah -->
           <div id="sim-node-rasul" class="sim-node sim-node-connected">
-            <div class="sim-node-icon">ﷺ</div>
+            <div class="sim-node-icon"><span class="sallallahu" lang="ar">ﷺ</span></div>
             <div class="sim-node-meta">
-              <div class="sim-node-title" id="sim-lbl-rasul">Rasulullah ﷺ</div>
+              <div class="sim-node-title" id="sim-lbl-rasul">Rasulullah <span class="sallallahu" lang="ar">ﷺ</span></div>
               <div class="sim-node-sub" id="sim-sub-rasul">Sumber Sabda Pertama</div>
             </div>
           </div>
@@ -644,8 +660,8 @@
     <div class="about-section">
       <h2>Filosofi Nama Saung Hadis</h2>
       <p>Kata <strong>Saung</strong> diambil dari bahasa Sunda yang merujuk pada gubuk atau paviliun tradisional sederhana di area persawahan, melambangkan tempat bernaung, beristirahat, dan bertukar ilmu dengan suasana sejuk dan ramah untuk siapa saja.</p>
-      <p>Sementara <strong>Hadis</strong> (حديث) merujuk pada segala sabda, perbuatan, ketetapan, maupun persetujuan dari Nabi Muhammad ﷺ yang menjadi pedoman utama umat Islam setelah Al-Qur'an.</p>
-      <p>Dengan demikian, <strong>Saung Hadis</strong> didirikan sebagai "tempat bernaung digital" yang nyaman, elegan, dan presisi bagi umat Islam untuk memperdalam keilmuan hadis, memilah ucapan yang orisinal dari Rasulullah ﷺ dengan antarmuka yang bersih layaknya filosofi desain modern.</p>
+      <p>Sementara <strong>Hadis</strong> (حديث) merujuk pada segala sabda, perbuatan, ketetapan, maupun persetujuan dari Nabi Muhammad <span class="sallallahu" lang="ar">ﷺ</span> yang menjadi pedoman utama umat Islam setelah Al-Qur'an.</p>
+      <p>Dengan demikian, <strong>Saung Hadis</strong> didirikan sebagai "tempat bernaung digital" yang nyaman, elegan, dan presisi bagi umat Islam untuk memperdalam keilmuan hadis, memilah ucapan yang orisinal dari Rasulullah <span class="sallallahu" lang="ar">ﷺ</span> dengan antarmuka yang bersih layaknya filosofi desain modern.</p>
     </div>
 
     <div class="about-section">
@@ -715,7 +731,7 @@
   </div>
 </footer>
 
-<script src="app.js?v=70" defer></script>
+<script src="app.js?v=71" defer></script>
 
 <!-- Mobile Bottom Navigation (Streamlined 5 Core Tabs) -->
 <nav class="mobile-bottom-nav">
@@ -777,7 +793,7 @@
 <!-- Force reload if SW version mismatch -->
 <script>
 (function() {
-  var EXPECTED_SW = "saung-hadis-cache-v70";
+  var EXPECTED_SW = "saung-hadis-cache-v71";
   var saved = localStorage.getItem("sw_version");
   if (saved && saved !== EXPECTED_SW) {
     localStorage.setItem("sw_version", EXPECTED_SW);

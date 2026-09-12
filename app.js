@@ -4506,16 +4506,47 @@ function openHadithDynamic(bookKey, number, bookName, skipPush = false) {
 // ==========================================================================
 // THEME SWITCHER (Dark Mode Toggle & System Preference Sync)
 // ==========================================================================
+function setTheme(theme) {
+  const isLight = theme === 'light';
+  if (isLight) {
+    document.documentElement.classList.add('light-theme');
+    document.documentElement.setAttribute('data-theme', 'light');
+    if (document.body) document.body.classList.add('light-theme');
+  } else {
+    document.documentElement.classList.remove('light-theme');
+    document.documentElement.setAttribute('data-theme', 'dark');
+    if (document.body) document.body.classList.remove('light-theme');
+  }
+  safeSetLocalStorage('saung_hadis_theme', theme);
+  updateThemeIcon(theme);
+}
+
 function toggleTheme() {
-  const isLight = document.body.classList.toggle('light-theme');
-  safeSetLocalStorage('saung_hadis_theme', isLight ? 'light' : 'dark');
+  const current = document.documentElement.getAttribute('data-theme') === 'light' ? 'light' : 'dark';
+  const next = current === 'light' ? 'dark' : 'light';
+  setTheme(next);
+  showToast(next === 'light' ? 'Beralih ke Mode Terang (Siang)' : 'Beralih ke Mode Gelap (Malam)');
+}
+
+function updateThemeIcon(theme) {
+  const btns = document.querySelectorAll('.theme-toggle-btn');
+  btns.forEach(btn => {
+    if (theme === 'light') {
+      btn.setAttribute('title', 'Ganti ke Mode Gelap');
+      btn.setAttribute('aria-label', 'Ganti ke Mode Gelap');
+    } else {
+      btn.setAttribute('title', 'Ganti ke Mode Terang');
+      btn.setAttribute('aria-label', 'Ganti ke Mode Terang');
+    }
+  });
 }
 
 function initTheme() {
-  const savedTheme = safeGetLocalStorage('saung_hadis_theme');
-  if (savedTheme === 'light') {
-    document.body.classList.add('light-theme');
+  let theme = safeGetLocalStorage('saung_hadis_theme');
+  if (!theme) {
+    theme = (window.matchMedia && window.matchMedia('(prefers-color-scheme: light)').matches) ? 'light' : 'dark';
   }
+  setTheme(theme);
 }
 
 // ==========================================================================
