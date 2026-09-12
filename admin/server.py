@@ -110,7 +110,7 @@ def get_batch_status_data():
         'recent': recent
     }
 
-PAGE = '''<!DOCTYPE html>
+PAGE = r'''<!DOCTYPE html>
 <html lang="id">
 <head>
 <meta charset="UTF-8">
