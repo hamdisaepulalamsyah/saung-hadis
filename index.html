@@ -55,7 +55,7 @@
   
   <link rel="icon" type="image/png" href="icon_512.png">
   <link rel="shortcut icon" href="icon_512.png">
-  <link rel="stylesheet" href="index.css?v=71">
+  <link rel="stylesheet" href="index.css?v=72">
   
   <!-- PWA & Apple Web App support -->
   <link rel="manifest" href="manifest.json">
@@ -70,6 +70,37 @@
   <meta http-equiv="Pragma" content="no-cache">
   <meta http-equiv="Expires" content="0">
   <meta name="version" content="v38">
+  <!-- Tailwind CSS & Lucide Icons -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      darkMode: ['class', '[data-theme="dark"]'],
+      theme: {
+        extend: {
+          colors: {
+            brand: {
+              50: '#fffbeb',
+              100: '#fef3c7',
+              200: '#fde68a',
+              300: '#fcd34d',
+              400: '#fbbf24',
+              500: '#f59e0b',
+              600: '#d97706',
+              700: '#b45309',
+              800: '#92400e',
+              900: '#78350f',
+            }
+          },
+          fontFamily: {
+            sans: ['Plus Jakarta Sans', 'Inter', 'sans-serif'],
+            arabic: ['Amiri', 'Scheherazade New', 'serif'],
+            mono: ['JetBrains Mono', 'monospace'],
+          }
+        }
+      }
+    };
+  </script>
+  <script src="https://unpkg.com/lucide@latest"></script>
 </head>
 <body>
 
@@ -731,7 +762,7 @@
   </div>
 </footer>
 
-<script src="app.js?v=71" defer></script>
+<script src="app.js?v=72" defer></script>
 
 <!-- Mobile Bottom Navigation (Streamlined 5 Core Tabs) -->
 <nav class="mobile-bottom-nav">
@@ -793,7 +824,7 @@
 <!-- Force reload if SW version mismatch -->
 <script>
 (function() {
-  var EXPECTED_SW = "saung-hadis-cache-v71";
+  var EXPECTED_SW = "saung-hadis-cache-v72";
   var saved = localStorage.getItem("sw_version");
   if (saved && saved !== EXPECTED_SW) {
     localStorage.setItem("sw_version", EXPECTED_SW);
@@ -810,5 +841,12 @@
   }
 })();
 </script>
+  <script>
+    document.addEventListener('DOMContentLoaded', () => {
+      if (window.lucide) {
+        window.lucide.createIcons();
+      }
+    });
+  </script>
 </body>
 </html>

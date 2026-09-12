@@ -1,6 +1,7 @@
 /* ==========================================================================
-   SAUNG HADIS · DUAL-THEME CRAFT UI DESIGN SYSTEM (v71)
-   High-Precision Studio Dark & Refined Scholarly Ivory Parchment Light
+   SAUNG HADIS · HIGH-PRECISION MODERN CRAFT UI (v72)
+   Linear / Raycast / shadcn/ui Inspired Design System
+   Zinc 950 Dark & Crisp Slate 50 / Pure White Light
    ========================================================================== */
 
 *, *::before, *::after {
@@ -12,53 +13,53 @@
 :root,
 [data-theme="dark"] {
   /* --------------------------------------------------------------------------
-     STUDIO DARK PALETTE (Linear / Raycast / Cron Craft Standard)
+     STUDIO DARK PALETTE (Zinc 950 / Obsidian Standard)
      -------------------------------------------------------------------------- */
-  --studio-bg: #14120E;               /* Canvas / Background */
-  --studio-surface: #1E1B15;          /* Cards / Surfaces / Panels */
-  --studio-hover: #26221A;            /* Hover / Secondary Surface */
-  --studio-deck: #0E0C09;             /* Terminal Deck / Inset Wells */
+  --studio-bg: #09090b;               /* Deep Zinc 950 Canvas */
+  --studio-surface: #121215;          /* Card / Modal Surface */
+  --studio-hover: #18181b;            /* Secondary Surface / Hover */
+  --studio-deck: #050507;             /* Inset Terminal / Matan Well */
   
-  --studio-border: #353027;           /* 1px Precision Border */
-  --studio-border-hover: #4E473A;     /* Border Hover Active */
+  --studio-border: #27272a;           /* 1px Precision Border (Zinc 800) */
+  --studio-border-hover: #3f3f46;     /* Border Hover (Zinc 700) */
   
-  --studio-accent: #E5A910;           /* Warm Amber Gold Accent */
-  --studio-accent-hover: #F2B807;     /* Accent Hover */
-  --studio-accent-subtle: rgba(229, 169, 16, 0.12); /* Subtle Pill/Badge */
-  --studio-accent-border: rgba(229, 169, 16, 0.28);
+  --studio-accent: #f59e0b;           /* Amber 500 Warm Gold Accent */
+  --studio-accent-hover: #fbbf24;     /* Amber 400 */
+  --studio-accent-subtle: rgba(245, 158, 11, 0.12);
+  --studio-accent-border: rgba(245, 158, 11, 0.28);
   
-  --studio-primary: #F3EFE9;          /* High-contrast Primary Text */
-  --studio-secondary: #A49E93;        /* Secondary Text (Labels, Subs) */
-  --studio-muted: #6F695E;            /* Muted Text / Placeholders */
+  --studio-primary: #f4f4f5;          /* High-Contrast Zinc 100 */
+  --studio-secondary: #a1a1aa;        /* Secondary Zinc 400 */
+  --studio-muted: #71717a;            /* Muted Zinc 500 */
 
   /* Semantic Alerts & Grade Seals */
-  --zanjar-green: #10B981;
+  --zanjar-green: #10b981;
   --zanjar-green-bg: rgba(16, 185, 129, 0.12);
   --zanjar-green-border: rgba(16, 185, 129, 0.28);
 
-  --hasan-amber: #F59E0B;
+  --hasan-amber: #f59e0b;
   --hasan-amber-bg: rgba(245, 158, 11, 0.12);
   --hasan-amber-border: rgba(245, 158, 11, 0.28);
 
-  --shinjraf-red: #EF4444;
-  --shinjraf-red-bg: rgba(239, 68, 68, 0.12);
-  --shinjraf-red-border: rgba(239, 68, 68, 0.28);
+  --shinjraf-red: #f43f5e;
+  --shinjraf-red-bg: rgba(244, 63, 94, 0.12);
+  --shinjraf-red-border: rgba(244, 63, 94, 0.28);
 
-  --lazward-blue: #3B82F6;
-  --lazward-blue-bg: rgba(59, 130, 246, 0.12);
-  --lazward-blue-border: rgba(59, 130, 246, 0.28);
+  --lazward-blue: #38bdf8;
+  --lazward-blue-bg: rgba(56, 189, 248, 0.12);
+  --lazward-blue-border: rgba(56, 189, 248, 0.28);
 
-  --mawdu-purple: #A855F7;
-  --mawdu-purple-bg: rgba(168, 85, 247, 0.12);
-  --mawdu-purple-border: rgba(168, 85, 247, 0.28);
+  --mawdu-purple: #c084fc;
+  --mawdu-purple-bg: rgba(192, 132, 252, 0.12);
+  --mawdu-purple-border: rgba(192, 132, 252, 0.28);
 
-  --shadow-xs: 0 1px 2px rgba(0, 0, 0, 0.35);
-  --shadow-sm: 0 2px 6px rgba(0, 0, 0, 0.45);
-  --shadow-md: 0 6px 18px rgba(0, 0, 0, 0.55);
-  --shadow-lg: 0 16px 36px rgba(0, 0, 0, 0.7);
+  --shadow-xs: 0 1px 2px rgba(0, 0, 0, 0.4);
+  --shadow-sm: 0 2px 8px rgba(0, 0, 0, 0.45);
+  --shadow-md: 0 8px 24px -4px rgba(0, 0, 0, 0.6);
+  --shadow-lg: 0 20px 40px -8px rgba(0, 0, 0, 0.8);
 
-  --header-bg: rgba(20, 18, 14, 0.88);
-  --nav-active-bg: rgba(229, 169, 16, 0.14);
+  --header-bg: rgba(9, 9, 11, 0.85);
+  --nav-active-bg: rgba(245, 158, 11, 0.12);
 
   /* Shared Semantic Aliases */
   --ink-primary: var(--studio-primary);
@@ -101,7 +102,7 @@
   --accent-blue-light: var(--lazward-blue-bg);
   --accent-red: var(--shinjraf-red);
   --accent-red-light: var(--shinjraf-red-bg);
-  --accent-teal: #10B981;
+  --accent-teal: #10b981;
   --gold: var(--studio-accent);
   --gold-light: var(--studio-accent-subtle);
   --green: var(--zanjar-green);
@@ -112,13 +113,13 @@
   --red-light: var(--shinjraf-red-bg);
 
   --radius-sm: 6px;
-  --radius-md: 8px;
-  --radius-lg: 12px;
-  --radius-xl: 16px;
+  --radius-md: 10px;
+  --radius-lg: 14px;
+  --radius-xl: 18px;
   --radius-pill: 9999px;
 
   --font-latin: 'Plus Jakarta Sans', 'Inter', system-ui, -apple-system, sans-serif;
-  --font-mono: 'JetBrains Mono', 'Geist Mono', monospace;
+  --font-mono: 'JetBrains Mono', monospace;
   --font-editorial: 'Newsreader', Georgia, serif;
   --font-arabic: 'Amiri', 'Scheherazade New', serif;
   --font-calligraphy: 'Amiri', serif;
@@ -128,52 +129,52 @@
 html.light-theme,
 body.light-theme {
   /* --------------------------------------------------------------------------
-     REFINED SCHOLARLY IVORY LIGHT PALETTE (Manuscript Editorial Standard)
+     CLEAN SLATE & PURE WHITE LIGHT PALETTE (Modern Clean Standard)
      -------------------------------------------------------------------------- */
-  --studio-bg: #F8F6F0;               /* Warm Ivory Parchment Canvas */
-  --studio-surface: #FFFFFF;          /* Pure White Cards / Panels */
-  --studio-hover: #F2EEE5;            /* Warm Linen Hover Surface */
-  --studio-deck: #EBE5D6;             /* Inset Terminal / Subtle Wells */
+  --studio-bg: #f8fafc;               /* Slate 50 Crisp Background */
+  --studio-surface: #ffffff;          /* Pure White Cards & Panels */
+  --studio-hover: #f1f5f9;            /* Slate 100 Hover */
+  --studio-deck: #f8fafc;             /* Subtle Inset Well */
   
-  --studio-border: #DFD8C8;           /* Crisp 1px Parchment Border */
-  --studio-border-hover: #C5BCA8;     /* Border Hover Active */
+  --studio-border: #e2e8f0;           /* Slate 200 1px Border */
+  --studio-border-hover: #cbd5e1;     /* Slate 300 Active Border */
   
-  --studio-accent: #B45309;           /* Rich Amber Ochre Gold */
-  --studio-accent-hover: #92400E;
-  --studio-accent-subtle: rgba(180, 83, 9, 0.08);
-  --studio-accent-border: rgba(180, 83, 9, 0.22);
+  --studio-accent: #d97706;           /* Amber 600 Gold Accent */
+  --studio-accent-hover: #b45309;     /* Amber 700 */
+  --studio-accent-subtle: rgba(217, 119, 6, 0.08);
+  --studio-accent-border: rgba(217, 119, 6, 0.22);
   
-  --studio-primary: #1A1815;          /* Deep Obsidian Ink */
-  --studio-secondary: #58534A;        /* Warm Scholarly Slate */
-  --studio-muted: #888274;            /* Soft Muted Editorial */
+  --studio-primary: #0f172a;          /* Slate 900 High Contrast Text */
+  --studio-secondary: #475569;        /* Slate 600 Secondary Text */
+  --studio-muted: #94a3b8;            /* Slate 400 Muted Text */
 
-  --zanjar-green: #0D7A4D;
-  --zanjar-green-bg: rgba(13, 122, 77, 0.09);
-  --zanjar-green-border: rgba(13, 122, 77, 0.22);
+  --zanjar-green: #059669;
+  --zanjar-green-bg: rgba(5, 150, 105, 0.09);
+  --zanjar-green-border: rgba(5, 150, 105, 0.22);
 
-  --hasan-amber: #B45309;
-  --hasan-amber-bg: rgba(180, 83, 9, 0.08);
-  --hasan-amber-border: rgba(180, 83, 9, 0.22);
+  --hasan-amber: #d97706;
+  --hasan-amber-bg: rgba(217, 119, 6, 0.08);
+  --hasan-amber-border: rgba(217, 119, 6, 0.22);
 
-  --shinjraf-red: #C5221F;
-  --shinjraf-red-bg: rgba(197, 34, 31, 0.09);
-  --shinjraf-red-border: rgba(197, 34, 31, 0.22);
+  --shinjraf-red: #e11d48;
+  --shinjraf-red-bg: rgba(225, 29, 72, 0.09);
+  --shinjraf-red-border: rgba(225, 29, 72, 0.22);
 
-  --lazward-blue: #1D63D8;
-  --lazward-blue-bg: rgba(29, 99, 216, 0.09);
-  --lazward-blue-border: rgba(29, 99, 216, 0.22);
+  --lazward-blue: #0284c7;
+  --lazward-blue-bg: rgba(2, 132, 199, 0.09);
+  --lazward-blue-border: rgba(2, 132, 199, 0.22);
 
-  --mawdu-purple: #7E22CE;
-  --mawdu-purple-bg: rgba(126, 34, 206, 0.09);
-  --mawdu-purple-border: rgba(126, 34, 206, 0.22);
+  --mawdu-purple: #9333ea;
+  --mawdu-purple-bg: rgba(147, 51, 234, 0.09);
+  --mawdu-purple-border: rgba(147, 51, 234, 0.22);
 
-  --shadow-xs: 0 1px 2px rgba(28, 25, 23, 0.05);
-  --shadow-sm: 0 2px 6px rgba(28, 25, 23, 0.07);
-  --shadow-md: 0 6px 18px rgba(28, 25, 23, 0.09);
-  --shadow-lg: 0 16px 36px rgba(28, 25, 23, 0.12);
+  --shadow-xs: 0 1px 2px rgba(15, 23, 42, 0.05);
+  --shadow-sm: 0 2px 8px rgba(15, 23, 42, 0.06);
+  --shadow-md: 0 8px 24px -4px rgba(15, 23, 42, 0.08);
+  --shadow-lg: 0 20px 40px -8px rgba(15, 23, 42, 0.12);
 
-  --header-bg: rgba(248, 246, 240, 0.9);
-  --nav-active-bg: rgba(180, 83, 9, 0.1);
+  --header-bg: rgba(255, 255, 255, 0.88);
+  --nav-active-bg: rgba(217, 119, 6, 0.1);
 }
 
 /* --------------------------------------------------------------------------
@@ -404,163 +405,178 @@ body.light-theme .moon-icon {
 /* --------------------------------------------------------------------------
    HERO / FOLIO FRONTISPIECE (‘UNWĀN AL-KITĀB)
    -------------------------------------------------------------------------- */
+/* --------------------------------------------------------------------------
+   HERO WORKSTATION & COMMAND SEARCH
+   -------------------------------------------------------------------------- */
 .hero {
-  max-width: 1140px;
-  margin: 1rem auto 1.5rem;
-  padding: 2.5rem 2rem 2.25rem;
-  text-align: center;
   position: relative;
-  border-bottom: 1px solid var(--line-ruling);
+  text-align: center;
+  padding: 4.5rem 1.5rem 2.75rem;
+  overflow: hidden;
 }
-
-.hero-bg-container {
-  display: none; /* Strip out noisy AI image background */
-}
-
-/* Subtle Illuminated Border Guide */
 .hero::before {
   content: '';
   position: absolute;
-  top: 10px;
-  bottom: 10px;
-  left: 10px;
-  right: 10px;
-  border: 1px solid var(--line-ruling);
-  border-radius: 12px;
+  top: 0;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 760px;
+  height: 360px;
+  background: radial-gradient(circle at 50% 30%, rgba(245, 158, 11, 0.08) 0%, transparent 70%);
   pointer-events: none;
-  opacity: 0.7;
+  z-index: 0;
 }
-
+.hero-bg-container {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+  opacity: 0.06;
+  z-index: 0;
+}
+:root[data-theme="light"] .hero-bg-container,
+body.light-theme .hero-bg-container {
+  opacity: 0.02;
+}
+.hero-bg-image {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+.hero-bismillah {
+  font-family: 'Amiri', serif;
+  font-size: 22px;
+  color: var(--studio-accent);
+  margin-bottom: 0.75rem;
+  letter-spacing: 0.04em;
+  opacity: 0.95;
+  position: relative;
+  z-index: 1;
+}
 .hero h1 {
-  font-size: 36px;
+  font-family: var(--font-latin);
+  font-size: 44px;
   font-weight: 800;
   letter-spacing: -0.03em;
-  color: var(--ink-primary);
-  margin-bottom: 0.35rem;
-  font-family: var(--font-latin);
+  color: var(--studio-primary);
+  margin-bottom: 0.5rem;
+  position: relative;
+  z-index: 1;
 }
-
 .hero-arabic {
   font-family: 'Amiri', serif;
   font-size: 22px;
   font-weight: 600;
   color: var(--studio-secondary);
-  margin-bottom: 0.75rem;
+  margin-bottom: 0.85rem;
   direction: rtl;
   line-height: 1.6;
+  position: relative;
+  z-index: 1;
 }
-
 .hero p {
+  font-family: var(--font-latin);
   font-size: 15px;
-  color: var(--ink-secondary);
-  max-width: 580px;
+  color: var(--studio-secondary);
+  max-width: 620px;
   margin: 0 auto 2.25rem;
-  line-height: 1.6;
+  line-height: 1.65;
+  position: relative;
+  z-index: 1;
 }
 
 /* --------------------------------------------------------------------------
-   COMMAND DECK (HIGH-PRECISION WORKSTATION SEARCH & SHORTCUTS)
+   SPOTLIGHT COMMAND DECK SEARCH BOX
    -------------------------------------------------------------------------- */
 .search-wrap {
-  max-width: 720px;
+  max-width: 740px;
   margin: 0 auto 1.5rem;
   position: relative;
+  z-index: 10;
 }
-
 .search-box {
   display: flex;
   align-items: center;
   background: var(--studio-surface);
   border: 1px solid var(--studio-border);
-  border-radius: 12px;
-  padding: 6px 8px 6px 16px;
-  box-shadow: 0 4px 20px rgba(0, 0, 0, 0.4);
-  transition: border-color 0.15s ease, box-shadow 0.15s ease, background-color 0.15s ease;
+  border-radius: 16px;
+  padding: 7px 8px 7px 18px;
+  box-shadow: var(--shadow-sm);
+  transition: all 0.2s cubic-bezier(0.16, 1, 0.3, 1);
 }
 .search-box:focus-within {
   border-color: var(--studio-accent);
-  box-shadow: 0 0 0 1px var(--studio-accent), 0 8px 28px rgba(0, 0, 0, 0.55);
+  box-shadow: 0 0 0 3px var(--studio-accent-subtle), var(--shadow-md);
   background: var(--studio-surface);
 }
-
 .search-icon {
-  color: var(--ink-muted);
+  color: var(--studio-muted);
   flex-shrink: 0;
-  margin-right: 8px;
+  margin-right: 10px;
+  transition: color 0.15s ease;
 }
 .search-box:focus-within .search-icon {
-  color: var(--tadhhib-gold);
+  color: var(--studio-accent);
 }
-
 .search-input {
   font-family: var(--font-latin);
   background: transparent;
   border: none;
-  font-size: 14.5px;
-  color: var(--ink-primary);
+  font-size: 15px;
+  color: var(--studio-primary);
   width: 100%;
   padding: 8px 4px;
+  unicode-bidi: plaintext;
 }
 .search-input:focus {
   outline: none;
 }
 .search-input::placeholder {
-  color: var(--ink-muted);
-  font-size: 14px;
+  color: var(--studio-muted);
+  font-size: 14.5px;
 }
-.search-input:focus:not(:placeholder-shown),
-.search-input:not(:placeholder-shown) {
-  /* Dynamic natural alignment based on language typed */
-  unicode-bidi: plaintext;
-}
-
-.clear-btn {
-  background: none;
-  border: none;
-  font-size: 15px;
-  color: var(--ink-muted);
-  cursor: pointer;
-  padding: 0 8px;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-}
-.clear-btn:hover {
-  color: var(--ink-primary);
-}
-
-.kb-trigger-btn {
-  background: transparent;
-  border: none;
-  color: var(--ink-muted);
-  cursor: pointer;
-  padding: 6px;
+.kbd-shortcut {
+  background: var(--studio-hover);
+  border: 1px solid var(--studio-border);
   border-radius: 6px;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  transition: all 0.15s ease;
-  margin-right: 4px;
+  color: var(--studio-muted);
+  font-family: var(--font-mono);
+  font-size: 11px;
+  font-weight: 600;
+  padding: 3px 6px;
+  margin-right: 8px;
+  user-select: none;
+  flex-shrink: 0;
 }
-.kb-trigger-btn:hover {
-  color: var(--tadhhib-gold);
-  background: var(--paper-subtle);
-}
-
 .search-btn {
-  background: var(--tadhhib-gold);
+  background: linear-gradient(135deg, #f59e0b 0%, #d97706 100%);
   color: #ffffff;
   border: none;
-  border-radius: 7px;
-  padding: 10px 20px;
+  border-radius: 10px;
+  padding: 10px 22px;
   font-size: 13.5px;
   font-weight: 600;
   cursor: pointer;
   transition: all 0.15s ease;
   white-space: nowrap;
+  box-shadow: 0 2px 8px rgba(245, 158, 11, 0.25);
 }
 .search-btn:hover {
-  background: #7c5510;
+  filter: brightness(1.08);
+  transform: translateY(-1px);
+  box-shadow: 0 4px 12px rgba(245, 158, 11, 0.35);
+}
+.search-btn:active {
+  transform: translateY(0);
+}
+@media (max-width: 640px) {
+  .hero h1 { font-size: 32px; }
+  .hero { padding: 3rem 1rem 2rem; }
+  .search-box { padding: 6px 6px 6px 12px; }
+  .search-btn { padding: 9px 15px; font-size: 12.5px; }
+  .kbd-shortcut { display: none; }
 }
 body.dark-theme .search-btn {
   background: var(--tadhhib-gold);
@@ -827,81 +843,85 @@ body.dark-theme .search-btn:hover {
    CANONICAL HADITH LIBRARIES (KUTUBUT TIS'AH FOLIO SHELVES)
    Structured classical manuscript ledger catalog (Kutubut Tis‘ah)
    -------------------------------------------------------------------------- */
+/* --------------------------------------------------------------------------
+   CANONICAL HADITH LIBRARIES (KUTUBUT TIS'AH BENTO SHELVES)
+   -------------------------------------------------------------------------- */
 .kutub-grid {
   display: grid;
   grid-template-columns: repeat(3, 1fr);
-  gap: 14px;
-  margin-bottom: 2.5rem;
+  gap: 18px;
+  margin-bottom: 3rem;
 }
-
 .kutub-card {
-  background: var(--paper-surface);
-  border: 1px solid var(--line-ruling);
-  border-radius: 8px;
-  padding: 1.25rem;
+  background: var(--studio-surface);
+  border: 1px solid var(--studio-border);
+  border-radius: 14px;
+  padding: 22px;
   cursor: pointer;
-  transition: border-color 0.2s ease, box-shadow 0.2s ease;
+  transition: all 0.2s cubic-bezier(0.16, 1, 0.3, 1);
   display: flex;
   flex-direction: column;
   justify-content: space-between;
-  min-height: 160px;
+  min-height: 185px;
   position: relative;
+  box-shadow: var(--shadow-xs);
 }
 .kutub-card:hover {
-  border-color: var(--tadhhib-gold);
-  box-shadow: var(--shadow-sm);
-}
-.kutub-card-content {
-  display: flex;
-  flex-direction: column;
-  height: 100%;
-}
-.kutub-featured {
-  grid-column: span 1;
-  border-left: 3px solid var(--tadhhib-gold);
-  background: var(--paper-surface);
-}
-.kutub-secondary {
-  grid-column: span 1;
-  border-left: 3px solid var(--tadhhib-gold-border);
-}
-.kutub-small {
-  grid-column: span 1;
+  border-color: var(--studio-accent);
+  box-shadow: var(--shadow-md);
+  transform: translateY(-2px);
 }
 .kutub-badge {
   font-size: 11px;
   font-weight: 700;
-  color: var(--tadhhib-gold);
-  margin-bottom: 8px;
+  color: var(--studio-accent);
+  background: var(--studio-accent-subtle);
+  border: 1px solid var(--studio-accent-border);
+  padding: 3px 10px;
+  border-radius: 9999px;
   display: inline-block;
+  align-self: flex-start;
+  margin-bottom: 12px;
+  letter-spacing: 0.02em;
 }
 .kutub-title {
-  font-size: 15px;
+  font-size: 17px;
   font-weight: 700;
-  color: var(--ink-primary);
-  margin-bottom: 6px;
+  color: var(--studio-primary);
+  margin-bottom: 4px;
 }
 .kutub-desc {
-  font-size: 12.5px;
-  color: var(--ink-secondary);
-  line-height: 1.5;
+  font-size: 13px;
+  color: var(--studio-secondary);
+  line-height: 1.55;
+  margin-bottom: 16px;
 }
 .kutub-btn {
   margin-top: auto;
-  padding: 6px 14px;
-  background: var(--paper-surface);
-  border: 1px solid var(--line-strong);
-  border-radius: 6px;
+  padding: 7px 14px;
+  background: var(--studio-hover);
+  border: 1px solid var(--studio-border);
+  border-radius: 8px;
+  color: var(--studio-secondary);
   font-size: 12px;
   font-weight: 600;
-  color: var(--ink-primary);
   cursor: pointer;
-  transition: background 0.15s ease, border-color 0.15s ease, color 0.15s ease;
+  align-self: flex-start;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  transition: all 0.15s ease;
 }
-.kutub-btn:hover {
-  border-color: var(--tadhhib-gold);
-  color: var(--tadhhib-gold);
-  background: var(--paper-subtle);
+.kutub-card:hover .kutub-btn {
+  background: var(--studio-accent-subtle);
+  border-color: var(--studio-accent-border);
+  color: var(--studio-accent);
+}
+@media (max-width: 960px) {
+  .kutub-grid { grid-template-columns: repeat(2, 1fr); }
+}
+@media (max-width: 600px) {
+  .kutub-grid { grid-template-columns: 1fr; }
 }
 .kutub-header-row {
   display: flex;
@@ -1158,25 +1178,25 @@ body.dark-theme .search-btn:hover {
 }
 
 /* --------------------------------------------------------------------------
-   SEARCH RESULTS & OPEN FOLIO CARDS (ṢAḤĀ'IF AL-ḤADĪTS)
+   SEARCH RESULTS & FOLIO CARDS (ṢAḤĀ'IF AL-ḤADĪTS)
    -------------------------------------------------------------------------- */
 .result-card {
-  background: var(--paper-surface);
-  border: 1px solid var(--line-ruling);
-  border-radius: 10px;
-  margin-bottom: 16px;
-  transition: border-color 0.2s ease, box-shadow 0.2s ease;
+  background: var(--studio-surface);
+  border: 1px solid var(--studio-border);
+  border-radius: 16px;
+  margin-bottom: 18px;
+  transition: all 0.2s cubic-bezier(0.16, 1, 0.3, 1);
   overflow: hidden;
+  box-shadow: var(--shadow-xs);
 }
 .result-card:hover {
-  border-color: var(--line-strong);
+  border-color: var(--studio-border-hover);
   box-shadow: var(--shadow-sm);
 }
 .result-card:has(.card-detail.open) {
-  border-color: var(--tadhhib-gold);
+  border-color: var(--studio-accent);
   box-shadow: var(--shadow-md);
 }
-
 .card-header {
   padding: 1.5rem 1.75rem;
   cursor: pointer;
@@ -1186,10 +1206,7 @@ body.dark-theme .search-btn:hover {
   transition: background-color 0.15s ease;
 }
 .card-header:hover {
-  background: rgba(244, 239, 230, 0.4);
-}
-body.dark-theme .card-header:hover {
-  background: rgba(36, 34, 31, 0.5);
+  background: var(--studio-hover);
 }
 .card-body {
   flex: 1;
@@ -1202,14 +1219,12 @@ body.dark-theme .card-header:hover {
   align-items: center;
   margin-bottom: 12px;
 }
-
-/* Status Badges (Khatam / Scholarly Seals) */
 .badge {
   display: inline-flex;
   align-items: center;
-  gap: 4px;
-  border-radius: 4px;
-  padding: 3px 8px;
+  gap: 5px;
+  border-radius: 9999px;
+  padding: 3px 10px;
   font-size: 11.5px;
   font-weight: 600;
   line-height: 1.2;
@@ -1221,22 +1236,12 @@ body.dark-theme .card-header:hover {
   color: var(--zanjar-green);
   border-color: var(--zanjar-green-border);
 }
-.b-hasan, .badge-hasan {
+.b-hasan, .badge-hasan, .b-hasan-sahih {
   background: var(--hasan-amber-bg);
   color: var(--hasan-amber);
   border-color: var(--hasan-amber-border);
 }
-.b-hasan-sahih {
-  background: var(--hasan-amber-bg);
-  color: var(--hasan-amber);
-  border-color: var(--hasan-amber-border);
-}
-.b-dhaif, .badge-dhaif {
-  background: var(--shinjraf-red-bg);
-  color: var(--shinjraf-red);
-  border-color: var(--shinjraf-red-border);
-}
-.b-maudu, .badge-maudu {
+.b-dhaif, .badge-dhaif, .b-maudu, .badge-maudu {
   background: var(--shinjraf-red-bg);
   color: var(--shinjraf-red);
   border-color: var(--shinjraf-red-border);
@@ -1248,28 +1253,32 @@ body.dark-theme .card-header:hover {
   font-weight: 700;
 }
 .b-src {
-  background: var(--paper-subtle);
-  color: var(--ink-secondary);
-  border-color: var(--line-ruling);
+  background: var(--studio-hover);
+  color: var(--studio-secondary);
+  border-color: var(--studio-border);
+  font-family: var(--font-mono);
+  font-size: 11px;
 }
-
 .hadis-text {
-  font-family: var(--font-arabic);
+  font-family: 'Amiri', 'Scheherazade New', serif;
   font-size: 23px;
-  line-height: 2.1;
+  line-height: 2.2;
   direction: rtl;
   text-align: right;
-  color: var(--ink-primary);
-  margin-bottom: 8px;
+  color: var(--studio-primary);
+  margin: 12px 0 14px;
+  padding: 16px 20px;
+  background: var(--studio-deck);
+  border-radius: 12px;
+  border: 1px solid var(--studio-border);
 }
 .hadis-trans {
   font-family: var(--font-latin);
   font-size: 14.5px;
   color: var(--studio-secondary);
-  line-height: 1.7;
+  line-height: 1.75;
   font-style: normal;
 }
-
 .card-actions {
   display: flex;
   flex-direction: column;
@@ -1277,29 +1286,30 @@ body.dark-theme .card-header:hover {
   gap: 10px;
   align-self: stretch;
   justify-content: space-between;
+  padding-top: 4px;
 }
 .bookmark-btn {
-  background: transparent;
-  border: 1px solid var(--line-ruling);
-  border-radius: 6px;
-  width: 32px;
-  height: 32px;
+  background: var(--studio-surface);
+  border: 1px solid var(--studio-border);
+  color: var(--studio-secondary);
+  width: 36px;
+  height: 36px;
+  border-radius: 8px;
   display: flex;
   align-items: center;
   justify-content: center;
-  color: var(--ink-muted);
   cursor: pointer;
   transition: all 0.15s ease;
 }
 .bookmark-btn:hover {
-  color: var(--tadhhib-gold);
-  border-color: var(--tadhhib-gold-border);
-  background: var(--paper-subtle);
+  color: var(--studio-accent);
+  border-color: var(--studio-accent);
+  background: var(--studio-hover);
 }
 .bookmark-btn.active {
-  color: var(--tadhhib-gold);
-  background: var(--tadhhib-gold-bg);
-  border-color: var(--tadhhib-gold-border);
+  color: var(--studio-accent);
+  background: var(--studio-accent-subtle);
+  border-color: var(--studio-accent-border);
 }
 
 .card-toggle {
