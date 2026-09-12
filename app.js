@@ -4525,7 +4525,6 @@ function toggleTheme() {
   const current = document.documentElement.getAttribute('data-theme') === 'light' ? 'light' : 'dark';
   const next = current === 'light' ? 'dark' : 'light';
   setTheme(next);
-  showToast(next === 'light' ? 'Beralih ke Mode Terang (Siang)' : 'Beralih ke Mode Gelap (Malam)');
 }
 
 function updateThemeIcon(theme) {

@@ -2730,3 +2730,152 @@ body.light-theme .kb-key-close,
     font-size: 11px;
   }
 }
+
+
+/* --------------------------------------------------------------------------
+   SLEEK TOAST NOTIFICATION PILL (Discreet Bottom-Center Pill)
+   -------------------------------------------------------------------------- */
+#toast-container {
+  position: fixed;
+  bottom: 28px;
+  left: 50%;
+  transform: translateX(-50%);
+  z-index: 99999;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 8px;
+  pointer-events: none;
+}
+.toast {
+  background: var(--studio-surface);
+  border: 1px solid var(--studio-border);
+  color: var(--studio-primary);
+  padding: 9px 18px;
+  border-radius: 9999px;
+  font-size: 13px;
+  font-weight: 500;
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  box-shadow: var(--shadow-lg);
+  opacity: 0;
+  transform: translateY(12px) scale(0.96);
+  transition: all 0.22s cubic-bezier(0.16, 1, 0.3, 1);
+  pointer-events: auto;
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
+}
+.toast.show {
+  opacity: 1;
+  transform: translateY(0) scale(1);
+}
+.toast-icon {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 18px;
+  height: 18px;
+  color: var(--zanjar-green);
+  flex-shrink: 0;
+}
+.toast-icon svg {
+  width: 18px !important;
+  height: 18px !important;
+  stroke-width: 2.2 !important;
+}
+
+/* --------------------------------------------------------------------------
+   FLATICON-INSPIRED ANIMATED ICONS & MICRO-INTERACTIONS
+   -------------------------------------------------------------------------- */
+
+/* 1. Logo Pavilion Pulse Animation */
+@keyframes logoBreathing {
+  0%, 100% {
+    transform: scale(1);
+    filter: drop-shadow(0 0 0px rgba(245, 158, 11, 0));
+  }
+  50% {
+    transform: scale(1.05);
+    filter: drop-shadow(0 0 8px rgba(245, 158, 11, 0.35));
+  }
+}
+.logo-mark svg {
+  animation: logoBreathing 4.5s ease-in-out infinite;
+  transform-origin: center;
+}
+
+/* 2. Theme Sun Continuous Ray Spin & Moon Celestial Tilt */
+@keyframes sunRaySpin {
+  0% { transform: rotate(0deg); }
+  100% { transform: rotate(360deg); }
+}
+@keyframes moonTilt {
+  0%, 100% { transform: rotate(0deg) scale(1); }
+  50% { transform: rotate(-10deg) scale(1.08); }
+}
+.sun-icon {
+  animation: sunRaySpin 16s linear infinite;
+  transform-origin: center;
+}
+.moon-icon {
+  animation: moonTilt 5s ease-in-out infinite;
+  transform-origin: center;
+}
+
+/* 3. Search Icon Micro Radar Scan */
+@keyframes searchRadar {
+  0%, 100% { transform: scale(1) rotate(0deg); }
+  35% { transform: scale(1.15) rotate(-8deg); }
+  65% { transform: scale(1.08) rotate(4deg); }
+}
+.search-box:focus-within .search-icon,
+.search-box:hover .search-icon {
+  animation: searchRadar 1.4s ease-in-out infinite;
+}
+
+/* 4. Bookmark Heartbeat Pop */
+@keyframes bookmarkPop {
+  0% { transform: scale(1); }
+  40% { transform: scale(1.3); }
+  100% { transform: scale(1); }
+}
+.bookmark-btn.active svg {
+  animation: bookmarkPop 0.3s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+}
+
+/* 5. Mobile Tab Subtle Bounce on Active */
+@keyframes tabBounce {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-3px); }
+}
+.mobile-bottom-nav a.active svg {
+  animation: tabBounce 2.5s ease-in-out infinite;
+}
+
+/* 6. Sallallahu Calligraphic Seal (Fail-safe, Zero CJK Fallback) */
+.sallallahu-seal {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 1px 7px;
+  border-radius: 9999px;
+  background: var(--studio-accent-subtle);
+  border: 1px solid var(--studio-accent-border);
+  color: var(--studio-accent);
+  font-size: 11px;
+  font-weight: 600;
+  vertical-align: middle;
+  margin: 0 4px;
+  user-select: none;
+  transition: all 0.2s ease;
+}
+.sallallahu-seal:hover {
+  transform: translateY(-1px);
+  filter: brightness(1.1);
+}
+.sallallahu-symbol {
+  font-family: 'Amiri', 'Traditional Arabic', serif;
+  font-size: 12.5px;
+  line-height: 1.3;
+}
