@@ -13,3 +13,8 @@ test_load.js
 hadis_search_fts.json
 data/*.db
 data/etalase/
+pipeline/*.log
+pipeline/batch_checkpoint.json
+pipeline/ai_config.json
+.ngodingpakeai/
+.ngodingpakeai*

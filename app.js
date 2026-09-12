@@ -351,6 +351,20 @@ let HADIS_DB = [...FALLBACK_HADIS_DB];
 let GROUPED_BOOKS = {};
 let SOURCE_LOOKUP = {};
 let HADIS_ID_MAP = {};
+let currentBookViewMode = 'bab';
+let BAB_DB = null;
+async function ensureBabDbLoaded() {
+  if (BAB_DB) return BAB_DB;
+  try {
+    const res = await fetch('etalase/bab.json');
+    if (res.ok) {
+      BAB_DB = await res.json();
+    }
+  } catch (e) {
+    console.warn('[ensureBabDbLoaded] Gagal memuat etalase/bab.json:', e);
+  }
+  return BAB_DB;
+}
 let currentTriviaIndex = -1;
 let triviaTimer = null;
 let activePage = 'beranda';
@@ -2336,10 +2350,10 @@ function buildCardDetailContent(h, q = "") {
         <button class="tab-btn active" onclick="switchTab('matan', this)">Matan <span class="hide-mobile">&amp; Terjemah</span></button>
         <button class="tab-btn" onclick="switchTab('sanad', this)"><span class="hide-mobile">Silsilah </span>Sanad</button>
         <button class="tab-btn" onclick="switchTab('hukum', this)"><span class="hide-mobile">Status </span>Hukum</button>
-        <button class="tab-btn" onclick="switchTab('syarah', this)">Syarah<span class="hide-mobile"> Turāts</span></button>
-        <button class="tab-btn" onclick="switchTab('faidah', this)">Faidah<span class="hide-mobile"> Hadis</span></button>
+        ${(etaS && etaS.length > 0) ? `<button class="tab-btn" onclick="switchTab('syarah', this)">Syarah<span class="hide-mobile"> Turāts</span> <span class="tab-count-badge">${etaS.length}</span></button>` : ''}
+        ${(etaF && etaF.length > 0) ? `<button class="tab-btn" onclick="switchTab('faidah', this)">Faidah<span class="hide-mobile"> Hadis</span> <span class="tab-count-badge">${etaF.length}</span></button>` : ''}
         <button class="tab-btn" onclick="switchTab('mukhrij', this)"><span class="hide-mobile">Katalog </span>Mukhrij</button>
-        <button class="tab-btn" onclick="switchTab('takhrij', this)">Takhrij<span class="hide-mobile"> Silang</span></button>
+        ${(parallelRiwayatHtml && parallelRiwayatHtml.trim()) ? `<button class="tab-btn" onclick="switchTab('takhrij', this)">Takhrij<span class="hide-mobile"> Silang</span></button>` : ''}
       </div>
       <button class="export-btn" onclick="shareWhatsApp('${h.id}')" title="Bagikan ke WhatsApp"><svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor" style="margin-right:6px;"><path d="M.057 24l1.687-6.163a11.867 11.867 0 0 1-1.587-5.946C.16 5.335 5.495 0 12.05 0a11.82 11.82 0 0 1 8.413 3.488 11.82 11.82 0 0 1 3.48 8.414c-.003 6.557-5.338 11.892-11.893 11.892a11.9 11.9 0 0 1-5.688-1.448L.057 24zM12.05 21.84c1.79 0 3.462-.476 4.96-1.31l.35-.21 3.556 1.868-.953-3.39.232-.383a9.84 9.84 0 0 0 1.62-5.43c-.003-5.45-4.44-9.888-9.89-9.888-2.645 0-5.13 1.03-7.008 2.908a9.83 9.83 0 0 0-2.88 7.01c.003 5.45 4.44 9.888 9.89 9.888z"/></svg>WhatsApp</button>
       <button class="export-btn" onclick="shareHadith('${h.id}')" title="Bagikan / Salin Teks"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" style="margin-right:6px;"><circle cx="18" cy="5" r="3"></circle><circle cx="6" cy="12" r="3"></circle><circle cx="18" cy="19" r="3"></circle><line x1="8.59" y1="13.51" x2="15.42" y2="17.49"></line><line x1="15.41" y1="6.51" x2="8.59" y2="10.49"></line></svg>Bagikan</button>
@@ -3534,17 +3548,34 @@ function renderJelajah() {
           <span class="book-detail-count" id="book-filtered-count">${list.length} Hadis Terindeks</span>
         </div>
       </div>
+      <div class="book-view-toggle">
+        <button id="btn-view-bab" class="book-toggle-btn ${currentBookViewMode === 'bab' ? 'active' : ''}" onclick="switchBookView('bab')">
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="8" y1="6" x2="21" y2="6"></line><line x1="8" y1="12" x2="21" y2="12"></line><line x1="8" y1="18" x2="21" y2="18"></line><line x1="3" y1="6" x2="3.01" y2="6"></line><line x1="3" y1="12" x2="3.01" y2="12"></line><line x1="3" y1="18" x2="3.01" y2="18"></line></svg>
+          Daftar Bab &amp; Kitab (Abwāb)
+        </button>
+        <button id="btn-view-nomor" class="book-toggle-btn ${currentBookViewMode === 'nomor' ? 'active' : ''}" onclick="switchBookView('nomor')">
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="7" height="7"></rect><rect x="14" y="3" width="7" height="7"></rect><rect x="14" y="14" width="7" height="7"></rect><rect x="3" y="14" width="7" height="7"></rect></svg>
+          Semua Nomor Hadis
+        </button>
+      </div>
       <div class="book-search-container">
         <span class="book-search-icon"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg></span>
-        <input type="text" id="book-search-input" class="book-search-input" placeholder="Cari nomor hadis atau kata kunci..." value="${bookSearchQuery}" oninput="filterBookHadiths(this.value)">
+        <input type="text" id="book-search-input" class="book-search-input" placeholder="Cari bab atau nomor hadis..." value="${bookSearchQuery}" oninput="onBookSearchInput(this.value)">
       </div>
-      <div class="hadith-num-grid" id="book-hadith-num-grid" style="border-top: none; padding-top: 0; margin-top: 0;">
+      <div id="book-bab-container" class="bab-list-container" style="display: ${currentBookViewMode === 'bab' ? 'flex' : 'none'};">
+        <!-- Filled dynamically by renderBookBabView -->
+      </div>
+      <div class="hadith-num-grid" id="book-hadith-num-grid" style="border-top: none; padding-top: 0; margin-top: 0; display: ${currentBookViewMode === 'nomor' ? 'grid' : 'none'};">
         <!-- Filled dynamically by filterBookHadiths -->
       </div>
     `;
     
-    // Initial filter execution to populate the grid
-    filterBookHadiths(bookSearchQuery, true);
+    // Initial view rendering
+    if (currentBookViewMode === 'bab') {
+      renderBookBabView(bookSearchQuery);
+    } else {
+      filterBookHadiths(bookSearchQuery, true);
+    }
     // Muat biografi imam penyusun (tarjim) — ala shamela
     renderBookImamBio(dBookInfo, selectedBookName);
   }
@@ -3590,6 +3621,169 @@ function backToBookGrid() {
   selectedBookName = null;
   bookSearchQuery = "";
   renderJelajah();
+}
+
+function switchBookView(mode) {
+  currentBookViewMode = mode;
+  const btnBab = document.getElementById('btn-view-bab');
+  const btnNomor = document.getElementById('btn-view-nomor');
+  const babContainer = document.getElementById('book-bab-container');
+  const numGrid = document.getElementById('book-hadith-num-grid');
+  
+  if (btnBab && btnNomor) {
+    if (mode === 'bab') {
+      btnBab.classList.add('active');
+      btnNomor.classList.remove('active');
+      if (babContainer) babContainer.style.display = 'flex';
+      if (numGrid) numGrid.style.display = 'none';
+      renderBookBabView(bookSearchQuery);
+    } else {
+      btnNomor.classList.add('active');
+      btnBab.classList.remove('active');
+      if (babContainer) babContainer.style.display = 'none';
+      if (numGrid) numGrid.style.display = 'grid';
+      filterBookHadiths(bookSearchQuery, true);
+    }
+  }
+}
+
+function onBookSearchInput(value) {
+  bookSearchQuery = value;
+  if (currentBookViewMode === 'bab') {
+    renderBookBabView(value);
+  } else {
+    filterBookHadiths(value);
+  }
+}
+
+async function renderBookBabView(query = "") {
+  const container = document.getElementById('book-bab-container');
+  const countLabel = document.getElementById('book-filtered-count');
+  if (!container || !selectedBookName) return;
+
+  const kode = kitabKodeDari(selectedBookName);
+  if (!BAB_DB) {
+    container.innerHTML = `
+      <div style="padding: 2.5rem; text-align:center; color:var(--ink-secondary);">
+        <div style="width:32px; height:32px; border:3px solid rgba(184,134,11,0.2); border-top-color:var(--tadhhib-gold, #b8860b); border-radius:50%; animation:db-spin 0.8s linear infinite; margin:0 auto 12px;"></div>
+        <div>Memuat susunan bab kitab (abwāb)...</div>
+      </div>
+    `;
+    await ensureBabDbLoaded();
+  }
+
+  if (!BAB_DB || !BAB_DB[kode]) {
+    container.innerHTML = `
+      <div class="empty-search-state" style="padding:2rem 1rem; text-align:center;">
+        <div class="empty-search-icon"><svg width="36" height="36" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/></svg></div>
+        <h4>Susunan Bab Belum Tersedia</h4>
+        <p style="color:var(--ink-secondary); font-size:13px; margin:8px 0 16px;">Daftar bab tematik (abwāb) untuk kitab ini sedang disinkronkan. Anda tetap dapat menjelajahi seluruh hadis melalui tampilan nomor.</p>
+        <button class="book-toggle-btn active" style="margin:0 auto;" onclick="switchBookView('nomor')">Lihat Semua Nomor Hadis</button>
+      </div>
+    `;
+    return;
+  }
+
+  const list = GROUPED_BOOKS[selectedBookName] || [];
+  const noToHadithMap = {};
+  list.forEach(item => {
+    noToHadithMap[String(item.no)] = item;
+    noToHadithMap[String(parseInt(item.no, 10))] = item;
+  });
+
+  const babEntries = BAB_DB[kode];
+  const qClean = (query || '').toLowerCase().trim();
+  const qNormAr = normalizeArabic(qClean);
+
+  const tree = new Map();
+  let matchCount = 0;
+
+  for (const [no, info] of Object.entries(babEntries)) {
+    const kBab = info.kitab_bab || 'Lainnya';
+    const bName = info.bab || 'Umum';
+
+    if (qClean) {
+      const matchNo = no.includes(qClean);
+      const matchKitab = kBab.toLowerCase().includes(qClean) || normalizeArabic(kBab).includes(qNormAr);
+      const matchBab = bName.toLowerCase().includes(qClean) || normalizeArabic(bName).includes(qNormAr);
+      if (!matchNo && !matchKitab && !matchBab) continue;
+    }
+
+    matchCount++;
+    if (!tree.has(kBab)) tree.set(kBab, new Map());
+    const bMap = tree.get(kBab);
+    if (!bMap.has(bName)) bMap.set(bName, []);
+
+    const hItem = noToHadithMap[no] || noToHadithMap[String(parseInt(no, 10))];
+    const hadithId = hItem ? hItem.id : (SOURCE_LOOKUP[buildSourceKey(kode, no)] || null);
+    bMap.get(bName).push({ no, id: hadithId });
+  }
+
+  if (countLabel) {
+    if (qClean) {
+      countLabel.textContent = `${matchCount} Hadis Cocok (${tree.size} Kitab Bab)`;
+    } else {
+      countLabel.textContent = `${matchCount} Hadis dalam ${tree.size} Kitab Bab`;
+    }
+  }
+
+  if (tree.size === 0) {
+    container.innerHTML = `
+      <div class="empty-search-state" style="padding:2rem 1rem; text-align:center;">
+        <div class="empty-search-icon"><svg width="36" height="36" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg></div>
+        <h4>Tidak ada bab atau hadis yang cocok</h4>
+        <p style="color:var(--ink-secondary); font-size:13px;">Coba gunakan kata kunci lain dalam bahasa Arab atau Indonesia.</p>
+      </div>
+    `;
+    return;
+  }
+
+  let html = '';
+  for (const [kBab, bMap] of tree.entries()) {
+    let kCount = 0;
+    bMap.forEach(arr => { kCount += arr.length; });
+
+    html += `
+      <div class="bab-kitab-card">
+        <div class="bab-kitab-header" onclick="toggleBabCard(this)">
+          <div class="bab-kitab-title">${escapeHtml(kBab)}</div>
+          <div class="bab-kitab-badge">${kCount} Hadis</div>
+        </div>
+        <div class="bab-kitab-body">
+    `;
+
+    for (const [bName, hadiths] of bMap.entries()) {
+      html += `
+        <div class="bab-sub-item">
+          <div class="bab-sub-title">${escapeHtml(bName)}</div>
+          <div class="bab-hadith-chips">
+      `;
+      for (const h of hadiths) {
+        if (h.id) {
+          html += `<button class="bab-hadith-chip" onclick="openHadithFromJelajah('${h.id}')">No. ${h.no}</button>`;
+        } else {
+          html += `<button class="bab-hadith-chip" onclick="openHadithDynamic('${kode}', '${h.no}', '${escapeJsString(selectedBookName)}')">No. ${h.no}</button>`;
+        }
+      }
+      html += `
+          </div>
+        </div>
+      `;
+    }
+
+    html += `
+        </div>
+      </div>
+    `;
+  }
+
+  container.innerHTML = html;
+}
+
+function toggleBabCard(headerEl) {
+  const body = headerEl.nextElementSibling;
+  if (!body) return;
+  body.style.display = (body.style.display === 'none') ? 'block' : 'none';
 }
 
 function filterBookHadiths(value, forceUpdate = false) {
@@ -4313,14 +4507,14 @@ function openHadithDynamic(bookKey, number, bookName, skipPush = false) {
 // THEME SWITCHER (Dark Mode Toggle & System Preference Sync)
 // ==========================================================================
 function toggleTheme() {
-  const isDark = document.body.classList.toggle('dark-theme');
-  safeSetLocalStorage('saung_hadis_theme', isDark ? 'dark' : 'light');
+  const isLight = document.body.classList.toggle('light-theme');
+  safeSetLocalStorage('saung_hadis_theme', isLight ? 'light' : 'dark');
 }
 
 function initTheme() {
   const savedTheme = safeGetLocalStorage('saung_hadis_theme');
-  if (savedTheme === 'dark' || (!savedTheme && window.matchMedia('(prefers-color-scheme: dark)').matches)) {
-    document.body.classList.add('dark-theme');
+  if (savedTheme === 'light') {
+    document.body.classList.add('light-theme');
   }
 }
 
@@ -5054,6 +5248,20 @@ function selectMusthalahTerm(term, btn) {
 // ==========================================================================
 function initializeApp() {
   initTheme();
+  
+  // Global Shortcut Command Deck (Cmd+K / Ctrl+K / Esc)
+  window.addEventListener('keydown', e => {
+    if ((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === 'k') {
+      e.preventDefault();
+      showPage('cari');
+      const input = document.getElementById('q-search') || document.getElementById('q-home');
+      if (input) { input.focus(); input.select(); }
+    } else if (e.key === 'Escape') {
+      closeRawiModal();
+      closeRawiProfile();
+    }
+  });
+
   loadDynamicHadithsFromStorage();
   ['q-home', 'q-search'].forEach(id => {
     const el = document.getElementById(id);

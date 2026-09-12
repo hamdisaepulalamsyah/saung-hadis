@@ -8,7 +8,7 @@ git add index.html index.css app.js sw.js manifest.json hadith_library_bg.webp i
 
 echo.
 echo Membuat commit perubahan...
-git commit -m "Redesign homepage: Bento Grid and Pixel Art Library Background with SW v2"
+git commit -m "Redesign: High-Precision Studio Dark UI, Command Deck, Symmetrical Kutubut Tis'ah, Abwab Chapter Tree, and SW v70"
 
 echo.
 echo Mengirim ke GitHub (branch: main)...

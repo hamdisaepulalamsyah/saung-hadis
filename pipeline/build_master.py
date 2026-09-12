@@ -202,7 +202,9 @@ log('import_kitab', {'jumlah': len(KITAB_MAP)})
 # ---------- 2. bab (shamela_chapters.json) ----------
 sh = json.load(open(os.path.join(ROOT, 'shamela_chapters.json'), encoding='utf-8-sig'))
 nbab = 0
-for kode, chapters in sh.items():
+CODE_MAP_SH = {'tirmidzi': 'tirmidhi', 'nasai': 'an_nasai'}
+for raw_code, chapters in sh.items():
+    kode = CODE_MAP_SH.get(raw_code, raw_code)
     if kode not in KITAB_MAP: continue
     for nomor, info in chapters.items():
         con.execute('INSERT OR IGNORE INTO bab (kitab_kode,nomor,kitab_bab,bab) VALUES (?,?,?,?)',

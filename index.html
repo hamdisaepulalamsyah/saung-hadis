@@ -12,10 +12,10 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   
   <!-- Non-blocking Google Fonts with display=swap and streamlined weights -->
-  <link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=Amiri:wght@400;700&family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,600&family=Plus+Jakarta+Sans:wght@400;500;600;700&family=Scheherazade+New:wght@400;700&display=swap">
-  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Amiri:wght@400;700&family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,600&family=Plus+Jakarta+Sans:wght@400;500;600;700&family=Scheherazade+New:wght@400;700&display=swap" media="print" onload="this.media='all'">
+  <link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=Amiri:wght@400;700&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500;600&family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,600&family=Plus+Jakarta+Sans:wght@400;500;600;700&family=Scheherazade+New:wght@400;700&display=swap">
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Amiri:wght@400;700&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500;600&family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,600&family=Plus+Jakarta+Sans:wght@400;500;600;700&family=Scheherazade+New:wght@400;700&display=swap" media="print" onload="this.media='all'">
   <noscript>
-    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Amiri:wght@400;700&family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,600&family=Plus+Jakarta+Sans:wght@400;500;600;700&family=Scheherazade+New:wght@400;700&display=swap">
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Amiri:wght@400;700&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500;600&family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,600&family=Plus+Jakarta+Sans:wght@400;500;600;700&family=Scheherazade+New:wght@400;700&display=swap">
   </noscript>
   
   <!-- Preload hadith chunk on direct route for instant render -->
@@ -39,16 +39,16 @@
   
   <link rel="icon" type="image/png" href="icon_512.png">
   <link rel="shortcut icon" href="icon_512.png">
-  <link rel="stylesheet" href="index.css?v=67">
+  <link rel="stylesheet" href="index.css?v=70">
   
   <!-- PWA & Apple Web App support -->
   <link rel="manifest" href="manifest.json">
   <meta name="mobile-web-app-capable" content="yes">
   <meta name="apple-mobile-web-app-capable" content="yes">
-  <meta name="apple-mobile-web-app-status-bar-style" content="default">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
   <meta name="apple-mobile-web-app-title" content="Saung Hadis">
   <link rel="apple-touch-icon" href="icon_512.png">
-  <meta name="theme-color" content="#b8860b">
+  <meta name="theme-color" content="#15130F">
   <!-- Force no-cache for fresh deployments -->
   <meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate">
   <meta http-equiv="Pragma" content="no-cache">
@@ -82,53 +82,59 @@
 
 
 <header class="header">
-  <a class="logo" href="#" onclick="showPage('beranda'); return false;">
-    <div class="logo-mark">
-      <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
-        <!-- Pavilion / Saung Roof -->
-        <path d="M3 10L12 3L21 10" />
-        <!-- Pillars -->
-        <path d="M6 10V20" />
-        <path d="M18 10V20" />
-        <!-- Base platform -->
-        <path d="M4 20H20" />
-        <!-- Little book pages inside -->
-        <path d="M9 16c1.5-1 3.5-1 5 0" />
-        <path d="M12 16v3" />
-      </svg>
-    </div>
-    <div>
-      <div class="logo-name">Saung Hadis</div>
-      <div class="logo-tagline">Ensiklopedia & Verifikasi Hadis Digital</div>
-    </div>
-  </a>
-  <div style="display: flex; align-items: center; gap: 16px;">
+  <div class="header-container">
+    <a class="logo" href="#" onclick="showPage('beranda'); return false;">
+      <div class="logo-mark">
+        <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+          <!-- Pavilion / Saung Roof -->
+          <path d="M3 10L12 3L21 10" />
+          <!-- Pillars -->
+          <path d="M6 10V20" />
+          <path d="M18 10V20" />
+          <!-- Base platform -->
+          <path d="M4 20H20" />
+          <!-- Little book pages inside -->
+          <path d="M9 16c1.5-1 3.5-1 5 0" />
+          <path d="M12 16v3" />
+        </svg>
+      </div>
+      <div>
+        <div class="logo-name">Saung Hadis</div>
+        <div class="logo-tagline">Ensiklopedia &amp; Verifikasi Hadis</div>
+      </div>
+    </a>
     <nav class="nav" id="main-nav">
       <a href="#" class="active" data-page="beranda" onclick="showPage('beranda'); return false;">Beranda</a>
       <a href="#" data-page="cari" onclick="showPage('cari'); return false;">Pencarian</a>
-      <a href="#" data-page="jelajah" onclick="showPage('jelajah'); return false;">Jelajah</a>
+      <a href="#" data-page="jelajah" onclick="showPage('jelajah'); return false;">Jelajah Bab</a>
       <a href="#" data-page="perawi" onclick="showPage('perawi'); return false;">Perawi</a>
       <a href="#" data-page="favorit" onclick="showPage('favorit'); return false;">Daftar Kajian</a>
-      <a href="#" data-page="tentang" onclick="showPage('tentang'); return false;">Tentang Kami</a>
+      <a href="#" data-page="tentang" onclick="showPage('tentang'); return false;">Tentang</a>
     </nav>
-    <button class="theme-toggle-btn" onclick="toggleTheme()" aria-label="Ubah Tema" title="Ubah Tema">
-      <!-- Sun Icon (visible in dark mode) -->
-      <svg class="sun-icon" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24">
-        <circle cx="12" cy="12" r="5"></circle>
-        <line x1="12" y1="1" x2="12" y2="3"></line>
-        <line x1="12" y1="21" x2="12" y2="23"></line>
-        <line x1="4.22" y1="4.22" x2="5.64" y2="5.64"></line>
-        <line x1="18.36" y1="18.36" x2="19.78" y2="19.78"></line>
-        <line x1="1" y1="12" x2="3" y2="12"></line>
-        <line x1="21" y1="12" x2="23" y2="12"></line>
-        <line x1="4.22" y1="19.78" x2="5.64" y2="18.36"></line>
-        <line x1="18.36" y1="5.64" x2="19.78" y2="4.22"></line>
-      </svg>
-      <!-- Moon Icon (visible in light mode) -->
-      <svg class="moon-icon" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24">
-        <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path>
-      </svg>
-    </button>
+    <div class="header-actions">
+      <button class="header-quick-search" onclick="showPage('cari'); const el = document.getElementById('q-search'); if(el) el.focus();" title="Buka Pencarian Hadis">
+        <svg width="15" height="15" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24"><circle cx="11" cy="11" r="8"/><path d="M21 21l-4.35-4.35"/></svg>
+        <span class="quick-search-text">Cari Hadis...</span>
+      </button>
+      <button class="theme-toggle-btn" onclick="toggleTheme()" aria-label="Ubah Tema" title="Ubah Tema (Siang/Malam)">
+        <!-- Sun Icon (visible in dark mode) -->
+        <svg class="sun-icon" width="19" height="19" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+          <circle cx="12" cy="12" r="5"></circle>
+          <line x1="12" y1="1" x2="12" y2="3"></line>
+          <line x1="12" y1="21" x2="12" y2="23"></line>
+          <line x1="4.22" y1="4.22" x2="5.64" y2="5.64"></line>
+          <line x1="18.36" y1="18.36" x2="19.78" y2="19.78"></line>
+          <line x1="1" y1="12" x2="3" y2="12"></line>
+          <line x1="21" y1="12" x2="23" y2="12"></line>
+          <line x1="4.22" y1="19.78" x2="5.64" y2="18.36"></line>
+          <line x1="18.36" y1="5.64" x2="19.78" y2="4.22"></line>
+        </svg>
+        <!-- Moon Icon (visible in light mode) -->
+        <svg class="moon-icon" width="19" height="19" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+          <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path>
+        </svg>
+      </button>
+    </div>
   </div>
 </header>
 
@@ -162,6 +168,7 @@
             <line x1="10" y1="12" x2="14" y2="12"></line>
           </svg>
         </button>
+        <span class="kbd-shortcut" title="Tekan Ctrl+K atau ⌘K untuk mencari cepat">⌘K</span>
         <button class="search-btn" onclick="doSearch()">Cari Hadis</button>
       </div>
       <div class="filter-row" id="filter-row">
@@ -300,6 +307,33 @@
           </div>
         </div>
       </div>
+
+      <!-- Musnad Ahmad -->
+      <div class="kutub-card kutub-secondary" onclick="selectBook('Musnad Aḥmad'); showPage('jelajah', true);">
+        <div class="kutub-card-content">
+          <div class="kutub-header-row">
+            <span class="kutub-badge" style="margin-bottom:0;">Musnad Akbar</span>
+            <span class="kutub-meta">27.000+ Hadis</span>
+          </div>
+          <div>
+            <h3 class="kutub-title">Musnad Aḥmad <span class="arabic" style="font-size: 16px; margin-left: 6px; color: var(--tadhhib-gold);">مُسْنَدُ الإِمَامِ أَحْمَدَ</span></h3>
+            <p class="kutub-desc">Ensiklopedi hadis raksasa Al-Imām Aḥmad bin Ḥanbal (w. 241 H) yang disusun berdasarkan nama sahabat periwayat.</p>
+          </div>
+        </div>
+      </div>
+
+      <!-- Sunan ad-Darimi -->
+      <div class="kutub-card kutub-small" onclick="selectBook('Sunan ad-Dārimī'); showPage('jelajah', true);">
+        <div class="kutub-card-content">
+          <div class="kutub-header-row">
+            <span class="kutub-meta">Al-Musnad al-Jāmi‘</span>
+          </div>
+          <div>
+            <h3 class="kutub-title text-sm">Sunan ad-Dārimī <span class="arabic" style="font-size: 15px; margin-left: 6px; color: var(--tadhhib-gold);">سُنَنُ الدَّارِمِيِّ</span></h3>
+            <p class="kutub-desc text-xs">Al-Imām ‘Abdullāh ad-Dārimī (w. 255 H). Dikenal dengan sanad-sanad ‘ālī (tinggi) dan mukadimah komprehensif tentang adab ilmu.</p>
+          </div>
+        </div>
+      </div>
     </div>
 
     <!-- DUA WIDGET DYNAMIC -->
@@ -352,47 +386,114 @@
 
     <div class="section-label" style="margin-top:2.5rem">Musthalah Hadis (Kaidah Sanad)</div>
     
-    <div class="about-section" style="padding: 1.5rem; border-radius: var(--radius-lg); background: var(--apple-white); border: 1px solid var(--apple-border);">
-      
+    <div class="musthalah-container">
       <!-- Panel Kiri: Kontrol & Definisi -->
-      <div style="display: flex; flex-direction: column; gap: 14px;">
-        <p style="font-size: 13.5px; color: var(--apple-grey); margin-top: 0; margin-bottom: 0.25rem; line-height: 1.5;">
-          Glosarium interaktif keilmuan sanad. Ketuk salah satu istilah musthalah hadis di bawah untuk melihat penjelasan dan status hukumnya:
+      <div class="musthalah-left">
+        <p style="font-size: 13px; color: var(--ink-muted); margin-top: 0; margin-bottom: 0.75rem; line-height: 1.5;">
+          Glosarium interaktif keilmuan sanad. Ketuk salah satu istilah musthalah hadis di bawah untuk melihat alur transmisi perawinya secara visual:
         </p>
-        <div style="display: flex; flex-direction: column; gap: 8px;">
+        <div class="musthalah-buttons">
           <button class="musthalah-btn active" onclick="selectMusthalahTerm('muttasil', this)">
-            <span>Muttasil (مُتَّصِل): Bersambung</span>
-            <span style="font-size: 11px; opacity: 0.7; font-weight: 500;">Lihat Alur →</span>
+            <span>Muttashil (مُتَّصِل): Bersambung</span>
+            <span class="musthalah-btn-arrow">Alur →</span>
           </button>
           <button class="musthalah-btn" onclick="selectMusthalahTerm('mursal', this)">
             <span>Mursal (مُرْسَل): Putus Sahabat</span>
-            <span style="font-size: 11px; opacity: 0.7; font-weight: 500;">Lihat Alur →</span>
+            <span class="musthalah-btn-arrow">Alur →</span>
           </button>
           <button class="musthalah-btn" onclick="selectMusthalahTerm('muallaq', this)">
             <span>Mu‘allaq (مُعَلَّق): Putus Awal</span>
-            <span style="font-size: 11px; opacity: 0.7; font-weight: 500;">Lihat Alur →</span>
+            <span class="musthalah-btn-arrow">Alur →</span>
           </button>
           <button class="musthalah-btn" onclick="selectMusthalahTerm('munqati', this)">
-            <span>Munqati‘ (مُنْقَطِع): Putus Tengah</span>
-            <span style="font-size: 11px; opacity: 0.7; font-weight: 500;">Lihat Alur →</span>
+            <span>Munqathi‘ (مُنْقَطِع): Putus Tengah</span>
+            <span class="musthalah-btn-arrow">Alur →</span>
           </button>
           <button class="musthalah-btn" onclick="selectMusthalahTerm('mudhal', this)">
             <span>Mu‘dhal (مُعْضَل): Putus Beruntun</span>
-            <span style="font-size: 11px; opacity: 0.7; font-weight: 500;">Lihat Alur →</span>
+            <span class="musthalah-btn-arrow">Alur →</span>
           </button>
         </div>
         
-        <div id="musthalah-info-panel" style="padding: 14px 16px; border-radius: 8px; background: rgba(0, 0, 0, 0.02); border: 1px solid var(--apple-border); transition: all 0.25s ease;">
+        <div id="musthalah-info-panel" class="musthalah-info-panel">
           <div style="display: flex; align-items: center; justify-content: space-between; margin-bottom: 8px;">
-            <strong id="musthalah-title" style="font-size: 14.5px; color: var(--apple-dark);">Muttasil (مُتَّصِل)</strong>
+            <strong id="musthalah-title" style="font-size: 14.5px; color: var(--ink-primary);">Muttasil (مُتَّصِل)</strong>
             <span id="musthalah-status-badge" class="badge b-sahih" style="margin: 0; font-size: 11px; padding: 3px 10px;">Sahih / Hasan</span>
           </div>
-          <p id="musthalah-desc" style="font-size: 13px; line-height: 1.5; color: var(--text-muted); margin: 0;">
+          <p id="musthalah-desc" style="font-size: 13px; line-height: 1.6; color: var(--ink-secondary); margin: 0;">
             Rantai transmisi yang bersambung tanpa terputus sama sekali dari awal hingga akhir. Setiap perawi mendengar/menerima langsung dari guru sebelum dirinya. Ini adalah salah satu syarat utama hadis dinilai shahih/hasan.
           </p>
         </div>
       </div>
-      
+
+      <!-- Panel Kanan: Simulator Alur Visual -->
+      <div class="musthalah-right">
+        <div style="font-size: 12px; font-weight: 700; color: var(--tadhhib-gold); text-transform: uppercase; letter-spacing: 0.05em; margin-bottom: 12px; display: flex; align-items: center; gap: 6px;">
+          <span>Bagan Alur Silsilah Transmisi</span>
+        </div>
+        <div class="sim-flow-chain">
+          <!-- Node 1: Rasulullah -->
+          <div id="sim-node-rasul" class="sim-node sim-node-connected">
+            <div class="sim-node-icon">ﷺ</div>
+            <div class="sim-node-meta">
+              <div class="sim-node-title" id="sim-lbl-rasul">Rasulullah ﷺ</div>
+              <div class="sim-node-sub" id="sim-sub-rasul">Sumber Sabda Pertama</div>
+            </div>
+          </div>
+          <!-- Conn 1 -->
+          <div id="sim-conn-1" class="sim-conn sim-conn-connected">
+            <div class="sim-conn-line"></div>
+            <div class="sim-conn-arrow">▼</div>
+          </div>
+          <!-- Node 2: Sahabat -->
+          <div id="sim-node-sahabat" class="sim-node sim-node-connected">
+            <div class="sim-node-icon">صح</div>
+            <div class="sim-node-meta">
+              <div class="sim-node-title" id="sim-lbl-sahabat">Sahabat Nabi (الصحابي)</div>
+              <div class="sim-node-sub" id="sim-sub-sahabat">Mendengar langsung</div>
+            </div>
+          </div>
+          <!-- Conn 2 -->
+          <div id="sim-conn-2" class="sim-conn sim-conn-connected">
+            <div class="sim-conn-line"></div>
+            <div class="sim-conn-arrow">▼</div>
+          </div>
+          <!-- Node 3: Tabiin -->
+          <div id="sim-node-tabiin" class="sim-node sim-node-connected">
+            <div class="sim-node-icon">تب</div>
+            <div class="sim-node-meta">
+              <div class="sim-node-title" id="sim-lbl-tabiin">Tabi‘in (التابعي)</div>
+              <div class="sim-node-sub" id="sim-sub-tabiin">Mendengar dari Sahabat</div>
+            </div>
+          </div>
+          <!-- Conn 3 -->
+          <div id="sim-conn-3" class="sim-conn sim-conn-connected">
+            <div class="sim-conn-line"></div>
+            <div class="sim-conn-arrow">▼</div>
+          </div>
+          <!-- Node 4: Tabiut Tabiin -->
+          <div id="sim-node-tabiut" class="sim-node sim-node-connected">
+            <div class="sim-node-icon">رو</div>
+            <div class="sim-node-meta">
+              <div class="sim-node-title" id="sim-lbl-tabiut">Tabi‘ut Tabi‘in</div>
+              <div class="sim-node-sub" id="sim-sub-tabiut">Mendengar dari Tabi‘in</div>
+            </div>
+          </div>
+          <!-- Conn 4 -->
+          <div id="sim-conn-4" class="sim-conn sim-conn-connected">
+            <div class="sim-conn-line"></div>
+            <div class="sim-conn-arrow">▼</div>
+          </div>
+          <!-- Node 5: Imam Mukharrij -->
+          <div id="sim-node-imam" class="sim-node sim-node-connected">
+            <div class="sim-node-icon">كتاب</div>
+            <div class="sim-node-meta">
+              <div class="sim-node-title" id="sim-lbl-imam">Imam Penyusun (Mukharrij)</div>
+              <div class="sim-node-sub" id="sim-sub-imam">Mencatat dalam Kitab Induk</div>
+            </div>
+          </div>
+        </div>
+      </div>
     </div>
   </div>
 </div>
@@ -463,6 +564,7 @@
               <line x1="10" y1="12" x2="14" y2="12"></line>
             </svg>
           </button>
+          <span class="kbd-shortcut" title="Tekan Ctrl+K atau ⌘K untuk mencari cepat">⌘K</span>
           <button class="search-btn" onclick="doSearchPage()">Cari</button>
         </div>
         <div class="filter-row" id="filter-row-cari" style="justify-content:center; margin:0.5rem 0 0;">
@@ -613,33 +715,33 @@
   </div>
 </footer>
 
-<script src="app.js?v=67" defer></script>
+<script src="app.js?v=69" defer></script>
 
-<!-- Mobile Bottom Navigation -->
+<!-- Mobile Bottom Navigation (Streamlined 5 Core Tabs) -->
 <nav class="mobile-bottom-nav">
   <a href="#" class="active" data-page="beranda" onclick="showPage('beranda'); return false;">
-    <svg width="20" height="20" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24">
+    <svg width="20" height="20" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
       <path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"></path>
       <polyline points="9 22 9 12 15 12 15 22"></polyline>
     </svg>
     <span>Beranda</span>
   </a>
   <a href="#" data-page="cari" onclick="showPage('cari'); return false;">
-    <svg width="20" height="20" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24">
+    <svg width="20" height="20" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
       <circle cx="11" cy="11" r="8"></circle>
       <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
     </svg>
     <span>Cari</span>
   </a>
   <a href="#" data-page="jelajah" onclick="showPage('jelajah'); return false;">
-    <svg width="20" height="20" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24">
+    <svg width="20" height="20" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
       <path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"></path>
       <path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"></path>
     </svg>
     <span>Jelajah</span>
   </a>
   <a href="#" data-page="perawi" onclick="showPage('perawi'); return false;">
-    <svg width="20" height="20" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24">
+    <svg width="20" height="20" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
       <path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"></path>
       <circle cx="9" cy="7" r="4"></circle>
       <path d="M23 21v-2a4 4 0 0 0-3-3.87"></path>
@@ -648,18 +750,10 @@
     <span>Perawi</span>
   </a>
   <a href="#" data-page="favorit" onclick="showPage('favorit'); return false;">
-    <svg width="20" height="20" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24">
+    <svg width="20" height="20" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
       <path d="M19 21l-7-5-7 5V5a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2z"></path>
     </svg>
     <span>Kajian</span>
-  </a>
-  <a href="#" data-page="tentang" onclick="showPage('tentang'); return false;">
-    <svg width="20" height="20" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24">
-      <circle cx="12" cy="12" r="10"></circle>
-      <line x1="12" y1="16" x2="12" y2="12"></line>
-      <line x1="12" y1="8" x2="12.01" y2="8"></line>
-    </svg>
-    <span>Tentang</span>
   </a>
 </nav>
 
@@ -683,7 +777,7 @@
 <!-- Force reload if SW version mismatch -->
 <script>
 (function() {
-  var EXPECTED_SW = "saung-hadis-cache-v64";
+  var EXPECTED_SW = "saung-hadis-cache-v70";
   var saved = localStorage.getItem("sw_version");
   if (saved && saved !== EXPECTED_SW) {
     localStorage.setItem("sw_version", EXPECTED_SW);
