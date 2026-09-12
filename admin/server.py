@@ -711,6 +711,7 @@ PAGE = '''<!DOCTYPE html>
     border-radius: 0 6px 6px 0;
   }
 
+  dialog:not([open]) { display: none !important; }
   dialog {
     border: 1px solid var(--border);
     border-radius: 12px;
@@ -2784,9 +2785,9 @@ function renderResultDisplay(){
     mutarjim: '🌐 Al-Mutarjim — Penerjemah &amp; Transliterasi Baku Syariat',
     mukharrij: '📚 Al-Mukharrij — Takhrij &amp; Katalog Mukhrij Kutubut Tis‘ah',
     musnid: '🧬 Al-Musnid — Silsilah Sanad Multijalur &amp; Madār Hadis',
-    rijal: '⚖️ Al-Mu\'addil — Validasi Rijal &amp; Jarh wa Ta‘dil',
-    syarih: '📖 Asy-Syarih — Syarah &amp; Fawa\'id Ilmiah',
-    auditor: '🕵️ Al-Muhaqqiq — Audit Anti-Halusinasi &amp; Catatan Kaki'
+    rijal: "⚖️ Al-Mu'addil — Validasi Rijal &amp; Jarh wa Ta‘dil",
+    syarih: "📖 Asy-Syarih — Syarah &amp; Fawa'id Ilmiah",
+    auditor: "🕵️ Al-Muhaqqiq — Audit Anti-Halusinasi &amp; Catatan Kaki"
   };
 
   let html = '';
