@@ -110,9 +110,15 @@ def get_batch_status_data():
         'recent': recent
     }
 
-PAGE = '''<!DOCTYPE html><html lang="id"><head><meta charset="UTF-8">
+PAGE = '''<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Panel Data, AI Studio &amp; Live Batch — Saung Hadis</title>
+<title>Saung Hadis — Admin &amp; AI Studio</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Amiri:ital,wght@0,400;0,700;1,400&family=Inter:wght@400;500;600;700&family=Scheherazade+New:wght@400;700&display=swap" rel="stylesheet">
 <style>
   :root {
     --bg: #f8fafc;
@@ -121,128 +127,295 @@ PAGE = '''<!DOCTYPE html><html lang="id"><head><meta charset="UTF-8">
     --border: #e2e8f0;
     --border-hover: #cbd5e1;
     --ink: #0f172a;
-    --ink-secondary: #334155;
+    --ink-secondary: #475569;
     --mute: #64748b;
-    --accent: #d97706;
-    --accent-light: #fef3c7;
+    --accent: #0284c7;
+    --accent-light: #e0f2fe;
+    --accent-dark: #0369a1;
+    --gold: #d97706;
+    --gold-light: #fef3c7;
     --ok: #16a34a;
     --ok-light: #dcfce7;
     --err: #dc2626;
     --err-light: #fee2e2;
   }
-  * { box-sizing: border-box; }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
   body {
-    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Inter", Helvetica, Arial, sans-serif;
-    margin: 0;
+    font-family: 'Inter', -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
     background: var(--bg);
     color: var(--ink);
     line-height: 1.5;
     -webkit-font-smoothing: antialiased;
   }
+  
+  /* Header */
   header {
     background: var(--surface);
     border-bottom: 1px solid var(--border);
-    padding: 14px 24px;
+    padding: 12px 24px;
     display: flex;
     justify-content: space-between;
     align-items: center;
+    position: sticky;
+    top: 0;
+    z-index: 50;
   }
-  .header-brand {
+  .brand {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+  }
+  .brand-logo {
+    width: 34px;
+    height: 34px;
+    border-radius: 9px;
+    background: #0f172a;
+    color: #ffffff;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-weight: 700;
+    font-size: 17px;
+    letter-spacing: -0.02em;
+  }
+  .brand-text h1 {
+    font-size: 15px;
+    font-weight: 700;
+    color: var(--ink);
+    letter-spacing: -0.01em;
+  }
+  .brand-text p {
+    font-size: 11.5px;
+    color: var(--mute);
+  }
+  .header-actions {
     display: flex;
     align-items: center;
     gap: 10px;
   }
-  .header-logo {
-    width: 32px;
-    height: 32px;
-    border-radius: 8px;
-    background: var(--accent-light);
-    color: var(--accent);
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    font-weight: 800;
-    font-size: 16px;
-  }
-  .header-title {
-    font-size: 16px;
-    font-weight: 700;
-    color: var(--ink);
-    margin: 0;
-  }
-  .header-meta {
+  .badge-status {
     font-size: 12px;
-    color: var(--mute);
-  }
-  nav {
-    display: flex;
+    padding: 4px 10px;
+    border-radius: 999px;
+    font-weight: 600;
+    display: inline-flex;
+    align-items: center;
     gap: 6px;
-    padding: 10px 24px 0;
-    border-bottom: 1px solid var(--border);
+    background: var(--ok-light);
+    color: var(--ok);
+    border: 1px solid #bbf7d0;
+  }
+  .badge-status.warn {
+    background: var(--gold-light);
+    color: var(--gold);
+    border-color: #fde68a;
+  }
+  .link-website {
+    font-size: 12.5px;
+    color: var(--ink-secondary);
+    text-decoration: none;
+    padding: 5px 10px;
+    border-radius: 6px;
+    border: 1px solid var(--border);
+    transition: all 0.15s;
+  }
+  .link-website:hover {
+    background: var(--surface-subtle);
+    color: var(--ink);
+  }
+
+  /* Nav Tabs */
+  nav.main-nav {
     background: var(--surface);
+    border-bottom: 1px solid var(--border);
+    padding: 0 24px;
+    display: flex;
+    gap: 4px;
     overflow-x: auto;
   }
-  nav button {
+  .nav-btn {
     font: inherit;
     font-size: 13.5px;
-    padding: 9px 16px;
+    font-weight: 500;
+    padding: 12px 16px;
     border: none;
     background: none;
     cursor: pointer;
-    border-bottom: 2px solid transparent;
     color: var(--mute);
-    font-weight: 500;
-    transition: all 0.15s ease;
+    border-bottom: 2px solid transparent;
+    display: inline-flex;
+    align-items: center;
+    gap: 7px;
     white-space: nowrap;
+    transition: all 0.15s;
   }
-  nav button:hover {
+  .nav-btn:hover {
     color: var(--ink);
   }
-  nav button.on {
-    color: var(--accent);
-    border-bottom-color: var(--accent);
+  .nav-btn.active {
+    color: var(--ink);
     font-weight: 700;
+    border-bottom-color: var(--ink);
   }
-  nav button.tab-batch {
-    color: #059669;
-  }
-  nav button.tab-batch.on {
-    border-bottom-color: #059669;
-  }
-  nav button.tab-ai {
-    color: var(--accent);
-    font-weight: 700;
-  }
-  nav button.tab-ai.on {
+  .nav-btn.special-ai.active {
+    color: var(--accent-dark);
     border-bottom-color: var(--accent);
   }
+
+  /* Container */
   main {
-    padding: 24px;
-    max-width: 1180px;
+    max-width: 1200px;
     margin: 0 auto;
+    padding: 24px 20px 48px;
   }
-  .bar {
+
+  /* Cards */
+  .card {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    padding: 20px;
+    margin-bottom: 18px;
+    box-shadow: 0 1px 2px rgba(0,0,0,0.02);
+  }
+  .card-header {
     display: flex;
-    gap: 8px;
+    justify-content: space-between;
+    align-items: center;
     margin-bottom: 16px;
+    flex-wrap: wrap;
+    gap: 10px;
   }
-  input[type=text], select {
+  .card-title {
+    font-size: 16px;
+    font-weight: 700;
+    color: var(--ink);
+    letter-spacing: -0.01em;
+  }
+  .card-subtitle {
+    font-size: 12.5px;
+    color: var(--mute);
+    margin-top: 2px;
+  }
+
+  /* Buttons & Controls */
+  .btn {
     font: inherit;
-    padding: 9px 12px;
+    font-size: 12.5px;
+    font-weight: 600;
+    padding: 7px 14px;
+    border-radius: 7px;
+    border: 1px solid var(--border);
+    background: var(--surface);
+    color: var(--ink-secondary);
+    cursor: pointer;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 6px;
+    transition: all 0.15s ease;
+    text-decoration: none;
+  }
+  .btn:hover {
+    background: var(--surface-subtle);
+    border-color: var(--border-hover);
+    color: var(--ink);
+  }
+  .btn:disabled {
+    opacity: 0.55;
+    cursor: not-allowed;
+  }
+  .btn-primary {
+    background: #0f172a;
+    color: #ffffff;
+    border-color: #0f172a;
+  }
+  .btn-primary:hover:not(:disabled) {
+    background: #1e293b;
+    border-color: #1e293b;
+    color: #ffffff;
+  }
+  .btn-accent {
+    background: var(--accent);
+    color: #ffffff;
+    border-color: var(--accent);
+  }
+  .btn-accent:hover:not(:disabled) {
+    background: var(--accent-dark);
+    border-color: var(--accent-dark);
+    color: #ffffff;
+  }
+  .btn-gold {
+    background: var(--gold);
+    color: #ffffff;
+    border-color: var(--gold);
+  }
+  .btn-gold:hover:not(:disabled) {
+    background: #b45309;
+    border-color: #b45309;
+    color: #ffffff;
+  }
+  .btn-sm {
+    padding: 5px 10px;
+    font-size: 11.5px;
+  }
+
+  /* Form Elements */
+  input[type=text], select, textarea {
+    font: inherit;
+    font-size: 13px;
+    padding: 8px 12px;
     border: 1px solid var(--border);
     border-radius: 8px;
     background: var(--surface);
     color: var(--ink);
-    font-size: 13.5px;
     outline: none;
     transition: border-color 0.15s, box-shadow 0.15s;
   }
   input[type=text]:focus, select:focus, textarea:focus {
     border-color: var(--accent);
-    box-shadow: 0 0 0 3px rgba(217, 119, 6, 0.12);
+    box-shadow: 0 0 0 3px rgba(2, 132, 199, 0.12);
   }
-  input[type=text] { flex: 1; }
-  .stat { color: var(--mute); font-size: 13px; margin-bottom: 14px; }
+  label {
+    display: block;
+    font-size: 12px;
+    font-weight: 600;
+    color: var(--ink-secondary);
+    margin-bottom: 5px;
+  }
+
+  /* Sub Filter Pills (for Verification) */
+  .pill-bar {
+    display: flex;
+    gap: 6px;
+    margin-bottom: 14px;
+    overflow-x: auto;
+    padding-bottom: 2px;
+  }
+  .pill-btn {
+    font: inherit;
+    font-size: 12.5px;
+    font-weight: 500;
+    padding: 6px 14px;
+    border-radius: 999px;
+    border: 1px solid var(--border);
+    background: var(--surface);
+    color: var(--ink-secondary);
+    cursor: pointer;
+    transition: all 0.15s;
+  }
+  .pill-btn:hover {
+    background: var(--surface-subtle);
+    color: var(--ink);
+  }
+  .pill-btn.active {
+    background: var(--ink);
+    color: #ffffff;
+    border-color: var(--ink);
+    font-weight: 600;
+  }
+
+  /* Table Style */
   table {
     width: 100%;
     border-collapse: collapse;
@@ -250,164 +423,56 @@ PAGE = '''<!DOCTYPE html><html lang="id"><head><meta charset="UTF-8">
     border: 1px solid var(--border);
     border-radius: 10px;
     overflow: hidden;
-    box-shadow: 0 1px 3px rgba(0,0,0,0.02);
+    font-size: 13px;
   }
   th {
-    text-align: left;
-    font-size: 11.5px;
-    letter-spacing: .04em;
-    text-transform: uppercase;
-    color: var(--mute);
-    padding: 10px 14px;
-    border-bottom: 1px solid var(--border);
-    font-weight: 700;
     background: var(--surface-subtle);
+    padding: 10px 14px;
+    font-size: 11.5px;
+    text-transform: uppercase;
+    letter-spacing: 0.04em;
+    color: var(--mute);
+    font-weight: 700;
+    text-align: left;
+    border-bottom: 1px solid var(--border);
   }
   td {
     padding: 12px 14px;
     border-bottom: 1px solid #f1f5f9;
-    font-size: 13.5px;
     vertical-align: top;
   }
-  td .ar { direction: rtl; font-size: 18px; font-family: 'Scheherazade New', 'Amiri', serif; line-height: 1.6; }
-  td .src { color: var(--mute); font-size: 12px; margin-top: 4px; }
-  button.aksi {
-    font: inherit;
-    font-size: 12.5px;
-    padding: 6px 12px;
-    border-radius: 6px;
-    border: 1px solid var(--border);
-    background: var(--surface);
-    color: var(--ink-secondary);
-    cursor: pointer;
-    font-weight: 500;
-    transition: all 0.15s ease;
-  }
-  button.aksi:hover {
-    background: var(--surface-subtle);
-    border-color: var(--border-hover);
+  td .ar {
+    direction: rtl;
+    font-family: 'Scheherazade New', 'Amiri', serif;
+    font-size: 18px;
+    line-height: 1.7;
     color: var(--ink);
   }
-  button.aksi.utama {
-    background: var(--ink);
-    color: #fff;
-    border-color: var(--ink);
-    font-weight: 600;
-  }
-  button.aksi.utama:hover {
-    background: #1e293b;
-  }
-  button.aksi.emas {
-    background: var(--accent);
-    color: #fff;
-    border-color: var(--accent);
-    font-weight: 600;
-  }
-  button.aksi.emas:hover {
-    background: #b45309;
+  td .src {
+    font-size: 11.5px;
+    color: var(--mute);
+    margin-top: 4px;
   }
   .tag {
+    display: inline-block;
     font-size: 11px;
-    padding: 2px 8px;
-    border-radius: 6px;
+    font-weight: 600;
+    padding: 2px 7px;
+    border-radius: 5px;
     background: var(--surface-subtle);
     color: var(--mute);
-    white-space: nowrap;
     border: 1px solid var(--border);
-  }
-  .pager { margin: 16px 0; display: flex; gap: 6px; }
-  .pager button {
-    font: inherit;
-    padding: 6px 12px;
-    border: 1px solid var(--border);
-    background: var(--surface);
-    border-radius: 6px;
-    cursor: pointer;
-  }
-  dialog {
-    border: 1px solid var(--border);
-    border-radius: 12px;
-    padding: 24px;
-    width: min(500px, 92vw);
-    box-shadow: 0 10px 30px rgba(0,0,0,0.1);
-  }
-  dialog::backdrop { background: rgba(15, 23, 42, 0.4); }
-  textarea {
-    width: 100%;
-    min-height: 110px;
-    font: inherit;
-    padding: 10px 12px;
-    border: 1px solid var(--border);
-    border-radius: 8px;
-    background: var(--surface);
-    color: var(--ink);
-    font-size: 13.5px;
-    line-height: 1.6;
-    outline: none;
-  }
-  label {
-    font-size: 12.5px;
-    font-weight: 600;
-    color: var(--ink-secondary);
-    display: block;
-    margin: 12px 0 5px;
-  }
-  .warn { color: #b45309; font-size: 12px; }
-
-  /* Style AI Studio & Multi-Agent */
-  .ai-card {
-    background: var(--surface);
-    border: 1px solid var(--border);
-    border-radius: 12px;
-    padding: 22px;
-    margin-bottom: 20px;
-    box-shadow: 0 1px 3px rgba(0,0,0,0.02);
-  }
-  .ai-grid {
-    display: grid;
-    grid-template-columns: 1fr 1.25fr;
-    gap: 22px;
-  }
-  @media(max-width: 900px){ .ai-grid { grid-template-columns: 1fr; } }
-  .ai-res-box {
-    background: #fafafa;
-    border: 1px solid var(--border);
-    border-radius: 8px;
-    padding: 18px;
-    white-space: pre-wrap;
-    font-family: inherit;
-    font-size: 13.5px;
-    line-height: 1.65;
-    max-height: 520px;
-    overflow-y: auto;
-    color: var(--ink);
-  }
-  .badge-free {
-    background: var(--ok-light);
-    color: var(--ok);
-    font-size: 11.5px;
-    font-weight: 700;
-    padding: 3px 8px;
-    border-radius: 6px;
-    border: 1px solid #bbf7d0;
-  }
-  .badge-active {
-    background: var(--accent-light);
-    color: var(--accent);
-    font-size: 11.5px;
-    font-weight: 700;
-    padding: 3px 8px;
-    border-radius: 6px;
-    border: 1px solid #fde68a;
   }
 
+  /* Worker Grid */
   .workers-grid {
     display: grid;
     grid-template-columns: repeat(3, 1fr);
     gap: 14px;
   }
-  @media(max-width: 990px){ .workers-grid { grid-template-columns: repeat(2, 1fr); } }
-  @media(max-width: 650px){ .workers-grid { grid-template-columns: 1fr; } }
+  @media(max-width: 990px) { .workers-grid { grid-template-columns: repeat(2, 1fr); } }
+  @media(max-width: 640px) { .workers-grid { grid-template-columns: 1fr; } }
+  
   .worker-card {
     background: #ffffff;
     border: 1px solid var(--border);
@@ -416,94 +481,205 @@ PAGE = '''<!DOCTYPE html><html lang="id"><head><meta charset="UTF-8">
     display: flex;
     flex-direction: column;
     justify-content: space-between;
-    box-shadow: 0 1px 2px rgba(0,0,0,0.01);
     transition: border-color 0.15s, box-shadow 0.15s;
   }
   .worker-card:hover {
     border-color: var(--border-hover);
-    box-shadow: 0 3px 10px rgba(0,0,0,0.03);
+    box-shadow: 0 4px 12px rgba(0,0,0,0.03);
   }
-  .worker-header {
+  .worker-top {
     display: flex;
-    align-items: center;
+    align-items: flex-start;
     gap: 10px;
-    margin-bottom: 8px;
+    margin-bottom: 10px;
   }
-  .worker-icon {
-    width: 34px;
-    height: 34px;
+  .worker-icon-box {
+    width: 36px;
+    height: 36px;
     border-radius: 8px;
     background: var(--surface-subtle);
     border: 1px solid var(--border);
     display: flex;
     align-items: center;
     justify-content: center;
-    font-size: 17px;
+    font-size: 18px;
     flex-shrink: 0;
   }
-  .worker-title {
+  .worker-name {
     font-size: 13.5px;
     font-weight: 700;
     color: var(--ink);
-    line-height: 1.3;
+    line-height: 1.25;
   }
-  .worker-artitle {
-    font-family: 'Scheherazade New', 'Amiri', serif;
-    font-size: 13px;
-    color: var(--accent);
+  .worker-ar {
+    font-family: 'Amiri', serif;
+    font-size: 12px;
+    color: var(--gold);
     direction: rtl;
   }
   .worker-desc {
     font-size: 12px;
-    color: var(--mute);
-    line-height: 1.5;
+    color: var(--ink-secondary);
+    line-height: 1.45;
     margin-bottom: 14px;
-    min-height: 48px;
+    min-height: 36px;
   }
-  .worker-model-box {
-    margin-top: auto;
+  .worker-footer {
     padding-top: 10px;
     border-top: 1px dashed var(--border);
   }
-  .worker-status {
+  .worker-status-badge {
     font-size: 11px;
     padding: 2px 7px;
-    border-radius: 6px;
+    border-radius: 5px;
     background: var(--surface-subtle);
     color: var(--mute);
     border: 1px solid var(--border);
     font-weight: 600;
+    white-space: nowrap;
   }
-  .worker-status.ok { background: var(--ok-light); color: var(--ok); border-color: #bbf7d0; }
-  .worker-status.err { background: var(--err-light); color: var(--err); border-color: #fecaca; }
+  .worker-status-badge.ok { background: var(--ok-light); color: var(--ok); border-color: #bbf7d0; }
+  .worker-status-badge.err { background: var(--err-light); color: var(--err); border-color: #fecaca; }
 
-  .result-tabs {
-    display: flex;
-    gap: 6px;
-    margin-bottom: 10px;
-    overflow-x: auto;
-    padding-bottom: 4px;
-  }
-  .rtab {
-    font: inherit;
-    font-size: 12px;
-    padding: 6px 12px;
+  /* Quick Actions Toolbar */
+  .quick-bar {
+    background: var(--surface-subtle);
     border: 1px solid var(--border);
+    border-radius: 8px;
+    padding: 10px 14px;
+    margin-bottom: 16px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 8px;
+  }
+
+  /* Research Console Grid */
+  .console-grid {
+    display: grid;
+    grid-template-columns: 1fr 1.3fr;
+    gap: 20px;
+  }
+  @media(max-width: 900px) { .console-grid { grid-template-columns: 1fr; } }
+
+  .arabic-box {
+    direction: rtl;
+    font-family: 'Scheherazade New', 'Amiri', serif;
+    font-size: 17px;
+    line-height: 1.8;
+    background: #fafaf9;
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    padding: 12px 14px;
+    color: #1c1917;
+    width: 100%;
+    min-height: 110px;
+  }
+
+  /* Divisions Checklist */
+  .div-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 8px;
+    background: var(--surface-subtle);
+    padding: 12px;
+    border-radius: 8px;
+    border: 1px solid var(--border);
+    margin-top: 6px;
+    margin-bottom: 16px;
+  }
+  .div-label {
+    display: flex;
+    align-items: center;
+    gap: 7px;
+    font-size: 12.5px;
+    color: var(--ink-secondary);
+    cursor: pointer;
+    user-select: none;
+    margin: 0;
+  }
+  .div-label input[type=checkbox] {
+    accent-color: var(--accent);
+    cursor: pointer;
+  }
+
+  /* Output Viewer */
+  .report-viewer {
+    background: #ffffff;
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    padding: 16px;
+    min-height: 380px;
+    max-height: 540px;
+    overflow-y: auto;
+    font-size: 13px;
+    line-height: 1.65;
+    color: var(--ink);
+  }
+  .report-section {
+    margin-bottom: 18px;
+    padding-bottom: 14px;
+    border-bottom: 1px solid var(--border);
+  }
+  .report-section:last-child {
+    border-bottom: none;
+    margin-bottom: 0;
+    padding-bottom: 0;
+  }
+  .report-heading {
+    font-size: 14px;
+    font-weight: 700;
+    color: var(--ink);
+    margin-bottom: 8px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 6px;
+  }
+  .report-meta {
+    font-size: 11px;
+    font-weight: normal;
+    color: var(--mute);
+    background: var(--surface-subtle);
+    padding: 2px 7px;
+    border-radius: 4px;
+    border: 1px solid var(--border);
+  }
+  .report-content {
+    white-space: pre-wrap;
+    font-family: inherit;
+  }
+
+  /* Result Tabs */
+  .res-tab-bar {
+    display: flex;
+    gap: 5px;
+    overflow-x: auto;
+    padding-bottom: 8px;
+    margin-bottom: 10px;
+  }
+  .res-tab {
+    font: inherit;
+    font-size: 11.5px;
+    font-weight: 600;
+    padding: 5px 11px;
     border-radius: 6px;
+    border: 1px solid var(--border);
     background: var(--surface);
     color: var(--mute);
     cursor: pointer;
-    font-weight: 600;
     white-space: nowrap;
-    transition: all 0.15s ease;
+    transition: all 0.15s;
   }
-  .rtab:hover {
-    color: var(--ink);
+  .res-tab:hover {
     background: var(--surface-subtle);
+    color: var(--ink);
   }
-  .rtab.on {
+  .res-tab.active {
     background: var(--ink);
-    color: #fff;
+    color: #ffffff;
     border-color: var(--ink);
   }
 
@@ -513,391 +689,775 @@ PAGE = '''<!DOCTYPE html><html lang="id"><head><meta charset="UTF-8">
   .feed-card {
     background: var(--surface);
     border: 1px solid var(--border);
-    border-radius: 10px;
-    padding: 16px;
-    margin-bottom: 14px;
+    border-radius: 8px;
+    padding: 14px;
+    margin-bottom: 10px;
   }
-  .feed-card .feed-header {
+  .feed-header {
     display: flex;
     justify-content: space-between;
     align-items: baseline;
-    margin-bottom: 10px;
+    margin-bottom: 8px;
     border-bottom: 1px solid var(--surface-subtle);
-    padding-bottom: 8px;
-  }
-  .feed-card .ar-box {
-    direction: rtl;
-    font-size: 18px;
-    font-family: 'Scheherazade New', 'Amiri', serif;
-    line-height: 1.7;
-    color: var(--ink);
-    background: #fafafa;
-    padding: 12px 14px;
-    border-radius: 8px;
-    margin-bottom: 10px;
-    border: 1px solid var(--border);
-  }
-  .feed-card .id-text {
-    font-size: 13.5px;
-    line-height: 1.6;
-    color: var(--ink-secondary);
-    margin-bottom: 10px;
+    padding-bottom: 6px;
   }
   .feed-card .fawaid-box {
     background: #fffbeb;
-    border-left: 3px solid var(--accent);
-    padding: 10px 14px;
-    font-size: 13px;
-    line-height: 1.6;
+    border-left: 3px solid var(--gold);
+    padding: 8px 12px;
+    font-size: 12.5px;
+    line-height: 1.5;
     color: #78350f;
-    border-radius: 0 8px 8px 0;
+    border-radius: 0 6px 6px 0;
   }
-</style></head><body>
+
+  dialog {
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    padding: 22px;
+    width: min(480px, 92vw);
+    box-shadow: 0 12px 30px rgba(0,0,0,0.12);
+  }
+  dialog::backdrop { background: rgba(15, 23, 42, 0.4); }
+</style>
+</head>
+<body>
+
+<!-- Header Sticky -->
 <header>
-  <div class="header-brand">
-    <div class="header-logo">S</div>
-    <div>
-      <h1 class="header-title">Saung Hadis — Admin &amp; AI Studio</h1>
-      <span class="header-meta">Database Master Lokal · 9router Connected</span>
+  <div class="brand">
+    <div class="brand-logo">S</div>
+    <div class="brand-text">
+      <h1>Saung Hadis — Panel Admin &amp; AI Studio</h1>
+      <p>Database Master Lokal · 9router Multi-Agent Suite</p>
     </div>
   </div>
-  <div>
-    <span class="badge-free" id="header-conn-status">● Sistem Siap</span>
+  <div class="header-actions">
+    <span class="badge-status" id="header-conn-status">● 9router Siap</span>
+    <a href="http://localhost:3000" target="_blank" class="link-website">Buka Website PWA ↗</a>
   </div>
 </header>
-<nav>
-  <button data-tab="grading" class="on">Grading</button>
-  <button data-tab="syarah">Syarah</button>
-  <button data-tab="takhrij">Takhrij</button>
-  <button data-tab="rawi">Perawi</button>
-  <button data-tab="ringkasan">Ringkasan</button>
-  <button data-tab="batch" class="tab-batch">⚡ Live Batch Monitor</button>
-  <button data-tab="ai" class="tab-ai">✨ AI Studio (9router)</button>
+
+<!-- Main Navigation (3 Clean Tabs) -->
+<nav class="main-nav">
+  <button class="nav-btn special-ai active" id="tabbtn-ai" onclick="pindahNav('ai')">
+    🤖 AI Research Suite
+  </button>
+  <button class="nav-btn" id="tabbtn-batch" onclick="pindahNav('batch')">
+    ⚡ Live Batch Monitor
+  </button>
+  <button class="nav-btn" id="tabbtn-verif" onclick="pindahNav('verif')">
+    📋 Verifikasi Data
+  </button>
 </nav>
+
 <main>
-  <div id="default-panel">
-    <div class="bar">
-      <input type="text" id="q" placeholder="cari... (id hadis / nama / teks)">
-      <button class="aksi" onclick="muat(1)">Cari</button>
-      <button class="aksi" onclick="bangunEtalase()">🔨 Bangun Etalase</button>
+
+  <!-- ========================================================
+       1. PANEL AI RESEARCH SUITE
+       ======================================================== -->
+  <div id="panel-ai">
+    <!-- Card 1: Divisi Pekerja AI -->
+    <div class="card">
+      <div class="card-header">
+        <div>
+          <div class="card-title">✨ Divisi Karyawan AI Peneliti Saung Hadis</div>
+          <div class="card-subtitle">
+            Pilih model 9router untuk setiap pekerja. Bebas pilih model gratis atau premium sesuai API key Bos.
+          </div>
+        </div>
+        <div style="display:flex; gap:8px; align-items:center;">
+          <span id="ai-models-count-badge" class="badge-status">Memuat model...</span>
+          <button class="btn btn-primary" onclick="simpanSemuaPekerja()">💾 Simpan Penugasan Tim</button>
+        </div>
+      </div>
+
+      <!-- Quick Action Bar -->
+      <div class="quick-bar">
+        <span style="font-size:12px; font-weight:600; color:var(--ink);">⚡ Setel Model Sekaligus:</span>
+        <div style="display:flex; gap:6px; flex-wrap:wrap;">
+          <button class="btn btn-sm" onclick="terapkanSatuModel('Kira/qwen3.8-flash-free')">⚡ Semua: Qwen 3.8 Flash (Gratis · Cepat)</button>
+          <button class="btn btn-sm" onclick="terapkanSatuModel('Kira/glm-5.3-free')">⚡ Semua: GLM 5.3 (Gratis)</button>
+          <button class="btn btn-sm" onclick="terapkanModelPilihanKeSemua()">🔗 Samakan ke Model Pekerja 1</button>
+        </div>
+      </div>
+
+      <!-- Workers Cards Grid -->
+      <div class="workers-grid" id="workers-container">
+        <!-- Rendered by JS -->
+      </div>
     </div>
-    <div class="stat" id="stat"></div>
-    <div id="isi"></div>
-    <div class="pager" id="pager">
-      <button onclick="muat(page-1)">‹ sebelumnya</button>
-      <button onclick="muat(page+1)">berikutnya ›</button>
+
+    <!-- Card 2: Konsol Riset Hadis -->
+    <div class="card">
+      <div class="card-header">
+        <div>
+          <div class="card-title">🚀 Konsol Riset &amp; Investigasi Hadis</div>
+          <div class="card-subtitle">Jalankan kolaborasi multi-agent untuk transliterasi syar'i, takhrij, sanad, rijal, dan syarah.</div>
+        </div>
+        <span id="research-progress-badge" class="tag">Siap Meneliti</span>
+      </div>
+
+      <div class="console-grid">
+        <!-- Sisi Kiri: Input Hadis & Pilihan Tim -->
+        <div>
+          <label>AMBIL DARI DATABASE LOKAL (KUTUBUT TIS'AH):</label>
+          <div style="display:flex; gap:8px; margin-bottom:12px;">
+            <input type="text" id="ai-hid" value="1" placeholder="ID Hadis (mis: 1)" style="width:120px;">
+            <button class="btn" onclick="ambilHadis()">📥 Ambil Hadis</button>
+          </div>
+
+          <label>MATAN ARAB HADIS:</label>
+          <textarea id="ai-matan" class="arabic-box" placeholder="Teks Arab hadis..."></textarea>
+
+          <label style="margin-top:14px;">PILIH DIVISI PEKERJA YANG DITUGASKAN:</label>
+          <div class="div-grid">
+            <label class="div-label">
+              <input type="checkbox" id="chk-mutarjim" checked> 🌐 Al-Mutarjim (Terjemah)
+            </label>
+            <label class="div-label">
+              <input type="checkbox" id="chk-mukharrij" checked> 📚 Al-Mukharrij (Takhrij)
+            </label>
+            <label class="div-label">
+              <input type="checkbox" id="chk-musnid" checked> 🧬 Al-Musnid (Sanad)
+            </label>
+            <label class="div-label">
+              <input type="checkbox" id="chk-rijal" checked> ⚖️ Al-Mu'addil (Rijal)
+            </label>
+            <label class="div-label">
+              <input type="checkbox" id="chk-syarih" checked> 📖 Asy-Syarih (Syarah)
+            </label>
+            <label class="div-label">
+              <input type="checkbox" id="chk-auditor" checked> 🕵️ Al-Muhaqqiq (Footnote)
+            </label>
+          </div>
+
+          <button id="btn-proses-suite" class="btn btn-gold" onclick="jalankanRisetTim()" style="width:100%; padding:11px; font-size:13.5px;">
+            🚀 Jalankan Riset Multi-Agent
+          </button>
+        </div>
+
+        <!-- Sisi Kanan: Hasil Penelitian -->
+        <div>
+          <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:8px;">
+            <label style="margin:0;">LAPORAN HASIL PENELITIAN:</label>
+            <span id="research-latency" style="font-size:11.5px; color:var(--mute);"></span>
+          </div>
+
+          <!-- Result Tabs -->
+          <div class="res-tab-bar" id="res-tab-bar">
+            <button class="res-tab active" onclick="switchResultTab('all', this)">📑 Semua Laporan</button>
+            <button class="res-tab" onclick="switchResultTab('mutarjim', this)">🌐 Terjemah</button>
+            <button class="res-tab" onclick="switchResultTab('mukharrij', this)">📚 Takhrij</button>
+            <button class="res-tab" onclick="switchResultTab('musnid', this)">🧬 Sanad</button>
+            <button class="res-tab" onclick="switchResultTab('rijal', this)">⚖️ Rijal</button>
+            <button class="res-tab" onclick="switchResultTab('syarih', this)">📖 Syarah</button>
+            <button class="res-tab" onclick="switchResultTab('auditor', this)">🕵️ Footnote</button>
+          </div>
+
+          <!-- Result Box -->
+          <div id="ai-research-result" class="report-viewer">
+            <div style="color:var(--mute); text-align:center; padding:40px 10px;">
+              Pilih hadis dan klik <b>"🚀 Jalankan Riset Multi-Agent"</b> untuk memulai kajian mendalam secara komprehensif.
+            </div>
+          </div>
+
+          <div style="margin-top:12px; display:flex; gap:8px; flex-wrap:wrap;">
+            <button class="btn btn-primary" id="btn-simpan-suite" onclick="simpanHasilSuiteKeDB()" style="flex:1;" disabled>
+              💾 Simpan Hasil ke Database (Draft Riset)
+            </button>
+            <button class="btn" onclick="copyHasilSuite()">📋 Salin Laporan</button>
+          </div>
+          <div id="ai-suite-msg" style="font-size:12px; color:var(--ok); margin-top:6px; font-weight:600;"></div>
+        </div>
+      </div>
     </div>
   </div>
 
-  <!-- PANEL LIVE BATCH MONITOR -->
-  <div id="batch-panel" style="display:none;">
-    <!-- Summary Cards -->
-    <div style="display:grid; grid-template-columns:repeat(auto-fit, minmax(210px, 1fr)); gap:12px; margin-bottom:14px;">
-      <div class="ai-card" style="padding:14px 16px; margin:0;">
-        <div style="font-size:11.5px; color:var(--mute); text-transform:uppercase; letter-spacing:.05em; font-weight:600;">Status Worker</div>
-        <div style="font-size:17px; font-weight:700; margin-top:6px; display:flex; align-items:center; gap:8px;">
-          <span id="batch-status-dot" style="display:inline-block; width:10px; height:10px; border-radius:50%; background:#9ca3af;"></span>
+  <!-- ========================================================
+       2. PANEL LIVE BATCH MONITOR
+       ======================================================== -->
+  <div id="panel-batch" style="display:none;">
+    <!-- Metric Stat Cards -->
+    <div style="display:grid; grid-template-columns:repeat(auto-fit, minmax(200px, 1fr)); gap:12px; margin-bottom:14px;">
+      <div class="card" style="padding:14px 16px; margin:0;">
+        <div style="font-size:11.5px; color:var(--mute); text-transform:uppercase; font-weight:600;">Status Worker</div>
+        <div style="font-size:16px; font-weight:700; margin-top:5px; display:flex; align-items:center; gap:8px;">
+          <span id="batch-status-dot" style="display:inline-block; width:9px; height:9px; border-radius:50%; background:#9ca3af;"></span>
           <span id="batch-status-label">Memeriksa...</span>
         </div>
         <div id="batch-pid-text" style="font-size:11px; color:var(--mute); margin-top:3px;">PID: -</div>
       </div>
 
-      <div class="ai-card" style="padding:14px 16px; margin:0;">
-        <div style="font-size:11.5px; color:var(--mute); text-transform:uppercase; letter-spacing:.05em; font-weight:600;">Posisi Checkpoint</div>
-        <div id="batch-checkpoint-id" style="font-size:19px; font-weight:700; margin-top:6px; color:var(--gold);">Hadis #0</div>
+      <div class="card" style="padding:14px 16px; margin:0;">
+        <div style="font-size:11.5px; color:var(--mute); text-transform:uppercase; font-weight:600;">Posisi Checkpoint</div>
+        <div id="batch-checkpoint-id" style="font-size:18px; font-weight:700; margin-top:5px; color:var(--gold);">Hadis #0</div>
         <div id="batch-checkpoint-time" style="font-size:11px; color:var(--mute); margin-top:3px;">Update: -</div>
       </div>
 
-      <div class="ai-card" style="padding:14px 16px; margin:0;">
-        <div style="font-size:11.5px; color:var(--mute); text-transform:uppercase; letter-spacing:.05em; font-weight:600;">Total Terjemah AI</div>
-        <div id="batch-total-processed" style="font-size:19px; font-weight:700; margin-top:6px; color:var(--ok);">0 / 38,932</div>
+      <div class="card" style="padding:14px 16px; margin:0;">
+        <div style="font-size:11.5px; color:var(--mute); text-transform:uppercase; font-weight:600;">Total Terjemah AI</div>
+        <div id="batch-total-processed" style="font-size:18px; font-weight:700; margin-top:5px; color:var(--ok);">0 / 38,932</div>
         <div id="batch-percent-text" style="font-size:11px; color:var(--mute); margin-top:3px;">0% selesai</div>
       </div>
 
-      <div class="ai-card" style="padding:14px 16px; margin:0;">
-        <div style="font-size:11.5px; color:var(--mute); text-transform:uppercase; letter-spacing:.05em; font-weight:600;">Metrik Batch</div>
-        <div style="font-size:15px; font-weight:600; margin-top:6px;">
-          <span style="color:var(--ok);">✓ <span id="batch-ok-count">0</span> sukses</span> · 
-          <span style="color:#dc2626;">✗ <span id="batch-err-count">0</span> gagal</span>
+      <div class="card" style="padding:14px 16px; margin:0;">
+        <div style="font-size:11.5px; color:var(--mute); text-transform:uppercase; font-weight:600;">Metrik Sukses / Gagal</div>
+        <div style="font-size:15px; font-weight:600; margin-top:5px;">
+          <span style="color:var(--ok);">✓ <span id="batch-ok-count">0</span></span> · 
+          <span style="color:var(--err);">✗ <span id="batch-err-count">0</span></span>
         </div>
         <div id="batch-active-model" style="font-size:11px; color:var(--mute); margin-top:3px; overflow:hidden; text-overflow:ellipsis; white-space:nowrap;">Model: -</div>
       </div>
     </div>
 
     <!-- Progress Bar -->
-    <div style="background:#e5e7eb; border-radius:6px; height:10px; overflow:hidden; margin-bottom:16px;">
+    <div style="background:#e2e8f0; border-radius:6px; height:8px; overflow:hidden; margin-bottom:16px;">
       <div id="batch-progress-bar" style="width:0%; height:100%; background:linear-gradient(90deg, #10b981, #059669); transition:width 0.4s ease;"></div>
     </div>
 
     <!-- Control Box -->
-    <div class="ai-card" style="margin-bottom:16px; padding:16px 20px;">
+    <div class="card" style="padding:16px 20px; margin-bottom:16px;">
       <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:12px; flex-wrap:wrap; gap:8px;">
-        <h3 style="margin:0; font-size:15px; font-weight:600;">⚡ Kontrol Eksekusi AI Otonom</h3>
-        <span style="font-size:12px; color:var(--mute);">Standar Transliterasi Baku Syariat (ā, ī, ū, ‘ayn, ḥ) Aktif</span>
+        <div class="card-title" style="font-size:15px;">⚡ Kontrol Eksekusi Batch Translator</div>
+        <span style="font-size:12px; color:var(--mute);">Transliterasi Baku Syariat (ā, ī, ū, ‘ayn, ḥ)</span>
       </div>
-      <div style="display:flex; gap:12px; flex-wrap:wrap; align-items:flex-end;">
+      <div style="display:flex; gap:10px; flex-wrap:wrap; align-items:flex-end;">
         <div style="flex:2; min-width:240px;">
-          <label style="margin:0 0 4px; font-size:12px; font-weight:600; color:var(--ink);">Model AI 9router:</label>
-          <select id="batch-model-select" style="width:100%; font-size:13px;"></select>
+          <label>Model AI 9router:</label>
+          <select id="batch-model-select" style="width:100%;"></select>
         </div>
         <div style="flex:1; min-width:130px;">
-          <label style="margin:0 0 4px; font-size:12px; font-weight:600; color:var(--ink);">Jumlah Hadis (Limit):</label>
-          <select id="batch-limit-select" style="width:100%; font-size:13px;">
+          <label>Jumlah Hadis (Limit):</label>
+          <select id="batch-limit-select" style="width:100%;">
             <option value="5">5 Hadis (Uji Cepat)</option>
             <option value="10" selected>10 Hadis</option>
             <option value="25">25 Hadis</option>
             <option value="50">50 Hadis</option>
             <option value="100">100 Hadis</option>
             <option value="500">500 Hadis</option>
-            <option value="1000">1000 Hadis</option>
           </select>
         </div>
         <div style="display:flex; gap:8px;">
-          <button id="btn-start-batch" class="aksi utama" onclick="mulaiBatch()" style="background:#059669; border-color:#059669; font-weight:600; padding:8px 16px;">
+          <button id="btn-start-batch" class="btn btn-primary" onclick="mulaiBatch()" style="background:#059669; border-color:#059669;">
             ▶ Mulai Batch
           </button>
-          <button id="btn-stop-batch" class="aksi" onclick="hentikanBatch()" style="color:#dc2626; border-color:#fca5a5; font-weight:600; padding:8px 16px;" disabled>
+          <button id="btn-stop-batch" class="btn" onclick="hentikanBatch()" style="color:#dc2626; border-color:#fca5a5;" disabled>
             ⏹ Hentikan
           </button>
-          <button class="aksi" onclick="segarkanBatch(true)" style="padding:8px 12px;" title="Segarkan status sekarang">
+          <button class="btn" onclick="segarkanBatch(true)" title="Segarkan status">
             🔄 Refresh
           </button>
         </div>
       </div>
     </div>
 
-    <!-- Dua Kolom: Live Terminal & Live Feed -->
-    <div class="ai-grid" style="grid-template-columns:1fr 1.25fr; gap:16px;">
-      <!-- Kolom 1: Live Terminal Output -->
+    <!-- 2 Kolom: Console Stream & Feed -->
+    <div class="console-grid" style="grid-template-columns:1fr 1.25fr; gap:16px;">
       <div>
         <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:8px;">
-          <h3 style="margin:0; font-size:14px; font-weight:600;">📟 Live Log Stream Worker</h3>
-          <span style="font-size:11.5px; color:var(--mute);">Auto-refresh 2.5s</span>
+          <label style="margin:0;">📟 Live Log Stream Worker</label>
+          <span style="font-size:11px; color:var(--mute);">Auto-refresh 2.5s</span>
         </div>
-        <pre id="batch-console-log" style="background:#18181b; color:#a1a1aa; padding:14px; border-radius:8px; font-family:Consolas,Monaco,monospace; font-size:12px; line-height:1.5; height:520px; overflow-y:auto; white-space:pre-wrap; border:1px solid #27272a; margin:0;">Menunggu stream log worker...</pre>
+        <pre id="batch-console-log" style="background:#18181b; color:#a1a1aa; padding:12px; border-radius:8px; font-family:Consolas,monospace; font-size:12px; line-height:1.5; height:500px; overflow-y:auto; white-space:pre-wrap; border:1px solid #27272a; margin:0;">Menunggu stream log worker...</pre>
       </div>
 
-      <!-- Kolom 2: Live Translation Feed -->
       <div>
         <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:8px;">
-          <h3 style="margin:0; font-size:14px; font-weight:600;">📜 Hasil Terjemahan Masuk Terkini</h3>
-          <span id="batch-feed-count" style="font-size:11.5px; color:var(--mute);">Terakhir diproses</span>
+          <label style="margin:0;">📜 Hasil Terjemahan Masuk Terkini</label>
+          <span id="batch-feed-count" style="font-size:11px; color:var(--mute);">Terakhir diproses</span>
         </div>
-        <div id="batch-translation-feed" style="height:520px; overflow-y:auto; padding-right:4px;">
-          <!-- Feed cards injected via JS -->
-        </div>
+        <div id="batch-translation-feed" style="height:500px; overflow-y:auto; padding-right:4px;"></div>
       </div>
     </div>
   </div>
 
-  <!-- PANEL AI STUDIO: MULTI-AGENT RESEARCH SUITE -->
-  <div id="ai-panel" style="display:none;">
-    <!-- Kartu 1: Divisi Pekerja AI -->
-    <div class="ai-card">
-      <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:10px; flex-wrap:wrap; gap:10px;">
-        <div>
-          <h2 style="margin:0; font-size:18px; font-weight:700;">✨ Divisi Karyawan AI Peneliti Saung Hadis</h2>
-          <p style="margin:4px 0 0; font-size:13px; color:var(--mute);">
-            Tiap pekerja memegang keahlian khusus. <b>Pilih sendiri model 9router</b> untuk tiap pekerja sesuai ketersediaan kuota/API key Anda.
-          </p>
-        </div>
-        <div style="display:flex; gap:8px; align-items:center;">
-          <span id="ai-status-badge" class="badge-active">Menghubungkan ke 9router...</span>
-          <button class="aksi utama" onclick="simpanSemuaPekerja()">💾 Simpan Penugasan Tim</button>
-        </div>
+  <!-- ========================================================
+       3. PANEL VERIFIKASI DATA (GRADING, SYARAH, DLL)
+       ======================================================== -->
+  <div id="panel-verif" style="display:none;">
+    <div class="card">
+      <!-- Sub Filters -->
+      <div class="pill-bar">
+        <button class="pill-btn active" data-sub="grading" onclick="gantiSubVerif('grading', this)">Grading</button>
+        <button class="pill-btn" data-sub="syarah" onclick="gantiSubVerif('syarah', this)">Syarah</button>
+        <button class="pill-btn" data-sub="takhrij" onclick="gantiSubVerif('takhrij', this)">Takhrij</button>
+        <button class="pill-btn" data-sub="rawi" onclick="gantiSubVerif('rawi', this)">Perawi</button>
+        <button class="pill-btn" data-sub="ringkasan" onclick="gantiSubVerif('ringkasan', this)">Ringkasan</button>
       </div>
 
-      <!-- Quick Action Toolbar -->
-      <div style="background:#fcfbf9; border:1px solid var(--line); border-radius:8px; padding:10px 14px; margin-bottom:16px; display:flex; align-items:center; justify-content:space-between; flex-wrap:wrap; gap:10px;">
-        <div style="font-size:12.5px; color:var(--ink); font-weight:600;">
-          ⚡ Aksi Cepat Model:
-        </div>
-        <div style="display:flex; gap:8px; flex-wrap:wrap;">
-          <button class="aksi" onclick="terapkanSatuModel('Kira/qwen3.8-flash-free')">Setel Semua: Qwen 3.8 Flash (Free ⚡ Tercepat)</button>
-          <button class="aksi" onclick="terapkanSatuModel('Kira/glm-5.3-free')">Setel Semua: GLM 5.3 (Free)</button>
-          <button class="aksi" onclick="terapkanModelPilihanKeSemua()">Gunakan Model Pekerja 1 untuk Semua</button>
-        </div>
+      <div style="display:flex; gap:8px; margin-bottom:14px;">
+        <input type="text" id="q" placeholder="Cari... (ID hadis / nama / teks)" style="flex:1;">
+        <button class="btn btn-primary" onclick="muat(1)">Cari</button>
+        <button class="btn" onclick="bangunEtalase()">🔨 Bangun Etalase</button>
       </div>
 
-      <!-- Grid 6 Pekerja AI -->
-      <div class="workers-grid" id="workers-container">
-        <!-- Rendered dynamically by JS -->
-      </div>
-    </div>
+      <div id="stat" style="font-size:12.5px; color:var(--mute); margin-bottom:12px;"></div>
+      <div id="isi"></div>
 
-    <!-- Kartu 2: Konsol Eksekusi Riset & Tahqiq -->
-    <div class="ai-card">
-      <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:12px; flex-wrap:wrap; gap:10px;">
-        <h2 style="margin:0; font-size:17px; font-weight:700;">🚀 Konsol Eksekusi Riset Hadis</h2>
-        <span id="research-progress-badge" class="tag">Siap Meneliti</span>
-      </div>
-
-      <div class="ai-grid">
-        <!-- Sisi Kiri: Input & Pilihan Divisi -->
-        <div>
-          <label style="font-weight:600; margin-top:0;">AMBIL DARI DATABASE LOKAL (KUTUBUT TIS'AH):</label>
-          <div style="display:flex; gap:6px; margin-bottom:12px;">
-            <input type="text" id="ai-hid" placeholder="No ID Hadis (misal: 1)" value="1" style="max-width:140px;">
-            <button class="aksi" onclick="ambilHadis()">📥 Ambil Teks</button>
-          </div>
-
-          <label style="font-weight:600;">MATAN ARAB HADIS:</label>
-          <textarea id="ai-matan" style="direction:rtl; font-size:16px; min-height:120px; font-family:serif; line-height:1.6;" placeholder="Teks Arab hadis..."></textarea>
-
-          <label style="font-weight:600; margin-top:14px;">PILIH DIVISI PEKERJA YANG DILIBATKAN:</label>
-          <div style="display:grid; grid-template-columns:1fr 1fr; gap:8px; margin-top:6px; background:#fcfbf9; padding:12px; border:1px solid var(--line); border-radius:8px;">
-            <label style="display:flex; align-items:center; gap:6px; font-size:13px; cursor:pointer;">
-              <input type="checkbox" id="chk-mutarjim" checked> 🌐 Al-Mutarjim (Terjemah)
-            </label>
-            <label style="display:flex; align-items:center; gap:6px; font-size:13px; cursor:pointer;">
-              <input type="checkbox" id="chk-mukharrij" checked> 📚 Al-Mukharrij (Takhrij)
-            </label>
-            <label style="display:flex; align-items:center; gap:6px; font-size:13px; cursor:pointer;">
-              <input type="checkbox" id="chk-musnid" checked> 🧬 Al-Musnid (Sanad Multijalur)
-            </label>
-            <label style="display:flex; align-items:center; gap:6px; font-size:13px; cursor:pointer;">
-              <input type="checkbox" id="chk-rijal" checked> ⚖️ Al-Mu'addil (Rijal)
-            </label>
-            <label style="display:flex; align-items:center; gap:6px; font-size:13px; cursor:pointer;">
-              <input type="checkbox" id="chk-syarih" checked> 📖 Asy-Syarih (Syarah &amp; Fawa'id)
-            </label>
-            <label style="display:flex; align-items:center; gap:6px; font-size:13px; cursor:pointer;">
-              <input type="checkbox" id="chk-auditor" checked> 🕵️ Al-Muhaqqiq (Footnote)
-            </label>
-          </div>
-
-          <div style="margin-top:16px;">
-            <button class="aksi emas" id="btn-proses-suite" onclick="jalankanRisetTim()" style="width:100%; padding:12px; font-size:14px;">
-              🚀 Jalankan Tim Peneliti AI
-            </button>
-          </div>
-        </div>
-
-        <!-- Sisi Kanan: Laporan Hasil Riset & Footnotes -->
-        <div>
-          <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:8px;">
-            <label style="font-weight:600; margin:0;">LAPORAN HASIL PENELITIAN:</label>
-            <span id="research-latency" style="font-size:12px; color:var(--mute);"></span>
-          </div>
-
-          <!-- Tab Hasil Per Divisi -->
-          <div class="result-tabs" id="result-tabs">
-            <button class="rtab on" onclick="switchResultTab('all', this)">📑 Semua Laporan</button>
-            <button class="rtab" onclick="switchResultTab('mutarjim', this)">🌐 Terjemah</button>
-            <button class="rtab" onclick="switchResultTab('mukharrij', this)">📚 Takhrij</button>
-            <button class="rtab" onclick="switchResultTab('musnid', this)">🧬 Sanad</button>
-            <button class="rtab" onclick="switchResultTab('rijal', this)">⚖️ Rijal</button>
-            <button class="rtab" onclick="switchResultTab('syarih', this)">📖 Syarah</button>
-            <button class="rtab" onclick="switchResultTab('auditor', this)">🕵️ Footnote</button>
-          </div>
-
-          <div id="ai-research-result" class="ai-res-box" style="min-height:380px;">Hasil penelitian mendalam dari masing-masing pekerja AI akan tampil di sini secara terstruktur lengkap dengan sanad multijalur dan catatan kaki ilmiah.</div>
-
-          <div style="margin-top:14px; display:flex; gap:8px; flex-wrap:wrap;">
-            <button class="aksi utama" id="btn-simpan-suite" onclick="simpanHasilSuiteKeDB()" style="flex:1; padding:10px;" disabled>
-              💾 Simpan Hasil ke Database (Draft Riset)
-            </button>
-            <button class="aksi" onclick="copyHasilSuite()">Salin Laporan</button>
-          </div>
-          <div id="ai-suite-msg" style="font-size:12.5px; color:var(--ok); margin-top:6px;"></div>
-        </div>
+      <div style="display:flex; gap:6px; margin-top:14px;" id="pager">
+        <button class="btn btn-sm" onclick="muat(page-1)">‹ Sebelumnya</button>
+        <button class="btn btn-sm" onclick="muat(page+1)">Berikutnya ›</button>
       </div>
     </div>
   </div>
+
 </main>
 
-<dialog id="dlg"><h3 id="dlg-judul" style="margin:0 0 4px;font-size:16px;"></h3><p class="warn" id="dlg-catatan-wajib" hidden>Kenaikan ke TERVERIFIKASI wajib menyertakan catatan rujukan pengecekan.</p>
-<label>Catatan (wajib untuk terverifikasi)</label><textarea id="dlg-catatan" placeholder="mis: dicek ke Fath al-Bari 1/23"></textarea>
-<div style="margin-top:14px; text-align:right;"><button class="aksi" onclick="dlg.close()">Batal</button> <button class="aksi utama" onclick="kirim()">Simpan</button></div></dialog>
+<dialog id="dlg">
+  <h3 id="dlg-judul" style="margin:0 0 4px; font-size:15px; font-weight:700;"></h3>
+  <p id="dlg-catatan-wajib" style="color:var(--gold); font-size:12px; margin-bottom:10px;" hidden>
+    Kenaikan ke TERVERIFIKASI wajib menyertakan catatan rujukan pengecekan.
+  </p>
+  <label>Catatan Pengecekan (Wajib untuk Terverifikasi):</label>
+  <textarea id="dlg-catatan" style="width:100%; min-height:90px;" placeholder="mis: dicek ke Fath al-Bari 1/23"></textarea>
+  <div style="margin-top:14px; text-align:right; display:flex; justify-content:flex-end; gap:8px;">
+    <button class="btn" onclick="dlg.close()">Batal</button>
+    <button class="btn btn-primary" onclick="kirim()">Simpan</button>
+  </div>
+</dialog>
 
 <script>
-let TAB='grading', page=1, target=null;
+let MAIN_TAB = 'ai';
+let SUB_VERIF = 'grading';
+let page = 1;
+let target = null;
 let aiModelsData = null;
 let batchPollInterval = null;
 
-document.querySelectorAll('nav button').forEach(b=>{
-  b.onclick=()=>{
-    document.querySelectorAll('nav button').forEach(x=>x.classList.remove('on'));
-    b.classList.add('on');
-    TAB=b.dataset.tab;
-    if(TAB === 'ai'){
-      document.getElementById('default-panel').style.display='none';
-      document.getElementById('ai-panel').style.display='block';
-      document.getElementById('batch-panel').style.display='none';
-      muatAIStudio();
-    } else if(TAB === 'batch'){
-      document.getElementById('default-panel').style.display='none';
-      document.getElementById('ai-panel').style.display='none';
-      document.getElementById('batch-panel').style.display='block';
-      muatBatchMonitor();
-    } else {
-      document.getElementById('default-panel').style.display='block';
-      document.getElementById('ai-panel').style.display='none';
-      document.getElementById('batch-panel').style.display='none';
-      muat(1);
-    }
-  };
-});
+let aiModelsList = [];
+let aiWorkersConfig = {};
+let latestResearchResults = {};
+let currentResultTab = 'all';
 
-function muat(p){
-  if(p<1) p=1;
-  page=p;
-  const q=document.getElementById('q').value;
-  fetch(`/api/${TAB}?q=${encodeURIComponent(q)}&page=${page}`).then(r=>r.json()).then(d=>{
-    document.getElementById('stat').textContent = d.total+' data '+d.status+' · halaman '+page;
-    document.getElementById('isi').innerHTML = d.html;
-  });
+function pindahNav(tab){
+  MAIN_TAB = tab;
+  document.querySelectorAll('.main-nav .nav-btn').forEach(b => b.classList.remove('active'));
+  document.getElementById('tabbtn-' + tab).classList.add('active');
+
+  document.getElementById('panel-ai').style.display = (tab === 'ai') ? 'block' : 'none';
+  document.getElementById('panel-batch').style.display = (tab === 'batch') ? 'block' : 'none';
+  document.getElementById('panel-verif').style.display = (tab === 'verif') ? 'block' : 'none';
+
+  if(tab === 'ai'){
+    muatAIStudio();
+  } else if(tab === 'batch'){
+    muatBatchMonitor();
+  } else if(tab === 'verif'){
+    muat(1);
+  }
 }
 
-function ubah(tabel,id,nama,status){
-  target={tabel,id,status};
-  document.getElementById('dlg-judul').textContent = (status==='terverifikasi'?'Terverifikasi: ':'Perlu verifikasi: ')+nama;
-  document.getElementById('dlg-catatan-wajib').hidden = status!=='terverifikasi';
-  document.getElementById('dlg-catatan').value='';
+function gantiSubVerif(sub, btn){
+  SUB_VERIF = sub;
+  document.querySelectorAll('.pill-bar .pill-btn').forEach(b => b.classList.remove('active'));
+  if(btn) btn.classList.add('active');
+  muat(1);
+}
+
+function muat(p){
+  if(p < 1) p = 1;
+  page = p;
+  const q = document.getElementById('q').value;
+  fetch(`/api/${SUB_VERIF}?q=${encodeURIComponent(q)}&page=${page}`)
+    .then(r => r.json())
+    .then(d => {
+      document.getElementById('stat').textContent = `${d.total} data ${d.status} · halaman ${page}`;
+      document.getElementById('isi').innerHTML = d.html || '';
+    }).catch(e => {
+      console.error('Error muat verif:', e);
+    });
+}
+
+function ubah(tabel, id, nama, status){
+  target = { tabel, id, status };
+  document.getElementById('dlg-judul').textContent = (status === 'terverifikasi' ? 'Terverifikasi: ' : 'Perlu verifikasi: ') + nama;
+  document.getElementById('dlg-catatan-wajib').hidden = (status !== 'terverifikasi');
+  document.getElementById('dlg-catatan').value = '';
   document.getElementById('dlg').showModal();
 }
 
 function kirim(){
   if(!target) return;
-  fetch('/api/promote',{
-    method:'POST',
-    headers:{'Content-Type':'application/json'},
-    body:JSON.stringify({...target, catatan:document.getElementById('dlg-catatan').value})
-  }).then(r=>r.json()).then(d=>{
-    if(d.error){alert(d.error); return;}
-    dlg.close();
+  fetch('/api/promote', {
+    method: 'POST',
+    headers: { 'Content-Type': 'application/json' },
+    body: JSON.stringify({ ...target, catatan: document.getElementById('dlg-catatan').value })
+  }).then(r => r.json()).then(d => {
+    if(d.error){ alert(d.error); return; }
+    document.getElementById('dlg').close();
     muat(page);
   });
 }
 
 function simpanBio(id){
-  const bio=document.getElementById('bio-'+id).value, src=document.getElementById('src-'+id).value;
-  if(!src.trim()){alert('Sumber biografi wajib diisi.'); return;}
-  fetch('/api/bio',{
-    method:'POST',
-    headers:{'Content-Type':'application/json'},
-    body:JSON.stringify({id,bio,src})
-  }).then(r=>r.json()).then(d=>{
-    alert(d.ok?'Tersimpan (status: draft)':'Gagal: '+(d.error||''));
+  const bio = document.getElementById('bio-' + id).value;
+  const src = document.getElementById('src-' + id).value;
+  if(!src.trim()){ alert('Sumber biografi wajib diisi.'); return; }
+  fetch('/api/bio', {
+    method: 'POST',
+    headers: { 'Content-Type': 'application/json' },
+    body: JSON.stringify({ id, bio, src })
+  }).then(r => r.json()).then(d => {
+    alert(d.ok ? 'Tersimpan (status: draft)' : 'Gagal: ' + (d.error || ''));
     muat(page);
   });
 }
 
 function bangunEtalase(){
   if(!confirm('Bangun ulang etalase dari database? (±1-10 menit)')) return;
-  document.getElementById('stat').textContent='Membangun etalase... tunggu.';
-  fetch('/api/etalase',{method:'POST'}).then(r=>r.json()).then(d=>{
-    alert(d.ok?'Etalase selesai dibangun. Jangan lupa commit & push untuk menayangkan.':'Gagal');
+  document.getElementById('stat').textContent = 'Membangun etalase... mohon tunggu.';
+  fetch('/api/etalase', { method: 'POST' }).then(r => r.json()).then(d => {
+    alert(d.ok ? 'Etalase selesai dibangun! Jangan lupa commit & push.' : 'Gagal membangun etalase.');
     muat(page);
   });
 }
 
 /* ========================================================
-   LOGIKA LIVE BATCH MONITOR
+   AI STUDIO & MULTI-AGENT SUITE
+   ======================================================== */
+function muatAIStudio(){
+  fetch('/api/ai_models').then(r => r.json()).then(modelsData => {
+    aiModelsList = modelsData;
+    document.getElementById('ai-models-count-badge').textContent = `● 9router: ${modelsData.total} Model`;
+    document.getElementById('header-conn-status').textContent = `● 9router Aktif (${modelsData.total} Model)`;
+
+    fetch('/api/workers_config').then(r => r.json()).then(wData => {
+      aiWorkersConfig = wData.workers || {};
+      renderWorkersCards(aiWorkersConfig, aiModelsList);
+      ambilHadis();
+    });
+  }).catch(e => {
+    document.getElementById('ai-models-count-badge').textContent = 'Gagal terhubung ke 9router';
+    document.getElementById('ai-models-count-badge').className = 'badge-status warn';
+  });
+}
+
+function renderWorkersCards(workers, modelsData){
+  const container = document.getElementById('workers-container');
+  container.innerHTML = '';
+
+  const groups = modelsData.groups || {};
+  const provs = Object.keys(groups).sort((a,b) => {
+    if(a.toLowerCase() === 'kira') return -1;
+    if(b.toLowerCase() === 'kira') return 1;
+    return a.localeCompare(b);
+  });
+
+  for(const [wid, w] of Object.entries(workers)){
+    const card = document.createElement('div');
+    card.className = 'worker-card';
+
+    let optsHtml = '';
+    for(const prov of provs){
+      optsHtml += `<optgroup label="Provider: ${prov.toUpperCase()} (${groups[prov].length} model)">`;
+      for(const m of groups[prov]){
+        const isFree = m.id.toLowerCase().includes('free') || m.id.includes(':free') ? ' [GRATIS]' : '';
+        const sel = (m.id === w.model) ? 'selected' : '';
+        optsHtml += `<option value="${m.id}" ${sel}>${m.id}${isFree}</option>`;
+      }
+      optsHtml += '</optgroup>';
+    }
+
+    card.innerHTML = `
+      <div>
+        <div class="worker-top">
+          <div class="worker-icon-box">${w.icon}</div>
+          <div style="flex:1;">
+            <div class="worker-name">${w.title}</div>
+            <div class="worker-ar">${w.ar_title}</div>
+          </div>
+          <span id="status-worker-${wid}" class="worker-status-badge">Siaga</span>
+        </div>
+        <div class="worker-desc">${w.desc}</div>
+      </div>
+      <div class="worker-footer">
+        <label style="font-size:11px; margin-bottom:4px;">MODEL 9ROUTER PILIHAN:</label>
+        <div style="display:flex; gap:6px;">
+          <select id="select-worker-${wid}" class="worker-select" style="flex:1; font-size:12px; padding:6px 8px;">
+            ${optsHtml}
+          </select>
+          <button class="btn btn-sm" onclick="tesModelPekerja('${wid}')" title="Tes apakah model ini aktif">🔍 Tes</button>
+        </div>
+      </div>
+    `;
+    container.appendChild(card);
+  }
+}
+
+function tesModelPekerja(wid){
+  const sel = document.getElementById(`select-worker-${wid}`);
+  const statusEl = document.getElementById(`status-worker-${wid}`);
+  if(!sel || !statusEl) return;
+  const model = sel.value;
+
+  statusEl.textContent = '⏳ Menguji...';
+  statusEl.className = 'worker-status-badge';
+
+  fetch('/api/test_model', {
+    method: 'POST',
+    headers: { 'Content-Type': 'application/json' },
+    body: JSON.stringify({ model })
+  }).then(r => r.json()).then(d => {
+    if(d.ok){
+      statusEl.textContent = `✅ Aktif (${d.took}s)`;
+      statusEl.className = 'worker-status-badge ok';
+    } else {
+      statusEl.textContent = `❌ Gagal (${d.took}s)`;
+      statusEl.className = 'worker-status-badge err';
+      alert(`Model [${model}] gagal merespons: ${d.error}
+
+Silakan pilih model lain.`);
+    }
+  }).catch(e => {
+    statusEl.textContent = '❌ Error';
+    statusEl.className = 'worker-status-badge err';
+  });
+}
+
+function terapkanSatuModel(modelName){
+  document.querySelectorAll('.worker-select').forEach(sel => {
+    sel.value = modelName;
+  });
+  alert(`Semua pekerja disetel ke model: [${modelName}]
+Klik tombol "Simpan Penugasan Tim" untuk mematenkannya.`);
+}
+
+function terapkanModelPilihanKeSemua(){
+  const firstSel = document.querySelector('.worker-select');
+  if(!firstSel) return;
+  terapkanSatuModel(firstSel.value);
+}
+
+function simpanSemuaPekerja(){
+  const mapping = {};
+  document.querySelectorAll('.worker-select').forEach(sel => {
+    const wid = sel.id.replace('select-worker-', '');
+    mapping[wid] = sel.value;
+  });
+
+  fetch('/api/workers_config', {
+    method: 'POST',
+    headers: { 'Content-Type': 'application/json' },
+    body: JSON.stringify({ workers: mapping })
+  }).then(r => r.json()).then(d => {
+    if(d.ok){
+      alert('✅ Penugasan model untuk 6 pekerja AI berhasil disimpan!');
+    } else {
+      alert('Gagal menyimpan: ' + (d.error || 'Unknown error'));
+    }
+  });
+}
+
+function ambilHadis(){
+  const hid = document.getElementById('ai-hid').value || 1;
+  fetch(`/api/hadis_matan?id=${hid}`).then(r => r.json()).then(d => {
+    if(d.ok){
+      document.getElementById('ai-matan').value = d.matan_ar;
+      document.getElementById('ai-suite-msg').textContent = '';
+    } else {
+      alert('Hadis #' + hid + ' tidak ditemukan di database.');
+    }
+  });
+}
+
+function jalankanRisetTim(){
+  const text = document.getElementById('ai-matan').value.trim();
+  if(!text){ alert('Teks matan hadis masih kosong!'); return; }
+  const hid = document.getElementById('ai-hid').value;
+
+  const activeWorkers = [];
+  ['mutarjim','mukharrij','musnid','rijal','syarih','auditor'].forEach(wid => {
+    const chk = document.getElementById(`chk-${wid}`);
+    if(chk && chk.checked) activeWorkers.push(wid);
+  });
+
+  if(activeWorkers.length === 0){
+    alert('Pilih minimal 1 divisi pekerja!');
+    return;
+  }
+
+  const customModels = {};
+  activeWorkers.forEach(wid => {
+    const sel = document.getElementById(`select-worker-${wid}`);
+    if(sel) customModels[wid] = sel.value;
+  });
+
+  const btn = document.getElementById('btn-proses-suite');
+  const resBox = document.getElementById('ai-research-result');
+  const latSpan = document.getElementById('research-latency');
+  const saveBtn = document.getElementById('btn-simpan-suite');
+  const pBadge = document.getElementById('research-progress-badge');
+
+  btn.disabled = true;
+  btn.textContent = '⏳ Tim Peneliti AI Sedang Bekerja...';
+  pBadge.textContent = 'Riset Berlangsung...';
+  pBadge.className = 'badge-status warn';
+  resBox.innerHTML = `
+    <div style="padding:20px; text-align:center; color:var(--mute);">
+      <div style="font-size:24px; margin-bottom:8px;">⏳</div>
+      <b>Menghubungi 9router Multi-Agent Suite...</b><br>
+      Sedang memproses transliterasi syar'i, takhrij, silsilah sanad, rijal, syarah, dan catatan kaki.
+    </div>
+  `;
+  latSpan.textContent = '';
+  document.getElementById('ai-suite-msg').textContent = '';
+
+  const t0 = Date.now();
+  fetch('/api/run_research', {
+    method: 'POST',
+    headers: { 'Content-Type': 'application/json' },
+    body: JSON.stringify({
+      hadis_id: hid,
+      text: text,
+      workers: activeWorkers,
+      custom_models: customModels
+    })
+  }).then(r => r.json()).then(d => {
+    btn.disabled = false;
+    btn.textContent = '🚀 Jalankan Riset Multi-Agent';
+    const took = ((Date.now() - t0)/1000).toFixed(2);
+    latSpan.textContent = `Selesai dalam ${took}s`;
+
+    if(d.ok){
+      latestResearchResults = d.results || {};
+      pBadge.textContent = 'Riset Selesai ✅';
+      pBadge.className = 'badge-status';
+      saveBtn.disabled = false;
+      renderResultDisplay();
+    } else {
+      resBox.innerHTML = `<div style="color:var(--err); padding:16px;"><b>Gagal menjalankan riset:</b> ${esc(d.error || 'Unknown error')}</div>`;
+      pBadge.textContent = 'Gagal ❌';
+      pBadge.className = 'tag';
+      saveBtn.disabled = true;
+    }
+  }).catch(err => {
+    btn.disabled = false;
+    btn.textContent = '🚀 Jalankan Riset Multi-Agent';
+    resBox.innerHTML = `<div style="color:var(--err); padding:16px;"><b>Koneksi error:</b> ${esc(err.message)}</div>`;
+    pBadge.textContent = 'Error Jaringan';
+    saveBtn.disabled = true;
+  });
+}
+
+function switchResultTab(tabName, btnEl){
+  currentResultTab = tabName;
+  document.querySelectorAll('#res-tab-bar .res-tab').forEach(b => b.classList.remove('active'));
+  if(btnEl) btnEl.classList.add('active');
+  renderResultDisplay();
+}
+
+function renderResultDisplay(){
+  const resBox = document.getElementById('ai-research-result');
+  const r = latestResearchResults;
+  if(!r || Object.keys(r).length === 0){
+    resBox.innerHTML = '<div style="color:var(--mute); padding:30px; text-align:center;">Belum ada hasil penelitian.</div>';
+    return;
+  }
+
+  const titles = {
+    mutarjim: '🌐 Al-Mutarjim — Penerjemah &amp; Transliterasi Baku Syariat',
+    mukharrij: '📚 Al-Mukharrij — Takhrij &amp; Katalog Mukhrij Kutubut Tis‘ah',
+    musnid: '🧬 Al-Musnid — Silsilah Sanad Multijalur &amp; Madār Hadis',
+    rijal: '⚖️ Al-Mu\'addil — Validasi Rijal &amp; Jarh wa Ta‘dil',
+    syarih: '📖 Asy-Syarih — Syarah &amp; Fawa\'id Ilmiah',
+    auditor: '🕵️ Al-Muhaqqiq — Audit Anti-Halusinasi &amp; Catatan Kaki'
+  };
+
+  let html = '';
+
+  if(currentResultTab === 'all'){
+    for(const [wid, data] of Object.entries(r)){
+      const title = titles[wid] || wid.toUpperCase();
+      const meta = `Model: ${esc(data.model)} · ${data.took}s`;
+      const body = data.ok ? formatMarkdown(data.output) : `<div style="color:var(--err);">[GAGAL]: ${esc(data.error)}</div>`;
+
+      html += `
+        <div class="report-section">
+          <div class="report-heading">
+            <span>${title}</span>
+            <span class="report-meta">${meta}</span>
+          </div>
+          <div class="report-content">${body}</div>
+        </div>
+      `;
+    }
+  } else {
+    const data = r[currentResultTab];
+    if(data){
+      const title = titles[currentResultTab] || currentResultTab.toUpperCase();
+      const meta = `Model: ${esc(data.model)} · ${data.took}s`;
+      const body = data.ok ? formatMarkdown(data.output) : `<div style="color:var(--err);">[GAGAL]: ${esc(data.error)}</div>`;
+      html = `
+        <div class="report-section" style="border-bottom:none;">
+          <div class="report-heading">
+            <span>${title}</span>
+            <span class="report-meta">${meta}</span>
+          </div>
+          <div class="report-content">${body}</div>
+        </div>
+      `;
+    } else {
+      html = `<div style="color:var(--mute); padding:24px; text-align:center;">Divisi [${currentResultTab}] tidak diikutsertakan dalam riset ini.</div>`;
+    }
+  }
+
+  resBox.innerHTML = html;
+}
+
+function formatMarkdown(text){
+  if(!text) return '';
+  // Basic markdown beautifier for smooth reading
+  let s = esc(text);
+  // Headers
+  s = s.replace(/^### (.*?)$/gm, '<h4 style="font-size:13.5px; font-weight:700; margin:10px 0 4px; color:var(--ink);">$1</h4>');
+  s = s.replace(/^## (.*?)$/gm, '<h3 style="font-size:14px; font-weight:700; margin:12px 0 6px; color:var(--ink); border-bottom:1px solid var(--border); padding-bottom:3px;">$1</h3>');
+  // Bold
+  s = s.replace(/\*\*(.*?)\*\*/g, '<b>$1</b>');
+  // Bullet lists
+  s = s.replace(/^[\*\-] (.*?)$/gm, '• $1');
+  return s;
+}
+
+function simpanHasilSuiteKeDB(){
+  const hid = document.getElementById('ai-hid').value;
+  const resBox = document.getElementById('ai-research-result');
+  const text = resBox.innerText || resBox.textContent;
+  if(!text || text.includes('Belum ada hasil')){ return; }
+
+  fetch('/api/ai_save', {
+    method: 'POST',
+    headers: { 'Content-Type': 'application/json' },
+    body: JSON.stringify({
+      hadis_id: hid,
+      text: text,
+      model: 'Multi-Agent Research Suite'
+    })
+  }).then(r => r.json()).then(d => {
+    if(d.ok){
+      document.getElementById('ai-suite-msg').textContent = `✅ Berhasil disimpan sebagai draft riset Hadis #${hid}!`;
+      setTimeout(() => { document.getElementById('ai-suite-msg').textContent = ''; }, 6000);
+    } else {
+      alert('Gagal menyimpan ke database.');
+    }
+  });
+}
+
+function copyHasilSuite(){
+  const resBox = document.getElementById('ai-research-result');
+  const text = resBox.innerText || resBox.textContent;
+  if(!text) return;
+  navigator.clipboard.writeText(text).then(() => {
+    alert('Laporan penelitian berhasil disalin ke clipboard!');
+  });
+}
+
+/* ========================================================
+   LIVE BATCH MONITOR LOGIC
    ======================================================== */
 function muatBatchMonitor(){
   if(!aiModelsData){
-    fetch('/api/ai_models').then(r=>r.json()).then(d=>{
+    fetch('/api/ai_models').then(r => r.json()).then(d => {
       aiModelsData = d;
       renderBatchModelSelect(d);
     });
@@ -906,8 +1466,8 @@ function muatBatchMonitor(){
   }
   segarkanBatch(true);
   if(!batchPollInterval){
-    batchPollInterval = setInterval(()=>{
-      if(TAB === 'batch'){
+    batchPollInterval = setInterval(() => {
+      if(MAIN_TAB === 'batch'){
         segarkanBatch(false);
       }
     }, 2500);
@@ -920,9 +1480,9 @@ function renderBatchModelSelect(data){
   sel.innerHTML = '';
   const defaultModel = data.default_model;
   const groups = data.groups;
-  const provs = Object.keys(groups).sort((a,b)=>{
-    if(a.toLowerCase()==='kira') return -1;
-    if(b.toLowerCase()==='kira') return 1;
+  const provs = Object.keys(groups).sort((a,b) => {
+    if(a.toLowerCase() === 'kira') return -1;
+    if(b.toLowerCase() === 'kira') return 1;
     return a.localeCompare(b);
   });
 
@@ -942,8 +1502,7 @@ function renderBatchModelSelect(data){
 }
 
 function segarkanBatch(isManual){
-  fetch('/api/batch/status').then(r=>r.json()).then(d=>{
-    // Status & PID
+  fetch('/api/batch/status').then(r => r.json()).then(d => {
     const dot = document.getElementById('batch-status-dot');
     const label = document.getElementById('batch-status-label');
     const pidText = document.getElementById('batch-pid-text');
@@ -957,7 +1516,6 @@ function segarkanBatch(isManual){
       label.style.color = '#059669';
       pidText.textContent = 'PID: ' + d.pid;
       btnStart.disabled = true;
-      btnStart.style.opacity = '0.6';
       btnStop.disabled = false;
     } else {
       dot.style.background = '#9ca3af';
@@ -966,11 +1524,9 @@ function segarkanBatch(isManual){
       label.style.color = 'var(--ink)';
       pidText.textContent = 'PID: -';
       btnStart.disabled = false;
-      btnStart.style.opacity = '1';
       btnStop.disabled = true;
     }
 
-    // Checkpoint
     const cp = d.checkpoint || {};
     document.getElementById('batch-checkpoint-id').textContent = 'Hadis #' + (cp.last_id || 0);
     if(cp.last_updated){
@@ -982,7 +1538,6 @@ function segarkanBatch(isManual){
       document.getElementById('batch-checkpoint-time').textContent = 'Update: -';
     }
 
-    // Progress
     const total = d.total_hadis || 38932;
     const done = d.total_translated || 0;
     const pct = ((done / total) * 100).toFixed(2);
@@ -990,13 +1545,11 @@ function segarkanBatch(isManual){
     document.getElementById('batch-percent-text').textContent = `${pct}% selesai`;
     document.getElementById('batch-progress-bar').style.width = `${pct}%`;
 
-    // Metrics
     document.getElementById('batch-ok-count').textContent = cp.processed_count || 0;
     document.getElementById('batch-err-count').textContent = cp.errors_count || 0;
     const selModel = document.getElementById('batch-model-select').value;
     document.getElementById('batch-active-model').textContent = 'Model: ' + (selModel || '-');
 
-    // Terminal Log
     const logBox = document.getElementById('batch-console-log');
     if(d.logs){
       const wasAtBottom = logBox.scrollHeight - logBox.scrollTop <= logBox.clientHeight + 40;
@@ -1005,20 +1558,19 @@ function segarkanBatch(isManual){
         logBox.scrollTop = logBox.scrollHeight;
       }
     } else {
-      logBox.textContent = 'Belum ada catatan log aktif.';
+      logBox.textContent = 'Belum ada log aktif.';
     }
 
-    // Recent Feed
     renderFeed(d.recent || []);
-  }).catch(e=>{
-    console.error('Error fetching batch status:', e);
+  }).catch(e => {
+    console.error('Error batch status:', e);
   });
 }
 
 function renderFeed(items){
   const feed = document.getElementById('batch-translation-feed');
   if(!items || items.length === 0){
-    feed.innerHTML = '<div style="color:var(--mute); padding:20px; text-align:center; font-style:italic;">Belum ada hadis yang diterjemahkan dengan AI.</div>';
+    feed.innerHTML = '<div style="color:var(--mute); padding:20px; text-align:center; font-style:italic;">Belum ada terjemahan AI.</div>';
     return;
   }
   let html = '';
@@ -1028,7 +1580,7 @@ function renderFeed(items){
       const listItems = item.fawaid.slice(0, 4).map(f => `<li>${esc(f)}</li>`).join('');
       fawaidHtml = `
         <div class="fawaid-box" style="margin-top:8px;">
-          <div style="font-weight:600; color:var(--gold); margin-bottom:4px; font-size:12px;">📌 Fawa'id &amp; Intisari Ilmiah:</div>
+          <div style="font-weight:600; color:var(--gold); margin-bottom:4px; font-size:12px;">📌 Fawa'id &amp; Intisari:</div>
           <ol style="margin:0; padding-left:18px;">${listItems}</ol>
         </div>
       `;
@@ -1037,13 +1589,13 @@ function renderFeed(items){
     html += `
       <div class="feed-card">
         <div class="feed-header">
-          <div style="font-weight:700; font-size:13.5px; color:var(--ink);">
-            Hadis #${item.id} <span style="font-weight:normal; color:var(--mute); font-size:12px;">· ${esc(item.source_label)}</span>
+          <div style="font-weight:700; font-size:13px; color:var(--ink);">
+            Hadis #${item.id} <span style="font-weight:normal; color:var(--mute); font-size:11.5px;">· ${esc(item.source_label)}</span>
           </div>
-          <span class="tag" style="font-size:10.5px;">${esc(item.sumber || '9router AI')}</span>
+          <span class="tag" style="font-size:10px;">${esc(item.sumber || '9router AI')}</span>
         </div>
-        <div class="ar-box">${esc(item.matan_ar)}</div>
-        <div class="id-text"><b>Terjemahan:</b> ${esc(item.terjemah)}</div>
+        <div style="direction:rtl; font-family:'Scheherazade New', 'Amiri', serif; font-size:17px; line-height:1.7; background:#fafaf9; padding:10px 12px; border-radius:6px; margin-bottom:8px; border:1px solid var(--border);">${esc(item.matan_ar)}</div>
+        <div style="font-size:13px; line-height:1.55; color:var(--ink-secondary); margin-bottom:6px;"><b>Terjemahan:</b> ${esc(item.terjemah)}</div>
         ${fawaidHtml}
       </div>
     `;
@@ -1062,15 +1614,15 @@ function mulaiBatch(){
     method: 'POST',
     headers: { 'Content-Type': 'application/json' },
     body: JSON.stringify({ model, limit })
-  }).then(r=>r.json()).then(d=>{
+  }).then(r => r.json()).then(d => {
     btnStart.textContent = '▶ Mulai Batch';
     if(d.ok){
       segarkanBatch(true);
     } else {
-      alert('Gagal memulai worker: ' + (d.error || 'Unknown error'));
+      alert('Gagal memulai: ' + (d.error || 'Unknown error'));
       btnStart.disabled = false;
     }
-  }).catch(e=>{
+  }).catch(e => {
     btnStart.disabled = false;
     btnStart.textContent = '▶ Mulai Batch';
     alert('Error koneksi: ' + e.message);
@@ -1086,337 +1638,23 @@ function hentikanBatch(){
   fetch('/api/batch/stop', {
     method: 'POST',
     headers: { 'Content-Type': 'application/json' }
-  }).then(r=>r.json()).then(d=>{
+  }).then(r => r.json()).then(d => {
     btnStop.textContent = '⏹ Hentikan';
     segarkanBatch(true);
-  }).catch(e=>{
+  }).catch(e => {
     btnStop.disabled = false;
     btnStop.textContent = '⏹ Hentikan';
     alert('Error: ' + e.message);
   });
 }
 
-/* ========================================================
-   LOGIKA AI STUDIO: MULTI-AGENT RESEARCH SUITE (9ROUTER)
-   ======================================================== */
-let aiModelsList = [];
-let aiWorkersConfig = {};
-let latestResearchResults = {};
-let currentResultTab = 'all';
-
-function muatAIStudio(){
-  fetch('/api/ai_models').then(r=>r.json()).then(modelsData=>{
-    aiModelsList = modelsData;
-    document.getElementById('ai-status-badge').textContent = `9router: ${modelsData.total} Model Tersedia`;
-    document.getElementById('ai-status-badge').className = 'badge-free';
-
-    // Ambil konfigurasi worker
-    fetch('/api/workers_config').then(r=>r.json()).then(wData=>{
-      aiWorkersConfig = wData.workers || {};
-      renderWorkersCards(aiWorkersConfig, aiModelsList);
-      ambilHadis(); // Muat hadis #1 otomatis
-    });
-  }).catch(e=>{
-    document.getElementById('ai-status-badge').textContent = 'Koneksi gagal: '+e.message;
-    document.getElementById('ai-status-badge').className = 'tag';
-  });
-}
-
-function renderWorkersCards(workers, modelsData){
-  const container = document.getElementById('workers-container');
-  container.innerHTML = '';
-
-  const groups = modelsData.groups || {};
-  const provs = Object.keys(groups).sort((a,b)=>{
-    if(a.toLowerCase()==='kira') return -1;
-    if(b.toLowerCase()==='kira') return 1;
-    return a.localeCompare(b);
-  });
-
-  for(const [wid, w] of Object.entries(workers)){
-    const card = document.createElement('div');
-    card.className = 'worker-card';
-
-    // Generate options HTML
-    let optsHtml = '';
-    for(const prov of provs){
-      optsHtml += `<optgroup label="Provider: ${prov.toUpperCase()} (${groups[prov].length} model)">`;
-      for(const m of groups[prov]){
-        const isFree = m.id.toLowerCase().includes('free') || m.id.includes(':free') ? ' [GRATIS]' : '';
-        const sel = (m.id === w.model) ? 'selected' : '';
-        optsHtml += `<option value="${m.id}" ${sel}>${m.id}${isFree}</option>`;
-      }
-      optsHtml += '</optgroup>';
-    }
-
-    card.innerHTML = `
-      <div>
-        <div class="worker-header">
-          <div class="worker-icon">${w.icon}</div>
-          <div style="flex:1;">
-            <div class="worker-title">${w.title}</div>
-            <div class="worker-artitle">${w.ar_title}</div>
-          </div>
-          <span id="status-worker-${wid}" class="worker-status">Siap</span>
-        </div>
-        <div class="worker-desc">${w.desc}</div>
-      </div>
-      <div class="worker-model-box">
-        <label style="font-size:11px; font-weight:700; color:var(--mute); text-transform:uppercase; margin-bottom:4px; display:block;">Model 9router Pilihan Bos:</label>
-        <div style="display:flex; gap:4px;">
-          <select id="select-worker-${wid}" class="worker-select" style="flex:1; font-size:12px; padding:6px 8px;">
-            ${optsHtml}
-          </select>
-          <button class="aksi" onclick="tesModelPekerja('${wid}')" title="Tes apakah model ini aktif di 9router">🔍 Tes</button>
-        </div>
-      </div>
-    `;
-    container.appendChild(card);
-  }
-}
-
-function tesModelPekerja(wid){
-  const sel = document.getElementById(`select-worker-${wid}`);
-  const statusEl = document.getElementById(`status-worker-${wid}`);
-  if(!sel || !statusEl) return;
-  const model = sel.value;
-
-  statusEl.textContent = '⏳ Menguji...';
-  statusEl.className = 'worker-status';
-
-  fetch('/api/test_model', {
-    method:'POST',
-    headers:{'Content-Type':'application/json'},
-    body:JSON.stringify({model})
-  }).then(r=>r.json()).then(d=>{
-    if(d.ok){
-      statusEl.textContent = `✅ Aktif (${d.took}s)`;
-      statusEl.className = 'worker-status ok';
-    } else {
-      statusEl.textContent = `❌ Gagal (${d.took}s)`;
-      statusEl.className = 'worker-status err';
-      alert(`Model [${model}] gagal merespons: ${d.error}\n\nSilakan pilih model lain dari dropdown.`);
-    }
-  }).catch(e=>{
-    statusEl.textContent = '❌ Error';
-    statusEl.className = 'worker-status err';
-  });
-}
-
-function terapkanSatuModel(modelName){
-  document.querySelectorAll('.worker-select').forEach(sel=>{
-    sel.value = modelName;
-  });
-  alert(`Semua pekerja disetel ke model: [${modelName}]\nSilakan klik tombol "Simpan Penugasan Tim" untuk mematenkannya.`);
-}
-
-function terapkanModelPilihanKeSemua(){
-  const firstSel = document.querySelector('.worker-select');
-  if(!firstSel) return;
-  const chosen = firstSel.value;
-  terapkanSatuModel(chosen);
-}
-
-function simpanSemuaPekerja(){
-  const mapping = {};
-  document.querySelectorAll('.worker-select').forEach(sel=>{
-    const wid = sel.id.replace('select-worker-', '');
-    mapping[wid] = sel.value;
-  });
-
-  fetch('/api/workers_config', {
-    method:'POST',
-    headers:{'Content-Type':'application/json'},
-    body:JSON.stringify({workers: mapping})
-  }).then(r=>r.json()).then(d=>{
-    if(d.ok){
-      alert('✅ Penugasan model untuk seluruh karyawan AI berhasil disimpan!');
-    } else {
-      alert('Gagal menyimpan: ' + (d.error || 'Unknown error'));
-    }
-  });
-}
-
-function ambilHadis(){
-  const hid = document.getElementById('ai-hid').value || 1;
-  fetch(`/api/hadis_matan?id=${hid}`).then(r=>r.json()).then(d=>{
-    if(d.ok){
-      document.getElementById('ai-matan').value = d.matan_ar;
-      document.getElementById('ai-suite-msg').textContent = '';
-    } else {
-      alert('Hadis #' + hid + ' tidak ditemukan');
-    }
-  });
-}
-
-function jalankanRisetTim(){
-  const text = document.getElementById('ai-matan').value.trim();
-  if(!text){ alert('Teks matan Arab hadis kosong!'); return; }
-  const hid = document.getElementById('ai-hid').value;
-
-  const activeWorkers = [];
-  ['mutarjim','mukharrij','musnid','rijal','syarih','auditor'].forEach(wid=>{
-    const chk = document.getElementById(`chk-${wid}`);
-    if(chk && chk.checked) activeWorkers.push(wid);
-  });
-
-  if(activeWorkers.length === 0){
-    alert('Pilih minimal satu divisi pekerja untuk meneliti!');
-    return;
-  }
-
-  const customModels = {};
-  activeWorkers.forEach(wid=>{
-    const sel = document.getElementById(`select-worker-${wid}`);
-    if(sel) customModels[wid] = sel.value;
-  });
-
-  const btn = document.getElementById('btn-proses-suite');
-  const resBox = document.getElementById('ai-research-result');
-  const latSpan = document.getElementById('research-latency');
-  const saveBtn = document.getElementById('btn-simpan-suite');
-  const pBadge = document.getElementById('research-progress-badge');
-
-  btn.disabled = true;
-  btn.textContent = '⏳ Tim Peneliti AI Sedang Bekerja...';
-  pBadge.textContent = 'Riset Berlangsung...';
-  pBadge.className = 'badge-active';
-  resBox.textContent = 'Mengirim data hadis ke Tim Peneliti AI (9router)...\nMohon tunggu beberapa saat karena proses meliputi transliterasi syar\'i, takhrij, silsilah sanad, rijal, syarah, dan audit footnote.';
-  latSpan.textContent = '';
-  document.getElementById('ai-suite-msg').textContent = '';
-
-  const t0 = Date.now();
-  fetch('/api/run_research', {
-    method:'POST',
-    headers:{'Content-Type':'application/json'},
-    body:JSON.stringify({
-      hadis_id: hid,
-      text: text,
-      workers: activeWorkers,
-      custom_models: customModels
-    })
-  }).then(r=>r.json()).then(d=>{
-    btn.disabled = false;
-    btn.textContent = '🚀 Jalankan Tim Peneliti AI';
-    const took = ((Date.now() - t0)/1000).toFixed(2);
-    latSpan.textContent = `Selesai dalam ${took}s`;
-
-    if(d.ok){
-      latestResearchResults = d.results || {};
-      pBadge.textContent = 'Riset Selesai ✅';
-      pBadge.className = 'badge-free';
-      saveBtn.disabled = false;
-      renderResultDisplay();
-    } else {
-      resBox.textContent = 'Gagal menjalankan riset: ' + (d.error || 'Unknown error');
-      pBadge.textContent = 'Gagal ❌';
-      pBadge.className = 'tag';
-      saveBtn.disabled = true;
-    }
-  }).catch(err=>{
-    btn.disabled = false;
-    btn.textContent = '🚀 Jalankan Tim Peneliti AI';
-    resBox.textContent = 'Koneksi error: ' + err.message;
-    pBadge.textContent = 'Error Jaringan';
-    saveBtn.disabled = true;
-  });
-}
-
-function switchResultTab(tabName, btnEl){
-  currentResultTab = tabName;
-  document.querySelectorAll('.rtab').forEach(b=>b.classList.remove('on'));
-  if(btnEl) btnEl.classList.add('on');
-  renderResultDisplay();
-}
-
-function renderResultDisplay(){
-  const resBox = document.getElementById('ai-research-result');
-  const r = latestResearchResults;
-  if(!r || Object.keys(r).length === 0){
-    resBox.textContent = 'Belum ada hasil penelitian.';
-    return;
-  }
-
-  if(currentResultTab === 'all'){
-    let combined = '';
-    const titles = {
-      mutarjim: '🌐 1. TERJEMAHAN & TRANSLITERASI BAKU (AL-MUTARJIM)',
-      mukharrij: '📚 2. TAKHRIJ & KATALOG MUKHRIJ (AL-MUKHARRIJ)',
-      musnid: '🧬 3. SILSILAH SANAD MULTIJALUR & MADAR (AL-MUSNID)',
-      rijal: '⚖️ 4. VALIDASI RIJAL & JARH WA TA\'DIL (AL-MU\'ADDIL)',
-      syarih: '📖 5. SYARAH & FAWA\'ID ILMIAH (ASY-SYARIH)',
-      auditor: '🕵️ 6. HASIL AUDIT & CATATAN KAKI ILMIAH (AL-MUHAQQIQ)'
-    };
-    for(const [wid, data] of Object.entries(r)){
-      combined += `=======================================================
-`;
-      combined += `${titles[wid] || wid.toUpperCase()} [Model: ${data.model} · ${data.took}s]
-`;
-      combined += `=======================================================
-
-`;
-      if(data.ok){
-        combined += data.output + '
-
-
-';
-      } else {
-        combined += `[GAGAL]: ${data.error}
-
-
-`;
-      }
-    }
-    resBox.textContent = combined.trim();
-  } else {
-    const data = r[currentResultTab];
-    if(data){
-      if(data.ok){
-        resBox.textContent = `[Model: ${data.model} · ${data.took}s]
-
-` + data.output;
-      } else {
-        resBox.textContent = `[GAGAL]: ${data.error}`;
-      }
-    } else {
-      resBox.textContent = `Divisi [${currentResultTab}] tidak diikutsertakan dalam riset ini.`;
-    }
-  }
-}
-
-function simpanHasilSuiteKeDB(){
-  const hid = document.getElementById('ai-hid').value;
-  const text = document.getElementById('ai-research-result').textContent;
-  if(!text || text.startsWith('Belum ada hasil')){ return; }
-
-  fetch('/api/ai_save', {
-    method:'POST',
-    headers:{'Content-Type':'application/json'},
-    body:JSON.stringify({
-      hadis_id: hid,
-      text: text,
-      model: 'Multi-Agent Research Suite'
-    })
-  }).then(r=>r.json()).then(d=>{
-    if(d.ok){
-      document.getElementById('ai-suite-msg').textContent = `✅ Berhasil disimpan sebagai draft penelitian untuk Hadis #${hid}!`;
-      setTimeout(()=>{ document.getElementById('ai-suite-msg').textContent = ''; }, 6000);
-    } else {
-      alert('Gagal menyimpan ke database.');
-    }
-  });
-}
-
-function copyHasilSuite(){
-  const text = document.getElementById('ai-research-result').textContent;
-  if(!text) return;
-  navigator.clipboard.writeText(text).then(()=>{
-    alert('Laporan penelitian berhasil disalin ke clipboard!');
-  });
-}
-);
-}
-</script></body></html>'''
+// Inisialisasi awal saat halaman dibuka
+window.addEventListener('DOMContentLoaded', () => {
+  pindahNav('ai');
+});
+</script>
+</body>
+</html>'''
 
 def db():
     return sqlite3.connect(DB)
