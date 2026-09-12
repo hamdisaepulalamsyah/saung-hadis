@@ -3468,19 +3468,24 @@ function loadRawiProfileHadiths(ids, rawiName) {
 
 function renderJelajah() {
   const container = document.getElementById('jelajah-container');
+  const globalHdr = document.getElementById('jelajah-global-header');
   if (!container) return;
   
   if (HADIS_DB.length === 0) {
+    if (globalHdr) globalHdr.style.display = 'block';
     container.innerHTML = `
       <div class="empty">
         <div class="empty-icon"><svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/></svg></div>
         <h3>Database Hadis Kosong</h3>
-        <p>Belum ada data hadis terindeks. Gunakan script python importer untuk memasukkan hadis secara otomatis.</p>
+        <p>Belum ada data hadis terindeks. Gunakan script importer untuk memasukkan hadis secara otomatis.</p>
       </div>`;
     return;
   }
 
   if (selectedBookName === null) {
+    // Show global header when in books directory
+    if (globalHdr) globalHdr.style.display = 'block';
+
     // Render Book Grid (Daftar Kitab) + distribusi derajat per kitab
     let html = '<div class="book-grid">';
     Object.keys(GROUPED_BOOKS).forEach(bookName => {
@@ -3510,14 +3515,14 @@ function renderJelajah() {
             <div class="book-icon"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/></svg></div>
             <div class="book-meta">
               <div class="book-title">${bookName}</div>
-              <div class="book-count">${list.length} Hadis Terindeks</div>
+              <div class="book-count">${list.length.toLocaleString('id-ID')} Hadis Terindeks</div>
             </div>
           </div>
           ${gradeChips}
-          ${bookInfo ? `<div class="book-desc">${bookInfo.imam} <span style="color:var(--accent-gold);">• ${bookInfo.wafat}</span><br><span style="font-size:11.5px; opacity:0.9;">${bookInfo.desc}</span></div>` : ''}
+          ${bookInfo ? `<div class="book-desc">${bookInfo.imam} <span style="color:var(--tadhhib-gold, #b8860b);">• ${bookInfo.wafat}</span><br><span style="font-size:11.5px; opacity:0.9;">${bookInfo.desc}</span></div>` : ''}
           <div class="book-card-action">
-            Buka Kitab 
-            <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" style="margin-left: 2px;"><line x1="5" y1="12" x2="19" y2="12"></line><polyline points="12 5 19 12 12 19"></polyline></svg>
+            Buka Koleksi Hadis
+            <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round" style="margin-left: 4px;"><line x1="5" y1="12" x2="19" y2="12"></line><polyline points="12 5 19 12 12 19"></polyline></svg>
           </div>
         </div>
       `;
@@ -3525,48 +3530,84 @@ function renderJelajah() {
     html += '</div>';
     container.innerHTML = html;
   } else {
+    // Hide generic page header when inside specific book to prevent clutter & cutting off
+    if (globalHdr) globalHdr.style.display = 'none';
+
     // Render Book Detail View
     const list = GROUPED_BOOKS[selectedBookName] || [];
     const dBookInfo = getBookInfo(selectedBookName);
-    
+    const escapedBookName = escapeHtml(selectedBookName);
+
     container.innerHTML = `
-      <div class="back-btn-container">
+      <div class="jelajah-book-nav">
         <button class="back-btn" onclick="backToBookGrid()">
-          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" style="margin-right:2px"><line x1="19" y1="12" x2="5" y2="12"></line><polyline points="12 19 5 12 12 5"></polyline></svg>
-          Kembali
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><line x1="19" y1="12" x2="5" y2="12"></line><polyline points="12 19 5 12 12 5"></polyline></svg>
+          <span>Daftar Kitab</span>
         </button>
-      </div>
-      ${dBookInfo ? `<div style="padding:14px 16px; border-radius:12px; background:rgba(184,134,11,0.06); border:1px solid rgba(184,134,11,0.22); margin-bottom:14px;">
-        <div style="font-size:13.5px; font-weight:700; color:var(--apple-dark); margin-bottom:4px;">${dBookInfo.imam}</div>
-        <div style="font-size:12px; color:var(--accent-gold); font-weight:600; margin-bottom:6px;">Wafat ${dBookInfo.wafat}</div>
-        <div style="font-size:12.5px; color:var(--apple-grey); line-height:1.55;">${dBookInfo.desc}</div>
-        <div id="book-imam-bio"></div>
-      </div>` : ''}
-      <div class="book-detail-header">
-        <div class="book-detail-meta">
-          <span class="book-detail-title">${selectedBookName}</span>
-          <span class="book-detail-count" id="book-filtered-count">${list.length} Hadis Terindeks</span>
+        <div class="book-nav-breadcrumb">
+          <span class="breadcrumb-root" onclick="backToBookGrid()">Koleksi Kitab</span>
+          <span class="breadcrumb-sep">/</span>
+          <span class="breadcrumb-current">${escapedBookName}</span>
         </div>
       </div>
-      <div class="book-view-toggle">
-        <button id="btn-view-bab" class="book-toggle-btn ${currentBookViewMode === 'bab' ? 'active' : ''}" onclick="switchBookView('bab')">
-          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="8" y1="6" x2="21" y2="6"></line><line x1="8" y1="12" x2="21" y2="12"></line><line x1="8" y1="18" x2="21" y2="18"></line><line x1="3" y1="6" x2="3.01" y2="6"></line><line x1="3" y1="12" x2="3.01" y2="12"></line><line x1="3" y1="18" x2="3.01" y2="18"></line></svg>
-          Daftar Bab &amp; Kitab (Abwāb)
-        </button>
-        <button id="btn-view-nomor" class="book-toggle-btn ${currentBookViewMode === 'nomor' ? 'active' : ''}" onclick="switchBookView('nomor')">
-          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="7" height="7"></rect><rect x="14" y="3" width="7" height="7"></rect><rect x="14" y="14" width="7" height="7"></rect><rect x="3" y="14" width="7" height="7"></rect></svg>
-          Semua Nomor Hadis
-        </button>
+
+      <div class="book-detail-hero">
+        <div class="book-detail-hero-content">
+          <div class="book-detail-hero-badges">
+            <span class="hero-badge-gold">Kutubut Tis‘ah</span>
+            <span class="hero-badge-meta" id="book-filtered-count">${list.length.toLocaleString('id-ID')} Hadis Terindeks</span>
+          </div>
+          <h1 class="book-hero-title">${escapedBookName}</h1>
+          ${dBookInfo ? `<p class="book-hero-author">Dihimpun oleh <strong>${escapeHtml(dBookInfo.imam)}</strong> <span class="hero-wafat-pill">Wafat ${escapeHtml(dBookInfo.wafat)}</span></p>` : ''}
+        </div>
       </div>
-      <div class="book-search-container">
-        <span class="book-search-icon"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg></span>
-        <input type="text" id="book-search-input" class="book-search-input" placeholder="Cari bab atau nomor hadis..." value="${bookSearchQuery}" oninput="onBookSearchInput(this.value)">
+
+      ${dBookInfo ? `
+        <div class="mushannif-card">
+          <div class="mushannif-card-header" onclick="toggleMushannifBio()">
+            <div class="mushannif-header-left">
+              <div class="mushannif-icon">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/></svg>
+              </div>
+              <div>
+                <div class="mushannif-card-title">Tarājim al-A’immah · Biografi Mushannif</div>
+                <div class="mushannif-card-sub">${escapeHtml(dBookInfo.desc)}</div>
+              </div>
+            </div>
+            <button type="button" class="mushannif-toggle-btn" id="mushannif-toggle-btn">
+              <span id="mushannif-toggle-txt">Detail Biografi</span>
+              <svg id="mushannif-chevron" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 12 15 18 9"/></svg>
+            </button>
+          </div>
+          <div id="mushannif-collapsible" style="display:none;" class="mushannif-collapsible">
+            <div id="book-imam-bio"></div>
+          </div>
+        </div>
+      ` : ''}
+
+      <div class="jelajah-controls-card">
+        <div class="book-view-toggle">
+          <button id="btn-view-bab" class="book-toggle-btn ${currentBookViewMode === 'bab' ? 'active' : ''}" onclick="switchBookView('bab')">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="8" y1="6" x2="21" y2="6"></line><line x1="8" y1="12" x2="21" y2="12"></line><line x1="8" y1="18" x2="21" y2="18"></line><line x1="3" y1="6" x2="3.01" y2="6"></line><line x1="3" y1="12" x2="3.01" y2="12"></line><line x1="3" y1="18" x2="3.01" y2="18"></line></svg>
+            <span>Daftar Bab &amp; Kitab (Abwāb)</span>
+          </button>
+          <button id="btn-view-nomor" class="book-toggle-btn ${currentBookViewMode === 'nomor' ? 'active' : ''}" onclick="switchBookView('nomor')">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="7" height="7"></rect><rect x="14" y="3" width="7" height="7"></rect><rect x="14" y="14" width="7" height="7"></rect><rect x="3" y="14" width="7" height="7"></rect></svg>
+            <span>Semua Nomor Hadis</span>
+          </button>
+        </div>
+        <div class="book-search-container">
+          <svg class="book-search-icon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+          <input type="text" id="book-search-input" class="book-search-input" placeholder="Cari bab atau nomor hadis (mis. wudhu, sholat, 12)..." value="${escapeHtml(bookSearchQuery)}" oninput="onBookSearchInput(this.value)">
+          <button class="book-search-clear" id="book-search-clear-btn" onclick="clearBookSearch()" style="display: ${bookSearchQuery ? 'inline-flex' : 'none'};">✕</button>
+        </div>
       </div>
-      <div id="book-bab-container" class="bab-list-container" style="display: ${currentBookViewMode === 'bab' ? 'flex' : 'none'};">
-        <!-- Filled dynamically by renderBookBabView -->
+
+      <div id="book-bab-container" class="bab-list-container" style="display: ${currentBookViewMode === 'bab' ? 'block' : 'none'};">
+        <!-- Rendered dynamically by renderBookBabView -->
       </div>
-      <div class="hadith-num-grid" id="book-hadith-num-grid" style="border-top: none; padding-top: 0; margin-top: 0; display: ${currentBookViewMode === 'nomor' ? 'grid' : 'none'};">
-        <!-- Filled dynamically by filterBookHadiths -->
+      <div class="hadith-num-grid" id="book-hadith-num-grid" style="display: ${currentBookViewMode === 'nomor' ? 'grid' : 'none'};">
+        <!-- Rendered dynamically by filterBookHadiths -->
       </div>
     `;
     
@@ -3576,14 +3617,33 @@ function renderJelajah() {
     } else {
       filterBookHadiths(bookSearchQuery, true);
     }
-    // Muat biografi imam penyusun (tarjim) — ala shamela
+    // Muat biografi imam penyusun (tarjim)
     renderBookImamBio(dBookInfo, selectedBookName);
+  }
+}
+
+function toggleMushannifBio() {
+  const coll = document.getElementById('mushannif-collapsible');
+  const chevron = document.getElementById('mushannif-chevron');
+  const txt = document.getElementById('mushannif-toggle-txt');
+  if (!coll) return;
+  const isHidden = (coll.style.display === 'none' || !coll.style.display);
+  coll.style.display = isHidden ? 'block' : 'none';
+  if (chevron) chevron.style.transform = isHidden ? 'rotate(180deg)' : 'rotate(0deg)';
+  if (txt) txt.textContent = isHidden ? 'Tutup Biografi' : 'Detail Biografi';
+}
+
+function clearBookSearch() {
+  const inp = document.getElementById('book-search-input');
+  if (inp) {
+    inp.value = '';
+    onBookSearchInput('');
+    inp.focus();
   }
 }
 
 function renderBookImamBio(dBookInfo, bookName) {
   if (!dBookInfo) return;
-  // Nama imam dari BOOK_INFO (mis. "al-Imām Muḥammad ibn Ismā'īl al-Bukhārī") → ambil kata kunci
   const imamName = dBookInfo.imam || '';
   const namesToTry = [imamName, bookName];
   ensureRawiBiosLoaded().then(() => {
@@ -3594,13 +3654,27 @@ function renderBookImamBio(dBookInfo, bookName) {
       b = findBio(n);
       if (b) break;
     }
-    if (!b) { sec.innerHTML = ''; return; }
-    let html = `<div style="margin-top:12px; padding-top:10px; border-top:1px dashed rgba(184,134,11,0.25);">
-      <div style="font-size:11px; font-weight:700; text-transform:uppercase; letter-spacing:.5px; color:#b8860b; margin-bottom:6px;">Tarājim al-A’immah (Biografi Mushannif)</div>`;
-    if (b.sebutan) html += `<div style="font-size:12.5px; color:var(--text-primary); line-height:1.6; margin-bottom:6px;">${escapeHtml(String(b.sebutan))}</div>`;
-    const rows = [['Wafat', b.wafat], ['Guru', b.guru], ['Murid', b.murid], ['Penilaian', b.penilaian], ['Peran', b.peran]];
-    html += rows.filter(r => r[1]).map(([lbl, val]) => `<div style="display:flex; gap:8px; margin-top:4px; font-size:12px;"><span style="color:#b8860b; font-weight:700; min-width:64px;">${lbl}:</span><span style="color:var(--text-secondary); line-height:1.5;">${escapeHtml(String(val))}</span></div>`).join('');
-    html += `<div style="font-size:10px; color:var(--apple-grey); margin-top:6px;">Kompilasi ringkas bersumber dari Kutub at-Tarājim ar-Rijāl.</div></div>`;
+    if (!b) { 
+      sec.innerHTML = `<p style="font-size:12.5px; color:var(--ink-secondary); margin:0;">Biografi mendalam untuk mushannif ini sedang dilengkapi.</p>`; 
+      return; 
+    }
+    
+    let html = `<div class="mushannif-bio-grid">`;
+    if (b.sebutan) {
+      html += `<div class="mushannif-bio-row full"><span class="mushannif-lbl">Gelar / Julukan</span><span class="mushannif-val">${escapeHtml(String(b.sebutan))}</span></div>`;
+    }
+    const rows = [
+      ['Wafat', b.wafat],
+      ['Guru Utama', b.guru],
+      ['Murid Terkemuka', b.murid],
+      ['Penilaian Ulama', b.penilaian],
+      ['Peran & Metodologi', b.peran]
+    ];
+    rows.filter(r => r[1]).forEach(([lbl, val]) => {
+      html += `<div class="mushannif-bio-row"><span class="mushannif-lbl">${lbl}</span><span class="mushannif-val">${escapeHtml(String(val))}</span></div>`;
+    });
+    html += `</div>
+    <div class="mushannif-bio-footer">Kompilasi ringkas bersumber dari Kutub at-Tarājim wa ar-Rijāl.</div>`;
     sec.innerHTML = html;
   });
 }
@@ -3621,6 +3695,7 @@ function backToBookGrid() {
   selectedBookName = null;
   bookSearchQuery = "";
   renderJelajah();
+  pushRoute('/jelajah');
 }
 
 function switchBookView(mode) {
@@ -3634,7 +3709,7 @@ function switchBookView(mode) {
     if (mode === 'bab') {
       btnBab.classList.add('active');
       btnNomor.classList.remove('active');
-      if (babContainer) babContainer.style.display = 'flex';
+      if (babContainer) babContainer.style.display = 'block';
       if (numGrid) numGrid.style.display = 'none';
       renderBookBabView(bookSearchQuery);
     } else {
@@ -3649,11 +3724,46 @@ function switchBookView(mode) {
 
 function onBookSearchInput(value) {
   bookSearchQuery = value;
+  const clearBtn = document.getElementById('book-search-clear-btn');
+  if (clearBtn) clearBtn.style.display = value ? 'inline-flex' : 'none';
+
   if (currentBookViewMode === 'bab') {
     renderBookBabView(value);
   } else {
     filterBookHadiths(value);
   }
+}
+
+function toggleBabCard(headerEl) {
+  const card = headerEl.closest('.bab-kitab-card');
+  if (!card) return;
+  const body = card.querySelector('.bab-kitab-body');
+  const chevron = card.querySelector('.bab-chevron');
+  if (!body) return;
+  const isHidden = (body.style.display === 'none' || !body.style.display);
+  body.style.display = isHidden ? 'block' : 'none';
+  if (chevron) chevron.style.transform = isHidden ? 'rotate(180deg)' : 'rotate(0deg)';
+  card.classList.toggle('expanded', isHidden);
+}
+
+function expandAllBabCards() {
+  document.querySelectorAll('.bab-kitab-card').forEach(card => {
+    const body = card.querySelector('.bab-kitab-body');
+    const chevron = card.querySelector('.bab-chevron');
+    if (body) body.style.display = 'block';
+    if (chevron) chevron.style.transform = 'rotate(180deg)';
+    card.classList.add('expanded');
+  });
+}
+
+function collapseAllBabCards() {
+  document.querySelectorAll('.bab-kitab-card').forEach(card => {
+    const body = card.querySelector('.bab-kitab-body');
+    const chevron = card.querySelector('.bab-chevron');
+    if (body) body.style.display = 'none';
+    if (chevron) chevron.style.transform = 'rotate(0deg)';
+    card.classList.remove('expanded');
+  });
 }
 
 async function renderBookBabView(query = "") {
@@ -3664,9 +3774,9 @@ async function renderBookBabView(query = "") {
   const kode = kitabKodeDari(selectedBookName);
   if (!BAB_DB) {
     container.innerHTML = `
-      <div style="padding: 2.5rem; text-align:center; color:var(--ink-secondary);">
-        <div style="width:32px; height:32px; border:3px solid rgba(184,134,11,0.2); border-top-color:var(--tadhhib-gold, #b8860b); border-radius:50%; animation:db-spin 0.8s linear infinite; margin:0 auto 12px;"></div>
-        <div>Memuat susunan bab kitab (abwāb)...</div>
+      <div style="padding: 3rem 1.5rem; text-align:center; color:var(--ink-secondary);">
+        <div style="width:36px; height:36px; border:3px solid rgba(184,134,11,0.2); border-top-color:var(--tadhhib-gold, #b8860b); border-radius:50%; animation:db-spin 0.8s linear infinite; margin:0 auto 14px;"></div>
+        <div style="font-weight:600; font-size:14px;">Memuat susunan bab kitab (abwāb)...</div>
       </div>
     `;
     await ensureBabDbLoaded();
@@ -3674,10 +3784,10 @@ async function renderBookBabView(query = "") {
 
   if (!BAB_DB || !BAB_DB[kode]) {
     container.innerHTML = `
-      <div class="empty-search-state" style="padding:2rem 1rem; text-align:center;">
+      <div class="empty-search-state" style="padding:3rem 1.5rem; text-align:center;">
         <div class="empty-search-icon"><svg width="36" height="36" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/></svg></div>
         <h4>Susunan Bab Belum Tersedia</h4>
-        <p style="color:var(--ink-secondary); font-size:13px; margin:8px 0 16px;">Daftar bab tematik (abwāb) untuk kitab ini sedang disinkronkan. Anda tetap dapat menjelajahi seluruh hadis melalui tampilan nomor.</p>
+        <p style="color:var(--ink-secondary); font-size:13.5px; margin:8px 0 20px;">Daftar bab tematik (abwāb) untuk kitab ini sedang disinkronkan. Anda tetap dapat meninjau seluruh hadis melalui tampilan nomor.</p>
         <button class="book-toggle-btn active" style="margin:0 auto;" onclick="switchBookView('nomor')">Lihat Semua Nomor Hadis</button>
       </div>
     `;
@@ -3698,7 +3808,16 @@ async function renderBookBabView(query = "") {
   const tree = new Map();
   let matchCount = 0;
 
-  for (const [no, info] of Object.entries(babEntries)) {
+  // Urutkan nomor hadis secara numerik agar bab tersusun kanonis
+  const sortedNos = Object.keys(babEntries).sort((a, b) => {
+    const na = parseInt(a, 10);
+    const nb = parseInt(b, 10);
+    if (!isNaN(na) && !isNaN(nb)) return na - nb;
+    return a.localeCompare(b);
+  });
+
+  for (const no of sortedNos) {
+    const info = babEntries[no];
     const kBab = info.kitab_bab || 'Lainnya';
     const bName = info.bab || 'Umum';
 
@@ -3723,46 +3842,123 @@ async function renderBookBabView(query = "") {
     if (qClean) {
       countLabel.textContent = `${matchCount} Hadis Cocok (${tree.size} Kitab Bab)`;
     } else {
-      countLabel.textContent = `${matchCount} Hadis dalam ${tree.size} Kitab Bab`;
+      countLabel.textContent = `${matchCount.toLocaleString('id-ID')} Hadis dalam ${tree.size} Kitab Bab`;
     }
   }
 
   if (tree.size === 0) {
     container.innerHTML = `
-      <div class="empty-search-state" style="padding:2rem 1rem; text-align:center;">
+      <div class="empty-search-state" style="padding:3rem 1.5rem; text-align:center;">
         <div class="empty-search-icon"><svg width="36" height="36" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg></div>
-        <h4>Tidak ada bab atau hadis yang cocok</h4>
-        <p style="color:var(--ink-secondary); font-size:13px;">Coba gunakan kata kunci lain dalam bahasa Arab atau Indonesia.</p>
+        <h4>Tidak ada bab atau nomor hadis yang cocok</h4>
+        <p style="color:var(--ink-secondary); font-size:13.5px; margin-top:8px;">Coba gunakan kata kunci lain (mis. shalat, iman, zakat) atau masukkan nomor hadis langsung.</p>
+        <button class="book-toggle-btn" style="margin:16px auto 0;" onclick="clearBookSearch()">Reset Pencarian</button>
       </div>
     `;
     return;
   }
 
-  let html = '';
+  const isSearching = Boolean(qClean);
+  let html = `
+    <div class="bab-toolbar">
+      <div class="bab-toolbar-count">
+        <strong>${tree.size}</strong> Kitab Bab (Abwāb) ${isSearching ? 'Ditemukan' : 'Tersedia'}
+      </div>
+      <div class="bab-toolbar-actions">
+        <button type="button" class="bab-action-btn" onclick="expandAllBabCards()">
+          <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="6 9 12 15 18 9"/></svg>
+          Buka Semua
+        </button>
+        <button type="button" class="bab-action-btn" onclick="collapseAllBabCards()">
+          <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="18 15 12 9 6 15"/></svg>
+          Tutup Semua
+        </button>
+      </div>
+    </div>
+    <div class="bab-cards-stack">
+  `;
+
+  let cardIdx = 0;
   for (const [kBab, bMap] of tree.entries()) {
+    cardIdx++;
     let kCount = 0;
-    bMap.forEach(arr => { kCount += arr.length; });
+    const allHadithNos = [];
+    bMap.forEach(arr => { 
+      kCount += arr.length;
+      arr.forEach(h => {
+        const num = parseInt(h.no, 10);
+        if (!isNaN(num)) allHadithNos.push(num);
+      });
+    });
+
+    let rangeStr = '';
+    if (allHadithNos.length > 0) {
+      const minNo = Math.min(...allHadithNos);
+      const maxNo = Math.max(...allHadithNos);
+      rangeStr = (minNo === maxNo) ? `Hadis No. ${minNo}` : `Hadis No. ${minNo} – ${maxNo}`;
+    }
+
+    // Ekstrak label nomor dan judul bersih
+    let cleanArTitle = kBab;
+    let babNumberLabel = String(cardIdx);
+    const mBab = kBab.match(/^(\d+)\s*[-–]\s*(.+)$/);
+    if (mBab) {
+      babNumberLabel = mBab[1];
+      cleanArTitle = mBab[2].trim();
+    }
+
+    // Bila sedang mencari, otomatis buka card yang cocok; jika tidak, tutup secara default agar rapi
+    const shouldOpen = isSearching;
 
     html += `
-      <div class="bab-kitab-card">
+      <div class="bab-kitab-card ${shouldOpen ? 'expanded' : ''}">
         <div class="bab-kitab-header" onclick="toggleBabCard(this)">
-          <div class="bab-kitab-title">${escapeHtml(kBab)}</div>
-          <div class="bab-kitab-badge">${kCount} Hadis</div>
+          <div class="bab-header-main">
+            <div class="bab-number-badge" title="Kitab Bab ${babNumberLabel}">
+              ${babNumberLabel}
+            </div>
+            <div class="bab-title-block">
+              <div class="bab-kitab-title-ar" dir="rtl">${escapeHtml(cleanArTitle)}</div>
+            </div>
+          </div>
+          <div class="bab-header-side">
+            ${rangeStr ? `
+              <div class="bab-hadith-range-badge">
+                <span>${rangeStr}</span>
+                <span class="range-dot">·</span>
+                <span class="range-count">${kCount} Hadis</span>
+              </div>
+            ` : `<div class="bab-hadith-range-badge"><span class="range-count">${kCount} Hadis</span></div>`}
+            <div class="bab-chevron-wrap">
+              <svg class="bab-chevron" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" style="transform: ${shouldOpen ? 'rotate(180deg)' : 'rotate(0deg)'};"><polyline points="6 9 12 15 18 9"/></svg>
+            </div>
+          </div>
         </div>
-        <div class="bab-kitab-body">
+        <div class="bab-kitab-body" style="display: ${shouldOpen ? 'block' : 'none'};">
     `;
 
     for (const [bName, hadiths] of bMap.entries()) {
+      const isGeneric = (bName.trim() === 'باب' || bName.trim() === 'Umum' || !bName.trim());
+
       html += `
         <div class="bab-sub-item">
-          <div class="bab-sub-title">${escapeHtml(bName)}</div>
+          ${!isGeneric ? `
+            <div class="bab-sub-title" dir="rtl">
+              <span class="bab-sub-bullet">❖</span>
+              ${escapeHtml(bName)}
+            </div>
+          ` : `
+            <div class="bab-sub-title generic">
+              Daftar Hadis:
+            </div>
+          `}
           <div class="bab-hadith-chips">
       `;
       for (const h of hadiths) {
         if (h.id) {
-          html += `<button class="bab-hadith-chip" onclick="openHadithFromJelajah('${h.id}')">No. ${h.no}</button>`;
+          html += `<button type="button" class="bab-hadith-chip" onclick="openHadithFromJelajah('${h.id}')"><span class="chip-prefix">Hadis</span> <strong>#${h.no}</strong></button>`;
         } else {
-          html += `<button class="bab-hadith-chip" onclick="openHadithDynamic('${kode}', '${h.no}', '${escapeJsString(selectedBookName)}')">No. ${h.no}</button>`;
+          html += `<button type="button" class="bab-hadith-chip" onclick="openHadithDynamic('${kode}', '${h.no}', '${escapeJsString(selectedBookName)}')"><span class="chip-prefix">Hadis</span> <strong>#${h.no}</strong></button>`;
         }
       }
       html += `
@@ -3777,15 +3973,9 @@ async function renderBookBabView(query = "") {
     `;
   }
 
+  html += '</div>';
   container.innerHTML = html;
 }
-
-function toggleBabCard(headerEl) {
-  const body = headerEl.nextElementSibling;
-  if (!body) return;
-  body.style.display = (body.style.display === 'none') ? 'block' : 'none';
-}
-
 function filterBookHadiths(value, forceUpdate = false) {
   bookSearchQuery = value;
   const grid = document.getElementById('book-hadith-num-grid');

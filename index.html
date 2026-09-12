@@ -55,7 +55,7 @@
   
   <link rel="icon" type="image/png" href="icon_512.png">
   <link rel="shortcut icon" href="icon_512.png">
-  <link rel="stylesheet" href="index.css?v=73">
+  <link rel="stylesheet" href="index.css?v=74">
   
   <!-- PWA & Apple Web App support -->
   <link rel="manifest" href="manifest.json">
@@ -192,8 +192,8 @@
     <div class="hero-bismillah">بِسْمِ ٱللَّٰهِ ٱلرَّحْمَٰنِ ٱلرَّحِيمِ</div>
     <h1>Saung Hadis</h1>
     <div class="hero-arabic">البحث والتحقق في الحديث النبوي الشريف</div>
-        <p class="hero-subtext">
-      Telusuri keaslian sabda Rasulullah <span class="sallallahu-seal" title="shallallahu 'alaihi wasallam" aria-label="shallallahu 'alaihi wasallam"><span class="sallallahu-symbol">&#1589;&#1604;&#1609; &#1575;&#1604;&#1604;&#1607; &#1593;&#1604;&#1610;&#1607; &#1608;&#1583;&#1604;&#1605;</span></span>, periksa silsilah perawi secara visual, dan peroleh ketetapan hukum dari rujukan ulama kredibel.
+    <p class="hero-subtext">
+      Telusuri keaslian sabda Rasulullah <span class="sallallahu-text">ﷺ</span>, periksa silsilah perawi secara visual, dan peroleh ketetapan hukum dari rujukan ulama kredibel.
     </p>
 
     <div class="search-wrap">
@@ -214,8 +214,7 @@
             <line x1="10" y1="12" x2="14" y2="12"></line>
           </svg>
         </button>
-        <span class="kbd-shortcut" title="Tekan Ctrl+K atau ⌘K untuk mencari cepat">⌘K</span>
-        <button class="search-btn" onclick="doSearch()">Cari Hadis</button>
+                <button class="search-btn" onclick="doSearch()">Cari Hadis</button>
       </div>
       <div class="filter-row" id="filter-row">
         <button class="chip active" data-filter="all" onclick="setFilter(this,'all')">Semua Derajat</button>
@@ -226,12 +225,7 @@
       </div>
     </div>
     
-    <div class="stats-row">
-      <div class="stat"><div class="stat-num" id="stat-hadis-count">38.932</div><div class="stat-label">Hadis Terindeks</div></div>
-      <div class="stat"><div class="stat-num" id="stat-kitab-count">7</div><div class="stat-label">Kitab Rujukan</div></div>
-      <div class="stat"><div class="stat-num">Instan</div><div class="stat-label">Visualisasi Sanad</div></div>
-      <div class="stat"><div class="stat-num" id="stat-ulama-count">63.379</div><div class="stat-label">Penilaian Ulama</div></div>
-    </div>
+
     
   </div>
 
@@ -476,13 +470,14 @@
 
 <!-- ===== PAGE: JELAJAH ===== -->
 <div class="page" id="pg-jelajah">
-  <div class="about-wrap" style="padding-top: 4rem;">
-    <div class="about-header" style="margin-bottom: 2.5rem;">
+  <div class="about-wrap jelajah-wrap">
+    <div class="about-header jelajah-header-global" id="jelajah-global-header">
+      <div class="jelajah-header-tag">Kutubut Tis‘ah · ٩ كتب الحديث</div>
       <h1>Penjelajah Kitab Hadis</h1>
-      <p>Telusuri koleksi bab dan nomor hadis yang telah terindeks secara visual di database kami.</p>
+      <p>Telusuri koleksi bab tematik (abwāb) dan seluruh hadis nabawi dari 9 kitab induk terpercaya.</p>
     </div>
     
-    <div class="main" style="padding: 0;">
+    <div class="main" style="padding: 0; max-width: 100%;">
       <div id="jelajah-container">
         <!-- Will be filled dynamically by JavaScript -->
       </div>
@@ -540,8 +535,7 @@
               <line x1="10" y1="12" x2="14" y2="12"></line>
             </svg>
           </button>
-          <span class="kbd-shortcut" title="Tekan Ctrl+K atau ⌘K untuk mencari cepat">⌘K</span>
-          <button class="search-btn" onclick="doSearchPage()">Cari</button>
+                    <button class="search-btn" onclick="doSearchPage()">Cari</button>
         </div>
         <div class="filter-row" id="filter-row-cari" style="justify-content:center; margin:0.5rem 0 0;">
           <button class="chip active" data-filter="all" onclick="setFilter(this,'all')">Semua Derajat</button>
@@ -691,7 +685,7 @@
   </div>
 </footer>
 
-<script src="app.js?v=73" defer></script>
+<script src="app.js?v=74" defer></script>
 
 <!-- Mobile Bottom Navigation (Streamlined 5 Core Tabs) -->
 <nav class="mobile-bottom-nav">
