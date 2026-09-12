@@ -26,7 +26,7 @@ function loadConfig() {
   return {
     endpoint: "https://pyxisaja.my.id/v1",
     api_key: "***REMOVED***",
-    default_model: "Kira/glm-5.3-free"
+    default_model: "Th/deepseek-v4.1-flash:free"
   };
 }
 
@@ -184,38 +184,51 @@ function updateHadithInDb(id, terjemahan, fawaid, model) {
   try { fs.unlinkSync(tempFile); } catch (e) {}
 }
 
+function isHadithComplete(h) {
+  if (!h.terjemah) return false;
+  const t = h.terjemah.trim();
+  if (t.length <= 30) return false;
+  if (t.startsWith('[Translation') || t.startsWith('[full translation') || t.startsWith('[Terjemahan') || t.toLowerCase() === 'none') {
+    return false;
+  }
+  if (!h.fawaid) return false;
+  try {
+    const fw = typeof h.fawaid === 'string' ? JSON.parse(h.fawaid) : h.fawaid;
+    if (Array.isArray(fw) && fw.length === 0) return false;
+  } catch (e) {
+    if (h.fawaid.length <= 15) return false;
+  }
+  return true;
+}
+
 async function main() {
   const args = process.argv.slice(2);
-  let limit = 5;
+  let limit = 10;
   let force = false;
+  let smartSkip = true;
   let modelOverride = null;
 
   for (let i = 0; i < args.length; i++) {
     if (args[i] === '--limit' && args[i + 1]) limit = parseInt(args[++i], 10);
     else if (args[i] === '--force') force = true;
+    else if (args[i] === '--no-skip') smartSkip = false;
+    else if (args[i] === '--smart-skip') smartSkip = true;
     else if (args[i] === '--model' && args[i + 1]) modelOverride = args[++i];
   }
 
   const cfg = loadConfig();
-  const model = modelOverride || cfg.default_model || 'Kira/glm-5.3-free';
+  const model = modelOverride || cfg.default_model || 'Th/deepseek-v4.1-flash:free';
   const checkpoint = loadCheckpoint();
-  const startId = force ? 0 : (checkpoint.last_id || 0);
+  let currentId = force ? 0 : (checkpoint.last_id || 0);
 
   console.log("=================================================================");
-  console.log("🚀 WORKER BATCH TRANSLATOR AI (9router)");
+  console.log("🚀 WORKER BATCH TRANSLATOR AI (9router) — SMART AUTO-PILOT");
   console.log(`  Model        : ${model}`);
   console.log(`  Endpoint     : ${cfg.endpoint}`);
-  console.log(`  Start from ID: ${startId}`);
-  console.log(`  Limit        : ${limit} hadis`);
+  console.log(`  Start from ID: ${currentId}`);
+  console.log(`  Target Limit : ${limit === 0 ? 'Semua Hadis (Otonom Sampai Selesai)' : limit + ' hadis disempurnakan'}`);
+  console.log(`  Smart Skip   : ${smartSkip && !force ? 'AKTIF (Hadis lengkap otomatis dilewati)' : 'NONAKTIF'}`);
   console.log("=================================================================");
-
-  console.log(`\nMengambil ${limit} hadis dari database saung_master.db...`);
-  const hadiths = fetchHadithBatch(startId, limit);
-
-  if (!hadiths || hadiths.length === 0) {
-    console.log("Semua hadis telah diproses atau tidak ada hadis tersisa.");
-    return;
-  }
 
   let aiJson = {};
   if (fs.existsSync(AI_JSON_PATH)) {
@@ -223,55 +236,94 @@ async function main() {
   }
 
   let successCount = 0;
+  let skippedCount = 0;
   let errorCount = 0;
+  const CHUNK_SIZE = 100;
 
-  for (const h of hadiths) {
-    const hid = h.id;
-    console.log(`\n[Hadis #${hid}] Memproses via ${model}...`);
-    const t0 = Date.now();
-
-    try {
-      const rawAi = await call9Router(cfg, model, h.matan_ar);
-      const dur = ((Date.now() - t0) / 1000).toFixed(1);
-      const { terjemahan, fawaid } = parseAiOutput(rawAi);
-
-      const finalTerjemah = terjemahan || rawAi.slice(0, 500);
-
-      // Simpan ke SQLite database
-      updateHadithInDb(hid, finalTerjemah, fawaid, model);
-
-      // Simpan ke ai_translations_by_id.json
-      aiJson[String(hid)] = {
-        terjemah: finalTerjemah,
-        fawaid: fawaid,
-        model: model,
-        timestamp: new Date().toISOString()
-      };
-
-      checkpoint.last_id = hid;
-      checkpoint.processed_count = (checkpoint.processed_count || 0) + 1;
-      checkpoint.last_updated = new Date().toISOString();
-      saveCheckpoint(checkpoint);
-
-      console.log(`  ✓ Berhasil (#${hid}) dalam ${dur}s!`);
-      console.log(`    Cuplikan: "${finalTerjemah.slice(0, 100).replace(/\n/g, ' ')}..."`);
-      successCount++;
-    } catch (err) {
-      const dur = ((Date.now() - t0) / 1000).toFixed(1);
-      console.log(`  ✗ Gagal (#${hid}) [${dur}s]: ${err.message}`);
-      checkpoint.errors_count = (checkpoint.errors_count || 0) + 1;
-      saveCheckpoint(checkpoint);
-      errorCount++;
+  outerLoop: while (true) {
+    const hadiths = fetchHadithBatch(currentId, CHUNK_SIZE);
+    if (!hadiths || hadiths.length === 0) {
+      console.log("\n✅ Semua hadis dalam database telah diperiksa.");
+      break;
     }
 
-    // Delay 1.5s
-    await new Promise(r => setTimeout(r, 1500));
+    for (const h of hadiths) {
+      const hid = h.id;
+      currentId = hid;
+
+      // Smart Skip: jika hadis sudah lengkap sempurna, lewati langsung
+      if (smartSkip && !force && isHadithComplete(h)) {
+        skippedCount++;
+        checkpoint.last_id = hid;
+        checkpoint.skipped_count = (checkpoint.skipped_count || 0) + 1;
+        if (skippedCount % 50 === 0 || hid % 50 === 0) {
+          console.log(`  ⏩ [SMART SKIP] Melompati Hadis #${hid} (total dilewati: ${skippedCount})...`);
+          checkpoint.last_updated = new Date().toISOString();
+          saveCheckpoint(checkpoint);
+        }
+        continue;
+      }
+
+      console.log(`\n[Hadis #${hid}] ⚙️ Menyempurnakan via ${model}...`);
+      const t0 = Date.now();
+
+      try {
+        const rawAi = await call9Router(cfg, model, h.matan_ar);
+        const dur = ((Date.now() - t0) / 1000).toFixed(1);
+        const { terjemahan, fawaid } = parseAiOutput(rawAi);
+
+        const finalTerjemah = terjemahan || rawAi.slice(0, 500);
+
+        // Simpan ke SQLite database
+        updateHadithInDb(hid, finalTerjemah, fawaid, model);
+
+        // Simpan ke ai_translations_by_id.json
+        aiJson[String(hid)] = {
+          terjemah: finalTerjemah,
+          fawaid: fawaid,
+          model: model,
+          timestamp: new Date().toISOString()
+        };
+
+        checkpoint.last_id = hid;
+        checkpoint.processed_count = (checkpoint.processed_count || 0) + 1;
+        checkpoint.last_updated = new Date().toISOString();
+        saveCheckpoint(checkpoint);
+
+        console.log(`  ✓ Berhasil (#${hid}) dalam ${dur}s!`);
+        console.log(`    Cuplikan: "${finalTerjemah.slice(0, 100).replace(/\n/g, ' ')}..."`);
+        successCount++;
+
+        // Cek jika batas limit hadis disempurnakan sudah tercapai
+        if (limit > 0 && successCount >= limit) {
+          console.log(`\n🎯 Target limit (${limit} hadis disempurnakan) tercapai.`);
+          break outerLoop;
+        }
+      } catch (err) {
+        const dur = ((Date.now() - t0) / 1000).toFixed(1);
+        console.log(`  ✗ Gagal (#${hid}) [${dur}s]: ${err.message}`);
+        checkpoint.errors_count = (checkpoint.errors_count || 0) + 1;
+        checkpoint.last_id = hid;
+        checkpoint.last_updated = new Date().toISOString();
+        saveCheckpoint(checkpoint);
+        errorCount++;
+      }
+
+      // Jeda halus antar panggilan model
+      await new Promise(r => setTimeout(r, 1200));
+    }
   }
 
+  checkpoint.last_updated = new Date().toISOString();
+  saveCheckpoint(checkpoint);
   fs.writeFileSync(AI_JSON_PATH, JSON.stringify(aiJson, null, 2), 'utf8');
 
   console.log("\n=================================================================");
-  console.log(`🎉 BATCH SELESAI! Sukses: ${successCount} | Gagal: ${errorCount} | Checkpoint ID: ${checkpoint.last_id}`);
+  console.log(`🎉 BATCH WORKER SELESAI!`);
+  console.log(`  Disempurnakan : ${successCount}`);
+  console.log(`  Dilewati      : ${skippedCount}`);
+  console.log(`  Gagal         : ${errorCount}`);
+  console.log(`  Posisi ID     : #${checkpoint.last_id}`);
   console.log("=================================================================");
 }
 

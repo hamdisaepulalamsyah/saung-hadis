@@ -9,8 +9,8 @@ DB_PATH = os.path.join(ROOT, 'data', 'saung_master.db')
 def get_batch(start_id, limit):
     con = sqlite3.connect(DB_PATH)
     cur = con.cursor()
-    cur.execute("SELECT id, matan_ar, terjemah FROM hadis WHERE id > ? ORDER BY id ASC LIMIT ?", (start_id, limit))
-    rows = [{'id': r[0], 'matan_ar': r[1], 'terjemah': r[2]} for r in cur.fetchall()]
+    cur.execute("SELECT id, matan_ar, terjemah, fawaid, data_status, sumber FROM hadis WHERE id > ? ORDER BY id ASC LIMIT ?", (start_id, limit))
+    rows = [{'id': r[0], 'matan_ar': r[1], 'terjemah': r[2], 'fawaid': r[3], 'data_status': r[4], 'sumber': r[5]} for r in cur.fetchall()]
     con.close()
     print(json.dumps(rows, ensure_ascii=False))
 
@@ -19,7 +19,8 @@ def update_hadis(json_file):
         data = json.load(f)
     con = sqlite3.connect(DB_PATH)
     cur = con.cursor()
-    sumber_tag = f"9router AI ({data.get('model', 'glm-5.3')}) - Transliterasi Baku Syariat"
+    model_name = data.get('model', 'Th/deepseek-v4.1-flash:free')
+    sumber_tag = f"9router AI ({model_name}) - Transliterasi Baku Syariat"
     cur.execute("""
         UPDATE hadis 
         SET terjemah = ?, fawaid = COALESCE(?, fawaid), data_status = 'terjemah_ai', sumber = ?

@@ -139,7 +139,16 @@ PAGE = r'''<!DOCTYPE html>
     --err: #dc2626;
     --err-light: #fee2e2;
   }
-  * { box-sizing: border-box; margin: 0; padding: 0; }
+  *, *::before, *::after {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+  }
+  html, body {
+    width: 100%;
+    max-width: 100vw;
+    overflow-x: hidden;
+  }
   body {
     font-family: 'Inter', -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
     background: var(--bg);
@@ -264,9 +273,12 @@ PAGE = r'''<!DOCTYPE html>
 
   /* Container */
   main {
+    width: 100%;
     max-width: 1200px;
     margin: 0 auto;
-    padding: 24px 20px 48px;
+    padding: 20px 16px 48px;
+    min-width: 0;
+    box-sizing: border-box;
   }
 
   /* Cards */
@@ -277,6 +289,10 @@ PAGE = r'''<!DOCTYPE html>
     padding: 20px;
     margin-bottom: 18px;
     box-shadow: 0 1px 2px rgba(0,0,0,0.02);
+    min-width: 0;
+    max-width: 100%;
+    box-sizing: border-box;
+    overflow: hidden;
   }
   .card-header {
     display: flex;
@@ -467,10 +483,11 @@ PAGE = r'''<!DOCTYPE html>
   /* Worker Grid */
   .workers-grid {
     display: grid;
-    grid-template-columns: repeat(3, 1fr);
-    gap: 14px;
+    grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+    gap: 12px;
+    min-width: 0;
+    width: 100%;
   }
-  @media(max-width: 990px) { .workers-grid { grid-template-columns: repeat(2, 1fr); } }
   @media(max-width: 640px) { .workers-grid { grid-template-columns: 1fr; } }
   
   .worker-card {
@@ -482,6 +499,23 @@ PAGE = r'''<!DOCTYPE html>
     flex-direction: column;
     justify-content: space-between;
     transition: border-color 0.15s, box-shadow 0.15s;
+    min-width: 0;
+    max-width: 100%;
+    overflow: hidden;
+    box-sizing: border-box;
+  }
+  .worker-card > div {
+    min-width: 0;
+    max-width: 100%;
+  }
+  select, .worker-select {
+    min-width: 0;
+    max-width: 100%;
+    width: 100%;
+    text-overflow: ellipsis;
+    overflow: hidden;
+    white-space: nowrap;
+    box-sizing: border-box;
   }
   .worker-card:hover {
     border-color: var(--border-hover);
@@ -558,10 +592,55 @@ PAGE = r'''<!DOCTYPE html>
   /* Research Console Grid */
   .console-grid {
     display: grid;
-    grid-template-columns: 1fr 1.3fr;
-    gap: 20px;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1.25fr);
+    gap: 16px;
+    min-width: 0;
+    width: 100%;
   }
-  @media(max-width: 900px) { .console-grid { grid-template-columns: 1fr; } }
+  @media(max-width: 900px) { .console-grid { grid-template-columns: minmax(0, 1fr); } }
+
+  pre, code, #batch-console-log {
+    min-width: 0;
+    max-width: 100%;
+    box-sizing: border-box;
+    word-break: break-word;
+    overflow-wrap: break-word;
+    white-space: pre-wrap;
+    overflow-x: auto;
+  }
+
+  /* Toast Notification */
+  #toast-container {
+    position: fixed;
+    bottom: 24px;
+    right: 24px;
+    z-index: 99999;
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    pointer-events: none;
+    max-width: 90vw;
+  }
+  .toast {
+    pointer-events: auto;
+    background: #0f172a;
+    color: #ffffff;
+    padding: 11px 16px;
+    border-radius: 8px;
+    font-size: 13px;
+    font-weight: 500;
+    box-shadow: 0 10px 25px rgba(0,0,0,0.18);
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    max-width: 440px;
+    animation: toastIn 0.22s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+    transition: opacity 0.25s, transform 0.25s;
+  }
+  .toast.toast-ok { background: #064e3b; border: 1px solid #10b981; }
+  .toast.toast-err { background: #7f1d1d; border: 1px solid #ef4444; }
+  .toast.toast-warn { background: #78350f; border: 1px solid #f59e0b; }
+  @keyframes toastIn { from { opacity: 0; transform: translateY(10px) scale(0.97); } to { opacity: 1; transform: translateY(0) scale(1); } }
 
   .arabic-box {
     direction: rtl;
@@ -775,10 +854,12 @@ PAGE = r'''<!DOCTYPE html>
 
       <!-- Quick Action Bar -->
       <div class="quick-bar">
-        <span style="font-size:12px; font-weight:600; color:var(--ink);">⚡ Setel Model Sekaligus:</span>
+        <span style="font-size:12px; font-weight:600; color:var(--ink);">⚡ Preset Model Rekomendasi Bos:</span>
         <div style="display:flex; gap:6px; flex-wrap:wrap;">
-          <button class="btn btn-sm" onclick="terapkanSatuModel('Kira/qwen3.8-flash-free')">⚡ Semua: Qwen 3.8 Flash (Gratis · Cepat)</button>
-          <button class="btn btn-sm" onclick="terapkanSatuModel('Kira/glm-5.3-free')">⚡ Semua: GLM 5.3 (Gratis)</button>
+          <button class="btn btn-sm btn-gold" onclick="terapkanSatuModel('Th/deepseek-v4.1-flash:free')">🌟 Semua: Token Harbor DeepSeek v4.1 (Rekomendasi Bos · Stabil &amp; Gratis)</button>
+          <button class="btn btn-sm" onclick="terapkanSatuModel('Kira/qwen3.8-flash-free')">⚡ Semua: Kira Qwen 3.8 Flash (Super Cepat &amp; Gratis)</button>
+          <button class="btn btn-sm" onclick="terapkanSatuModel('Th/mimo-v2.5:free')">🚀 Semua: Token Harbor MiMo 2.5 (Gratis)</button>
+          <button class="btn btn-sm" onclick="terapkanSatuModel('Bd/deepseek-ai/DeepSeek-V4.1-Flash')">🦌 Semua: BitDeer DeepSeek</button>
           <button class="btn btn-sm" onclick="terapkanModelPilihanKeSemua()">🔗 Samakan ke Model Pekerja 1</button>
         </div>
       </div>
@@ -2037,10 +2118,40 @@ PAGE = r'''<!DOCTYPE html>
       <div class="console-grid">
         <!-- Sisi Kiri: Input Hadis & Pilihan Tim -->
         <div>
-          <label>AMBIL DARI DATABASE LOKAL (KUTUBUT TIS'AH):</label>
-          <div style="display:flex; gap:8px; margin-bottom:12px;">
-            <input type="text" id="ai-hid" value="1" placeholder="ID Hadis (mis: 1)" style="width:120px;">
-            <button class="btn" onclick="ambilHadis()">📥 Ambil Hadis</button>
+          <!-- Panel Navigasi & Auto-Pilot Riset -->
+          <div style="background:var(--surface-subtle); border:1px solid var(--border); border-radius:8px; padding:12px; margin-bottom:14px;">
+            <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:8px; margin-bottom:10px;">
+              <div style="display:flex; align-items:center; gap:6px; flex-wrap:wrap;">
+                <label style="margin:0; font-size:12px; font-weight:700; color:var(--ink);">NAVIGASI HADIS:</label>
+                <button class="btn btn-sm" onclick="navHadis(-1)" title="Hadis Sebelumnya">◀ Prev</button>
+                <input type="number" id="ai-hid" value="1" min="1" max="38932" style="width:80px; padding:4px 6px; font-size:13px; text-align:center; font-weight:600;" onchange="ambilHadis()">
+                <button class="btn btn-sm" onclick="navHadis(1)" title="Hadis Berikutnya">Next ▶</button>
+                <button class="btn btn-sm" onclick="ambilHadis()" title="Muat Ulang Teks">📥 Muat</button>
+                <button class="btn btn-sm btn-gold" onclick="lompatKeTargetBelumLengkap()" title="Lompat ke hadis yang belum lengkap">⚡ Hadis Belum Lengkap</button>
+              </div>
+              <span id="hadis-status-badge" class="badge-status" style="font-size:11.5px;">Memeriksa...</span>
+            </div>
+
+            <!-- Kontrol Auto-Pilot -->
+            <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:8px; padding-top:10px; border-top:1px dashed var(--border);">
+              <div style="display:flex; align-items:center; gap:12px; flex-wrap:wrap;">
+                <label class="div-label" style="font-weight:600; font-size:12px;">
+                  <input type="checkbox" id="chk-auto-skip" checked> ⚡ Smart Skip (Lewati hadis yang sudah lengkap)
+                </label>
+                <label class="div-label" style="font-size:12px;">
+                  <input type="checkbox" id="chk-auto-save" checked> 💾 Otomatis simpan riset ke DB
+                </label>
+              </div>
+              <div>
+                <button id="btn-autopilot" class="btn btn-sm btn-primary" onclick="toggleAutoPilot()" style="background:#059669; border-color:#059669;">
+                  ▶ Mulai Riset Otomatis
+                </button>
+              </div>
+            </div>
+            <div id="autopilot-banner" style="font-size:11px; color:var(--mute); margin-top:8px; display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:4px;">
+              <span id="autopilot-status-text">Siap. Klik "Mulai Riset Otomatis" untuk menjalankan seluruh tim tanpa perlu klik manual.</span>
+              <span id="autopilot-counter" style="font-weight:600; color:var(--ink);"></span>
+            </div>
           </div>
 
           <label>MATAN ARAB HADIS:</label>
@@ -2351,17 +2462,18 @@ PAGE = r'''<!DOCTYPE html>
         <div style="flex:1; min-width:130px;">
           <label>Jumlah Hadis (Limit):</label>
           <select id="batch-limit-select" style="width:100%;">
+            <option value="0">🔥 Semua Hadis (Otomatis Sampai Selesai)</option>
             <option value="5">5 Hadis (Uji Cepat)</option>
-            <option value="10" selected>10 Hadis</option>
-            <option value="25">25 Hadis</option>
-            <option value="50">50 Hadis</option>
-            <option value="100">100 Hadis</option>
-            <option value="500">500 Hadis</option>
+            <option value="10" selected>10 Hadis Disempurnakan</option>
+            <option value="25">25 Hadis Disempurnakan</option>
+            <option value="50">50 Hadis Disempurnakan</option>
+            <option value="100">100 Hadis Disempurnakan</option>
+            <option value="500">500 Hadis Disempurnakan</option>
           </select>
         </div>
-        <div style="display:flex; gap:8px;">
+        <div style="display:flex; gap:8px; align-items:flex-end;">
           <button id="btn-start-batch" class="btn btn-primary" onclick="mulaiBatch()" style="background:#059669; border-color:#059669;">
-            ▶ Mulai Batch
+            ▶ Mulai Batch Otomatis
           </button>
           <button id="btn-stop-batch" class="btn" onclick="hentikanBatch()" style="color:#dc2626; border-color:#fca5a5;" disabled>
             ⏹ Hentikan
@@ -2370,6 +2482,12 @@ PAGE = r'''<!DOCTYPE html>
             🔄 Refresh
           </button>
         </div>
+      </div>
+      <div style="margin-top:10px; padding-top:8px; border-top:1px dashed var(--border); display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:8px;">
+        <label class="div-label" style="font-size:12px; font-weight:600; cursor:pointer;">
+          <input type="checkbox" id="batch-smart-skip" checked> ⚡ Smart Skip: Lewati hadis yang sudah lengkap (hemat kuota &amp; waktu)
+        </label>
+        <span style="font-size:11px; color:var(--mute);">Posisi Checkpoint tersimpan permanen di <code>batch_checkpoint.json</code></span>
       </div>
     </div>
 
@@ -2565,9 +2683,15 @@ function renderWorkersCards(workers, modelsData){
 
   const groups = modelsData.groups || {};
   const provs = Object.keys(groups).sort((a,b) => {
-    if(a.toLowerCase() === 'kira') return -1;
-    if(b.toLowerCase() === 'kira') return 1;
-    return a.localeCompare(b);
+    const la = a.toLowerCase();
+    const lb = b.toLowerCase();
+    if(la === 'th') return -1;
+    if(lb === 'th') return 1;
+    if(la === 'kira') return -1;
+    if(lb === 'kira') return 1;
+    if(la === 'bd') return -1;
+    if(lb === 'bd') return 1;
+    return la.localeCompare(lb);
   });
 
   for(const [wid, w] of Object.entries(workers)){
@@ -2576,11 +2700,18 @@ function renderWorkersCards(workers, modelsData){
 
     let optsHtml = '';
     for(const prov of provs){
-      optsHtml += `<optgroup label="Provider: ${prov.toUpperCase()} (${groups[prov].length} model)">`;
+      let provLabel = `Provider: ${prov.toUpperCase()} (${groups[prov].length} model)`;
+      if(prov.toLowerCase() === 'th') provLabel = `🌟 TOKEN HARBOR (Rekomendasi Bos · Stabil & Gratis)`;
+      else if(prov.toLowerCase() === 'kira') provLabel = `⚡ KIRA (Free & Cepat)`;
+      else if(prov.toLowerCase() === 'bd') provLabel = `🦌 BITDEER`;
+
+      optsHtml += `<optgroup label="${provLabel}">`;
       for(const m of groups[prov]){
-        const isFree = m.id.toLowerCase().includes('free') || m.id.includes(':free') ? ' [GRATIS]' : '';
+        let tag = '';
+        if(m.id === 'Th/deepseek-v4.1-flash:free') tag = ' [STABIL REKOMENDASI BOS]';
+        else if(m.id.toLowerCase().includes('free') || m.id.includes(':free')) tag = ' [GRATIS]';
         const sel = (m.id === w.model) ? 'selected' : '';
-        optsHtml += `<option value="${m.id}" ${sel}>${m.id}${isFree}</option>`;
+        optsHtml += `<option value="${m.id}" ${sel}>${m.id}${tag}</option>`;
       }
       optsHtml += '</optgroup>';
     }
@@ -2641,12 +2772,33 @@ Silakan pilih model lain.`);
   });
 }
 
+function showToast(msg, type='info', duration=4000){
+  let container = document.getElementById('toast-container');
+  if(!container){
+    container = document.createElement('div');
+    container.id = 'toast-container';
+    document.body.appendChild(container);
+  }
+  const t = document.createElement('div');
+  t.className = `toast toast-${type}`;
+  let icon = 'ℹ️';
+  if(type === 'ok') icon = '✅';
+  else if(type === 'err') icon = '❌';
+  else if(type === 'warn') icon = '⚠️';
+  t.innerHTML = `<span>${icon}</span><span style="flex:1;">${esc(msg)}</span>`;
+  container.appendChild(t);
+  setTimeout(() => {
+    t.style.opacity = '0';
+    t.style.transform = 'translateY(10px) scale(0.96)';
+    setTimeout(() => t.remove(), 300);
+  }, duration);
+}
+
 function terapkanSatuModel(modelName){
   document.querySelectorAll('.worker-select').forEach(sel => {
     sel.value = modelName;
   });
-  alert(`Semua pekerja disetel ke model: [${modelName}]
-Klik tombol "Simpan Penugasan Tim" untuk mematenkannya.`);
+  showToast(`Semua pekerja disetel ke model: [${modelName}]. Klik "Simpan Penugasan Tim" untuk mematenkan.`, 'ok', 5000);
 }
 
 function terapkanModelPilihanKeSemua(){
@@ -2668,22 +2820,216 @@ function simpanSemuaPekerja(){
     body: JSON.stringify({ workers: mapping })
   }).then(r => r.json()).then(d => {
     if(d.ok){
-      alert('✅ Penugasan model untuk 6 pekerja AI berhasil disimpan!');
+      showToast('Penugasan model untuk 6 pekerja AI berhasil disimpan!', 'ok');
     } else {
-      alert('Gagal menyimpan: ' + (d.error || 'Unknown error'));
+      showToast('Gagal menyimpan: ' + (d.error || 'Unknown error'), 'err');
     }
   });
 }
 
-function ambilHadis(){
+function updateHadisStatusBadge(data){
+  const badge = document.getElementById('hadis-status-badge');
+  if(!badge) return;
+  if(data && data.is_complete){
+    badge.className = 'badge-status';
+    badge.textContent = '✓ Data Lengkap Sempurna';
+  } else {
+    badge.className = 'badge-status warn';
+    badge.textContent = '⚠️ Belum Lengkap / Perlu Sempurnakan';
+  }
+}
+
+function navHadis(delta){
+  const inp = document.getElementById('ai-hid');
+  let v = parseInt(inp.value, 10) || 1;
+  v = Math.max(1, Math.min(38932, v + delta));
+  inp.value = v;
+  ambilHadis();
+}
+
+function lompatKeTargetBelumLengkap(){
+  showToast('Mencari hadis yang belum lengkap...', 'info', 2000);
+  fetch('/api/hadis_next_target').then(r => r.json()).then(d => {
+    if(d.ok && d.target_id){
+      document.getElementById('ai-hid').value = d.target_id;
+      ambilHadis();
+      showToast(`Ditemukan Hadis #${d.target_id} yang belum lengkap.`, 'warn', 4000);
+    } else {
+      showToast('Semua hadis di database sudah lengkap sempurna! 🎉', 'ok', 5000);
+    }
+  });
+}
+
+function ambilHadis(onSuccess){
   const hid = document.getElementById('ai-hid').value || 1;
   fetch(`/api/hadis_matan?id=${hid}`).then(r => r.json()).then(d => {
     if(d.ok){
       document.getElementById('ai-matan').value = d.matan_ar;
       document.getElementById('ai-suite-msg').textContent = '';
+      updateHadisStatusBadge(d);
+      if(typeof onSuccess === 'function') onSuccess(d);
     } else {
-      alert('Hadis #' + hid + ' tidak ditemukan di database.');
+      showToast('Hadis #' + hid + ' tidak ditemukan di database.', 'err');
     }
+  }).catch(e => {
+    showToast('Error mengambil hadis: ' + e.message, 'err');
+  });
+}
+
+let autoPilotRunning = false;
+let autoPilotSkipped = 0;
+let autoPilotProcessed = 0;
+
+async function toggleAutoPilot(){
+  const btn = document.getElementById('btn-autopilot');
+  const banner = document.getElementById('autopilot-status-text');
+  const counter = document.getElementById('autopilot-counter');
+
+  if(autoPilotRunning){
+    autoPilotRunning = false;
+    btn.textContent = '▶ Mulai Riset Otomatis';
+    btn.style.background = '#059669';
+    btn.style.borderColor = '#059669';
+    banner.textContent = '⏸ Riset otomatis dijeda oleh Bos.';
+    showToast('Riset otomatis dijeda.', 'info');
+    return;
+  }
+
+  autoPilotRunning = true;
+  btn.textContent = '⏸ Jeda Riset Otomatis';
+  btn.style.background = '#dc2626';
+  btn.style.borderColor = '#dc2626';
+  showToast('▶ Riset otomatis dimulai...', 'ok');
+
+  const chkSkip = document.getElementById('chk-auto-skip');
+  const chkSave = document.getElementById('chk-auto-save');
+
+  let hid = parseInt(document.getElementById('ai-hid').value, 10) || 1;
+
+  while(autoPilotRunning && hid <= 38932){
+    document.getElementById('ai-hid').value = hid;
+    banner.textContent = `⚡ Meneliti Hadis #${hid}...`;
+    counter.textContent = `Dilewati: ${autoPilotSkipped} | Disempurnakan: ${autoPilotProcessed}`;
+
+    let hadisData = null;
+    try {
+      const res = await fetch(`/api/hadis_matan?id=${hid}`);
+      hadisData = await res.json();
+    } catch(err) {
+      banner.textContent = `❌ Koneksi error pada Hadis #${hid}`;
+      await new Promise(r => setTimeout(r, 2000));
+      hid++;
+      continue;
+    }
+
+    if(!hadisData || !hadisData.ok){
+      hid++;
+      continue;
+    }
+
+    updateHadisStatusBadge(hadisData);
+
+    if(chkSkip && chkSkip.checked && hadisData.is_complete){
+      autoPilotSkipped++;
+      counter.textContent = `Dilewati: ${autoPilotSkipped} | Disempurnakan: ${autoPilotProcessed}`;
+      banner.textContent = `⏩ [LEWATI] Hadis #${hid} sudah lengkap sempurna. Melompat...`;
+      hid++;
+      await new Promise(r => setTimeout(r, 40));
+      continue;
+    }
+
+    document.getElementById('ai-matan').value = hadisData.matan_ar;
+    banner.textContent = `🤖 Mengkaji Hadis #${hid} dengan Tim AI...`;
+
+    try {
+      await jalankanRisetTimPromise();
+      autoPilotProcessed++;
+      counter.textContent = `Dilewati: ${autoPilotSkipped} | Disempurnakan: ${autoPilotProcessed}`;
+
+      if(chkSave && chkSave.checked){
+        await simpanHasilSuiteKeDBPromise();
+      }
+    } catch(err) {
+      console.error('Error riset Hadis #' + hid, err);
+    }
+
+    hid++;
+    await new Promise(r => setTimeout(r, 1200));
+  }
+
+  if(hid > 38932){
+    autoPilotRunning = false;
+    btn.textContent = '▶ Mulai Riset Otomatis';
+    btn.style.background = '#059669';
+    banner.textContent = '🎉 Seluruh 38.932 hadis telah selesai diteliti!';
+    showToast('Seluruh hadis selesai diproses!', 'ok', 6000);
+  }
+}
+
+function jalankanRisetTimPromise(){
+  return new Promise((resolve) => {
+    const text = document.getElementById('ai-matan').value.trim();
+    const hid = document.getElementById('ai-hid').value;
+
+    const activeWorkers = [];
+    ['mutarjim','mukharrij','musnid','rijal','syarih','auditor'].forEach(wid => {
+      const chk = document.getElementById(`chk-${wid}`);
+      if(chk && chk.checked) activeWorkers.push(wid);
+    });
+    if(activeWorkers.length === 0) activeWorkers.push('mutarjim');
+
+    const customModels = {};
+    activeWorkers.forEach(wid => {
+      const sel = document.getElementById(`select-worker-${wid}`);
+      if(sel) customModels[wid] = sel.value;
+    });
+
+    const pBadge = document.getElementById('research-progress-badge');
+    pBadge.textContent = 'Riset Berlangsung...';
+    pBadge.className = 'badge-status warn';
+
+    fetch('/api/run_research', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({
+        hadis_id: hid,
+        text: text,
+        workers: activeWorkers,
+        custom_models: customModels
+      })
+    }).then(r => r.json()).then(d => {
+      if(d.ok){
+        latestResearchResults = d.results || {};
+        pBadge.textContent = 'Riset Selesai ✅';
+        pBadge.className = 'badge-status';
+        document.getElementById('btn-simpan-suite').disabled = false;
+        renderResultDisplay();
+      }
+      resolve(d);
+    }).catch(err => {
+      resolve({ ok: false, error: err.message });
+    });
+  });
+}
+
+function simpanHasilSuiteKeDBPromise(){
+  return new Promise((resolve) => {
+    const hid = document.getElementById('ai-hid').value;
+    const resBox = document.getElementById('ai-research-result');
+    const text = resBox.innerText || resBox.textContent;
+    if(!text || text.includes('Belum ada hasil')){ resolve(false); return; }
+
+    fetch('/api/ai_save', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({
+        hadis_id: hid,
+        text: text,
+        model: 'Multi-Agent Research Suite'
+      })
+    }).then(r => r.json()).then(d => {
+      resolve(d.ok);
+    }).catch(() => resolve(false));
   });
 }
 
@@ -2907,20 +3253,33 @@ function renderBatchModelSelect(data){
   const defaultModel = data.default_model;
   const groups = data.groups;
   const provs = Object.keys(groups).sort((a,b) => {
-    if(a.toLowerCase() === 'kira') return -1;
-    if(b.toLowerCase() === 'kira') return 1;
-    return a.localeCompare(b);
+    const la = a.toLowerCase();
+    const lb = b.toLowerCase();
+    if(la === 'th') return -1;
+    if(lb === 'th') return 1;
+    if(la === 'kira') return -1;
+    if(lb === 'kira') return 1;
+    if(la === 'bd') return -1;
+    if(lb === 'bd') return 1;
+    return la.localeCompare(lb);
   });
 
   for(const prov of provs){
     const optgroup = document.createElement('optgroup');
-    optgroup.label = `Provider: ${prov.toUpperCase()} (${groups[prov].length} model)`;
+    let provLabel = `Provider: ${prov.toUpperCase()} (${groups[prov].length} model)`;
+    if(prov.toLowerCase() === 'th') provLabel = `🌟 TOKEN HARBOR (Rekomendasi Bos · Stabil & Gratis)`;
+    else if(prov.toLowerCase() === 'kira') provLabel = `⚡ KIRA (Free & Cepat)`;
+    else if(prov.toLowerCase() === 'bd') provLabel = `🦌 BITDEER`;
+    optgroup.label = provLabel;
+
     for(const m of groups[prov]){
       const opt = document.createElement('option');
       opt.value = m.id;
-      const isFree = m.id.toLowerCase().includes('free') || m.id.includes(':free') ? ' [GRATIS]' : '';
-      opt.textContent = `${m.id}${isFree}`;
-      if(m.id === defaultModel) opt.selected = true;
+      let tag = '';
+      if(m.id === 'Th/deepseek-v4.1-flash:free') tag = ' [STABIL REKOMENDASI BOS]';
+      else if(m.id.toLowerCase().includes('free') || m.id.includes(':free')) tag = ' [GRATIS]';
+      opt.textContent = `${m.id}${tag}`;
+      if(m.id === (defaultModel || 'Th/deepseek-v4.1-flash:free')) opt.selected = true;
       optgroup.appendChild(opt);
     }
     sel.appendChild(optgroup);
@@ -3032,6 +3391,8 @@ function renderFeed(items){
 function mulaiBatch(){
   const model = document.getElementById('batch-model-select').value;
   const limit = document.getElementById('batch-limit-select').value;
+  const smartSkipChk = document.getElementById('batch-smart-skip');
+  const smart_skip = smartSkipChk ? smartSkipChk.checked : true;
   const btnStart = document.getElementById('btn-start-batch');
   btnStart.disabled = true;
   btnStart.textContent = '⏳ Memulai...';
@@ -3039,19 +3400,20 @@ function mulaiBatch(){
   fetch('/api/batch/start', {
     method: 'POST',
     headers: { 'Content-Type': 'application/json' },
-    body: JSON.stringify({ model, limit })
+    body: JSON.stringify({ model, limit, smart_skip })
   }).then(r => r.json()).then(d => {
-    btnStart.textContent = '▶ Mulai Batch';
+    btnStart.textContent = '▶ Mulai Batch Otomatis';
     if(d.ok){
+      showToast('Worker Batch AI berhasil dijalankan!', 'ok');
       segarkanBatch(true);
     } else {
-      alert('Gagal memulai: ' + (d.error || 'Unknown error'));
+      showToast('Gagal memulai: ' + (d.error || 'Unknown error'), 'err');
       btnStart.disabled = false;
     }
   }).catch(e => {
     btnStart.disabled = false;
-    btnStart.textContent = '▶ Mulai Batch';
-    alert('Error koneksi: ' + e.message);
+    btnStart.textContent = '▶ Mulai Batch Otomatis';
+    showToast('Error koneksi: ' + e.message, 'err');
   });
 }
 
@@ -3139,12 +3501,45 @@ class Handler(BaseHTTPRequestHandler):
         if u.path == '/api/hadis_matan':
             hid = int((q.get('id') or ['1'])[0])
             con = db()
-            row = con.execute("SELECT id, matan_ar FROM hadis WHERE id=?", (hid,)).fetchone()
+            row = con.execute("SELECT id, matan_ar, terjemah, fawaid, data_status, sumber FROM hadis WHERE id=?", (hid,)).fetchone()
             con.close()
             if row:
-                self._json({'ok': True, 'id': row[0], 'matan_ar': row[1]})
+                t = (row[2] or '').strip()
+                fw = (row[3] or '').strip()
+                is_comp = len(t) > 30 and not t.startswith('[Translation') and not t.startswith('[full translation') and t.lower() != 'none' and len(fw) > 15
+                self._json({
+                    'ok': True,
+                    'id': row[0],
+                    'matan_ar': row[1],
+                    'terjemah': row[2],
+                    'fawaid': row[3],
+                    'data_status': row[4],
+                    'sumber': row[5],
+                    'is_complete': is_comp
+                })
             else:
                 self._json({'ok': False, 'error': 'Hadis tidak ditemukan'}, 404)
+            return
+
+        # Endpoint Hadis Next Target (belum lengkap)
+        if u.path == '/api/hadis_next_target':
+            con = db()
+            row = con.execute("""
+                SELECT id FROM hadis 
+                WHERE terjemah IS NULL 
+                   OR length(trim(terjemah)) <= 30 
+                   OR terjemah LIKE '[Translation%' 
+                   OR terjemah LIKE '[full translation%' 
+                   OR lower(trim(terjemah)) = 'none' 
+                   OR fawaid IS NULL 
+                   OR length(trim(fawaid)) <= 15
+                ORDER BY id ASC LIMIT 1
+            """).fetchone()
+            con.close()
+            if row:
+                self._json({'ok': True, 'target_id': row[0]})
+            else:
+                self._json({'ok': True, 'target_id': None, 'message': 'Semua hadis sudah lengkap!'})
             return
 
         status = (q.get('status') or ['perlu_verifikasi'])[0]
@@ -3241,12 +3636,17 @@ class Handler(BaseHTTPRequestHandler):
                 return
             limit = int(body.get('limit', 10))
             model = (body.get('model') or '').strip()
+            smart_skip = bool(body.get('smart_skip', True))
             cmd = ['node', os.path.join(ROOT, 'pipeline', 'batch_worker.js'), '--limit', str(limit)]
+            if smart_skip:
+                cmd.append('--smart-skip')
+            else:
+                cmd.append('--no-skip')
             if model:
                 cmd.extend(['--model', model])
             try:
                 log_fp = open(BATCH_LOG_FILE, 'a', encoding='utf-8')
-                log_fp.write(f"\n--- [START BATCH WORKER at {time.strftime('%Y-%m-%d %H:%M:%S')}] limit={limit} model={model} ---\n")
+                log_fp.write(f"\n--- [START BATCH WORKER at {time.strftime('%Y-%m-%d %H:%M:%S')}] limit={limit} model={model} smart_skip={smart_skip} ---\n")
                 log_fp.flush()
                 BATCH_PROCESS = subprocess.Popen(
                     cmd,

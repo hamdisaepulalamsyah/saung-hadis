@@ -23,7 +23,7 @@ WORKER_DEFINITIONS = {
         "ar_title": "المترجم",
         "icon": "🌐",
         "desc": "Menerjemahkan matan hadis dengan transliterasi baku syariat, nama sahabat berdiakritik, mufrodat kunci, dan konversi takaran klasik (shā‘, mudd, dirham, dīnār).",
-        "default_model": "Kira/glm-5.3-free"
+        "default_model": "Th/deepseek-v4.1-flash:free"
     },
     "mukharrij": {
         "id": "mukharrij",
@@ -31,7 +31,7 @@ WORKER_DEFINITIONS = {
         "ar_title": "المخرِّج",
         "icon": "📚",
         "desc": "Menghimpun seluruh mukhrij (Bukhari, Muslim, Abu Dawud, dll.), mendeteksi jalur mutāba‘āt (penguat sejajar) dan syawāhid (makna serupa dari sahabat lain).",
-        "default_model": "Kira/glm-5.3-free"
+        "default_model": "Th/deepseek-v4.1-flash:free"
     },
     "musnid": {
         "id": "musnid",
@@ -39,7 +39,7 @@ WORKER_DEFINITIONS = {
         "ar_title": "المسْنِد",
         "icon": "🧬",
         "desc": "Menemukan simpul titik temu perawi poros (Madār al-Ḥadīts) dan memetakan struktur graf percabangan transmisi multijalur.",
-        "default_model": "Kira/glm-5.3-free"
+        "default_model": "Th/deepseek-v4.1-flash:free"
     },
     "rijal": {
         "id": "rijal",
@@ -55,7 +55,7 @@ WORKER_DEFINITIONS = {
         "ar_title": "الشارح",
         "icon": "📖",
         "desc": "Mengekstrak Asbābul Wurūd, Fawa'id Fiqhiyyah (istimbath hukum), Fawa'id Tarbawiyyah/Akhlaqiyyah, dan Gharībul Hadīts bersumber dari kitab syarah induk.",
-        "default_model": "Kira/glm-5.3-free"
+        "default_model": "Th/deepseek-v4.1-flash:free"
     },
     "auditor": {
         "id": "auditor",
@@ -63,7 +63,7 @@ WORKER_DEFINITIONS = {
         "ar_title": "المحقِّق",
         "icon": "🕵️",
         "desc": "Menguji silang nomor hadis, nama kitab, keabsahan referensi, dan menyusun catatan kaki (footnote) akademik asli berstandar thurath.",
-        "default_model": "Kira/glm-5.3-free"
+        "default_model": "Th/deepseek-v4.1-flash:free"
     }
 }
 
