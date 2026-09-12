@@ -1,5 +1,5 @@
-const CACHE_NAME = "saung-hadis-cache-v74";
-const EXPECTED_VERSION = "saung-hadis-cache-v74";
+const CACHE_NAME = "saung-hadis-cache-v75";
+const EXPECTED_VERSION = "saung-hadis-cache-v75";
 
 // Core app shell — lightweight assets only (zero render blocking)
 const APP_ASSETS = [

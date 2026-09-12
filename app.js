@@ -2352,8 +2352,7 @@ function buildCardDetailContent(h, q = "") {
         <button class="tab-btn" onclick="switchTab('hukum', this)"><span class="hide-mobile">Status </span>Hukum</button>
         ${(etaS && etaS.length > 0) ? `<button class="tab-btn" onclick="switchTab('syarah', this)">Syarah<span class="hide-mobile"> Turāts</span> <span class="tab-count-badge">${etaS.length}</span></button>` : ''}
         ${(etaF && etaF.length > 0) ? `<button class="tab-btn" onclick="switchTab('faidah', this)">Faidah<span class="hide-mobile"> Hadis</span> <span class="tab-count-badge">${etaF.length}</span></button>` : ''}
-        <button class="tab-btn" onclick="switchTab('mukhrij', this)"><span class="hide-mobile">Katalog </span>Mukhrij</button>
-        ${(parallelRiwayatHtml && parallelRiwayatHtml.trim()) ? `<button class="tab-btn" onclick="switchTab('takhrij', this)">Takhrij<span class="hide-mobile"> Silang</span></button>` : ''}
+        <button class="tab-btn" onclick="switchTab('takhrij', this)">Takhrij<span class="hide-mobile"> &amp; Mukhrij</span></button>
       </div>
       <button class="export-btn" onclick="shareWhatsApp('${h.id}')" title="Bagikan ke WhatsApp"><svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor" style="margin-right:6px;"><path d="M.057 24l1.687-6.163a11.867 11.867 0 0 1-1.587-5.946C.16 5.335 5.495 0 12.05 0a11.82 11.82 0 0 1 8.413 3.488 11.82 11.82 0 0 1 3.48 8.414c-.003 6.557-5.338 11.892-11.893 11.892a11.9 11.9 0 0 1-5.688-1.448L.057 24zM12.05 21.84c1.79 0 3.462-.476 4.96-1.31l.35-.21 3.556 1.868-.953-3.39.232-.383a9.84 9.84 0 0 0 1.62-5.43c-.003-5.45-4.44-9.888-9.89-9.888-2.645 0-5.13 1.03-7.008 2.908a9.83 9.83 0 0 0-2.88 7.01c.003 5.45 4.44 9.888 9.89 9.888z"/></svg>WhatsApp</button>
       <button class="export-btn" onclick="shareHadith('${h.id}')" title="Bagikan / Salin Teks"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" style="margin-right:6px;"><circle cx="18" cy="5" r="3"></circle><circle cx="6" cy="12" r="3"></circle><circle cx="18" cy="19" r="3"></circle><line x1="8.59" y1="13.51" x2="15.42" y2="17.49"></line><line x1="15.41" y1="6.51" x2="8.59" y2="10.49"></line></svg>Bagikan</button>
@@ -2433,19 +2432,20 @@ function buildCardDetailContent(h, q = "") {
       ${faidahHtml}
     </div>
 
-    <div class="tab-panel tab-panel-mukhrij">
-      <div class="section-label" style="margin-bottom: 1rem;">
-        <span>Katalog Mukhrij</span>
-      </div>
-      <div class="mukhrij-list">${buildMukhrijListHtml(h)}</div>
-    </div>
-    
     <div class="tab-panel tab-panel-takhrij">
+      <div class="section-label" style="margin-bottom: 0.75rem;">
+        <span>Takhrij &amp; Riwayat Paralel (Mutāba‘āt &amp; Syawāhid)</span>
+      </div>
       ${parallelRiwayatHtml || `
-        <div class="empty" style="padding: 24px; text-align: center;">
-          <p style="color: var(--apple-grey); margin: 0;">Tidak ditemukan riwayat serupa langsung di kitab lain untuk hadis ini.</p>
+        <div class="empty" style="padding: 16px; text-align: center; margin-bottom: 1.25rem;">
+          <p style="color: var(--apple-grey); margin: 0; font-size: 13px;">Tidak ditemukan riwayat serupa langsung di kitab lain untuk hadis ini.</p>
         </div>
       `}
+
+      <div class="section-label" style="margin-top: 1.5rem; margin-bottom: 0.75rem;">
+        <span>Katalog Kitab Mukhrij (Pencatat Asli)</span>
+      </div>
+      <div class="mukhrij-list">${buildMukhrijListHtml(h)}</div>
     </div>
     
     ${notesHtml}
@@ -2538,6 +2538,7 @@ async function toggleCard(headerEl) {
 // TABS SWITCHING
 // ==========================================================================
 function switchTab(tab, btn) {
+  if (tab === 'mukhrij') tab = 'takhrij';
   // Defensive: walk up DOM to find card-detail (might be multiple levels up)
   let detail = btn.closest('.card-detail');
   if (!detail) {
