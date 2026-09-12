@@ -40,24 +40,63 @@ def save_config(cfg):
     with open(CONFIG_PATH, 'w', encoding='utf-8') as f:
         json.dump(cfg, f, indent=2, ensure_ascii=False)
 
-def fetch_9router_models(cfg):
-    """Mengambil daftar seluruh model aktif langsung dari 9router API."""
+_MODELS_CACHE = None
+_MODELS_CACHE_TIME = 0
+
+def fetch_9router_models(cfg, force_refresh=False):
+    """Mengambil daftar seluruh model aktif dari 9router API dengan cache in-memory & disk."""
+    global _MODELS_CACHE, _MODELS_CACHE_TIME
+    now = time.time()
+    disk_cache_file = os.path.join(ROOT, 'data', 'models_cache.json')
+
+    # 1. Cek cache in-memory jika belum kadaluarsa (15 menit)
+    if not force_refresh and _MODELS_CACHE and (now - _MODELS_CACHE_TIME < 900):
+        return _MODELS_CACHE
+
+    # 2. Cek disk cache jika ada
+    if not force_refresh and not _MODELS_CACHE and os.path.exists(disk_cache_file):
+        try:
+            with open(disk_cache_file, 'r', encoding='utf-8') as f:
+                cached_data = json.load(f)
+                if cached_data.get('models') and (now - cached_data.get('timestamp', 0) < 3600):
+                    _MODELS_CACHE = cached_data['models']
+                    _MODELS_CACHE_TIME = cached_data.get('timestamp', now)
+                    return _MODELS_CACHE
+        except Exception:
+            pass
+
+    # 3. Ambil langsung dari 9router API
     url = f"{cfg['endpoint'].rstrip('/')}/models"
     req = urllib.request.Request(url, headers={
         'Authorization': f"Bearer {cfg['api_key']}",
         'User-Agent': 'SaungHadis-Studio/1.0'
     })
     try:
-        with urllib.request.urlopen(req, timeout=15) as resp:
+        with urllib.request.urlopen(req, timeout=8) as resp:
             data = json.loads(resp.read().decode('utf-8'))
-            return data.get('data', [])
+            models = data.get('data', [])
+            if models:
+                _MODELS_CACHE = models
+                _MODELS_CACHE_TIME = now
+                try:
+                    os.makedirs(os.path.join(ROOT, 'data'), exist_ok=True)
+                    with open(disk_cache_file, 'w', encoding='utf-8') as f:
+                        json.dump({'timestamp': now, 'models': models}, f)
+                except Exception:
+                    pass
+                return models
     except Exception as e:
         print(f"[Peringatan] Gagal menghubungi {url}: {e}", file=sys.stderr)
-        cached_file = os.path.join(ROOT, '.ngodingpakeai_models.json')
-        if os.path.exists(cached_file):
-            with open(cached_file, 'r', encoding='utf-8') as f:
-                return json.load(f)
+        if _MODELS_CACHE:
+            return _MODELS_CACHE
+        if os.path.exists(disk_cache_file):
+            try:
+                with open(disk_cache_file, 'r', encoding='utf-8') as f:
+                    return json.load(f).get('models', [])
+            except Exception:
+                pass
         return []
+
 
 def group_models(models):
     """Mengelompokkan model berdasarkan penyedia / provider 9router."""

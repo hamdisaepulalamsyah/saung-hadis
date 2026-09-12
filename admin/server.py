@@ -13,7 +13,7 @@
 # 5. Bangun ulang etalase statis
 # =============================================================================
 import sqlite3, json, os, subprocess, sys, time
-from http.server import HTTPServer, BaseHTTPRequestHandler
+from http.server import ThreadingHTTPServer, BaseHTTPRequestHandler
 from urllib.parse import urlparse, parse_qs
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
@@ -784,8 +784,1243 @@ PAGE = '''<!DOCTYPE html>
 
       <!-- Workers Cards Grid -->
       <div class="workers-grid" id="workers-container">
-        <!-- Rendered by JS -->
+
+    <div class="worker-card" id="card-worker-mutarjim">
+      <div>
+        <div class="worker-top">
+          <div class="worker-icon-box">🌐</div>
+          <div style="flex:1;">
+            <div class="worker-name">Penerjemah & Transliterasi</div>
+            <div class="worker-ar">المترجم</div>
+          </div>
+          <span id="status-worker-mutarjim" class="worker-status-badge">Siaga</span>
+        </div>
+        <div class="worker-desc">Menerjemahkan matan hadis dengan transliterasi baku syariat, nama sahabat berdiakritik, mufrodat kunci, dan konversi takaran klasik (shā‘, mudd, dirham, dīnār).</div>
       </div>
+      <div class="worker-footer">
+        <label style="font-size:11px; margin-bottom:4px; font-weight:600; color:var(--ink-secondary);">MODEL 9ROUTER PILIHAN:</label>
+        <div style="display:flex; gap:6px;">
+          <select id="select-worker-mutarjim" class="worker-select" style="flex:1; font-size:12px; padding:6px 8px;">
+            <optgroup label="Provider: KIRA (39 model)">
+<option value="Kira/kira-3.5-pro" >Kira/kira-3.5-pro</option>
+<option value="Kira/kira-3.5-flash" >Kira/kira-3.5-flash</option>
+<option value="Kira/kira-2.5-pro" >Kira/kira-2.5-pro</option>
+<option value="Kira/kira-2.5-flash" >Kira/kira-2.5-flash</option>
+<option value="Kira/kira-3.0-video" >Kira/kira-3.0-video</option>
+<option value="Kira/kira-3.0-video-flash" >Kira/kira-3.0-video-flash</option>
+<option value="Kira/kira-mini-1.0" >Kira/kira-mini-1.0</option>
+<option value="Kira/mimo-v2.5-free" >Kira/mimo-v2.5-free [GRATIS]</option>
+<option value="Kira/hy3-free" >Kira/hy3-free [GRATIS]</option>
+<option value="Kira/qwen3.8-flash-free" >Kira/qwen3.8-flash-free [GRATIS]</option>
+<option value="Kira/glm-5.3-free" selected>Kira/glm-5.3-free [GRATIS]</option>
+<option value="Kira/glm-5.3-flash" >Kira/glm-5.3-flash</option>
+<option value="Kira/mercury-2.5" >Kira/mercury-2.5</option>
+<option value="Kira/mercury-2" >Kira/mercury-2</option>
+<option value="Kira/deepseek-v4.1-flash" >Kira/deepseek-v4.1-flash</option>
+<option value="Kira/deepseek-v4-flash" >Kira/deepseek-v4-flash</option>
+<option value="Kira/deepseek-v4-pro" >Kira/deepseek-v4-pro</option>
+<option value="Kira/deepseek-v4-flash-0731" >Kira/deepseek-v4-flash-0731</option>
+<option value="Kira/deepseek-v4-flash-vision-exp" >Kira/deepseek-v4-flash-vision-exp</option>
+<option value="Kira/kimi-k3" >Kira/kimi-k3</option>
+<option value="Kira/ox-alpha" >Kira/ox-alpha</option>
+<option value="Kira/glm-5.3" >Kira/glm-5.3</option>
+<option value="Kira/glm-5.2" >Kira/glm-5.2</option>
+<option value="Kira/minimax-m2.7" >Kira/minimax-m2.7</option>
+<option value="Kira/minimax-m3" >Kira/minimax-m3</option>
+<option value="Kira/grok-4.6" >Kira/grok-4.6</option>
+<option value="Kira/grok-4.5" >Kira/grok-4.5</option>
+<option value="Kira/dots-3-note-preview" >Kira/dots-3-note-preview</option>
+<option value="Kira/qwen3.8-max" >Kira/qwen3.8-max</option>
+<option value="Kira/qwen3.5-flash" >Kira/qwen3.5-flash</option>
+<option value="Kira/qwen3.6-flash" >Kira/qwen3.6-flash</option>
+<option value="Kira/qwen3.7-plus" >Kira/qwen3.7-plus</option>
+<option value="Kira/qwen3.5-omni-plus" >Kira/qwen3.5-omni-plus</option>
+<option value="Kira/qwen3.7-max" >Kira/qwen3.7-max</option>
+<option value="Kira/mimo-v2.5-pro" >Kira/mimo-v2.5-pro</option>
+<option value="Kira/hy4" >Kira/hy4</option>
+<option value="Kira/ling-3.0-flash-sante" >Kira/ling-3.0-flash-sante</option>
+<option value="Kira/glm-5.3-flash-free" >Kira/glm-5.3-flash-free [GRATIS]</option>
+<option value="Kira/qwen3.8-27b-free" >Kira/qwen3.8-27b-free [GRATIS]</option>
+</optgroup>
+<optgroup label="Provider: BD (47 model)">
+<option value="Bd/deepseek-ai/DeepSeek-V4.1-Flash" >Bd/deepseek-ai/DeepSeek-V4.1-Flash</option>
+<option value="Bd/zai-org/GLM-5.3" >Bd/zai-org/GLM-5.3</option>
+<option value="Bd/zai-org/GLM-5.3-Flash" >Bd/zai-org/GLM-5.3-Flash</option>
+<option value="Bd/moonshotai/Kimi-K3" >Bd/moonshotai/Kimi-K3</option>
+<option value="Bd/Qwen/Qwen3.8-27B" >Bd/Qwen/Qwen3.8-27B</option>
+<option value="Bd/deepseek-ai/DeepSeek-V4-Flash" >Bd/deepseek-ai/DeepSeek-V4-Flash</option>
+<option value="Bd/zai-org/GLM-5.2" >Bd/zai-org/GLM-5.2</option>
+<option value="Bd/deepseek-ai/DeepSeek-V4-Pro" >Bd/deepseek-ai/DeepSeek-V4-Pro</option>
+<option value="Bd/Qwen/Qwen3.8-2.4T-A95B" >Bd/Qwen/Qwen3.8-2.4T-A95B</option>
+<option value="Bd/nvidia/NVIDIA-Nemotron-3.5-Lightning-30B-A3B-BF16" >Bd/nvidia/NVIDIA-Nemotron-3.5-Lightning-30B-A3B-BF16</option>
+<option value="Bd/moonshotai/Kimi-K2.6" >Bd/moonshotai/Kimi-K2.6</option>
+<option value="Bd/nvidia/NVIDIA-Nemotron-3-Ultra-550B-A55B" >Bd/nvidia/NVIDIA-Nemotron-3-Ultra-550B-A55B</option>
+<option value="Bd/nvidia/NVIDIA-Nemotron-3-Super-120B-A12B" >Bd/nvidia/NVIDIA-Nemotron-3-Super-120B-A12B</option>
+<option value="Bd/MiniMaxAI/MiniMax-M3" >Bd/MiniMaxAI/MiniMax-M3</option>
+<option value="Bd/zai-org/GLM-5.1" >Bd/zai-org/GLM-5.1</option>
+<option value="Bd/Qwen/Qwen3.5-397B-A17B" >Bd/Qwen/Qwen3.5-397B-A17B</option>
+<option value="Bd/XiaomiMiMo/MiMo-V2.5-Pro" >Bd/XiaomiMiMo/MiMo-V2.5-Pro</option>
+<option value="Bd/moonshotai/Kimi-K2.5" >Bd/moonshotai/Kimi-K2.5</option>
+<option value="Bd/Qwen/Qwen3-235B-A22B" >Bd/Qwen/Qwen3-235B-A22B</option>
+<option value="Bd/deepseek-ai/DeepSeek-V3.2" >Bd/deepseek-ai/DeepSeek-V3.2</option>
+<option value="Bd/mistralai/Mistral-Small-4-119B-2603" >Bd/mistralai/Mistral-Small-4-119B-2603</option>
+<option value="Bd/Qwen/Qwen3-VL-235B-A22B-Instruct" >Bd/Qwen/Qwen3-VL-235B-A22B-Instruct</option>
+<option value="Bd/Qwen/Qwen3-VL-32B-Instruct" >Bd/Qwen/Qwen3-VL-32B-Instruct</option>
+<option value="Bd/ByteDance-Seed/Seed-1.6" >Bd/ByteDance-Seed/Seed-1.6</option>
+<option value="Bd/zai-org/GLM-5" >Bd/zai-org/GLM-5</option>
+<option value="Bd/openai/gpt-oss-20b" >Bd/openai/gpt-oss-20b</option>
+<option value="Bd/zai-org/GLM-4.7" >Bd/zai-org/GLM-4.7</option>
+<option value="Bd/zai-org/GLM-4.6V" >Bd/zai-org/GLM-4.6V</option>
+<option value="Bd/ByteDance-Seed/Seed-1.6-Flash" >Bd/ByteDance-Seed/Seed-1.6-Flash</option>
+<option value="Bd/mistralai/Ministral-3-14B-Instruct-2512" >Bd/mistralai/Ministral-3-14B-Instruct-2512</option>
+<option value="Bd/mistralai/Ministral-3-8B-Instruct-2512" >Bd/mistralai/Ministral-3-8B-Instruct-2512</option>
+<option value="Bd/mistralai/Ministral-3-3B-Instruct-2512" >Bd/mistralai/Ministral-3-3B-Instruct-2512</option>
+<option value="Bd/Qwen/Qwen3-Max" >Bd/Qwen/Qwen3-Max</option>
+<option value="Bd/Qwen/Qwen3-Coder-Plus" >Bd/Qwen/Qwen3-Coder-Plus</option>
+<option value="Bd/deepseek-ai/DeepSeek-R1-0528" >Bd/deepseek-ai/DeepSeek-R1-0528</option>
+<option value="Bd/Qwen/Qwen3-Next-80B-A3B-Instruct" >Bd/Qwen/Qwen3-Next-80B-A3B-Instruct</option>
+<option value="Bd/Qwen/Qwen3-30B-A3B-Instruct-2507" >Bd/Qwen/Qwen3-30B-A3B-Instruct-2507</option>
+<option value="Bd/zai-org/GLM-4.5V" >Bd/zai-org/GLM-4.5V</option>
+<option value="Bd/deepseek-ai/DeepSeek-V3-0324" >Bd/deepseek-ai/DeepSeek-V3-0324</option>
+<option value="Bd/mistralai/Mistral-Large-3-675B-Instruct-2512" >Bd/mistralai/Mistral-Large-3-675B-Instruct-2512</option>
+<option value="Bd/baidu/ERNIE-4.5-VL-424B-A47B" >Bd/baidu/ERNIE-4.5-VL-424B-A47B</option>
+<option value="Bd/deepseek-ai/DeepSeek-V3.1" >Bd/deepseek-ai/DeepSeek-V3.1</option>
+<option value="Bd/MiniMaxAI/MiniMax-M2.1" >Bd/MiniMaxAI/MiniMax-M2.1</option>
+<option value="Bd/MiniMaxAI/MiniMax-M2" >Bd/MiniMaxAI/MiniMax-M2</option>
+<option value="Bd/MiniMaxAI/MiniMax-M1" >Bd/MiniMaxAI/MiniMax-M1</option>
+<option value="Bd/BAAI/bge-reranker-v2-m3" >Bd/BAAI/bge-reranker-v2-m3</option>
+<option value="Bd/BAAI/bge-m3" >Bd/BAAI/bge-m3</option>
+</optgroup>
+<optgroup label="Provider: AG (20 model)">
+<option value="ag/gemini-3.8-flash-high" >ag/gemini-3.8-flash-high</option>
+<option value="ag/gemini-3.8-flash-medium" >ag/gemini-3.8-flash-medium</option>
+<option value="ag/gemini-3.8-flash-low" >ag/gemini-3.8-flash-low</option>
+<option value="ag/gemini-3.8-flash" >ag/gemini-3.8-flash</option>
+<option value="ag/gemini-3.7-flash-high" >ag/gemini-3.7-flash-high</option>
+<option value="ag/gemini-3.7-flash-medium" >ag/gemini-3.7-flash-medium</option>
+<option value="ag/gemini-3.7-flash-low" >ag/gemini-3.7-flash-low</option>
+<option value="ag/gemini-3.6-flash-high" >ag/gemini-3.6-flash-high</option>
+<option value="ag/gemini-3.6-flash-medium" >ag/gemini-3.6-flash-medium</option>
+<option value="ag/gemini-3.6-flash-low" >ag/gemini-3.6-flash-low</option>
+<option value="ag/gemini-3.5-flash-high" >ag/gemini-3.5-flash-high</option>
+<option value="ag/gemini-3-flash-agent" >ag/gemini-3-flash-agent</option>
+<option value="ag/gemini-3.5-flash-low" >ag/gemini-3.5-flash-low</option>
+<option value="ag/gemini-3.5-flash-extra-low" >ag/gemini-3.5-flash-extra-low</option>
+<option value="ag/gemini-pro-agent" >ag/gemini-pro-agent</option>
+<option value="ag/gemini-3.1-pro-low" >ag/gemini-3.1-pro-low</option>
+<option value="ag/claude-sonnet-4-6" >ag/claude-sonnet-4-6</option>
+<option value="ag/claude-opus-4-6-thinking" >ag/claude-opus-4-6-thinking</option>
+<option value="ag/gpt-oss-120b-medium" >ag/gpt-oss-120b-medium</option>
+<option value="ag/gemini-3-flash" >ag/gemini-3-flash</option>
+</optgroup>
+<optgroup label="Provider: TH (34 model)">
+<option value="Th/th-orchestra" >Th/th-orchestra</option>
+<option value="Th/claude-sonnet-4.6" >Th/claude-sonnet-4.6</option>
+<option value="Th/claude-opus-5" >Th/claude-opus-5</option>
+<option value="Th/claude-sonnet-5" >Th/claude-sonnet-5</option>
+<option value="Th/grok-4.6" >Th/grok-4.6</option>
+<option value="Th/kimi-k3" >Th/kimi-k3</option>
+<option value="Th/glm-5.3" >Th/glm-5.3</option>
+<option value="Th/kimi-k2.6" >Th/kimi-k2.6</option>
+<option value="Th/mimo-v2.5-pro" >Th/mimo-v2.5-pro</option>
+<option value="Th/mimo-v2.5" >Th/mimo-v2.5</option>
+<option value="Th/gemini-3.8-flash" >Th/gemini-3.8-flash</option>
+<option value="Th/deepseek-v4-flash" >Th/deepseek-v4-flash</option>
+<option value="Th/claude-fable-5.1" >Th/claude-fable-5.1</option>
+<option value="Th/qwen3.7-max" >Th/qwen3.7-max</option>
+<option value="Th/deepseek-v4-pro" >Th/deepseek-v4-pro</option>
+<option value="Th/claude-fable-5" >Th/claude-fable-5</option>
+<option value="Th/claude-opus-4.8" >Th/claude-opus-4.8</option>
+<option value="Th/gpt-5.5" >Th/gpt-5.5</option>
+<option value="Th/deepseek-v4.1-flash" >Th/deepseek-v4.1-flash</option>
+<option value="Th/qwen3.8-max" >Th/qwen3.8-max</option>
+<option value="Th/glm-5.3-flash" >Th/glm-5.3-flash</option>
+<option value="Th/gpt-6-astra" >Th/gpt-6-astra</option>
+<option value="Th/gemini-3.7-flash" >Th/gemini-3.7-flash</option>
+<option value="Th/grok-4.5" >Th/grok-4.5</option>
+<option value="Th/glm-5.2" >Th/glm-5.2</option>
+<option value="Th/gpt-5.6-luna" >Th/gpt-5.6-luna</option>
+<option value="Th/gpt-5.6-sol" >Th/gpt-5.6-sol</option>
+<option value="Th/gpt-5.6-terra" >Th/gpt-5.6-terra</option>
+<option value="Th/deepseek-v3.2" >Th/deepseek-v3.2</option>
+<option value="Th/qwen3.8-27b" >Th/qwen3.8-27b</option>
+<option value="Th/qwen3.8-flash" >Th/qwen3.8-flash</option>
+<option value="Th/mimo-v2.5:free" >Th/mimo-v2.5:free [GRATIS]</option>
+<option value="Th/deepseek-v4-flash:free" >Th/deepseek-v4-flash:free [GRATIS]</option>
+<option value="Th/deepseek-v4.1-flash:free" >Th/deepseek-v4.1-flash:free [GRATIS]</option>
+</optgroup>
+<optgroup label="Provider: TOKENROUTER (22 model)">
+<option value="tokenrouter/anthropic/claude-haiku-4.5" >tokenrouter/anthropic/claude-haiku-4.5</option>
+<option value="tokenrouter/anthropic/claude-sonnet-4.6" >tokenrouter/anthropic/claude-sonnet-4.6</option>
+<option value="tokenrouter/anthropic/claude-opus-4.8" >tokenrouter/anthropic/claude-opus-4.8</option>
+<option value="tokenrouter/anthropic/claude-opus-4.8-fast" >tokenrouter/anthropic/claude-opus-4.8-fast</option>
+<option value="tokenrouter/openai/gpt-5.4" >tokenrouter/openai/gpt-5.4</option>
+<option value="tokenrouter/openai/gpt-5.4-mini" >tokenrouter/openai/gpt-5.4-mini</option>
+<option value="tokenrouter/openai/gpt-5.4-pro" >tokenrouter/openai/gpt-5.4-pro</option>
+<option value="tokenrouter/openai/gpt-5.5" >tokenrouter/openai/gpt-5.5</option>
+<option value="tokenrouter/openai/gpt-5.6-sol" >tokenrouter/openai/gpt-5.6-sol</option>
+<option value="tokenrouter/google/gemini-3.5-flash" >tokenrouter/google/gemini-3.5-flash</option>
+<option value="tokenrouter/google/gemini-3.6-flash" >tokenrouter/google/gemini-3.6-flash</option>
+<option value="tokenrouter/deepseek/deepseek-v4-flash" >tokenrouter/deepseek/deepseek-v4-flash</option>
+<option value="tokenrouter/deepseek/deepseek-v4-pro" >tokenrouter/deepseek/deepseek-v4-pro</option>
+<option value="tokenrouter/qwen/qwen3-coder-next" >tokenrouter/qwen/qwen3-coder-next</option>
+<option value="tokenrouter/qwen/qwen3.7-max" >tokenrouter/qwen/qwen3.7-max</option>
+<option value="tokenrouter/qwen/qwen3.8-max" >tokenrouter/qwen/qwen3.8-max</option>
+<option value="tokenrouter/moonshotai/kimi-k2.7-code" >tokenrouter/moonshotai/kimi-k2.7-code</option>
+<option value="tokenrouter/moonshotai/kimi-k3-free" >tokenrouter/moonshotai/kimi-k3-free [GRATIS]</option>
+<option value="tokenrouter/z-ai/glm-5.3-free" >tokenrouter/z-ai/glm-5.3-free [GRATIS]</option>
+<option value="tokenrouter/z-ai/glm-5.2" >tokenrouter/z-ai/glm-5.2</option>
+<option value="tokenrouter/z-ai/glm-5-turbo" >tokenrouter/z-ai/glm-5-turbo</option>
+<option value="tokenrouter/x-ai/grok-4.5" >tokenrouter/x-ai/grok-4.5</option>
+</optgroup>
+<optgroup label="Provider: VYCE (7 model)">
+<option value="Vyce/gpt-5.6-new" >Vyce/gpt-5.6-new</option>
+<option value="Vyce/claude-sonnet-4-6" >Vyce/claude-sonnet-4-6</option>
+<option value="Vyce/deepseek-v4-flash" >Vyce/deepseek-v4-flash</option>
+<option value="Vyce/deepseek-v4-flash-lr" >Vyce/deepseek-v4-flash-lr</option>
+<option value="Vyce/nemotron-ultra-550b" >Vyce/nemotron-ultra-550b</option>
+<option value="Vyce/nemotron-vision" >Vyce/nemotron-vision</option>
+<option value="Vyce/grok-imagine-2" >Vyce/grok-imagine-2</option>
+</optgroup>
+<optgroup label="Provider: COMBO (1 model)">
+<option value="PyxisBot" >PyxisBot</option>
+</optgroup>
+          </select>
+          <button class="btn btn-sm" onclick="tesModelPekerja('mutarjim')" title="Uji respon model ini">🔍 Tes</button>
+        </div>
+      </div>
+    </div>
+
+    <div class="worker-card" id="card-worker-mukharrij">
+      <div>
+        <div class="worker-top">
+          <div class="worker-icon-box">📚</div>
+          <div style="flex:1;">
+            <div class="worker-name">Takhrij & Katalog Mukhrij</div>
+            <div class="worker-ar">المخرِّج</div>
+          </div>
+          <span id="status-worker-mukharrij" class="worker-status-badge">Siaga</span>
+        </div>
+        <div class="worker-desc">Menghimpun seluruh mukhrij (Bukhari, Muslim, Abu Dawud, dll.), mendeteksi jalur mutāba‘āt (penguat sejajar) dan syawāhid (makna serupa dari sahabat lain).</div>
+      </div>
+      <div class="worker-footer">
+        <label style="font-size:11px; margin-bottom:4px; font-weight:600; color:var(--ink-secondary);">MODEL 9ROUTER PILIHAN:</label>
+        <div style="display:flex; gap:6px;">
+          <select id="select-worker-mukharrij" class="worker-select" style="flex:1; font-size:12px; padding:6px 8px;">
+            <optgroup label="Provider: KIRA (39 model)">
+<option value="Kira/kira-3.5-pro" >Kira/kira-3.5-pro</option>
+<option value="Kira/kira-3.5-flash" >Kira/kira-3.5-flash</option>
+<option value="Kira/kira-2.5-pro" >Kira/kira-2.5-pro</option>
+<option value="Kira/kira-2.5-flash" >Kira/kira-2.5-flash</option>
+<option value="Kira/kira-3.0-video" >Kira/kira-3.0-video</option>
+<option value="Kira/kira-3.0-video-flash" >Kira/kira-3.0-video-flash</option>
+<option value="Kira/kira-mini-1.0" >Kira/kira-mini-1.0</option>
+<option value="Kira/mimo-v2.5-free" >Kira/mimo-v2.5-free [GRATIS]</option>
+<option value="Kira/hy3-free" >Kira/hy3-free [GRATIS]</option>
+<option value="Kira/qwen3.8-flash-free" >Kira/qwen3.8-flash-free [GRATIS]</option>
+<option value="Kira/glm-5.3-free" selected>Kira/glm-5.3-free [GRATIS]</option>
+<option value="Kira/glm-5.3-flash" >Kira/glm-5.3-flash</option>
+<option value="Kira/mercury-2.5" >Kira/mercury-2.5</option>
+<option value="Kira/mercury-2" >Kira/mercury-2</option>
+<option value="Kira/deepseek-v4.1-flash" >Kira/deepseek-v4.1-flash</option>
+<option value="Kira/deepseek-v4-flash" >Kira/deepseek-v4-flash</option>
+<option value="Kira/deepseek-v4-pro" >Kira/deepseek-v4-pro</option>
+<option value="Kira/deepseek-v4-flash-0731" >Kira/deepseek-v4-flash-0731</option>
+<option value="Kira/deepseek-v4-flash-vision-exp" >Kira/deepseek-v4-flash-vision-exp</option>
+<option value="Kira/kimi-k3" >Kira/kimi-k3</option>
+<option value="Kira/ox-alpha" >Kira/ox-alpha</option>
+<option value="Kira/glm-5.3" >Kira/glm-5.3</option>
+<option value="Kira/glm-5.2" >Kira/glm-5.2</option>
+<option value="Kira/minimax-m2.7" >Kira/minimax-m2.7</option>
+<option value="Kira/minimax-m3" >Kira/minimax-m3</option>
+<option value="Kira/grok-4.6" >Kira/grok-4.6</option>
+<option value="Kira/grok-4.5" >Kira/grok-4.5</option>
+<option value="Kira/dots-3-note-preview" >Kira/dots-3-note-preview</option>
+<option value="Kira/qwen3.8-max" >Kira/qwen3.8-max</option>
+<option value="Kira/qwen3.5-flash" >Kira/qwen3.5-flash</option>
+<option value="Kira/qwen3.6-flash" >Kira/qwen3.6-flash</option>
+<option value="Kira/qwen3.7-plus" >Kira/qwen3.7-plus</option>
+<option value="Kira/qwen3.5-omni-plus" >Kira/qwen3.5-omni-plus</option>
+<option value="Kira/qwen3.7-max" >Kira/qwen3.7-max</option>
+<option value="Kira/mimo-v2.5-pro" >Kira/mimo-v2.5-pro</option>
+<option value="Kira/hy4" >Kira/hy4</option>
+<option value="Kira/ling-3.0-flash-sante" >Kira/ling-3.0-flash-sante</option>
+<option value="Kira/glm-5.3-flash-free" >Kira/glm-5.3-flash-free [GRATIS]</option>
+<option value="Kira/qwen3.8-27b-free" >Kira/qwen3.8-27b-free [GRATIS]</option>
+</optgroup>
+<optgroup label="Provider: BD (47 model)">
+<option value="Bd/deepseek-ai/DeepSeek-V4.1-Flash" >Bd/deepseek-ai/DeepSeek-V4.1-Flash</option>
+<option value="Bd/zai-org/GLM-5.3" >Bd/zai-org/GLM-5.3</option>
+<option value="Bd/zai-org/GLM-5.3-Flash" >Bd/zai-org/GLM-5.3-Flash</option>
+<option value="Bd/moonshotai/Kimi-K3" >Bd/moonshotai/Kimi-K3</option>
+<option value="Bd/Qwen/Qwen3.8-27B" >Bd/Qwen/Qwen3.8-27B</option>
+<option value="Bd/deepseek-ai/DeepSeek-V4-Flash" >Bd/deepseek-ai/DeepSeek-V4-Flash</option>
+<option value="Bd/zai-org/GLM-5.2" >Bd/zai-org/GLM-5.2</option>
+<option value="Bd/deepseek-ai/DeepSeek-V4-Pro" >Bd/deepseek-ai/DeepSeek-V4-Pro</option>
+<option value="Bd/Qwen/Qwen3.8-2.4T-A95B" >Bd/Qwen/Qwen3.8-2.4T-A95B</option>
+<option value="Bd/nvidia/NVIDIA-Nemotron-3.5-Lightning-30B-A3B-BF16" >Bd/nvidia/NVIDIA-Nemotron-3.5-Lightning-30B-A3B-BF16</option>
+<option value="Bd/moonshotai/Kimi-K2.6" >Bd/moonshotai/Kimi-K2.6</option>
+<option value="Bd/nvidia/NVIDIA-Nemotron-3-Ultra-550B-A55B" >Bd/nvidia/NVIDIA-Nemotron-3-Ultra-550B-A55B</option>
+<option value="Bd/nvidia/NVIDIA-Nemotron-3-Super-120B-A12B" >Bd/nvidia/NVIDIA-Nemotron-3-Super-120B-A12B</option>
+<option value="Bd/MiniMaxAI/MiniMax-M3" >Bd/MiniMaxAI/MiniMax-M3</option>
+<option value="Bd/zai-org/GLM-5.1" >Bd/zai-org/GLM-5.1</option>
+<option value="Bd/Qwen/Qwen3.5-397B-A17B" >Bd/Qwen/Qwen3.5-397B-A17B</option>
+<option value="Bd/XiaomiMiMo/MiMo-V2.5-Pro" >Bd/XiaomiMiMo/MiMo-V2.5-Pro</option>
+<option value="Bd/moonshotai/Kimi-K2.5" >Bd/moonshotai/Kimi-K2.5</option>
+<option value="Bd/Qwen/Qwen3-235B-A22B" >Bd/Qwen/Qwen3-235B-A22B</option>
+<option value="Bd/deepseek-ai/DeepSeek-V3.2" >Bd/deepseek-ai/DeepSeek-V3.2</option>
+<option value="Bd/mistralai/Mistral-Small-4-119B-2603" >Bd/mistralai/Mistral-Small-4-119B-2603</option>
+<option value="Bd/Qwen/Qwen3-VL-235B-A22B-Instruct" >Bd/Qwen/Qwen3-VL-235B-A22B-Instruct</option>
+<option value="Bd/Qwen/Qwen3-VL-32B-Instruct" >Bd/Qwen/Qwen3-VL-32B-Instruct</option>
+<option value="Bd/ByteDance-Seed/Seed-1.6" >Bd/ByteDance-Seed/Seed-1.6</option>
+<option value="Bd/zai-org/GLM-5" >Bd/zai-org/GLM-5</option>
+<option value="Bd/openai/gpt-oss-20b" >Bd/openai/gpt-oss-20b</option>
+<option value="Bd/zai-org/GLM-4.7" >Bd/zai-org/GLM-4.7</option>
+<option value="Bd/zai-org/GLM-4.6V" >Bd/zai-org/GLM-4.6V</option>
+<option value="Bd/ByteDance-Seed/Seed-1.6-Flash" >Bd/ByteDance-Seed/Seed-1.6-Flash</option>
+<option value="Bd/mistralai/Ministral-3-14B-Instruct-2512" >Bd/mistralai/Ministral-3-14B-Instruct-2512</option>
+<option value="Bd/mistralai/Ministral-3-8B-Instruct-2512" >Bd/mistralai/Ministral-3-8B-Instruct-2512</option>
+<option value="Bd/mistralai/Ministral-3-3B-Instruct-2512" >Bd/mistralai/Ministral-3-3B-Instruct-2512</option>
+<option value="Bd/Qwen/Qwen3-Max" >Bd/Qwen/Qwen3-Max</option>
+<option value="Bd/Qwen/Qwen3-Coder-Plus" >Bd/Qwen/Qwen3-Coder-Plus</option>
+<option value="Bd/deepseek-ai/DeepSeek-R1-0528" >Bd/deepseek-ai/DeepSeek-R1-0528</option>
+<option value="Bd/Qwen/Qwen3-Next-80B-A3B-Instruct" >Bd/Qwen/Qwen3-Next-80B-A3B-Instruct</option>
+<option value="Bd/Qwen/Qwen3-30B-A3B-Instruct-2507" >Bd/Qwen/Qwen3-30B-A3B-Instruct-2507</option>
+<option value="Bd/zai-org/GLM-4.5V" >Bd/zai-org/GLM-4.5V</option>
+<option value="Bd/deepseek-ai/DeepSeek-V3-0324" >Bd/deepseek-ai/DeepSeek-V3-0324</option>
+<option value="Bd/mistralai/Mistral-Large-3-675B-Instruct-2512" >Bd/mistralai/Mistral-Large-3-675B-Instruct-2512</option>
+<option value="Bd/baidu/ERNIE-4.5-VL-424B-A47B" >Bd/baidu/ERNIE-4.5-VL-424B-A47B</option>
+<option value="Bd/deepseek-ai/DeepSeek-V3.1" >Bd/deepseek-ai/DeepSeek-V3.1</option>
+<option value="Bd/MiniMaxAI/MiniMax-M2.1" >Bd/MiniMaxAI/MiniMax-M2.1</option>
+<option value="Bd/MiniMaxAI/MiniMax-M2" >Bd/MiniMaxAI/MiniMax-M2</option>
+<option value="Bd/MiniMaxAI/MiniMax-M1" >Bd/MiniMaxAI/MiniMax-M1</option>
+<option value="Bd/BAAI/bge-reranker-v2-m3" >Bd/BAAI/bge-reranker-v2-m3</option>
+<option value="Bd/BAAI/bge-m3" >Bd/BAAI/bge-m3</option>
+</optgroup>
+<optgroup label="Provider: AG (20 model)">
+<option value="ag/gemini-3.8-flash-high" >ag/gemini-3.8-flash-high</option>
+<option value="ag/gemini-3.8-flash-medium" >ag/gemini-3.8-flash-medium</option>
+<option value="ag/gemini-3.8-flash-low" >ag/gemini-3.8-flash-low</option>
+<option value="ag/gemini-3.8-flash" >ag/gemini-3.8-flash</option>
+<option value="ag/gemini-3.7-flash-high" >ag/gemini-3.7-flash-high</option>
+<option value="ag/gemini-3.7-flash-medium" >ag/gemini-3.7-flash-medium</option>
+<option value="ag/gemini-3.7-flash-low" >ag/gemini-3.7-flash-low</option>
+<option value="ag/gemini-3.6-flash-high" >ag/gemini-3.6-flash-high</option>
+<option value="ag/gemini-3.6-flash-medium" >ag/gemini-3.6-flash-medium</option>
+<option value="ag/gemini-3.6-flash-low" >ag/gemini-3.6-flash-low</option>
+<option value="ag/gemini-3.5-flash-high" >ag/gemini-3.5-flash-high</option>
+<option value="ag/gemini-3-flash-agent" >ag/gemini-3-flash-agent</option>
+<option value="ag/gemini-3.5-flash-low" >ag/gemini-3.5-flash-low</option>
+<option value="ag/gemini-3.5-flash-extra-low" >ag/gemini-3.5-flash-extra-low</option>
+<option value="ag/gemini-pro-agent" >ag/gemini-pro-agent</option>
+<option value="ag/gemini-3.1-pro-low" >ag/gemini-3.1-pro-low</option>
+<option value="ag/claude-sonnet-4-6" >ag/claude-sonnet-4-6</option>
+<option value="ag/claude-opus-4-6-thinking" >ag/claude-opus-4-6-thinking</option>
+<option value="ag/gpt-oss-120b-medium" >ag/gpt-oss-120b-medium</option>
+<option value="ag/gemini-3-flash" >ag/gemini-3-flash</option>
+</optgroup>
+<optgroup label="Provider: TH (34 model)">
+<option value="Th/th-orchestra" >Th/th-orchestra</option>
+<option value="Th/claude-sonnet-4.6" >Th/claude-sonnet-4.6</option>
+<option value="Th/claude-opus-5" >Th/claude-opus-5</option>
+<option value="Th/claude-sonnet-5" >Th/claude-sonnet-5</option>
+<option value="Th/grok-4.6" >Th/grok-4.6</option>
+<option value="Th/kimi-k3" >Th/kimi-k3</option>
+<option value="Th/glm-5.3" >Th/glm-5.3</option>
+<option value="Th/kimi-k2.6" >Th/kimi-k2.6</option>
+<option value="Th/mimo-v2.5-pro" >Th/mimo-v2.5-pro</option>
+<option value="Th/mimo-v2.5" >Th/mimo-v2.5</option>
+<option value="Th/gemini-3.8-flash" >Th/gemini-3.8-flash</option>
+<option value="Th/deepseek-v4-flash" >Th/deepseek-v4-flash</option>
+<option value="Th/claude-fable-5.1" >Th/claude-fable-5.1</option>
+<option value="Th/qwen3.7-max" >Th/qwen3.7-max</option>
+<option value="Th/deepseek-v4-pro" >Th/deepseek-v4-pro</option>
+<option value="Th/claude-fable-5" >Th/claude-fable-5</option>
+<option value="Th/claude-opus-4.8" >Th/claude-opus-4.8</option>
+<option value="Th/gpt-5.5" >Th/gpt-5.5</option>
+<option value="Th/deepseek-v4.1-flash" >Th/deepseek-v4.1-flash</option>
+<option value="Th/qwen3.8-max" >Th/qwen3.8-max</option>
+<option value="Th/glm-5.3-flash" >Th/glm-5.3-flash</option>
+<option value="Th/gpt-6-astra" >Th/gpt-6-astra</option>
+<option value="Th/gemini-3.7-flash" >Th/gemini-3.7-flash</option>
+<option value="Th/grok-4.5" >Th/grok-4.5</option>
+<option value="Th/glm-5.2" >Th/glm-5.2</option>
+<option value="Th/gpt-5.6-luna" >Th/gpt-5.6-luna</option>
+<option value="Th/gpt-5.6-sol" >Th/gpt-5.6-sol</option>
+<option value="Th/gpt-5.6-terra" >Th/gpt-5.6-terra</option>
+<option value="Th/deepseek-v3.2" >Th/deepseek-v3.2</option>
+<option value="Th/qwen3.8-27b" >Th/qwen3.8-27b</option>
+<option value="Th/qwen3.8-flash" >Th/qwen3.8-flash</option>
+<option value="Th/mimo-v2.5:free" >Th/mimo-v2.5:free [GRATIS]</option>
+<option value="Th/deepseek-v4-flash:free" >Th/deepseek-v4-flash:free [GRATIS]</option>
+<option value="Th/deepseek-v4.1-flash:free" >Th/deepseek-v4.1-flash:free [GRATIS]</option>
+</optgroup>
+<optgroup label="Provider: TOKENROUTER (22 model)">
+<option value="tokenrouter/anthropic/claude-haiku-4.5" >tokenrouter/anthropic/claude-haiku-4.5</option>
+<option value="tokenrouter/anthropic/claude-sonnet-4.6" >tokenrouter/anthropic/claude-sonnet-4.6</option>
+<option value="tokenrouter/anthropic/claude-opus-4.8" >tokenrouter/anthropic/claude-opus-4.8</option>
+<option value="tokenrouter/anthropic/claude-opus-4.8-fast" >tokenrouter/anthropic/claude-opus-4.8-fast</option>
+<option value="tokenrouter/openai/gpt-5.4" >tokenrouter/openai/gpt-5.4</option>
+<option value="tokenrouter/openai/gpt-5.4-mini" >tokenrouter/openai/gpt-5.4-mini</option>
+<option value="tokenrouter/openai/gpt-5.4-pro" >tokenrouter/openai/gpt-5.4-pro</option>
+<option value="tokenrouter/openai/gpt-5.5" >tokenrouter/openai/gpt-5.5</option>
+<option value="tokenrouter/openai/gpt-5.6-sol" >tokenrouter/openai/gpt-5.6-sol</option>
+<option value="tokenrouter/google/gemini-3.5-flash" >tokenrouter/google/gemini-3.5-flash</option>
+<option value="tokenrouter/google/gemini-3.6-flash" >tokenrouter/google/gemini-3.6-flash</option>
+<option value="tokenrouter/deepseek/deepseek-v4-flash" >tokenrouter/deepseek/deepseek-v4-flash</option>
+<option value="tokenrouter/deepseek/deepseek-v4-pro" >tokenrouter/deepseek/deepseek-v4-pro</option>
+<option value="tokenrouter/qwen/qwen3-coder-next" >tokenrouter/qwen/qwen3-coder-next</option>
+<option value="tokenrouter/qwen/qwen3.7-max" >tokenrouter/qwen/qwen3.7-max</option>
+<option value="tokenrouter/qwen/qwen3.8-max" >tokenrouter/qwen/qwen3.8-max</option>
+<option value="tokenrouter/moonshotai/kimi-k2.7-code" >tokenrouter/moonshotai/kimi-k2.7-code</option>
+<option value="tokenrouter/moonshotai/kimi-k3-free" >tokenrouter/moonshotai/kimi-k3-free [GRATIS]</option>
+<option value="tokenrouter/z-ai/glm-5.3-free" >tokenrouter/z-ai/glm-5.3-free [GRATIS]</option>
+<option value="tokenrouter/z-ai/glm-5.2" >tokenrouter/z-ai/glm-5.2</option>
+<option value="tokenrouter/z-ai/glm-5-turbo" >tokenrouter/z-ai/glm-5-turbo</option>
+<option value="tokenrouter/x-ai/grok-4.5" >tokenrouter/x-ai/grok-4.5</option>
+</optgroup>
+<optgroup label="Provider: VYCE (7 model)">
+<option value="Vyce/gpt-5.6-new" >Vyce/gpt-5.6-new</option>
+<option value="Vyce/claude-sonnet-4-6" >Vyce/claude-sonnet-4-6</option>
+<option value="Vyce/deepseek-v4-flash" >Vyce/deepseek-v4-flash</option>
+<option value="Vyce/deepseek-v4-flash-lr" >Vyce/deepseek-v4-flash-lr</option>
+<option value="Vyce/nemotron-ultra-550b" >Vyce/nemotron-ultra-550b</option>
+<option value="Vyce/nemotron-vision" >Vyce/nemotron-vision</option>
+<option value="Vyce/grok-imagine-2" >Vyce/grok-imagine-2</option>
+</optgroup>
+<optgroup label="Provider: COMBO (1 model)">
+<option value="PyxisBot" >PyxisBot</option>
+</optgroup>
+          </select>
+          <button class="btn btn-sm" onclick="tesModelPekerja('mukharrij')" title="Uji respon model ini">🔍 Tes</button>
+        </div>
+      </div>
+    </div>
+
+    <div class="worker-card" id="card-worker-musnid">
+      <div>
+        <div class="worker-top">
+          <div class="worker-icon-box">🧬</div>
+          <div style="flex:1;">
+            <div class="worker-name">Arsitek Silsilah Sanad Multijalur</div>
+            <div class="worker-ar">المسْنِد</div>
+          </div>
+          <span id="status-worker-musnid" class="worker-status-badge">Siaga</span>
+        </div>
+        <div class="worker-desc">Menemukan simpul titik temu perawi poros (Madār al-Ḥadīts) dan memetakan struktur graf percabangan transmisi multijalur.</div>
+      </div>
+      <div class="worker-footer">
+        <label style="font-size:11px; margin-bottom:4px; font-weight:600; color:var(--ink-secondary);">MODEL 9ROUTER PILIHAN:</label>
+        <div style="display:flex; gap:6px;">
+          <select id="select-worker-musnid" class="worker-select" style="flex:1; font-size:12px; padding:6px 8px;">
+            <optgroup label="Provider: KIRA (39 model)">
+<option value="Kira/kira-3.5-pro" >Kira/kira-3.5-pro</option>
+<option value="Kira/kira-3.5-flash" >Kira/kira-3.5-flash</option>
+<option value="Kira/kira-2.5-pro" >Kira/kira-2.5-pro</option>
+<option value="Kira/kira-2.5-flash" >Kira/kira-2.5-flash</option>
+<option value="Kira/kira-3.0-video" >Kira/kira-3.0-video</option>
+<option value="Kira/kira-3.0-video-flash" >Kira/kira-3.0-video-flash</option>
+<option value="Kira/kira-mini-1.0" >Kira/kira-mini-1.0</option>
+<option value="Kira/mimo-v2.5-free" >Kira/mimo-v2.5-free [GRATIS]</option>
+<option value="Kira/hy3-free" >Kira/hy3-free [GRATIS]</option>
+<option value="Kira/qwen3.8-flash-free" >Kira/qwen3.8-flash-free [GRATIS]</option>
+<option value="Kira/glm-5.3-free" selected>Kira/glm-5.3-free [GRATIS]</option>
+<option value="Kira/glm-5.3-flash" >Kira/glm-5.3-flash</option>
+<option value="Kira/mercury-2.5" >Kira/mercury-2.5</option>
+<option value="Kira/mercury-2" >Kira/mercury-2</option>
+<option value="Kira/deepseek-v4.1-flash" >Kira/deepseek-v4.1-flash</option>
+<option value="Kira/deepseek-v4-flash" >Kira/deepseek-v4-flash</option>
+<option value="Kira/deepseek-v4-pro" >Kira/deepseek-v4-pro</option>
+<option value="Kira/deepseek-v4-flash-0731" >Kira/deepseek-v4-flash-0731</option>
+<option value="Kira/deepseek-v4-flash-vision-exp" >Kira/deepseek-v4-flash-vision-exp</option>
+<option value="Kira/kimi-k3" >Kira/kimi-k3</option>
+<option value="Kira/ox-alpha" >Kira/ox-alpha</option>
+<option value="Kira/glm-5.3" >Kira/glm-5.3</option>
+<option value="Kira/glm-5.2" >Kira/glm-5.2</option>
+<option value="Kira/minimax-m2.7" >Kira/minimax-m2.7</option>
+<option value="Kira/minimax-m3" >Kira/minimax-m3</option>
+<option value="Kira/grok-4.6" >Kira/grok-4.6</option>
+<option value="Kira/grok-4.5" >Kira/grok-4.5</option>
+<option value="Kira/dots-3-note-preview" >Kira/dots-3-note-preview</option>
+<option value="Kira/qwen3.8-max" >Kira/qwen3.8-max</option>
+<option value="Kira/qwen3.5-flash" >Kira/qwen3.5-flash</option>
+<option value="Kira/qwen3.6-flash" >Kira/qwen3.6-flash</option>
+<option value="Kira/qwen3.7-plus" >Kira/qwen3.7-plus</option>
+<option value="Kira/qwen3.5-omni-plus" >Kira/qwen3.5-omni-plus</option>
+<option value="Kira/qwen3.7-max" >Kira/qwen3.7-max</option>
+<option value="Kira/mimo-v2.5-pro" >Kira/mimo-v2.5-pro</option>
+<option value="Kira/hy4" >Kira/hy4</option>
+<option value="Kira/ling-3.0-flash-sante" >Kira/ling-3.0-flash-sante</option>
+<option value="Kira/glm-5.3-flash-free" >Kira/glm-5.3-flash-free [GRATIS]</option>
+<option value="Kira/qwen3.8-27b-free" >Kira/qwen3.8-27b-free [GRATIS]</option>
+</optgroup>
+<optgroup label="Provider: BD (47 model)">
+<option value="Bd/deepseek-ai/DeepSeek-V4.1-Flash" >Bd/deepseek-ai/DeepSeek-V4.1-Flash</option>
+<option value="Bd/zai-org/GLM-5.3" >Bd/zai-org/GLM-5.3</option>
+<option value="Bd/zai-org/GLM-5.3-Flash" >Bd/zai-org/GLM-5.3-Flash</option>
+<option value="Bd/moonshotai/Kimi-K3" >Bd/moonshotai/Kimi-K3</option>
+<option value="Bd/Qwen/Qwen3.8-27B" >Bd/Qwen/Qwen3.8-27B</option>
+<option value="Bd/deepseek-ai/DeepSeek-V4-Flash" >Bd/deepseek-ai/DeepSeek-V4-Flash</option>
+<option value="Bd/zai-org/GLM-5.2" >Bd/zai-org/GLM-5.2</option>
+<option value="Bd/deepseek-ai/DeepSeek-V4-Pro" >Bd/deepseek-ai/DeepSeek-V4-Pro</option>
+<option value="Bd/Qwen/Qwen3.8-2.4T-A95B" >Bd/Qwen/Qwen3.8-2.4T-A95B</option>
+<option value="Bd/nvidia/NVIDIA-Nemotron-3.5-Lightning-30B-A3B-BF16" >Bd/nvidia/NVIDIA-Nemotron-3.5-Lightning-30B-A3B-BF16</option>
+<option value="Bd/moonshotai/Kimi-K2.6" >Bd/moonshotai/Kimi-K2.6</option>
+<option value="Bd/nvidia/NVIDIA-Nemotron-3-Ultra-550B-A55B" >Bd/nvidia/NVIDIA-Nemotron-3-Ultra-550B-A55B</option>
+<option value="Bd/nvidia/NVIDIA-Nemotron-3-Super-120B-A12B" >Bd/nvidia/NVIDIA-Nemotron-3-Super-120B-A12B</option>
+<option value="Bd/MiniMaxAI/MiniMax-M3" >Bd/MiniMaxAI/MiniMax-M3</option>
+<option value="Bd/zai-org/GLM-5.1" >Bd/zai-org/GLM-5.1</option>
+<option value="Bd/Qwen/Qwen3.5-397B-A17B" >Bd/Qwen/Qwen3.5-397B-A17B</option>
+<option value="Bd/XiaomiMiMo/MiMo-V2.5-Pro" >Bd/XiaomiMiMo/MiMo-V2.5-Pro</option>
+<option value="Bd/moonshotai/Kimi-K2.5" >Bd/moonshotai/Kimi-K2.5</option>
+<option value="Bd/Qwen/Qwen3-235B-A22B" >Bd/Qwen/Qwen3-235B-A22B</option>
+<option value="Bd/deepseek-ai/DeepSeek-V3.2" >Bd/deepseek-ai/DeepSeek-V3.2</option>
+<option value="Bd/mistralai/Mistral-Small-4-119B-2603" >Bd/mistralai/Mistral-Small-4-119B-2603</option>
+<option value="Bd/Qwen/Qwen3-VL-235B-A22B-Instruct" >Bd/Qwen/Qwen3-VL-235B-A22B-Instruct</option>
+<option value="Bd/Qwen/Qwen3-VL-32B-Instruct" >Bd/Qwen/Qwen3-VL-32B-Instruct</option>
+<option value="Bd/ByteDance-Seed/Seed-1.6" >Bd/ByteDance-Seed/Seed-1.6</option>
+<option value="Bd/zai-org/GLM-5" >Bd/zai-org/GLM-5</option>
+<option value="Bd/openai/gpt-oss-20b" >Bd/openai/gpt-oss-20b</option>
+<option value="Bd/zai-org/GLM-4.7" >Bd/zai-org/GLM-4.7</option>
+<option value="Bd/zai-org/GLM-4.6V" >Bd/zai-org/GLM-4.6V</option>
+<option value="Bd/ByteDance-Seed/Seed-1.6-Flash" >Bd/ByteDance-Seed/Seed-1.6-Flash</option>
+<option value="Bd/mistralai/Ministral-3-14B-Instruct-2512" >Bd/mistralai/Ministral-3-14B-Instruct-2512</option>
+<option value="Bd/mistralai/Ministral-3-8B-Instruct-2512" >Bd/mistralai/Ministral-3-8B-Instruct-2512</option>
+<option value="Bd/mistralai/Ministral-3-3B-Instruct-2512" >Bd/mistralai/Ministral-3-3B-Instruct-2512</option>
+<option value="Bd/Qwen/Qwen3-Max" >Bd/Qwen/Qwen3-Max</option>
+<option value="Bd/Qwen/Qwen3-Coder-Plus" >Bd/Qwen/Qwen3-Coder-Plus</option>
+<option value="Bd/deepseek-ai/DeepSeek-R1-0528" >Bd/deepseek-ai/DeepSeek-R1-0528</option>
+<option value="Bd/Qwen/Qwen3-Next-80B-A3B-Instruct" >Bd/Qwen/Qwen3-Next-80B-A3B-Instruct</option>
+<option value="Bd/Qwen/Qwen3-30B-A3B-Instruct-2507" >Bd/Qwen/Qwen3-30B-A3B-Instruct-2507</option>
+<option value="Bd/zai-org/GLM-4.5V" >Bd/zai-org/GLM-4.5V</option>
+<option value="Bd/deepseek-ai/DeepSeek-V3-0324" >Bd/deepseek-ai/DeepSeek-V3-0324</option>
+<option value="Bd/mistralai/Mistral-Large-3-675B-Instruct-2512" >Bd/mistralai/Mistral-Large-3-675B-Instruct-2512</option>
+<option value="Bd/baidu/ERNIE-4.5-VL-424B-A47B" >Bd/baidu/ERNIE-4.5-VL-424B-A47B</option>
+<option value="Bd/deepseek-ai/DeepSeek-V3.1" >Bd/deepseek-ai/DeepSeek-V3.1</option>
+<option value="Bd/MiniMaxAI/MiniMax-M2.1" >Bd/MiniMaxAI/MiniMax-M2.1</option>
+<option value="Bd/MiniMaxAI/MiniMax-M2" >Bd/MiniMaxAI/MiniMax-M2</option>
+<option value="Bd/MiniMaxAI/MiniMax-M1" >Bd/MiniMaxAI/MiniMax-M1</option>
+<option value="Bd/BAAI/bge-reranker-v2-m3" >Bd/BAAI/bge-reranker-v2-m3</option>
+<option value="Bd/BAAI/bge-m3" >Bd/BAAI/bge-m3</option>
+</optgroup>
+<optgroup label="Provider: AG (20 model)">
+<option value="ag/gemini-3.8-flash-high" >ag/gemini-3.8-flash-high</option>
+<option value="ag/gemini-3.8-flash-medium" >ag/gemini-3.8-flash-medium</option>
+<option value="ag/gemini-3.8-flash-low" >ag/gemini-3.8-flash-low</option>
+<option value="ag/gemini-3.8-flash" >ag/gemini-3.8-flash</option>
+<option value="ag/gemini-3.7-flash-high" >ag/gemini-3.7-flash-high</option>
+<option value="ag/gemini-3.7-flash-medium" >ag/gemini-3.7-flash-medium</option>
+<option value="ag/gemini-3.7-flash-low" >ag/gemini-3.7-flash-low</option>
+<option value="ag/gemini-3.6-flash-high" >ag/gemini-3.6-flash-high</option>
+<option value="ag/gemini-3.6-flash-medium" >ag/gemini-3.6-flash-medium</option>
+<option value="ag/gemini-3.6-flash-low" >ag/gemini-3.6-flash-low</option>
+<option value="ag/gemini-3.5-flash-high" >ag/gemini-3.5-flash-high</option>
+<option value="ag/gemini-3-flash-agent" >ag/gemini-3-flash-agent</option>
+<option value="ag/gemini-3.5-flash-low" >ag/gemini-3.5-flash-low</option>
+<option value="ag/gemini-3.5-flash-extra-low" >ag/gemini-3.5-flash-extra-low</option>
+<option value="ag/gemini-pro-agent" >ag/gemini-pro-agent</option>
+<option value="ag/gemini-3.1-pro-low" >ag/gemini-3.1-pro-low</option>
+<option value="ag/claude-sonnet-4-6" >ag/claude-sonnet-4-6</option>
+<option value="ag/claude-opus-4-6-thinking" >ag/claude-opus-4-6-thinking</option>
+<option value="ag/gpt-oss-120b-medium" >ag/gpt-oss-120b-medium</option>
+<option value="ag/gemini-3-flash" >ag/gemini-3-flash</option>
+</optgroup>
+<optgroup label="Provider: TH (34 model)">
+<option value="Th/th-orchestra" >Th/th-orchestra</option>
+<option value="Th/claude-sonnet-4.6" >Th/claude-sonnet-4.6</option>
+<option value="Th/claude-opus-5" >Th/claude-opus-5</option>
+<option value="Th/claude-sonnet-5" >Th/claude-sonnet-5</option>
+<option value="Th/grok-4.6" >Th/grok-4.6</option>
+<option value="Th/kimi-k3" >Th/kimi-k3</option>
+<option value="Th/glm-5.3" >Th/glm-5.3</option>
+<option value="Th/kimi-k2.6" >Th/kimi-k2.6</option>
+<option value="Th/mimo-v2.5-pro" >Th/mimo-v2.5-pro</option>
+<option value="Th/mimo-v2.5" >Th/mimo-v2.5</option>
+<option value="Th/gemini-3.8-flash" >Th/gemini-3.8-flash</option>
+<option value="Th/deepseek-v4-flash" >Th/deepseek-v4-flash</option>
+<option value="Th/claude-fable-5.1" >Th/claude-fable-5.1</option>
+<option value="Th/qwen3.7-max" >Th/qwen3.7-max</option>
+<option value="Th/deepseek-v4-pro" >Th/deepseek-v4-pro</option>
+<option value="Th/claude-fable-5" >Th/claude-fable-5</option>
+<option value="Th/claude-opus-4.8" >Th/claude-opus-4.8</option>
+<option value="Th/gpt-5.5" >Th/gpt-5.5</option>
+<option value="Th/deepseek-v4.1-flash" >Th/deepseek-v4.1-flash</option>
+<option value="Th/qwen3.8-max" >Th/qwen3.8-max</option>
+<option value="Th/glm-5.3-flash" >Th/glm-5.3-flash</option>
+<option value="Th/gpt-6-astra" >Th/gpt-6-astra</option>
+<option value="Th/gemini-3.7-flash" >Th/gemini-3.7-flash</option>
+<option value="Th/grok-4.5" >Th/grok-4.5</option>
+<option value="Th/glm-5.2" >Th/glm-5.2</option>
+<option value="Th/gpt-5.6-luna" >Th/gpt-5.6-luna</option>
+<option value="Th/gpt-5.6-sol" >Th/gpt-5.6-sol</option>
+<option value="Th/gpt-5.6-terra" >Th/gpt-5.6-terra</option>
+<option value="Th/deepseek-v3.2" >Th/deepseek-v3.2</option>
+<option value="Th/qwen3.8-27b" >Th/qwen3.8-27b</option>
+<option value="Th/qwen3.8-flash" >Th/qwen3.8-flash</option>
+<option value="Th/mimo-v2.5:free" >Th/mimo-v2.5:free [GRATIS]</option>
+<option value="Th/deepseek-v4-flash:free" >Th/deepseek-v4-flash:free [GRATIS]</option>
+<option value="Th/deepseek-v4.1-flash:free" >Th/deepseek-v4.1-flash:free [GRATIS]</option>
+</optgroup>
+<optgroup label="Provider: TOKENROUTER (22 model)">
+<option value="tokenrouter/anthropic/claude-haiku-4.5" >tokenrouter/anthropic/claude-haiku-4.5</option>
+<option value="tokenrouter/anthropic/claude-sonnet-4.6" >tokenrouter/anthropic/claude-sonnet-4.6</option>
+<option value="tokenrouter/anthropic/claude-opus-4.8" >tokenrouter/anthropic/claude-opus-4.8</option>
+<option value="tokenrouter/anthropic/claude-opus-4.8-fast" >tokenrouter/anthropic/claude-opus-4.8-fast</option>
+<option value="tokenrouter/openai/gpt-5.4" >tokenrouter/openai/gpt-5.4</option>
+<option value="tokenrouter/openai/gpt-5.4-mini" >tokenrouter/openai/gpt-5.4-mini</option>
+<option value="tokenrouter/openai/gpt-5.4-pro" >tokenrouter/openai/gpt-5.4-pro</option>
+<option value="tokenrouter/openai/gpt-5.5" >tokenrouter/openai/gpt-5.5</option>
+<option value="tokenrouter/openai/gpt-5.6-sol" >tokenrouter/openai/gpt-5.6-sol</option>
+<option value="tokenrouter/google/gemini-3.5-flash" >tokenrouter/google/gemini-3.5-flash</option>
+<option value="tokenrouter/google/gemini-3.6-flash" >tokenrouter/google/gemini-3.6-flash</option>
+<option value="tokenrouter/deepseek/deepseek-v4-flash" >tokenrouter/deepseek/deepseek-v4-flash</option>
+<option value="tokenrouter/deepseek/deepseek-v4-pro" >tokenrouter/deepseek/deepseek-v4-pro</option>
+<option value="tokenrouter/qwen/qwen3-coder-next" >tokenrouter/qwen/qwen3-coder-next</option>
+<option value="tokenrouter/qwen/qwen3.7-max" >tokenrouter/qwen/qwen3.7-max</option>
+<option value="tokenrouter/qwen/qwen3.8-max" >tokenrouter/qwen/qwen3.8-max</option>
+<option value="tokenrouter/moonshotai/kimi-k2.7-code" >tokenrouter/moonshotai/kimi-k2.7-code</option>
+<option value="tokenrouter/moonshotai/kimi-k3-free" >tokenrouter/moonshotai/kimi-k3-free [GRATIS]</option>
+<option value="tokenrouter/z-ai/glm-5.3-free" >tokenrouter/z-ai/glm-5.3-free [GRATIS]</option>
+<option value="tokenrouter/z-ai/glm-5.2" >tokenrouter/z-ai/glm-5.2</option>
+<option value="tokenrouter/z-ai/glm-5-turbo" >tokenrouter/z-ai/glm-5-turbo</option>
+<option value="tokenrouter/x-ai/grok-4.5" >tokenrouter/x-ai/grok-4.5</option>
+</optgroup>
+<optgroup label="Provider: VYCE (7 model)">
+<option value="Vyce/gpt-5.6-new" >Vyce/gpt-5.6-new</option>
+<option value="Vyce/claude-sonnet-4-6" >Vyce/claude-sonnet-4-6</option>
+<option value="Vyce/deepseek-v4-flash" >Vyce/deepseek-v4-flash</option>
+<option value="Vyce/deepseek-v4-flash-lr" >Vyce/deepseek-v4-flash-lr</option>
+<option value="Vyce/nemotron-ultra-550b" >Vyce/nemotron-ultra-550b</option>
+<option value="Vyce/nemotron-vision" >Vyce/nemotron-vision</option>
+<option value="Vyce/grok-imagine-2" >Vyce/grok-imagine-2</option>
+</optgroup>
+<optgroup label="Provider: COMBO (1 model)">
+<option value="PyxisBot" >PyxisBot</option>
+</optgroup>
+          </select>
+          <button class="btn btn-sm" onclick="tesModelPekerja('musnid')" title="Uji respon model ini">🔍 Tes</button>
+        </div>
+      </div>
+    </div>
+
+    <div class="worker-card" id="card-worker-rijal">
+      <div>
+        <div class="worker-top">
+          <div class="worker-icon-box">⚖️</div>
+          <div style="flex:1;">
+            <div class="worker-name">Validator Rijalul Hadits</div>
+            <div class="worker-ar">المعدِّل والجارح</div>
+          </div>
+          <span id="status-worker-rijal" class="worker-status-badge">Siaga</span>
+        </div>
+        <div class="worker-desc">Memeriksa ketersambungan transmisi (ittishāl vs inqithā‘), membandingkan tahun wafat guru-murid, dan menarik kutipan penilaian ulama jarh wa ta'dil.</div>
+      </div>
+      <div class="worker-footer">
+        <label style="font-size:11px; margin-bottom:4px; font-weight:600; color:var(--ink-secondary);">MODEL 9ROUTER PILIHAN:</label>
+        <div style="display:flex; gap:6px;">
+          <select id="select-worker-rijal" class="worker-select" style="flex:1; font-size:12px; padding:6px 8px;">
+            <optgroup label="Provider: KIRA (39 model)">
+<option value="Kira/kira-3.5-pro" >Kira/kira-3.5-pro</option>
+<option value="Kira/kira-3.5-flash" >Kira/kira-3.5-flash</option>
+<option value="Kira/kira-2.5-pro" >Kira/kira-2.5-pro</option>
+<option value="Kira/kira-2.5-flash" >Kira/kira-2.5-flash</option>
+<option value="Kira/kira-3.0-video" >Kira/kira-3.0-video</option>
+<option value="Kira/kira-3.0-video-flash" >Kira/kira-3.0-video-flash</option>
+<option value="Kira/kira-mini-1.0" >Kira/kira-mini-1.0</option>
+<option value="Kira/mimo-v2.5-free" >Kira/mimo-v2.5-free [GRATIS]</option>
+<option value="Kira/hy3-free" >Kira/hy3-free [GRATIS]</option>
+<option value="Kira/qwen3.8-flash-free" selected>Kira/qwen3.8-flash-free [GRATIS]</option>
+<option value="Kira/glm-5.3-free" >Kira/glm-5.3-free [GRATIS]</option>
+<option value="Kira/glm-5.3-flash" >Kira/glm-5.3-flash</option>
+<option value="Kira/mercury-2.5" >Kira/mercury-2.5</option>
+<option value="Kira/mercury-2" >Kira/mercury-2</option>
+<option value="Kira/deepseek-v4.1-flash" >Kira/deepseek-v4.1-flash</option>
+<option value="Kira/deepseek-v4-flash" >Kira/deepseek-v4-flash</option>
+<option value="Kira/deepseek-v4-pro" >Kira/deepseek-v4-pro</option>
+<option value="Kira/deepseek-v4-flash-0731" >Kira/deepseek-v4-flash-0731</option>
+<option value="Kira/deepseek-v4-flash-vision-exp" >Kira/deepseek-v4-flash-vision-exp</option>
+<option value="Kira/kimi-k3" >Kira/kimi-k3</option>
+<option value="Kira/ox-alpha" >Kira/ox-alpha</option>
+<option value="Kira/glm-5.3" >Kira/glm-5.3</option>
+<option value="Kira/glm-5.2" >Kira/glm-5.2</option>
+<option value="Kira/minimax-m2.7" >Kira/minimax-m2.7</option>
+<option value="Kira/minimax-m3" >Kira/minimax-m3</option>
+<option value="Kira/grok-4.6" >Kira/grok-4.6</option>
+<option value="Kira/grok-4.5" >Kira/grok-4.5</option>
+<option value="Kira/dots-3-note-preview" >Kira/dots-3-note-preview</option>
+<option value="Kira/qwen3.8-max" >Kira/qwen3.8-max</option>
+<option value="Kira/qwen3.5-flash" >Kira/qwen3.5-flash</option>
+<option value="Kira/qwen3.6-flash" >Kira/qwen3.6-flash</option>
+<option value="Kira/qwen3.7-plus" >Kira/qwen3.7-plus</option>
+<option value="Kira/qwen3.5-omni-plus" >Kira/qwen3.5-omni-plus</option>
+<option value="Kira/qwen3.7-max" >Kira/qwen3.7-max</option>
+<option value="Kira/mimo-v2.5-pro" >Kira/mimo-v2.5-pro</option>
+<option value="Kira/hy4" >Kira/hy4</option>
+<option value="Kira/ling-3.0-flash-sante" >Kira/ling-3.0-flash-sante</option>
+<option value="Kira/glm-5.3-flash-free" >Kira/glm-5.3-flash-free [GRATIS]</option>
+<option value="Kira/qwen3.8-27b-free" >Kira/qwen3.8-27b-free [GRATIS]</option>
+</optgroup>
+<optgroup label="Provider: BD (47 model)">
+<option value="Bd/deepseek-ai/DeepSeek-V4.1-Flash" >Bd/deepseek-ai/DeepSeek-V4.1-Flash</option>
+<option value="Bd/zai-org/GLM-5.3" >Bd/zai-org/GLM-5.3</option>
+<option value="Bd/zai-org/GLM-5.3-Flash" >Bd/zai-org/GLM-5.3-Flash</option>
+<option value="Bd/moonshotai/Kimi-K3" >Bd/moonshotai/Kimi-K3</option>
+<option value="Bd/Qwen/Qwen3.8-27B" >Bd/Qwen/Qwen3.8-27B</option>
+<option value="Bd/deepseek-ai/DeepSeek-V4-Flash" >Bd/deepseek-ai/DeepSeek-V4-Flash</option>
+<option value="Bd/zai-org/GLM-5.2" >Bd/zai-org/GLM-5.2</option>
+<option value="Bd/deepseek-ai/DeepSeek-V4-Pro" >Bd/deepseek-ai/DeepSeek-V4-Pro</option>
+<option value="Bd/Qwen/Qwen3.8-2.4T-A95B" >Bd/Qwen/Qwen3.8-2.4T-A95B</option>
+<option value="Bd/nvidia/NVIDIA-Nemotron-3.5-Lightning-30B-A3B-BF16" >Bd/nvidia/NVIDIA-Nemotron-3.5-Lightning-30B-A3B-BF16</option>
+<option value="Bd/moonshotai/Kimi-K2.6" >Bd/moonshotai/Kimi-K2.6</option>
+<option value="Bd/nvidia/NVIDIA-Nemotron-3-Ultra-550B-A55B" >Bd/nvidia/NVIDIA-Nemotron-3-Ultra-550B-A55B</option>
+<option value="Bd/nvidia/NVIDIA-Nemotron-3-Super-120B-A12B" >Bd/nvidia/NVIDIA-Nemotron-3-Super-120B-A12B</option>
+<option value="Bd/MiniMaxAI/MiniMax-M3" >Bd/MiniMaxAI/MiniMax-M3</option>
+<option value="Bd/zai-org/GLM-5.1" >Bd/zai-org/GLM-5.1</option>
+<option value="Bd/Qwen/Qwen3.5-397B-A17B" >Bd/Qwen/Qwen3.5-397B-A17B</option>
+<option value="Bd/XiaomiMiMo/MiMo-V2.5-Pro" >Bd/XiaomiMiMo/MiMo-V2.5-Pro</option>
+<option value="Bd/moonshotai/Kimi-K2.5" >Bd/moonshotai/Kimi-K2.5</option>
+<option value="Bd/Qwen/Qwen3-235B-A22B" >Bd/Qwen/Qwen3-235B-A22B</option>
+<option value="Bd/deepseek-ai/DeepSeek-V3.2" >Bd/deepseek-ai/DeepSeek-V3.2</option>
+<option value="Bd/mistralai/Mistral-Small-4-119B-2603" >Bd/mistralai/Mistral-Small-4-119B-2603</option>
+<option value="Bd/Qwen/Qwen3-VL-235B-A22B-Instruct" >Bd/Qwen/Qwen3-VL-235B-A22B-Instruct</option>
+<option value="Bd/Qwen/Qwen3-VL-32B-Instruct" >Bd/Qwen/Qwen3-VL-32B-Instruct</option>
+<option value="Bd/ByteDance-Seed/Seed-1.6" >Bd/ByteDance-Seed/Seed-1.6</option>
+<option value="Bd/zai-org/GLM-5" >Bd/zai-org/GLM-5</option>
+<option value="Bd/openai/gpt-oss-20b" >Bd/openai/gpt-oss-20b</option>
+<option value="Bd/zai-org/GLM-4.7" >Bd/zai-org/GLM-4.7</option>
+<option value="Bd/zai-org/GLM-4.6V" >Bd/zai-org/GLM-4.6V</option>
+<option value="Bd/ByteDance-Seed/Seed-1.6-Flash" >Bd/ByteDance-Seed/Seed-1.6-Flash</option>
+<option value="Bd/mistralai/Ministral-3-14B-Instruct-2512" >Bd/mistralai/Ministral-3-14B-Instruct-2512</option>
+<option value="Bd/mistralai/Ministral-3-8B-Instruct-2512" >Bd/mistralai/Ministral-3-8B-Instruct-2512</option>
+<option value="Bd/mistralai/Ministral-3-3B-Instruct-2512" >Bd/mistralai/Ministral-3-3B-Instruct-2512</option>
+<option value="Bd/Qwen/Qwen3-Max" >Bd/Qwen/Qwen3-Max</option>
+<option value="Bd/Qwen/Qwen3-Coder-Plus" >Bd/Qwen/Qwen3-Coder-Plus</option>
+<option value="Bd/deepseek-ai/DeepSeek-R1-0528" >Bd/deepseek-ai/DeepSeek-R1-0528</option>
+<option value="Bd/Qwen/Qwen3-Next-80B-A3B-Instruct" >Bd/Qwen/Qwen3-Next-80B-A3B-Instruct</option>
+<option value="Bd/Qwen/Qwen3-30B-A3B-Instruct-2507" >Bd/Qwen/Qwen3-30B-A3B-Instruct-2507</option>
+<option value="Bd/zai-org/GLM-4.5V" >Bd/zai-org/GLM-4.5V</option>
+<option value="Bd/deepseek-ai/DeepSeek-V3-0324" >Bd/deepseek-ai/DeepSeek-V3-0324</option>
+<option value="Bd/mistralai/Mistral-Large-3-675B-Instruct-2512" >Bd/mistralai/Mistral-Large-3-675B-Instruct-2512</option>
+<option value="Bd/baidu/ERNIE-4.5-VL-424B-A47B" >Bd/baidu/ERNIE-4.5-VL-424B-A47B</option>
+<option value="Bd/deepseek-ai/DeepSeek-V3.1" >Bd/deepseek-ai/DeepSeek-V3.1</option>
+<option value="Bd/MiniMaxAI/MiniMax-M2.1" >Bd/MiniMaxAI/MiniMax-M2.1</option>
+<option value="Bd/MiniMaxAI/MiniMax-M2" >Bd/MiniMaxAI/MiniMax-M2</option>
+<option value="Bd/MiniMaxAI/MiniMax-M1" >Bd/MiniMaxAI/MiniMax-M1</option>
+<option value="Bd/BAAI/bge-reranker-v2-m3" >Bd/BAAI/bge-reranker-v2-m3</option>
+<option value="Bd/BAAI/bge-m3" >Bd/BAAI/bge-m3</option>
+</optgroup>
+<optgroup label="Provider: AG (20 model)">
+<option value="ag/gemini-3.8-flash-high" >ag/gemini-3.8-flash-high</option>
+<option value="ag/gemini-3.8-flash-medium" >ag/gemini-3.8-flash-medium</option>
+<option value="ag/gemini-3.8-flash-low" >ag/gemini-3.8-flash-low</option>
+<option value="ag/gemini-3.8-flash" >ag/gemini-3.8-flash</option>
+<option value="ag/gemini-3.7-flash-high" >ag/gemini-3.7-flash-high</option>
+<option value="ag/gemini-3.7-flash-medium" >ag/gemini-3.7-flash-medium</option>
+<option value="ag/gemini-3.7-flash-low" >ag/gemini-3.7-flash-low</option>
+<option value="ag/gemini-3.6-flash-high" >ag/gemini-3.6-flash-high</option>
+<option value="ag/gemini-3.6-flash-medium" >ag/gemini-3.6-flash-medium</option>
+<option value="ag/gemini-3.6-flash-low" >ag/gemini-3.6-flash-low</option>
+<option value="ag/gemini-3.5-flash-high" >ag/gemini-3.5-flash-high</option>
+<option value="ag/gemini-3-flash-agent" >ag/gemini-3-flash-agent</option>
+<option value="ag/gemini-3.5-flash-low" >ag/gemini-3.5-flash-low</option>
+<option value="ag/gemini-3.5-flash-extra-low" >ag/gemini-3.5-flash-extra-low</option>
+<option value="ag/gemini-pro-agent" >ag/gemini-pro-agent</option>
+<option value="ag/gemini-3.1-pro-low" >ag/gemini-3.1-pro-low</option>
+<option value="ag/claude-sonnet-4-6" >ag/claude-sonnet-4-6</option>
+<option value="ag/claude-opus-4-6-thinking" >ag/claude-opus-4-6-thinking</option>
+<option value="ag/gpt-oss-120b-medium" >ag/gpt-oss-120b-medium</option>
+<option value="ag/gemini-3-flash" >ag/gemini-3-flash</option>
+</optgroup>
+<optgroup label="Provider: TH (34 model)">
+<option value="Th/th-orchestra" >Th/th-orchestra</option>
+<option value="Th/claude-sonnet-4.6" >Th/claude-sonnet-4.6</option>
+<option value="Th/claude-opus-5" >Th/claude-opus-5</option>
+<option value="Th/claude-sonnet-5" >Th/claude-sonnet-5</option>
+<option value="Th/grok-4.6" >Th/grok-4.6</option>
+<option value="Th/kimi-k3" >Th/kimi-k3</option>
+<option value="Th/glm-5.3" >Th/glm-5.3</option>
+<option value="Th/kimi-k2.6" >Th/kimi-k2.6</option>
+<option value="Th/mimo-v2.5-pro" >Th/mimo-v2.5-pro</option>
+<option value="Th/mimo-v2.5" >Th/mimo-v2.5</option>
+<option value="Th/gemini-3.8-flash" >Th/gemini-3.8-flash</option>
+<option value="Th/deepseek-v4-flash" >Th/deepseek-v4-flash</option>
+<option value="Th/claude-fable-5.1" >Th/claude-fable-5.1</option>
+<option value="Th/qwen3.7-max" >Th/qwen3.7-max</option>
+<option value="Th/deepseek-v4-pro" >Th/deepseek-v4-pro</option>
+<option value="Th/claude-fable-5" >Th/claude-fable-5</option>
+<option value="Th/claude-opus-4.8" >Th/claude-opus-4.8</option>
+<option value="Th/gpt-5.5" >Th/gpt-5.5</option>
+<option value="Th/deepseek-v4.1-flash" >Th/deepseek-v4.1-flash</option>
+<option value="Th/qwen3.8-max" >Th/qwen3.8-max</option>
+<option value="Th/glm-5.3-flash" >Th/glm-5.3-flash</option>
+<option value="Th/gpt-6-astra" >Th/gpt-6-astra</option>
+<option value="Th/gemini-3.7-flash" >Th/gemini-3.7-flash</option>
+<option value="Th/grok-4.5" >Th/grok-4.5</option>
+<option value="Th/glm-5.2" >Th/glm-5.2</option>
+<option value="Th/gpt-5.6-luna" >Th/gpt-5.6-luna</option>
+<option value="Th/gpt-5.6-sol" >Th/gpt-5.6-sol</option>
+<option value="Th/gpt-5.6-terra" >Th/gpt-5.6-terra</option>
+<option value="Th/deepseek-v3.2" >Th/deepseek-v3.2</option>
+<option value="Th/qwen3.8-27b" >Th/qwen3.8-27b</option>
+<option value="Th/qwen3.8-flash" >Th/qwen3.8-flash</option>
+<option value="Th/mimo-v2.5:free" >Th/mimo-v2.5:free [GRATIS]</option>
+<option value="Th/deepseek-v4-flash:free" >Th/deepseek-v4-flash:free [GRATIS]</option>
+<option value="Th/deepseek-v4.1-flash:free" >Th/deepseek-v4.1-flash:free [GRATIS]</option>
+</optgroup>
+<optgroup label="Provider: TOKENROUTER (22 model)">
+<option value="tokenrouter/anthropic/claude-haiku-4.5" >tokenrouter/anthropic/claude-haiku-4.5</option>
+<option value="tokenrouter/anthropic/claude-sonnet-4.6" >tokenrouter/anthropic/claude-sonnet-4.6</option>
+<option value="tokenrouter/anthropic/claude-opus-4.8" >tokenrouter/anthropic/claude-opus-4.8</option>
+<option value="tokenrouter/anthropic/claude-opus-4.8-fast" >tokenrouter/anthropic/claude-opus-4.8-fast</option>
+<option value="tokenrouter/openai/gpt-5.4" >tokenrouter/openai/gpt-5.4</option>
+<option value="tokenrouter/openai/gpt-5.4-mini" >tokenrouter/openai/gpt-5.4-mini</option>
+<option value="tokenrouter/openai/gpt-5.4-pro" >tokenrouter/openai/gpt-5.4-pro</option>
+<option value="tokenrouter/openai/gpt-5.5" >tokenrouter/openai/gpt-5.5</option>
+<option value="tokenrouter/openai/gpt-5.6-sol" >tokenrouter/openai/gpt-5.6-sol</option>
+<option value="tokenrouter/google/gemini-3.5-flash" >tokenrouter/google/gemini-3.5-flash</option>
+<option value="tokenrouter/google/gemini-3.6-flash" >tokenrouter/google/gemini-3.6-flash</option>
+<option value="tokenrouter/deepseek/deepseek-v4-flash" >tokenrouter/deepseek/deepseek-v4-flash</option>
+<option value="tokenrouter/deepseek/deepseek-v4-pro" >tokenrouter/deepseek/deepseek-v4-pro</option>
+<option value="tokenrouter/qwen/qwen3-coder-next" >tokenrouter/qwen/qwen3-coder-next</option>
+<option value="tokenrouter/qwen/qwen3.7-max" >tokenrouter/qwen/qwen3.7-max</option>
+<option value="tokenrouter/qwen/qwen3.8-max" >tokenrouter/qwen/qwen3.8-max</option>
+<option value="tokenrouter/moonshotai/kimi-k2.7-code" >tokenrouter/moonshotai/kimi-k2.7-code</option>
+<option value="tokenrouter/moonshotai/kimi-k3-free" >tokenrouter/moonshotai/kimi-k3-free [GRATIS]</option>
+<option value="tokenrouter/z-ai/glm-5.3-free" >tokenrouter/z-ai/glm-5.3-free [GRATIS]</option>
+<option value="tokenrouter/z-ai/glm-5.2" >tokenrouter/z-ai/glm-5.2</option>
+<option value="tokenrouter/z-ai/glm-5-turbo" >tokenrouter/z-ai/glm-5-turbo</option>
+<option value="tokenrouter/x-ai/grok-4.5" >tokenrouter/x-ai/grok-4.5</option>
+</optgroup>
+<optgroup label="Provider: VYCE (7 model)">
+<option value="Vyce/gpt-5.6-new" >Vyce/gpt-5.6-new</option>
+<option value="Vyce/claude-sonnet-4-6" >Vyce/claude-sonnet-4-6</option>
+<option value="Vyce/deepseek-v4-flash" >Vyce/deepseek-v4-flash</option>
+<option value="Vyce/deepseek-v4-flash-lr" >Vyce/deepseek-v4-flash-lr</option>
+<option value="Vyce/nemotron-ultra-550b" >Vyce/nemotron-ultra-550b</option>
+<option value="Vyce/nemotron-vision" >Vyce/nemotron-vision</option>
+<option value="Vyce/grok-imagine-2" >Vyce/grok-imagine-2</option>
+</optgroup>
+<optgroup label="Provider: COMBO (1 model)">
+<option value="PyxisBot" >PyxisBot</option>
+</optgroup>
+          </select>
+          <button class="btn btn-sm" onclick="tesModelPekerja('rijal')" title="Uji respon model ini">🔍 Tes</button>
+        </div>
+      </div>
+    </div>
+
+    <div class="worker-card" id="card-worker-syarih">
+      <div>
+        <div class="worker-top">
+          <div class="worker-icon-box">📖</div>
+          <div style="flex:1;">
+            <div class="worker-name">Pakar Syarah & Fawa'id Ilmiah</div>
+            <div class="worker-ar">الشارح</div>
+          </div>
+          <span id="status-worker-syarih" class="worker-status-badge">Siaga</span>
+        </div>
+        <div class="worker-desc">Mengekstrak Asbābul Wurūd, Fawa'id Fiqhiyyah (istimbath hukum), Fawa'id Tarbawiyyah/Akhlaqiyyah, dan Gharībul Hadīts bersumber dari kitab syarah induk.</div>
+      </div>
+      <div class="worker-footer">
+        <label style="font-size:11px; margin-bottom:4px; font-weight:600; color:var(--ink-secondary);">MODEL 9ROUTER PILIHAN:</label>
+        <div style="display:flex; gap:6px;">
+          <select id="select-worker-syarih" class="worker-select" style="flex:1; font-size:12px; padding:6px 8px;">
+            <optgroup label="Provider: KIRA (39 model)">
+<option value="Kira/kira-3.5-pro" >Kira/kira-3.5-pro</option>
+<option value="Kira/kira-3.5-flash" >Kira/kira-3.5-flash</option>
+<option value="Kira/kira-2.5-pro" >Kira/kira-2.5-pro</option>
+<option value="Kira/kira-2.5-flash" >Kira/kira-2.5-flash</option>
+<option value="Kira/kira-3.0-video" >Kira/kira-3.0-video</option>
+<option value="Kira/kira-3.0-video-flash" >Kira/kira-3.0-video-flash</option>
+<option value="Kira/kira-mini-1.0" >Kira/kira-mini-1.0</option>
+<option value="Kira/mimo-v2.5-free" >Kira/mimo-v2.5-free [GRATIS]</option>
+<option value="Kira/hy3-free" >Kira/hy3-free [GRATIS]</option>
+<option value="Kira/qwen3.8-flash-free" >Kira/qwen3.8-flash-free [GRATIS]</option>
+<option value="Kira/glm-5.3-free" selected>Kira/glm-5.3-free [GRATIS]</option>
+<option value="Kira/glm-5.3-flash" >Kira/glm-5.3-flash</option>
+<option value="Kira/mercury-2.5" >Kira/mercury-2.5</option>
+<option value="Kira/mercury-2" >Kira/mercury-2</option>
+<option value="Kira/deepseek-v4.1-flash" >Kira/deepseek-v4.1-flash</option>
+<option value="Kira/deepseek-v4-flash" >Kira/deepseek-v4-flash</option>
+<option value="Kira/deepseek-v4-pro" >Kira/deepseek-v4-pro</option>
+<option value="Kira/deepseek-v4-flash-0731" >Kira/deepseek-v4-flash-0731</option>
+<option value="Kira/deepseek-v4-flash-vision-exp" >Kira/deepseek-v4-flash-vision-exp</option>
+<option value="Kira/kimi-k3" >Kira/kimi-k3</option>
+<option value="Kira/ox-alpha" >Kira/ox-alpha</option>
+<option value="Kira/glm-5.3" >Kira/glm-5.3</option>
+<option value="Kira/glm-5.2" >Kira/glm-5.2</option>
+<option value="Kira/minimax-m2.7" >Kira/minimax-m2.7</option>
+<option value="Kira/minimax-m3" >Kira/minimax-m3</option>
+<option value="Kira/grok-4.6" >Kira/grok-4.6</option>
+<option value="Kira/grok-4.5" >Kira/grok-4.5</option>
+<option value="Kira/dots-3-note-preview" >Kira/dots-3-note-preview</option>
+<option value="Kira/qwen3.8-max" >Kira/qwen3.8-max</option>
+<option value="Kira/qwen3.5-flash" >Kira/qwen3.5-flash</option>
+<option value="Kira/qwen3.6-flash" >Kira/qwen3.6-flash</option>
+<option value="Kira/qwen3.7-plus" >Kira/qwen3.7-plus</option>
+<option value="Kira/qwen3.5-omni-plus" >Kira/qwen3.5-omni-plus</option>
+<option value="Kira/qwen3.7-max" >Kira/qwen3.7-max</option>
+<option value="Kira/mimo-v2.5-pro" >Kira/mimo-v2.5-pro</option>
+<option value="Kira/hy4" >Kira/hy4</option>
+<option value="Kira/ling-3.0-flash-sante" >Kira/ling-3.0-flash-sante</option>
+<option value="Kira/glm-5.3-flash-free" >Kira/glm-5.3-flash-free [GRATIS]</option>
+<option value="Kira/qwen3.8-27b-free" >Kira/qwen3.8-27b-free [GRATIS]</option>
+</optgroup>
+<optgroup label="Provider: BD (47 model)">
+<option value="Bd/deepseek-ai/DeepSeek-V4.1-Flash" >Bd/deepseek-ai/DeepSeek-V4.1-Flash</option>
+<option value="Bd/zai-org/GLM-5.3" >Bd/zai-org/GLM-5.3</option>
+<option value="Bd/zai-org/GLM-5.3-Flash" >Bd/zai-org/GLM-5.3-Flash</option>
+<option value="Bd/moonshotai/Kimi-K3" >Bd/moonshotai/Kimi-K3</option>
+<option value="Bd/Qwen/Qwen3.8-27B" >Bd/Qwen/Qwen3.8-27B</option>
+<option value="Bd/deepseek-ai/DeepSeek-V4-Flash" >Bd/deepseek-ai/DeepSeek-V4-Flash</option>
+<option value="Bd/zai-org/GLM-5.2" >Bd/zai-org/GLM-5.2</option>
+<option value="Bd/deepseek-ai/DeepSeek-V4-Pro" >Bd/deepseek-ai/DeepSeek-V4-Pro</option>
+<option value="Bd/Qwen/Qwen3.8-2.4T-A95B" >Bd/Qwen/Qwen3.8-2.4T-A95B</option>
+<option value="Bd/nvidia/NVIDIA-Nemotron-3.5-Lightning-30B-A3B-BF16" >Bd/nvidia/NVIDIA-Nemotron-3.5-Lightning-30B-A3B-BF16</option>
+<option value="Bd/moonshotai/Kimi-K2.6" >Bd/moonshotai/Kimi-K2.6</option>
+<option value="Bd/nvidia/NVIDIA-Nemotron-3-Ultra-550B-A55B" >Bd/nvidia/NVIDIA-Nemotron-3-Ultra-550B-A55B</option>
+<option value="Bd/nvidia/NVIDIA-Nemotron-3-Super-120B-A12B" >Bd/nvidia/NVIDIA-Nemotron-3-Super-120B-A12B</option>
+<option value="Bd/MiniMaxAI/MiniMax-M3" >Bd/MiniMaxAI/MiniMax-M3</option>
+<option value="Bd/zai-org/GLM-5.1" >Bd/zai-org/GLM-5.1</option>
+<option value="Bd/Qwen/Qwen3.5-397B-A17B" >Bd/Qwen/Qwen3.5-397B-A17B</option>
+<option value="Bd/XiaomiMiMo/MiMo-V2.5-Pro" >Bd/XiaomiMiMo/MiMo-V2.5-Pro</option>
+<option value="Bd/moonshotai/Kimi-K2.5" >Bd/moonshotai/Kimi-K2.5</option>
+<option value="Bd/Qwen/Qwen3-235B-A22B" >Bd/Qwen/Qwen3-235B-A22B</option>
+<option value="Bd/deepseek-ai/DeepSeek-V3.2" >Bd/deepseek-ai/DeepSeek-V3.2</option>
+<option value="Bd/mistralai/Mistral-Small-4-119B-2603" >Bd/mistralai/Mistral-Small-4-119B-2603</option>
+<option value="Bd/Qwen/Qwen3-VL-235B-A22B-Instruct" >Bd/Qwen/Qwen3-VL-235B-A22B-Instruct</option>
+<option value="Bd/Qwen/Qwen3-VL-32B-Instruct" >Bd/Qwen/Qwen3-VL-32B-Instruct</option>
+<option value="Bd/ByteDance-Seed/Seed-1.6" >Bd/ByteDance-Seed/Seed-1.6</option>
+<option value="Bd/zai-org/GLM-5" >Bd/zai-org/GLM-5</option>
+<option value="Bd/openai/gpt-oss-20b" >Bd/openai/gpt-oss-20b</option>
+<option value="Bd/zai-org/GLM-4.7" >Bd/zai-org/GLM-4.7</option>
+<option value="Bd/zai-org/GLM-4.6V" >Bd/zai-org/GLM-4.6V</option>
+<option value="Bd/ByteDance-Seed/Seed-1.6-Flash" >Bd/ByteDance-Seed/Seed-1.6-Flash</option>
+<option value="Bd/mistralai/Ministral-3-14B-Instruct-2512" >Bd/mistralai/Ministral-3-14B-Instruct-2512</option>
+<option value="Bd/mistralai/Ministral-3-8B-Instruct-2512" >Bd/mistralai/Ministral-3-8B-Instruct-2512</option>
+<option value="Bd/mistralai/Ministral-3-3B-Instruct-2512" >Bd/mistralai/Ministral-3-3B-Instruct-2512</option>
+<option value="Bd/Qwen/Qwen3-Max" >Bd/Qwen/Qwen3-Max</option>
+<option value="Bd/Qwen/Qwen3-Coder-Plus" >Bd/Qwen/Qwen3-Coder-Plus</option>
+<option value="Bd/deepseek-ai/DeepSeek-R1-0528" >Bd/deepseek-ai/DeepSeek-R1-0528</option>
+<option value="Bd/Qwen/Qwen3-Next-80B-A3B-Instruct" >Bd/Qwen/Qwen3-Next-80B-A3B-Instruct</option>
+<option value="Bd/Qwen/Qwen3-30B-A3B-Instruct-2507" >Bd/Qwen/Qwen3-30B-A3B-Instruct-2507</option>
+<option value="Bd/zai-org/GLM-4.5V" >Bd/zai-org/GLM-4.5V</option>
+<option value="Bd/deepseek-ai/DeepSeek-V3-0324" >Bd/deepseek-ai/DeepSeek-V3-0324</option>
+<option value="Bd/mistralai/Mistral-Large-3-675B-Instruct-2512" >Bd/mistralai/Mistral-Large-3-675B-Instruct-2512</option>
+<option value="Bd/baidu/ERNIE-4.5-VL-424B-A47B" >Bd/baidu/ERNIE-4.5-VL-424B-A47B</option>
+<option value="Bd/deepseek-ai/DeepSeek-V3.1" >Bd/deepseek-ai/DeepSeek-V3.1</option>
+<option value="Bd/MiniMaxAI/MiniMax-M2.1" >Bd/MiniMaxAI/MiniMax-M2.1</option>
+<option value="Bd/MiniMaxAI/MiniMax-M2" >Bd/MiniMaxAI/MiniMax-M2</option>
+<option value="Bd/MiniMaxAI/MiniMax-M1" >Bd/MiniMaxAI/MiniMax-M1</option>
+<option value="Bd/BAAI/bge-reranker-v2-m3" >Bd/BAAI/bge-reranker-v2-m3</option>
+<option value="Bd/BAAI/bge-m3" >Bd/BAAI/bge-m3</option>
+</optgroup>
+<optgroup label="Provider: AG (20 model)">
+<option value="ag/gemini-3.8-flash-high" >ag/gemini-3.8-flash-high</option>
+<option value="ag/gemini-3.8-flash-medium" >ag/gemini-3.8-flash-medium</option>
+<option value="ag/gemini-3.8-flash-low" >ag/gemini-3.8-flash-low</option>
+<option value="ag/gemini-3.8-flash" >ag/gemini-3.8-flash</option>
+<option value="ag/gemini-3.7-flash-high" >ag/gemini-3.7-flash-high</option>
+<option value="ag/gemini-3.7-flash-medium" >ag/gemini-3.7-flash-medium</option>
+<option value="ag/gemini-3.7-flash-low" >ag/gemini-3.7-flash-low</option>
+<option value="ag/gemini-3.6-flash-high" >ag/gemini-3.6-flash-high</option>
+<option value="ag/gemini-3.6-flash-medium" >ag/gemini-3.6-flash-medium</option>
+<option value="ag/gemini-3.6-flash-low" >ag/gemini-3.6-flash-low</option>
+<option value="ag/gemini-3.5-flash-high" >ag/gemini-3.5-flash-high</option>
+<option value="ag/gemini-3-flash-agent" >ag/gemini-3-flash-agent</option>
+<option value="ag/gemini-3.5-flash-low" >ag/gemini-3.5-flash-low</option>
+<option value="ag/gemini-3.5-flash-extra-low" >ag/gemini-3.5-flash-extra-low</option>
+<option value="ag/gemini-pro-agent" >ag/gemini-pro-agent</option>
+<option value="ag/gemini-3.1-pro-low" >ag/gemini-3.1-pro-low</option>
+<option value="ag/claude-sonnet-4-6" >ag/claude-sonnet-4-6</option>
+<option value="ag/claude-opus-4-6-thinking" >ag/claude-opus-4-6-thinking</option>
+<option value="ag/gpt-oss-120b-medium" >ag/gpt-oss-120b-medium</option>
+<option value="ag/gemini-3-flash" >ag/gemini-3-flash</option>
+</optgroup>
+<optgroup label="Provider: TH (34 model)">
+<option value="Th/th-orchestra" >Th/th-orchestra</option>
+<option value="Th/claude-sonnet-4.6" >Th/claude-sonnet-4.6</option>
+<option value="Th/claude-opus-5" >Th/claude-opus-5</option>
+<option value="Th/claude-sonnet-5" >Th/claude-sonnet-5</option>
+<option value="Th/grok-4.6" >Th/grok-4.6</option>
+<option value="Th/kimi-k3" >Th/kimi-k3</option>
+<option value="Th/glm-5.3" >Th/glm-5.3</option>
+<option value="Th/kimi-k2.6" >Th/kimi-k2.6</option>
+<option value="Th/mimo-v2.5-pro" >Th/mimo-v2.5-pro</option>
+<option value="Th/mimo-v2.5" >Th/mimo-v2.5</option>
+<option value="Th/gemini-3.8-flash" >Th/gemini-3.8-flash</option>
+<option value="Th/deepseek-v4-flash" >Th/deepseek-v4-flash</option>
+<option value="Th/claude-fable-5.1" >Th/claude-fable-5.1</option>
+<option value="Th/qwen3.7-max" >Th/qwen3.7-max</option>
+<option value="Th/deepseek-v4-pro" >Th/deepseek-v4-pro</option>
+<option value="Th/claude-fable-5" >Th/claude-fable-5</option>
+<option value="Th/claude-opus-4.8" >Th/claude-opus-4.8</option>
+<option value="Th/gpt-5.5" >Th/gpt-5.5</option>
+<option value="Th/deepseek-v4.1-flash" >Th/deepseek-v4.1-flash</option>
+<option value="Th/qwen3.8-max" >Th/qwen3.8-max</option>
+<option value="Th/glm-5.3-flash" >Th/glm-5.3-flash</option>
+<option value="Th/gpt-6-astra" >Th/gpt-6-astra</option>
+<option value="Th/gemini-3.7-flash" >Th/gemini-3.7-flash</option>
+<option value="Th/grok-4.5" >Th/grok-4.5</option>
+<option value="Th/glm-5.2" >Th/glm-5.2</option>
+<option value="Th/gpt-5.6-luna" >Th/gpt-5.6-luna</option>
+<option value="Th/gpt-5.6-sol" >Th/gpt-5.6-sol</option>
+<option value="Th/gpt-5.6-terra" >Th/gpt-5.6-terra</option>
+<option value="Th/deepseek-v3.2" >Th/deepseek-v3.2</option>
+<option value="Th/qwen3.8-27b" >Th/qwen3.8-27b</option>
+<option value="Th/qwen3.8-flash" >Th/qwen3.8-flash</option>
+<option value="Th/mimo-v2.5:free" >Th/mimo-v2.5:free [GRATIS]</option>
+<option value="Th/deepseek-v4-flash:free" >Th/deepseek-v4-flash:free [GRATIS]</option>
+<option value="Th/deepseek-v4.1-flash:free" >Th/deepseek-v4.1-flash:free [GRATIS]</option>
+</optgroup>
+<optgroup label="Provider: TOKENROUTER (22 model)">
+<option value="tokenrouter/anthropic/claude-haiku-4.5" >tokenrouter/anthropic/claude-haiku-4.5</option>
+<option value="tokenrouter/anthropic/claude-sonnet-4.6" >tokenrouter/anthropic/claude-sonnet-4.6</option>
+<option value="tokenrouter/anthropic/claude-opus-4.8" >tokenrouter/anthropic/claude-opus-4.8</option>
+<option value="tokenrouter/anthropic/claude-opus-4.8-fast" >tokenrouter/anthropic/claude-opus-4.8-fast</option>
+<option value="tokenrouter/openai/gpt-5.4" >tokenrouter/openai/gpt-5.4</option>
+<option value="tokenrouter/openai/gpt-5.4-mini" >tokenrouter/openai/gpt-5.4-mini</option>
+<option value="tokenrouter/openai/gpt-5.4-pro" >tokenrouter/openai/gpt-5.4-pro</option>
+<option value="tokenrouter/openai/gpt-5.5" >tokenrouter/openai/gpt-5.5</option>
+<option value="tokenrouter/openai/gpt-5.6-sol" >tokenrouter/openai/gpt-5.6-sol</option>
+<option value="tokenrouter/google/gemini-3.5-flash" >tokenrouter/google/gemini-3.5-flash</option>
+<option value="tokenrouter/google/gemini-3.6-flash" >tokenrouter/google/gemini-3.6-flash</option>
+<option value="tokenrouter/deepseek/deepseek-v4-flash" >tokenrouter/deepseek/deepseek-v4-flash</option>
+<option value="tokenrouter/deepseek/deepseek-v4-pro" >tokenrouter/deepseek/deepseek-v4-pro</option>
+<option value="tokenrouter/qwen/qwen3-coder-next" >tokenrouter/qwen/qwen3-coder-next</option>
+<option value="tokenrouter/qwen/qwen3.7-max" >tokenrouter/qwen/qwen3.7-max</option>
+<option value="tokenrouter/qwen/qwen3.8-max" >tokenrouter/qwen/qwen3.8-max</option>
+<option value="tokenrouter/moonshotai/kimi-k2.7-code" >tokenrouter/moonshotai/kimi-k2.7-code</option>
+<option value="tokenrouter/moonshotai/kimi-k3-free" >tokenrouter/moonshotai/kimi-k3-free [GRATIS]</option>
+<option value="tokenrouter/z-ai/glm-5.3-free" >tokenrouter/z-ai/glm-5.3-free [GRATIS]</option>
+<option value="tokenrouter/z-ai/glm-5.2" >tokenrouter/z-ai/glm-5.2</option>
+<option value="tokenrouter/z-ai/glm-5-turbo" >tokenrouter/z-ai/glm-5-turbo</option>
+<option value="tokenrouter/x-ai/grok-4.5" >tokenrouter/x-ai/grok-4.5</option>
+</optgroup>
+<optgroup label="Provider: VYCE (7 model)">
+<option value="Vyce/gpt-5.6-new" >Vyce/gpt-5.6-new</option>
+<option value="Vyce/claude-sonnet-4-6" >Vyce/claude-sonnet-4-6</option>
+<option value="Vyce/deepseek-v4-flash" >Vyce/deepseek-v4-flash</option>
+<option value="Vyce/deepseek-v4-flash-lr" >Vyce/deepseek-v4-flash-lr</option>
+<option value="Vyce/nemotron-ultra-550b" >Vyce/nemotron-ultra-550b</option>
+<option value="Vyce/nemotron-vision" >Vyce/nemotron-vision</option>
+<option value="Vyce/grok-imagine-2" >Vyce/grok-imagine-2</option>
+</optgroup>
+<optgroup label="Provider: COMBO (1 model)">
+<option value="PyxisBot" >PyxisBot</option>
+</optgroup>
+          </select>
+          <button class="btn btn-sm" onclick="tesModelPekerja('syarih')" title="Uji respon model ini">🔍 Tes</button>
+        </div>
+      </div>
+    </div>
+
+    <div class="worker-card" id="card-worker-auditor">
+      <div>
+        <div class="worker-top">
+          <div class="worker-icon-box">🕵️</div>
+          <div style="flex:1;">
+            <div class="worker-name">Chief Auditor & Anti-Halusinasi</div>
+            <div class="worker-ar">المحقِّق</div>
+          </div>
+          <span id="status-worker-auditor" class="worker-status-badge">Siaga</span>
+        </div>
+        <div class="worker-desc">Menguji silang nomor hadis, nama kitab, keabsahan referensi, dan menyusun catatan kaki (footnote) akademik asli berstandar thurath.</div>
+      </div>
+      <div class="worker-footer">
+        <label style="font-size:11px; margin-bottom:4px; font-weight:600; color:var(--ink-secondary);">MODEL 9ROUTER PILIHAN:</label>
+        <div style="display:flex; gap:6px;">
+          <select id="select-worker-auditor" class="worker-select" style="flex:1; font-size:12px; padding:6px 8px;">
+            <optgroup label="Provider: KIRA (39 model)">
+<option value="Kira/kira-3.5-pro" >Kira/kira-3.5-pro</option>
+<option value="Kira/kira-3.5-flash" >Kira/kira-3.5-flash</option>
+<option value="Kira/kira-2.5-pro" >Kira/kira-2.5-pro</option>
+<option value="Kira/kira-2.5-flash" >Kira/kira-2.5-flash</option>
+<option value="Kira/kira-3.0-video" >Kira/kira-3.0-video</option>
+<option value="Kira/kira-3.0-video-flash" >Kira/kira-3.0-video-flash</option>
+<option value="Kira/kira-mini-1.0" >Kira/kira-mini-1.0</option>
+<option value="Kira/mimo-v2.5-free" >Kira/mimo-v2.5-free [GRATIS]</option>
+<option value="Kira/hy3-free" >Kira/hy3-free [GRATIS]</option>
+<option value="Kira/qwen3.8-flash-free" >Kira/qwen3.8-flash-free [GRATIS]</option>
+<option value="Kira/glm-5.3-free" selected>Kira/glm-5.3-free [GRATIS]</option>
+<option value="Kira/glm-5.3-flash" >Kira/glm-5.3-flash</option>
+<option value="Kira/mercury-2.5" >Kira/mercury-2.5</option>
+<option value="Kira/mercury-2" >Kira/mercury-2</option>
+<option value="Kira/deepseek-v4.1-flash" >Kira/deepseek-v4.1-flash</option>
+<option value="Kira/deepseek-v4-flash" >Kira/deepseek-v4-flash</option>
+<option value="Kira/deepseek-v4-pro" >Kira/deepseek-v4-pro</option>
+<option value="Kira/deepseek-v4-flash-0731" >Kira/deepseek-v4-flash-0731</option>
+<option value="Kira/deepseek-v4-flash-vision-exp" >Kira/deepseek-v4-flash-vision-exp</option>
+<option value="Kira/kimi-k3" >Kira/kimi-k3</option>
+<option value="Kira/ox-alpha" >Kira/ox-alpha</option>
+<option value="Kira/glm-5.3" >Kira/glm-5.3</option>
+<option value="Kira/glm-5.2" >Kira/glm-5.2</option>
+<option value="Kira/minimax-m2.7" >Kira/minimax-m2.7</option>
+<option value="Kira/minimax-m3" >Kira/minimax-m3</option>
+<option value="Kira/grok-4.6" >Kira/grok-4.6</option>
+<option value="Kira/grok-4.5" >Kira/grok-4.5</option>
+<option value="Kira/dots-3-note-preview" >Kira/dots-3-note-preview</option>
+<option value="Kira/qwen3.8-max" >Kira/qwen3.8-max</option>
+<option value="Kira/qwen3.5-flash" >Kira/qwen3.5-flash</option>
+<option value="Kira/qwen3.6-flash" >Kira/qwen3.6-flash</option>
+<option value="Kira/qwen3.7-plus" >Kira/qwen3.7-plus</option>
+<option value="Kira/qwen3.5-omni-plus" >Kira/qwen3.5-omni-plus</option>
+<option value="Kira/qwen3.7-max" >Kira/qwen3.7-max</option>
+<option value="Kira/mimo-v2.5-pro" >Kira/mimo-v2.5-pro</option>
+<option value="Kira/hy4" >Kira/hy4</option>
+<option value="Kira/ling-3.0-flash-sante" >Kira/ling-3.0-flash-sante</option>
+<option value="Kira/glm-5.3-flash-free" >Kira/glm-5.3-flash-free [GRATIS]</option>
+<option value="Kira/qwen3.8-27b-free" >Kira/qwen3.8-27b-free [GRATIS]</option>
+</optgroup>
+<optgroup label="Provider: BD (47 model)">
+<option value="Bd/deepseek-ai/DeepSeek-V4.1-Flash" >Bd/deepseek-ai/DeepSeek-V4.1-Flash</option>
+<option value="Bd/zai-org/GLM-5.3" >Bd/zai-org/GLM-5.3</option>
+<option value="Bd/zai-org/GLM-5.3-Flash" >Bd/zai-org/GLM-5.3-Flash</option>
+<option value="Bd/moonshotai/Kimi-K3" >Bd/moonshotai/Kimi-K3</option>
+<option value="Bd/Qwen/Qwen3.8-27B" >Bd/Qwen/Qwen3.8-27B</option>
+<option value="Bd/deepseek-ai/DeepSeek-V4-Flash" >Bd/deepseek-ai/DeepSeek-V4-Flash</option>
+<option value="Bd/zai-org/GLM-5.2" >Bd/zai-org/GLM-5.2</option>
+<option value="Bd/deepseek-ai/DeepSeek-V4-Pro" >Bd/deepseek-ai/DeepSeek-V4-Pro</option>
+<option value="Bd/Qwen/Qwen3.8-2.4T-A95B" >Bd/Qwen/Qwen3.8-2.4T-A95B</option>
+<option value="Bd/nvidia/NVIDIA-Nemotron-3.5-Lightning-30B-A3B-BF16" >Bd/nvidia/NVIDIA-Nemotron-3.5-Lightning-30B-A3B-BF16</option>
+<option value="Bd/moonshotai/Kimi-K2.6" >Bd/moonshotai/Kimi-K2.6</option>
+<option value="Bd/nvidia/NVIDIA-Nemotron-3-Ultra-550B-A55B" >Bd/nvidia/NVIDIA-Nemotron-3-Ultra-550B-A55B</option>
+<option value="Bd/nvidia/NVIDIA-Nemotron-3-Super-120B-A12B" >Bd/nvidia/NVIDIA-Nemotron-3-Super-120B-A12B</option>
+<option value="Bd/MiniMaxAI/MiniMax-M3" >Bd/MiniMaxAI/MiniMax-M3</option>
+<option value="Bd/zai-org/GLM-5.1" >Bd/zai-org/GLM-5.1</option>
+<option value="Bd/Qwen/Qwen3.5-397B-A17B" >Bd/Qwen/Qwen3.5-397B-A17B</option>
+<option value="Bd/XiaomiMiMo/MiMo-V2.5-Pro" >Bd/XiaomiMiMo/MiMo-V2.5-Pro</option>
+<option value="Bd/moonshotai/Kimi-K2.5" >Bd/moonshotai/Kimi-K2.5</option>
+<option value="Bd/Qwen/Qwen3-235B-A22B" >Bd/Qwen/Qwen3-235B-A22B</option>
+<option value="Bd/deepseek-ai/DeepSeek-V3.2" >Bd/deepseek-ai/DeepSeek-V3.2</option>
+<option value="Bd/mistralai/Mistral-Small-4-119B-2603" >Bd/mistralai/Mistral-Small-4-119B-2603</option>
+<option value="Bd/Qwen/Qwen3-VL-235B-A22B-Instruct" >Bd/Qwen/Qwen3-VL-235B-A22B-Instruct</option>
+<option value="Bd/Qwen/Qwen3-VL-32B-Instruct" >Bd/Qwen/Qwen3-VL-32B-Instruct</option>
+<option value="Bd/ByteDance-Seed/Seed-1.6" >Bd/ByteDance-Seed/Seed-1.6</option>
+<option value="Bd/zai-org/GLM-5" >Bd/zai-org/GLM-5</option>
+<option value="Bd/openai/gpt-oss-20b" >Bd/openai/gpt-oss-20b</option>
+<option value="Bd/zai-org/GLM-4.7" >Bd/zai-org/GLM-4.7</option>
+<option value="Bd/zai-org/GLM-4.6V" >Bd/zai-org/GLM-4.6V</option>
+<option value="Bd/ByteDance-Seed/Seed-1.6-Flash" >Bd/ByteDance-Seed/Seed-1.6-Flash</option>
+<option value="Bd/mistralai/Ministral-3-14B-Instruct-2512" >Bd/mistralai/Ministral-3-14B-Instruct-2512</option>
+<option value="Bd/mistralai/Ministral-3-8B-Instruct-2512" >Bd/mistralai/Ministral-3-8B-Instruct-2512</option>
+<option value="Bd/mistralai/Ministral-3-3B-Instruct-2512" >Bd/mistralai/Ministral-3-3B-Instruct-2512</option>
+<option value="Bd/Qwen/Qwen3-Max" >Bd/Qwen/Qwen3-Max</option>
+<option value="Bd/Qwen/Qwen3-Coder-Plus" >Bd/Qwen/Qwen3-Coder-Plus</option>
+<option value="Bd/deepseek-ai/DeepSeek-R1-0528" >Bd/deepseek-ai/DeepSeek-R1-0528</option>
+<option value="Bd/Qwen/Qwen3-Next-80B-A3B-Instruct" >Bd/Qwen/Qwen3-Next-80B-A3B-Instruct</option>
+<option value="Bd/Qwen/Qwen3-30B-A3B-Instruct-2507" >Bd/Qwen/Qwen3-30B-A3B-Instruct-2507</option>
+<option value="Bd/zai-org/GLM-4.5V" >Bd/zai-org/GLM-4.5V</option>
+<option value="Bd/deepseek-ai/DeepSeek-V3-0324" >Bd/deepseek-ai/DeepSeek-V3-0324</option>
+<option value="Bd/mistralai/Mistral-Large-3-675B-Instruct-2512" >Bd/mistralai/Mistral-Large-3-675B-Instruct-2512</option>
+<option value="Bd/baidu/ERNIE-4.5-VL-424B-A47B" >Bd/baidu/ERNIE-4.5-VL-424B-A47B</option>
+<option value="Bd/deepseek-ai/DeepSeek-V3.1" >Bd/deepseek-ai/DeepSeek-V3.1</option>
+<option value="Bd/MiniMaxAI/MiniMax-M2.1" >Bd/MiniMaxAI/MiniMax-M2.1</option>
+<option value="Bd/MiniMaxAI/MiniMax-M2" >Bd/MiniMaxAI/MiniMax-M2</option>
+<option value="Bd/MiniMaxAI/MiniMax-M1" >Bd/MiniMaxAI/MiniMax-M1</option>
+<option value="Bd/BAAI/bge-reranker-v2-m3" >Bd/BAAI/bge-reranker-v2-m3</option>
+<option value="Bd/BAAI/bge-m3" >Bd/BAAI/bge-m3</option>
+</optgroup>
+<optgroup label="Provider: AG (20 model)">
+<option value="ag/gemini-3.8-flash-high" >ag/gemini-3.8-flash-high</option>
+<option value="ag/gemini-3.8-flash-medium" >ag/gemini-3.8-flash-medium</option>
+<option value="ag/gemini-3.8-flash-low" >ag/gemini-3.8-flash-low</option>
+<option value="ag/gemini-3.8-flash" >ag/gemini-3.8-flash</option>
+<option value="ag/gemini-3.7-flash-high" >ag/gemini-3.7-flash-high</option>
+<option value="ag/gemini-3.7-flash-medium" >ag/gemini-3.7-flash-medium</option>
+<option value="ag/gemini-3.7-flash-low" >ag/gemini-3.7-flash-low</option>
+<option value="ag/gemini-3.6-flash-high" >ag/gemini-3.6-flash-high</option>
+<option value="ag/gemini-3.6-flash-medium" >ag/gemini-3.6-flash-medium</option>
+<option value="ag/gemini-3.6-flash-low" >ag/gemini-3.6-flash-low</option>
+<option value="ag/gemini-3.5-flash-high" >ag/gemini-3.5-flash-high</option>
+<option value="ag/gemini-3-flash-agent" >ag/gemini-3-flash-agent</option>
+<option value="ag/gemini-3.5-flash-low" >ag/gemini-3.5-flash-low</option>
+<option value="ag/gemini-3.5-flash-extra-low" >ag/gemini-3.5-flash-extra-low</option>
+<option value="ag/gemini-pro-agent" >ag/gemini-pro-agent</option>
+<option value="ag/gemini-3.1-pro-low" >ag/gemini-3.1-pro-low</option>
+<option value="ag/claude-sonnet-4-6" >ag/claude-sonnet-4-6</option>
+<option value="ag/claude-opus-4-6-thinking" >ag/claude-opus-4-6-thinking</option>
+<option value="ag/gpt-oss-120b-medium" >ag/gpt-oss-120b-medium</option>
+<option value="ag/gemini-3-flash" >ag/gemini-3-flash</option>
+</optgroup>
+<optgroup label="Provider: TH (34 model)">
+<option value="Th/th-orchestra" >Th/th-orchestra</option>
+<option value="Th/claude-sonnet-4.6" >Th/claude-sonnet-4.6</option>
+<option value="Th/claude-opus-5" >Th/claude-opus-5</option>
+<option value="Th/claude-sonnet-5" >Th/claude-sonnet-5</option>
+<option value="Th/grok-4.6" >Th/grok-4.6</option>
+<option value="Th/kimi-k3" >Th/kimi-k3</option>
+<option value="Th/glm-5.3" >Th/glm-5.3</option>
+<option value="Th/kimi-k2.6" >Th/kimi-k2.6</option>
+<option value="Th/mimo-v2.5-pro" >Th/mimo-v2.5-pro</option>
+<option value="Th/mimo-v2.5" >Th/mimo-v2.5</option>
+<option value="Th/gemini-3.8-flash" >Th/gemini-3.8-flash</option>
+<option value="Th/deepseek-v4-flash" >Th/deepseek-v4-flash</option>
+<option value="Th/claude-fable-5.1" >Th/claude-fable-5.1</option>
+<option value="Th/qwen3.7-max" >Th/qwen3.7-max</option>
+<option value="Th/deepseek-v4-pro" >Th/deepseek-v4-pro</option>
+<option value="Th/claude-fable-5" >Th/claude-fable-5</option>
+<option value="Th/claude-opus-4.8" >Th/claude-opus-4.8</option>
+<option value="Th/gpt-5.5" >Th/gpt-5.5</option>
+<option value="Th/deepseek-v4.1-flash" >Th/deepseek-v4.1-flash</option>
+<option value="Th/qwen3.8-max" >Th/qwen3.8-max</option>
+<option value="Th/glm-5.3-flash" >Th/glm-5.3-flash</option>
+<option value="Th/gpt-6-astra" >Th/gpt-6-astra</option>
+<option value="Th/gemini-3.7-flash" >Th/gemini-3.7-flash</option>
+<option value="Th/grok-4.5" >Th/grok-4.5</option>
+<option value="Th/glm-5.2" >Th/glm-5.2</option>
+<option value="Th/gpt-5.6-luna" >Th/gpt-5.6-luna</option>
+<option value="Th/gpt-5.6-sol" >Th/gpt-5.6-sol</option>
+<option value="Th/gpt-5.6-terra" >Th/gpt-5.6-terra</option>
+<option value="Th/deepseek-v3.2" >Th/deepseek-v3.2</option>
+<option value="Th/qwen3.8-27b" >Th/qwen3.8-27b</option>
+<option value="Th/qwen3.8-flash" >Th/qwen3.8-flash</option>
+<option value="Th/mimo-v2.5:free" >Th/mimo-v2.5:free [GRATIS]</option>
+<option value="Th/deepseek-v4-flash:free" >Th/deepseek-v4-flash:free [GRATIS]</option>
+<option value="Th/deepseek-v4.1-flash:free" >Th/deepseek-v4.1-flash:free [GRATIS]</option>
+</optgroup>
+<optgroup label="Provider: TOKENROUTER (22 model)">
+<option value="tokenrouter/anthropic/claude-haiku-4.5" >tokenrouter/anthropic/claude-haiku-4.5</option>
+<option value="tokenrouter/anthropic/claude-sonnet-4.6" >tokenrouter/anthropic/claude-sonnet-4.6</option>
+<option value="tokenrouter/anthropic/claude-opus-4.8" >tokenrouter/anthropic/claude-opus-4.8</option>
+<option value="tokenrouter/anthropic/claude-opus-4.8-fast" >tokenrouter/anthropic/claude-opus-4.8-fast</option>
+<option value="tokenrouter/openai/gpt-5.4" >tokenrouter/openai/gpt-5.4</option>
+<option value="tokenrouter/openai/gpt-5.4-mini" >tokenrouter/openai/gpt-5.4-mini</option>
+<option value="tokenrouter/openai/gpt-5.4-pro" >tokenrouter/openai/gpt-5.4-pro</option>
+<option value="tokenrouter/openai/gpt-5.5" >tokenrouter/openai/gpt-5.5</option>
+<option value="tokenrouter/openai/gpt-5.6-sol" >tokenrouter/openai/gpt-5.6-sol</option>
+<option value="tokenrouter/google/gemini-3.5-flash" >tokenrouter/google/gemini-3.5-flash</option>
+<option value="tokenrouter/google/gemini-3.6-flash" >tokenrouter/google/gemini-3.6-flash</option>
+<option value="tokenrouter/deepseek/deepseek-v4-flash" >tokenrouter/deepseek/deepseek-v4-flash</option>
+<option value="tokenrouter/deepseek/deepseek-v4-pro" >tokenrouter/deepseek/deepseek-v4-pro</option>
+<option value="tokenrouter/qwen/qwen3-coder-next" >tokenrouter/qwen/qwen3-coder-next</option>
+<option value="tokenrouter/qwen/qwen3.7-max" >tokenrouter/qwen/qwen3.7-max</option>
+<option value="tokenrouter/qwen/qwen3.8-max" >tokenrouter/qwen/qwen3.8-max</option>
+<option value="tokenrouter/moonshotai/kimi-k2.7-code" >tokenrouter/moonshotai/kimi-k2.7-code</option>
+<option value="tokenrouter/moonshotai/kimi-k3-free" >tokenrouter/moonshotai/kimi-k3-free [GRATIS]</option>
+<option value="tokenrouter/z-ai/glm-5.3-free" >tokenrouter/z-ai/glm-5.3-free [GRATIS]</option>
+<option value="tokenrouter/z-ai/glm-5.2" >tokenrouter/z-ai/glm-5.2</option>
+<option value="tokenrouter/z-ai/glm-5-turbo" >tokenrouter/z-ai/glm-5-turbo</option>
+<option value="tokenrouter/x-ai/grok-4.5" >tokenrouter/x-ai/grok-4.5</option>
+</optgroup>
+<optgroup label="Provider: VYCE (7 model)">
+<option value="Vyce/gpt-5.6-new" >Vyce/gpt-5.6-new</option>
+<option value="Vyce/claude-sonnet-4-6" >Vyce/claude-sonnet-4-6</option>
+<option value="Vyce/deepseek-v4-flash" >Vyce/deepseek-v4-flash</option>
+<option value="Vyce/deepseek-v4-flash-lr" >Vyce/deepseek-v4-flash-lr</option>
+<option value="Vyce/nemotron-ultra-550b" >Vyce/nemotron-ultra-550b</option>
+<option value="Vyce/nemotron-vision" >Vyce/nemotron-vision</option>
+<option value="Vyce/grok-imagine-2" >Vyce/grok-imagine-2</option>
+</optgroup>
+<optgroup label="Provider: COMBO (1 model)">
+<option value="PyxisBot" >PyxisBot</option>
+</optgroup>
+          </select>
+          <button class="btn btn-sm" onclick="tesModelPekerja('auditor')" title="Uji respon model ini">🔍 Tes</button>
+        </div>
+      </div>
+    </div>
+</div>
     </div>
 
     <!-- Card 2: Konsol Riset Hadis -->
@@ -808,7 +2043,7 @@ PAGE = '''<!DOCTYPE html>
           </div>
 
           <label>MATAN ARAB HADIS:</label>
-          <textarea id="ai-matan" class="arabic-box" placeholder="Teks Arab hadis..."></textarea>
+          <textarea id="ai-matan" class="arabic-box" placeholder="Teks Arab hadis...">حَدَّثَنَا الْحُمَيْدِيُّ عَبْدُ اللَّهِ بْنُ الزُّبَيْرِ قَالَ حَدَّثَنَا سُفْيَانُ قَالَ حَدَّثَنَا يَحْيَى بْنُ سَعِيدٍ الْأَنْصَارِيُّ قَالَ أَخْبَرَنِي مُحَمَّدُ بْنُ إِبْرَاهِيمَ التَّيْمِيُّ أَنَّهُ سَمِعَ عَلْقَمَةَ بْنَ وَقَّاصٍ اللَّيْثِيَّ يَقُولُ سَمِعْتُ عُمَرَ بْنَ الْخَطَّابِ رَضِيَ اللَّهُ عَنْهُ عَلَى الْمِنْبَرِقَالَ سَمِعْتُ رَسُولَ اللَّهِ صَلَّى اللَّهُ عَلَيْهِ وَسَلَّمَ يَقُولُ إِنَّمَا الْأَعْمَالُ بِالنِّيَّاتِ وَإِنَّمَا لِكُلِّ امْرِئٍ مَا نَوَى فَمَنْ كَانَتْ هِجْرَتُهُ إِلَى دُنْيَا يُصِيبُهَا أَوْ إِلَى امْرَأَةٍ يَنْكِحُهَا فَهِجْرَتُهُ إِلَى مَا هَاجَرَ إِلَيْهِ</textarea>
 
           <label style="margin-top:14px;">PILIH DIVISI PEKERJA YANG DITUGASKAN:</label>
           <div class="div-grid">
@@ -925,7 +2160,192 @@ PAGE = '''<!DOCTYPE html>
       <div style="display:flex; gap:10px; flex-wrap:wrap; align-items:flex-end;">
         <div style="flex:2; min-width:240px;">
           <label>Model AI 9router:</label>
-          <select id="batch-model-select" style="width:100%;"></select>
+          <select id="batch-model-select" style="width:100%;">
+<optgroup label="Provider: KIRA (39 model)">
+<option value="Kira/kira-3.5-pro" >Kira/kira-3.5-pro</option>
+<option value="Kira/kira-3.5-flash" >Kira/kira-3.5-flash</option>
+<option value="Kira/kira-2.5-pro" >Kira/kira-2.5-pro</option>
+<option value="Kira/kira-2.5-flash" >Kira/kira-2.5-flash</option>
+<option value="Kira/kira-3.0-video" >Kira/kira-3.0-video</option>
+<option value="Kira/kira-3.0-video-flash" >Kira/kira-3.0-video-flash</option>
+<option value="Kira/kira-mini-1.0" >Kira/kira-mini-1.0</option>
+<option value="Kira/mimo-v2.5-free" >Kira/mimo-v2.5-free [GRATIS]</option>
+<option value="Kira/hy3-free" >Kira/hy3-free [GRATIS]</option>
+<option value="Kira/qwen3.8-flash-free" selected>Kira/qwen3.8-flash-free [GRATIS]</option>
+<option value="Kira/glm-5.3-free" >Kira/glm-5.3-free [GRATIS]</option>
+<option value="Kira/glm-5.3-flash" >Kira/glm-5.3-flash</option>
+<option value="Kira/mercury-2.5" >Kira/mercury-2.5</option>
+<option value="Kira/mercury-2" >Kira/mercury-2</option>
+<option value="Kira/deepseek-v4.1-flash" >Kira/deepseek-v4.1-flash</option>
+<option value="Kira/deepseek-v4-flash" >Kira/deepseek-v4-flash</option>
+<option value="Kira/deepseek-v4-pro" >Kira/deepseek-v4-pro</option>
+<option value="Kira/deepseek-v4-flash-0731" >Kira/deepseek-v4-flash-0731</option>
+<option value="Kira/deepseek-v4-flash-vision-exp" >Kira/deepseek-v4-flash-vision-exp</option>
+<option value="Kira/kimi-k3" >Kira/kimi-k3</option>
+<option value="Kira/ox-alpha" >Kira/ox-alpha</option>
+<option value="Kira/glm-5.3" >Kira/glm-5.3</option>
+<option value="Kira/glm-5.2" >Kira/glm-5.2</option>
+<option value="Kira/minimax-m2.7" >Kira/minimax-m2.7</option>
+<option value="Kira/minimax-m3" >Kira/minimax-m3</option>
+<option value="Kira/grok-4.6" >Kira/grok-4.6</option>
+<option value="Kira/grok-4.5" >Kira/grok-4.5</option>
+<option value="Kira/dots-3-note-preview" >Kira/dots-3-note-preview</option>
+<option value="Kira/qwen3.8-max" >Kira/qwen3.8-max</option>
+<option value="Kira/qwen3.5-flash" >Kira/qwen3.5-flash</option>
+<option value="Kira/qwen3.6-flash" >Kira/qwen3.6-flash</option>
+<option value="Kira/qwen3.7-plus" >Kira/qwen3.7-plus</option>
+<option value="Kira/qwen3.5-omni-plus" >Kira/qwen3.5-omni-plus</option>
+<option value="Kira/qwen3.7-max" >Kira/qwen3.7-max</option>
+<option value="Kira/mimo-v2.5-pro" >Kira/mimo-v2.5-pro</option>
+<option value="Kira/hy4" >Kira/hy4</option>
+<option value="Kira/ling-3.0-flash-sante" >Kira/ling-3.0-flash-sante</option>
+<option value="Kira/glm-5.3-flash-free" >Kira/glm-5.3-flash-free [GRATIS]</option>
+<option value="Kira/qwen3.8-27b-free" >Kira/qwen3.8-27b-free [GRATIS]</option>
+</optgroup>
+<optgroup label="Provider: BD (47 model)">
+<option value="Bd/deepseek-ai/DeepSeek-V4.1-Flash" >Bd/deepseek-ai/DeepSeek-V4.1-Flash</option>
+<option value="Bd/zai-org/GLM-5.3" >Bd/zai-org/GLM-5.3</option>
+<option value="Bd/zai-org/GLM-5.3-Flash" >Bd/zai-org/GLM-5.3-Flash</option>
+<option value="Bd/moonshotai/Kimi-K3" >Bd/moonshotai/Kimi-K3</option>
+<option value="Bd/Qwen/Qwen3.8-27B" >Bd/Qwen/Qwen3.8-27B</option>
+<option value="Bd/deepseek-ai/DeepSeek-V4-Flash" >Bd/deepseek-ai/DeepSeek-V4-Flash</option>
+<option value="Bd/zai-org/GLM-5.2" >Bd/zai-org/GLM-5.2</option>
+<option value="Bd/deepseek-ai/DeepSeek-V4-Pro" >Bd/deepseek-ai/DeepSeek-V4-Pro</option>
+<option value="Bd/Qwen/Qwen3.8-2.4T-A95B" >Bd/Qwen/Qwen3.8-2.4T-A95B</option>
+<option value="Bd/nvidia/NVIDIA-Nemotron-3.5-Lightning-30B-A3B-BF16" >Bd/nvidia/NVIDIA-Nemotron-3.5-Lightning-30B-A3B-BF16</option>
+<option value="Bd/moonshotai/Kimi-K2.6" >Bd/moonshotai/Kimi-K2.6</option>
+<option value="Bd/nvidia/NVIDIA-Nemotron-3-Ultra-550B-A55B" >Bd/nvidia/NVIDIA-Nemotron-3-Ultra-550B-A55B</option>
+<option value="Bd/nvidia/NVIDIA-Nemotron-3-Super-120B-A12B" >Bd/nvidia/NVIDIA-Nemotron-3-Super-120B-A12B</option>
+<option value="Bd/MiniMaxAI/MiniMax-M3" >Bd/MiniMaxAI/MiniMax-M3</option>
+<option value="Bd/zai-org/GLM-5.1" >Bd/zai-org/GLM-5.1</option>
+<option value="Bd/Qwen/Qwen3.5-397B-A17B" >Bd/Qwen/Qwen3.5-397B-A17B</option>
+<option value="Bd/XiaomiMiMo/MiMo-V2.5-Pro" >Bd/XiaomiMiMo/MiMo-V2.5-Pro</option>
+<option value="Bd/moonshotai/Kimi-K2.5" >Bd/moonshotai/Kimi-K2.5</option>
+<option value="Bd/Qwen/Qwen3-235B-A22B" >Bd/Qwen/Qwen3-235B-A22B</option>
+<option value="Bd/deepseek-ai/DeepSeek-V3.2" >Bd/deepseek-ai/DeepSeek-V3.2</option>
+<option value="Bd/mistralai/Mistral-Small-4-119B-2603" >Bd/mistralai/Mistral-Small-4-119B-2603</option>
+<option value="Bd/Qwen/Qwen3-VL-235B-A22B-Instruct" >Bd/Qwen/Qwen3-VL-235B-A22B-Instruct</option>
+<option value="Bd/Qwen/Qwen3-VL-32B-Instruct" >Bd/Qwen/Qwen3-VL-32B-Instruct</option>
+<option value="Bd/ByteDance-Seed/Seed-1.6" >Bd/ByteDance-Seed/Seed-1.6</option>
+<option value="Bd/zai-org/GLM-5" >Bd/zai-org/GLM-5</option>
+<option value="Bd/openai/gpt-oss-20b" >Bd/openai/gpt-oss-20b</option>
+<option value="Bd/zai-org/GLM-4.7" >Bd/zai-org/GLM-4.7</option>
+<option value="Bd/zai-org/GLM-4.6V" >Bd/zai-org/GLM-4.6V</option>
+<option value="Bd/ByteDance-Seed/Seed-1.6-Flash" >Bd/ByteDance-Seed/Seed-1.6-Flash</option>
+<option value="Bd/mistralai/Ministral-3-14B-Instruct-2512" >Bd/mistralai/Ministral-3-14B-Instruct-2512</option>
+<option value="Bd/mistralai/Ministral-3-8B-Instruct-2512" >Bd/mistralai/Ministral-3-8B-Instruct-2512</option>
+<option value="Bd/mistralai/Ministral-3-3B-Instruct-2512" >Bd/mistralai/Ministral-3-3B-Instruct-2512</option>
+<option value="Bd/Qwen/Qwen3-Max" >Bd/Qwen/Qwen3-Max</option>
+<option value="Bd/Qwen/Qwen3-Coder-Plus" >Bd/Qwen/Qwen3-Coder-Plus</option>
+<option value="Bd/deepseek-ai/DeepSeek-R1-0528" >Bd/deepseek-ai/DeepSeek-R1-0528</option>
+<option value="Bd/Qwen/Qwen3-Next-80B-A3B-Instruct" >Bd/Qwen/Qwen3-Next-80B-A3B-Instruct</option>
+<option value="Bd/Qwen/Qwen3-30B-A3B-Instruct-2507" >Bd/Qwen/Qwen3-30B-A3B-Instruct-2507</option>
+<option value="Bd/zai-org/GLM-4.5V" >Bd/zai-org/GLM-4.5V</option>
+<option value="Bd/deepseek-ai/DeepSeek-V3-0324" >Bd/deepseek-ai/DeepSeek-V3-0324</option>
+<option value="Bd/mistralai/Mistral-Large-3-675B-Instruct-2512" >Bd/mistralai/Mistral-Large-3-675B-Instruct-2512</option>
+<option value="Bd/baidu/ERNIE-4.5-VL-424B-A47B" >Bd/baidu/ERNIE-4.5-VL-424B-A47B</option>
+<option value="Bd/deepseek-ai/DeepSeek-V3.1" >Bd/deepseek-ai/DeepSeek-V3.1</option>
+<option value="Bd/MiniMaxAI/MiniMax-M2.1" >Bd/MiniMaxAI/MiniMax-M2.1</option>
+<option value="Bd/MiniMaxAI/MiniMax-M2" >Bd/MiniMaxAI/MiniMax-M2</option>
+<option value="Bd/MiniMaxAI/MiniMax-M1" >Bd/MiniMaxAI/MiniMax-M1</option>
+<option value="Bd/BAAI/bge-reranker-v2-m3" >Bd/BAAI/bge-reranker-v2-m3</option>
+<option value="Bd/BAAI/bge-m3" >Bd/BAAI/bge-m3</option>
+</optgroup>
+<optgroup label="Provider: AG (20 model)">
+<option value="ag/gemini-3.8-flash-high" >ag/gemini-3.8-flash-high</option>
+<option value="ag/gemini-3.8-flash-medium" >ag/gemini-3.8-flash-medium</option>
+<option value="ag/gemini-3.8-flash-low" >ag/gemini-3.8-flash-low</option>
+<option value="ag/gemini-3.8-flash" >ag/gemini-3.8-flash</option>
+<option value="ag/gemini-3.7-flash-high" >ag/gemini-3.7-flash-high</option>
+<option value="ag/gemini-3.7-flash-medium" >ag/gemini-3.7-flash-medium</option>
+<option value="ag/gemini-3.7-flash-low" >ag/gemini-3.7-flash-low</option>
+<option value="ag/gemini-3.6-flash-high" >ag/gemini-3.6-flash-high</option>
+<option value="ag/gemini-3.6-flash-medium" >ag/gemini-3.6-flash-medium</option>
+<option value="ag/gemini-3.6-flash-low" >ag/gemini-3.6-flash-low</option>
+<option value="ag/gemini-3.5-flash-high" >ag/gemini-3.5-flash-high</option>
+<option value="ag/gemini-3-flash-agent" >ag/gemini-3-flash-agent</option>
+<option value="ag/gemini-3.5-flash-low" >ag/gemini-3.5-flash-low</option>
+<option value="ag/gemini-3.5-flash-extra-low" >ag/gemini-3.5-flash-extra-low</option>
+<option value="ag/gemini-pro-agent" >ag/gemini-pro-agent</option>
+<option value="ag/gemini-3.1-pro-low" >ag/gemini-3.1-pro-low</option>
+<option value="ag/claude-sonnet-4-6" >ag/claude-sonnet-4-6</option>
+<option value="ag/claude-opus-4-6-thinking" >ag/claude-opus-4-6-thinking</option>
+<option value="ag/gpt-oss-120b-medium" >ag/gpt-oss-120b-medium</option>
+<option value="ag/gemini-3-flash" >ag/gemini-3-flash</option>
+</optgroup>
+<optgroup label="Provider: TH (34 model)">
+<option value="Th/th-orchestra" >Th/th-orchestra</option>
+<option value="Th/claude-sonnet-4.6" >Th/claude-sonnet-4.6</option>
+<option value="Th/claude-opus-5" >Th/claude-opus-5</option>
+<option value="Th/claude-sonnet-5" >Th/claude-sonnet-5</option>
+<option value="Th/grok-4.6" >Th/grok-4.6</option>
+<option value="Th/kimi-k3" >Th/kimi-k3</option>
+<option value="Th/glm-5.3" >Th/glm-5.3</option>
+<option value="Th/kimi-k2.6" >Th/kimi-k2.6</option>
+<option value="Th/mimo-v2.5-pro" >Th/mimo-v2.5-pro</option>
+<option value="Th/mimo-v2.5" >Th/mimo-v2.5</option>
+<option value="Th/gemini-3.8-flash" >Th/gemini-3.8-flash</option>
+<option value="Th/deepseek-v4-flash" >Th/deepseek-v4-flash</option>
+<option value="Th/claude-fable-5.1" >Th/claude-fable-5.1</option>
+<option value="Th/qwen3.7-max" >Th/qwen3.7-max</option>
+<option value="Th/deepseek-v4-pro" >Th/deepseek-v4-pro</option>
+<option value="Th/claude-fable-5" >Th/claude-fable-5</option>
+<option value="Th/claude-opus-4.8" >Th/claude-opus-4.8</option>
+<option value="Th/gpt-5.5" >Th/gpt-5.5</option>
+<option value="Th/deepseek-v4.1-flash" >Th/deepseek-v4.1-flash</option>
+<option value="Th/qwen3.8-max" >Th/qwen3.8-max</option>
+<option value="Th/glm-5.3-flash" >Th/glm-5.3-flash</option>
+<option value="Th/gpt-6-astra" >Th/gpt-6-astra</option>
+<option value="Th/gemini-3.7-flash" >Th/gemini-3.7-flash</option>
+<option value="Th/grok-4.5" >Th/grok-4.5</option>
+<option value="Th/glm-5.2" >Th/glm-5.2</option>
+<option value="Th/gpt-5.6-luna" >Th/gpt-5.6-luna</option>
+<option value="Th/gpt-5.6-sol" >Th/gpt-5.6-sol</option>
+<option value="Th/gpt-5.6-terra" >Th/gpt-5.6-terra</option>
+<option value="Th/deepseek-v3.2" >Th/deepseek-v3.2</option>
+<option value="Th/qwen3.8-27b" >Th/qwen3.8-27b</option>
+<option value="Th/qwen3.8-flash" >Th/qwen3.8-flash</option>
+<option value="Th/mimo-v2.5:free" >Th/mimo-v2.5:free [GRATIS]</option>
+<option value="Th/deepseek-v4-flash:free" >Th/deepseek-v4-flash:free [GRATIS]</option>
+<option value="Th/deepseek-v4.1-flash:free" >Th/deepseek-v4.1-flash:free [GRATIS]</option>
+</optgroup>
+<optgroup label="Provider: TOKENROUTER (22 model)">
+<option value="tokenrouter/anthropic/claude-haiku-4.5" >tokenrouter/anthropic/claude-haiku-4.5</option>
+<option value="tokenrouter/anthropic/claude-sonnet-4.6" >tokenrouter/anthropic/claude-sonnet-4.6</option>
+<option value="tokenrouter/anthropic/claude-opus-4.8" >tokenrouter/anthropic/claude-opus-4.8</option>
+<option value="tokenrouter/anthropic/claude-opus-4.8-fast" >tokenrouter/anthropic/claude-opus-4.8-fast</option>
+<option value="tokenrouter/openai/gpt-5.4" >tokenrouter/openai/gpt-5.4</option>
+<option value="tokenrouter/openai/gpt-5.4-mini" >tokenrouter/openai/gpt-5.4-mini</option>
+<option value="tokenrouter/openai/gpt-5.4-pro" >tokenrouter/openai/gpt-5.4-pro</option>
+<option value="tokenrouter/openai/gpt-5.5" >tokenrouter/openai/gpt-5.5</option>
+<option value="tokenrouter/openai/gpt-5.6-sol" >tokenrouter/openai/gpt-5.6-sol</option>
+<option value="tokenrouter/google/gemini-3.5-flash" >tokenrouter/google/gemini-3.5-flash</option>
+<option value="tokenrouter/google/gemini-3.6-flash" >tokenrouter/google/gemini-3.6-flash</option>
+<option value="tokenrouter/deepseek/deepseek-v4-flash" >tokenrouter/deepseek/deepseek-v4-flash</option>
+<option value="tokenrouter/deepseek/deepseek-v4-pro" >tokenrouter/deepseek/deepseek-v4-pro</option>
+<option value="tokenrouter/qwen/qwen3-coder-next" >tokenrouter/qwen/qwen3-coder-next</option>
+<option value="tokenrouter/qwen/qwen3.7-max" >tokenrouter/qwen/qwen3.7-max</option>
+<option value="tokenrouter/qwen/qwen3.8-max" >tokenrouter/qwen/qwen3.8-max</option>
+<option value="tokenrouter/moonshotai/kimi-k2.7-code" >tokenrouter/moonshotai/kimi-k2.7-code</option>
+<option value="tokenrouter/moonshotai/kimi-k3-free" >tokenrouter/moonshotai/kimi-k3-free [GRATIS]</option>
+<option value="tokenrouter/z-ai/glm-5.3-free" >tokenrouter/z-ai/glm-5.3-free [GRATIS]</option>
+<option value="tokenrouter/z-ai/glm-5.2" >tokenrouter/z-ai/glm-5.2</option>
+<option value="tokenrouter/z-ai/glm-5-turbo" >tokenrouter/z-ai/glm-5-turbo</option>
+<option value="tokenrouter/x-ai/grok-4.5" >tokenrouter/x-ai/grok-4.5</option>
+</optgroup>
+<optgroup label="Provider: VYCE (7 model)">
+<option value="Vyce/gpt-5.6-new" >Vyce/gpt-5.6-new</option>
+<option value="Vyce/claude-sonnet-4-6" >Vyce/claude-sonnet-4-6</option>
+<option value="Vyce/deepseek-v4-flash" >Vyce/deepseek-v4-flash</option>
+<option value="Vyce/deepseek-v4-flash-lr" >Vyce/deepseek-v4-flash-lr</option>
+<option value="Vyce/nemotron-ultra-550b" >Vyce/nemotron-ultra-550b</option>
+<option value="Vyce/nemotron-vision" >Vyce/nemotron-vision</option>
+<option value="Vyce/grok-imagine-2" >Vyce/grok-imagine-2</option>
+</optgroup>
+<optgroup label="Provider: COMBO (1 model)">
+<option value="PyxisBot" >PyxisBot</option>
+</optgroup>
+</select>
         </div>
         <div style="flex:1; min-width:130px;">
           <label>Jumlah Hadis (Limit):</label>
@@ -1018,6 +2438,11 @@ PAGE = '''<!DOCTYPE html>
 </dialog>
 
 <script>
+function esc(s){
+  if(s === null || s === undefined) return '';
+  return String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;');
+}
+
 let MAIN_TAB = 'ai';
 let SUB_VERIF = 'grading';
 let page = 1;
@@ -1669,6 +3094,7 @@ class Handler(BaseHTTPRequestHandler):
         body = json.dumps(d, ensure_ascii=False).encode('utf-8')
         self.send_response(code)
         self.send_header('Content-Type', 'application/json; charset=utf-8')
+        self.send_header('Cache-Control', 'no-store, no-cache, must-revalidate, max-age=0')
         self.send_header('Content-Length', len(body))
         self.end_headers()
         self.wfile.write(body)
@@ -1679,6 +3105,7 @@ class Handler(BaseHTTPRequestHandler):
             body = PAGE.encode('utf-8')
             self.send_response(200)
             self.send_header('Content-Type', 'text/html; charset=utf-8')
+            self.send_header('Cache-Control', 'no-store, no-cache, must-revalidate, max-age=0')
             self.send_header('Content-Length', len(body))
             self.end_headers(); self.wfile.write(body); return
 
@@ -1749,11 +3176,18 @@ class Handler(BaseHTTPRequestHandler):
             self._json({'total': total, 'status': status, 'html': f'<table><tr><th>ID</th><th>Matan</th><th>Syarah &amp; Atribusi Asli</th><th>Aksi</th></tr>{html}</table>'}); con.close(); return
 
         if u.path == '/api/grading':
-            total = con.execute("SELECT COUNT(*) FROM grading g WHERE g.data_status=? AND (g.nama_penilai LIKE ? OR CAST(g.hadis_id AS TEXT) LIKE ?)", (status, like, like)).fetchone()[0]
-            rows = con.execute('''SELECT g.id, g.hadis_id, g.nama_penilai, g.grade_kanonik, g.kutipan, g.sumber, h.matan_ar
-                FROM grading g JOIN hadis h ON h.id=g.hadis_id
-                WHERE g.data_status=? AND (g.nama_penilai LIKE ? OR CAST(g.hadis_id AS TEXT) LIKE ?)
-                ORDER BY g.hadis_id LIMIT 25 OFFSET ?''', (status, like, like, off)).fetchall()
+            if cari:
+                total = con.execute("SELECT COUNT(*) FROM grading g WHERE g.data_status=? AND (g.nama_penilai LIKE ? OR CAST(g.hadis_id AS TEXT) LIKE ?)", (status, like, like)).fetchone()[0]
+                rows = con.execute('''SELECT g.id, g.hadis_id, g.nama_penilai, g.grade_kanonik, g.kutipan, g.sumber, h.matan_ar
+                    FROM grading g JOIN hadis h ON h.id=g.hadis_id
+                    WHERE g.data_status=? AND (g.nama_penilai LIKE ? OR CAST(g.hadis_id AS TEXT) LIKE ?)
+                    ORDER BY g.hadis_id LIMIT 25 OFFSET ?''', (status, like, like, off)).fetchall()
+            else:
+                total = con.execute("SELECT COUNT(*) FROM grading g WHERE g.data_status=?", (status,)).fetchone()[0]
+                rows = con.execute('''SELECT g.id, g.hadis_id, g.nama_penilai, g.grade_kanonik, g.kutipan, g.sumber, h.matan_ar
+                    FROM grading g JOIN hadis h ON h.id=g.hadis_id
+                    WHERE g.data_status=?
+                    ORDER BY g.hadis_id LIMIT 25 OFFSET ?''', (status, off)).fetchall()
             html = ''
             for idr, hid, nama, gk, kut, sumber, matan in rows:
                 html += f'''<tr><td>{hid}</td><td><div class="ar">{esc(matan[:90])}…</div></td>
@@ -1761,7 +3195,7 @@ class Handler(BaseHTTPRequestHandler):
                 <td><button class="aksi utama" onclick="ubah('grading',{idr},'grading #{idr} — hadis {hid}','terverifikasi')">Terverifikasi</button>
                 <button class="aksi" onclick="ubah('grading',{idr},'grading #{idr}','perlu_verifikasi')">Tahan</button>
                 <button class="aksi" onclick="ubah('grading',{idr},'grading #{idr}','draft')">Draft</button></td></tr>'''
-            self._json({'total': total, 'status': status, 'html': html}); con.close(); return
+            self._json({'total': total, 'status': status, 'html': f'<table><thead><tr><th>ID</th><th>Matan</th><th>Penilaian Ulama</th><th>Aksi</th></tr></thead><tbody>{html}</tbody></table>'}); con.close(); return
 
         if u.path == '/api/takhrij':
             total = con.execute("SELECT COUNT(*) FROM takhrij WHERE data_status=? AND (CAST(hadis_a AS TEXT) LIKE ? OR CAST(hadis_b AS TEXT) LIKE ?)", (status, like, like)).fetchone()[0]
@@ -1774,7 +3208,7 @@ class Handler(BaseHTTPRequestHandler):
                 <td><div class="src">{esc(sumber)}</div></td>
                 <td><button class="aksi utama" onclick="ubah('takhrij',{idr},'takhrij #{idr} ({a}⇄{b})','terverifikasi')">Terverifikasi</button>
                 <button class="aksi" onclick="ubah('takhrij',{idr},'takhrij #{idr}','draft')">Draft</button></td></tr>'''
-            self._json({'total': total, 'status': status, 'html': html}); con.close(); return
+            self._json({'total': total, 'status': status, 'html': f'<table><thead><tr><th>ID</th><th>Matan</th><th>Penilaian Ulama</th><th>Aksi</th></tr></thead><tbody>{html}</tbody></table>'}); con.close(); return
 
         if u.path == '/api/rawi':
             total = con.execute("SELECT COUNT(*) FROM rawi WHERE data_status=? AND (nama_translit LIKE ? OR kunci LIKE ?)", (status, like, like)).fetchone()[0]
@@ -1787,7 +3221,7 @@ class Handler(BaseHTTPRequestHandler):
                 <td><textarea id="bio-{idr}" style="min-height:60px;font-size:13px;">{esc(bio)}</textarea>
                 <input type="text" id="src-{idr}" placeholder="sumber bio (wajib)" style="width:100%;font:inherit;font-size:13px;padding:5px 8px;margin-top:4px;border:1px solid #e2e0da;border-radius:5px;" value="{esc(bsrc)}">
                 <button class="aksi utama" onclick="simpanBio({idr})">Simpan bio</button></td></tr>'''
-            self._json({'total': total, 'status': status, 'html': html}); con.close(); return
+            self._json({'total': total, 'status': status, 'html': f'<table><thead><tr><th>ID</th><th>Matan</th><th>Penilaian Ulama</th><th>Aksi</th></tr></thead><tbody>{html}</tbody></table>'}); con.close(); return
 
         self._json({'error': 'path tidak dikenal'}, 404); con.close()
 
@@ -1950,4 +3384,4 @@ class Handler(BaseHTTPRequestHandler):
 
 if __name__ == '__main__':
     print(f'Panel tinjau data & Live Batch Studio: http://127.0.0.1:{PORT}  (Ctrl+C untuk berhenti)')
-    HTTPServer(('127.0.0.1', PORT), Handler).serve_forever()
+    ThreadingHTTPServer(('0.0.0.0', PORT), Handler).serve_forever()
