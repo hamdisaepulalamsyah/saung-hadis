@@ -27,6 +27,10 @@ BATCH_PROCESS = None
 if ROOT not in sys.path:
     sys.path.insert(0, ROOT)
 
+from pipeline.research_suite import (
+    get_workers_config, save_workers_config, test_single_model,
+    run_research_pipeline, WORKER_DEFINITIONS
+)
 from pipeline.ai_studio import (
     load_config, save_config, fetch_9router_models, group_models,
     translate_and_extract_faedah, save_to_database
@@ -146,7 +150,85 @@ PAGE = '''<!DOCTYPE html><html lang="id"><head><meta charset="UTF-8">
   .warn { color:var(--hold); font-size:12.5px; }
 
   /* Style AI Studio & Batch Monitor */
-  .ai-card { background:#fff; border:1px solid var(--line); border-radius:8px; padding:20px; margin-bottom:16px; box-shadow:0 1px 3px rgba(0,0,0,0.02); }
+  .workers-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 12px;
+  }
+  @media(max-width:960px){ .workers-grid { grid-template-columns: repeat(2, 1fr); } }
+  @media(max-width:640px){ .workers-grid { grid-template-columns: 1fr; } }
+  .worker-card {
+    background: #fdfdfc;
+    border: 1px solid var(--line);
+    border-radius: 8px;
+    padding: 14px;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+  }
+  .worker-header {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    margin-bottom: 8px;
+  }
+  .worker-icon {
+    font-size: 22px;
+  }
+  .worker-title {
+    font-size: 13.5px;
+    font-weight: 700;
+    color: var(--ink);
+  }
+  .worker-artitle {
+    font-family: serif;
+    font-size: 13px;
+    color: var(--gold);
+    direction: rtl;
+  }
+  .worker-desc {
+    font-size: 11.5px;
+    color: var(--mute);
+    line-height: 1.45;
+    margin-bottom: 12px;
+    min-height: 48px;
+  }
+  .worker-model-box {
+    margin-top: auto;
+  }
+  .worker-status {
+    font-size: 11px;
+    padding: 2px 6px;
+    border-radius: 4px;
+    background: #f0efe9;
+    color: var(--mute);
+    margin-left: 6px;
+  }
+  .worker-status.ok { background: #dcfce7; color: #15803d; }
+  .worker-status.err { background: #fee2e2; color: #b91c1c; }
+  .result-tabs {
+    display: flex;
+    gap: 4px;
+    margin-bottom: 8px;
+    overflow-x: auto;
+    padding-bottom: 2px;
+  }
+  .rtab {
+    font: inherit;
+    font-size: 12px;
+    padding: 5px 10px;
+    border: 1px solid var(--line);
+    border-radius: 6px;
+    background: #fff;
+    cursor: pointer;
+    white-space: nowrap;
+  }
+  .rtab.on {
+    background: var(--ink);
+    color: #fff;
+    border-color: var(--ink);
+  }
+  .ai-card {  background:#fff; border:1px solid var(--line); border-radius:8px; padding:20px; margin-bottom:16px; box-shadow:0 1px 3px rgba(0,0,0,0.02); }
   .ai-grid { display:grid; grid-template-columns: 1fr 1.2fr; gap:20px; }
   @media(max-width:850px){ .ai-grid { grid-template-columns:1fr; } }
   .ai-res-box { background:#fcfbf9; border:1px solid var(--line); border-radius:6px; padding:16px; white-space:pre-wrap; font-family:inherit; font-size:14px; line-height:1.6; max-height:550px; overflow-y:auto; }
@@ -291,62 +373,116 @@ PAGE = '''<!DOCTYPE html><html lang="id"><head><meta charset="UTF-8">
     </div>
   </div>
 
-  <!-- PANEL AI STUDIO -->
+  <!-- PANEL AI STUDIO: MULTI-AGENT RESEARCH SUITE -->
   <div id="ai-panel" style="display:none;">
+    <!-- Kartu 1: Divisi Pekerja AI -->
     <div class="ai-card">
-      <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:12px;">
-        <h2 style="margin:0; font-size:17px; font-weight:600;">✨ 9router Hadith Studio</h2>
-        <span id="ai-status-badge" class="badge-active">Menghubungkan ke 9router...</span>
+      <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:10px; flex-wrap:wrap; gap:10px;">
+        <div>
+          <h2 style="margin:0; font-size:18px; font-weight:700;">✨ Divisi Karyawan AI Peneliti Saung Hadis</h2>
+          <p style="margin:4px 0 0; font-size:13px; color:var(--mute);">
+            Tiap pekerja memegang keahlian khusus. <b>Pilih sendiri model 9router</b> untuk tiap pekerja sesuai ketersediaan kuota/API key Anda.
+          </p>
+        </div>
+        <div style="display:flex; gap:8px; align-items:center;">
+          <span id="ai-status-badge" class="badge-active">Menghubungkan ke 9router...</span>
+          <button class="aksi utama" onclick="simpanSemuaPekerja()">💾 Simpan Penugasan Tim</button>
+        </div>
       </div>
-      <p style="margin:0 0 14px; font-size:13.5px; color:var(--mute);">
-        Terhubung langsung ke <b>https://pyxisaja.my.id/v1</b>. Anda dapat memilih salah satu dari seluruh <b>154 model</b> 9router di bawah ini untuk menerjemahkan matan &amp; menyusun poin fawa'id ilmiah.
-      </p>
+
+      <!-- Quick Action Toolbar -->
+      <div style="background:#fcfbf9; border:1px solid var(--line); border-radius:8px; padding:10px 14px; margin-bottom:16px; display:flex; align-items:center; justify-content:space-between; flex-wrap:wrap; gap:10px;">
+        <div style="font-size:12.5px; color:var(--ink); font-weight:600;">
+          ⚡ Aksi Cepat Model:
+        </div>
+        <div style="display:flex; gap:8px; flex-wrap:wrap;">
+          <button class="aksi" onclick="terapkanSatuModel('Kira/qwen3.8-flash-free')">Setel Semua: Qwen 3.8 Flash (Free ⚡ Tercepat)</button>
+          <button class="aksi" onclick="terapkanSatuModel('Kira/glm-5.3-free')">Setel Semua: GLM 5.3 (Free)</button>
+          <button class="aksi" onclick="terapkanModelPilihanKeSemua()">Gunakan Model Pekerja 1 untuk Semua</button>
+        </div>
+      </div>
+
+      <!-- Grid 6 Pekerja AI -->
+      <div class="workers-grid" id="workers-container">
+        <!-- Rendered dynamically by JS -->
+      </div>
+    </div>
+
+    <!-- Kartu 2: Konsol Eksekusi Riset & Tahqiq -->
+    <div class="ai-card">
+      <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:12px; flex-wrap:wrap; gap:10px;">
+        <h2 style="margin:0; font-size:17px; font-weight:700;">🚀 Konsol Eksekusi Riset Hadis</h2>
+        <span id="research-progress-badge" class="tag">Siap Meneliti</span>
+      </div>
 
       <div class="ai-grid">
-        <!-- Kolom Kiri: Pengaturan & Input -->
+        <!-- Sisi Kiri: Input & Pilihan Divisi -->
         <div>
-          <label style="font-weight:600; margin-top:0;">PILIHAN MODEL 9ROUTER (Persis 9router Dashboard):</label>
-          <div style="display:flex; gap:6px; margin-bottom:8px;">
-            <select id="ai-model-select" style="flex:1; font-size:13.5px;">
-              <option>Memuat model 9router...</option>
-            </select>
-            <button class="aksi" onclick="simpanDefaultModel()" title="Jadikan model default">Simpan Default</button>
-          </div>
-          <div style="font-size:12px; color:var(--mute); margin-bottom:14px;" id="ai-model-hint">
-            Model rekomendasi gratis: <b>Kira/glm-5.3-free</b> (terbaik), <b>Kira/qwen3.8-flash-free</b> (tercepat).
-          </div>
-
-          <label style="font-weight:600;">PILIH HADIS DARI DATABASE LOKAL:</label>
-          <div style="display:flex; gap:6px; margin-bottom:10px;">
-            <input type="text" id="ai-hid" placeholder="No ID Hadis (misal: 1)" value="1" style="max-width:120px;">
+          <label style="font-weight:600; margin-top:0;">AMBIL DARI DATABASE LOKAL (KUTUBUT TIS'AH):</label>
+          <div style="display:flex; gap:6px; margin-bottom:12px;">
+            <input type="text" id="ai-hid" placeholder="No ID Hadis (misal: 1)" value="1" style="max-width:140px;">
             <button class="aksi" onclick="ambilHadis()">📥 Ambil Teks</button>
           </div>
 
-          <label style="font-weight:600;">MATAN ARAB:</label>
-          <textarea id="ai-matan" style="direction:rtl; font-size:16px; min-height:130px; font-family:serif;" placeholder="Teks Arab hadis..."></textarea>
+          <label style="font-weight:600;">MATAN ARAB HADIS:</label>
+          <textarea id="ai-matan" style="direction:rtl; font-size:16px; min-height:120px; font-family:serif; line-height:1.6;" placeholder="Teks Arab hadis..."></textarea>
 
-          <div style="margin-top:14px;">
-            <button class="aksi emas" id="btn-proses-ai" onclick="jalankanAI()" style="width:100%; padding:10px;">
-              🚀 Proses Terjemah &amp; Fawa'id dengan AI
+          <label style="font-weight:600; margin-top:14px;">PILIH DIVISI PEKERJA YANG DILIBATKAN:</label>
+          <div style="display:grid; grid-template-columns:1fr 1fr; gap:8px; margin-top:6px; background:#fcfbf9; padding:12px; border:1px solid var(--line); border-radius:8px;">
+            <label style="display:flex; align-items:center; gap:6px; font-size:13px; cursor:pointer;">
+              <input type="checkbox" id="chk-mutarjim" checked> 🌐 Al-Mutarjim (Terjemah)
+            </label>
+            <label style="display:flex; align-items:center; gap:6px; font-size:13px; cursor:pointer;">
+              <input type="checkbox" id="chk-mukharrij" checked> 📚 Al-Mukharrij (Takhrij)
+            </label>
+            <label style="display:flex; align-items:center; gap:6px; font-size:13px; cursor:pointer;">
+              <input type="checkbox" id="chk-musnid" checked> 🧬 Al-Musnid (Sanad Multijalur)
+            </label>
+            <label style="display:flex; align-items:center; gap:6px; font-size:13px; cursor:pointer;">
+              <input type="checkbox" id="chk-rijal" checked> ⚖️ Al-Mu'addil (Rijal)
+            </label>
+            <label style="display:flex; align-items:center; gap:6px; font-size:13px; cursor:pointer;">
+              <input type="checkbox" id="chk-syarih" checked> 📖 Asy-Syarih (Syarah &amp; Fawa'id)
+            </label>
+            <label style="display:flex; align-items:center; gap:6px; font-size:13px; cursor:pointer;">
+              <input type="checkbox" id="chk-auditor" checked> 🕵️ Al-Muhaqqiq (Footnote)
+            </label>
+          </div>
+
+          <div style="margin-top:16px;">
+            <button class="aksi emas" id="btn-proses-suite" onclick="jalankanRisetTim()" style="width:100%; padding:12px; font-size:14px;">
+              🚀 Jalankan Tim Peneliti AI
             </button>
           </div>
         </div>
 
-        <!-- Kolom Kanan: Hasil & Simpan -->
+        <!-- Sisi Kanan: Laporan Hasil Riset & Footnotes -->
         <div>
-          <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:4px;">
-            <label style="font-weight:600; margin:0;">HASIL GENERASI AI:</label>
-            <span id="ai-latency" style="font-size:12px; color:var(--mute);"></span>
+          <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:8px;">
+            <label style="font-weight:600; margin:0;">LAPORAN HASIL PENELITIAN:</label>
+            <span id="research-latency" style="font-size:12px; color:var(--mute);"></span>
           </div>
-          <div id="ai-result" class="ai-res-box">Hasil terjemahan dan fawa'id hadis akan muncul di sini setelah diproses.</div>
-          
-          <div style="margin-top:12px; display:flex; gap:8px;">
-            <button class="aksi utama" id="btn-simpan-db" onclick="simpanKeDB()" style="flex:1; padding:9px;" disabled>
-              💾 Simpan Hasil ke Database (Draft)
+
+          <!-- Tab Hasil Per Divisi -->
+          <div class="result-tabs" id="result-tabs">
+            <button class="rtab on" onclick="switchResultTab('all', this)">📑 Semua Laporan</button>
+            <button class="rtab" onclick="switchResultTab('mutarjim', this)">🌐 Terjemah</button>
+            <button class="rtab" onclick="switchResultTab('mukharrij', this)">📚 Takhrij</button>
+            <button class="rtab" onclick="switchResultTab('musnid', this)">🧬 Sanad</button>
+            <button class="rtab" onclick="switchResultTab('rijal', this)">⚖️ Rijal</button>
+            <button class="rtab" onclick="switchResultTab('syarih', this)">📖 Syarah</button>
+            <button class="rtab" onclick="switchResultTab('auditor', this)">🕵️ Footnote</button>
+          </div>
+
+          <div id="ai-research-result" class="ai-res-box" style="min-height:380px;">Hasil penelitian mendalam dari masing-masing pekerja AI akan tampil di sini secara terstruktur lengkap dengan sanad multijalur dan catatan kaki ilmiah.</div>
+
+          <div style="margin-top:14px; display:flex; gap:8px; flex-wrap:wrap;">
+            <button class="aksi utama" id="btn-simpan-suite" onclick="simpanHasilSuiteKeDB()" style="flex:1; padding:10px;" disabled>
+              💾 Simpan Hasil ke Database (Draft Riset)
             </button>
-            <button class="aksi" onclick="copyHasil()">Salin Teks</button>
+            <button class="aksi" onclick="copyHasilSuite()">Salin Laporan</button>
           </div>
-          <div id="ai-save-msg" style="font-size:12.5px; color:var(--ok); margin-top:6px;"></div>
+          <div id="ai-suite-msg" style="font-size:12.5px; color:var(--ok); margin-top:6px;"></div>
         </div>
       </div>
     </div>
@@ -644,58 +780,143 @@ function hentikanBatch(){
 }
 
 /* ========================================================
-   LOGIKA AI STUDIO (9ROUTER)
+   LOGIKA AI STUDIO: MULTI-AGENT RESEARCH SUITE (9ROUTER)
    ======================================================== */
+let aiModelsList = [];
+let aiWorkersConfig = {};
+let latestResearchResults = {};
+let currentResultTab = 'all';
+
 function muatAIStudio(){
-  if(aiModelsData) return;
-  fetch('/api/ai_models').then(r=>r.json()).then(d=>{
-    aiModelsData = d;
-    renderModelSelect(d);
-    ambilHadis(); // Muat hadis #1 otomatis
+  fetch('/api/ai_models').then(r=>r.json()).then(modelsData=>{
+    aiModelsList = modelsData;
+    document.getElementById('ai-status-badge').textContent = `9router: ${modelsData.total} Model Tersedia`;
+    document.getElementById('ai-status-badge').className = 'badge-free';
+
+    // Ambil konfigurasi worker
+    fetch('/api/workers_config').then(r=>r.json()).then(wData=>{
+      aiWorkersConfig = wData.workers || {};
+      renderWorkersCards(aiWorkersConfig, aiModelsList);
+      ambilHadis(); // Muat hadis #1 otomatis
+    });
   }).catch(e=>{
     document.getElementById('ai-status-badge').textContent = 'Koneksi gagal: '+e.message;
     document.getElementById('ai-status-badge').className = 'tag';
   });
 }
 
-function renderModelSelect(data){
-  const sel = document.getElementById('ai-model-select');
-  sel.innerHTML = '';
-  document.getElementById('ai-status-badge').textContent = `9router Terhubung: ${data.total} Model Tersedia`;
-  document.getElementById('ai-status-badge').className = 'badge-free';
+function renderWorkersCards(workers, modelsData){
+  const container = document.getElementById('workers-container');
+  container.innerHTML = '';
 
-  const defaultModel = data.default_model;
-  const groups = data.groups;
-
+  const groups = modelsData.groups || {};
   const provs = Object.keys(groups).sort((a,b)=>{
     if(a.toLowerCase()==='kira') return -1;
     if(b.toLowerCase()==='kira') return 1;
     return a.localeCompare(b);
   });
 
-  for(const prov of provs){
-    const optgroup = document.createElement('optgroup');
-    optgroup.label = `Provider: ${prov.toUpperCase()} (${groups[prov].length} model)`;
-    for(const m of groups[prov]){
-      const opt = document.createElement('option');
-      opt.value = m.id;
-      const isFree = m.id.toLowerCase().includes('free') || m.id.includes(':free') ? ' [GRATIS]' : '';
-      opt.textContent = `${m.id}${isFree}`;
-      if(m.id === defaultModel) opt.selected = true;
-      optgroup.appendChild(opt);
+  for(const [wid, w] of Object.entries(workers)){
+    const card = document.createElement('div');
+    card.className = 'worker-card';
+
+    // Generate options HTML
+    let optsHtml = '';
+    for(const prov of provs){
+      optsHtml += `<optgroup label="Provider: ${prov.toUpperCase()} (${groups[prov].length} model)">`;
+      for(const m of groups[prov]){
+        const isFree = m.id.toLowerCase().includes('free') || m.id.includes(':free') ? ' [GRATIS]' : '';
+        const sel = (m.id === w.model) ? 'selected' : '';
+        optsHtml += `<option value="${m.id}" ${sel}>${m.id}${isFree}</option>`;
+      }
+      optsHtml += '</optgroup>';
     }
-    sel.appendChild(optgroup);
+
+    card.innerHTML = `
+      <div>
+        <div class="worker-header">
+          <div class="worker-icon">${w.icon}</div>
+          <div style="flex:1;">
+            <div class="worker-title">${w.title}</div>
+            <div class="worker-artitle">${w.ar_title}</div>
+          </div>
+          <span id="status-worker-${wid}" class="worker-status">Siap</span>
+        </div>
+        <div class="worker-desc">${w.desc}</div>
+      </div>
+      <div class="worker-model-box">
+        <label style="font-size:11px; font-weight:700; color:var(--mute); text-transform:uppercase; margin-bottom:4px; display:block;">Model 9router Pilihan Bos:</label>
+        <div style="display:flex; gap:4px;">
+          <select id="select-worker-${wid}" class="worker-select" style="flex:1; font-size:12px; padding:6px 8px;">
+            ${optsHtml}
+          </select>
+          <button class="aksi" onclick="tesModelPekerja('${wid}')" title="Tes apakah model ini aktif di 9router">🔍 Tes</button>
+        </div>
+      </div>
+    `;
+    container.appendChild(card);
   }
 }
 
-function simpanDefaultModel(){
-  const model = document.getElementById('ai-model-select').value;
-  fetch('/api/ai_set_default', {
+function tesModelPekerja(wid){
+  const sel = document.getElementById(`select-worker-${wid}`);
+  const statusEl = document.getElementById(`status-worker-${wid}`);
+  if(!sel || !statusEl) return;
+  const model = sel.value;
+
+  statusEl.textContent = '⏳ Menguji...';
+  statusEl.className = 'worker-status';
+
+  fetch('/api/test_model', {
     method:'POST',
     headers:{'Content-Type':'application/json'},
     body:JSON.stringify({model})
   }).then(r=>r.json()).then(d=>{
-    alert('Model default 9router berhasil disimpan: ' + d.model);
+    if(d.ok){
+      statusEl.textContent = `✅ Aktif (${d.took}s)`;
+      statusEl.className = 'worker-status ok';
+    } else {
+      statusEl.textContent = `❌ Gagal (${d.took}s)`;
+      statusEl.className = 'worker-status err';
+      alert(`Model [${model}] gagal merespons: ${d.error}\n\nSilakan pilih model lain dari dropdown.`);
+    }
+  }).catch(e=>{
+    statusEl.textContent = '❌ Error';
+    statusEl.className = 'worker-status err';
+  });
+}
+
+function terapkanSatuModel(modelName){
+  document.querySelectorAll('.worker-select').forEach(sel=>{
+    sel.value = modelName;
+  });
+  alert(`Semua pekerja disetel ke model: [${modelName}]\nSilakan klik tombol "Simpan Penugasan Tim" untuk mematenkannya.`);
+}
+
+function terapkanModelPilihanKeSemua(){
+  const firstSel = document.querySelector('.worker-select');
+  if(!firstSel) return;
+  const chosen = firstSel.value;
+  terapkanSatuModel(chosen);
+}
+
+function simpanSemuaPekerja(){
+  const mapping = {};
+  document.querySelectorAll('.worker-select').forEach(sel=>{
+    const wid = sel.id.replace('select-worker-', '');
+    mapping[wid] = sel.value;
+  });
+
+  fetch('/api/workers_config', {
+    method:'POST',
+    headers:{'Content-Type':'application/json'},
+    body:JSON.stringify({workers: mapping})
+  }).then(r=>r.json()).then(d=>{
+    if(d.ok){
+      alert('✅ Penugasan model untuk seluruh karyawan AI berhasil disimpan!');
+    } else {
+      alert('Gagal menyimpan: ' + (d.error || 'Unknown error'));
+    }
   });
 }
 
@@ -704,78 +925,179 @@ function ambilHadis(){
   fetch(`/api/hadis_matan?id=${hid}`).then(r=>r.json()).then(d=>{
     if(d.ok){
       document.getElementById('ai-matan').value = d.matan_ar;
-      document.getElementById('ai-save-msg').textContent = '';
+      document.getElementById('ai-suite-msg').textContent = '';
     } else {
       alert('Hadis #' + hid + ' tidak ditemukan');
     }
   });
 }
 
-function jalankanAI(){
+function jalankanRisetTim(){
   const text = document.getElementById('ai-matan').value.trim();
-  if(!text){ alert('Teks matan Arab kosong!'); return; }
-  const model = document.getElementById('ai-model-select').value;
+  if(!text){ alert('Teks matan Arab hadis kosong!'); return; }
   const hid = document.getElementById('ai-hid').value;
 
-  const btn = document.getElementById('btn-proses-ai');
-  const resBox = document.getElementById('ai-result');
-  const latSpan = document.getElementById('ai-latency');
-  const saveBtn = document.getElementById('btn-simpan-db');
+  const activeWorkers = [];
+  ['mutarjim','mukharrij','musnid','rijal','syarih','auditor'].forEach(wid=>{
+    const chk = document.getElementById(`chk-${wid}`);
+    if(chk && chk.checked) activeWorkers.push(wid);
+  });
+
+  if(activeWorkers.length === 0){
+    alert('Pilih minimal satu divisi pekerja untuk meneliti!');
+    return;
+  }
+
+  const customModels = {};
+  activeWorkers.forEach(wid=>{
+    const sel = document.getElementById(`select-worker-${wid}`);
+    if(sel) customModels[wid] = sel.value;
+  });
+
+  const btn = document.getElementById('btn-proses-suite');
+  const resBox = document.getElementById('ai-research-result');
+  const latSpan = document.getElementById('research-latency');
+  const saveBtn = document.getElementById('btn-simpan-suite');
+  const pBadge = document.getElementById('research-progress-badge');
 
   btn.disabled = true;
-  btn.textContent = '⏳ Sedang memproses ke 9router (' + model + ')...';
-  resBox.textContent = 'Menghubungi 9router API... Mohon tunggu (±15-60 detik tergantung model).';
+  btn.textContent = '⏳ Tim Peneliti AI Sedang Bekerja...';
+  pBadge.textContent = 'Riset Berlangsung...';
+  pBadge.className = 'badge-active';
+  resBox.textContent = 'Mengirim data hadis ke Tim Peneliti AI (9router)...\nMohon tunggu beberapa saat karena proses meliputi transliterasi syar\'i, takhrij, silsilah sanad, rijal, syarah, dan audit footnote.';
   latSpan.textContent = '';
-  document.getElementById('ai-save-msg').textContent = '';
+  document.getElementById('ai-suite-msg').textContent = '';
 
-  fetch('/api/ai_generate', {
+  const t0 = Date.now();
+  fetch('/api/run_research', {
     method:'POST',
     headers:{'Content-Type':'application/json'},
-    body:JSON.stringify({hadis_id: hid, model: model, text: text})
+    body:JSON.stringify({
+      hadis_id: hid,
+      text: text,
+      workers: activeWorkers,
+      custom_models: customModels
+    })
   }).then(r=>r.json()).then(d=>{
     btn.disabled = false;
-    btn.textContent = "🚀 Proses Terjemah & Fawa'id dengan AI";
+    btn.textContent = '🚀 Jalankan Tim Peneliti AI';
+    const took = ((Date.now() - t0)/1000).toFixed(2);
+    latSpan.textContent = `Selesai dalam ${took}s`;
+
     if(d.ok){
-      resBox.textContent = d.result;
-      latSpan.textContent = `Selesai dalam ${d.took}s`;
+      latestResearchResults = d.results || {};
+      pBadge.textContent = 'Riset Selesai ✅';
+      pBadge.className = 'badge-free';
       saveBtn.disabled = false;
+      renderResultDisplay();
     } else {
-      resBox.textContent = 'Gagal memproses: ' + (d.error || 'Unknown error');
+      resBox.textContent = 'Gagal menjalankan riset: ' + (d.error || 'Unknown error');
+      pBadge.textContent = 'Gagal ❌';
+      pBadge.className = 'tag';
       saveBtn.disabled = true;
     }
   }).catch(err=>{
     btn.disabled = false;
-    btn.textContent = "🚀 Proses Terjemah & Fawa'id dengan AI";
+    btn.textContent = '🚀 Jalankan Tim Peneliti AI';
     resBox.textContent = 'Koneksi error: ' + err.message;
+    pBadge.textContent = 'Error Jaringan';
     saveBtn.disabled = true;
   });
 }
 
-function simpanKeDB(){
+function switchResultTab(tabName, btnEl){
+  currentResultTab = tabName;
+  document.querySelectorAll('.rtab').forEach(b=>b.classList.remove('on'));
+  if(btnEl) btnEl.classList.add('on');
+  renderResultDisplay();
+}
+
+function renderResultDisplay(){
+  const resBox = document.getElementById('ai-research-result');
+  const r = latestResearchResults;
+  if(!r || Object.keys(r).length === 0){
+    resBox.textContent = 'Belum ada hasil penelitian.';
+    return;
+  }
+
+  if(currentResultTab === 'all'){
+    let combined = '';
+    const titles = {
+      mutarjim: '🌐 1. TERJEMAHAN & TRANSLITERASI BAKU (AL-MUTARJIM)',
+      mukharrij: '📚 2. TAKHRIJ & KATALOG MUKHRIJ (AL-MUKHARRIJ)',
+      musnid: '🧬 3. SILSILAH SANAD MULTIJALUR & MADAR (AL-MUSNID)',
+      rijal: '⚖️ 4. VALIDASI RIJAL & JARH WA TA\'DIL (AL-MU\'ADDIL)',
+      syarih: '📖 5. SYARAH & FAWA\'ID ILMIAH (ASY-SYARIH)',
+      auditor: '🕵️ 6. HASIL AUDIT & CATATAN KAKI ILMIAH (AL-MUHAQQIQ)'
+    };
+    for(const [wid, data] of Object.entries(r)){
+      combined += `=======================================================
+`;
+      combined += `${titles[wid] || wid.toUpperCase()} [Model: ${data.model} · ${data.took}s]
+`;
+      combined += `=======================================================
+
+`;
+      if(data.ok){
+        combined += data.output + '
+
+
+';
+      } else {
+        combined += `[GAGAL]: ${data.error}
+
+
+`;
+      }
+    }
+    resBox.textContent = combined.trim();
+  } else {
+    const data = r[currentResultTab];
+    if(data){
+      if(data.ok){
+        resBox.textContent = `[Model: ${data.model} · ${data.took}s]
+
+` + data.output;
+      } else {
+        resBox.textContent = `[GAGAL]: ${data.error}`;
+      }
+    } else {
+      resBox.textContent = `Divisi [${currentResultTab}] tidak diikutsertakan dalam riset ini.`;
+    }
+  }
+}
+
+function simpanHasilSuiteKeDB(){
   const hid = document.getElementById('ai-hid').value;
-  const text = document.getElementById('ai-result').textContent;
-  const model = document.getElementById('ai-model-select').value;
-  if(!text || text.startsWith('Hasil terjemahan')){ return; }
+  const text = document.getElementById('ai-research-result').textContent;
+  if(!text || text.startsWith('Belum ada hasil')){ return; }
 
   fetch('/api/ai_save', {
     method:'POST',
     headers:{'Content-Type':'application/json'},
-    body:JSON.stringify({hadis_id: hid, text: text, model: model})
+    body:JSON.stringify({
+      hadis_id: hid,
+      text: text,
+      model: 'Multi-Agent Research Suite'
+    })
   }).then(r=>r.json()).then(d=>{
     if(d.ok){
-      document.getElementById('ai-save-msg').textContent = '✅ Berhasil disimpan ke tabel "faidah" (status: draft)!';
-      document.getElementById('btn-simpan-db').disabled = true;
+      document.getElementById('ai-suite-msg').textContent = `✅ Berhasil disimpan sebagai draft penelitian untuk Hadis #${hid}!`;
+      setTimeout(()=>{ document.getElementById('ai-suite-msg').textContent = ''; }, 6000);
     } else {
-      alert('Gagal menyimpan ke database');
+      alert('Gagal menyimpan ke database.');
     }
   });
 }
 
-function copyHasil(){
-  const text = document.getElementById('ai-result').textContent;
+function copyHasilSuite(){
+  const text = document.getElementById('ai-research-result').textContent;
+  if(!text) return;
   navigator.clipboard.writeText(text).then(()=>{
-    alert('Teks berhasil disalin ke clipboard!');
+    alert('Laporan penelitian berhasil disalin ke clipboard!');
   });
+}
+);
 }
 </script></body></html>'''
 
@@ -810,6 +1132,11 @@ class Handler(BaseHTTPRequestHandler):
         # Endpoint Live Batch Status
         if u.path == '/api/batch/status':
             self._json(get_batch_status_data())
+            return
+
+        # Endpoint Workers Config
+        if u.path == '/api/workers_config':
+            self._json({'ok': True, 'workers': get_workers_config()})
             return
 
         # Endpoint AI Models
@@ -962,6 +1289,46 @@ class Handler(BaseHTTPRequestHandler):
                 self._json({'ok': True, 'message': 'Worker tidak sedang berjalan.'})
             con.close()
             return
+
+        if u.path == '/api/workers_config':
+            workers_map = body.get('workers', {})
+            saved = save_workers_config(workers_map)
+            self._json({'ok': True, 'workers': saved}); con.close(); return
+
+        if u.path == '/api/test_model':
+            model = body.get('model', '').strip()
+            if not model:
+                self._json({'ok': False, 'error': 'Model kosong'}, 400); con.close(); return
+            res = test_single_model(model)
+            self._json(res); con.close(); return
+
+        if u.path == '/api/run_research':
+            hid = body.get('hadis_id')
+            text = (body.get('text') or '').strip()
+            active_workers = body.get('workers', [])
+            custom_models = body.get('custom_models', {})
+            if not text:
+                self._json({'ok': False, 'error': 'Teks matan hadis kosong'}, 400); con.close(); return
+            
+            # Ambil meta jika ada
+            hadis_meta = None
+            if hid:
+                row = con.execute("SELECT id, matan_ar, terjemah, raw_json FROM hadis WHERE id=?", (int(hid),)).fetchone()
+                if row:
+                    rj = json.loads(row[3]) if row[3] else {}
+                    sources = rj.get('sources') or []
+                    hadis_meta = {
+                        'id': row[0],
+                        'kitab': sources[0] if sources else 'Kutubut Tis‘ah',
+                        'rawi': rj.get('rawi_akhir') or 'Sahabat Nabi',
+                        'sanad_raw': rj.get('sanad_raw') or ''
+                    }
+
+            try:
+                res = run_research_pipeline(text, hadis_meta=hadis_meta, active_workers=active_workers, custom_models=custom_models)
+                self._json({'ok': True, 'results': res}); con.close(); return
+            except Exception as e:
+                self._json({'ok': False, 'error': str(e)}, 500); con.close(); return
 
         if u.path == '/api/ai_generate':
             hid = body.get('hadis_id')
