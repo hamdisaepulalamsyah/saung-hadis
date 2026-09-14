@@ -55,7 +55,7 @@
   
   <link rel="icon" type="image/png" href="icon_512.png">
   <link rel="shortcut icon" href="icon_512.png">
-  <link rel="stylesheet" href="index.css?v=80">
+  <link rel="stylesheet" href="index.css?v=81">
   
   <!-- PWA & Apple Web App support -->
   <link rel="manifest" href="manifest.json">
@@ -976,6 +976,14 @@
           </select>
         </div>
         <div class="config-box">
+          <label>Target Kriteria Pemrosesan</label>
+          <select id="admin-ai-target-mode" class="admin-select">
+            <option value="strict" selected>🌟 Upgrade Fawa'id Generik (15.630 Hadis) [Strict Mode]</option>
+            <option value="empty">⚠️ Hanya Hadis Kosong / Cacat Terjemahan</option>
+            <option value="all">🔄 Seluruh Hadis (Mulai #1 s/d Akhir)</option>
+          </select>
+        </div>
+        <div class="config-box">
           <label>Jumlah Worker Paralel (Concurrency)</label>
           <select id="admin-ai-concurrency-select" class="admin-select">
             <option value="2">2 Worker (Ringan)</option>
@@ -1049,7 +1057,7 @@
   </div>
 </footer>
 
-<script src="app.js?v=80" defer></script>
+<script src="app.js?v=81" defer></script>
 
 <!-- Mobile Bottom Navigation (Streamlined 5 Core Tabs) -->
 <nav class="mobile-bottom-nav">
@@ -1166,7 +1174,7 @@
 <!-- Force reload if SW version mismatch -->
 <script>
 (function() {
-  var EXPECTED_SW = "saung-hadis-cache-v78";
+  var EXPECTED_SW = "saung-hadis-cache-v81";
   var saved = localStorage.getItem("sw_version");
   if (saved && saved !== EXPECTED_SW) {
     localStorage.setItem("sw_version", EXPECTED_SW);
