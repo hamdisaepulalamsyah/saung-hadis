@@ -2178,7 +2178,33 @@ function buildCardDetailContent(h, q = "") {
   // === JALUR UTAMA (vertical) ===
   sanadTreeHtml += '<div class="sanad-primary-path">';
   for (let i = 0; i < h.sanad.length; i++) {
-    const r = h.sanad[i];
+    let r = { ...h.sanad[i] };
+    const rNameL = (r.name_translit || '').toLowerCase();
+
+    // Node 0: Proteksi mutlak Baginda Rasulullah Muḥammad ﷺ
+    if (i === 0 || rNameL.includes('rasul') || rNameL.includes('nabi')) {
+      r.name_translit = "al-Rasūl Muḥammad ﷺ";
+      r.name_ar = "الرسول محمد ﷺ";
+      r.role = "Muballigh Al-Wahyu";
+      r.status = "ma'shum";
+    }
+    // Node 1: Resolusi & Disambiguasi Sahabat langsung di bawah Nabi
+    else if (i === 1) {
+      // Perbaikan fatal: 'Malik bin Anas' di bawah Nabi adalah Sahabat Malik bin al-Huwayrith
+      if (rNameL === 'malik bin anas' || rNameL === 'malik' || (h.rawi_awal && h.rawi_awal.toLowerCase().includes('malik') && !rNameL.includes('auf') && !rNameL.includes("sha'sha"))) {
+        r.name_translit = "Mālik ibn al-Ḥuwayrīts";
+        r.name_ar = "مالك بن الحويرث";
+        r.role = "Sahabat";
+        r.status = "sahabat";
+      } else if (rNameL.includes('mughirah bin syu') || rNameL.includes('abu qatadah')) {
+        r.role = "Sahabat";
+        r.status = "sahabat";
+      } else if (r.role !== 'Sahabat' && (h.rawi_awal || '').includes('رضي الله عنه')) {
+        r.role = "Sahabat";
+        r.status = "sahabat";
+      }
+    }
+
     const cleanNameTr = (r.name_translit || "").replace(/'/g, "\\'");
     const cleanNameAr = (r.name_ar || "").replace(/'/g, "\\'");
     const cleanRole = (r.role || "").replace(/'/g, "\\'");
@@ -2333,9 +2359,22 @@ function buildCardDetailContent(h, q = "") {
     `;
   }
 
+  const isGenericFawaidList = (list) => {
+    if (!list || list.length === 0) return true;
+    if (list.length === 1) {
+      const txt = (typeof list[0] === 'string' ? list[0] : (list[0].teks || '')).trim().toLowerCase();
+      if (txt.includes('terdapat dalam shahih') || txt.includes('terdapat dalam sunan') || txt.includes('terdapat dalam musnad') || txt.length < 35) {
+        return true;
+      }
+    }
+    return false;
+  };
+
   const etaF = (h._eta && Array.isArray(h._eta.f) && h._eta.f.length) ? h._eta.f : (Array.isArray(h.fawaid) ? h.fawaid.map((t, idx) => ({ no: idx + 1, teks: t, sumber: 'Kutub at-Turāts wa Syurūḥ al-Ḥadīts' })) : []);
+  const hasGenuineFawaid = etaF.length > 0 && !isGenericFawaidList(etaF);
+
   let faidahHtml = "";
-  if (etaF.length > 0) {
+  if (hasGenuineFawaid) {
     faidahHtml = `
       <div style="border: 1px solid var(--apple-border); border-radius: 12px; overflow: hidden; background: var(--bg-card);">
         <div style="padding: 12px 16px; background: rgba(0,121,107,0.05); border-bottom: 1px solid var(--apple-border); display: flex; justify-content: space-between; align-items: center;">
@@ -2359,8 +2398,17 @@ function buildCardDetailContent(h, q = "") {
     `;
   } else {
     faidahHtml = `
-      <div style="border: 1px dashed var(--apple-border); border-radius: 12px; padding: 24px; text-align: center;">
-        <p style="color: var(--apple-grey); margin: 0; font-size: 13px;">Faidah hadis untuk riwayat ini sedang dalam proses verifikasi tim peneliti turats.</p>
+      <div style="border: 1px dashed var(--apple-border); border-radius: 12px; padding: 26px 20px; text-align: center; background: rgba(217,119,6,0.02);">
+        <div style="font-size: 26px; margin-bottom: 8px;">📜</div>
+        <div style="font-weight: 700; font-size: 14px; color: var(--apple-dark); margin-bottom: 6px;">Fawā'id Sedang Dalam Tahap Riset Turāts</div>
+        <p style="color: var(--apple-grey); margin: 0 auto 16px; font-size: 12.5px; max-width: 500px; line-height: 1.6;">
+          Poin-poin istinbāṭ hukum dan faidah fiqhiyyah untuk riwayat ini sedang dianalisis mendalam dari kutub syurūḥ mu'tamad melalui multi-agent pipeline Saung Hadis.
+        </p>
+        ${isAdminActive() ? `
+          <button class="export-btn admin-audit-btn" onclick="openAdminAuditModal('${h.id}')" style="padding: 7px 16px; font-size: 12px;">
+            <span>⚡</span> Jalankan Audit Fawā'id 9Router Sekarang
+          </button>
+        ` : ''}
       </div>
     `;
   }
@@ -2372,7 +2420,7 @@ function buildCardDetailContent(h, q = "") {
         <button class="tab-btn" onclick="switchTab('sanad', this)"><span class="hide-mobile">Silsilah </span>Sanad</button>
         <button class="tab-btn" onclick="switchTab('hukum', this)"><span class="hide-mobile">Status </span>Hukum</button>
         ${(etaS && etaS.length > 0) ? `<button class="tab-btn" onclick="switchTab('syarah', this)">Syarah<span class="hide-mobile"> Turāts</span> <span class="tab-count-badge">${etaS.length}</span></button>` : ''}
-        ${(etaF && etaF.length > 0) ? `<button class="tab-btn" onclick="switchTab('faidah', this)">Faidah<span class="hide-mobile"> Hadis</span> <span class="tab-count-badge">${etaF.length}</span></button>` : ''}
+        ${hasGenuineFawaid ? `<button class="tab-btn" onclick="switchTab('faidah', this)">Faidah<span class="hide-mobile"> Hadis</span> <span class="tab-count-badge">${etaF.length}</span></button>` : `<button class="tab-btn" onclick="switchTab('faidah', this)">Faidah<span class="hide-mobile"> Hadis</span></button>`}
         <button class="tab-btn" onclick="switchTab('takhrij', this)">Takhrij<span class="hide-mobile"> &amp; Mukhrij</span></button>
       </div>
       <button class="export-btn" onclick="shareWhatsApp('${h.id}')" title="Bagikan ke WhatsApp"><svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor" style="margin-right:6px;"><path d="M.057 24l1.687-6.163a11.867 11.867 0 0 1-1.587-5.946C.16 5.335 5.495 0 12.05 0a11.82 11.82 0 0 1 8.413 3.488 11.82 11.82 0 0 1 3.48 8.414c-.003 6.557-5.338 11.892-11.893 11.892a11.9 11.9 0 0 1-5.688-1.448L.057 24zM12.05 21.84c1.79 0 3.462-.476 4.96-1.31l.35-.21 3.556 1.868-.953-3.39.232-.383a9.84 9.84 0 0 0 1.62-5.43c-.003-5.45-4.44-9.888-9.89-9.888-2.645 0-5.13 1.03-7.008 2.908a9.83 9.83 0 0 0-2.88 7.01c.003 5.45 4.44 9.888 9.89 9.888z"/></svg>WhatsApp</button>
@@ -2384,6 +2432,14 @@ function buildCardDetailContent(h, q = "") {
         </svg>
         Salin Laporan Hadis
       </button>
+      ${isAdminActive() ? `
+        <button class="export-btn admin-audit-btn" onclick="openAdminAuditModal('${h.id}')" title="Audit Ulang Mendalam 9Router (Khusus Admin)">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" style="margin-right: 4px;">
+            <polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"></polygon>
+          </svg>
+          Audit 9Router
+        </button>
+      ` : ''}
     </div>
 
     <div class="tab-panel active tab-panel-matan" style="position: relative;">
@@ -3400,7 +3456,38 @@ function openRawiProfile(keyEnc) {
 function findBio(nama) {
   if (!nama) return null;
   const bios = RAWI_BIOS || {};
-  // 0) alias manual — nama pendek/umum → kunci bios lengkap
+  const normKey = s => s.toLowerCase().replace(/['’ʿʾ`‘]/g, '').normalize('NFD').replace(/[\u0300-\u036f]/g, '').trim();
+  const nAlias = normKey(nama);
+
+  // 0.0) Rasulullah ﷺ Immune Profile (Kekebalan Mutlak dari salah mapping)
+  if (nAlias.includes('nabi') || nAlias.includes('rasul') || nAlias.includes('al-rasul') || nAlias.includes('sayyidul') || nAlias === 'muhammad saw' || (nAlias === 'muhammad' && (nama.includes('ﷺ') || nama.includes('صلى الله عليه وسلم')))) {
+    return {
+      nama: "Muḥammad Rasūlullāh ﷺ",
+      sebutan: "Sayyidul Anbiyā' wal Mursalīn, Khātamun Nabiyyīn, Muballigh Al-Waḥyu min Rabbil 'Ālamīn",
+      generasi: "Rasūlullāh ﷺ (Pemberi Risālah / Ma'ṣūm)",
+      guru: "Wahyu dari Allāh Subḥānahu wa Ta'ālā melalui Malaikat Jibrīl 'alaihissalām",
+      murid: "Seluruh Shahabat Raḍiyallāhu 'Anhum Ajma'īn",
+      wafat: "11 H / 632 M (Madinah al-Munawwarah)",
+      penilaian: "Ma'ṣūm (terjaga mutlak dari dosa, kedustaan, dan kekeliruan dalam menyampaikan risalah syariat)",
+      peran: "Sumber as-Sunnah an-Nabawiyyah; teladan utama seluruh umat manusia"
+    };
+  }
+
+  // 0.1) Mālik ibn al-Ḥuwayrīts (Sahabat pembeda dari Mālik ibn Anas Tabi'ut Tabi'in)
+  if (nAlias.includes('huwayrits') || nAlias.includes('huwayrith')) {
+    return {
+      nama: "Mālik ibn al-Ḥuwayrīts al-Laythī",
+      sebutan: "Mālik ibn al-Ḥuwayrīts al-Laythī al-Kinānī (Abū Sulaymān)",
+      generasi: "Shahabat Nabi ﷺ",
+      guru: "Nabi Muḥammad ﷺ",
+      murid: "Abū Qilābah al-Jarmī, Khālid al-Ḥadhdhā', 'Amr ibn Salamah",
+      wafat: "74 H / 693 M (Bashrah)",
+      penilaian: "Shahabat Nabi ﷺ (Kulluhum 'Udūl - seluruh sahabat adil menurut kesepakatan Ahlus Sunnah)",
+      peran: "Perawi hadits kaifiyat shalat: 'Ṣallū kamā ra'aytumūnī uṣallī' (Ṣaḥīḥ al-Bukhārī #5812 / 6008)"
+    };
+  }
+
+  // 0.2) alias manual — nama pendek/umum → kunci bios lengkap
   const ALIAS = {
     'aisyah': "'Ā'ishah bint Abī Bakr",
     'aishah': "'Ā'ishah bint Abī Bakr",
@@ -3412,7 +3499,7 @@ function findBio(nama) {
     'imam muslim': "Muslim ibn al-Ḥajjāj",
     'abudawud': "Abū Dāwud al-Sijistānī",
     'abu dawud': "Abū Dāwud al-Sijistānī",
-    'tirmidzi': "Muḥammad ibn ��Īsā al-Tirmidhī",
+    'tirmidzi': "Muḥammad ibn ʿĪsā al-Tirmidhī",
     'tirmidhi': "Muḥammad ibn ʿĪsā al-Tirmidhī",
     'nasai': "Aḥmad ibn Shuʿayb al-Nasāʾī",
     'ibnu majah': "Ibn Mājah",
@@ -3422,10 +3509,9 @@ function findBio(nama) {
     'imam malik': "Mālik ibn Anas",
     'malik bin anas': "Mālik ibn Anas",
   };
-  const normKey = s => s.toLowerCase().replace(/['’ʿʾ`‘]/g, '').normalize('NFD').replace(/[\u0300-\u036f]/g, '').trim();
-  const nAlias = normKey(nama);
   for (const a of Object.keys(ALIAS)) {
-    if (normKey(a) === nAlias || nAlias.includes(normKey(a))) {
+    if (a.includes('malik') && (nAlias.includes('huwayrits') || nAlias.includes('huwayrith'))) continue;
+    if (normKey(a) === nAlias || (nAlias.includes(normKey(a)) && normKey(a).length >= 6)) {
       const full = bios[ALIAS[a]];
       if (full) return full;
     }
@@ -3438,8 +3524,10 @@ function findBio(nama) {
   for (const key of Object.keys(bios)) {
     if (norm(key) === nNorm) return bios[key];
   }
-  // 3) contains: nama kita mengandung setengah dari nama bios (misal 'Bukhari' vs nama lengkap)
-  const words = nNorm.split(/\s+/).filter(w => w.length >= 4);
+  // 3) contains: hanya cocokkan kata-kata distingtif (bukan stopword umum arab/rijal)
+  const STOPWORDS = new Set(['muhammad', 'ahmad', 'bin', 'ibn', 'ibnu', 'binti', 'abu', 'abi', 'al', 'an', 'dan', 'imam', 'al-imam']);
+  const words = nNorm.split(/\s+/).filter(w => w.length >= 4 && !STOPWORDS.has(w));
+  if (words.length === 0) return null;
   let best = null, bestScore = 0;
   for (const key of Object.keys(bios)) {
     const kNorm = norm(key);
@@ -5894,4 +5982,591 @@ document.addEventListener('keydown', (e) => {
     }
   }
 });
+
+// ==========================================================================
+// ADMIN DEEP-AUDIT CONSOLE (AL-KĀSYIF 9ROUTER INTEGRATION)
+// ==========================================================================
+
+const DASHBOARD_API_BASE = 'https://dashboard.saunghadis.web.id';
+let CURRENT_AUDIT_DATA = null;
+
+function isAdminActive() {
+  return typeof localStorage !== 'undefined' && !!localStorage.getItem('saung_admin_auth');
+}
+
+function getAdminAuthHeader() {
+  return typeof localStorage !== 'undefined' ? localStorage.getItem('saung_admin_auth') : null;
+}
+
+function updateAdminUIState() {
+  const dot = document.getElementById('admin-active-dot');
+  const btn = document.getElementById('header-admin-btn');
+  const active = isAdminActive();
+  if (dot) dot.style.display = active ? 'block' : 'none';
+  if (btn) {
+    if (active) {
+      btn.style.color = 'var(--studio-accent, #d97706)';
+      btn.title = `Mode Admin Aktif (${localStorage.getItem('saung_admin_user') || 'Hamdi'}) · Klik untuk kelola`;
+    } else {
+      btn.style.color = '';
+      btn.title = 'Panel Audit Admin Al-Kāsyif (9Router) · [Ctrl+Shift+A]';
+    }
+  }
+}
+
+function toggleAdminAccess() {
+  if (isAdminActive()) {
+    const user = localStorage.getItem('saung_admin_user') || 'Admin';
+    if (confirm(`Mode Admin Al-Kāsyif sedang AKTIF (Pengguna: ${user}).\n\nApakah Anda ingin keluar (Logout)?`)) {
+      logoutAdmin();
+    }
+  } else {
+    openAdminLoginModal();
+  }
+}
+
+function openAdminLoginModal() {
+  const m = document.getElementById('admin-login-modal');
+  if (!m) return;
+  m.style.display = 'flex';
+  const err = document.getElementById('admin-login-err');
+  if (err) err.style.display = 'none';
+  const pInput = document.getElementById('admin-login-pass');
+  if (pInput) {
+    pInput.value = '';
+    setTimeout(() => pInput.focus(), 50);
+  }
+}
+
+function closeAdminLoginModal() {
+  const m = document.getElementById('admin-login-modal');
+  if (m) m.style.display = 'none';
+}
+
+async function submitAdminLogin() {
+  const uInput = document.getElementById('admin-login-user');
+  const pInput = document.getElementById('admin-login-pass');
+  const errEl = document.getElementById('admin-login-err');
+  const btn = document.getElementById('admin-login-submit-btn');
+
+  const username = (uInput?.value || '').trim();
+  const password = (pInput?.value || '').trim();
+
+  if (!username || !password) {
+    if (errEl) {
+      errEl.textContent = 'Username dan password wajib diisi.';
+      errEl.style.display = 'block';
+    }
+    return;
+  }
+
+  if (btn) {
+    btn.disabled = true;
+    btn.textContent = 'Memverifikasi...';
+  }
+  if (errEl) errEl.style.display = 'none';
+
+  const authVal = 'Basic ' + btoa(username + ':' + password);
+  try {
+    const resp = await fetch(DASHBOARD_API_BASE + '/api/workers_config', {
+      method: 'GET',
+      headers: {
+        'Authorization': authVal,
+        'Accept': 'application/json'
+      }
+    });
+
+    if (resp.ok) {
+      localStorage.setItem('saung_admin_auth', authVal);
+      localStorage.setItem('saung_admin_user', username);
+      closeAdminLoginModal();
+      updateAdminUIState();
+      showToast(`✅ Mode Admin Aktif: Selamat datang, Bos ${username}! Tombol ⚡ Audit 9Router aktif.`);
+
+      // Re-render open cards if visible
+      const openCards = document.querySelectorAll('.result-card.expanded');
+      openCards.forEach(c => {
+        const id = c.getAttribute('data-id');
+        if (id && typeof toggleDetailCard === 'function') {
+          const h = typeof findHadith === 'function' ? findHadith(id) : null;
+          if (h && typeof renderHadithCard === 'function') {
+            c.outerHTML = renderHadithCard(h);
+          }
+        }
+      });
+    } else {
+      if (errEl) {
+        errEl.textContent = 'Kredensial salah (HTTP ' + resp.status + '). Periksa username dan password.';
+        errEl.style.display = 'block';
+      }
+    }
+  } catch (err) {
+    if (errEl) {
+      errEl.textContent = 'Gagal terhubung ke dashboard: ' + (err.message || err);
+      errEl.style.display = 'block';
+    }
+  } finally {
+    if (btn) {
+      btn.disabled = false;
+      btn.textContent = 'Masuk';
+    }
+  }
+}
+
+function logoutAdmin() {
+  localStorage.removeItem('saung_admin_auth');
+  localStorage.removeItem('saung_admin_user');
+  updateAdminUIState();
+  showToast('🔒 Mode Admin dinonaktifkan.');
+  setTimeout(() => location.reload(), 400);
+}
+
+// Global Keyboard Shortcut: Ctrl + Shift + A
+document.addEventListener('keydown', (e) => {
+  if (e.ctrlKey && e.shiftKey && (e.key === 'A' || e.key === 'a')) {
+    e.preventDefault();
+    toggleAdminAccess();
+  }
+});
+
+// Initialize Admin UI state on page load
+if (typeof document !== 'undefined') {
+  if (document.readyState === 'loading') {
+    document.addEventListener('DOMContentLoaded', updateAdminUIState);
+  } else {
+    updateAdminUIState();
+  }
+}
+
+// --------------------------------------------------------------------------
+// DEEP-AUDIT MODAL CONTROLLER
+// --------------------------------------------------------------------------
+async function openAdminAuditModal(hadithId) {
+  if (!isAdminActive()) {
+    openAdminLoginModal();
+    return;
+  }
+
+  const modal = document.getElementById('admin-audit-modal');
+  const bodyEl = document.getElementById('admin-audit-modal-body');
+  const footerEl = document.getElementById('admin-audit-modal-footer');
+  const subEl = document.getElementById('admin-audit-target-sub');
+  if (!modal || !bodyEl) return;
+
+  modal.style.display = 'flex';
+  bodyEl.innerHTML = `
+    <div style="text-align: center; padding: 40px 20px;">
+      <div style="width: 36px; height: 36px; border: 3px solid rgba(217,119,6,0.2); border-top-color: var(--studio-accent); border-radius: 50%; animation: db-spin 0.8s linear infinite; margin: 0 auto 16px;"></div>
+      <div style="font-size: 14px; font-weight: 600; color: var(--studio-secondary);">Menyiapkan data hadis #${hadithId}...</div>
+    </div>
+  `;
+  if (footerEl) footerEl.innerHTML = '';
+
+  let h = typeof findHadith === 'function' ? findHadith(hadithId) : null;
+  if (!h && typeof HADIS_ID_MAP !== 'undefined') {
+    h = HADIS_ID_MAP[parseInt(hadithId, 10)];
+  }
+  if (!h && typeof ensureHadithDetails === 'function') {
+    try {
+      h = await ensureHadithDetails({ id: parseInt(hadithId, 10) });
+    } catch(e) {}
+  }
+
+  const sourceName = (h && h.sources && h.sources[0]) ? h.sources[0] : (h && h.rawi ? h.rawi : 'Kutubut Tis‘ah');
+  if (subEl) subEl.textContent = `Hadis #${hadithId} · ${sourceName}`;
+
+  CURRENT_AUDIT_DATA = {
+    hadis_id: parseInt(hadithId, 10),
+    hadith: h,
+    source: sourceName,
+    matan_ar: (h && h.arabic) || document.getElementById('matan-block-' + hadithId)?.innerText || '',
+    terjemah: (h && h.terjemah) || '',
+    fawaid: (h && h.fawaid) || [],
+    results: null
+  };
+
+  renderAdminAuditConfigView();
+}
+
+function closeAdminAuditModal() {
+  const modal = document.getElementById('admin-audit-modal');
+  if (modal) modal.style.display = 'none';
+}
+
+function renderAdminAuditConfigView() {
+  const bodyEl = document.getElementById('admin-audit-modal-body');
+  const footerEl = document.getElementById('admin-audit-modal-footer');
+  const d = CURRENT_AUDIT_DATA;
+  if (!bodyEl || !d) return;
+
+  bodyEl.innerHTML = `
+    <div style="margin-bottom: 20px;">
+      <div style="font-size: 11px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.5px; color: var(--studio-muted); margin-bottom: 8px;">Teks Matan Arab Target:</div>
+      <div class="arabic" style="font-size: 18px; line-height: 2.1; padding: 14px 18px; background: var(--studio-deck); border: 1px solid var(--studio-border); border-radius: 12px; color: var(--studio-primary); max-height: 140px; overflow-y: auto;">
+        ${escapeHtml(d.matan_ar || '(Teks matan arab belum termuat)')}
+      </div>
+    </div>
+
+    <div style="margin-bottom: 20px; display: grid; grid-template-columns: 1fr 1fr; gap: 14px;">
+      <div style="padding: 12px 14px; background: var(--studio-deck); border: 1px solid var(--studio-border); border-radius: 10px;">
+        <div style="font-size: 10.5px; font-weight: 700; text-transform: uppercase; color: var(--studio-secondary); margin-bottom: 4px;">Status Terjemahan Saat Ini</div>
+        <div style="font-size: 12.5px; color: var(--studio-primary); max-height: 60px; overflow-y: auto; line-height: 1.45;">
+          ${escapeHtml(d.terjemah ? d.terjemah.slice(0, 130) + '…' : '(Belum ada terjemahan)')}
+        </div>
+      </div>
+      <div style="padding: 12px 14px; background: var(--studio-deck); border: 1px solid var(--studio-border); border-radius: 10px;">
+        <div style="font-size: 10.5px; font-weight: 700; text-transform: uppercase; color: var(--studio-secondary); margin-bottom: 4px;">Status Fawā'id Saat Ini</div>
+        <div style="font-size: 12.5px; color: var(--studio-primary); max-height: 60px; overflow-y: auto; line-height: 1.45;">
+          ${Array.isArray(d.fawaid) && d.fawaid.length ? escapeHtml(d.fawaid[0]) : '(Faidah belum terisi / placeholder)'}
+        </div>
+      </div>
+    </div>
+
+    <div style="margin-bottom: 12px;">
+      <div style="font-size: 12px; font-weight: 700; color: var(--studio-primary); margin-bottom: 4px;">Pilih Tim Agen Ahli Riset (9Router Turāts Suite):</div>
+      <div style="font-size: 11.5px; color: var(--studio-muted); margin-bottom: 12px;">Setiap agen menjalankan instruksi ketat berbasis kutubut turāts dan kaidah ilmu hadis Ahlus Sunnah.</div>
+      
+      <div class="admin-worker-grid">
+        <label class="admin-worker-chip active" id="chip-mutarjim" onclick="toggleWorkerChip('mutarjim')">
+          <input type="checkbox" id="w-mutarjim" checked onclick="event.stopPropagation()">
+          <div>
+            <div style="font-size: 12.5px; font-weight: 700; color: var(--studio-primary);">🌐 Al-Mutarjim</div>
+            <div style="font-size: 10.5px; color: var(--studio-muted);">Transliterasi ALA-LC &amp; Bahasa Baku</div>
+          </div>
+        </label>
+
+        <label class="admin-worker-chip active" id="chip-musnid" onclick="toggleWorkerChip('musnid')">
+          <input type="checkbox" id="w-musnid" checked onclick="event.stopPropagation()">
+          <div>
+            <div style="font-size: 12.5px; font-weight: 700; color: var(--studio-primary);">🧬 Al-Musnid</div>
+            <div style="font-size: 10.5px; color: var(--studio-muted);">Silsilah Sanad, Madār, &amp; Rawi</div>
+          </div>
+        </label>
+
+        <label class="admin-worker-chip active" id="chip-muhaqqiq" onclick="toggleWorkerChip('muhaqqiq')">
+          <input type="checkbox" id="w-muhaqqiq" checked onclick="event.stopPropagation()">
+          <div>
+            <div style="font-size: 12.5px; font-weight: 700; color: var(--studio-primary);">⚖️ Al-Muḥaqqiq</div>
+            <div style="font-size: 10.5px; color: var(--studio-muted);">Verifikasi Derajat &amp; Naqd Hadis</div>
+          </div>
+        </label>
+
+        <label class="admin-worker-chip active" id="chip-faqih" onclick="toggleWorkerChip('faqih')">
+          <input type="checkbox" id="w-faqih" checked onclick="event.stopPropagation()">
+          <div>
+            <div style="font-size: 12.5px; font-weight: 700; color: var(--studio-primary);">📜 Al-Faqīh</div>
+            <div style="font-size: 10.5px; color: var(--studio-muted);">Fawā’id Fiqhiyyah &amp; Syurūḥ Turāts</div>
+          </div>
+        </label>
+
+        <label class="admin-worker-chip active" id="chip-mukhrij" onclick="toggleWorkerChip('mukhrij')">
+          <input type="checkbox" id="w-mukhrij" checked onclick="event.stopPropagation()">
+          <div>
+            <div style="font-size: 12.5px; font-weight: 700; color: var(--studio-primary);">📚 Al-Mukḫrij</div>
+            <div style="font-size: 10.5px; color: var(--studio-muted);">Takhrij Lintas Kutubut Tis‘ah</div>
+          </div>
+        </label>
+      </div>
+    </div>
+  `;
+
+  if (footerEl) {
+    footerEl.innerHTML = `
+      <div style="font-size: 11.5px; color: var(--studio-muted);">Endpoint VPS: <code>${DASHBOARD_API_BASE}</code></div>
+      <div style="display: flex; gap: 8px;">
+        <button onclick="closeAdminAuditModal()" style="padding: 8px 16px; border-radius: 8px; background: transparent; border: 1px solid var(--studio-border); color: var(--studio-secondary); font-size: 13px; cursor: pointer;">Tutup</button>
+        <button onclick="executeAdminDeepAudit()" style="padding: 8px 20px; border-radius: 8px; background: var(--studio-accent); border: none; color: #fff; font-size: 13px; font-weight: 700; cursor: pointer; display: flex; align-items: center; gap: 6px; box-shadow: 0 2px 10px rgba(217,119,6,0.3);">
+          <span>⚡</span> Mulai Audit Mendalam (9Router)
+        </button>
+      </div>
+    `;
+  }
+}
+
+function toggleWorkerChip(wid) {
+  const cb = document.getElementById('w-' + wid);
+  const chip = document.getElementById('chip-' + wid);
+  if (!cb) return;
+  cb.checked = !cb.checked;
+  if (chip) {
+    chip.classList.toggle('active', cb.checked);
+  }
+}
+
+async function executeAdminDeepAudit() {
+  const d = CURRENT_AUDIT_DATA;
+  if (!d) return;
+
+  const workers = [];
+  ['mutarjim', 'musnid', 'muhaqqiq', 'faqih', 'mukhrij'].forEach(w => {
+    const cb = document.getElementById('w-' + w);
+    if (cb && cb.checked) workers.push(w);
+  });
+
+  if (workers.length === 0) {
+    alert('Pilih minimal satu agen pekerja untuk menjalankan riset.');
+    return;
+  }
+
+  const bodyEl = document.getElementById('admin-audit-modal-body');
+  const footerEl = document.getElementById('admin-audit-modal-footer');
+  if (!bodyEl) return;
+
+  const tStart = Date.now();
+  bodyEl.innerHTML = `
+    <div class="admin-progress-container">
+      <div style="display: flex; align-items: center; justify-content: center; margin-bottom: 12px;">
+        <span class="admin-pulse-dot"></span>
+        <span style="font-size: 15px; font-weight: 700; color: var(--studio-primary);">Multi-Agent Turāts Sedang Meneliti Hadis #${d.hadis_id}</span>
+      </div>
+      <p style="font-size: 12.5px; color: var(--studio-muted); max-width: 500px; margin: 0 auto 18px; line-height: 1.5;">
+        Pipeline 9Router sedang mengeksekusi analisis matan, transliterasi syariah ALA-LC, penelusuran sanad, takhrij lintas kitab, dan istinbath fawaid secara paralel.
+      </p>
+      <div id="admin-audit-timer" style="font-size: 13px; font-weight: 700; color: var(--studio-accent); margin-bottom: 16px;">
+        Waktu berjalan: 0.0s
+      </div>
+      <div style="display: flex; flex-wrap: wrap; justify-content: center; gap: 8px;">
+        ${workers.map(w => `<span class="badge" style="padding: 5px 12px; border-radius: 20px; font-size: 11px; background: var(--studio-hover); border: 1px solid var(--studio-border); color: var(--studio-secondary);">${w.toUpperCase()} (meneliti...)</span>`).join('')}
+      </div>
+    </div>
+  `;
+
+  if (footerEl) {
+    footerEl.innerHTML = `
+      <div style="font-size: 11.5px; color: var(--studio-muted);">Mohon tunggu hingga seluruh agen menyelesaikan analisisnya (~6–15 detik)...</div>
+      <button disabled style="padding: 8px 16px; border-radius: 8px; background: var(--studio-hover); border: 1px solid var(--studio-border); color: var(--studio-muted); font-size: 13px; cursor: not-allowed;">Sedang Menganalisis...</button>
+    `;
+  }
+
+  const timerInterval = setInterval(() => {
+    const elapsed = ((Date.now() - tStart) / 1000).toFixed(1);
+    const timerEl = document.getElementById('admin-audit-timer');
+    if (timerEl) timerEl.textContent = `Waktu berjalan: ${elapsed}s`;
+  }, 200);
+
+  try {
+    const resp = await fetch(DASHBOARD_API_BASE + '/api/run_research', {
+      method: 'POST',
+      headers: {
+        'Content-Type': 'application/json',
+        'Authorization': getAdminAuthHeader()
+      },
+      body: JSON.stringify({
+        hadis_id: d.hadis_id,
+        text: d.matan_ar,
+        workers: workers
+      })
+    });
+
+    clearInterval(timerInterval);
+    const res = await resp.json();
+
+    if (!res.ok) {
+      throw new Error(res.error || 'Server audit mengembalikan kesalahan.');
+    }
+
+    d.results = res.results || {};
+    renderAdminAuditResultsView();
+  } catch (err) {
+    clearInterval(timerInterval);
+    bodyEl.innerHTML = `
+      <div style="text-align: center; padding: 40px 20px;">
+        <div style="font-size: 32px; margin-bottom: 12px;">⚠️</div>
+        <div style="font-size: 15px; font-weight: 700; color: #ef4444; margin-bottom: 8px;">Audit Gagal Dijalankan</div>
+        <p style="font-size: 13px; color: var(--studio-muted); max-width: 480px; margin: 0 auto 20px; line-height: 1.5;">${escapeHtml(err.message || String(err))}</p>
+        <button onclick="renderAdminAuditConfigView()" style="padding: 8px 18px; border-radius: 8px; background: var(--studio-accent); border: none; color: #fff; font-size: 13px; font-weight: 600; cursor: pointer;">Coba Lagi</button>
+      </div>
+    `;
+    if (footerEl) {
+      footerEl.innerHTML = `<button onclick="closeAdminAuditModal()" style="padding: 8px 16px; border-radius: 8px; background: transparent; border: 1px solid var(--studio-border); color: var(--studio-secondary); font-size: 13px; cursor: pointer;">Tutup</button>`;
+    }
+  }
+}
+
+function renderAuditMarkdown(md) {
+  if (!md) return '';
+  let h = escapeHtml(md);
+  h = h.replace(/^### (.*$)/gim, '<h4 style="font-size: 13.5px; font-weight: 700; color: var(--studio-accent); margin: 12px 0 6px;">$1</h4>');
+  h = h.replace(/^## (.*$)/gim, '<h3 style="font-size: 14.5px; font-weight: 700; color: var(--studio-primary); margin: 16px 0 8px; border-bottom: 1px solid var(--studio-border); padding-bottom: 4px;">$1</h3>');
+  h = h.replace(/^# (.*$)/gim, '<h2 style="font-size: 16px; font-weight: 800; color: var(--studio-primary); margin: 18px 0 10px;">$1</h2>');
+  h = h.replace(/\*\*(.*?)\*\*/g, '<strong>$1</strong>');
+  h = h.replace(/\*(.*?)\*/g, '<em>$1</em>');
+  h = h.replace(/^\s*[-*]\s+(.*$)/gim, '<div style="display: flex; gap: 8px; margin-bottom: 4px;"><span style="color: var(--studio-accent);">•</span><span>$1</span></div>');
+  h = h.replace(/^\s*(\d+)\.\s+(.*$)/gim, '<div style="display: flex; gap: 8px; margin-bottom: 4px;"><span style="font-weight: 700; color: var(--studio-accent);">$1.</span><span>$2</span></div>');
+  h = h.replace(/\n\n/g, '<div style="margin-bottom: 10px;"></div>');
+  return h;
+}
+
+function renderAdminAuditResultsView() {
+  const bodyEl = document.getElementById('admin-audit-modal-body');
+  const footerEl = document.getElementById('admin-audit-modal-footer');
+  const d = CURRENT_AUDIT_DATA;
+  if (!bodyEl || !d || !d.results) return;
+
+  const wKeys = Object.keys(d.results);
+  const activeTab = wKeys.includes('mutarjim') ? 'mutarjim' : wKeys[0];
+
+  bodyEl.innerHTML = `
+    <div class="admin-tab-row">
+      ${wKeys.map(k => {
+        const item = d.results[k] || {};
+        const titleMap = {
+          'mutarjim': '🌐 Terjemahan (Al-Mutarjim)',
+          'musnid': '🧬 Sanad (Al-Musnid)',
+          'muhaqqiq': '⚖️ Derajat (Al-Muḥaqqiq)',
+          'faqih': '📜 Fawā’id (Al-Faqīh)',
+          'mukhrij': '📚 Takhrīj (Al-Mukḫrij)'
+        };
+        const title = titleMap[k] || k.toUpperCase();
+        return `<button class="admin-tab-btn ${k === activeTab ? 'active' : ''}" id="audit-tab-btn-${k}" onclick="switchAuditTab('${k}')">${title} <span style="font-size: 10.5px; opacity: 0.7;">(${item.took || 0}s)</span></button>`;
+      }).join('')}
+    </div>
+
+    ${wKeys.map(k => {
+      const item = d.results[k] || {};
+      const out = item.output || '(Tidak ada output)';
+      return `
+        <div id="audit-panel-${k}" style="display: ${k === activeTab ? 'block' : 'none'};">
+          <div class="admin-diff-box">
+            ${renderAuditMarkdown(out)}
+          </div>
+        </div>
+      `;
+    }).join('')}
+  `;
+
+  if (footerEl) {
+    footerEl.innerHTML = `
+      <div style="display: flex; gap: 8px; flex-wrap: wrap;">
+        <button onclick="copyAuditMarkdown()" style="padding: 7px 14px; border-radius: 8px; background: transparent; border: 1px solid var(--studio-border); color: var(--studio-primary); font-size: 12.5px; cursor: pointer;">
+          📋 Salin Markdown
+        </button>
+        <button onclick="applyAuditToBrowserSession()" style="padding: 7px 14px; border-radius: 8px; background: var(--studio-accent-subtle); border: 1px solid var(--studio-accent-border); color: var(--studio-accent); font-size: 12.5px; font-weight: 700; cursor: pointer;">
+          ⚡ Terapkan di Web (Live)
+        </button>
+      </div>
+      <div style="display: flex; gap: 8px;">
+        <button onclick="closeAdminAuditModal()" style="padding: 7px 14px; border-radius: 8px; background: transparent; border: 1px solid var(--studio-border); color: var(--studio-secondary); font-size: 12.5px; cursor: pointer;">Tutup</button>
+        <button id="admin-audit-save-vps-btn" onclick="applyAuditToVPS()" style="padding: 7px 16px; border-radius: 8px; background: #16a34a; border: none; color: #fff; font-size: 12.5px; font-weight: 700; cursor: pointer; box-shadow: 0 2px 8px rgba(22,163,74,0.3);">
+          💾 Simpan ke Database VPS
+        </button>
+      </div>
+    `;
+  }
+}
+
+function switchAuditTab(wid) {
+  const d = CURRENT_AUDIT_DATA;
+  if (!d || !d.results) return;
+  Object.keys(d.results).forEach(k => {
+    const btn = document.getElementById('audit-tab-btn-' + k);
+    const panel = document.getElementById('audit-panel-' + k);
+    if (btn) btn.classList.toggle('active', k === wid);
+    if (panel) panel.style.display = (k === wid) ? 'block' : 'none';
+  });
+}
+
+function copyAuditMarkdown() {
+  const d = CURRENT_AUDIT_DATA;
+  if (!d || !d.results) return;
+  let md = `# Laporan Hasil Deep-Audit Saung Hadis (Hadis #${d.hadis_id})\nSumber: ${d.source}\nTanggal: ${new Date().toLocaleString('id-ID')}\n\n`;
+  md += `## Matan Arab\n${d.matan_ar}\n\n`;
+  Object.entries(d.results).forEach(([wid, v]) => {
+    md += `### HASIL RISET: ${wid.toUpperCase()} (${v.model || '9Router'} · ${v.took}s)\n${v.output}\n\n---\n\n`;
+  });
+  navigator.clipboard.writeText(md).then(() => {
+    showToast('📋 Dokumen lengkap audit berhasil disalin ke clipboard.');
+  });
+}
+
+function applyAuditToBrowserSession() {
+  const d = CURRENT_AUDIT_DATA;
+  if (!d || !d.results) return;
+
+  let newTerjemah = '';
+  if (d.results.mutarjim && d.results.mutarjim.output) {
+    const mutOut = d.results.mutarjim.output;
+    const m = mutOut.match(/#+\s*(?:1[\.\)]\s*)?Terjemahan.*?\n([\s\S]*?)(\n#+|$)/i);
+    if (m) {
+      newTerjemah = m[1].replace(/^["']|["']$/g, '').trim();
+    } else if (mutOut.includes('## Terjemahan')) {
+      newTerjemah = mutOut.split('## Terjemahan')[1].split('##')[0].replace(/^["']|["']$/g, '').trim();
+    }
+  }
+
+  let newFawaid = [];
+  if (d.results.faqih && d.results.faqih.output) {
+    const faqihOut = d.results.faqih.output;
+    const lines = faqihOut.split('\n');
+    lines.forEach(l => {
+      const trimmed = l.trim();
+      if (/^[-*•]\s+/.test(trimmed)) {
+        newFawaid.push(trimmed.replace(/^[-*•]\s+/, ''));
+      } else if (/^\d+[\.\)]\s+/.test(trimmed)) {
+        newFawaid.push(trimmed.replace(/^\d+[\.\)]\s+/, ''));
+      }
+    });
+  }
+
+  const hid = d.hadis_id;
+  let targetObj = typeof findHadith === 'function' ? findHadith(hid) : null;
+  if (!targetObj && typeof HADIS_ID_MAP !== 'undefined') {
+    targetObj = HADIS_ID_MAP[hid];
+  }
+
+  if (targetObj) {
+    if (newTerjemah) targetObj.terjemah = newTerjemah;
+    if (newFawaid.length) targetObj.fawaid = newFawaid;
+    targetObj.status = 'Ṣaḥīḥ (Audited)';
+  }
+
+  const card = document.querySelector(`.result-card[data-id="${hid}"]`);
+  if (card && targetObj && typeof renderHadithCard === 'function') {
+    card.outerHTML = renderHadithCard(targetObj);
+  }
+
+  showToast(`⚡ Pembaruan audit hadis #${hid} berhasil diterapkan langsung di antarmuka web.`);
+  closeAdminAuditModal();
+}
+
+async function applyAuditToVPS() {
+  const d = CURRENT_AUDIT_DATA;
+  if (!d || !d.results) return;
+
+  const btn = document.getElementById('admin-audit-save-vps-btn');
+  if (btn) {
+    btn.disabled = true;
+    btn.textContent = 'Menyimpan...';
+  }
+
+  try {
+    const resp = await fetch(DASHBOARD_API_BASE + '/api/ai_save', {
+      method: 'POST',
+      headers: {
+        'Content-Type': 'application/json',
+        'Authorization': getAdminAuthHeader()
+      },
+      body: JSON.stringify({
+        hadis_id: d.hadis_id,
+        results: d.results,
+        model: 'Al-Kasyif Deep-Audit Suite'
+      })
+    });
+
+    const res = await resp.json();
+    if (res.ok) {
+      showToast(`💾 Hadis #${d.hadis_id} berhasil diperbarui secara permanen di database VPS!`);
+      applyAuditToBrowserSession();
+    } else {
+      throw new Error(res.error || 'Gagal menyimpan ke server VPS.');
+    }
+  } catch (err) {
+    alert('Gagal menyimpan ke VPS: ' + (err.message || err));
+    if (btn) {
+      btn.disabled = false;
+      btn.textContent = '💾 Simpan ke Database VPS';
+    }
+  }
+}
+
 

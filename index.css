@@ -3461,3 +3461,172 @@ body.light-theme .kb-key-close,
 .bab-hadith-chip:hover strong {
   color: #fff;
 }
+
+/* ==========================================================================
+   ADMIN DEEP-AUDIT CONSOLE (AL-KĀSYIF 9ROUTER MULTI-AGENT)
+   ========================================================================== */
+.admin-audit-btn {
+  background: linear-gradient(135deg, rgba(217, 119, 6, 0.12), rgba(184, 134, 11, 0.22)) !important;
+  border: 1px solid rgba(217, 119, 6, 0.4) !important;
+  color: #d97706 !important;
+  font-weight: 700 !important;
+  display: inline-flex !important;
+  align-items: center !important;
+  gap: 6px !important;
+  transition: all 0.2s cubic-bezier(0.16, 1, 0.3, 1) !important;
+}
+.admin-audit-btn:hover {
+  background: var(--studio-accent) !important;
+  border-color: var(--studio-accent) !important;
+  color: #fff !important;
+  transform: translateY(-1px);
+  box-shadow: 0 4px 14px rgba(217, 119, 6, 0.35) !important;
+}
+.admin-modal-overlay {
+  position: fixed;
+  inset: 0;
+  background: rgba(0, 0, 0, 0.72);
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
+  z-index: 10001;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 16px;
+  animation: adminFadeIn 0.2s ease-out;
+}
+@keyframes adminFadeIn {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+.admin-modal-card {
+  background: var(--studio-surface);
+  border: 1px solid var(--studio-border);
+  border-radius: 18px;
+  width: 100%;
+  max-width: 860px;
+  max-height: 90vh;
+  display: flex;
+  flex-direction: column;
+  box-shadow: 0 24px 60px rgba(0, 0, 0, 0.6);
+  overflow: hidden;
+  animation: adminScaleIn 0.24s cubic-bezier(0.16, 1, 0.3, 1);
+}
+@keyframes adminScaleIn {
+  from { transform: scale(0.96) translateY(12px); opacity: 0; }
+  to { transform: scale(1) translateY(0); opacity: 1; }
+}
+.admin-modal-header {
+  padding: 18px 24px;
+  border-bottom: 1px solid var(--studio-border);
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  background: var(--studio-bg);
+}
+.admin-modal-body {
+  padding: 24px;
+  overflow-y: auto;
+  flex: 1;
+}
+.admin-modal-footer {
+  padding: 16px 24px;
+  border-top: 1px solid var(--studio-border);
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  background: var(--studio-bg);
+  gap: 12px;
+  flex-wrap: wrap;
+}
+.admin-worker-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(240px, 1fr));
+  gap: 10px;
+  margin-bottom: 20px;
+}
+.admin-worker-chip {
+  padding: 10px 14px;
+  border-radius: 10px;
+  background: var(--studio-deck);
+  border: 1px solid var(--studio-border);
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  cursor: pointer;
+  user-select: none;
+  transition: all 0.16s ease;
+}
+.admin-worker-chip:hover {
+  border-color: var(--studio-accent-border);
+  background: var(--studio-hover);
+}
+.admin-worker-chip.active {
+  border-color: var(--studio-accent);
+  background: var(--studio-accent-subtle);
+}
+.admin-worker-chip input[type="checkbox"] {
+  accent-color: var(--studio-accent);
+  width: 16px;
+  height: 16px;
+  cursor: pointer;
+}
+.admin-tab-row {
+  display: flex;
+  gap: 6px;
+  border-bottom: 1px solid var(--studio-border);
+  padding-bottom: 8px;
+  margin-bottom: 16px;
+  overflow-x: auto;
+}
+.admin-tab-btn {
+  padding: 6px 14px;
+  border-radius: 8px;
+  background: transparent;
+  border: 1px solid transparent;
+  color: var(--studio-secondary);
+  font-size: 13px;
+  font-weight: 600;
+  cursor: pointer;
+  white-space: nowrap;
+  transition: all 0.15s ease;
+}
+.admin-tab-btn:hover {
+  color: var(--studio-primary);
+  background: var(--studio-hover);
+}
+.admin-tab-btn.active {
+  color: var(--studio-accent);
+  background: var(--studio-accent-subtle);
+  border-color: var(--studio-accent-border);
+}
+.admin-diff-box {
+  background: var(--studio-deck);
+  border: 1px solid var(--studio-border);
+  border-radius: 12px;
+  padding: 16px;
+  margin-bottom: 14px;
+  font-size: 13px;
+  line-height: 1.65;
+}
+.admin-progress-container {
+  padding: 20px;
+  background: var(--studio-deck);
+  border: 1px solid var(--studio-border);
+  border-radius: 14px;
+  text-align: center;
+  margin-bottom: 20px;
+}
+.admin-pulse-dot {
+  display: inline-block;
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  background: var(--studio-accent);
+  animation: adminPulse 1.4s infinite ease-in-out;
+  margin-right: 8px;
+}
+@keyframes adminPulse {
+  0%, 100% { transform: scale(0.8); opacity: 0.5; }
+  50% { transform: scale(1.3); opacity: 1; box-shadow: 0 0 12px var(--studio-accent); }
+}

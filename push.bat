@@ -4,11 +4,11 @@ echo   MENGUNGGAH PEMBARUAN SAUNG HADIS KE GITHUB (ONLINE)
 echo ======================================================
 echo.
 echo Menambahkan file kode dan aset baru...
-git add index.html index.css app.js sw.js manifest.json hadith_library_bg.webp icon_512.png .gitignore .vercelignore
+git add index.html index.css app.js sw.js rawi_bios.js manifest.json hadith_library_bg.webp icon_512.png .gitignore .vercelignore admin/server.py
 
 echo.
 echo Membuat commit perubahan...
-git commit -m "Redesign: High-Precision Studio Dark UI, Command Deck, Symmetrical Kutubut Tis'ah, Abwab Chapter Tree, and SW v70"
+git commit -m "feat(audit): Al-Kasyif 9Router Deep-Audit Console, fix Nabi/Malik rawi mapping, graceful fawaid, and v77"
 
 echo.
 echo Mengirim ke GitHub (branch: main)...
