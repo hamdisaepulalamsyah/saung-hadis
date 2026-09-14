@@ -157,15 +157,20 @@ def auto_heal_workers_config(cfg, active_ids, free_ids):
     for rm in cfg.get("recommended_free_models", []):
         if rm.get("id"):
             allowed_ids.add(rm["id"])
-    allowed_ids.add("oc/mimo-v2.5-free")
-    allowed_ids.add("SaungHadis-Turbo")
-    allowed_ids.add("SaungHadis-Mutarjim")
-    allowed_ids.add("SaungHadis-Mukharrij")
-    allowed_ids.add("SaungHadis-Musnid")
+    allowed_ids.add("XKiro/qwen/qwen3.8-max:free")
+    allowed_ids.add("XKiro/qwen/qwen3.5-flash:free")
+    allowed_ids.add("XKiro/qwen/qwen3-coder-plus:free")
+    allowed_ids.add("XKiro/minimax/minimax-m3:free")
+    allowed_ids.add("Cavoti/deepseek-v4-flash-0731")
+    allowed_ids.add("Cavoti/qwen3.8-flash")
+    allowed_ids.add("Cavoti/hy3")
+    allowed_ids.add("Cavoti/glm-5.3-flash")
+    allowed_ids.add("Kira/kira-3.5-pro")
+    allowed_ids.add("Kira/qwen3.8-flash-free")
 
-    best_fallback = "SaungHadis-Turbo"
+    best_fallback = "XKiro/qwen/qwen3.8-max:free"
     if best_fallback not in allowed_ids:
-        best_fallback = "Vyce/deepseek-v4-flash"
+        best_fallback = "XKiro/qwen/qwen3.5-flash:free"
         
     healed = {}
     changed = False
@@ -206,7 +211,8 @@ def get_live_models_summary(cfg, force_refresh=False):
         "active_ids": active_ids,
         "free_ids": free_ids,
         "groups": groups,
-        "default_model": cfg.get("default_model", "Th/mimo-v2.5:free"),
+        "default_model": cfg.get("default_model", "XKiro/qwen/qwen3.8-max:free"),
+        "recommended_free_models": cfg.get("recommended_free_models", []),
         "healed": healed,
         "last_sync": time.strftime("%Y-%m-%d %H:%M:%S")
     }
@@ -246,10 +252,10 @@ def call_ai(cfg, model, messages, max_tokens=3000):
     """Mengirim prompt ke 9router API menggunakan streaming SSE anti-hang dan live dynamic failover."""
     url = f"{cfg['endpoint'].rstrip('/')}/chat/completions"
     
-    preferred = model or cfg.get('default_model', 'SaungHadis-Turbo')
+    preferred = model or cfg.get('default_model', 'XKiro/qwen/qwen3.8-max:free')
     models_to_try = [preferred]
-    # Siapkan fallback cadangan jika preferred gagal (Tanpa Kira & Tanpa Gemini)
-    for fb in ['SaungHadis-Turbo', 'Vyce/deepseek-v4-flash', 'oc/mimo-v2.5-free']:
+    # Siapkan fallback cadangan jika preferred gagal
+    for fb in ['XKiro/qwen/qwen3.8-max:free', 'XKiro/qwen/qwen3.5-flash:free', 'Cavoti/deepseek-v4-flash-0731', 'Kira/qwen3.8-flash-free', 'Kira/mimo-v2.5-free']:
         if fb not in models_to_try:
             models_to_try.append(fb)
 

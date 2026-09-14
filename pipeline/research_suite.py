@@ -24,7 +24,7 @@ WORKER_DEFINITIONS = {
         "ar_title": "المترجم",
         "icon": "🌐",
         "desc": "Menerjemahkan matan hadis dengan transliterasi baku syariat, nama sahabat berdiakritik, mufrodat kunci, dan konversi takaran klasik (shā‘, mudd, dirham, dīnār).",
-        "default_model": "oc/mimo-v2.5-free"
+        "default_model": "XKiro/qwen/qwen3.8-max:free"
     },
     "mukharrij": {
         "id": "mukharrij",
@@ -32,7 +32,7 @@ WORKER_DEFINITIONS = {
         "ar_title": "المخرِّج",
         "icon": "📚",
         "desc": "Menghimpun seluruh mukhrij (Bukhari, Muslim, Abu Dawud, dll.), mendeteksi jalur mutāba‘āt (penguat sejajar) dan syawāhid (makna serupa dari sahabat lain).",
-        "default_model": "Vyce/deepseek-v4-flash"
+        "default_model": "XKiro/qwen/qwen3.7-max:free"
     },
     "musnid": {
         "id": "musnid",
@@ -40,7 +40,7 @@ WORKER_DEFINITIONS = {
         "ar_title": "المسْنِد",
         "icon": "🧬",
         "desc": "Menemukan simpul titik temu perawi poros (Madār al-Ḥadīts) dan memetakan struktur graf percabangan transmisi multijalur.",
-        "default_model": "SaungHadis-Musnid"
+        "default_model": "XKiro/qwen/qwen3-coder-plus:free"
     },
     "rijal": {
         "id": "rijal",
@@ -48,7 +48,7 @@ WORKER_DEFINITIONS = {
         "ar_title": "المعدِّل والجارح",
         "icon": "⚖️",
         "desc": "Memeriksa ketersambungan transmisi (ittishāl vs inqithā‘), membandingkan tahun wafat guru-murid, dan menarik kutipan penilaian ulama jarh wa ta'dil.",
-        "default_model": "Vyce/claude-sonnet-4-6"
+        "default_model": "XKiro/qwen/qwen3.8-max:free"
     },
     "syarih": {
         "id": "syarih",
@@ -56,7 +56,7 @@ WORKER_DEFINITIONS = {
         "ar_title": "الشارح",
         "icon": "📖",
         "desc": "Mengekstrak Asbābul Wurūd, Fawa'id Fiqhiyyah (istimbath hukum), Fawa'id Tarbawiyyah/Akhlaqiyyah, dan Gharībul Hadīts bersumber dari kitab syarah induk.",
-        "default_model": "oc/mimo-v2.5-free"
+        "default_model": "XKiro/minimax/minimax-m3:free"
     },
     "auditor": {
         "id": "auditor",
@@ -64,7 +64,7 @@ WORKER_DEFINITIONS = {
         "ar_title": "المحقِّق",
         "icon": "🕵️",
         "desc": "Menguji silang nomor hadis, nama kitab, keabsahan referensi, dan menyusun catatan kaki (footnote) akademik asli berstandar thurath.",
-        "default_model": "Vyce/deepseek-v4-flash"
+        "default_model": "Kira/kira-3.5-pro"
     }
 }
 
