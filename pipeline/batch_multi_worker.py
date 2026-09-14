@@ -122,9 +122,16 @@ def save_research_result(hid, results_payload, model_name="Multi-Agent Research 
         elif mutarjim_out:
             clean_terjemah = mutarjim_out.strip()
 
+    if clean_terjemah:
+        clean_terjemah = re.sub(r'(?m)^Saya\s+[^\n]*\n*', '', clean_terjemah).strip()
+        clean_terjemah = re.sub(r'(?m)^Berikut\s+[^\n]*\n*', '', clean_terjemah).strip()
+
     clean_fawaid = syarih_out.strip() if syarih_out else ""
     if not clean_fawaid and "## Fawā'id" in save_text:
         clean_fawaid = save_text.split("## Fawā'id", 1)[1].split("##")[0].strip()
+    if clean_fawaid:
+        clean_fawaid = re.sub(r'(?m)^Saya\s+[^\n]*\n*', '', clean_fawaid).strip()
+        clean_fawaid = re.sub(r'(?m)^Berikut\s+[^\n]*\n*', '', clean_fawaid).strip()
 
     with DB_LOCK:
         con = get_db()

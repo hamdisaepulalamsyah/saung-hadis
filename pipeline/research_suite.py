@@ -300,8 +300,12 @@ def normalize_honorifics_and_translit(text):
     
     # Bersihkan pembukaan obrolan AI jika ada
     res = re.sub(r'^(?:Berikut\s+[^\n]*:\s*\n*|Tentu[^\n]*:\s*\n*|Baik[^\n]*:\s*\n*)', '', res, flags=re.IGNORECASE).strip()
-    for marker in ["## Terjemahan", "## Katalog Mukhrij", "## Titik Temu Sanad", "## Verifikasi Kredibilitas", "## Asbāb al-Wurūd", "## Status Derajat Akhir"]:
-        if marker in res and not res.startswith("## "):
+    res = re.sub(r'(?m)^Saya\s+(?:telah\s+|akan\s+)?(?:melakukan|memeriksa|mengaudit|menyajikan)[^\n]*\n*', '', res, flags=re.IGNORECASE)
+    res = re.sub(r'(?m)^Berikut\s+(?:adalah\s+)?(?:hasilnya|analisisnya|laporannya)[^\n]*\n*', '', res, flags=re.IGNORECASE)
+    res = re.sub(r'\n{3,}', '\n\n', res).strip()
+
+    for marker in ["## Terjemahan", "## Katalog Mukhrij", "## Titik Temu Sanad", "## Verifikasi Kredibilitas", "## Asbāb al-Wurūd", "## Status Derajat Akhir", "# Audit Final", "## Audit Final"]:
+        if marker in res and not res.startswith("#"):
             res = marker + res.split(marker, 1)[1]
             break
 
@@ -524,7 +528,7 @@ def run_worker_auditor(arabic_text, gathered_reports, model=None):
 
     prompt_system = f"""Kamu adalah Chief Auditor & Muhaqqiq Senior Saung Hadis.
 Tugasmu: Mengaudit silang seluruh laporan pekerja tim riset, menetapkan derajat hukum akhir hadis, dan menyusun catatan kaki (footnotes) akademik resmi berstandar thurath.
-WAJIB JAWAB LANGSUNG DALAM BAHASA INDONESIA. Baris pertama WAJIB: ## Status Derajat Akhir.
+WAJIB JAWAB LANGSUNG DALAM BAHASA INDONESIA TANPA BASA-BASI. DILARANG KERAS menulis pengantar atau penutup seperti 'Saya melakukan audit...', 'Berikut hasilnya...', 'Berikut analisis...', dsb. Baris pertama WAJIB: ## Status Derajat Akhir.
 
 {SUNNI_ACADEMIC_RULES}
 
@@ -540,7 +544,7 @@ FORMAT OUTPUT:
     compiled_inputs = json.dumps(gathered_reports, ensure_ascii=False, indent=2)
     messages = [
         {"role": "system", "content": prompt_system},
-        {"role": "user", "content": f"Matan Hadis:\n{arabic_text}\n\nLaporan Pekerja:\n{compiled_inputs}\n\nLakukan audit final terverifikasi."}
+        {"role": "user", "content": f"Matan Hadis:\n{arabic_text}\n\nLaporan Pekerja:\n{compiled_inputs}\n\nBuat audit final terverifikasi dan catatan kaki ilmiah resmi."}
     ]
     res = call_ai(cfg, model, messages, max_tokens=1500)
     return normalize_honorifics_and_translit(res)
