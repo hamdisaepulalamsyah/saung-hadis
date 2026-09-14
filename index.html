@@ -55,7 +55,7 @@
   
   <link rel="icon" type="image/png" href="icon_512.png">
   <link rel="shortcut icon" href="icon_512.png">
-  <link rel="stylesheet" href="index.css?v=78">
+  <link rel="stylesheet" href="index.css?v=79">
   
   <!-- PWA & Apple Web App support -->
   <link rel="manifest" href="manifest.json">
@@ -157,6 +157,7 @@
       <a href="#" data-page="perawi" onclick="showPage('perawi'); return false;">Perawi</a>
       <a href="#" data-page="favorit" onclick="showPage('favorit'); return false;">Daftar Kajian</a>
       <a href="#" data-page="tentang" onclick="showPage('tentang'); return false;">Tentang</a>
+      <a href="#" class="admin-only-nav" data-page="admin-audit" onclick="showPage('admin-audit'); return false;" style="display: none; color: var(--studio-accent, #f59e0b); font-weight: 700; border-color: rgba(245,158,11,0.4);">⚡ Audit Global</a>
     </nav>
     <div class="header-actions">
       <button class="header-quick-search" onclick="showPage('cari'); const el = document.getElementById('q-search'); if(el) el.focus();" title="Buka Pencarian Hadis">
@@ -685,6 +686,337 @@
   </div>
 </div>
 
+<!-- ===== PAGE: ADMIN GLOBAL AUDIT & CONTROL CENTER ===== -->
+<div class="page" id="pg-admin-audit" style="display: none;">
+  <div class="admin-audit-wrap">
+    <!-- Header Command Banner -->
+    <div class="admin-audit-header">
+      <div class="admin-audit-header-content">
+        <div class="admin-audit-badge">
+          <span class="admin-pulse-dot" style="background: #10b981;"></span>
+          <span>MODE KHUSUS ADMIN · SAUNG HADIS</span>
+        </div>
+        <h1 class="admin-audit-title">⚡ Pusat Audit Web Global &amp; Kendali 9Router</h1>
+        <p class="admin-audit-subtitle">Pusat Kendali Integritas Ilmiah Hadis, Diagnostik Fungsionalitas Sistem Web, Audit Bebas Bug &amp; UI/UX, serta Manajemen Multi-Worker AI Otonom.</p>
+      </div>
+      <div class="admin-audit-header-actions">
+        <button class="admin-audit-action-btn" onclick="loadAdminAuditOverview(true)" title="Segarkan status data &amp; server">
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><polyline points="23 4 23 10 17 10"></polyline><polyline points="1 20 1 14 7 14"></polyline><path d="M3.51 9a9 9 0 0 1 14.85-3.36L23 10M1 14l4.64 4.36A9 9 0 0 0 20.49 15"></path></svg>
+          <span>Segarkan Data</span>
+        </button>
+        <button class="admin-audit-action-btn logout" onclick="logoutAdmin()" title="Keluar dari sesi admin">
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"></path><polyline points="16 17 21 12 16 7"></polyline><line x1="21" y1="12" x2="9" y2="12"></line></svg>
+          <span>Keluar</span>
+        </button>
+      </div>
+    </div>
+
+    <!-- 4-Pillar Main Navigation Switcher -->
+    <div class="admin-audit-tab-row">
+      <button class="admin-audit-tab-btn active" id="btn-tab-audit-db" onclick="switchAdminAuditMainTab('db')">
+        <span class="tab-icon">📊</span>
+        <span>Database &amp; Sanad Master</span>
+      </button>
+      <button class="admin-audit-tab-btn" id="btn-tab-audit-sys" onclick="switchAdminAuditMainTab('sys')">
+        <span class="tab-icon">🧪</span>
+        <span>Diagnostik Sistem Web</span>
+      </button>
+      <button class="admin-audit-tab-btn" id="btn-tab-audit-design" onclick="switchAdminAuditMainTab('design')">
+        <span class="tab-icon">🎨</span>
+        <span>Audit Desain &amp; Layout</span>
+      </button>
+      <button class="admin-audit-tab-btn" id="btn-tab-audit-ai" onclick="switchAdminAuditMainTab('ai')">
+        <span class="tab-icon">🤖</span>
+        <span>Kendali 9Router &amp; Etalase</span>
+      </button>
+    </div>
+
+    <!-- PANE 1: DATABASE & SANAD MASTER -->
+    <div class="admin-audit-pane active" id="pane-audit-db">
+      <!-- 4 Metric Cards -->
+      <div class="admin-audit-metrics-grid" id="audit-db-metrics">
+        <div class="admin-metric-card">
+          <div class="metric-label">Total Korpus Hadis</div>
+          <div class="metric-value" id="metric-total-hadis">--</div>
+          <div class="metric-sub" id="metric-sub-hadis">Kutubut Tis‘ah terintegrasi</div>
+        </div>
+        <div class="admin-metric-card green">
+          <div class="metric-label">Terverifikasi Sempurna</div>
+          <div class="metric-value green" id="metric-terverifikasi">--</div>
+          <div class="metric-sub" id="metric-pct-terverifikasi">--% dari database master</div>
+        </div>
+        <div class="admin-metric-card gold">
+          <div class="metric-label">Fawa'id Otentik Turats</div>
+          <div class="metric-value gold" id="metric-turats-fawaid">--</div>
+          <div class="metric-sub" id="metric-generic-fawaid">-- template perlu pengayaan</div>
+        </div>
+        <div class="admin-metric-card blue">
+          <div class="metric-label">Rantai Sanad &amp; Rawi</div>
+          <div class="metric-value blue" id="metric-sanad-rawi">--</div>
+          <div class="metric-sub" id="metric-broken-sanad">0 sanad putus (100% utuh)</div>
+        </div>
+      </div>
+
+      <!-- Health Progress Bar -->
+      <div class="admin-audit-progress-card">
+        <div class="progress-info-row">
+          <span class="progress-title">Tingkat Kemurnian &amp; Kesiapan Database Master</span>
+          <span class="progress-pct" id="audit-db-progress-pct">0%</span>
+        </div>
+        <div class="admin-progress-bar-track">
+          <div class="admin-progress-bar-fill" id="audit-db-progress-fill" style="width: 0%;"></div>
+        </div>
+      </div>
+
+      <!-- Issues & Anomaly Cards -->
+      <div class="admin-audit-section-heading">
+        <span class="heading-badge">PEMINDAI ANOMALI OTOMATIS</span>
+        <h3>Hasil Pemindaian Anomali Database</h3>
+        <p>Pemeriksaan silang otomatis terhadap kalimat pembuka AI, fawa'id generik, integritas perawi, dan grading.</p>
+      </div>
+
+      <div class="admin-audit-issues-list" id="audit-db-issues-list">
+        <!-- Filled dynamically by JavaScript -->
+        <div class="admin-loading-box">
+          <div class="admin-spinner"></div>
+          <span>Memuat data anomali dari server VPS...</span>
+        </div>
+      </div>
+
+      <!-- Action Buttons -->
+      <div class="admin-audit-pane-footer">
+        <button class="admin-btn-secondary" onclick="executeAdminAuditScan()">
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><circle cx="11" cy="11" r="8"></circle><line x1="21" y1="21" x2="16.65" y2="16.65"></line></svg>
+          <span>Pindai Ulang Database</span>
+        </button>
+        <button class="admin-btn-primary gold" id="btn-repair-fillers" onclick="executeAdminAuditRepair('clean_ai_fillers')">
+          <span>⚡</span>
+          <span>Bersihkan Redaksi AI Otomatis</span>
+        </button>
+      </div>
+    </div>
+
+    <!-- PANE 2: DIAGNOSTIK SISTEM WEB -->
+    <div class="admin-audit-pane" id="pane-audit-sys" style="display: none;">
+      <div class="admin-pane-banner">
+        <div class="banner-icon">🧪</div>
+        <div class="banner-content">
+          <h4>Inspektur Sistem &amp; Fungsionalitas Browser</h4>
+          <p>Uji otomatis kesehatan komponen browser (Service Worker, IndexedDB, FTS Search Benchmark, SVG Sanad Canvas, Gading API, LocalStorage).</p>
+        </div>
+        <button class="admin-btn-primary" onclick="runSystemDiagnostics()">
+          <span>▶️</span>
+          <span>Jalankan Diagnostik Sistem</span>
+        </button>
+      </div>
+
+      <div class="admin-diag-grid" id="audit-sys-grid">
+        <!-- Filled dynamically by runSystemDiagnostics() -->
+        <div class="admin-diag-card idle">
+          <div class="diag-header">
+            <span class="diag-title">1. PWA Service Worker &amp; Offline Ready</span>
+            <span class="diag-badge gray">Belum Diuji</span>
+          </div>
+          <p class="diag-desc">Memeriksa status registrasi Service Worker, kesesuaian versi cache, dan kesiapan offline mode.</p>
+        </div>
+        <div class="admin-diag-card idle">
+          <div class="diag-header">
+            <span class="diag-title">2. IndexedDB &amp; Master Hadis Cache</span>
+            <span class="diag-badge gray">Belum Diuji</span>
+          </div>
+          <p class="diag-desc">Memeriksa ketersediaan penyimpanan database lokal browser dan mengukur kecepatan latensi pembacaan data.</p>
+        </div>
+        <div class="admin-diag-card idle">
+          <div class="diag-header">
+            <span class="diag-title">3. Indeks Pencarian FTS &amp; Benchmark</span>
+            <span class="diag-badge gray">Belum Diuji</span>
+          </div>
+          <p class="diag-desc">Menguji waktu respon mesin pencari hadis teks Arab dan Indonesia terhadap query nyata.</p>
+        </div>
+        <div class="admin-diag-card idle">
+          <div class="diag-header">
+            <span class="diag-title">4. Engine Visualisasi Pohon Sanad</span>
+            <span class="diag-badge gray">Belum Diuji</span>
+          </div>
+          <p class="diag-desc">Menguji renderer Canvas/SVG pohon silsilah sanad, event klik node perawi, dan gesture pan-zoom.</p>
+        </div>
+        <div class="admin-diag-card idle">
+          <div class="diag-header">
+            <span class="diag-title">5. Konektivitas API Cadangan (Gading Dev)</span>
+            <span class="diag-badge gray">Belum Diuji</span>
+          </div>
+          <p class="diag-desc">Menguji status koneksi HTTPS ke fallback API untuk browsing hadis per nomor kitab.</p>
+        </div>
+        <div class="admin-diag-card idle">
+          <div class="diag-header">
+            <span class="diag-title">6. Integritas Penyimpanan Lokal (State)</span>
+            <span class="diag-badge gray">Belum Diuji</span>
+          </div>
+          <p class="diag-desc">Memverifikasi keutuhan format bookmark daftar kajian, riwayat baca, dan preferensi tema.</p>
+        </div>
+      </div>
+
+      <div class="admin-diag-log-card" id="audit-sys-summary" style="display: none;"></div>
+    </div>
+
+    <!-- PANE 3: AUDIT DESAIN, LAYOUT & BEBAS BUG -->
+    <div class="admin-audit-pane" id="pane-audit-design" style="display: none;">
+      <div class="admin-pane-banner">
+        <div class="banner-icon">🎨</div>
+        <div class="banner-content">
+          <h4>Inspektur Desain, Layout &amp; Bebas Bug (Taste &amp; WCAG Linter)</h4>
+          <p>Pemindaian otomatis elemen DOM untuk mendeteksi layout bocor ke samping (overflow), tombol/link mati (dead-click), kontras tema, dan broken assets.</p>
+        </div>
+        <button class="admin-btn-primary" onclick="runLayoutAndDesignLinter()">
+          <span>📐</span>
+          <span>Pindai Desain &amp; Layout</span>
+        </button>
+      </div>
+
+      <div class="admin-diag-grid" id="audit-design-grid">
+        <!-- Filled dynamically by runLayoutAndDesignLinter() -->
+        <div class="admin-diag-card idle">
+          <div class="diag-header">
+            <span class="diag-title">1. Deteksi Bocor Layar (Horizontal Overflow)</span>
+            <span class="diag-badge gray">Belum Dipindai</span>
+          </div>
+          <p class="diag-desc">Memindai seluruh elemen halaman untuk memastikan tidak ada teks atau kontainer yang melar keluar layar di mobile.</p>
+        </div>
+        <div class="admin-diag-card idle">
+          <div class="diag-header">
+            <span class="diag-title">2. Deteksi Tombol &amp; Link Mati (Dead-Clicks)</span>
+            <span class="diag-badge gray">Belum Dipindai</span>
+          </div>
+          <p class="diag-desc">Memeriksa semua tag tautan dan tombol di halaman untuk memastikan setiap elemen memiliki fungsi aktif yang valid.</p>
+        </div>
+        <div class="admin-diag-card idle">
+          <div class="diag-header">
+            <span class="diag-title">3. Font Arab &amp; Tipografi Syariat</span>
+            <span class="diag-badge gray">Belum Dipindai</span>
+          </div>
+          <p class="diag-desc">Memverifikasi apakah font Amiri atau Scheherazade New termuat presisi tanpa fallback ke font default.</p>
+        </div>
+        <div class="admin-diag-card idle">
+          <div class="diag-header">
+            <span class="diag-title">4. Keutuhan Aset Grafis &amp; Ikon (404 Detector)</span>
+            <span class="diag-badge gray">Belum Dipindai</span>
+          </div>
+          <p class="diag-desc">Memverifikasi gambar background perpustakaan, ikon aplikasi 512px, dan logo SVG.</p>
+        </div>
+        <div class="admin-diag-card idle">
+          <div class="diag-header">
+            <span class="diag-title">5. Kontras Warna Tema (WCAG AA Compliance)</span>
+            <span class="diag-badge gray">Belum Dipindai</span>
+          </div>
+          <p class="diag-desc">Memastikan rasio kontras teks Arab dan terjemahan di mode terang dan mode malam nyaman dibaca.</p>
+        </div>
+      </div>
+
+      <div class="admin-diag-log-card" id="audit-design-summary" style="display: none;"></div>
+    </div>
+
+    <!-- PANE 4: KENDALI 9ROUTER & ETALASE -->
+    <div class="admin-audit-pane" id="pane-audit-ai" style="display: none;">
+      <!-- Worker Live Status Card -->
+      <div class="admin-ai-status-card">
+        <div class="ai-status-left">
+          <div class="ai-status-badge" id="ai-worker-badge">
+            <span class="admin-pulse-dot" id="ai-worker-dot"></span>
+            <span id="ai-worker-status-text">Memeriksa status worker...</span>
+          </div>
+          <div class="ai-status-info" id="ai-worker-info">
+            PID: <span id="ai-worker-pid">--</span> · Terproses: <span id="ai-worker-processed">--</span> · Error: <span id="ai-worker-errors">0</span>
+          </div>
+        </div>
+        <div class="ai-status-actions">
+          <button class="admin-btn-primary green" id="btn-start-batch" onclick="startBatchWorkerFromWeb()">
+            <span>▶️</span>
+            <span>Jalankan Batch Worker</span>
+          </button>
+          <button class="admin-btn-secondary danger" id="btn-stop-batch" onclick="stopBatchWorkerFromWeb()">
+            <span>⏹️</span>
+            <span>Hentikan Worker</span>
+          </button>
+        </div>
+      </div>
+
+      <!-- Config & Multi-Worker Panel -->
+      <div class="admin-ai-config-grid">
+        <div class="config-box">
+          <label>Model AI 9Router Terpilih</label>
+          <select id="admin-ai-model-select" class="admin-select">
+            <option value="cbai/deepseek-v4.1-flash">DeepSeek v4.1 Flash (Rekomendasi Cepat &amp; Akurat)</option>
+            <option value="anthropic/claude-3-5-sonnet-20241022">Claude 3.5 Sonnet (Akurasi Tinggi)</option>
+            <option value="google/gemini-2.5-flash">Gemini 2.5 Flash</option>
+            <option value="openai/gpt-4o-mini">GPT-4o Mini</option>
+          </select>
+        </div>
+        <div class="config-box">
+          <label>Jumlah Worker Paralel (Concurrency)</label>
+          <select id="admin-ai-concurrency-select" class="admin-select">
+            <option value="2">2 Worker (Ringan)</option>
+            <option value="3" selected>3 Worker (Seimbang)</option>
+            <option value="5">5 Worker (Cepat)</option>
+            <option value="8">8 Worker (Turbo)</option>
+          </select>
+        </div>
+        <div class="config-box">
+          <label>Target Kuota Batch (Hadis)</label>
+          <select id="admin-ai-limit-select" class="admin-select">
+            <option value="10">10 Hadis (Uji Coba)</option>
+            <option value="30" selected>30 Hadis (Standar)</option>
+            <option value="100">100 Hadis (Batch Sedang)</option>
+            <option value="500">500 Hadis (Batch Besar)</option>
+          </select>
+        </div>
+      </div>
+
+      <!-- Live Terminal Streaming Log Viewer -->
+      <div class="admin-terminal-wrap">
+        <div class="terminal-header">
+          <div class="terminal-dots">
+            <span class="tdot red"></span>
+            <span class="tdot yellow"></span>
+            <span class="tdot green"></span>
+          </div>
+          <div class="terminal-title">
+            <span>Terminal Log Live · batch_worker.log (VPS Linode)</span>
+            <span class="admin-pulse-dot" id="terminal-stream-dot" style="background: #10b981; width: 6px; height: 6px;"></span>
+          </div>
+          <div class="terminal-actions">
+            <button class="terminal-action-btn" id="btn-toggle-stream" onclick="toggleTerminalStream()" title="Jeda/Lanjutkan auto-stream">Jeda Stream</button>
+            <button class="terminal-action-btn" onclick="fetchBatchLogsStream(true)" title="Segarkan log sekarang">Segarkan Log</button>
+          </div>
+        </div>
+        <pre class="terminal-body" id="admin-terminal-content">Menghubungkan ke streaming log server VPS...</pre>
+      </div>
+
+      <!-- 1-Click Static Etalase Rebuilder -->
+      <div class="admin-etalase-card">
+        <div class="etalase-content">
+          <h4>🚀 Kompilasi &amp; Bangun Ulang Etalase Statis Web</h4>
+          <p>Mengekspor seluruh data master SQLite yang sudah diaudit dan diverifikasi ke dalam file chunk statis (<code>chunks/chunk_X.json</code>). Pengunjung umum web akan langsung menikmati data terbaru tanpa membebani server.</p>
+        </div>
+        <button class="admin-btn-primary" id="btn-build-etalase" onclick="triggerBuildEtalaseFromWeb()">
+          <span>🚀</span>
+          <span>Bangun Ulang Chunks Web (/api/etalase)</span>
+        </button>
+      </div>
+
+      <div id="etalase-build-log" style="display: none; margin-top: 12px; background: var(--studio-deck); border: 1px solid var(--studio-border); border-radius: 10px; padding: 14px; font-family: monospace; font-size: 12px; color: var(--studio-primary); white-space: pre-wrap;"></div>
+
+      <!-- Recent AI Audited Hadiths Feed -->
+      <div class="admin-audit-section-heading" style="margin-top: 28px;">
+        <span class="heading-badge">FEED AKTIVITAS REAL-TIME</span>
+        <h3>Hadis Terbaru yang Selesai Diaudit AI</h3>
+      </div>
+      <div class="admin-recent-feed-grid" id="admin-recent-ai-feed">
+        <div style="font-size: 13px; color: var(--studio-muted); padding: 16px 0;">Memuat feed hadis...</div>
+      </div>
+    </div>
+  </div>
+</div>
+
 <footer class="footer">
   <div style="max-width: 900px; margin: 0 auto; display: flex; flex-direction: column; gap: 8px; align-items: center;">
     <div style="color: var(--apple-grey); font-size: 11px;">
@@ -693,7 +1025,7 @@
   </div>
 </footer>
 
-<script src="app.js?v=76" defer></script>
+<script src="app.js?v=79" defer></script>
 
 <!-- Mobile Bottom Navigation (Streamlined 5 Core Tabs) -->
 <nav class="mobile-bottom-nav">
