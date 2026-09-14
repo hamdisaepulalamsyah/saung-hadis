@@ -6182,6 +6182,7 @@ function switchAdminAuditMainTab(tabKey) {
   });
 
   if (tabKey === 'ai') {
+    loadAdminAiModels();
     fetchBatchLogsStream(true);
     startTerminalStream();
   } else {
@@ -6760,18 +6761,73 @@ async function loadAdminAiModels() {
     });
     if (!resp.ok) return;
     const data = await resp.json();
-    const models = data.models || data.available_models || [];
-    if (Array.isArray(models) && models.length > 0) {
-      sel.innerHTML = models.map(m => {
-        const id = typeof m === 'string' ? m : m.id;
-        const name = typeof m === 'string' ? m : (m.name || m.id);
-        const lat = m.latency ? ` (${m.latency}s)` : '';
-        return `<option value="${id}">${name}${lat}</option>`;
-      }).join('');
-      const deepseek = models.find(m => (typeof m === 'string' ? m : m.id).includes('deepseek'));
-      if (deepseek) {
-        sel.value = typeof deepseek === 'string' ? deepseek : deepseek.id;
+    if (!data || !data.groups) return;
+
+    const currentVal = sel.value;
+    sel.innerHTML = '';
+    const defaultModel = data.default_model || 'cbai/deepseek-v4.1-flash';
+    const groups = data.groups;
+
+    const provs = Object.keys(groups).sort((a, b) => {
+      const la = a.toLowerCase();
+      const lb = b.toLowerCase();
+      if (la.includes('combo')) return -1;
+      if (lb.includes('combo')) return 1;
+      if (la === 'th') return -1;
+      if (lb === 'th') return 1;
+      if (la === 'cbai') return -1;
+      if (lb === 'cbai') return 1;
+      if (la === 'kira') return -1;
+      if (lb === 'kira') return 1;
+      if (la === 'ag') return -1;
+      if (lb === 'ag') return 1;
+      if (la === 'vyce') return -1;
+      if (lb === 'vyce') return 1;
+      if (la === 'oc') return -1;
+      if (lb === 'oc') return 1;
+      if (la === 'bd') return -1;
+      if (lb === 'bd') return 1;
+      return la.localeCompare(lb);
+    });
+
+    for (const prov of provs) {
+      if (prov === 'combo' && groups['combos']) continue; // avoid duplicate combo/combos
+      const modelsInGroup = groups[prov];
+      if (!Array.isArray(modelsInGroup) || modelsInGroup.length === 0) continue;
+
+      const optgroup = document.createElement('optgroup');
+      let provLabel = `Provider: ${prov.toUpperCase()} (${modelsInGroup.length} model)`;
+      const pLow = prov.toLowerCase();
+      if (pLow.includes('combo')) provLabel = `🚀 9ROUTER COMBOS (Anti-Antre & Failover Otomatis)`;
+      else if (pLow === 'th') provLabel = `🌟 TOKEN HARBOR (Rekomendasi Bos · Stabil & Gratis)`;
+      else if (pLow === 'cbai') provLabel = `🌐 CBAI (DeepSeek & Syariat Engine)`;
+      else if (pLow === 'kira') provLabel = `⚡ KIRA (Free & Cepat)`;
+      else if (pLow === 'ag') provLabel = `💎 AG (Gemini & Flash)`;
+      else if (pLow === 'vyce') provLabel = `🔮 VYCE (Next-Gen GPT)`;
+      else if (pLow === 'oc') provLabel = `💡 OPENCODE FREE`;
+      else if (pLow === 'bd') provLabel = `🦌 BITDEER`;
+      optgroup.label = provLabel;
+
+      for (const m of modelsInGroup) {
+        const opt = document.createElement('option');
+        const mid = typeof m === 'string' ? m : (m.id || m.name);
+        opt.value = mid;
+        let tag = '';
+        if (m.is_combo || pLow.includes('combo')) {
+          const countM = m.combo_models ? m.combo_models.length : 'Multi';
+          tag = ` [COMBO ${countM} MODEL FAILOVER]`;
+        } else if (mid.includes('deepseek-v4.1-flash') || mid === 'Th/deepseek-v4.1-flash:free') {
+          tag = ' [STABIL REKOMENDASI BOS]';
+        } else if (mid.toLowerCase().includes('free') || mid.includes(':free')) {
+          tag = ' [GRATIS]';
+        }
+        opt.textContent = `${mid}${tag}`;
+        if (mid === (currentVal || defaultModel || 'cbai/deepseek-v4.1-flash')) {
+          opt.selected = true;
+        }
+        optgroup.appendChild(opt);
       }
+      sel.appendChild(optgroup);
     }
   } catch (err) {
     console.warn('[AdminAIModels] Error:', err);
