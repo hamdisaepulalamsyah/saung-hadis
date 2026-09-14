@@ -4335,9 +4335,6 @@ class Handler(BaseHTTPRequestHandler):
         body = json.dumps(d, ensure_ascii=False).encode('utf-8')
         self.send_response(code)
         self.send_header('Content-Type', 'application/json; charset=utf-8')
-        self.send_header('Access-Control-Allow-Origin', '*')
-        self.send_header('Access-Control-Allow-Methods', 'GET, POST, OPTIONS')
-        self.send_header('Access-Control-Allow-Headers', 'Content-Type, Authorization, X-Requested-With, Accept, Origin')
         self.send_header('Cache-Control', 'no-store, no-cache, must-revalidate, max-age=0')
         self.send_header('Content-Length', len(body))
         self.end_headers()
@@ -4371,7 +4368,6 @@ class Handler(BaseHTTPRequestHandler):
             from pipeline.ai_studio import get_live_models_summary
             summary = get_live_models_summary(cfg, force_refresh=True)
             self._json(summary)
-            con.close()
             return
 
         # Endpoint AI Models
@@ -4381,7 +4377,6 @@ class Handler(BaseHTTPRequestHandler):
             from pipeline.ai_studio import get_live_models_summary
             summary = get_live_models_summary(cfg, force_refresh=force)
             self._json(summary)
-            con.close()
             return
 
         # Endpoint Status Progres Riset Live

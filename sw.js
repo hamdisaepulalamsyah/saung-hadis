@@ -1,12 +1,12 @@
-const CACHE_NAME = "saung-hadis-cache-v77";
-const EXPECTED_VERSION = "saung-hadis-cache-v77";
+const CACHE_NAME = "saung-hadis-cache-v78";
+const EXPECTED_VERSION = "saung-hadis-cache-v78";
 
 // Core app shell — lightweight assets only (zero render blocking)
 const APP_ASSETS = [
   './',
   './index.html',
-  './index.css?v=77',
-  './app.js?v=77',
+  './index.css?v=78',
+  './app.js?v=78',
   './manifest.json',
   './hadith_library_bg.webp',
   './icon_512.png'
@@ -60,6 +60,12 @@ self.addEventListener('fetch', (e) => {
   const req = e.request;
   if (req.method !== 'GET') return;
   const url = new URL(req.url);
+
+  // CRITICAL: NEVER intercept cross-origin requests (e.g. dashboard.saunghadis.web.id)
+  // Let the browser handle external requests natively!
+  if (url.origin !== self.location.origin && !FONT_ORIGINS.includes(url.origin)) {
+    return;
+  }
 
   // Big database files: pass through (IndexedDB owns them)
   if (NO_CACHE_PATTERNS.some((p) => url.pathname.endsWith(p))) return;
