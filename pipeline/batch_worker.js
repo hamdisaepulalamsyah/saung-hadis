@@ -3,7 +3,7 @@
 // pipeline/batch_worker.js — Worker Batch AI Otonom Saung Hadis
 //
 // Menerjemahkan dan mensyarah hadis nabawi dengan model AI 9router
-// (default: Kira/glm-5.3-free) beraturan paten transliterasi syariat:
+// (default: SaungHadis-Turbo) beraturan paten transliterasi syariat:
 // - Transliterasi nama perawi & sahabat baku (ā, ī, ū, ‘ayn, ḥ, ṣ, ḍ, ṭ, ẓ)
 // - Diksi syariat baku & takaran klasik (shā‘, mudd, dirham, dīnār)
 // =============================================================================
@@ -26,7 +26,7 @@ function loadConfig() {
   return {
     endpoint: "https://pyxisaja.my.id/v1",
     api_key: "***REMOVED***",
-    default_model: "Th/deepseek-v4.1-flash:free"
+    default_model: "SaungHadis-Turbo"
   };
 }
 

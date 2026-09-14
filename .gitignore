@@ -12,6 +12,7 @@ test_load.js
 .env*
 hadis_search_fts.json
 data/*.db
+data/models_cache.json
 data/etalase/
 pipeline/*.log
 pipeline/batch_checkpoint.json

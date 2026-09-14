@@ -29,7 +29,7 @@ def load_config():
     return {
         "endpoint": "https://pyxisaja.my.id/v1",
         "api_key": "***REMOVED***",
-        "default_model": "Kira/glm-5.3-free",
+        "default_model": "SaungHadis-Turbo",
         "timeout_seconds": 180,
         "temperature": 0.2
     }
@@ -49,7 +49,7 @@ def save_checkpoint(data):
 
 def call_ai(cfg, model, messages, max_tokens=3000):
     url = f"{cfg['endpoint'].rstrip('/')}/chat/completions"
-    chosen_model = model or cfg.get('default_model', 'Kira/glm-5.3-free')
+    chosen_model = model or cfg.get('default_model', 'SaungHadis-Turbo')
     payload = json.dumps({
         "model": chosen_model,
         "messages": messages,
@@ -140,7 +140,7 @@ def parse_ai_output(text):
 
 def process_batch(limit=5, model=None, force=False, delay=1.5):
     cfg = load_config()
-    chosen_model = model or cfg.get('default_model', 'Kira/glm-5.3-free')
+    chosen_model = model or cfg.get('default_model', 'SaungHadis-Turbo')
     checkpoint = load_checkpoint()
     last_id = 0 if force else checkpoint.get('last_id', 0)
 

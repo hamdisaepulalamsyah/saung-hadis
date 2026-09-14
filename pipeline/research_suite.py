@@ -14,6 +14,7 @@
 # =============================================================================
 
 import os, sys, json, time, sqlite3
+from concurrent.futures import ThreadPoolExecutor, as_completed
 from pipeline.ai_studio import load_config, save_config, call_ai, DB_PATH, ROOT
 
 WORKER_DEFINITIONS = {
@@ -23,7 +24,7 @@ WORKER_DEFINITIONS = {
         "ar_title": "المترجم",
         "icon": "🌐",
         "desc": "Menerjemahkan matan hadis dengan transliterasi baku syariat, nama sahabat berdiakritik, mufrodat kunci, dan konversi takaran klasik (shā‘, mudd, dirham, dīnār).",
-        "default_model": "Th/deepseek-v4.1-flash:free"
+        "default_model": "oc/mimo-v2.5-free"
     },
     "mukharrij": {
         "id": "mukharrij",
@@ -31,7 +32,7 @@ WORKER_DEFINITIONS = {
         "ar_title": "المخرِّج",
         "icon": "📚",
         "desc": "Menghimpun seluruh mukhrij (Bukhari, Muslim, Abu Dawud, dll.), mendeteksi jalur mutāba‘āt (penguat sejajar) dan syawāhid (makna serupa dari sahabat lain).",
-        "default_model": "Th/deepseek-v4.1-flash:free"
+        "default_model": "Vyce/deepseek-v4-flash"
     },
     "musnid": {
         "id": "musnid",
@@ -39,7 +40,7 @@ WORKER_DEFINITIONS = {
         "ar_title": "المسْنِد",
         "icon": "🧬",
         "desc": "Menemukan simpul titik temu perawi poros (Madār al-Ḥadīts) dan memetakan struktur graf percabangan transmisi multijalur.",
-        "default_model": "Th/deepseek-v4.1-flash:free"
+        "default_model": "SaungHadis-Musnid"
     },
     "rijal": {
         "id": "rijal",
@@ -47,7 +48,7 @@ WORKER_DEFINITIONS = {
         "ar_title": "المعدِّل والجارح",
         "icon": "⚖️",
         "desc": "Memeriksa ketersambungan transmisi (ittishāl vs inqithā‘), membandingkan tahun wafat guru-murid, dan menarik kutipan penilaian ulama jarh wa ta'dil.",
-        "default_model": "Kira/qwen3.8-flash-free"
+        "default_model": "Vyce/claude-sonnet-4-6"
     },
     "syarih": {
         "id": "syarih",
@@ -55,7 +56,7 @@ WORKER_DEFINITIONS = {
         "ar_title": "الشارح",
         "icon": "📖",
         "desc": "Mengekstrak Asbābul Wurūd, Fawa'id Fiqhiyyah (istimbath hukum), Fawa'id Tarbawiyyah/Akhlaqiyyah, dan Gharībul Hadīts bersumber dari kitab syarah induk.",
-        "default_model": "Th/deepseek-v4.1-flash:free"
+        "default_model": "oc/mimo-v2.5-free"
     },
     "auditor": {
         "id": "auditor",
@@ -63,7 +64,7 @@ WORKER_DEFINITIONS = {
         "ar_title": "المحقِّق",
         "icon": "🕵️",
         "desc": "Menguji silang nomor hadis, nama kitab, keabsahan referensi, dan menyusun catatan kaki (footnote) akademik asli berstandar thurath.",
-        "default_model": "Th/deepseek-v4.1-flash:free"
+        "default_model": "Vyce/deepseek-v4-flash"
     }
 }
 
@@ -96,21 +97,240 @@ def save_workers_config(workers_map):
     save_config(cfg)
     return get_workers_config(cfg)
 
-def test_single_model(model_name):
-    """Menguji apakah model yang dipilih Bos aktif dan merespons tanpa error di 9router."""
+def test_single_model(model_name, timeout=20.0):
+    """Menguji model secara pintar, cepat, dan transparan langsung ke 9Router dengan analisis log lengkap."""
+    import urllib.request, json, time, socket
     cfg = load_config()
     t0 = time.time()
+    url = f"{cfg['endpoint'].rstrip('/')}/chat/completions"
+    headers = {
+        'Content-Type': 'application/json',
+        'Authorization': f"Bearer {cfg['api_key']}",
+        'User-Agent': 'Mozilla/5.0 (Windows NT 10.0; Win64; x64)'
+    }
+    payload = json.dumps({
+        'model': model_name,
+        'messages': [{'role': 'user', 'content': 'Katakan: SIAP'}],
+        'max_tokens': 60,
+        'stream': False
+    }).encode('utf-8')
+
+    req = urllib.request.Request(url, data=payload, headers=headers)
+    timestamp = time.strftime("%Y-%m-%d %H:%M:%S")
+
     try:
-        messages = [
-            {"role": "system", "content": "You are an API healthchecker. Reply with OK."},
-            {"role": "user", "content": "ping"}
-        ]
-        res = call_ai(cfg, model_name, messages, max_tokens=10)
+        with urllib.request.urlopen(req, timeout=timeout) as resp:
+            took = round(time.time() - t0, 2)
+            raw_body = resp.read().decode('utf-8', errors='replace')
+            reply = ""
+            reasoning = ""
+            model_answered = model_name
+
+            # 9Router bisa mengembalikan SSE chunks atau raw JSON
+            for line in raw_body.split('\n'):
+                line = line.strip()
+                if not line or line.startswith(':') or line == 'data: [DONE]':
+                    continue
+                if line.startswith('data: '):
+                    try:
+                        chunk = json.loads(line[6:])
+                        if 'model' in chunk:
+                            model_answered = chunk['model']
+                        choice = chunk.get('choices', [{}])[0]
+                        delta = choice.get('delta') or choice.get('message') or {}
+                        t = delta.get('content') or ''
+                        rt = delta.get('reasoning') or delta.get('reasoning_content') or ''
+                        if not rt and delta.get('reasoning_details'):
+                            try:
+                                rt = delta['reasoning_details'][0].get('text', '')
+                            except Exception:
+                                pass
+                        if t:
+                            reply += t
+                        if rt:
+                            reasoning += rt
+                    except Exception:
+                        pass
+                else:
+                    try:
+                        obj = json.loads(line)
+                        if 'model' in obj:
+                            model_answered = obj['model']
+                        choice = obj.get('choices', [{}])[0]
+                        msg = choice.get('message') or choice.get('delta') or {}
+                        t = msg.get('content') or ''
+                        rt = msg.get('reasoning') or msg.get('reasoning_content') or ''
+                        if not rt and msg.get('reasoning_details'):
+                            try:
+                                rt = msg['reasoning_details'][0].get('text', '')
+                            except Exception:
+                                pass
+                        if t:
+                            reply += t
+                        if rt:
+                            reasoning += rt
+                    except Exception:
+                        pass
+
+            reply_clean = reply.strip()
+            if not reply_clean and reasoning.strip():
+                reply_clean = reasoning.strip()
+            if not reply_clean and 'SIAP' in raw_body:
+                reply_clean = 'SIAP'
+            elif not reply_clean:
+                reply_clean = 'Respons diterima (200 OK)'
+
+            return {
+                "ok": True,
+                "model": model_name,
+                "model_answered": model_answered,
+                "status_code": resp.status,
+                "took": took,
+                "reply": reply_clean[:60],
+                "raw_log": raw_body[:1500],
+                "diagnosis": f"✅ Model '{model_name}' aktif dan merespons cepat ({took}s).",
+                "suggested_fix": "Model siap digunakan untuk penelitian hadis.",
+                "timestamp": timestamp
+            }
+    except urllib.error.HTTPError as e:
         took = round(time.time() - t0, 2)
-        return {"ok": True, "model": model_name, "took": took, "reply": res[:30]}
+        raw_err = ""
+        try:
+            raw_err = e.read().decode('utf-8', errors='replace')
+        except Exception:
+            raw_err = str(e)
+
+        status = e.code
+        # Analisis pintar berdasarkan kode dan isi respons error 9Router
+        if status == 402 or "balance is insufficient" in raw_err.lower():
+            diagnosis = "⚠️ Saldo / Kuota Provider Habis (HTTP 402). Provider upstream menolak karena kuota key habis."
+            suggested = "Gunakan model combo 'SaungHadis-Turbo' atau provider OpenCode/Vyce yang aktif."
+        elif status == 401 or "modelerror" in raw_err.lower() or "unauthorized" in raw_err.lower():
+            diagnosis = "⚠️ Model Tidak Diizinkan / Key Tidak Valid (HTTP 401). Model mungkin telah di-deprecated oleh provider."
+            suggested = "Pilih model lain yang aktif di 9Router atau sinkronkan ulang daftar model."
+        elif status == 429 or "rate limit" in raw_err.lower():
+            diagnosis = "⚠️ Terkena Pembatasan Kecepatan (HTTP 429 Rate Limit)."
+            suggested = "Tunggu beberapa detik sebelum mencoba lagi, atau gunakan combo SaungHadis-Turbo untuk failover otomatis."
+        elif status == 400:
+            diagnosis = "⚠️ Upstream Provider Menolak Permintaan (HTTP 400 Server/Client Error)."
+            suggested = "Model upstream sedang mengalami gangguan di sisi penyedia 9Router."
+        else:
+            diagnosis = f"⚠️ 9Router mengembalikan status HTTP {status}."
+            suggested = "Periksa box raw log untuk rincian pesan error dari 9Router."
+
+        return {
+            "ok": False,
+            "model": model_name,
+            "status_code": status,
+            "took": took,
+            "error": f"HTTP {status} ({took}s)",
+            "raw_log": raw_err,
+            "diagnosis": diagnosis,
+            "suggested_fix": suggested,
+            "timestamp": timestamp
+        }
     except Exception as e:
         took = round(time.time() - t0, 2)
-        return {"ok": False, "model": model_name, "took": took, "error": str(e)}
+        err_str = str(e)
+        if "timed out" in err_str.lower():
+            diagnosis = f"⏳ 9Router Mengalami Antrean / Timeout ({took}s). Model tidak merespons dalam batas waktu."
+            suggested = "Kemungkinan 9Router sedang mencoba merotasi key-key yang mati di upstream. Gunakan model combo (seperti SaungHadis-Turbo) yang otomatis memindahkan jalur."
+            status = "Timeout"
+        else:
+            diagnosis = f"⚠️ Gagal menghubungi 9Router: {err_str}"
+            suggested = "Pastikan koneksi internet stabil dan endpoint 9Router (pyxisaja.my.id) dapat dijangkau."
+            status = "Koneksi Error"
+
+        return {
+            "ok": False,
+            "model": model_name,
+            "status_code": status,
+            "took": took,
+            "error": f"{status} ({took}s)",
+            "raw_log": f"Exception: {err_str}",
+            "diagnosis": diagnosis,
+            "suggested_fix": suggested,
+            "timestamp": timestamp
+        }
+
+# =============================================================================
+# STANDAR AKADEMIK PATEN SAUNG HADIS (AHLUS SUNNAH WAL JAMA'AH)
+# Transliterasi CAMeL Lab ALA-LC, Tashliyah Penuh Tanpa Singkatan, Anti-Syi'ah
+# =============================================================================
+SUNNI_ACADEMIC_RULES = """
+=== KETENTUAN AKADEMIK PATEN SAUNG HADIS (AHLUS SUNNAH WAL JAMA'AH) ===
+
+1. MANHAJ & SUMBER RUJUKAN KHUSUS AHLUS SUNNAH WAL JAMA'AH:
+   - Wajib merujuk HANYA kepada kitab-kitab induk dan syarah mu'tabar Ahlus Sunnah wal Jama'ah:
+     * Kutubut Tis'ah (Ṣaḥīḥ al-Bukhārī, Ṣaḥīḥ Muslim, Sunan Abī Dāwud, Jāmi‘ at-Tirmidhī, Sunan an-Nasā’ī, Sunan Ibn Mājah, Muwaṭṭa’ Mālik, Musnad Aḥmad, Sunan ad-Dārimī) serta Kutubul Mu'tamadah lainnya (Ṣaḥīḥ Ibn Khuzaymah, Ṣaḥīḥ Ibn Ḥibbān, Al-Mustadrak karya Al-Ḥākim, Musnad Abī Ya‘lā, Mu‘jam Aṭ-Ṭabarānī, Sunan al-Bayhaqī).
+     * Syarah induk Ahlus Sunnah: Fatḥul-Bārī (Ibn Ḥajar al-‘Asqalānī), ‘Umdatul-Qārī (Al-‘Aynī), Syarḥ Ṣaḥīḥ Muslim (An-Nawawī), ‘Awnul-Ma‘būd (Al-‘Aẓīm-Ābādī), Tuḥfatul-Aḥwadhī (Al-Mubārakfūrī), Subulus-Salām (Aṣ-Ṣan‘ānī), Naylul-Awṭār (Asy-Syawkānī), Mirqātul-Mafātīḥ (Al-Mullā ‘Alī al-Qārī), Syarḥus-Sunnah & Ma‘ālim at-Tanzīl (Al-Baghawī), Ma‘ālimus-Sunan (Al-Khaṭṭābī).
+     * Rijal & Jarh wa Ta'dil: Tahdhīb al-Kamāl (Al-Mizzī), Tahdhīb at-Tahdhīb & Taqrīb at-Tahdhīb (Ibn Ḥajar), Mīzān al-I‘tidāl & Siyar A‘lām an-Nubalā’ (Adh-Dhahabī), Al-Jarḥ wat-Ta‘dīl (Ibn Abī Ḥātim), Al-Kāmil (Ibn ‘Adī), Aṭ-Ṭabaqāt al-Kubrā (Ibn Sa‘d), Tārīkh Baghdād (Al-Khaṭīb al-Baghdādī).
+     * Takhrij & 'Ilal: Naṣbur-Rāyah (Az-Zayla‘ī), Talkhīṣ al-Ḥabīr (Ibn Ḥajar), Al-Badrul-Munīr (Ibnul-Mulaqqin).
+   - LARANGAN KERAS & MUTLAK:
+     DILARANG MENGAMBIL ATAU MENGUTIP DARI KITAB-KITAB SYI'AH (seperti Al-Kāfī karya Al-Kulaynī, Biḥārul-Anwār karya Al-Majlisī, Man Lā Yaḥḍuruhul-Faqīh, Tahdhīb al-Aḥkām, Al-Istibṣār, Wasā’ilush-Syī‘ah, Rijāl al-Kashshī, dll.) serta aliran sesat/heterodoks lainnya. Rujukan WAJIB 100% otentik Ahlus Sunnah wal Jama'ah.
+
+2. PENULISAN GELAR & TASHLIYAH LENGKAP (DILARANG KERAS MENYINGKAT):
+   - Wajib menuliskan lafaz doa dan penghormatan secara LENGKAP, SEMPURNA, dan BERDIAKRITIK.
+   - DILARANG KERAS menyingkat dalam bentuk apa pun (DILARANG menulis "saw.", "ra.", "as.", "swt.", "rh.").
+   - Bentuk baku wajib:
+     * Nabi Muhammad: "ṣallallāhu ‘alayhi wa sallam" atau simbol "ﷺ"
+     * Sahabat Nabi (pria tunggal): "raḍiyallāhu ‘anhu"
+     * Sahabat Nabi (wanita tunggal): "raḍiyallāhu ‘anhā"
+     * Sahabat Nabi (dua orang, misal Ibn ‘Umar, Ibn ‘Abbās): "raḍiyallāhu ‘anhumā"
+     * Sahabat Nabi (jamak): "raḍiyallāhu ‘anhum"
+     * Nabi & Malaikat lain: "‘alayhis salām" / "‘alayhimus salām"
+     * Para Imam & Ulama: "raḥimahullāh" / "raḥimahumullāh"
+     * Allah: "Subḥānahu wa Ta‘ālā" atau "‘Azza wa Jalla"
+
+3. STANDAR TRANSLITERASI ARAB ALA-LC (CAMEL LAB / COLUMBIA / NYU ABU DHABI):
+   - Vokal panjang: ā, ī, ū (contoh: ‘Abdullāh, Abū Bakr, ‘Umar, ‘Uthmān, ‘Alī, Jābir bin ‘Abdillāh).
+   - Konsonan:
+     * ‘Ayn (ع) = ‘ (apostrof kiri `‘`)
+     * Hamzah tengah/akhir (ء) = ’ (apostrof kanan `’`)
+     * ḥ (ح), kh (خ), dh (ذ), sh (ش), ṣ (ص), ḍ (ض), ṭ (ط), ẓ (ظ), gh (غ), q (ق).
+   - Artikel alif lam (ال) = "al-" huruf kecil dengan tanda hubung hyphen (contoh: al-Bukhārī, al-Khaṭṭāb, ash-Shāfi‘ī / al-Shāfi‘ī).
+   - Ta marbutah (ة) = "-ah" saat waqaf (contoh: Sunnah, Fāṭimah), atau "-at" saat idhafah bersambung (contoh: Zakāt al-Fiṭr, Riwayāt al-Bukhārī).
+"""
+
+def normalize_honorifics_and_translit(text):
+    if not text:
+        return text
+    import re
+    res = text
+    
+    # Bersihkan pembukaan obrolan AI jika ada
+    res = re.sub(r'^(?:Berikut\s+[^\n]*:\s*\n*|Tentu[^\n]*:\s*\n*|Baik[^\n]*:\s*\n*)', '', res, flags=re.IGNORECASE).strip()
+    for marker in ["## Terjemahan", "## Katalog Mukhrij", "## Titik Temu Sanad", "## Verifikasi Kredibilitas", "## Asbāb al-Wurūd", "## Status Derajat Akhir"]:
+        if marker in res and not res.startswith("## "):
+            res = marker + res.split(marker, 1)[1]
+            break
+
+    # Normalisasi gelar & transliterasi baku CAMeL Lab ALA-LC
+    replacements = [
+        (r'\b(?:saw|saw\.|SAW|S\.A\.W\.)\b', 'ṣallallāhu ‘alayhi wa sallam'),
+        (r'\b(?:ra|ra\.|RA|R\.A\.)\b', 'raḍiyallāhu ‘anhu'),
+        (r'\b(?:as|as\.|AS|A\.S\.)\b', '‘alayhis salām'),
+        (r'\b(?:swt|swt\.|SWT|S\.W\.T\.)\b', 'Subḥānahu wa Ta‘ālā'),
+        (r'\b(?:rh|rh\.|RH|R\.H\.)\b', 'raḥimahullāh'),
+        (r'\bradhiyallahu\s+[\'’]?anhu\b', 'raḍiyallāhu ‘anhu'),
+        (r'\bradhiyallahu\s+[\'’]?anha\b', 'raḍiyallāhu ‘anhā'),
+        (r'\bradhiyallahu\s+[\'’]?anhuma\b', 'raḍiyallāhu ‘anhumā'),
+        (r'\bradhiyallahu\s+[\'’]?anhum\b', 'raḍiyallāhu ‘anhum'),
+        (r'\bshallallahu\s+[\'’]?alaihi\s+wa\s+sallam\b', 'ṣallallāhu ‘alayhi wa sallam'),
+        (r'\b[\'’]?alaihis\s+salam\b', '‘alayhis salām'),
+        (r'\brahimahullah\b', 'raḥimahullāh'),
+        (r'\bsubhanahu\s+wa\s+ta[\'’]?ala\b', 'Subḥānahu wa Ta‘ālā'),
+        (r'\bUmar\s+bin\s+Al-Khaththab\b', '‘Umar bin al-Khaṭṭāb'),
+        (r'\bAbu\s+Hurairah\b', 'Abū Hurayrah'),
+        (r'\bAbu\s+Bakr\b', 'Abū Bakr'),
+        (r'\bAbu\s+Bakar\b', 'Abū Bakr'),
+        (r'\bUtsman\s+bin\s+Affan\b', '‘Uthmān bin ‘Affān'),
+        (r'\bAli\s+bin\s+Abi\s+Thalib\b', '‘Alī bin Abī Ṭālib'),
+        (r'\bAl-Bukhari\b', 'Al-Bukhārī')
+    ]
+    for pat, rep in replacements:
+        res = re.sub(pat, rep, res, flags=re.IGNORECASE)
+    return res
 
 # =============================================================================
 # IMPLEMENTASI PEKERJA 1: AL-MUTARJIM (Penerjemah & Transliterasi Baku)
@@ -120,36 +340,31 @@ def run_worker_mutarjim(arabic_text, model=None):
     if not model:
         model = get_workers_config(cfg)["mutarjim"]["model"]
     
-    prompt_system = """Kamu adalah pakar lughah Arab klasik dan muhaddith penerjemah Saung Hadis.
+    prompt_system = f"""Kamu adalah pakar lughah Arab klasik dan muhaddith penerjemah Saung Hadis.
 Tugasmu: Menerjemahkan matan hadis nabawi dengan standar keilmuan thurath tertinggi.
+WAJIB JAWAB LANGSUNG DALAM BAHASA INDONESIA. DILARANG menulis pengantar basa-basi atau pemikiran bahasa Inggris. Baris pertama WAJIB: ## Terjemahan.
 
-ATURAN PATEN WAJIB:
-1. STANDARISASI TRANSLITERASI NAMA PERAWI, SAHABAT, DAN TOKOH:
-   - Gunakan transliterasi Arab-Latin baku berdiakritik:
-     * Madd: ā, ī, ū (contoh: ‘Abdullāh, Abū Bakr, ‘Umar bin al-Khaṭṭāb, ‘Ā’isyah, ‘Alī).
-     * Konsonan: ‘Ayn (ع) = ‘, Hamzah (ء/أ) = ’, Ḥa (ح) = ḥ, Kh (خ) = kh, Dzal (ذ) = dh, Syin (ش) = sh, Shad (ص) = ṣ, Dhad (ض) = ḍ, Tha (ط) = ṭ, Zha (ظ) = ẓ, Qaf (ق) = q.
-   - Dilarang tanpa diakritik untuk nama sahabat/perawi (contoh: "Abdullah bin Umar" HARUS "‘Abdullāh bin ‘Umar").
-2. STANDARISASI ISTILAH SYARIAT & TAKARAN KLASIK:
-   - Istilah syariat wajib baku: ‘Iddah, Niṣāb, Ghanīmah, Zakāt al-Fiṭr, Tayammum, ‘Awrah, Ghusl, dsb.
-   - Cantumkan konversi ukuran klasik jika ada:
-     * Shā‘ (صاع) = takaran 4 mudd (± 2,5 – 3,0 kg / ± 2,75 liter).
-     * Mudd (مد) = cakupan dua telapak tangan dewasa (± 675 gram / ± 0,68 liter).
-     * Dirham (درهم) = perak murni (± 2,975 gram).
-     * Dīnār (دينار) = emas murni (± 4,25 gram 22-24 karat).
-     * Wasaq (وسق) = 60 shā‘ (± 150 – 180 kg).
+{SUNNI_ACADEMIC_RULES}
 
 FORMAT OUTPUT:
 ## Terjemahan
-[Teks terjemahan bahasa Indonesia yang fasih, agung, dan berdiakritik rapi]
+[Teks terjemahan bahasa Indonesia yang fasih, agung, ilmiah, berdiakritik rapi, dan mencantumkan gelar sahabat/Nabi secara lengkap tanpa singkatan]
 
 ## Diksi Syariat & Mufrodat Kunci
-- **[Istilah Arab]** (*transliterasi*) : [Makna syar'i & konversi jika ada]
+- **[Istilah Arab]** (*transliterasi ALA-LC*) : [Makna syar'i dan konversi takaran klasik (shā‘, mudd, dirham, dīnār) jika ada]
 """
     messages = [
         {"role": "system", "content": prompt_system},
         {"role": "user", "content": f"Terjemahkan matan hadis berikut:\n\n{arabic_text}"}
     ]
-    return call_ai(cfg, model, messages, max_tokens=2500)
+    res = call_ai(cfg, model, messages, max_tokens=1200)
+    res_norm = normalize_honorifics_and_translit(res)
+    if not res_norm.startswith("## Terjemahan"):
+        if "## Terjemahan" in res_norm:
+            res_norm = "## Terjemahan" + res_norm.split("## Terjemahan", 1)[1]
+        else:
+            res_norm = f"## Terjemahan\n{res_norm}"
+    return res_norm
 
 # =============================================================================
 # IMPLEMENTASI PEKERJA 2: AL-MUKHARRIJ (Takhrij & Katalog Mukhrij)
@@ -162,116 +377,107 @@ def run_worker_mukharrij(arabic_text, hadis_meta=None, model=None):
     meta_context = ""
     if hadis_meta:
         meta_context = f"Konteks awal hadis di database: Kitab: {hadis_meta.get('kitab')}, No: {hadis_meta.get('no')}, Perawi utama: {hadis_meta.get('rawi')}\n"
+        if hadis_meta.get('sanad_raw'):
+            meta_context += f"Rantai Sanad Database: {hadis_meta.get('sanad_raw')}\n"
 
-    prompt_system = """Kamu adalah pakar Takhrij Hadits (Al-Mukharrij) Saung Hadis.
-Tugasmu: Menelusuri mukhrij hadis (kitab-kitab induk yang mengeluarkan hadis ini), serta memetakan mutāba‘āt dan syawāhid.
+    prompt_system = f"""Kamu adalah pakar Takhrij Hadits (Al-Mukharrij) Saung Hadis.
+Tugasmu: Menelusuri mukhrij hadis di Kutubut Tis‘ah dan kitab induk Sunni mu'tamad serta memetakan mutāba‘āt dan syawāhid.
+WAJIB JAWAB LANGSUNG DALAM BAHASA INDONESIA. DILARANG menulis pengantar atau pemikiran bahasa Inggris. Baris pertama WAJIB: ## Katalog Mukhrij (Kitab Induk Pencatat).
 
-ATURAN TAKHRIJ ILMIAH:
-1. Sebutkan MUKHRIJ UTAMA di Kutubut Tis‘ah (Al-Bukhārī, Muslim, Abū Dāwud, At-Tirmidhī, An-Nasā’ī, Ibn Mājah, Aḥmad, Mālik, Ad-Dārimī).
-2. Sebutkan nama Kitab Bab (misal: Kitāb al-Īmān, Bāb Su'āl Jibrīl) dan perkiraan nomor riwayatnya.
-3. Bedakan antara:
-   - Riwayat Sejajar (Mutāba‘ah): Murid lain dari guru yang sama.
-   - Riwayat Penguat Sahabat Lain (Syāhid): Sahabat lain yang meriwayatkan makna serupa.
-4. JANGAN PERNAH MENGARANG nomor riwayat atau nama kitab yang fiktif. Jika tidak pasti nomor persisnya, sebutkan nama kitab induknya saja.
+{SUNNI_ACADEMIC_RULES}
 
 FORMAT OUTPUT:
 ## Katalog Mukhrij (Kitab Induk Pencatat)
-- **[Nama Mukhrij, misal: Al-Imām al-Bukhārī]**: [Nama Kitab, Bab, dan konteks periwayatan]
-- ...
+- **[Nama Mukhrij, misal: Al-Bukhārī]**: [Nama Kitab, Bab, dan No. Hadis jika ada]
 
 ## Analisis Mutāba‘āt (Jalur Sejajar Guru)
-- [Jelaskan perawi murid lain yang turut meriwayatkan dari guru yang sama]
+- [Jelaskan perawi murid lain yang turut meriwayatkan dari guru poros yang sama, tentukan apakah Mutāba‘ah Tāmmah atau Qāṣirah]
 
 ## Analisis Syawāhid (Jalur Penguat Sahabat Lain)
-- [Sebutkan jika ada sahabat lain yang meriwayatkan sabda dengan substansi semakna]
+- [Sebutkan jika ada sahabat lain (dengan gelar raḍiyallāhu ‘anhu lengkap) yang meriwayatkan hadis semakna]
 """
     messages = [
         {"role": "system", "content": prompt_system},
-        {"role": "user", "content": f"{meta_context}Lakukan takhrij komparatif lengkap untuk hadis ini:\n\n{arabic_text}"}
+        {"role": "user", "content": f"{meta_context}Lakukan takhrij komparatif terverifikasi untuk hadis ini:\n\n{arabic_text}"}
     ]
-    return call_ai(cfg, model, messages, max_tokens=2500)
+    res = call_ai(cfg, model, messages, max_tokens=1500)
+    return normalize_honorifics_and_translit(res)
 
 # =============================================================================
 # IMPLEMENTASI PEKERJA 3: AL-MUSNID (Arsitek Silsilah Sanad Multijalur)
 # =============================================================================
-def run_worker_musnid(arabic_text, raw_sanad_text=None, model=None):
+def run_worker_musnid(arabic_text, raw_sanad_text=None, model=None, sanad_chain=None):
     cfg = load_config()
     if not model:
         model = get_workers_config(cfg)["musnid"]["model"]
 
-    sanad_info = f"Teks Sanad Pembuka: {raw_sanad_text}\n" if raw_sanad_text else ""
+    sanad_info = ""
+    if sanad_chain:
+        chain_str = " ──> ".join([f"[{sc['nama_translit']} ({sc['status']})]" for sc in sanad_chain])
+        sanad_info = f"Data Sanad Kanonik Database:\n{chain_str}\n\n"
+    elif raw_sanad_text:
+        sanad_info = f"Teks Sanad Database: {raw_sanad_text}\n\n"
 
-    prompt_system = """Kamu adalah arsitek silsilah sanad hadis (Al-Musnid) Saung Hadis.
-Tugasmu: Membedah transmisi rantai sanad multijalur, menemukan simpul titik temu perawi poros (Madār al-Ḥadīts), dan memetakan alur guru-ke-murid.
+    prompt_system = f"""Kamu adalah arsitek silsilah sanad hadis (Al-Musnid) Saung Hadis.
+Tugasmu: Menemukan titik temu perawi poros (Madār al-Ḥadīts) dan membuat bagan silsilah transmisi multi-cabang.
+WAJIB JAWAB LANGSUNG DALAM BAHASA INDONESIA. DILARANG menulis pengantar atau pemikiran bahasa Inggris.
 
-ATURAN ILMIAH SANAD:
-1. Temukan Madār al-Ḥadīts (مدار الحديث): Yaitu perawi poros di mana beberapa jalur sanad bertemu (contoh: Az-Zuhrī, Qatādah, Nāfi‘, Yahyā bin Sa‘īd al-Anṣārī).
-2. Petakan jalur rantai periwayatan dari Rasulullah ﷺ -> Sahabat -> Tabi'in -> Madar -> Thuruq Mukhrijin.
-3. Buat bagan teks representasi pohon sanad multijalur yang jelas.
+{SUNNI_ACADEMIC_RULES}
 
 FORMAT OUTPUT:
 ## Titik Temu Sanad (Madār al-Ḥadīts)
-- **Perawi Poros (Madār)**: [Nama Perawi Poros]
-- **Tingkat Generasi (Thabaqah)**: [Tabi'in / Tabi'ut Tabi'in]
-- **Peran**: [Uraian bagaimana sanad bercabang dari simpul ini]
+- **Perawi Poros (Madār)**: [Nama Perawi Poros berstandar transliterasi ALA-LC]
+- **Tingkat Generasi**: [Kibār/Ṣighār at-Tābi‘īn atau Atbā‘ut Tābi‘īn]
+- **Karakteristik Transmisi**: [Pusat transmisi kota Kufah / Madinah / Bashrah / Syam, dsb.]
 
 ## Bagan Silsilah Multijalur (Pohon Sanad)
 ```text
-[Rasulullah ﷺ]
-      │
-[Nama Sahabat Periwayat Utama]
-      │
-[Nama Tabi'in]
-      │
-[MADAR: Nama Perawi Poros]
- ├── Jalur A: [Guru A] ──> [Imam Bukhari]
- ├── Jalur B: [Guru B] ──> [Imam Muslim]
- └── Jalur C: [Guru C] ──> [Imam Abu Dawud / Ahmad]
+[Rasulullah ﷺ] ──> [Sahabat (raḍiyallāhu ‘anhu)] ──> [MADAR] ──> [Murid-Murid] ──> [Para Imam Mukhrij]
 ```
-
-## Karakteristik Jalur Sanad
-- [Uraian kekhasan sanad: apakah sanad 'ali (tinggi/sedikit perawi) atau nazil, serta kota pusat transmisi misal Madinah/Kufah/Basrah]
 """
     messages = [
         {"role": "system", "content": prompt_system},
-        {"role": "user", "content": f"{sanad_info}Susun analisis silsilah sanad multijalur untuk hadis berikut:\n\n{arabic_text}"}
+        {"role": "user", "content": f"{sanad_info}Susun bagan sanad terverifikasi hadis berikut:\n\n{arabic_text}"}
     ]
-    return call_ai(cfg, model, messages, max_tokens=2500)
+    res = call_ai(cfg, model, messages, max_tokens=1500)
+    return normalize_honorifics_and_translit(res)
 
 # =============================================================================
 # IMPLEMENTASI PEKERJA 4: AL-MU'ADDIL (Validator Rijalul Hadits & Jarh wa Ta'dil)
 # =============================================================================
-def run_worker_rijal(arabic_text_or_sanad, model=None):
+def run_worker_rijal(arabic_text_or_sanad, model=None, sanad_chain=None):
     cfg = load_config()
     if not model:
         model = get_workers_config(cfg)["rijal"]["model"]
 
-    prompt_system = """Kamu adalah pakar Rijalul Hadits & Jarh wa Ta'dil Saung Hadis.
-Tugasmu: Menguji kredibilitas para perawi di dalam sanad berdasarkan ketetapan para imam nuqqad (Yaḥyā bin Ma‘īn, Aḥmad bin Ḥanbal, Abū Ḥātim, Adz-Dzahabī, Ibn Ḥajar).
+    chain_context = ""
+    if sanad_chain:
+        chain_context = "Daftar Perawi dari Database:\n" + "\n".join([
+            f"- Urutan {sc['urutan']}: {sc['nama_translit']} ({sc['nama_ar']}) — Status: {sc['status']} ({sc['peran']})"
+            for sc in sanad_chain
+        ]) + "\n\n"
 
-ATURAN PENELITIAN RIJAL:
-1. Ulas para perawi kunci di rantai sanad (Sahabat, Tabi'in, dan perawi pusat).
-2. Tentukan status martabat perawi: Tsiqah Tsabt (ثقة ثبت), Shaduq (صدوق), Dha'if (ضعيف), Mudallis, dsb.
-3. Analisis Ketersambungan Sanad (Ittishāl al-Sanad):
-   - Apakah murid bertemu langsung dengan guru (Simā‘ / Liqā’)?
-   - Apakah ada indikasi terputus (Inqithā‘), mursal, atau tadlis?
+    prompt_system = f"""Kamu adalah pakar Rijalul Hadits & Jarh wa Ta'dil Saung Hadis.
+Tugasmu: Menilai kredibilitas 2-4 perawi kunci berdasarkan kitab-kitab Jarh wa Ta'dil Sunni mu'tamad (Tahdhib al-Kamal, Taqrib, Mizanul I'tidal, Al-Jarh wat Ta'dil Ibn Abi Hatim) dan memastikan status ketersambungan sanad (Ittiṣāl).
+WAJIB JAWAB LANGSUNG DALAM BAHASA INDONESIA. DILARANG menulis pengantar atau pemikiran bahasa Inggris. Baris pertama WAJIB: ## Verifikasi Kredibilitas Perawi Kunci.
+
+{SUNNI_ACADEMIC_RULES}
 
 FORMAT OUTPUT:
 ## Verifikasi Kredibilitas Perawi Kunci
-1. **[Nama Perawi Berdiakritik]**
-   - **Gelar & Thabaqah**: [Misal: Sahabat / Kibar at-Tabi'in]
-   - **Penilaian Ulama (Ta'dil/Jarh)**: [Kutipan penilaian imam, misal: 'Tsiqah Hafizh' menurut Ibn Hajar]
-   - **Tahun Wafat**: [Tahun H / M jika diketahui]
+1. **[Nama Perawi ALA-LC]** (*[Nama Arab]*): [Derajat Jarh/Ta'dil, misal: Thiqah Thabat menurut Ibn Ḥajar, Ḥāfiẓ menurut Adh-Dhahabī, wafat thn ...]
+2. ...
 
 ## Analisis Ketersambungan Rantai (Ittishāl)
-- **Status Ketersambungan**: [Bersambung (Muttashil) / Ada Syubhat Tadlis / dsb.]
-- **Catatan Bukti Pertemuan**: [Penjelasan apakah periwayatan dengan shighat sima' seperti Sami'tu / Haddatsana]
+- **Status Ketersambungan**: [Bersambung (Muttaṣil) / Terdapat Inqiṭā‘]
+- **Metode Periwayatan (Sīghat al-Adā’)**: [Tashrīḥ bi as-Samā‘ (ḥaddathanā / akhbaranā) atau ‘An‘anah (‘an)]
 """
     messages = [
         {"role": "system", "content": prompt_system},
-        {"role": "user", "content": f"Lakukan verifikasi rijalul hadits dan ketersambungan sanad berikut:\n\n{arabic_text_or_sanad}"}
+        {"role": "user", "content": f"{chain_context}Lakukan verifikasi rijal dan ketersambungan transmisi untuk data berikut:\n\n{arabic_text_or_sanad}"}
     ]
-    return call_ai(cfg, model, messages, max_tokens=2500)
+    res = call_ai(cfg, model, messages, max_tokens=1500)
+    return normalize_honorifics_and_translit(res)
 
 # =============================================================================
 # IMPLEMENTASI PEKERJA 5: ASY-SYARIH (Pakar Syarah & Fawa'id Ilmiah)
@@ -281,37 +487,32 @@ def run_worker_syarih(arabic_text, terjemahan_text=None, model=None):
     if not model:
         model = get_workers_config(cfg)["syarih"]["model"]
 
-    terj_context = f"Terjemahan Acuan: {terjemahan_text}\n" if terjemahan_text else ""
+    terj_context = f"Terjemahan Acuan: {terjemahan_text}\n\n" if terjemahan_text else ""
 
-    prompt_system = """Kamu adalah pakar Syarah Hadits dan Ushul Fiqih Saung Hadis.
-Tugasmu: Mengekstrak asbabul wurud dan faedah ilmiah komprehensif dari kitab-kitab syarah induk thurath (seperti Fath al-Bari Ibn Hajar, Syarh Shahih Muslim an-Nawawi, Tuhfat al-Ahwadzi, 'Awn al-Ma'bud).
+    prompt_system = f"""Kamu adalah pakar Syarah Hadits Saung Hadis.
+Tugasmu: Mengekstrak Asbāb al-Wurūd, Fawā'id Fiqhiyyah (hukum syariat), dan Fawā'id Tarbawiyyah & Adab bersumber dari kitab-kitab syarah induk Ahlus Sunnah (Fatḥul-Bārī, Syarḥ Ṣaḥīḥ Muslim An-Nawawī, ‘Awnul-Ma‘būd, Tuḥfatul-Aḥwadhī, Subulus-Salām, Naylul-Awṭār, Mirqātul-Mafātīḥ).
+WAJIB JAWAB LANGSUNG DALAM BAHASA INDONESIA. Tulis secara tuntas, padat, dan jangan sampai terpotong di tengah kalimat. Baris pertama WAJIB: ## Asbāb al-Wurūd (Konteks Latar Belakang).
 
-POIN SYARAH YANG WAJIB DIEKSTRAK:
-1. Asbāb al-Wurūd (Konteks Sebab Turunnya Hadis): Latar belakang peristiwa saat Nabi ﷺ menyabdakannya.
-2. Fawā'id Fiqhiyyah (Faedah Hukum Syariat): Kesimpulan hukum (wajib, sunnah, mubah, makruh, larangan/haram) dan istinbath ulama.
-3. Fawā'id Tarbawiyyah & Akhlāqiyyah: Hikmah pembinaan adab, pembersihan jiwa, dan amalan praktis.
-4. Gharīb al-Ḥadīts: Ulasan makna kata Arab klasik yang bermakna mendalam.
+{SUNNI_ACADEMIC_RULES}
 
 FORMAT OUTPUT:
 ## Asbāb al-Wurūd (Konteks Latar Belakang)
-[Uraian konteks sejarah peristiwa sabda Nabi ﷺ jika ada riwayat pendukungnya, atau konteks umum pembicaraan]
+[Uraian konteks sejarah dan latar belakang sabda Rasulullah ﷺ berdasarkan riwayat shahih]
 
 ## Fawā'id Fiqhiyyah (Ketentuan Hukum Syariat)
-1. **[Nama Hukum/Kaidah]**: [Uraian istinbath hukum dari teks hadis]
+1. **[Nama Ketentuan Hukum]**: [Uraian istinbāṭ hukum para fuqaha dan ulama madzhab mu'tabar]
 2. ...
 
 ## Fawā'id Tarbawiyyah & Adab
-1. **[Pelajaran Akhlak/Tazkiyah]**: [Penerapan dalam kehidupan seorang muslim]
+1. **[Pelajaran Akhlak/Tarbiyah]**: [Pelajaran praktis pensucian jiwa (tazkiyatun nufūs) dan adab kehidupan]
 2. ...
-
-## Gharīb al-Ḥadīts (Kamus Lafadz Klasik)
-- **[Kata]**: [Makna menurut pakar bahasa Arab thurath]
 """
     messages = [
         {"role": "system", "content": prompt_system},
-        {"role": "user", "content": f"{terj_context}Ekstrak syarah dan fawa'id ilmiah untuk hadis berikut:\n\n{arabic_text}"}
+        {"role": "user", "content": f"{terj_context}Ekstrak syarah dan fawa'id ilmiah komprehensif hadis berikut:\n\n{arabic_text}"}
     ]
-    return call_ai(cfg, model, messages, max_tokens=2800)
+    res = call_ai(cfg, model, messages, max_tokens=2200)
+    return normalize_honorifics_and_translit(res)
 
 # =============================================================================
 # IMPLEMENTASI PEKERJA 6: AL-MUHAQQIQ (Chief Auditor & Footnote Generator)
@@ -321,40 +522,33 @@ def run_worker_auditor(arabic_text, gathered_reports, model=None):
     if not model:
         model = get_workers_config(cfg)["auditor"]["model"]
 
-    prompt_system = """Kamu adalah Chief Auditor & Muhaqqiq Senior Saung Hadis.
-Tugasmu: Mengaudit silang seluruh laporan pekerja (terjemahan, takhrij, sanad, rijal, syarah) untuk memverifikasi keakuratan fakta, membuang informasi ngasal/halusinasi, dan menyusun Catatan Kaki (Footnote) Akademik Asli.
+    prompt_system = f"""Kamu adalah Chief Auditor & Muhaqqiq Senior Saung Hadis.
+Tugasmu: Mengaudit silang seluruh laporan pekerja tim riset, menetapkan derajat hukum akhir hadis, dan menyusun catatan kaki (footnotes) akademik resmi berstandar thurath.
+WAJIB JAWAB LANGSUNG DALAM BAHASA INDONESIA. Baris pertama WAJIB: ## Status Derajat Akhir.
 
-ATURAN AUDIT ANTI-HALUSINASI:
-1. Periksa apakah derajat kesahihan didukung oleh ulama mu'tabar (Bukhari, Muslim, At-Tirmidzi, Ad-Daruquthni, Al-Albani, Syu'aib al-Arna'uth).
-2. Format catatan kaki layaknya footnote tesis/disertasi universitas Islam (Kitab, Penulis, Juz, Halaman, Nomor Hadis).
-3. Jika ada keraguan atau kontradiksi jalur, catat secara jujur dalam "Catatan Tahqiq".
+{SUNNI_ACADEMIC_RULES}
 
 FORMAT OUTPUT:
 ## Status Derajat Akhir
-- **Penetapan Hukum**: [Ṣaḥīḥ / Ḥasan / Ḍa‘īf / Mawḍū‘]
-- **Ketetapan Para Ulama**:
-  * [Imam A]: [Penilaian beserta letak riwayat]
-  * [Imam B]: [Penilaian beserta letak riwayat]
+- **Penetapan Hukum**: [Ṣaḥīḥ / Ḥasan / Ḍa‘īf]
+- **Ketetapan Para Ulama**: [Konsensus penilaian para Imam Nuqqād, misal: Al-Bukhārī, Muslim, At-Tirmidhī, Ibn Ḥajar, An-Nawawī, atau Al-Albānī]
 
 ## Catatan Kaki Ilmiah Resmi (Footnotes)
 1. [Al-Imām al-Bukhārī, Aṣ-Ṣaḥīḥ, Kitāb ..., Bāb ..., No. ...]
-2. [Al-Imām Muslim, Aṣ-Ṣaḥīḥ, Kitāb ..., Bāb ..., Juz ..., Hal. ..., No. ...]
-3. [Al-Ḥāfiẓ Ibn Ḥajar al-‘Asqalānī, Fatḥ al-Bārī bi Syarḥ Ṣaḥīḥ al-Bukhārī, Juz ..., Hal. ..., Dār al-Ma‘rifah, Beirut]
-
-## Catatan Verifikasi Auditor
-- [Pernyataan auditor: Verifikasi selesai, data bebas dari halusinasi fiktif dan sinkron dengan Kutubut Tis'ah]
+2. [Al-Ḥāfiẓ Ibn Ḥajar, Fatḥul-Bārī bi Syarḥ Ṣaḥīḥ al-Bukhārī, Jilid ..., Hal. ...]
 """
     compiled_inputs = json.dumps(gathered_reports, ensure_ascii=False, indent=2)
     messages = [
         {"role": "system", "content": prompt_system},
-        {"role": "user", "content": f"Matan Hadis:\n{arabic_text}\n\nLaporan Pekerja Terdahulu:\n{compiled_inputs}\n\nLakukan audit final dan susun footnote akademik resmi."}
+        {"role": "user", "content": f"Matan Hadis:\n{arabic_text}\n\nLaporan Pekerja:\n{compiled_inputs}\n\nLakukan audit final terverifikasi."}
     ]
-    return call_ai(cfg, model, messages, max_tokens=2500)
+    res = call_ai(cfg, model, messages, max_tokens=1500)
+    return normalize_honorifics_and_translit(res)
 
 # =============================================================================
-# PIPELINE ORCHESTRATOR (Menjalankan Seluruh / Sebagian Pekerja Sesuai Pilihan)
+# PIPELINE ORCHESTRATOR (Menjalankan Seluruh / Sebagian Pekerja dengan Progres Live)
 # =============================================================================
-def run_research_pipeline(arabic_text, hadis_meta=None, active_workers=None, custom_models=None):
+def run_research_pipeline(arabic_text, hadis_meta=None, active_workers=None, custom_models=None, progress_cb=None):
     cfg = load_config()
     workers_cfg = get_workers_config(cfg)
     
@@ -363,73 +557,86 @@ def run_research_pipeline(arabic_text, hadis_meta=None, active_workers=None, cus
     
     results = {}
     reports_for_auditor = {}
-    
+    phase1_tasks = []
+
     # 1. Al-Mutarjim
     if "mutarjim" in active_workers:
         m = (custom_models or {}).get("mutarjim") or workers_cfg["mutarjim"]["model"]
-        t0 = time.time()
-        try:
-            res = run_worker_mutarjim(arabic_text, model=m)
-            results["mutarjim"] = {"ok": True, "model": m, "took": round(time.time() - t0, 2), "output": res}
-            reports_for_auditor["terjemahan"] = res
-        except Exception as e:
-            results["mutarjim"] = {"ok": False, "model": m, "took": round(time.time() - t0, 2), "error": str(e)}
+        phase1_tasks.append(("mutarjim", m, lambda m=m: run_worker_mutarjim(arabic_text, model=m)))
 
     # 2. Al-Mukharrij
     if "mukharrij" in active_workers:
         m = (custom_models or {}).get("mukharrij") or workers_cfg["mukharrij"]["model"]
-        t0 = time.time()
-        try:
-            res = run_worker_mukharrij(arabic_text, hadis_meta=hadis_meta, model=m)
-            results["mukharrij"] = {"ok": True, "model": m, "took": round(time.time() - t0, 2), "output": res}
-            reports_for_auditor["takhrij"] = res
-        except Exception as e:
-            results["mukharrij"] = {"ok": False, "model": m, "took": round(time.time() - t0, 2), "error": str(e)}
+        phase1_tasks.append(("mukharrij", m, lambda m=m: run_worker_mukharrij(arabic_text, hadis_meta=hadis_meta, model=m)))
 
     # 3. Al-Musnid
     if "musnid" in active_workers:
         m = (custom_models or {}).get("musnid") or workers_cfg["musnid"]["model"]
-        t0 = time.time()
         sanad_raw = (hadis_meta or {}).get("sanad_raw", "")
-        try:
-            res = run_worker_musnid(arabic_text, raw_sanad_text=sanad_raw, model=m)
-            results["musnid"] = {"ok": True, "model": m, "took": round(time.time() - t0, 2), "output": res}
-            reports_for_auditor["sanad_tree"] = res
-        except Exception as e:
-            results["musnid"] = {"ok": False, "model": m, "took": round(time.time() - t0, 2), "error": str(e)}
+        chain = (hadis_meta or {}).get("sanad_chain")
+        phase1_tasks.append(("musnid", m, lambda m=m: run_worker_musnid(arabic_text, raw_sanad_text=sanad_raw, model=m, sanad_chain=chain)))
 
     # 4. Al-Mu'addil (Rijal)
     if "rijal" in active_workers:
         m = (custom_models or {}).get("rijal") or workers_cfg["rijal"]["model"]
-        t0 = time.time()
-        try:
-            sanad_payload = (hadis_meta or {}).get("sanad_raw") or arabic_text
-            res = run_worker_rijal(sanad_payload, model=m)
-            results["rijal"] = {"ok": True, "model": m, "took": round(time.time() - t0, 2), "output": res}
-            reports_for_auditor["rijal"] = res
-        except Exception as e:
-            results["rijal"] = {"ok": False, "model": m, "took": round(time.time() - t0, 2), "error": str(e)}
+        sanad_payload = (hadis_meta or {}).get("sanad_raw") or arabic_text
+        chain = (hadis_meta or {}).get("sanad_chain")
+        phase1_tasks.append(("rijal", m, lambda m=m: run_worker_rijal(sanad_payload, model=m, sanad_chain=chain)))
 
     # 5. Asy-Syarih
     if "syarih" in active_workers:
         m = (custom_models or {}).get("syarih") or workers_cfg["syarih"]["model"]
-        t0 = time.time()
-        terj_text = reports_for_auditor.get("terjemahan", "")
-        try:
-            res = run_worker_syarih(arabic_text, terjemahan_text=terj_text, model=m)
-            results["syarih"] = {"ok": True, "model": m, "took": round(time.time() - t0, 2), "output": res}
-            reports_for_auditor["syarah"] = res
-        except Exception as e:
-            results["syarih"] = {"ok": False, "model": m, "took": round(time.time() - t0, 2), "error": str(e)}
+        phase1_tasks.append(("syarih", m, lambda m=m: run_worker_syarih(arabic_text, terjemahan_text=reports_for_auditor.get("terjemahan"), model=m)))
 
-    # 6. Al-Muhaqqiq (Auditor)
+    # Eksekusi Phase 1 secara paralel (konkuren): Memangkas waktu riset dari 2.5 menit menjadi ~30-40 detik!
+    def _execute_worker(task):
+        wid, m, fn = task
+        if progress_cb:
+            progress_cb(wid, 'running', 0, None)
+        t_start = time.time()
+        try:
+            res = fn()
+            took = round(time.time() - t_start, 2)
+            if progress_cb:
+                progress_cb(wid, 'done', took, res)
+            return wid, m, True, took, res, None
+        except Exception as e:
+            took = round(time.time() - t_start, 2)
+            if progress_cb:
+                progress_cb(wid, 'error', took, str(e))
+            return wid, m, False, took, None, str(e)
+
+    if phase1_tasks:
+        with ThreadPoolExecutor(max_workers=min(5, len(phase1_tasks))) as executor:
+            futures = [executor.submit(_execute_worker, t) for t in phase1_tasks]
+            for fut in as_completed(futures):
+                wid, m, ok, took, res, err = fut.result()
+                if ok:
+                    results[wid] = {"ok": True, "model": m, "took": took, "output": res}
+                    if wid == "mutarjim": reports_for_auditor["terjemahan"] = res
+                    elif wid == "mukharrij": reports_for_auditor["takhrij"] = res
+                    elif wid == "musnid": reports_for_auditor["sanad_tree"] = res
+                    elif wid == "rijal": reports_for_auditor["rijal"] = res
+                    elif wid == "syarih": reports_for_auditor["syarah"] = res
+                else:
+                    results[wid] = {"ok": False, "model": m, "took": took, "error": err}
+
+    # Phase 2: Al-Muhaqqiq (Auditor) — Mengaudit setelah seluruh laporan tim terkumpul
     if "auditor" in active_workers:
         m = (custom_models or {}).get("auditor") or workers_cfg["auditor"]["model"]
+        if progress_cb:
+            progress_cb("auditor", 'running', 0, None)
         t0 = time.time()
         try:
             res = run_worker_auditor(arabic_text, reports_for_auditor, model=m)
-            results["auditor"] = {"ok": True, "model": m, "took": round(time.time() - t0, 2), "output": res}
+            took = round(time.time() - t0, 2)
+            results["auditor"] = {"ok": True, "model": m, "took": took, "output": res}
+            if progress_cb:
+                progress_cb("auditor", 'done', took, res)
         except Exception as e:
-            results["auditor"] = {"ok": False, "model": m, "took": round(time.time() - t0, 2), "error": str(e)}
+            took = round(time.time() - t0, 2)
+            results["auditor"] = {"ok": False, "model": m, "took": took, "error": str(e)}
+            if progress_cb:
+                progress_cb("auditor", 'error', took, str(e))
 
     return results

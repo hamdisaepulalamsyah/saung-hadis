@@ -96,7 +96,28 @@ const TRANSLIT_REGISTRY = {
     "arnauth": { ar: "الشيخ شعيب الأرنؤوط", translit: "Asy-Syaikh Syu‘ayb al-Arnā’ūṭ (w. 1438 H)" },
     "ahmad syakir": { ar: "الشيخ أحمد شاكر", translit: "Asy-Syaikh Aḥmad Muḥammad Syākir (w. 1377 H)" },
     "an-nawawi": { ar: "الإمام النووي", translit: "Al-Imām an-Nawawī (w. 676 H)" },
-    "nawawi": { ar: "الإمام النووي", translit: "Al-Imām an-Nawawī (w. 676 H)" }
+    "nawawi": { ar: "الإمام النووي", translit: "Al-Imām an-Nawawī (w. 676 H)" },
+    "al-mizzi": { ar: "الحافظ المزي", translit: "Al-Ḥāfiẓ Jamāluddīn al-Mizzī (w. 742 H)" },
+    "mizzi": { ar: "الحافظ المزي", translit: "Al-Ḥāfiẓ Jamāluddīn al-Mizzī (w. 742 H)" },
+    "adh-dhahabi": { ar: "الإمام الذهبي", translit: "Al-Imām Syamsuddīn adh-Dhahabī (w. 748 H)" },
+    "dhahabi": { ar: "الإمام الذهبي", translit: "Al-Imām Syamsuddīn adh-Dhahabī (w. 748 H)" },
+    "ibn abi hatim": { ar: "ابن أبي حاتم الرازي", translit: "Al-Imām Ibn Abī Ḥātim ar-Rāzī (w. 327 H)" },
+    "ibnu abi hatim": { ar: "ابن أبي حاتم الرازي", translit: "Al-Imām Ibn Abī Ḥātim ar-Rāzī (w. 327 H)" },
+    "al-hakim": { ar: "الحاكم النيسابوري", translit: "Al-Ḥākim an-Naisābūrī (w. 405 H)" },
+    "hakim": { ar: "الحاكم النيسابوري", translit: "Al-Ḥākim an-Naisābūrī (w. 405 H)" },
+    "ibn hibban": { ar: "الإمام ابن حبان", translit: "Al-Imām Ibn Ḥibbān (w. 354 H)" },
+    "ibnu hibban": { ar: "الإمام ابن حبان", translit: "Al-Imām Ibn Ḥibbān (w. 354 H)" },
+    "ibn khuzaymah": { ar: "الإمام ابن خزيمة", translit: "Al-Imām Ibn Khuzaymah (w. 311 H)" },
+    "ibnu khuzaymah": { ar: "الإمام ابن خزيمة", translit: "Al-Imām Ibn Khuzaymah (w. 311 H)" },
+    "asy-syawkani": { ar: "الإمام الشوكاني", translit: "Al-Imām Muḥammad asy-Syawkānī (w. 1250 H)" },
+    "syawkani": { ar: "الإمام الشوكاني", translit: "Al-Imām Muḥammad asy-Syawkānī (w. 1250 H)" },
+    "ash-shan'ani": { ar: "الإمام الصنعاني", translit: "Al-Imām Muḥammad bin Ismā‘īl aṣ-Ṣan‘ānī (w. 1182 H)" },
+    "shan'ani": { ar: "الإمام الصنعاني", translit: "Al-Imām Muḥammad bin Ismā‘īl aṣ-Ṣan‘ānī (w. 1182 H)" },
+    "al-baghawi": { ar: "الإمام البغوي", translit: "Al-Imām al-Baghawī (w. 516 H)" },
+    "baghawi": { ar: "الإمام البغوي", translit: "Al-Imām al-Baghawī (w. 516 H)" },
+    "al-mubarakfuri": { ar: "العلامة المباركفوري", translit: "Al-‘Allāmah al-Mubārakfūrī (w. 1353 H)" },
+    "mubarakfuri": { ar: "العلامة المباركفوري", translit: "Al-‘Allāmah al-Mubārakfūrī (w. 1353 H)" },
+    "al-azim abadi": { ar: "العلامة العظيم آبادي", translit: "Syamsul-Ḥaqq al-‘Aẓīm-Ābādī (w. 1329 H)" }
   },
   relations: {
     mutabaah_tammah: {
@@ -2366,9 +2387,18 @@ function buildCardDetailContent(h, q = "") {
     </div>
 
     <div class="tab-panel active tab-panel-matan" style="position: relative;">
-      <div style="display: flex; justify-content: space-between; align-items: flex-start; gap: 16px;">
-        <div class="matan-block arabic" style="flex: 1; margin-top: 0; padding-right: 8px;">${highlightedArabic}</div>
+      <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 10px; flex-wrap: wrap; gap: 8px;">
+        <div style="display: flex; align-items: center; gap: 6px;">
+          <span style="font-size: 11px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.05em; color: var(--tadhhib-gold);">Matan Nabawi</span>
+          <span style="font-size: 11px; color: var(--apple-grey);">· Rasm Utsmani</span>
+        </div>
+        <div class="arabic-tools-bar" style="display: flex; align-items: center; gap: 6px;">
+          <button class="export-btn" style="padding: 3px 8px; font-size: 11px;" onclick="adjustArabicFontSize('${h.id}', -2)" title="Perkecil Ukuran Teks Arab">A-</button>
+          <button class="export-btn" style="padding: 3px 8px; font-size: 11px;" onclick="adjustArabicFontSize('${h.id}', 2)" title="Perbesar Ukuran Teks Arab">A+</button>
+          <button class="export-btn" style="padding: 3px 8px; font-size: 11px;" onclick="copyMatanOnly('${h.id}', event)" title="Salin Matan Arab Saja">Salin Arab</button>
+        </div>
       </div>
+      <div class="matan-block arabic" id="matan-block-${h.id}" style="margin-top: 0; padding-right: 8px;">${highlightedArabic}</div>
       <div class="trans-block">
         <div class="trans-label">Terjemahan Resmi Indonesia</div>
         ${highlightedTerjemah}
@@ -2396,6 +2426,38 @@ function buildCardDetailContent(h, q = "") {
         </div>
         <div class="hukum-auth-kaidah">
           ${authKaidah}
+        </div>
+      </div>
+
+      <!-- 5 Kaidah Keshahihan Hadis (Al-Qawa'id al-Khamsah) -->
+      <div class="kaidah-khamsah-card" style="margin-top: 1.25rem; background: var(--studio-deck); border: 1px solid var(--apple-border); border-radius: 12px; padding: 14px 16px;">
+        <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 8px;">
+          <div style="font-size: 11.5px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.04em; color: var(--tadhhib-gold); display: flex; align-items: center; gap: 6px;">
+            <span>5 Rukun Keshahihan Hadis (القواعد الخمسة)</span>
+          </div>
+          <span style="font-size: 10.5px; color: var(--apple-grey);">Kaidah Ulama Hadis</span>
+        </div>
+        <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 8px; font-size: 11.5px; color: var(--apple-dark);">
+          <div style="padding: 6px 10px; background: var(--studio-surface); border-radius: 8px; border: 1px solid var(--apple-border);">
+            <strong style="color: var(--zanjar-green);">1. Ittiṣāl as-Sanad</strong><br>
+            <span style="color: var(--apple-grey); font-size: 10.5px;">Sanad bersambung tanpa celah perawi terputus.</span>
+          </div>
+          <div style="padding: 6px 10px; background: var(--studio-surface); border-radius: 8px; border: 1px solid var(--apple-border);">
+            <strong style="color: var(--zanjar-green);">2. ‘Adālah ar-Ruwāh</strong><br>
+            <span style="color: var(--apple-grey); font-size: 10.5px;">Seluruh perawi bertaqwa, lurus, dan menjaga muru'ah.</span>
+          </div>
+          <div style="padding: 6px 10px; background: var(--studio-surface); border-radius: 8px; border: 1px solid var(--apple-border);">
+            <strong style="color: var(--zanjar-green);">3. Ḍabṭ ar-Ruwāh</strong><br>
+            <span style="color: var(--apple-grey); font-size: 10.5px;">Kekokohan ingatan hafalan dan catatan naskah.</span>
+          </div>
+          <div style="padding: 6px 10px; background: var(--studio-surface); border-radius: 8px; border: 1px solid var(--apple-border);">
+            <strong style="color: var(--zanjar-green);">4. Salāmah minasy-Syudhūdz</strong><br>
+            <span style="color: var(--apple-grey); font-size: 10.5px;">Tidak menyelisih perawi yang lebih tsiqah.</span>
+          </div>
+          <div style="padding: 6px 10px; background: var(--studio-surface); border-radius: 8px; border: 1px solid var(--apple-border);">
+            <strong style="color: var(--zanjar-green);">5. Salāmah minal-‘Illah</strong><br>
+            <span style="color: var(--apple-grey); font-size: 10.5px;">Bebas cacat tersembunyi yang merusak keshahihan.</span>
+          </div>
         </div>
       </div>
 
@@ -4044,6 +4106,27 @@ function loadMoreBookHadiths() {
   const grid = document.getElementById('book-hadith-num-grid');
   const list = GROUPED_BOOKS[selectedBookName] || [];
   renderBookHadithsGrid(grid, list.length);
+}
+
+function adjustArabicFontSize(id, delta) {
+  const el = document.getElementById(`matan-block-${id}`);
+  if (!el) return;
+  const currentSize = parseFloat(window.getComputedStyle(el).fontSize) || 24;
+  const newSize = Math.max(18, Math.min(38, currentSize + delta));
+  el.style.fontSize = `${newSize}px`;
+  showToast(`Ukuran teks Arab: ${newSize}px`);
+}
+
+async function copyMatanOnly(id, event) {
+  if (event) event.stopPropagation();
+  const h = findHadith(id);
+  if (!h || !h.arabic) return;
+  try {
+    await navigator.clipboard.writeText(h.arabic);
+    showToast("Teks matan Arab berhasil disalin!");
+  } catch(e) {
+    showToast("Gagal menyalin matan.");
+  }
 }
 
 async function copyHadithText(id, event) {

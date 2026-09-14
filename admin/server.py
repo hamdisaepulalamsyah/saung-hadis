@@ -12,7 +12,7 @@
 # 4. ⚡ Live Batch Monitor: Dashboard monitoring & eksekusi batch translator AI otonom
 # 5. Bangun ulang etalase statis
 # =============================================================================
-import sqlite3, json, os, subprocess, sys, time
+import sqlite3, json, os, subprocess, sys, time, re
 from http.server import ThreadingHTTPServer, BaseHTTPRequestHandler
 from urllib.parse import urlparse, parse_qs
 
@@ -31,6 +31,14 @@ from pipeline.research_suite import (
     get_workers_config, save_workers_config, test_single_model,
     run_research_pipeline, WORKER_DEFINITIONS
 )
+# State Progres Riset Multi-Agent Real-time
+CURRENT_RESEARCH_PROGRESS = {
+    "active": False,
+    "hadis_id": None,
+    "started_at": 0,
+    "workers": {}
+}
+
 from pipeline.ai_studio import (
     load_config, save_config, fetch_9router_models, group_models,
     translate_and_extract_faedah, save_to_database
@@ -115,10 +123,10 @@ PAGE = r'''<!DOCTYPE html>
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Saung Hadis — Admin &amp; AI Studio</title>
+<title>Saung Hadis — AI Studio &amp; Panel Riset</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Amiri:ital,wght@0,400;0,700;1,400&family=Inter:wght@400;500;600;700&family=Scheherazade+New:wght@400;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Amiri:ital,wght@0,400;0,700;1,400&family=Scheherazade+New:wght@400;700&display=swap" rel="stylesheet">
 <style>
   :root {
     --bg: #f8fafc;
@@ -126,12 +134,14 @@ PAGE = r'''<!DOCTYPE html>
     --surface-subtle: #f1f5f9;
     --border: #e2e8f0;
     --border-hover: #cbd5e1;
-    --ink: #0f172a;
-    --ink-secondary: #475569;
+    --ink: #090d16;
+    --ink-secondary: #334155;
     --mute: #64748b;
     --accent: #0284c7;
     --accent-light: #e0f2fe;
     --accent-dark: #0369a1;
+    --emerald: #059669;
+    --emerald-light: #ecfdf5;
     --gold: #d97706;
     --gold-light: #fef3c7;
     --ok: #16a34a;
@@ -150,16 +160,18 @@ PAGE = r'''<!DOCTYPE html>
     overflow-x: hidden;
   }
   body {
-    font-family: 'Inter', -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+    font-family: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
     background: var(--bg);
     color: var(--ink);
     line-height: 1.5;
     -webkit-font-smoothing: antialiased;
+    letter-spacing: -0.01em;
   }
   
   /* Header */
   header {
-    background: var(--surface);
+    background: rgba(255, 255, 255, 0.96);
+    backdrop-filter: blur(10px);
     border-bottom: 1px solid var(--border);
     padding: 12px 24px;
     display: flex;
@@ -168,6 +180,7 @@ PAGE = r'''<!DOCTYPE html>
     position: sticky;
     top: 0;
     z-index: 50;
+    box-shadow: 0 1px 3px rgba(15, 23, 42, 0.03);
   }
   .brand {
     display: flex;
@@ -175,38 +188,44 @@ PAGE = r'''<!DOCTYPE html>
     gap: 12px;
   }
   .brand-logo {
-    width: 34px;
-    height: 34px;
-    border-radius: 9px;
-    background: #0f172a;
-    color: #ffffff;
+    width: 36px;
+    height: 36px;
+    border-radius: 10px;
+    background: linear-gradient(135deg, #064e3b 0%, #0f172a 100%);
+    color: #34d399;
     display: flex;
     align-items: center;
     justify-content: center;
-    font-weight: 700;
-    font-size: 17px;
+    font-weight: 800;
+    font-size: 18px;
     letter-spacing: -0.02em;
+    box-shadow: 0 4px 10px rgba(6, 78, 59, 0.25);
   }
   .brand-text h1 {
-    font-size: 15px;
-    font-weight: 700;
+    font-size: 15.5px;
+    font-weight: 800;
     color: var(--ink);
-    letter-spacing: -0.01em;
+    letter-spacing: -0.02em;
+    display: flex;
+    align-items: center;
+    gap: 8px;
   }
   .brand-text p {
     font-size: 11.5px;
     color: var(--mute);
+    font-weight: 500;
   }
   .header-actions {
     display: flex;
     align-items: center;
     gap: 10px;
+    flex-wrap: wrap;
   }
   .badge-status {
-    font-size: 12px;
+    font-size: 11.5px;
     padding: 4px 10px;
     border-radius: 999px;
-    font-weight: 600;
+    font-weight: 700;
     display: inline-flex;
     align-items: center;
     gap: 6px;
@@ -220,17 +239,23 @@ PAGE = r'''<!DOCTYPE html>
     border-color: #fde68a;
   }
   .link-website {
-    font-size: 12.5px;
-    color: var(--ink-secondary);
+    font-size: 12px;
+    color: #ffffff;
+    background: #0f172a;
     text-decoration: none;
-    padding: 5px 10px;
-    border-radius: 6px;
-    border: 1px solid var(--border);
+    padding: 6px 12px;
+    border-radius: 8px;
+    border: 1px solid #0f172a;
+    font-weight: 700;
     transition: all 0.15s;
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
   }
   .link-website:hover {
-    background: var(--surface-subtle);
-    color: var(--ink);
+    background: #1e293b;
+    border-color: #1e293b;
+    transform: translateY(-1px);
   }
 
   /* Nav Tabs */
@@ -644,16 +669,18 @@ PAGE = r'''<!DOCTYPE html>
 
   .arabic-box {
     direction: rtl;
-    font-family: 'Scheherazade New', 'Amiri', serif;
-    font-size: 17px;
-    line-height: 1.8;
-    background: #fafaf9;
-    border: 1px solid var(--border);
-    border-radius: 8px;
-    padding: 12px 14px;
+    font-family: 'Amiri', 'Scheherazade New', serif;
+    font-size: 20px;
+    line-height: 2.2;
+    background: #fffdfa;
+    border: 1px solid #e2d9cb;
+    border-radius: 10px;
+    padding: 14px 16px;
     color: #1c1917;
     width: 100%;
-    min-height: 110px;
+    min-height: 120px;
+    box-shadow: inset 0 1px 3px rgba(0,0,0,0.02);
+    transition: font-size 0.15s ease;
   }
 
   /* Divisions Checklist */
@@ -684,6 +711,56 @@ PAGE = r'''<!DOCTYPE html>
   }
 
   /* Output Viewer */
+  /* Live Research Cockpit & Cards */
+  .worker-live-card {
+    background: #ffffff;
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    padding: 10px 12px;
+    transition: all 0.25s ease;
+  }
+  .worker-live-card.running {
+    border-color: #3b82f6;
+    background: #eff6ff;
+    box-shadow: 0 0 0 1px #3b82f6;
+  }
+  .worker-live-card.done {
+    border-color: #10b981;
+    background: #ecfdf5;
+  }
+  .worker-live-card.error {
+    border-color: #ef4444;
+    background: #fef2f2;
+  }
+  .live-pill {
+    font-size: 10.5px;
+    font-weight: 700;
+    padding: 2px 8px;
+    border-radius: 12px;
+    background: var(--surface-subtle);
+    border: 1px solid var(--border);
+    color: var(--mute);
+  }
+  .live-pill.running {
+    background: #dbeafe;
+    border-color: #93c5fd;
+    color: #1d4ed8;
+  }
+  .live-pill.done {
+    background: #d1fae5;
+    border-color: #6ee7b7;
+    color: #065f46;
+  }
+  .live-pill.error {
+    background: #fee2e2;
+    border-color: #fca5a5;
+    color: #991b1b;
+  }
+  @keyframes spinSlow {
+    from { transform: rotate(0deg); }
+    to { transform: rotate(360deg); }
+  }
+
   .report-viewer {
     background: #ffffff;
     border: 1px solid var(--border);
@@ -808,13 +885,18 @@ PAGE = r'''<!DOCTYPE html>
   <div class="brand">
     <div class="brand-logo">S</div>
     <div class="brand-text">
-      <h1>Saung Hadis — Panel Admin &amp; AI Studio</h1>
-      <p>Database Master Lokal · 9router Multi-Agent Suite</p>
+      <h1>Saung Hadis — AI Studio &amp; Admin Panel</h1>
+      <p>Standar Thurath Ahlus Sunnah wal Jama'ah · Transliterasi CAMeL Lab ALA-LC</p>
     </div>
   </div>
   <div class="header-actions">
+    <button id="btn-sync-9router" class="btn btn-sm" onclick="lakukanSync9router(true)" style="background:#fff; border:1px solid var(--border); font-size:12px; font-weight:700; display:flex; align-items:center; gap:5px; cursor:pointer;" title="Sinkronisasi live dengan 9router untuk mendeteksi penambahan atau penghapusan model">
+      🔄 Sync 9router
+    </button>
     <span class="badge-status" id="header-conn-status">● 9router Siap</span>
-    <a href="http://localhost:3000" target="_blank" class="link-website">Buka Website PWA ↗</a>
+    <span class="badge-status" style="background:#ecfdf5; color:#047857; border-color:#a7f3d0; font-weight:700;">🛡️ Sunni Mu'tabar</span>
+    <span class="badge-status" style="background:#fef3c7; color:#b45309; border-color:#fde68a; font-weight:700;">📚 RAG Sanad SQLite</span>
+    <a href="https://saunghadis.web.id" target="_blank" class="link-website">🌐 Buka saunghadis.web.id ↗</a>
   </div>
 </header>
 
@@ -837,6 +919,33 @@ PAGE = r'''<!DOCTYPE html>
        1. PANEL AI RESEARCH SUITE
        ======================================================== -->
   <div id="panel-ai">
+    <!-- Banner Standar Sunni Thurath & CAMeL Lab ALA-LC -->
+    <div class="card" style="background: linear-gradient(135deg, #064e3b 0%, #0f172a 100%); color:#ffffff; border:none; padding:18px 22px; margin-bottom:18px; box-shadow: 0 10px 25px -5px rgba(6, 78, 59, 0.25);">
+      <div style="display:flex; justify-content:space-between; align-items:flex-start; flex-wrap:wrap; gap:16px;">
+        <div style="flex:1; min-width:280px;">
+          <div style="display:flex; align-items:center; gap:8px; margin-bottom:6px; flex-wrap:wrap;">
+            <span style="background:#10b981; color:#064e3b; font-size:11px; font-weight:800; padding:3px 9px; border-radius:6px; letter-spacing:0.04em;">STANDAR SUNNI THURATH &amp; ALA-LC</span>
+            <span style="background:rgba(255,255,255,0.14); color:#f1f5f9; font-size:11px; font-weight:600; padding:3px 9px; border-radius:6px;">CAMeL Lab Precision</span>
+            <span style="background:rgba(255,255,255,0.14); color:#fef08a; font-size:11px; font-weight:600; padding:3px 9px; border-radius:6px;">RAG Sanad SQLite Live</span>
+          </div>
+          <h2 style="font-size:17.5px; font-weight:800; color:#ffffff; margin:0 0 6px 0; letter-spacing:-0.02em;">Mesin Riset Hadis Berbasis Rujukan Mu'tabar Ahlus Sunnah</h2>
+          <p style="font-size:12.5px; color:#cbd5e1; line-height:1.6; margin:0;">
+            Seluruh pekerja AI beroperasi di bawah filter akademik ketat: wajib merujuk kitab thurath Ahlus Sunnah (<em>Fatḥul-Bārī, Syarḥ Ṣaḥīḥ Muslim, ‘Awnul-Ma‘būd, Tuḥfatul-Aḥwadhī, Subulus-Salām, Naylul-Awṭār, Tahdhīb al-Kamāl, Taqrīb</em>). Dilarang keras mengutip riwayat Syi'ah &amp; aliran menyimpang. Transliterasi baku ALA-LC (CAMeL Lab) dengan penulisan gelar &amp; doa kehormatan utuh tanpa singkatan (<em>raḍiyallāhu ‘anhu</em>, <em>ṣallallāhu ‘alayhi wa sallam</em>, <em>raḥimahullāh</em>).
+          </p>
+        </div>
+        <div style="display:flex; gap:10px; flex-wrap:wrap;">
+          <div style="background:rgba(255,255,255,0.08); padding:10px 14px; border-radius:10px; border:1px solid rgba(255,255,255,0.12); font-size:12px;">
+            <div style="color:#a7f3d0; font-weight:700; font-size:12px;">📖 Rujukan Mu'tabar:</div>
+            <div style="color:#e2e8f0; font-size:11px; margin-top:2px;">Kutubut Tis'ah &amp; Syarah Klasik</div>
+          </div>
+          <div style="background:rgba(255,255,255,0.08); padding:10px 14px; border-radius:10px; border:1px solid rgba(255,255,255,0.12); font-size:12px;">
+            <div style="color:#fde68a; font-weight:700; font-size:12px;">🛡️ Filter Sempalan:</div>
+            <div style="color:#e2e8f0; font-size:11px; margin-top:2px;">Bebas Riwayat Syi'ah &amp; Bid'ah</div>
+          </div>
+        </div>
+      </div>
+    </div>
+
     <!-- Card 1: Divisi Pekerja AI -->
     <div class="card">
       <div class="card-header">
@@ -846,8 +955,10 @@ PAGE = r'''<!DOCTYPE html>
             Pilih model 9router untuk setiap pekerja. Bebas pilih model gratis atau premium sesuai API key Bos.
           </div>
         </div>
-        <div style="display:flex; gap:8px; align-items:center;">
+        <div style="display:flex; gap:8px; align-items:center; flex-wrap:wrap;">
           <span id="ai-models-count-badge" class="badge-status">Memuat model...</span>
+          <button class="btn btn-sm" onclick="tesSemuaPekerja()" style="background:#4338ca; color:#fff; border-color:#3730a3; font-weight:600;" title="Uji koneksi seluruh 6 pekerja sekaligus ke 9Router">🧪 Tes Semua Pekerja</button>
+          <button class="btn btn-sm" onclick="lakukanSync9router(true)" title="Cek perubahan model di 9router secara live">🔄 Sync Live</button>
           <button class="btn btn-primary" onclick="simpanSemuaPekerja()">💾 Simpan Penugasan Tim</button>
         </div>
       </div>
@@ -856,10 +967,11 @@ PAGE = r'''<!DOCTYPE html>
       <div class="quick-bar">
         <span style="font-size:12px; font-weight:600; color:var(--ink);">⚡ Preset Model Rekomendasi Bos:</span>
         <div style="display:flex; gap:6px; flex-wrap:wrap;">
-          <button class="btn btn-sm btn-gold" onclick="terapkanSatuModel('Th/deepseek-v4.1-flash:free')">🌟 Semua: Token Harbor DeepSeek v4.1 (Rekomendasi Bos · Stabil &amp; Gratis)</button>
-          <button class="btn btn-sm" onclick="terapkanSatuModel('Kira/qwen3.8-flash-free')">⚡ Semua: Kira Qwen 3.8 Flash (Super Cepat &amp; Gratis)</button>
-          <button class="btn btn-sm" onclick="terapkanSatuModel('Th/mimo-v2.5:free')">🚀 Semua: Token Harbor MiMo 2.5 (Gratis)</button>
-          <button class="btn btn-sm" onclick="terapkanSatuModel('Bd/deepseek-ai/DeepSeek-V4.1-Flash')">🦌 Semua: BitDeer DeepSeek</button>
+          <button class="btn btn-sm" style="background:#059669; color:#fff; border-color:#047857; font-weight:700;" onclick="terapkanSatuModel('cbai/deepseek-v4.1-flash')" title="Setel ke-6 pekerja ke DeepSeek v4.1 Flash (CodeBuddy - 100% Gratis & Super Kencang ~1.5s)">⚡ Semua: DeepSeek v4.1 Flash (CBAI ~1.5s)</button>
+          <button class="btn btn-sm" style="background:#7c3aed; color:#fff; border-color:#6d28d9; font-weight:700;" onclick="terapkanPresetDreamTeam()" title="Kombinasi paling pintar: DeepSeek v4.1 Flash + Claude Sonnet 4.6 + OpenCode MiMo">🧠 Dream Team Cerdas (DeepSeek + Sonnet + MiMo)</button>
+          <button class="btn btn-sm" style="background:#0284c7; color:#fff; border-color:#0369a1; font-weight:600;" onclick="terapkanPresetSpesialisasi()" title="Setel tiap pekerja ke combo spesialisnya (Tanpa Kira & Gemini)">⚡ Combo Spesialisasi Peran</button>
+          <button class="btn btn-sm btn-gold" style="background:#1d4ed8; color:#fff; border-color:#1e40af; font-weight:600;" onclick="terapkanSatuModel('SaungHadis-Turbo')" title="Rotasi tercepat multi-provider non-Kira/Gemini">🚀 Semua: SaungHadis-Turbo</button>
+          <button class="btn btn-sm" onclick="terapkanSatuModel('PyxisBot')" title="Gunakan combo asli PyxisBot milik Bos">🤖 Semua: PyxisBot (Combo Asli Bos)</button>
           <button class="btn btn-sm" onclick="terapkanModelPilihanKeSemua()">🔗 Samakan ke Model Pekerja 1</button>
         </div>
       </div>
@@ -2141,9 +2253,21 @@ PAGE = r'''<!DOCTYPE html>
                 <label class="div-label" style="font-size:12px;">
                   <input type="checkbox" id="chk-auto-save" checked> 💾 Otomatis simpan riset ke DB
                 </label>
+                <label class="div-label" style="font-size:12px; color:var(--gold); font-weight:600;" title="Bila dicentang, hadis yang faedahnya masih template bawaan lama (26.997 hadis) akan ikut dikaji & disempurnakan oleh Tim AI">
+                  <input type="checkbox" id="chk-upgrade-generic"> 💎 Sempurnakan faedah template (26.997)
+                </label>
+                <label class="div-label" style="font-size:12px; font-weight:700; color:var(--primary); display:flex; align-items:center; gap:4px;">
+                  👥 Pekerja Serentak:
+                  <select id="sel-concurrency" style="padding:2px 8px; font-size:12px; border-radius:6px; border:1px solid var(--border); font-weight:700; background:var(--card-bg); color:var(--ink);">
+                    <option value="1">1 Hadis (Normal)</option>
+                    <option value="3" selected>3 Hadis Serentak (Cepat 3x ⚡)</option>
+                    <option value="5">5 Hadis Serentak (Turbo 5x 🚀)</option>
+                    <option value="8">8 Hadis Serentak (Super Turbo 8x 🔥)</option>
+                  </select>
+                </label>
               </div>
               <div>
-                <button id="btn-autopilot" class="btn btn-sm btn-primary" onclick="toggleAutoPilot()" style="background:#059669; border-color:#059669;">
+                <button id="btn-autopilot" class="btn btn-sm btn-primary" onclick="toggleAutoPilot()" style="background:#059669; border-color:#059669; font-size:12.5px; padding:6px 14px;">
                   ▶ Mulai Riset Otomatis
                 </button>
               </div>
@@ -2152,9 +2276,25 @@ PAGE = r'''<!DOCTYPE html>
               <span id="autopilot-status-text">Siap. Klik "Mulai Riset Otomatis" untuk menjalankan seluruh tim tanpa perlu klik manual.</span>
               <span id="autopilot-counter" style="font-weight:600; color:var(--ink);"></span>
             </div>
+            
+            <!-- Multi-Worker Live Dashboard -->
+            <div id="multi-worker-card" style="display:none; margin-top:10px; padding:12px; background:var(--card-bg, #f4f4f5); border-radius:8px; border:1px solid var(--border);">
+              <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:8px;">
+                <span style="font-size:11.5px; font-weight:700; color:var(--ink);">👷 AKTIVITAS PEKERJA PARALEL</span>
+                <span id="multi-worker-rate" style="font-size:11.5px; color:var(--ok); font-weight:600;"></span>
+              </div>
+              <div id="multi-worker-slots" style="display:grid; grid-template-columns:repeat(auto-fit, minmax(130px, 1fr)); gap:8px;"></div>
+            </div>
           </div>
 
-          <label>MATAN ARAB HADIS:</label>
+          <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:6px;">
+            <label style="margin:0; font-weight:700;">MATAN ARAB HADIS (Teks Asli &amp; Harakat):</label>
+            <div style="display:flex; gap:4px; align-items:center;">
+              <button type="button" class="btn btn-sm" onclick="ubahFontMatan(-2)" title="Perkecil Font Arab" style="padding:2px 8px; font-weight:700;">A-</button>
+              <button type="button" class="btn btn-sm" onclick="ubahFontMatan(2)" title="Perbesar Font Arab" style="padding:2px 8px; font-weight:700;">A+</button>
+              <button type="button" class="btn btn-sm" onclick="salinMatanArab()" title="Salin Teks Arab" style="padding:2px 8px;">📋 Salin Arab</button>
+            </div>
+          </div>
           <textarea id="ai-matan" class="arabic-box" placeholder="Teks Arab hadis...">حَدَّثَنَا الْحُمَيْدِيُّ عَبْدُ اللَّهِ بْنُ الزُّبَيْرِ قَالَ حَدَّثَنَا سُفْيَانُ قَالَ حَدَّثَنَا يَحْيَى بْنُ سَعِيدٍ الْأَنْصَارِيُّ قَالَ أَخْبَرَنِي مُحَمَّدُ بْنُ إِبْرَاهِيمَ التَّيْمِيُّ أَنَّهُ سَمِعَ عَلْقَمَةَ بْنَ وَقَّاصٍ اللَّيْثِيَّ يَقُولُ سَمِعْتُ عُمَرَ بْنَ الْخَطَّابِ رَضِيَ اللَّهُ عَنْهُ عَلَى الْمِنْبَرِقَالَ سَمِعْتُ رَسُولَ اللَّهِ صَلَّى اللَّهُ عَلَيْهِ وَسَلَّمَ يَقُولُ إِنَّمَا الْأَعْمَالُ بِالنِّيَّاتِ وَإِنَّمَا لِكُلِّ امْرِئٍ مَا نَوَى فَمَنْ كَانَتْ هِجْرَتُهُ إِلَى دُنْيَا يُصِيبُهَا أَوْ إِلَى امْرَأَةٍ يَنْكِحُهَا فَهِجْرَتُهُ إِلَى مَا هَاجَرَ إِلَيْهِ</textarea>
 
           <label style="margin-top:14px;">PILIH DIVISI PEKERJA YANG DITUGASKAN:</label>
@@ -2471,6 +2611,15 @@ PAGE = r'''<!DOCTYPE html>
             <option value="500">500 Hadis Disempurnakan</option>
           </select>
         </div>
+        <div style="flex:1; min-width:140px;">
+          <label>Pekerja Serentak:</label>
+          <select id="batch-concurrency-select" style="width:100%;">
+            <option value="1">1 Hadis (Normal)</option>
+            <option value="3" selected>3 Hadis Serentak (Cepat 3x ⚡)</option>
+            <option value="5">5 Hadis Serentak (Turbo 5x 🚀)</option>
+            <option value="8">8 Hadis Serentak (Super Turbo 8x 🔥)</option>
+          </select>
+        </div>
         <div style="display:flex; gap:8px; align-items:flex-end;">
           <button id="btn-start-batch" class="btn btn-primary" onclick="mulaiBatch()" style="background:#059669; border-color:#059669;">
             ▶ Mulai Batch Otomatis
@@ -2484,9 +2633,14 @@ PAGE = r'''<!DOCTYPE html>
         </div>
       </div>
       <div style="margin-top:10px; padding-top:8px; border-top:1px dashed var(--border); display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:8px;">
-        <label class="div-label" style="font-size:12px; font-weight:600; cursor:pointer;">
-          <input type="checkbox" id="batch-smart-skip" checked> ⚡ Smart Skip: Lewati hadis yang sudah lengkap (hemat kuota &amp; waktu)
-        </label>
+        <div style="display:flex; gap:16px; align-items:center; flex-wrap:wrap;">
+          <label class="div-label" style="font-size:12px; font-weight:600; cursor:pointer;">
+            <input type="checkbox" id="batch-smart-skip" checked> ⚡ Smart Skip: Lewati hadis yang sudah lengkap
+          </label>
+          <label class="div-label" style="font-size:12px; font-weight:600; color:var(--gold); cursor:pointer;" title="Sempurnakan hadis yang masih fawaid generic template bawaan (26.997 hadis)">
+            <input type="checkbox" id="batch-strict-mode"> 💎 Sempurnakan faedah template (26.997)
+          </label>
+        </div>
         <span style="font-size:11px; color:var(--mute);">Posisi Checkpoint tersimpan permanen di <code>batch_checkpoint.json</code></span>
       </div>
     </div>
@@ -2553,6 +2707,59 @@ PAGE = r'''<!DOCTYPE html>
   <div style="margin-top:14px; text-align:right; display:flex; justify-content:flex-end; gap:8px;">
     <button class="btn" onclick="dlg.close()">Batal</button>
     <button class="btn btn-primary" onclick="kirim()">Simpan</button>
+  </div>
+</dialog>
+
+<!-- Modal Pop-up Log Hasil Uji Model 9Router -->
+<dialog id="dlg_test_log" style="border:1px solid var(--border); border-radius:12px; padding:0; width:92%; max-width:680px; box-shadow:0 25px 50px -12px rgba(0,0,0,0.25); background:#fff; overflow:hidden;">
+  <div style="padding:16px 20px; border-bottom:1px solid var(--border); display:flex; justify-content:space-between; align-items:center; background:#f8fafc;">
+    <div>
+      <h3 id="modal-log-title" style="margin:0; font-size:16px; font-weight:700; color:var(--ink); display:flex; align-items:center; gap:8px;">
+        📋 Log Uji Model 9Router
+      </h3>
+      <p id="modal-log-subtitle" style="margin:2px 0 0 0; font-size:12px; color:var(--ink-secondary);">Detail status koneksi &amp; analisis error</p>
+    </div>
+    <button onclick="dlg_test_log.close()" style="background:none; border:none; font-size:22px; cursor:pointer; color:#64748b; line-height:1;">✕</button>
+  </div>
+  
+  <div style="padding:20px; overflow-y:auto; max-height:70vh; display:flex; flex-direction:column; gap:14px;">
+    <!-- Grid Ringkasan -->
+    <div style="display:grid; grid-template-columns: 1fr 1fr 1.5fr; gap:10px;">
+      <div style="background:#f1f5f9; padding:10px 12px; border-radius:8px;">
+        <div style="font-size:11px; color:#64748b; font-weight:700;">STATUS KONEKSI</div>
+        <div id="modal-log-status" style="font-size:15px; font-weight:700; margin-top:3px;">-</div>
+      </div>
+      <div style="background:#f1f5f9; padding:10px 12px; border-radius:8px;">
+        <div style="font-size:11px; color:#64748b; font-weight:700;">WAKTU RESPON</div>
+        <div id="modal-log-latency" style="font-size:15px; font-weight:700; margin-top:3px;">-</div>
+      </div>
+      <div style="background:#f1f5f9; padding:10px 12px; border-radius:8px;">
+        <div style="font-size:11px; color:#64748b; font-weight:700;">MODEL DIUJI</div>
+        <div id="modal-log-model" style="font-size:12px; font-weight:700; margin-top:3px; word-break:break-all;">-</div>
+      </div>
+    </div>
+
+    <!-- Diagnosis Pintar -->
+    <div id="modal-log-diag-box" style="padding:12px 14px; border-radius:8px; border:1px solid #cbd5e1; background:#f8fafc;">
+      <div style="font-size:12px; font-weight:700; color:#334155; margin-bottom:4px; display:flex; align-items:center; gap:6px;">
+        <span>💡 Analisis &amp; Solusi Pintar:</span>
+      </div>
+      <div id="modal-log-diagnosis" style="font-size:13px; color:#1e293b; line-height:1.5; font-weight:500;">-</div>
+      <div id="modal-log-suggestion" style="font-size:12px; color:#0369a1; margin-top:6px; font-weight:600;">-</div>
+    </div>
+
+    <!-- Raw Log dari 9Router -->
+    <div>
+      <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:6px;">
+        <span style="font-size:12px; font-weight:700; color:#475569;">📜 Raw Log Response dari 9Router:</span>
+        <button class="btn btn-sm" onclick="salinRawLog()" style="font-size:11px; padding:3px 8px;">📋 Salin Log</button>
+      </div>
+      <pre id="modal-log-raw" style="background:#0f172a; color:#f8fafc; padding:12px; border-radius:8px; font-size:11px; font-family:Consolas, Monaco, monospace; white-space:pre-wrap; word-break:break-all; max-height:220px; overflow-y:auto; margin:0; border:1px solid #334155;"></pre>
+    </div>
+  </div>
+
+  <div style="padding:12px 20px; border-top:1px solid var(--border); display:flex; justify-content:flex-end; gap:8px; background:#f8fafc;">
+    <button class="btn btn-sm btn-primary" onclick="dlg_test_log.close()">Tutup</button>
   </div>
 </dialog>
 
@@ -2660,35 +2867,117 @@ function bangunEtalase(){
 /* ========================================================
    AI STUDIO & MULTI-AGENT SUITE
    ======================================================== */
-function muatAIStudio(){
-  fetch('/api/ai_models').then(r => r.json()).then(modelsData => {
-    aiModelsList = modelsData;
-    document.getElementById('ai-models-count-badge').textContent = `● 9router: ${modelsData.total} Model`;
-    document.getElementById('header-conn-status').textContent = `● 9router Aktif (${modelsData.total} Model)`;
+let lastKnownModelCount = 0;
+let autoSyncInterval = null;
 
-    fetch('/api/workers_config').then(r => r.json()).then(wData => {
+async function lakukanSync9router(manual = false){
+  const btnSync = document.getElementById('btn-sync-9router');
+  const badge = document.getElementById('ai-models-count-badge');
+  const connBadge = document.getElementById('header-conn-status');
+  
+  if(btnSync){
+    btnSync.disabled = true;
+    btnSync.innerHTML = '🔄 Menyinkronkan...';
+  }
+  if(manual){
+    showToast('🔄 Menghubungi 9router API secara live...', 'info', 2000);
+  }
+
+  try {
+    const res = await fetch('/api/sync_9router');
+    const data = await res.json();
+    
+    if(btnSync){
+      btnSync.disabled = false;
+      btnSync.innerHTML = '🔄 Sync 9router';
+    }
+
+    if(data.ok){
+      aiModelsList = data;
+      aiModelsData = data;
+      const count = data.total;
+      
+      if(badge) {
+        badge.textContent = `● 9router: ${count} Model (Live)`;
+        badge.className = 'badge-status ok';
+      }
+      if(connBadge) {
+        connBadge.textContent = `● 9router Aktif (${count} Model)`;
+        connBadge.className = 'badge-status ok';
+      }
+      
+      const wRes = await fetch('/api/workers_config');
+      const wData = await wRes.json();
       aiWorkersConfig = wData.workers || {};
+      
       renderWorkersCards(aiWorkersConfig, aiModelsList);
-      ambilHadis();
-    });
-  }).catch(e => {
-    document.getElementById('ai-models-count-badge').textContent = 'Gagal terhubung ke 9router';
-    document.getElementById('ai-models-count-badge').className = 'badge-status warn';
+      renderBatchModelSelect(aiModelsList);
+
+      // Cek apakah ada model yang di-heal otomatis karena dihapus di 9router
+      if(data.healed && Object.keys(data.healed).length > 0){
+        for(const [k, v] of Object.entries(data.healed)){
+          const workerName = v.worker || k;
+          showToast(`⚠️ Model '${v.old}' telah dihapus di 9router! Pekerja '${workerName}' otomatis dialihkan ke '${v.new}'.`, 'warn', 9000);
+        }
+      } else if(manual){
+        showToast(`✅ Sinkronisasi live sukses! Ditemukan ${count} model aktif di 9router.`, 'ok', 4000);
+      }
+      
+      if(lastKnownModelCount > 0 && lastKnownModelCount !== count && !manual){
+        showToast(`⚡ Terdeteksi perubahan model di 9router (${lastKnownModelCount} ➔ ${count} model). Dropdown pekerja telah disinkronkan!`, 'warn', 6000);
+      }
+      lastKnownModelCount = count;
+    } else {
+      if(manual) showToast(`❌ Gagal sinkronisasi 9router: ${data.error || 'Timeout'}`, 'err');
+    }
+  } catch(e){
+    if(btnSync){
+      btnSync.disabled = false;
+      btnSync.innerHTML = '🔄 Sync 9router';
+    }
+    console.error('Sync 9router error:', e);
+    if(manual) showToast('❌ Gagal menghubungi 9router: ' + e.message, 'err');
+  }
+}
+
+function muatAIStudio(){
+  lakukanSync9router(false).then(() => {
+    ambilHadis();
   });
+  
+  // Heartbeat Auto-Sync: cek perubahan 9router tiap 45 detik
+  if(!autoSyncInterval){
+    autoSyncInterval = setInterval(() => {
+      lakukanSync9router(false);
+    }, 45000);
+  }
 }
 
 function renderWorkersCards(workers, modelsData){
   const container = document.getElementById('workers-container');
+  if(!container) return;
+  
+  // Catat pilihan yang sedang dipilih Bos di DOM agar TIDAK TERTIMPA oleh auto-sync
+  const activeDomSelections = {};
+  document.querySelectorAll('.worker-select').forEach(sel => {
+    const wid = sel.id.replace('select-worker-', '');
+    if(sel.value) activeDomSelections[wid] = sel.value;
+  });
+
   container.innerHTML = '';
 
   const groups = modelsData.groups || {};
   const provs = Object.keys(groups).sort((a,b) => {
     const la = a.toLowerCase();
     const lb = b.toLowerCase();
+    if(la.includes('combo')) return -1;
+    if(lb.includes('combo')) return 1;
     if(la === 'th') return -1;
     if(lb === 'th') return 1;
     if(la === 'kira') return -1;
     if(lb === 'kira') return 1;
+    if(la === 'oc') return -1;
+    if(lb === 'oc') return 1;
     if(la === 'bd') return -1;
     if(lb === 'bd') return 1;
     return la.localeCompare(lb);
@@ -2701,16 +2990,22 @@ function renderWorkersCards(workers, modelsData){
     let optsHtml = '';
     for(const prov of provs){
       let provLabel = `Provider: ${prov.toUpperCase()} (${groups[prov].length} model)`;
-      if(prov.toLowerCase() === 'th') provLabel = `🌟 TOKEN HARBOR (Rekomendasi Bos · Stabil & Gratis)`;
+      if(prov.toLowerCase().includes('combo')) provLabel = `🚀 9ROUTER COMBOS (Anti-Antre & Failover Otomatis)`;
+      else if(prov.toLowerCase() === 'th') provLabel = `🌟 TOKEN HARBOR (Rekomendasi Bos · Stabil & Gratis)`;
       else if(prov.toLowerCase() === 'kira') provLabel = `⚡ KIRA (Free & Cepat)`;
+      else if(prov.toLowerCase() === 'oc') provLabel = `💡 OPENCODE FREE`;
       else if(prov.toLowerCase() === 'bd') provLabel = `🦌 BITDEER`;
 
       optsHtml += `<optgroup label="${provLabel}">`;
       for(const m of groups[prov]){
         let tag = '';
-        if(m.id === 'Th/deepseek-v4.1-flash:free') tag = ' [STABIL REKOMENDASI BOS]';
+        if(m.is_combo || prov.toLowerCase().includes('combo')){
+          const countM = m.combo_models ? m.combo_models.length : 'Multi';
+          tag = ` [COMBO ${countM} MODEL FAILOVER]`;
+        } else if(m.id === 'Th/deepseek-v4.1-flash:free') tag = ' [STABIL REKOMENDASI BOS]';
         else if(m.id.toLowerCase().includes('free') || m.id.includes(':free')) tag = ' [GRATIS]';
-        const sel = (m.id === w.model) ? 'selected' : '';
+        const targetModel = activeDomSelections[wid] || w.model;
+        const sel = (m.id === targetModel) ? 'selected' : '';
         optsHtml += `<option value="${m.id}" ${sel}>${m.id}${tag}</option>`;
       }
       optsHtml += '</optgroup>';
@@ -2724,17 +3019,18 @@ function renderWorkersCards(workers, modelsData){
             <div class="worker-name">${w.title}</div>
             <div class="worker-ar">${w.ar_title}</div>
           </div>
-          <span id="status-worker-${wid}" class="worker-status-badge">Siaga</span>
+          <span id="status-worker-${wid}" class="worker-status-badge" onclick="bukaModalLog('${wid}')" style="cursor:pointer;" title="Klik untuk lihat detail log status">Siaga</span>
         </div>
         <div class="worker-desc">${w.desc}</div>
       </div>
       <div class="worker-footer">
         <label style="font-size:11px; margin-bottom:4px;">MODEL 9ROUTER PILIHAN:</label>
-        <div style="display:flex; gap:6px;">
-          <select id="select-worker-${wid}" class="worker-select" style="flex:1; font-size:12px; padding:6px 8px;">
+        <div style="display:flex; gap:6px; align-items:center;">
+          <select id="select-worker-${wid}" class="worker-select" onchange="gantiModelWorker('${wid}', this.value)" style="flex:1; font-size:12px; padding:6px 8px;">
             ${optsHtml}
           </select>
-          <button class="btn btn-sm" onclick="tesModelPekerja('${wid}')" title="Tes apakah model ini aktif">🔍 Tes</button>
+          <button class="btn btn-sm" id="btn-test-${wid}" onclick="tesModelPekerja('${wid}')" title="Uji koneksi model ini ke 9Router">🔍 Tes</button>
+          <button class="btn btn-sm" id="btn-log-${wid}" onclick="bukaModalLog('${wid}')" style="display:none; font-size:11px; padding:5px 8px; background:#f1f5f9; border:1px solid #cbd5e1; font-weight:600;" title="Lihat detail log & diagnosis 9Router">📋 Log</button>
         </div>
       </div>
     `;
@@ -2742,34 +3038,145 @@ function renderWorkersCards(workers, modelsData){
   }
 }
 
-function tesModelPekerja(wid){
+const LAST_TEST_LOGS = {};
+
+async function tesModelPekerja(wid){
   const sel = document.getElementById(`select-worker-${wid}`);
   const statusEl = document.getElementById(`status-worker-${wid}`);
+  const btnLog = document.getElementById(`btn-log-${wid}`);
+  const btnTest = document.getElementById(`btn-test-${wid}`);
   if(!sel || !statusEl) return;
   const model = sel.value;
 
-  statusEl.textContent = '⏳ Menguji...';
+  let sec = 0;
+  statusEl.textContent = '⏳ Menguji (0s)...';
   statusEl.className = 'worker-status-badge';
+  if(btnTest) btnTest.disabled = true;
 
-  fetch('/api/test_model', {
-    method: 'POST',
-    headers: { 'Content-Type': 'application/json' },
-    body: JSON.stringify({ model })
-  }).then(r => r.json()).then(d => {
+  const timer = setInterval(() => {
+    sec++;
+    if(sec <= 8){
+      statusEl.textContent = `⏳ Menguji (${sec}s)...`;
+    }
+  }, 1000);
+
+  const controller = new AbortController();
+  const timeoutId = setTimeout(() => controller.abort(), 9000);
+
+  try {
+    const res = await fetch('/api/test_model', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({ model }),
+      signal: controller.signal
+    });
+    const d = await res.json();
+    clearInterval(timer);
+    clearTimeout(timeoutId);
+    if(btnTest) btnTest.disabled = false;
+
+    // Simpan log lengkap untuk dilihat Bos kapan saja
+    LAST_TEST_LOGS[wid] = d;
+    if(btnLog) btnLog.style.display = 'inline-flex';
+
     if(d.ok){
       statusEl.textContent = `✅ Aktif (${d.took}s)`;
       statusEl.className = 'worker-status-badge ok';
+      showToast(`✅ Model [${d.model}] aktif & lancar (${d.took}s)!`, 'ok', 3500);
     } else {
-      statusEl.textContent = `❌ Gagal (${d.took}s)`;
+      const code = d.status_code || 'Gagal';
+      statusEl.textContent = `❌ ${code} (${d.took}s)`;
       statusEl.className = 'worker-status-badge err';
-      alert(`Model [${model}] gagal merespons: ${d.error}
-
-Silakan pilih model lain.`);
+      showToast(`❌ Model [${model}] gagal: ${d.diagnosis || d.error}`, 'err', 6500);
     }
-  }).catch(e => {
-    statusEl.textContent = '❌ Error';
+  } catch(e){
+    clearInterval(timer);
+    clearTimeout(timeoutId);
+    if(btnTest) btnTest.disabled = false;
+    const isTimeout = e.name === 'AbortError';
+    const errObj = {
+      ok: false,
+      model: model,
+      status_code: isTimeout ? 'Timeout' : 'Koneksi Error',
+      took: sec,
+      diagnosis: isTimeout ? '⏳ 9Router antre atau timeout (>8 detik). Silakan coba lagi atau gunakan model combo SaungHadis-Turbo.' : `⚠️ Gagal menghubungi server: ${e.message}`,
+      suggested_fix: 'Periksa koneksi internet atau pilih model dari provider ag/Kira.',
+      raw_log: isTimeout ? 'Client aborted request after 9s timeout' : `Fetch Error: ${e.message}`,
+      timestamp: new Date().toLocaleTimeString()
+    };
+    LAST_TEST_LOGS[wid] = errObj;
+    if(btnLog) btnLog.style.display = 'inline-flex';
+
+    statusEl.textContent = isTimeout ? '❌ Timeout (8s)' : '❌ Error';
     statusEl.className = 'worker-status-badge err';
+    showToast(isTimeout ? `❌ Model [${model}] timeout (>8s) di 9Router.` : `❌ Error koneksi: ${e.message}`, 'err', 5000);
+  }
+}
+
+function bukaModalLog(wid){
+  const log = LAST_TEST_LOGS[wid];
+  const dlg = document.getElementById('dlg_test_log');
+  if(!dlg) return;
+
+  const wCfg = (aiWorkersConfig && aiWorkersConfig[wid]) ? aiWorkersConfig[wid] : { title: wid };
+  document.getElementById('modal-log-title').innerHTML = `📋 Log Uji: ${wCfg.title || wid}`;
+
+  if(!log){
+    document.getElementById('modal-log-subtitle').textContent = 'Pekerja ini belum diuji sejak halaman dibuka.';
+    document.getElementById('modal-log-status').textContent = 'Belum Diuji';
+    document.getElementById('modal-log-status').style.color = '#64748b';
+    document.getElementById('modal-log-latency').textContent = '-';
+    document.getElementById('modal-log-model').textContent = document.getElementById(`select-worker-${wid}`)?.value || '-';
+    document.getElementById('modal-log-diagnosis').textContent = 'Klik tombol 🔍 Tes untuk menguji koneksi model ini ke 9Router.';
+    document.getElementById('modal-log-suggestion').textContent = '';
+    document.getElementById('modal-log-raw').textContent = 'Belum ada data log.';
+    dlg.showModal();
+    return;
+  }
+
+  document.getElementById('modal-log-subtitle').textContent = `Waktu Uji: ${log.timestamp || '-'} · Pekerja: ${wCfg.title || wid}`;
+
+  const statusEl = document.getElementById('modal-log-status');
+  statusEl.textContent = log.ok ? `200 OK (Aktif)` : (log.status_code || 'Gagal');
+  statusEl.style.color = log.ok ? '#16a34a' : '#dc2626';
+
+  document.getElementById('modal-log-latency').textContent = `${log.took || 0} detik`;
+  document.getElementById('modal-log-model').textContent = log.model || '-';
+
+  const diagBox = document.getElementById('modal-log-diag-box');
+  if(log.ok){
+    diagBox.style.background = '#f0fdf4';
+    diagBox.style.borderColor = '#bbf7d0';
+  } else {
+    diagBox.style.background = '#fef2f2';
+    diagBox.style.borderColor = '#fecaca';
+  }
+
+  document.getElementById('modal-log-diagnosis').textContent = log.diagnosis || (log.ok ? 'Model normal dan aktif.' : log.error || 'Terjadi kesalahan');
+  document.getElementById('modal-log-suggestion').textContent = log.suggested_fix ? `💡 Solusi: ${log.suggested_fix}` : '';
+  document.getElementById('modal-log-raw').textContent = log.raw_log || log.reply || 'Tidak ada raw payload.';
+
+  dlg.showModal();
+}
+
+function salinRawLog(){
+  const raw = document.getElementById('modal-log-raw').textContent;
+  if(!raw) return;
+  navigator.clipboard.writeText(raw).then(() => {
+    showToast('📋 Raw log berhasil disalin ke clipboard!', 'ok', 3000);
   });
+}
+
+async function tesSemuaPekerja(){
+  const workerIds = Object.keys(aiWorkersConfig || {
+    mutarjim:1, mukharrij:1, musnid:1, rijal:1, syarih:1, auditor:1
+  });
+  showToast(`🧪 Menguji seluruh ${workerIds.length} pekerja secara berurutan...`, 'info', 3000);
+
+  for(const wid of workerIds){
+    await tesModelPekerja(wid);
+  }
+  showToast(`🏁 Pengujian selesai! Klik tombol 📋 Log pada masing-masing pekerja untuk melihat rincian.`, 'ok', 6000);
 }
 
 function showToast(msg, type='info', duration=4000){
@@ -2794,11 +3201,116 @@ function showToast(msg, type='info', duration=4000){
   }, duration);
 }
 
+function gantiModelWorker(wid, modelName){
+  // Otomatis simpan ke backend agar tidak ter-reset ke model lama
+  const mapping = {};
+  document.querySelectorAll('.worker-select').forEach(sel => {
+    const id = sel.id.replace('select-worker-', '');
+    mapping[id] = sel.value;
+  });
+  mapping[wid] = modelName;
+
+  fetch('/api/workers_config', {
+    method: 'POST',
+    headers: { 'Content-Type': 'application/json' },
+    body: JSON.stringify({ workers: mapping })
+  }).then(r => r.json()).then(d => {
+    if(d.ok){
+      showToast(`💾 Model pekerja [${wid}] otomatis disimpan: ${modelName}`, 'ok', 3000);
+    }
+  });
+}
+
 function terapkanSatuModel(modelName){
+  const mapping = {};
   document.querySelectorAll('.worker-select').forEach(sel => {
     sel.value = modelName;
+    const wid = sel.id.replace('select-worker-', '');
+    mapping[wid] = modelName;
   });
-  showToast(`Semua pekerja disetel ke model: [${modelName}]. Klik "Simpan Penugasan Tim" untuk mematenkan.`, 'ok', 5000);
+
+  // Otomatis simpan ke backend agar permanen
+  fetch('/api/workers_config', {
+    method: 'POST',
+    headers: { 'Content-Type': 'application/json' },
+    body: JSON.stringify({ workers: mapping })
+  }).then(r => r.json()).then(d => {
+    if(d.ok){
+      showToast(`✅ Seluruh pekerja disetel & disimpan ke model: [${modelName}]`, 'ok', 4000);
+    }
+  });
+}
+
+function terapkanPresetBedaProvider(){
+  const mapping = {
+    'mutarjim': 'oc/mimo-v2.5-free',
+    'mukharrij': 'Vyce/deepseek-v4-flash',
+    'musnid': 'SaungHadis-Musnid',
+    'rijal': 'Vyce/claude-sonnet-4-6',
+    'syarih': 'oc/mimo-v2.5-free',
+    'auditor': 'Vyce/deepseek-v4-flash'
+  };
+  for(const [wid, modelName] of Object.entries(mapping)){
+    const sel = document.getElementById(`select-worker-${wid}`);
+    if(sel) sel.value = modelName;
+  }
+  fetch('/api/workers_config', {
+    method: 'POST',
+    headers: { 'Content-Type': 'application/json' },
+    body: JSON.stringify({ workers: mapping })
+  }).then(r => r.json()).then(d => {
+    if(d.ok){
+      showToast('🎯 Preset Beda Provider (OpenCode + Vyce + Token Harbor) diterapkan & disimpan!', 'ok', 4500);
+    }
+  });
+}
+
+function terapkanPresetDreamTeam(){
+  const mapping = {
+    'mutarjim': 'cbai/deepseek-v4.1-flash',
+    'mukharrij': 'cbai/deepseek-v4.1-flash',
+    'musnid': 'SaungHadis-Musnid',
+    'rijal': 'Vyce/claude-sonnet-4-6',
+    'syarih': 'oc/mimo-v2.5-free',
+    'auditor': 'cbai/deepseek-v4.1-flash'
+  };
+  for(const [wid, modelName] of Object.entries(mapping)){
+    const sel = document.getElementById(`select-worker-${wid}`);
+    if(sel) sel.value = modelName;
+  }
+  fetch('/api/workers_config', {
+    method: 'POST',
+    headers: { 'Content-Type': 'application/json' },
+    body: JSON.stringify({ workers: mapping })
+  }).then(r => r.json()).then(d => {
+    if(d.ok){
+      showToast('🧠 Dream Team Cerdas (DeepSeek v4.1 Flash + Claude Sonnet 4.6 + MiMo) berhasil diterapkan & disimpan!', 'ok', 4500);
+    }
+  });
+}
+
+function terapkanPresetSpesialisasi(){
+  const mapping = {
+    'mutarjim': 'SaungHadis-Mutarjim',
+    'mukharrij': 'SaungHadis-Mukharrij',
+    'musnid': 'SaungHadis-Musnid',
+    'rijal': 'Vyce/claude-sonnet-4-6',
+    'syarih': 'SaungHadis-Mutarjim',
+    'auditor': 'SaungHadis-Mukharrij'
+  };
+  for(const [wid, modelName] of Object.entries(mapping)){
+    const sel = document.getElementById(`select-worker-${wid}`);
+    if(sel) sel.value = modelName;
+  }
+  fetch('/api/workers_config', {
+    method: 'POST',
+    headers: { 'Content-Type': 'application/json' },
+    body: JSON.stringify({ workers: mapping })
+  }).then(r => r.json()).then(d => {
+    if(d.ok){
+      showToast('⚡ Combo Spesialisasi Peran (Bebas Kira & Gemini) berhasil diterapkan & disimpan!', 'ok', 4500);
+    }
+  });
 }
 
 function terapkanModelPilihanKeSemua(){
@@ -2830,12 +3342,18 @@ function simpanSemuaPekerja(){
 function updateHadisStatusBadge(data){
   const badge = document.getElementById('hadis-status-badge');
   if(!badge) return;
-  if(data && data.is_complete){
+  if(data && data.is_bad_terj){
+    badge.className = 'badge-status err';
+    badge.textContent = '❌ Terjemah Cacat / Teks Inggris';
+  } else if(data && data.is_generic_fawaid){
+    badge.className = 'badge-status warn';
+    badge.textContent = '⚡ Faedah Template Bawaan (Bisa Di-upgrade)';
+  } else if(data && data.is_complete){
     badge.className = 'badge-status';
-    badge.textContent = '✓ Data Lengkap Sempurna';
+    badge.textContent = '✓ Riset Ilmiah Lengkap Sempurna';
   } else {
     badge.className = 'badge-status warn';
-    badge.textContent = '⚠️ Belum Lengkap / Perlu Sempurnakan';
+    badge.textContent = '⚠️ Belum Lengkap / Perlu Riset';
   }
 }
 
@@ -2848,21 +3366,45 @@ function navHadis(delta){
 }
 
 function lompatKeTargetBelumLengkap(){
+  const chkUpgrade = document.getElementById('chk-upgrade-generic');
+  const isStrict = chkUpgrade && chkUpgrade.checked ? 1 : 0;
   showToast('Mencari hadis yang belum lengkap...', 'info', 2000);
-  fetch('/api/hadis_next_target').then(r => r.json()).then(d => {
+  fetch(`/api/hadis_next_target?strict=${isStrict}`).then(r => r.json()).then(d => {
     if(d.ok && d.target_id){
       document.getElementById('ai-hid').value = d.target_id;
       ambilHadis();
       showToast(`Ditemukan Hadis #${d.target_id} yang belum lengkap.`, 'warn', 4000);
     } else {
-      showToast('Semua hadis di database sudah lengkap sempurna! 🎉', 'ok', 5000);
+      showToast('Semua hadis sesuai filter sudah lengkap! 🎉', 'ok', 5000);
     }
+  });
+}
+
+function ubahFontMatan(delta){
+  const el = document.getElementById('ai-matan');
+  if(!el) return;
+  const cur = parseInt(window.getComputedStyle(el).fontSize, 10) || 20;
+  const next = Math.max(14, Math.min(34, cur + delta));
+  el.style.fontSize = next + 'px';
+}
+
+function salinMatanArab(){
+  const el = document.getElementById('ai-matan');
+  if(!el || !el.value) return;
+  navigator.clipboard.writeText(el.value).then(() => {
+    showToast('✅ Teks Arab hadis berhasil disalin ke clipboard!', 'ok', 2000);
+  }).catch(() => {
+    el.select();
+    document.execCommand('copy');
+    showToast('✅ Teks Arab disalin!', 'ok', 2000);
   });
 }
 
 function ambilHadis(onSuccess){
   const hid = document.getElementById('ai-hid').value || 1;
-  fetch(`/api/hadis_matan?id=${hid}`).then(r => r.json()).then(d => {
+  const chkUpgrade = document.getElementById('chk-upgrade-generic');
+  const isStrict = chkUpgrade && chkUpgrade.checked ? 1 : 0;
+  fetch(`/api/hadis_matan?id=${hid}&strict=${isStrict}`).then(r => r.json()).then(d => {
     if(d.ok){
       document.getElementById('ai-matan').value = d.matan_ar;
       document.getElementById('ai-suite-msg').textContent = '';
@@ -2879,11 +3421,158 @@ function ambilHadis(onSuccess){
 let autoPilotRunning = false;
 let autoPilotSkipped = 0;
 let autoPilotProcessed = 0;
+let autoPilotStartTime = 0;
+let sharedTargetQueue = [];
+let targetFetchInProgress = false;
+
+function updateAutoPilotSpeedText(){
+  if(!autoPilotStartTime || autoPilotProcessed === 0) return;
+  const elapsedMin = (Date.now() - autoPilotStartTime) / 60000;
+  if(elapsedMin > 0){
+    const rate = Math.round(autoPilotProcessed / elapsedMin * 10) / 10;
+    const rateEl = document.getElementById('multi-worker-rate');
+    if(rateEl) rateEl.textContent = `⚡ Kecepatan: ~${rate} hadis/menit`;
+  }
+}
+
+async function runSingleWorkerThread(workerIndex, concurrency, isStrict, chkSkip, chkSave, activeWorkers, customModels){
+  const slotEl = document.getElementById(`worker-slot-${workerIndex}`);
+  
+  while(autoPilotRunning){
+    let hid = null;
+    if(sharedTargetQueue.length > 0){
+      hid = sharedTargetQueue.shift();
+    } else {
+      if(!targetFetchInProgress){
+        targetFetchInProgress = true;
+        try {
+          const currentHid = parseInt(document.getElementById('ai-hid').value, 10) || 1;
+          const r = await fetch(`/api/hadis_batch_targets?from_id=${currentHid}&limit=30&strict=${isStrict}`);
+          const d = await r.json();
+          if(d.ok && d.targets && d.targets.length > 0){
+            d.targets.forEach(t => { if(!sharedTargetQueue.includes(t)) sharedTargetQueue.push(t); });
+            if(sharedTargetQueue.length > 0){
+              hid = sharedTargetQueue.shift();
+              const lastInBatch = sharedTargetQueue[sharedTargetQueue.length - 1] || hid;
+              document.getElementById('ai-hid').value = lastInBatch + 1;
+            }
+          }
+        } catch(e) {
+          console.error('Batch fetch error', e);
+        } finally {
+          targetFetchInProgress = false;
+        }
+      }
+    }
+
+    if(!hid){
+      if(slotEl) slotEl.innerHTML = `<div style="font-weight:700; color:var(--mute); font-size:11.5px;">Pekerja #${workerIndex}</div><div style="font-size:11px; color:var(--ok);">Menunggu antrean...</div>`;
+      await new Promise(r => setTimeout(r, 600));
+      if(sharedTargetQueue.length === 0 && !targetFetchInProgress){
+        // Coba lagi sekali
+        await new Promise(r => setTimeout(r, 1000));
+        if(sharedTargetQueue.length === 0) break;
+      }
+      continue;
+    }
+
+    if(slotEl){
+      slotEl.innerHTML = `
+        <div style="font-weight:700; color:var(--primary); font-size:11.5px;">👷 Pekerja #${workerIndex}</div>
+        <div style="font-size:12px; font-weight:700; margin:2px 0;">⚡ Hadis #${hid}</div>
+        <div style="font-size:10.5px; color:var(--mute);">Mengkaji riset AI...</div>
+      `;
+    }
+
+    // Ambil matan hadis
+    let hadisData = null;
+    try {
+      const res = await fetch(`/api/hadis_matan?id=${hid}&strict=${isStrict}`);
+      hadisData = await res.json();
+    } catch(err) {
+      continue;
+    }
+
+    if(!hadisData || !hadisData.ok) continue;
+
+    if(chkSkip && chkSkip.checked && hadisData.is_complete){
+      autoPilotSkipped++;
+      const counter = document.getElementById('autopilot-counter');
+      if(counter) counter.textContent = `Dilewati: ${autoPilotSkipped} | Disempurnakan: ${autoPilotProcessed}`;
+      continue;
+    }
+
+    const tStart = Date.now();
+    try {
+      const rres = await fetch('/api/run_research', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({
+          hadis_id: hid,
+          text: hadisData.matan_ar,
+          workers: activeWorkers,
+          custom_models: customModels
+        })
+      });
+      const rd = await rres.json();
+      const took = Math.round((Date.now() - tStart) / 100) / 10;
+
+      if(rd.ok){
+        if(chkSave && chkSave.checked){
+          await fetch('/api/ai_save', {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify({
+              hadis_id: hid,
+              results: rd.results
+            })
+          });
+        }
+
+        autoPilotProcessed++;
+        const counter = document.getElementById('autopilot-counter');
+        if(counter) counter.textContent = `Dilewati: ${autoPilotSkipped} | Disempurnakan: ${autoPilotProcessed}`;
+        updateAutoPilotSpeedText();
+
+        if(slotEl){
+          slotEl.innerHTML = `
+            <div style="font-weight:700; color:var(--ok); font-size:11.5px;">✅ Pekerja #${workerIndex}</div>
+            <div style="font-size:12px; font-weight:700; margin:2px 0;">Hadis #${hid} Selesai</div>
+            <div style="font-size:10px; color:var(--ok);">${took}s • Tersimpan</div>
+          `;
+        }
+
+        // Tampilkan hadis terkini di preview jika pekerja #1 atau berkala
+        if(workerIndex === 1 || autoPilotProcessed % concurrency === 0){
+          document.getElementById('ai-hid').value = hid;
+          document.getElementById('ai-matan').value = hadisData.matan_ar;
+          latestResearchResults = rd.results || {};
+          renderResultDisplay();
+          updateHadisStatusBadge(hadisData);
+        }
+      } else {
+        if(slotEl){
+          slotEl.innerHTML = `
+            <div style="font-weight:700; color:var(--err); font-size:11.5px;">❌ Pekerja #${workerIndex}</div>
+            <div style="font-size:12px; font-weight:700; margin:2px 0;">Hadis #${hid} Gagal</div>
+            <div style="font-size:10px; color:var(--err);">${rd.error || 'Error'}</div>
+          `;
+        }
+      }
+    } catch(err) {
+      console.error('Worker thread error', err);
+    }
+  }
+}
 
 async function toggleAutoPilot(){
   const btn = document.getElementById('btn-autopilot');
   const banner = document.getElementById('autopilot-status-text');
   const counter = document.getElementById('autopilot-counter');
+  const multiCard = document.getElementById('multi-worker-card');
+  const multiSlots = document.getElementById('multi-worker-slots');
+  const selConcurrency = document.getElementById('sel-concurrency');
+  const concurrency = selConcurrency ? parseInt(selConcurrency.value, 10) || 1 : 1;
 
   if(autoPilotRunning){
     autoPilotRunning = false;
@@ -2895,75 +3584,237 @@ async function toggleAutoPilot(){
     return;
   }
 
+  // Pre-flight check: pastikan model 9router tersinkron
+  await lakukanSync9router(false);
+
   autoPilotRunning = true;
+  autoPilotStartTime = Date.now();
   btn.textContent = '⏸ Jeda Riset Otomatis';
   btn.style.background = '#dc2626';
   btn.style.borderColor = '#dc2626';
-  showToast('▶ Riset otomatis dimulai...', 'ok');
+  showToast(`▶ Menjalankan riset dengan ${concurrency} pekerja serentak...`, 'ok');
 
   const chkSkip = document.getElementById('chk-auto-skip');
   const chkSave = document.getElementById('chk-auto-save');
+  const chkUpgrade = document.getElementById('chk-upgrade-generic');
+  const isStrict = chkUpgrade && chkUpgrade.checked ? 1 : 0;
 
-  let hid = parseInt(document.getElementById('ai-hid').value, 10) || 1;
+  const activeWorkers = [];
+  ['mutarjim','mukharrij','musnid','rijal','syarih','auditor'].forEach(wid => {
+    const chk = document.getElementById(`chk-${wid}`);
+    if(chk && chk.checked) activeWorkers.push(wid);
+  });
+  if(activeWorkers.length === 0) activeWorkers.push('mutarjim', 'syarih');
 
-  while(autoPilotRunning && hid <= 38932){
-    document.getElementById('ai-hid').value = hid;
-    banner.textContent = `⚡ Meneliti Hadis #${hid}...`;
-    counter.textContent = `Dilewati: ${autoPilotSkipped} | Disempurnakan: ${autoPilotProcessed}`;
+  const customModels = {};
+  activeWorkers.forEach(wid => {
+    const sel = document.getElementById(`select-worker-${wid}`);
+    if(sel) customModels[wid] = sel.value;
+  });
 
-    let hadisData = null;
-    try {
-      const res = await fetch(`/api/hadis_matan?id=${hid}`);
-      hadisData = await res.json();
-    } catch(err) {
-      banner.textContent = `❌ Koneksi error pada Hadis #${hid}`;
-      await new Promise(r => setTimeout(r, 2000));
-      hid++;
-      continue;
-    }
-
-    if(!hadisData || !hadisData.ok){
-      hid++;
-      continue;
-    }
-
-    updateHadisStatusBadge(hadisData);
-
-    if(chkSkip && chkSkip.checked && hadisData.is_complete){
-      autoPilotSkipped++;
-      counter.textContent = `Dilewati: ${autoPilotSkipped} | Disempurnakan: ${autoPilotProcessed}`;
-      banner.textContent = `⏩ [LEWATI] Hadis #${hid} sudah lengkap sempurna. Melompat...`;
-      hid++;
-      await new Promise(r => setTimeout(r, 40));
-      continue;
-    }
-
-    document.getElementById('ai-matan').value = hadisData.matan_ar;
-    banner.textContent = `🤖 Mengkaji Hadis #${hid} dengan Tim AI...`;
-
-    try {
-      await jalankanRisetTimPromise();
-      autoPilotProcessed++;
-      counter.textContent = `Dilewati: ${autoPilotSkipped} | Disempurnakan: ${autoPilotProcessed}`;
-
-      if(chkSave && chkSave.checked){
-        await simpanHasilSuiteKeDBPromise();
+  if(concurrency > 1){
+    // MODE PARALEL (MULTI-WORKER)
+    if(multiCard) multiCard.style.display = 'block';
+    banner.textContent = `🚀 Riset Berjalan: ${concurrency} Pekerja Serentak Aktif`;
+    
+    // Inisialisasi slot pekerja di UI
+    if(multiSlots){
+      multiSlots.innerHTML = '';
+      for(let i = 1; i <= concurrency; i++){
+        const div = document.createElement('div');
+        div.id = `worker-slot-${i}`;
+        div.style.cssText = 'background:#fff; border:1px solid var(--border); border-radius:6px; padding:8px 10px; text-align:center; box-shadow:0 1px 2px rgba(0,0,0,0.03);';
+        div.innerHTML = `<div style="font-weight:700; color:var(--primary); font-size:11.5px;">👷 Pekerja #${i}</div><div style="font-size:11px; color:var(--mute);">Menyiapkan...</div>`;
+        multiSlots.appendChild(div);
       }
-    } catch(err) {
-      console.error('Error riset Hadis #' + hid, err);
     }
 
-    hid++;
-    await new Promise(r => setTimeout(r, 1200));
-  }
+    sharedTargetQueue = [];
+    const workerPromises = [];
+    for(let i = 1; i <= concurrency; i++){
+      workerPromises.push(runSingleWorkerThread(i, concurrency, isStrict, chkSkip, chkSave, activeWorkers, customModels));
+    }
 
-  if(hid > 38932){
-    autoPilotRunning = false;
-    btn.textContent = '▶ Mulai Riset Otomatis';
-    btn.style.background = '#059669';
-    banner.textContent = '🎉 Seluruh 38.932 hadis telah selesai diteliti!';
-    showToast('Seluruh hadis selesai diproses!', 'ok', 6000);
+    await Promise.all(workerPromises);
+
+    if(!autoPilotRunning){
+      banner.textContent = '⏸ Riset otomatis dijeda.';
+    } else {
+      autoPilotRunning = false;
+      btn.textContent = '▶ Mulai Riset Otomatis';
+      btn.style.background = '#059669';
+      banner.textContent = '🎉 Seluruh hadis antrean telah selesai diteliti!';
+      showToast('Seluruh hadis selesai diproses!', 'ok', 6000);
+    }
+  } else {
+    // MODE SINGLE (1 PEKERJA)
+    if(multiCard) multiCard.style.display = 'none';
+    let hid = parseInt(document.getElementById('ai-hid').value, 10) || 1;
+
+    while(autoPilotRunning && hid <= 38932){
+      document.getElementById('ai-hid').value = hid;
+      banner.textContent = `⚡ Meneliti Hadis #${hid}...`;
+      counter.textContent = `Dilewati: ${autoPilotSkipped} | Disempurnakan: ${autoPilotProcessed}`;
+
+      let hadisData = null;
+      try {
+        const res = await fetch(`/api/hadis_matan?id=${hid}&strict=${isStrict}`);
+        hadisData = await res.json();
+      } catch(err) {
+        banner.textContent = `❌ Koneksi error pada Hadis #${hid}`;
+        await new Promise(r => setTimeout(r, 2000));
+        hid++;
+        continue;
+      }
+
+      if(!hadisData || !hadisData.ok){
+        hid++;
+        continue;
+      }
+
+      updateHadisStatusBadge(hadisData);
+
+      if(chkSkip && chkSkip.checked && hadisData.is_complete){
+        autoPilotSkipped++;
+        counter.textContent = `Dilewati: ${autoPilotSkipped} | Disempurnakan: ${autoPilotProcessed}`;
+        banner.textContent = `⏩ [LEWATI] Hadis #${hid} sudah lengkap sempurna. Melompat...`;
+        hid++;
+        await new Promise(r => setTimeout(r, 40));
+        continue;
+      }
+
+      document.getElementById('ai-matan').value = hadisData.matan_ar;
+      banner.textContent = `🤖 Mengkaji Hadis #${hid} dengan Tim AI...`;
+
+      try {
+        await jalankanRisetTimPromise();
+        autoPilotProcessed++;
+        counter.textContent = `Dilewati: ${autoPilotSkipped} | Disempurnakan: ${autoPilotProcessed}`;
+        updateAutoPilotSpeedText();
+
+        if(chkSave && chkSave.checked){
+          await simpanHasilSuiteKeDBPromise();
+        }
+      } catch(err) {
+        console.error('Error riset Hadis #' + hid, err);
+      }
+
+      hid++;
+      await new Promise(r => setTimeout(r, 800));
+    }
+
+    if(hid > 38932){
+      autoPilotRunning = false;
+      btn.textContent = '▶ Mulai Riset Otomatis';
+      btn.style.background = '#059669';
+      banner.textContent = '🎉 Seluruh 38.932 hadis telah selesai diteliti!';
+      showToast('Seluruh hadis selesai diproses!', 'ok', 6000);
+    }
   }
+}
+
+let livePollInterval = null;
+let liveStopwatchInterval = null;
+
+function mulaiTampilanRisetAktif(hid, activeWorkers, customModels){
+  const resBox = document.getElementById('ai-research-result');
+  const pBadge = document.getElementById('research-progress-badge');
+  const latSpan = document.getElementById('research-latency');
+  
+  if(pBadge){
+    pBadge.textContent = 'Riset Sedang Berjalan...';
+    pBadge.className = 'badge-status warn';
+  }
+  if(latSpan) latSpan.textContent = '';
+
+  const titles = {
+    mutarjim: { name: 'Al-Mutarjim', icon: '🌐', role: 'Penerjemah & Transliterasi Baku Syariat' },
+    mukharrij: { name: 'Al-Mukharrij', icon: '📚', role: 'Takhrij & Katalog Mukhrij Kutubut Tis‘ah' },
+    musnid: { name: 'Al-Musnid', icon: '🧬', role: 'Silsilah Sanad Multijalur & Madār' },
+    rijal: { name: "Al-Mu'addil", icon: '⚖️', role: 'Validasi Rijal & Jarh wa Ta‘dil' },
+    syarih: { name: 'Asy-Syarih', icon: '📖', role: "Syarah & Fawā'id Ilmiah" },
+    auditor: { name: 'Al-Muhaqqiq', icon: '🕵️', role: 'Audit Anti-Halusinasi & Catatan Kaki' }
+  };
+
+  let cardsHtml = '';
+  activeWorkers.forEach(wid => {
+    const info = titles[wid] || { name: wid, icon: '🤖', role: 'Divisi Peneliti' };
+    const model = customModels[wid] || 'Default 9router';
+    cardsHtml += `
+      <div class="worker-live-card" id="live-card-${wid}">
+        <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:4px;">
+          <span style="font-weight:700; font-size:13px; color:var(--ink);">${info.icon} ${info.name}</span>
+          <span class="live-pill" id="live-pill-${wid}">Menunggu antrean...</span>
+        </div>
+        <div style="font-size:11.5px; color:var(--mute); margin-bottom:5px;">${info.role}</div>
+        <div style="font-size:11px; font-family:monospace; color:var(--accent);">${esc(model)}</div>
+      </div>
+    `;
+  });
+
+  resBox.innerHTML = `
+    <div style="padding:14px 10px;">
+      <div style="background:var(--surface-subtle); border:1px solid var(--border); border-radius:8px; padding:12px 14px; margin-bottom:14px; display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:8px;">
+        <div style="display:flex; align-items:center; gap:10px;">
+          <div style="font-size:22px; animation:spinSlow 2s linear infinite;">⏳</div>
+          <div>
+            <div style="font-weight:700; font-size:13.5px; color:var(--ink);">Tim AI Sedang Mengkaji Hadis #${hid}</div>
+            <div style="font-size:11.5px; color:var(--mute);">Kajian multi-divisi beroperasi via 9router API</div>
+          </div>
+        </div>
+        <div>
+          <span id="live-stopwatch" style="font-family:monospace; font-weight:700; font-size:14px; color:var(--accent); background:#ffffff; padding:4px 10px; border-radius:6px; border:1px solid var(--border); box-shadow:0 1px 2px rgba(0,0,0,0.05);">⏱ 0.0s</span>
+        </div>
+      </div>
+      <div style="display:grid; grid-template-columns:repeat(auto-fit, minmax(210px, 1fr)); gap:10px;">
+        ${cardsHtml}
+      </div>
+    </div>
+  `;
+
+  // Stopwatch interval
+  if(liveStopwatchInterval) clearInterval(liveStopwatchInterval);
+  const startT = Date.now();
+  liveStopwatchInterval = setInterval(() => {
+    const el = document.getElementById('live-stopwatch');
+    if(el){
+      const sec = ((Date.now() - startT) / 1000).toFixed(1);
+      el.textContent = `⏱ ${sec}s`;
+    }
+  }, 100);
+
+  // Polling status interval
+  if(livePollInterval) clearInterval(livePollInterval);
+  livePollInterval = setInterval(() => {
+    fetch('/api/research_status').then(r => r.json()).then(d => {
+      if(d.ok && d.progress && d.progress.workers){
+        for(const [wid, info] of Object.entries(d.progress.workers)){
+          const card = document.getElementById(`live-card-${wid}`);
+          const pill = document.getElementById(`live-pill-${wid}`);
+          if(card && pill){
+            if(info.status === 'running'){
+              card.className = 'worker-live-card running';
+              pill.className = 'live-pill running';
+              pill.textContent = 'Sedang meneliti...';
+            } else if(info.status === 'done'){
+              card.className = 'worker-live-card done';
+              pill.className = 'live-pill done';
+              pill.textContent = `✓ Selesai (${info.took}s)`;
+            } else if(info.status === 'error'){
+              card.className = 'worker-live-card error';
+              pill.className = 'live-pill error';
+              pill.textContent = 'Gagal';
+            }
+          }
+        }
+      }
+    }).catch(() => {});
+  }, 700);
+}
+
+function hentikanTampilanRisetAktif(){
+  if(liveStopwatchInterval) { clearInterval(liveStopwatchInterval); liveStopwatchInterval = null; }
+  if(livePollInterval) { clearInterval(livePollInterval); livePollInterval = null; }
 }
 
 function jalankanRisetTimPromise(){
@@ -2984,9 +3835,7 @@ function jalankanRisetTimPromise(){
       if(sel) customModels[wid] = sel.value;
     });
 
-    const pBadge = document.getElementById('research-progress-badge');
-    pBadge.textContent = 'Riset Berlangsung...';
-    pBadge.className = 'badge-status warn';
+    mulaiTampilanRisetAktif(hid, activeWorkers, customModels);
 
     fetch('/api/run_research', {
       method: 'POST',
@@ -2998,15 +3847,21 @@ function jalankanRisetTimPromise(){
         custom_models: customModels
       })
     }).then(r => r.json()).then(d => {
+      hentikanTampilanRisetAktif();
+      const pBadge = document.getElementById('research-progress-badge');
       if(d.ok){
         latestResearchResults = d.results || {};
         pBadge.textContent = 'Riset Selesai ✅';
         pBadge.className = 'badge-status';
         document.getElementById('btn-simpan-suite').disabled = false;
         renderResultDisplay();
+      } else {
+        pBadge.textContent = 'Riset Gagal ❌';
+        pBadge.className = 'badge-status err';
       }
       resolve(d);
     }).catch(err => {
+      hentikanTampilanRisetAktif();
       resolve({ ok: false, error: err.message });
     });
   });
@@ -3017,7 +3872,7 @@ function simpanHasilSuiteKeDBPromise(){
     const hid = document.getElementById('ai-hid').value;
     const resBox = document.getElementById('ai-research-result');
     const text = resBox.innerText || resBox.textContent;
-    if(!text || text.includes('Belum ada hasil')){ resolve(false); return; }
+    if(!text || text.includes('Belum ada hasil') || text.includes('Sedang Mengkaji')){ resolve(false); return; }
 
     fetch('/api/ai_save', {
       method: 'POST',
@@ -3025,9 +3880,14 @@ function simpanHasilSuiteKeDBPromise(){
       body: JSON.stringify({
         hadis_id: hid,
         text: text,
-        model: 'Multi-Agent Research Suite'
+        model: 'Multi-Agent Research Suite',
+        results: latestResearchResults
       })
     }).then(r => r.json()).then(d => {
+      if(d && d.ok){
+        updateHadisStatusBadge({ is_complete: true });
+        showToast(`✅ Hadis #${hid} berhasil disempurnakan & disimpan ke database!`, 'ok', 3500);
+      }
       resolve(d.ok);
     }).catch(() => resolve(false));
   });
@@ -3063,17 +3923,9 @@ function jalankanRisetTim(){
 
   btn.disabled = true;
   btn.textContent = '⏳ Tim Peneliti AI Sedang Bekerja...';
-  pBadge.textContent = 'Riset Berlangsung...';
-  pBadge.className = 'badge-status warn';
-  resBox.innerHTML = `
-    <div style="padding:20px; text-align:center; color:var(--mute);">
-      <div style="font-size:24px; margin-bottom:8px;">⏳</div>
-      <b>Menghubungi 9router Multi-Agent Suite...</b><br>
-      Sedang memproses transliterasi syar'i, takhrij, silsilah sanad, rijal, syarah, dan catatan kaki.
-    </div>
-  `;
-  latSpan.textContent = '';
   document.getElementById('ai-suite-msg').textContent = '';
+
+  mulaiTampilanRisetAktif(hid, activeWorkers, customModels);
 
   const t0 = Date.now();
   fetch('/api/run_research', {
@@ -3086,6 +3938,7 @@ function jalankanRisetTim(){
       custom_models: customModels
     })
   }).then(r => r.json()).then(d => {
+    hentikanTampilanRisetAktif();
     btn.disabled = false;
     btn.textContent = '🚀 Jalankan Riset Multi-Agent';
     const took = ((Date.now() - t0)/1000).toFixed(2);
@@ -3104,6 +3957,7 @@ function jalankanRisetTim(){
       saveBtn.disabled = true;
     }
   }).catch(err => {
+    hentikanTampilanRisetAktif();
     btn.disabled = false;
     btn.textContent = '🚀 Jalankan Riset Multi-Agent';
     resBox.innerHTML = `<div style="color:var(--err); padding:16px;"><b>Koneksi error:</b> ${esc(err.message)}</div>`;
@@ -3203,7 +4057,8 @@ function simpanHasilSuiteKeDB(){
     body: JSON.stringify({
       hadis_id: hid,
       text: text,
-      model: 'Multi-Agent Research Suite'
+      model: 'Multi-Agent Research Suite',
+      results: latestResearchResults
     })
   }).then(r => r.json()).then(d => {
     if(d.ok){
@@ -3248,17 +4103,22 @@ function muatBatchMonitor(){
 
 function renderBatchModelSelect(data){
   const sel = document.getElementById('batch-model-select');
-  if(!sel || sel.children.length > 0) return;
+  if(!sel || !data || !data.groups) return;
+  const currentVal = sel.value;
   sel.innerHTML = '';
   const defaultModel = data.default_model;
   const groups = data.groups;
   const provs = Object.keys(groups).sort((a,b) => {
     const la = a.toLowerCase();
     const lb = b.toLowerCase();
+    if(la.includes('combo')) return -1;
+    if(lb.includes('combo')) return 1;
     if(la === 'th') return -1;
     if(lb === 'th') return 1;
     if(la === 'kira') return -1;
     if(lb === 'kira') return 1;
+    if(la === 'oc') return -1;
+    if(lb === 'oc') return 1;
     if(la === 'bd') return -1;
     if(lb === 'bd') return 1;
     return la.localeCompare(lb);
@@ -3267,8 +4127,10 @@ function renderBatchModelSelect(data){
   for(const prov of provs){
     const optgroup = document.createElement('optgroup');
     let provLabel = `Provider: ${prov.toUpperCase()} (${groups[prov].length} model)`;
-    if(prov.toLowerCase() === 'th') provLabel = `🌟 TOKEN HARBOR (Rekomendasi Bos · Stabil & Gratis)`;
+    if(prov.toLowerCase().includes('combo')) provLabel = `🚀 9ROUTER COMBOS (Anti-Antre & Failover Otomatis)`;
+    else if(prov.toLowerCase() === 'th') provLabel = `🌟 TOKEN HARBOR (Rekomendasi Bos · Stabil & Gratis)`;
     else if(prov.toLowerCase() === 'kira') provLabel = `⚡ KIRA (Free & Cepat)`;
+    else if(prov.toLowerCase() === 'oc') provLabel = `💡 OPENCODE FREE`;
     else if(prov.toLowerCase() === 'bd') provLabel = `🦌 BITDEER`;
     optgroup.label = provLabel;
 
@@ -3276,7 +4138,10 @@ function renderBatchModelSelect(data){
       const opt = document.createElement('option');
       opt.value = m.id;
       let tag = '';
-      if(m.id === 'Th/deepseek-v4.1-flash:free') tag = ' [STABIL REKOMENDASI BOS]';
+      if(m.is_combo || prov.toLowerCase().includes('combo')){
+        const countM = m.combo_models ? m.combo_models.length : 'Multi';
+        tag = ` [COMBO ${countM} MODEL FAILOVER]`;
+      } else if(m.id === 'Th/deepseek-v4.1-flash:free') tag = ' [STABIL REKOMENDASI BOS]';
       else if(m.id.toLowerCase().includes('free') || m.id.includes(':free')) tag = ' [GRATIS]';
       opt.textContent = `${m.id}${tag}`;
       if(m.id === (defaultModel || 'Th/deepseek-v4.1-flash:free')) opt.selected = true;
@@ -3391,8 +4256,12 @@ function renderFeed(items){
 function mulaiBatch(){
   const model = document.getElementById('batch-model-select').value;
   const limit = document.getElementById('batch-limit-select').value;
+  const concSel = document.getElementById('batch-concurrency-select');
+  const concurrency = concSel ? parseInt(concSel.value, 10) || 3 : 3;
   const smartSkipChk = document.getElementById('batch-smart-skip');
   const smart_skip = smartSkipChk ? smartSkipChk.checked : true;
+  const strictChk = document.getElementById('batch-strict-mode');
+  const strict = strictChk ? strictChk.checked : false;
   const btnStart = document.getElementById('btn-start-batch');
   btnStart.disabled = true;
   btnStart.textContent = '⏳ Memulai...';
@@ -3400,7 +4269,7 @@ function mulaiBatch(){
   fetch('/api/batch/start', {
     method: 'POST',
     headers: { 'Content-Type': 'application/json' },
-    body: JSON.stringify({ model, limit, smart_skip })
+    body: JSON.stringify({ model, limit, concurrency, strict, smart_skip })
   }).then(r => r.json()).then(d => {
     btnStart.textContent = '▶ Mulai Batch Otomatis';
     if(d.ok){
@@ -3445,7 +4314,8 @@ window.addEventListener('DOMContentLoaded', () => {
 </html>'''
 
 def db():
-    return sqlite3.connect(DB)
+    con = sqlite3.connect(DB, timeout=60.0)
+    return con
 
 def esc(s):
     return str(s or '').replace('&','&amp;').replace('<','&lt;').replace('>','&gt;').replace('"','&quot;')
@@ -3484,29 +4354,50 @@ class Handler(BaseHTTPRequestHandler):
             self._json({'ok': True, 'workers': get_workers_config()})
             return
 
+        # Endpoint Live Sync 9router
+        if u.path == '/api/sync_9router':
+            cfg = load_config()
+            from pipeline.ai_studio import get_live_models_summary
+            summary = get_live_models_summary(cfg, force_refresh=True)
+            self._json(summary)
+            con.close()
+            return
+
         # Endpoint AI Models
         if u.path == '/api/ai_models':
             cfg = load_config()
-            models = fetch_9router_models(cfg)
-            groups = group_models(models)
-            self._json({
-                'ok': True,
-                'total': len(models),
-                'default_model': cfg.get('default_model', 'Kira/glm-5.3-free'),
-                'groups': groups
-            })
+            force = (q.get('refresh') or ['0'])[0] in ('1', 'true')
+            from pipeline.ai_studio import get_live_models_summary
+            summary = get_live_models_summary(cfg, force_refresh=force)
+            self._json(summary)
+            con.close()
+            return
+
+        # Endpoint Status Progres Riset Live
+        if u.path == '/api/research_status':
+            global CURRENT_RESEARCH_PROGRESS
+            self._json({'ok': True, 'progress': CURRENT_RESEARCH_PROGRESS})
             return
 
         # Endpoint Hadis Matan
         if u.path == '/api/hadis_matan':
             hid = int((q.get('id') or ['1'])[0])
+            strict = (q.get('strict') or ['0'])[0] in ('1', 'true')
             con = db()
             row = con.execute("SELECT id, matan_ar, terjemah, fawaid, data_status, sumber FROM hadis WHERE id=?", (hid,)).fetchone()
             con.close()
             if row:
                 t = (row[2] or '').strip()
                 fw = (row[3] or '').strip()
-                is_comp = len(t) > 30 and not t.startswith('[Translation') and not t.startswith('[full translation') and t.lower() != 'none' and len(fw) > 15
+                
+                is_bad_terj = any(t.startswith(p) for p in ['[Translation', '[full translation', 'The user', 'Let me', 'We need', 'Hadith:', 'I need', 'Sure']) or (t.lower() == 'none') or len(t) <= 30
+                is_generic_fawaid = fw.startswith('["Hadits ini dinilai')
+                
+                if strict:
+                    is_comp = (not is_bad_terj) and (len(fw) > 15) and (not is_generic_fawaid)
+                else:
+                    is_comp = (not is_bad_terj) and (len(fw) > 15)
+
                 self._json({
                     'ok': True,
                     'id': row[0],
@@ -3515,26 +4406,65 @@ class Handler(BaseHTTPRequestHandler):
                     'fawaid': row[3],
                     'data_status': row[4],
                     'sumber': row[5],
-                    'is_complete': is_comp
+                    'is_complete': is_comp,
+                    'is_generic_fawaid': is_generic_fawaid,
+                    'is_bad_terj': is_bad_terj
                 })
             else:
                 self._json({'ok': False, 'error': 'Hadis tidak ditemukan'}, 404)
             return
 
+        # Endpoint Hadis Batch Targets (Multi-Worker Queue)
+        if u.path == '/api/hadis_batch_targets':
+            strict = (q.get('strict') or ['0'])[0] in ('1', 'true')
+            from_id = int((q.get('from_id') or ['1'])[0])
+            limit = int((q.get('limit') or ['30'])[0])
+            try:
+                from pipeline.batch_multi_worker import fetch_target_hadiths
+                rows = fetch_target_hadiths(start_id=from_id, limit=limit, strict=strict)
+                self._json({'ok': True, 'targets': [r[0] for r in rows]})
+            except Exception as e:
+                self._json({'ok': False, 'error': str(e)}, 500)
+            con.close()
+            return
+
         # Endpoint Hadis Next Target (belum lengkap)
         if u.path == '/api/hadis_next_target':
+            strict = (q.get('strict') or ['0'])[0] in ('1', 'true')
             con = db()
-            row = con.execute("""
-                SELECT id FROM hadis 
-                WHERE terjemah IS NULL 
-                   OR length(trim(terjemah)) <= 30 
-                   OR terjemah LIKE '[Translation%' 
-                   OR terjemah LIKE '[full translation%' 
-                   OR lower(trim(terjemah)) = 'none' 
-                   OR fawaid IS NULL 
-                   OR length(trim(fawaid)) <= 15
-                ORDER BY id ASC LIMIT 1
-            """).fetchone()
+            if strict:
+                row = con.execute("""
+                    SELECT id FROM hadis 
+                    WHERE terjemah IS NULL 
+                       OR length(trim(terjemah)) <= 30 
+                       OR terjemah LIKE '[Translation%' 
+                       OR terjemah LIKE '[full translation%' 
+                       OR terjemah LIKE 'The user%'
+                       OR terjemah LIKE 'Let me%'
+                       OR terjemah LIKE 'We need%'
+                       OR terjemah LIKE 'Hadith:%'
+                       OR lower(trim(terjemah)) = 'none' 
+                       OR fawaid IS NULL 
+                       OR length(trim(fawaid)) <= 15
+                       OR fawaid LIKE '["Hadits ini dinilai%'
+                    ORDER BY id ASC LIMIT 1
+                """).fetchone()
+            else:
+                row = con.execute("""
+                    SELECT id FROM hadis 
+                    WHERE terjemah IS NULL 
+                       OR length(trim(terjemah)) <= 30 
+                       OR terjemah LIKE '[Translation%' 
+                       OR terjemah LIKE '[full translation%' 
+                       OR terjemah LIKE 'The user%'
+                       OR terjemah LIKE 'Let me%'
+                       OR terjemah LIKE 'We need%'
+                       OR terjemah LIKE 'Hadith:%'
+                       OR lower(trim(terjemah)) = 'none' 
+                       OR fawaid IS NULL 
+                       OR length(trim(fawaid)) <= 15
+                    ORDER BY id ASC LIMIT 1
+                """).fetchone()
             con.close()
             if row:
                 self._json({'ok': True, 'target_id': row[0]})
@@ -3635,13 +4565,17 @@ class Handler(BaseHTTPRequestHandler):
                 con.close()
                 return
             limit = int(body.get('limit', 10))
+            concurrency = int(body.get('concurrency', 3))
             model = (body.get('model') or '').strip()
+            strict = bool(body.get('strict', False))
             smart_skip = bool(body.get('smart_skip', True))
-            cmd = ['node', os.path.join(ROOT, 'pipeline', 'batch_worker.js'), '--limit', str(limit)]
+            cmd = [sys.executable, os.path.join(ROOT, 'pipeline', 'batch_multi_worker.py'), '--limit', str(limit), '--concurrency', str(concurrency)]
             if smart_skip:
                 cmd.append('--smart-skip')
             else:
                 cmd.append('--no-skip')
+            if strict:
+                cmd.append('--strict')
             if model:
                 cmd.extend(['--model', model])
             try:
@@ -3707,17 +4641,60 @@ class Handler(BaseHTTPRequestHandler):
                 if row:
                     rj = json.loads(row[3]) if row[3] else {}
                     sources = rj.get('sources') or []
+                    
+                    # RAG Sanad Injection from SQLite
+                    sanad_chain = []
+                    try:
+                        s_rows = con.execute("""
+                            SELECT s.urutan, r.nama_translit, r.nama_ar, r.status_kanonik, r.peran
+                            FROM sanad s
+                            JOIN rawi r ON s.rawi_id = r.id
+                            WHERE s.hadis_id = ?
+                            ORDER BY s.urutan ASC
+                        """, (int(hid),)).fetchall()
+                        for sr in s_rows:
+                            sanad_chain.append({
+                                'urutan': sr[0],
+                                'nama_translit': sr[1] or '',
+                                'nama_ar': sr[2] or '',
+                                'status': sr[3] or '',
+                                'peran': sr[4] or ''
+                            })
+                    except Exception:
+                        pass
+                    
+                    sanad_summary = " ──> ".join([f"{sc['nama_translit']} ({sc['status']})" for sc in sanad_chain]) if sanad_chain else (rj.get('sanad_raw') or '')
+
                     hadis_meta = {
                         'id': row[0],
                         'kitab': sources[0] if sources else 'Kutubut Tis‘ah',
-                        'rawi': rj.get('rawi_akhir') or 'Sahabat Nabi',
-                        'sanad_raw': rj.get('sanad_raw') or ''
+                        'rawi': rj.get('rawi_akhir') or (sanad_chain[0]['nama_translit'] if sanad_chain else 'Sahabat Nabi'),
+                        'sanad_raw': sanad_summary,
+                        'sanad_chain': sanad_chain
+                    }
+
+            global CURRENT_RESEARCH_PROGRESS
+            CURRENT_RESEARCH_PROGRESS = {
+                "active": True,
+                "hadis_id": hid,
+                "started_at": time.time(),
+                "workers": {wid: {"status": "waiting", "took": 0} for wid in active_workers}
+            }
+
+            def progress_cb(wid, status, took, output):
+                global CURRENT_RESEARCH_PROGRESS
+                if "workers" in CURRENT_RESEARCH_PROGRESS:
+                    CURRENT_RESEARCH_PROGRESS["workers"][wid] = {
+                        "status": status,
+                        "took": took
                     }
 
             try:
-                res = run_research_pipeline(text, hadis_meta=hadis_meta, active_workers=active_workers, custom_models=custom_models)
+                res = run_research_pipeline(text, hadis_meta=hadis_meta, active_workers=active_workers, custom_models=custom_models, progress_cb=progress_cb)
+                CURRENT_RESEARCH_PROGRESS["active"] = False
                 self._json({'ok': True, 'results': res}); con.close(); return
             except Exception as e:
+                CURRENT_RESEARCH_PROGRESS["active"] = False
                 self._json({'ok': False, 'error': str(e)}, 500); con.close(); return
 
         if u.path == '/api/ai_generate':
@@ -3738,11 +4715,64 @@ class Handler(BaseHTTPRequestHandler):
         if u.path == '/api/ai_save':
             hid = int(body.get('hadis_id', 0))
             text = body.get('text', '').strip()
-            model = body.get('model', '9router')
-            if not hid or not text:
-                self._json({'ok': False, 'error': 'Hadis ID dan teks wajib diisi'}, 400); con.close(); return
-            ok = save_to_database(hid, text, model)
-            self._json({'ok': ok}); con.close(); return
+            model = body.get('model', 'Multi-Agent Research Suite')
+            results_payload = body.get('results') or {}
+            
+            if not hid:
+                self._json({'ok': False, 'error': 'Hadis ID wajib diisi'}, 400); con.close(); return
+                
+            save_text = text
+            if not save_text and results_payload:
+                save_text = "\n\n".join([f"### {k.upper()}\n{v.get('output','')}" for k, v in results_payload.items() if isinstance(v, dict) and v.get('ok')])
+            
+            if not save_text:
+                self._json({'ok': False, 'error': 'Teks riset kosong'}, 400); con.close(); return
+
+            ok = save_to_database(hid, save_text, model)
+            
+            # Ekstrak terjemahan murni dari Mutarjim jika ada
+            mutarjim_out = ""
+            if isinstance(results_payload, dict) and "mutarjim" in results_payload:
+                mutarjim_out = (results_payload.get("mutarjim") or {}).get("output", "")
+            
+            clean_terjemah = ""
+            src_for_terjemah = mutarjim_out or save_text
+            if src_for_terjemah:
+                m_terj = re.search(r'#+\s*(?:1[\.\)]\s*)?Terjemahan.*?\n(.*?)(\n#+|$)', src_for_terjemah, re.DOTALL | re.IGNORECASE)
+                if m_terj:
+                    clean_terjemah = m_terj.group(1).strip()
+                elif "## Terjemahan" in src_for_terjemah:
+                    p = src_for_terjemah.split("## Terjemahan", 1)[1]
+                    clean_terjemah = p.split("##")[0].strip()
+                elif mutarjim_out:
+                    clean_terjemah = mutarjim_out.strip()
+
+            # Ekstrak fawaid jika ada
+            syarih_out = ""
+            if isinstance(results_payload, dict) and "syarih" in results_payload:
+                syarih_out = (results_payload.get("syarih") or {}).get("output", "")
+            clean_fawaid = syarih_out.strip() if syarih_out else ""
+            if not clean_fawaid and "## Fawā'id" in save_text:
+                clean_fawaid = save_text.split("## Fawā'id", 1)[1].split("##")[0].strip()
+
+            if clean_terjemah or clean_fawaid:
+                sql_parts = []
+                params = []
+                if clean_terjemah:
+                    sql_parts.append("terjemah = ?")
+                    params.append(clean_terjemah)
+                if clean_fawaid:
+                    sql_parts.append("fawaid = ?")
+                    params.append(clean_fawaid)
+                sql_parts.append("data_status = 'terverifikasi'")
+                params.append(hid)
+                
+                con.execute(f"UPDATE hadis SET {', '.join(sql_parts)} WHERE id = ?", tuple(params))
+                con.execute("INSERT INTO log (aksi, detail) VALUES ('ai_hadis_terjemah_update', ?)",
+                            (json.dumps({'hadis_id': hid, 'terjemah_len': len(clean_terjemah)}, ensure_ascii=False),))
+                con.commit()
+
+            self._json({'ok': True, 'hadis_id': hid, 'updated_terjemah': bool(clean_terjemah)}); con.close(); return
 
         if u.path == '/api/ai_set_default':
             model = body.get('model', '').strip()
