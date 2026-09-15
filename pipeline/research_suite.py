@@ -15,7 +15,7 @@
 
 import os, sys, json, time, sqlite3
 from concurrent.futures import ThreadPoolExecutor, as_completed
-from pipeline.ai_studio import load_config, save_config, call_ai, DB_PATH, ROOT
+from pipeline.ai_studio import load_config, save_config, call_ai, DB_PATH, ROOT, QuotaExhaustedError
 
 WORKER_DEFINITIONS = {
     "mutarjim": {
@@ -24,7 +24,7 @@ WORKER_DEFINITIONS = {
         "ar_title": "المترجم",
         "icon": "languages",
         "desc": "Menerjemahkan matan hadis dengan transliterasi baku syariat, nama sahabat berdiakritik, mufrodat kunci, dan konversi takaran klasik (shā‘, mudd, dirham, dīnār).",
-        "default_model": "Ninrut/cx/gpt-5.6-luna-review"
+        "default_model": "XKiro/qwen/qwen3.5-flash:free"
     },
     "mukharrij": {
         "id": "mukharrij",
@@ -32,7 +32,7 @@ WORKER_DEFINITIONS = {
         "ar_title": "المخرِّج",
         "icon": "library",
         "desc": "Menghimpun seluruh mukhrij (Bukhari, Muslim, Abu Dawud, dll.), mendeteksi jalur mutāba‘āt (penguat sejajar) dan syawāhid (makna serupa dari sahabat lain).",
-        "default_model": "XKiro/qwen/qwen3.7-max:free"
+        "default_model": "XKiro/qwen/qwen3.8-max:free"
     },
     "musnid": {
         "id": "musnid",
@@ -64,7 +64,7 @@ WORKER_DEFINITIONS = {
         "ar_title": "المحقِّق",
         "icon": "shield-check",
         "desc": "Menguji silang nomor hadis, nama kitab, keabsahan referensi, dan menyusun catatan kaki (footnote) akademik asli berstandar thurath.",
-        "default_model": "Ninrut/cx/gpt-5.6-luna-review"
+        "default_model": "XKiro/qwen/qwen3.8-max:free"
     }
 }
 
@@ -106,7 +106,7 @@ def test_single_model(model_name, timeout=20.0):
     headers = {
         'Content-Type': 'application/json',
         'Authorization': f"Bearer {cfg['api_key']}",
-        'User-Agent': 'Mozilla/5.0 (Windows NT 10.0; Win64; x64)'
+        'User-Agent': 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/128.0.0.0 Safari/537.36'
     }
     payload = json.dumps({
         'model': model_name,
@@ -201,19 +201,24 @@ def test_single_model(model_name, timeout=20.0):
             raw_err = str(e)
 
         status = e.code
-        # Analisis pintar berdasarkan kode dan isi respons error 9Router
-        if status == 402 or "balance is insufficient" in raw_err.lower():
-            diagnosis = "⚠️ Saldo / Kuota Provider Habis (HTTP 402). Provider upstream menolak karena kuota key habis."
-            suggested = "Gunakan model combo 'SaungHadis-Turbo' atau provider OpenCode/Vyce yang aktif."
-        elif status == 401 or "modelerror" in raw_err.lower() or "unauthorized" in raw_err.lower():
-            diagnosis = "⚠️ Model Tidak Diizinkan / Key Tidak Valid (HTTP 401). Model mungkin telah di-deprecated oleh provider."
-            suggested = "Pilih model lain yang aktif di 9Router atau sinkronkan ulang daftar model."
-        elif status == 429 or "rate limit" in raw_err.lower():
-            diagnosis = "⚠️ Terkena Pembatasan Kecepatan (HTTP 429 Rate Limit)."
-            suggested = "Tunggu beberapa detik sebelum mencoba lagi, atau gunakan combo SaungHadis-Turbo untuk failover otomatis."
+        raw_lower = raw_err.lower()
+        is_429 = (status == 429) or ("[429]" in raw_err) or ("rate limit" in raw_lower) or ("too many requests" in raw_lower)
+        is_402 = (status == 402) or ("[402]" in raw_err) or ("balance" in raw_lower) or ("insufficient" in raw_lower) or ("credit" in raw_lower)
+        is_quota = is_429 or is_402 or ("quota" in raw_lower)
+        quota_code = 402 if is_402 else (429 if is_429 else 429)
+
+        if is_402:
+            diagnosis = "⚠️ Saldo / Kuota Akun Habis (HTTP 402). Kuota akun provider ini telah kosong."
+            suggested = "Alihkan ke provider yang aktif dan free (seperti XKiro :free)."
+        elif is_429:
+            diagnosis = "⚠️ Batas Kuota / Rate Limit Tercapai (HTTP 429). Penggunaan gratis model ini telah mencapai batas limit."
+            suggested = "Jeda sementara atau ganti pekerja ke model free aktif lainnya (seperti XKiro :free)."
+        elif status == 401 or "modelerror" in raw_lower or "unauthorized" in raw_lower:
+            diagnosis = "⚠️ Model Tidak Diizinkan / Key Tidak Valid (HTTP 401)."
+            suggested = "Pilih model lain yang aktif di 9Router."
         elif status == 400:
-            diagnosis = "⚠️ Upstream Provider Menolak Permintaan (HTTP 400 Server/Client Error)."
-            suggested = "Model upstream sedang mengalami gangguan di sisi penyedia 9Router."
+            diagnosis = "⚠️ Upstream Provider Menolak Permintaan (HTTP 400)."
+            suggested = "Format request ditolak oleh upstream provider."
         else:
             diagnosis = f"⚠️ 9Router mengembalikan status HTTP {status}."
             suggested = "Periksa box raw log untuk rincian pesan error dari 9Router."
@@ -221,9 +226,11 @@ def test_single_model(model_name, timeout=20.0):
         return {
             "ok": False,
             "model": model_name,
-            "status_code": status,
+            "status_code": ("429 Limit" if is_429 else ("402 Saldo" if is_402 else status)),
+            "is_quota_exhausted": is_quota,
+            "quota_code": quota_code if is_quota else None,
             "took": took,
-            "error": f"HTTP {status} ({took}s)",
+            "error": f"HTTP {quota_code if is_quota else status} ({took}s)",
             "raw_log": raw_err,
             "diagnosis": diagnosis,
             "suggested_fix": suggested,
@@ -608,18 +615,27 @@ def run_research_pipeline(arabic_text, hadis_meta=None, active_workers=None, cus
             took = round(time.time() - t_start, 2)
             if progress_cb:
                 progress_cb(wid, 'done', took, res)
-            return wid, m, True, took, res, None
+            return wid, m, True, took, res, None, False, None
+        except QuotaExhaustedError as e:
+            took = round(time.time() - t_start, 2)
+            msg = str(e)
+            if progress_cb:
+                progress_cb(wid, 'error', took, msg)
+            return wid, m, False, took, None, msg, True, e.status_code
         except Exception as e:
             took = round(time.time() - t_start, 2)
+            err_str = str(e)
+            is_quota = ("429" in err_str or "402" in err_str or "rate limit" in err_str.lower() or "balance is insufficient" in err_str.lower() or "quota" in err_str.lower())
+            quota_code = 402 if "402" in err_str else (429 if is_quota else None)
             if progress_cb:
-                progress_cb(wid, 'error', took, str(e))
-            return wid, m, False, took, None, str(e)
+                progress_cb(wid, 'error', took, err_str)
+            return wid, m, False, took, None, err_str, is_quota, quota_code
 
     if phase1_tasks:
         with ThreadPoolExecutor(max_workers=min(5, len(phase1_tasks))) as executor:
             futures = [executor.submit(_execute_worker, t) for t in phase1_tasks]
             for fut in as_completed(futures):
-                wid, m, ok, took, res, err = fut.result()
+                wid, m, ok, took, res, err, is_quota, quota_code = fut.result()
                 if ok:
                     results[wid] = {"ok": True, "model": m, "took": took, "output": res}
                     if wid == "mutarjim": reports_for_auditor["terjemahan"] = res
@@ -628,7 +644,14 @@ def run_research_pipeline(arabic_text, hadis_meta=None, active_workers=None, cus
                     elif wid == "rijal": reports_for_auditor["rijal"] = res
                     elif wid == "syarih": reports_for_auditor["syarah"] = res
                 else:
-                    results[wid] = {"ok": False, "model": m, "took": took, "error": err}
+                    results[wid] = {
+                        "ok": False,
+                        "model": m,
+                        "took": took,
+                        "error": err,
+                        "is_quota_exhausted": is_quota,
+                        "quota_code": quota_code
+                    }
 
     # Phase 2: Al-Muhaqqiq (Auditor) — Mengaudit setelah seluruh laporan tim terkumpul
     if "auditor" in active_workers:
@@ -642,9 +665,30 @@ def run_research_pipeline(arabic_text, hadis_meta=None, active_workers=None, cus
             results["auditor"] = {"ok": True, "model": m, "took": took, "output": res}
             if progress_cb:
                 progress_cb("auditor", 'done', took, res)
+        except QuotaExhaustedError as e:
+            took = round(time.time() - t0, 2)
+            results["auditor"] = {
+                "ok": False,
+                "model": m,
+                "took": took,
+                "error": str(e),
+                "is_quota_exhausted": True,
+                "quota_code": e.status_code
+            }
+            if progress_cb:
+                progress_cb("auditor", 'error', took, str(e))
         except Exception as e:
             took = round(time.time() - t0, 2)
-            results["auditor"] = {"ok": False, "model": m, "took": took, "error": str(e)}
+            err_str = str(e)
+            is_quota = ("429" in err_str or "402" in err_str or "rate limit" in err_str.lower() or "quota" in err_str.lower())
+            results["auditor"] = {
+                "ok": False,
+                "model": m,
+                "took": took,
+                "error": err_str,
+                "is_quota_exhausted": is_quota,
+                "quota_code": 402 if "402" in err_str else (429 if is_quota else None)
+            }
             if progress_cb:
                 progress_cb("auditor", 'error', took, str(e))
 

@@ -24,6 +24,14 @@ ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 DB_PATH = os.path.join(ROOT, 'data', 'saung_master.db')
 CONFIG_PATH = os.path.join(ROOT, 'pipeline', 'ai_config.json')
 
+class QuotaExhaustedError(RuntimeError):
+    """Exception khusus saat API model terkena pembatasan kuota atau saldo habis (HTTP 429 / 402)."""
+    def __init__(self, message, status_code=429, model=None, raw_response=""):
+        super().__init__(message)
+        self.status_code = status_code
+        self.model = model
+        self.raw_response = raw_response
+
 def load_config():
     if os.path.exists(CONFIG_PATH):
         with open(CONFIG_PATH, 'r', encoding='utf-8') as f:
@@ -161,16 +169,20 @@ def auto_heal_workers_config(cfg, active_ids, free_ids):
     allowed_ids.add("XKiro/qwen/qwen3.5-flash:free")
     allowed_ids.add("XKiro/qwen/qwen3-coder-plus:free")
     allowed_ids.add("XKiro/minimax/minimax-m3:free")
-    allowed_ids.add("Cavoti/deepseek-v4-flash-0731")
-    allowed_ids.add("Cavoti/qwen3.8-flash")
-    allowed_ids.add("Cavoti/hy3")
-    allowed_ids.add("Cavoti/glm-5.3-flash")
-    allowed_ids.add("Kira/kira-3.5-pro")
-    allowed_ids.add("Kira/qwen3.8-flash-free")
+    allowed_ids.add("Ninrut/cx/gpt-5.6-luna")
+    allowed_ids.add("Ninrut/cx/gpt-5.6-terra")
+    allowed_ids.add("Ninrut/cx/gpt-5.6-luna-review")
+    allowed_ids.add("Ninrut/cx/gpt-5.5")
+    allowed_ids.add("AnyModel/ag/gemini-2.5-flash")
+    allowed_ids.add("AnyModel/ag/gemini-3.1-flash-lite-preview")
+    allowed_ids.add("AnyModel/qwen/qwen3.8-max")
+    allowed_ids.add("AnyModel/cx/gpt-6-astra")
 
     best_fallback = "XKiro/qwen/qwen3.8-max:free"
     if best_fallback not in allowed_ids:
-        best_fallback = "XKiro/qwen/qwen3.5-flash:free"
+        best_fallback = "Ninrut/cx/gpt-5.6-luna"
+    if best_fallback not in allowed_ids:
+        best_fallback = "AnyModel/ag/gemini-2.5-flash"
         
     healed = {}
     changed = False
@@ -254,8 +266,8 @@ def call_ai(cfg, model, messages, max_tokens=3000):
     
     preferred = model or cfg.get('default_model', 'XKiro/qwen/qwen3.8-max:free')
     models_to_try = [preferred]
-    # Siapkan fallback cadangan jika preferred gagal
-    for fb in ['XKiro/qwen/qwen3.8-max:free', 'XKiro/qwen/qwen3.5-flash:free', 'Cavoti/deepseek-v4-flash-0731', 'Kira/qwen3.8-flash-free', 'Kira/mimo-v2.5-free']:
+    # Siapkan fallback cadangan yang aktif dan terbukti gratis jika preferred gagal non-quota
+    for fb in ['XKiro/qwen/qwen3.8-max:free', 'XKiro/qwen/qwen3.5-flash:free', 'Ninrut/cx/gpt-5.6-luna', 'AnyModel/ag/gemini-2.5-flash']:
         if fb not in models_to_try:
             models_to_try.append(fb)
 
@@ -331,6 +343,27 @@ def call_ai(cfg, model, messages, max_tokens=3000):
 
             if res and len(res) >= 1:
                 return res
+        except urllib.error.HTTPError as e:
+            last_err = e
+            raw_err = ""
+            try:
+                raw_err = e.read().decode('utf-8', errors='replace')
+            except Exception:
+                raw_err = str(e)
+
+            raw_lower = raw_err.lower()
+            is_429 = (e.code == 429) or ("[429]" in raw_err) or ("rate limit" in raw_lower) or ("too many requests" in raw_lower)
+            is_402 = (e.code == 402) or ("[402]" in raw_err) or ("balance" in raw_lower) or ("insufficient" in raw_lower) or ("credit" in raw_lower)
+            is_quota = is_429 or is_402 or ("quota" in raw_lower)
+            if is_quota:
+                quota_code = 402 if is_402 else 429
+                diag = f"Kuota token / rate limit model '{m}' habis (HTTP {quota_code})."
+                print(f"[AI-QuotaExhausted] {diag} Raw: {raw_err[:120]}", file=sys.stderr)
+                raise QuotaExhaustedError(f"{diag} {raw_err[:120]}", status_code=quota_code, model=m, raw_response=raw_err)
+
+            print(f"[AI-Failover] Model '{m}' bermasalah ({e}), beralih ke cadangan berikutnya...", file=sys.stderr)
+            time.sleep(0.1)
+            continue
         except Exception as e:
             last_err = e
             print(f"[AI-Failover] Model '{m}' bermasalah ({e}), beralih ke cadangan berikutnya...", file=sys.stderr)
@@ -340,6 +373,7 @@ def call_ai(cfg, model, messages, max_tokens=3000):
     if last_err:
         raise RuntimeError(f"9router error ({preferred}): {last_err}")
     raise RuntimeError(f"9router error ({preferred}): respons kosong.")
+
 
 def translate_and_extract_faedah(cfg, arabic_text, model=None):
     """Menerjemahkan matan hadis dan mengekstrak fawa'id dengan standar ilmiah thurath Ahlus Sunnah wal Jama'ah & transliterasi ALA-LC."""

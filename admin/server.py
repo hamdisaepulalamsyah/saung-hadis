@@ -558,6 +558,15 @@ PAGE = r'''<!DOCTYPE html>
     box-shadow: 0 0 0 3px rgba(5, 150, 105, 0.25) !important;
     transition: none !important;
   }
+  .worker-card.quota-exhausted {
+    border-color: #ef4444 !important;
+    box-shadow: 0 0 0 3px rgba(239, 68, 68, 0.3), 0 6px 20px rgba(239, 68, 68, 0.18) !important;
+    animation: pulse-border 2s infinite ease-in-out;
+  }
+  @keyframes pulse-border {
+    0%, 100% { box-shadow: 0 0 0 3px rgba(239, 68, 68, 0.25); }
+    50% { box-shadow: 0 0 0 6px rgba(239, 68, 68, 0.45); }
+  }
 
   /* Distinct Top Border Accent per Worker Role */
   .worker-card[data-worker="mutarjim"] { border-top: 3.5px solid #059669; }
@@ -676,6 +685,21 @@ PAGE = r'''<!DOCTYPE html>
   .worker-status-badge.err .status-dot {
     background: #ef4444;
     box-shadow: 0 0 0 2px rgba(239, 68, 68, 0.2);
+  }
+  .worker-status-badge.quota-err {
+    background: #fef2f2;
+    color: #b91c1c;
+    border-color: #f87171;
+    font-weight: 700;
+  }
+  .worker-status-badge.quota-err .status-dot {
+    background: #dc2626;
+    box-shadow: 0 0 0 2px rgba(220, 38, 38, 0.4);
+    animation: blink-dot 1s infinite;
+  }
+  @keyframes blink-dot {
+    0%, 100% { opacity: 1; }
+    50% { opacity: 0.2; }
   }
   .worker-status-badge.testing {
     background: #fffbeb;
@@ -1196,6 +1220,32 @@ PAGE = r'''<!DOCTYPE html>
       <div class="console-grid">
         <!-- Sisi Kiri: Input Hadis & Pilihan Tim -->
         <div>
+          <!-- Alert Banner Kuota Habis (Auto-Pause) -->
+          <div id="quota-warning-banner" style="display:none; margin-bottom:14px; padding:14px 16px; border-radius:10px; background:#fef2f2; border:2px solid #ef4444; box-shadow:0 4px 14px rgba(239,68,68,0.18);">
+            <div style="display:flex; align-items:flex-start; gap:12px;">
+              <span style="display:flex; align-items:center; justify-content:center; width:36px; height:36px; border-radius:8px; background:#fee2e2; color:#dc2626; flex-shrink:0;">
+                <svg class="svg-icon" style="width:20px; height:20px;" viewBox="0 0 24 24"><path d="m21.73 18-8-14a2 2 0 0 0-3.48 0l-8 14A2 2 0 0 0 4 21h16a2 2 0 0 0 1.73-3Z"/><line x1="12" y1="9" x2="12" y2="13"/><line x1="12" y1="17" x2="12.01" y2="17"/></svg>
+              </span>
+              <div style="flex:1;">
+                <div style="font-weight:700; font-size:13.5px; color:#991b1b; display:flex; justify-content:space-between; align-items:center; margin-bottom:3px;">
+                  <span>⚠️ Riset Otomatis Dijeda: Kuota Token Model Habis</span>
+                  <span style="font-size:11px; background:#fee2e2; padding:2px 7px; border-radius:12px; color:#b91c1c; font-weight:700;">HTTP 429 / 402</span>
+                </div>
+                <div id="quota-warning-desc" style="font-size:12px; color:#7f1d1d; line-height:1.5;">
+                  Salah satu model pekerja terkena batas kuota/rate limit. Autopilot otomatis dijeda agar tidak membuang kuota hadis.
+                </div>
+                <div style="margin-top:10px; display:flex; gap:8px; align-items:center; flex-wrap:wrap;">
+                  <button type="button" onclick="lanjutkanSetelahGantiModel()" class="btn btn-sm btn-primary" style="background:#059669; border-color:#059669; font-size:12px; padding:5px 14px; font-weight:700;">
+                    ▶ Lanjutkan Riset Otomatis
+                  </button>
+                  <button type="button" onclick="tutupQuotaWarning()" class="btn btn-sm" style="background:#ffffff; border:1px solid #fca5a5; color:#991b1b; font-size:12px; padding:5px 12px;">
+                    Tutup Peringatan
+                  </button>
+                </div>
+              </div>
+            </div>
+          </div>
+
           <!-- Panel Navigasi & Auto-Pilot Riset -->
           <div style="background:var(--surface-subtle); border:1px solid var(--border); border-radius:8px; padding:12px; margin-bottom:14px;">
             <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:8px; margin-bottom:10px;">
@@ -1959,7 +2009,7 @@ function renderWorkersCards(workers, modelsData){
   container.innerHTML = '';
 
   const groups = modelsData.groups || {};
-  const provPriority = ['combo', 'xkiro', 'cavoti', 'ninrut', 'kira', 'th', 'anymodel'];
+  const provPriority = ['ninrut', 'anymodel', 'xkiro', 'combo', 'cavoti', 'kira', 'th'];
   const provs = Object.keys(groups).sort((a,b) => {
     const la = a.toLowerCase();
     const lb = b.toLowerCase();
@@ -1974,16 +2024,18 @@ function renderWorkersCards(workers, modelsData){
   for(const [wid, w] of Object.entries(workers)){
     const card = document.createElement('div');
     card.className = 'worker-card';
+    card.id = 'card-worker-' + wid;
     card.setAttribute('data-worker', wid);
 
     let optsHtml = '';
     for(const prov of provs){
       let provLabel = `Provider: ${prov.toUpperCase()} (${groups[prov].length} model)`;
-      if(prov.toLowerCase().includes('combo')) provLabel = `9ROUTER COMBOS (Multi-Model Failover)`;
-      else if(prov.toLowerCase().includes('xkiro')) provLabel = `XKIRO (Free & Cepat)`;
-      else if(prov.toLowerCase().includes('cavoti')) provLabel = `CAVOTI (Free Tier)`;
-      else if(prov.toLowerCase().includes('ninrut')) provLabel = `NINRUT (Free Luna & Sonnet)`;
-      else if(prov.toLowerCase().includes('kira')) provLabel = `KIRA (Free)`;
+      if(prov.toLowerCase().includes('ninrut')) provLabel = `NINRUT (Free Luna & Terra - Cerdas)`;
+      else if(prov.toLowerCase().includes('anymodel')) provLabel = `ANYMODEL (Super Kencang & Free Flash)`;
+      else if(prov.toLowerCase().includes('xkiro')) provLabel = `XKIRO (Free Qwen & MiniMax)`;
+      else if(prov.toLowerCase().includes('combo')) provLabel = `9ROUTER COMBOS (Multi-Model Failover)`;
+      else if(prov.toLowerCase().includes('cavoti')) provLabel = `CAVOTI (Saldo Kosong/Limit)`;
+      else if(prov.toLowerCase().includes('kira')) provLabel = `KIRA (Timeout / Unreachable)`;
       else if(prov.toLowerCase() === 'th') provLabel = `TOKEN HARBOR`;
 
       optsHtml += `<optgroup label="${provLabel}">`;
@@ -2157,15 +2209,26 @@ async function tesModelPekerja(wid){
     LAST_TEST_LOGS[wid] = d;
     if(btnLog) btnLog.style.display = 'inline-flex';
 
+    const card = document.getElementById(`card-worker-${wid}`);
     if(d.ok){
       statusEl.innerHTML = `<span class="status-dot"></span> Aktif (${d.took}s)`;
       statusEl.className = 'worker-status-badge ok';
+      if(card) card.classList.remove('quota-exhausted');
       showToast(`Model [${d.model}] aktif & responsif (${d.took}s)`, 'ok', 3500);
     } else {
-      const code = d.status_code || 'Gagal';
-      statusEl.innerHTML = `<span class="status-dot"></span> ${code} (${d.took}s)`;
-      statusEl.className = 'worker-status-badge err';
-      showToast(`Model [${model}] gagal: ${d.diagnosis || d.error}`, 'err', 6500);
+      const isQuota = d.is_quota_exhausted || d.status_code == 429 || d.status_code == 402 || (d.diagnosis && (d.diagnosis.includes('429') || d.diagnosis.includes('402') || d.diagnosis.includes('Kuota') || d.diagnosis.includes('Saldo')));
+      if(isQuota){
+        statusEl.innerHTML = `<span class="status-dot"></span> Kuota Habis (${d.status_code || 429})`;
+        statusEl.className = 'worker-status-badge quota-err';
+        if(card) card.classList.add('quota-exhausted');
+        showToast(`⚠️ Kuota/Token model [${model}] habis (${d.status_code || 429})! Silakan pilih model lain.`, 'err', 7500);
+      } else {
+        const code = d.status_code || 'Gagal';
+        statusEl.innerHTML = `<span class="status-dot"></span> ${code} (${d.took}s)`;
+        statusEl.className = 'worker-status-badge err';
+        if(card) card.classList.remove('quota-exhausted');
+        showToast(`Model [${model}] gagal: ${d.diagnosis || d.error}`, 'err', 6500);
+      }
     }
   } catch(e){
     clearInterval(timer);
@@ -2455,6 +2518,61 @@ function ambilHadis(onSuccess){
   });
 }
 
+function tampilkanPeringatanKuotaHabis(quotaErrors, hid){
+  autoPilotRunning = false;
+
+  const btn = document.getElementById('btn-autopilot');
+  if(btn){
+    btn.textContent = '▶ Lanjutkan Riset Otomatis';
+    btn.style.background = '#d97706';
+    btn.style.borderColor = '#d97706';
+  }
+
+  const banner = document.getElementById('autopilot-status-text');
+  if(banner){
+    banner.innerHTML = '<span style="color:#dc2626; font-weight:700;">⚠️ DIJEDA OTOMATIS: Kuota token model habis (HTTP 429/402).</span>';
+  }
+
+  let detailMsg = '';
+  if(quotaErrors && quotaErrors.length > 0){
+    const items = quotaErrors.map(qe => {
+      const wid = qe.worker_id;
+      const card = document.getElementById(`card-worker-${wid}`);
+      if(card) card.classList.add('quota-exhausted');
+      const st = document.getElementById(`status-worker-${wid}`);
+      if(st){
+        st.innerHTML = `<span class="status-dot"></span> Kuota Habis (${qe.quota_code || 429})`;
+        st.className = 'worker-status-badge quota-err';
+      }
+      return `<strong>${qe.worker_title || wid}</strong> (Model: <code>${qe.model}</code> - HTTP ${qe.quota_code || 429})`;
+    });
+    detailMsg = `Terdeteksi pada: ${items.join(', ')} saat meneliti Hadis #${hid}.`;
+  } else {
+    detailMsg = `Salah satu model pekerja telah mencapai batas kuota gratis / rate limit saat meneliti Hadis #${hid}.`;
+  }
+
+  const qBox = document.getElementById('quota-warning-banner');
+  const qDesc = document.getElementById('quota-warning-desc');
+  if(qBox && qDesc){
+    qDesc.innerHTML = `${detailMsg} Sistem otomatis menjeda autopilot agar tidak membuang kuota hadis. Silakan ganti model pada kartu pekerja yang bergaris merah di bawah (pilih model free aktif seperti <strong>Ninrut GPT-5.6 Luna</strong>, <strong>AnyModel Gemini 2.5 Flash</strong>, atau <strong>XKiro :free</strong>), lalu klik <strong>Lanjutkan Riset Otomatis</strong>.`;
+    qBox.style.display = 'block';
+    qBox.scrollIntoView({ behavior: 'smooth', block: 'center' });
+  }
+
+  showToast('⚠️ Riset Otomatis Dijeda: Kuota token habis (429/402)! Ganti model lalu lanjutkan.', 'err', 10000);
+}
+
+function lanjutkanSetelahGantiModel(){
+  tutupQuotaWarning();
+  document.querySelectorAll('.worker-card.quota-exhausted').forEach(c => c.classList.remove('quota-exhausted'));
+  toggleAutoPilot();
+}
+
+function tutupQuotaWarning(){
+  const qBox = document.getElementById('quota-warning-banner');
+  if(qBox) qBox.style.display = 'none';
+}
+
 let autoPilotRunning = false;
 let autoPilotSkipped = 0;
 let autoPilotProcessed = 0;
@@ -2553,6 +2671,19 @@ async function runSingleWorkerThread(workerIndex, concurrency, isStrict, chkSkip
       });
       const rd = await rres.json();
       const took = Math.round((Date.now() - tStart) / 100) / 10;
+
+      // DETEKSI KUOTA / RATE LIMIT HABIS (429 / 402) -> JEDA SEGERA
+      if(rd.has_quota_error || (rd.quota_errors && rd.quota_errors.length > 0) || (rd.results && Object.values(rd.results).some(v => v && v.is_quota_exhausted))){
+        if(slotEl){
+          slotEl.innerHTML = `
+            <div style="font-weight:700; color:var(--err); font-size:11.5px;">⚠️ Pekerja #${workerIndex}</div>
+            <div style="font-size:12px; font-weight:700; margin:2px 0; color:#dc2626;">Kuota Habis (429/402)</div>
+            <div style="font-size:10px; color:var(--mute);">Autopilot dijeda</div>
+          `;
+        }
+        tampilkanPeringatanKuotaHabis(rd.quota_errors || [], hid);
+        break;
+      }
 
       if(rd.ok){
         if(chkSave && chkSave.checked){
@@ -2724,13 +2855,19 @@ async function toggleAutoPilot(){
       banner.textContent = `🤖 Mengkaji Hadis #${hid} dengan Tim AI...`;
 
       try {
-        await jalankanRisetTimPromise();
-        autoPilotProcessed++;
-        counter.textContent = `Dilewati: ${autoPilotSkipped} | Disempurnakan: ${autoPilotProcessed}`;
-        updateAutoPilotSpeedText();
+        const researchRes = await jalankanRisetTimPromise();
+        if(researchRes && (researchRes.has_quota_error || (researchRes.quota_errors && researchRes.quota_errors.length > 0) || (researchRes.results && Object.values(researchRes.results).some(v => v && v.is_quota_exhausted)))){
+          tampilkanPeringatanKuotaHabis(researchRes.quota_errors || [], hid);
+          break;
+        }
+        if(researchRes && researchRes.ok){
+          autoPilotProcessed++;
+          counter.textContent = `Dilewati: ${autoPilotSkipped} | Disempurnakan: ${autoPilotProcessed}`;
+          updateAutoPilotSpeedText();
 
-        if(chkSave && chkSave.checked){
-          await simpanHasilSuiteKeDBPromise();
+          if(chkSave && chkSave.checked){
+            await simpanHasilSuiteKeDBPromise();
+          }
         }
       } catch(err) {
         console.error('Error riset Hadis #' + hid, err);
@@ -2893,8 +3030,13 @@ function jalankanRisetTimPromise(){
         document.getElementById('btn-simpan-suite').disabled = false;
         renderResultDisplay();
       } else {
-        pBadge.textContent = 'Riset Gagal ❌';
-        pBadge.className = 'badge-status err';
+        if(d.has_quota_error || (d.quota_errors && d.quota_errors.length > 0)){
+          pBadge.textContent = 'Kuota Habis (429) ⚠️';
+          pBadge.className = 'worker-status-badge quota-err';
+        } else {
+          pBadge.textContent = 'Riset Gagal ❌';
+          pBadge.className = 'badge-status err';
+        }
       }
       resolve(d);
     }).catch(err => {
@@ -2988,9 +3130,15 @@ function jalankanRisetTim(){
       saveBtn.disabled = false;
       renderResultDisplay();
     } else {
-      resBox.innerHTML = `<div style="color:var(--err); padding:16px;"><b>Gagal menjalankan riset:</b> ${esc(d.error || 'Unknown error')}</div>`;
-      pBadge.textContent = 'Gagal ❌';
-      pBadge.className = 'tag';
+      if(d.has_quota_error || (d.quota_errors && d.quota_errors.length > 0)){
+        tampilkanPeringatanKuotaHabis(d.quota_errors || [], hid);
+        pBadge.textContent = 'Kuota Habis (429) ⚠️';
+        pBadge.className = 'worker-status-badge quota-err';
+      } else {
+        pBadge.textContent = 'Gagal ❌';
+        pBadge.className = 'badge-status err';
+      }
+      resBox.innerHTML = `<div style="color:var(--err); padding:16px;"><b>Gagal menjalankan riset:</b> ${esc(d.error || 'Terjadi kesalahan')}</div>`;
       saveBtn.disabled = true;
     }
   }).catch(err => {
@@ -3908,10 +4056,49 @@ class Handler(BaseHTTPRequestHandler):
             try:
                 res = run_research_pipeline(text, hadis_meta=hadis_meta, active_workers=active_workers, custom_models=custom_models, progress_cb=progress_cb)
                 CURRENT_RESEARCH_PROGRESS["active"] = False
-                self._json({'ok': True, 'results': res}); con.close(); return
+
+                quota_errors = []
+                for wid, wr in res.items():
+                    if isinstance(wr, dict) and wr.get('is_quota_exhausted'):
+                        quota_errors.append({
+                            'worker_id': wid,
+                            'worker_title': WORKER_DEFINITIONS.get(wid, {}).get('title', wid),
+                            'model': wr.get('model'),
+                            'quota_code': wr.get('quota_code', 429),
+                            'error': wr.get('error')
+                        })
+                has_quota_error = len(quota_errors) > 0
+                all_ok = (not has_quota_error) and all(v.get('ok') for v in res.values() if isinstance(v, dict))
+
+                self._json({
+                    'ok': all_ok,
+                    'results': res,
+                    'has_quota_error': has_quota_error,
+                    'quota_errors': quota_errors
+                })
+                con.close()
+                return
             except Exception as e:
                 CURRENT_RESEARCH_PROGRESS["active"] = False
-                self._json({'ok': False, 'error': str(e)}, 500); con.close(); return
+                err_str = str(e)
+                is_quota = ("429" in err_str or "402" in err_str or "rate limit" in err_str.lower() or "balance is insufficient" in err_str.lower() or "quota" in err_str.lower())
+                quota_errors = []
+                if is_quota:
+                    quota_errors.append({
+                        'worker_id': 'general',
+                        'worker_title': 'Riset Tim',
+                        'model': '',
+                        'quota_code': 402 if "402" in err_str else 429,
+                        'error': err_str
+                    })
+                self._json({
+                    'ok': False,
+                    'error': err_str,
+                    'has_quota_error': is_quota,
+                    'quota_errors': quota_errors
+                }, 500)
+                con.close()
+                return
 
         if u.path == '/api/ai_generate':
             hid = body.get('hadis_id')
