@@ -505,11 +505,29 @@ PAGE = r'''<!DOCTYPE html>
     border: 1px solid var(--border);
   }
 
-  /* Worker Grid */
+
+  /* Clean SVG Icons & Thurath Workbench Aesthetics */
+  .svg-icon {
+    width: 16px;
+    height: 16px;
+    stroke-width: 1.8;
+    stroke: currentColor;
+    fill: none;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+    display: inline-block;
+    vertical-align: middle;
+    flex-shrink: 0;
+  }
+  .svg-icon-sm { width: 13.5px; height: 13.5px; stroke-width: 1.8; }
+  .svg-icon-md { width: 18px; height: 18px; stroke-width: 1.8; }
+  .svg-icon-lg { width: 22px; height: 22px; stroke-width: 1.8; }
+
+  /* Worker Grid & Cards (Scholarly Workbench - Anti AI Slop) */
   .workers-grid {
     display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
-    gap: 12px;
+    grid-template-columns: repeat(auto-fit, minmax(330px, 1fr));
+    gap: 14px;
     min-width: 0;
     width: 100%;
   }
@@ -518,17 +536,37 @@ PAGE = r'''<!DOCTYPE html>
   .worker-card {
     background: #ffffff;
     border: 1px solid var(--border);
-    border-radius: 10px;
-    padding: 16px;
+    border-radius: 12px;
+    padding: 16px 18px;
     display: flex;
     flex-direction: column;
     justify-content: space-between;
-    transition: border-color 0.15s, box-shadow 0.15s;
+    position: relative;
+    box-shadow: 0 1px 3px rgba(15, 23, 42, 0.04);
+    transition: transform 0.15s ease, box-shadow 0.15s ease, border-color 0.15s ease;
     min-width: 0;
     max-width: 100%;
     overflow: hidden;
     box-sizing: border-box;
   }
+  .worker-card:hover {
+    border-color: var(--border-hover);
+    box-shadow: 0 6px 18px rgba(15, 23, 42, 0.06);
+  }
+  .worker-card.flash-updated {
+    border-color: #059669 !important;
+    box-shadow: 0 0 0 3px rgba(5, 150, 105, 0.25) !important;
+    transition: none !important;
+  }
+
+  /* Distinct Top Border Accent per Worker Role */
+  .worker-card[data-worker="mutarjim"] { border-top: 3.5px solid #059669; }
+  .worker-card[data-worker="mukharrij"] { border-top: 3.5px solid #4f46e5; }
+  .worker-card[data-worker="musnid"] { border-top: 3.5px solid #d97706; }
+  .worker-card[data-worker="rijal"] { border-top: 3.5px solid #0284c7; }
+  .worker-card[data-worker="syarih"] { border-top: 3.5px solid #0d9488; }
+  .worker-card[data-worker="auditor"] { border-top: 3.5px solid #e11d48; }
+
   .worker-card > div {
     min-width: 0;
     max-width: 100%;
@@ -541,29 +579,41 @@ PAGE = r'''<!DOCTYPE html>
     overflow: hidden;
     white-space: nowrap;
     box-sizing: border-box;
+    font-size: 12px;
+    padding: 6px 8px;
+    border-radius: 6px;
+    border: 1px solid var(--border);
+    background: #ffffff;
+    color: var(--ink);
   }
-  .worker-card:hover {
-    border-color: var(--border-hover);
-    box-shadow: 0 4px 12px rgba(0,0,0,0.03);
+  select:focus, .worker-select:focus {
+    border-color: #059669;
+    box-shadow: 0 0 0 2px rgba(5, 150, 105, 0.15);
+    outline: none;
   }
   .worker-top {
     display: flex;
     align-items: flex-start;
-    gap: 10px;
-    margin-bottom: 10px;
+    gap: 12px;
+    margin-bottom: 8px;
   }
   .worker-icon-box {
-    width: 36px;
-    height: 36px;
-    border-radius: 8px;
-    background: var(--surface-subtle);
-    border: 1px solid var(--border);
+    width: 38px;
+    height: 38px;
+    border-radius: 9px;
     display: flex;
     align-items: center;
     justify-content: center;
-    font-size: 18px;
     flex-shrink: 0;
+    border: 1px solid transparent;
   }
+  .worker-card[data-worker="mutarjim"] .worker-icon-box { background: #ecfdf5; color: #059669; border-color: #a7f3d0; }
+  .worker-card[data-worker="mukharrij"] .worker-icon-box { background: #eef2ff; color: #4f46e5; border-color: #c7d2fe; }
+  .worker-card[data-worker="musnid"] .worker-icon-box { background: #fffbeb; color: #d97706; border-color: #fde68a; }
+  .worker-card[data-worker="rijal"] .worker-icon-box { background: #f0f9ff; color: #0284c7; border-color: #bae6fd; }
+  .worker-card[data-worker="syarih"] .worker-icon-box { background: #f0fdfa; color: #0d9488; border-color: #99f6e4; }
+  .worker-card[data-worker="auditor"] .worker-icon-box { background: #fff1f2; color: #e11d48; border-color: #fecdd3; }
+
   .worker-name {
     font-size: 13.5px;
     font-weight: 700;
@@ -572,15 +622,16 @@ PAGE = r'''<!DOCTYPE html>
   }
   .worker-ar {
     font-family: 'Amiri', serif;
-    font-size: 12px;
+    font-size: 13px;
     color: var(--gold);
     direction: rtl;
+    margin-top: 1px;
   }
   .worker-desc {
     font-size: 12px;
     color: var(--ink-secondary);
     line-height: 1.45;
-    margin-bottom: 14px;
+    margin-bottom: 12px;
     min-height: 36px;
   }
   .worker-footer {
@@ -589,16 +640,143 @@ PAGE = r'''<!DOCTYPE html>
   }
   .worker-status-badge {
     font-size: 11px;
-    padding: 2px 7px;
-    border-radius: 5px;
+    padding: 3px 9px;
+    border-radius: 20px;
     background: var(--surface-subtle);
     color: var(--mute);
     border: 1px solid var(--border);
     font-weight: 600;
     white-space: nowrap;
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+    transition: all 0.15s ease;
   }
-  .worker-status-badge.ok { background: var(--ok-light); color: var(--ok); border-color: #bbf7d0; }
-  .worker-status-badge.err { background: var(--err-light); color: var(--err); border-color: #fecaca; }
+  .worker-status-badge .status-dot {
+    width: 6px;
+    height: 6px;
+    border-radius: 50%;
+    background: var(--mute);
+    display: inline-block;
+  }
+  .worker-status-badge.ok {
+    background: #ecfdf5;
+    color: #065f46;
+    border-color: #a7f3d0;
+  }
+  .worker-status-badge.ok .status-dot {
+    background: #10b981;
+    box-shadow: 0 0 0 2px rgba(16, 185, 129, 0.2);
+  }
+  .worker-status-badge.err {
+    background: #fef2f2;
+    color: #991b1b;
+    border-color: #fecaca;
+  }
+  .worker-status-badge.err .status-dot {
+    background: #ef4444;
+    box-shadow: 0 0 0 2px rgba(239, 68, 68, 0.2);
+  }
+  .worker-status-badge.testing {
+    background: #fffbeb;
+    color: #92400e;
+    border-color: #fde68a;
+  }
+  .worker-status-badge.testing .status-dot {
+    background: #f59e0b;
+    animation: pulse 1s infinite;
+  }
+
+  /* Search Box in Worker Card */
+  .worker-search-wrap {
+    position: relative;
+    margin-bottom: 6px;
+  }
+  .worker-search-wrap .search-icon {
+    position: absolute;
+    left: 8px;
+    top: 50%;
+    transform: translateY(-50%);
+    color: #94a3b8;
+    pointer-events: none;
+    display: flex;
+    align-items: center;
+  }
+  .worker-search-input {
+    width: 100%;
+    font-size: 11.5px;
+    padding: 6px 8px 6px 28px;
+    border: 1px solid var(--border);
+    border-radius: 6px;
+    background: var(--surface-subtle);
+    color: var(--ink);
+    box-sizing: border-box;
+    transition: border-color 0.15s, background 0.15s;
+  }
+  .worker-search-input:focus {
+    outline: none;
+    border-color: #059669;
+    background: #ffffff;
+    box-shadow: 0 0 0 2px rgba(5, 150, 105, 0.12);
+  }
+
+  /* Action Buttons in Worker Card */
+  .btn-worker-test {
+    font-size: 11.5px;
+    padding: 5px 9px;
+    display: inline-flex;
+    align-items: center;
+    gap: 4px;
+    font-weight: 600;
+  }
+  .btn-worker-log {
+    font-size: 11px;
+    padding: 5px 8px;
+    background: #f8fafc;
+    border: 1px solid #cbd5e1;
+    font-weight: 600;
+    display: inline-flex;
+    align-items: center;
+    gap: 4px;
+  }
+  .btn-samakan {
+    background: #ecfdf5;
+    color: #065f46;
+    border: 1px solid #a7f3d0;
+    font-weight: 700;
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+  }
+  .btn-samakan:hover {
+    background: #d1fae5;
+    border-color: #6ee7b7;
+    color: #064e3b;
+  }
+  .btn-samakan-worker {
+    background: #f0fdf4;
+    color: #166534;
+    border: 1px solid #bbf7d0;
+    font-size: 11px;
+    padding: 5px 8px;
+    font-weight: 600;
+    display: inline-flex;
+    align-items: center;
+    gap: 4px;
+    cursor: pointer;
+  }
+  .btn-samakan-worker:hover {
+    background: #dcfce7;
+    border-color: #86efac;
+  }
+
+  .status-dot {
+    width: 6px;
+    height: 6px;
+    border-radius: 50%;
+    background: currentColor;
+    display: inline-block;
+  }
 
   /* Quick Actions Toolbar */
   .quick-bar {
@@ -883,7 +1061,9 @@ PAGE = r'''<!DOCTYPE html>
 <!-- Header Sticky -->
 <header>
   <div class="brand">
-    <div class="brand-logo">S</div>
+    <div class="brand-logo">
+      <svg class="svg-icon svg-icon-md" viewBox="0 0 24 24" style="stroke:#34d399;"><path d="M4 19.5v-15A2.5 2.5 0 0 1 6.5 2H20v20H6.5a2.5 2.5 0 0 1-2.5-2.5Z"/><path d="M6 6h10"/><path d="M6 10h10"/></svg>
+    </div>
     <div class="brand-text">
       <h1>Saung Hadis — AI Studio &amp; Admin Panel</h1>
       <p>Standar Thurath Ahlus Sunnah wal Jama'ah · Transliterasi CAMeL Lab ALA-LC</p>
@@ -891,25 +1071,40 @@ PAGE = r'''<!DOCTYPE html>
   </div>
   <div class="header-actions">
     <button id="btn-sync-9router" class="btn btn-sm" onclick="lakukanSync9router(true)" style="background:#fff; border:1px solid var(--border); font-size:12px; font-weight:700; display:flex; align-items:center; gap:5px; cursor:pointer;" title="Sinkronisasi live dengan 9router untuk mendeteksi penambahan atau penghapusan model">
-      🔄 Sync 9router
+      <svg class="svg-icon svg-icon-sm" viewBox="0 0 24 24"><path d="M21 12a9 9 0 0 0-9-9 9.75 9.75 0 0 0-6.74 2.74L3 8"/><path d="M3 3v5h5"/><path d="M3 12a9 9 0 0 0 9 9 9.75 9.75 0 0 0 6.74-2.74L21 16"/><path d="M16 16h5v5"/></svg>
+      <span>Sync 9Router</span>
     </button>
-    <span class="badge-status" id="header-conn-status">● 9router Siap</span>
-    <span class="badge-status" style="background:#ecfdf5; color:#047857; border-color:#a7f3d0; font-weight:700;">🛡️ Sunni Mu'tabar</span>
-    <span class="badge-status" style="background:#fef3c7; color:#b45309; border-color:#fde68a; font-weight:700;">📚 RAG Sanad SQLite</span>
-    <a href="https://saunghadis.web.id" target="_blank" class="link-website">🌐 Buka saunghadis.web.id ↗</a>
+    <span class="badge-status" id="header-conn-status">
+      <span class="status-dot"></span> 9router Siap
+    </span>
+    <span class="badge-status" style="background:#ecfdf5; color:#047857; border-color:#a7f3d0; font-weight:700;">
+      <svg class="svg-icon svg-icon-sm" viewBox="0 0 24 24"><path d="M20 13c0 5-3.5 7.5-7.66 8.95a1 1 0 0 1-.67-.01C7.5 20.5 4 18 4 13V6a1 1 0 0 1 1-1c2 0 4.5-1.2 6.24-2.72a1.17 1.17 0 0 1 1.52 0C14.51 3.81 17 5 19 5a1 1 0 0 1 1 1z"/><path d="m9 12 2 2 4-4"/></svg>
+      <span>Sunni Mu'tabar</span>
+    </span>
+    <span class="badge-status" style="background:#fef3c7; color:#b45309; border-color:#fde68a; font-weight:700;">
+      <svg class="svg-icon svg-icon-sm" viewBox="0 0 24 24"><ellipse cx="12" cy="5" rx="9" ry="3"/><path d="M21 12c0 1.66-4 3-9 3s-9-1.34-9-3"/><path d="M3 5v14c0 1.66 4 3 9 3s9-1.34 9-3V5"/></svg>
+      <span>RAG Sanad SQLite</span>
+    </span>
+    <a href="https://saunghadis.web.id" target="_blank" class="link-website">
+      <svg class="svg-icon svg-icon-sm" viewBox="0 0 24 24"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" x2="21" y1="14" y2="3"/></svg>
+      <span>Buka saunghadis.web.id</span>
+    </a>
   </div>
 </header>
 
 <!-- Main Navigation (3 Clean Tabs) -->
 <nav class="main-nav">
   <button class="nav-btn special-ai active" id="tabbtn-ai" onclick="pindahNav('ai')">
-    🤖 AI Research Suite
+    <svg class="svg-icon" viewBox="0 0 24 24"><rect width="16" height="16" x="4" y="4" rx="2"/><rect width="6" height="6" x="9" y="9" rx="1"/><path d="M15 2v2"/><path d="M15 20v2"/><path d="M2 15h2"/><path d="M2 9h2"/><path d="M20 15h2"/><path d="M20 9h2"/><path d="M9 2v2"/><path d="M9 20v2"/></svg>
+    <span>AI Research Suite</span>
   </button>
   <button class="nav-btn" id="tabbtn-batch" onclick="pindahNav('batch')">
-    ⚡ Live Batch Monitor
+    <svg class="svg-icon" viewBox="0 0 24 24"><polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"/></svg>
+    <span>Live Batch Monitor</span>
   </button>
   <button class="nav-btn" id="tabbtn-verif" onclick="pindahNav('verif')">
-    📋 Verifikasi Data
+    <svg class="svg-icon" viewBox="0 0 24 24"><path d="m9 11 3 3L22 4"/><path d="M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11"/></svg>
+    <span>Verifikasi Data</span>
   </button>
 </nav>
 
@@ -935,11 +1130,11 @@ PAGE = r'''<!DOCTYPE html>
         </div>
         <div style="display:flex; gap:10px; flex-wrap:wrap;">
           <div style="background:rgba(255,255,255,0.08); padding:10px 14px; border-radius:10px; border:1px solid rgba(255,255,255,0.12); font-size:12px;">
-            <div style="color:#a7f3d0; font-weight:700; font-size:12px;">📖 Rujukan Mu'tabar:</div>
+            <div style="color:#a7f3d0; font-weight:700; font-size:12px; display:flex; align-items:center; gap:5px;"><svg class="svg-icon svg-icon-sm" viewBox="0 0 24 24"><path d="M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2z"/><path d="M22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z"/></svg><span>Rujukan Mu'tabar:</span></div>
             <div style="color:#e2e8f0; font-size:11px; margin-top:2px;">Kutubut Tis'ah &amp; Syarah Klasik</div>
           </div>
           <div style="background:rgba(255,255,255,0.08); padding:10px 14px; border-radius:10px; border:1px solid rgba(255,255,255,0.12); font-size:12px;">
-            <div style="color:#fde68a; font-weight:700; font-size:12px;">🛡️ Filter Sempalan:</div>
+            <div style="color:#fde68a; font-weight:700; font-size:12px; display:flex; align-items:center; gap:5px;"><svg class="svg-icon svg-icon-sm" viewBox="0 0 24 24"><path d="M20 13c0 5-3.5 7.5-7.66 8.95a1 1 0 0 1-.67-.01C7.5 20.5 4 18 4 13V6a1 1 0 0 1 1-1c2 0 4.5-1.2 6.24-2.72a1.17 1.17 0 0 1 1.52 0C14.51 3.81 17 5 19 5a1 1 0 0 1 1 1z"/><path d="m9 12 2 2 4-4"/></svg><span>Filter Sempalan:</span></div>
             <div style="color:#e2e8f0; font-size:11px; margin-top:2px;">Bebas Riwayat Syi'ah &amp; Bid'ah</div>
           </div>
         </div>
@@ -950,20 +1145,37 @@ PAGE = r'''<!DOCTYPE html>
     <div class="card">
       <div class="card-header">
         <div>
-          <div class="card-title">✨ Divisi Karyawan AI Peneliti Saung Hadis</div>
+          <div class="card-title" style="display:flex; align-items:center; gap:8px;">
+            <svg class="svg-icon" viewBox="0 0 24 24" style="color:var(--emerald);"><rect width="16" height="16" x="4" y="4" rx="2"/><rect width="6" height="6" x="9" y="9" rx="1"/><path d="M15 2v2"/><path d="M15 20v2"/><path d="M2 15h2"/><path d="M2 9h2"/><path d="M20 15h2"/><path d="M20 9h2"/><path d="M9 2v2"/><path d="M9 20v2"/></svg>
+            <span>Divisi Karyawan AI Peneliti Saung Hadis</span>
+          </div>
           <div class="card-subtitle">
-            Pilih model 9router untuk setiap pekerja. Bebas pilih model gratis atau premium sesuai API key Bos.
+            Pilih model 9Router untuk setiap pekerja spesialis. Bebas pilih model gratis atau performa tinggi.
           </div>
         </div>
         <div style="display:flex; gap:8px; align-items:center; flex-wrap:wrap;">
-          <span id="ai-models-count-badge" class="badge-status">Memuat model...</span>
-          <button class="btn btn-sm" onclick="tesSemuaPekerja()" style="background:#4338ca; color:#fff; border-color:#3730a3; font-weight:600;" title="Uji koneksi seluruh 6 pekerja sekaligus ke 9Router">🧪 Tes Semua Pekerja</button>
-          <button class="btn btn-sm" onclick="lakukanSync9router(true)" title="Cek perubahan model di 9router secara live">🔄 Sync Live</button>
-          <button class="btn btn-primary" onclick="simpanSemuaPekerja()">💾 Simpan Penugasan Tim</button>
+          <span id="ai-models-count-badge" class="badge-status">
+            <span class="status-dot"></span> Memuat model...
+          </span>
+          <button class="btn btn-sm btn-samakan" onclick="terapkanModelPilihanKeSemua()" title="Samakan model seluruh pekerja dengan Pekerja 1 (Al-Mutarjim)">
+            <svg class="svg-icon svg-icon-sm" viewBox="0 0 24 24"><rect width="14" height="14" x="8" y="8" rx="2" ry="2"/><path d="M4 16c-1.1 0-2-.9-2-2V4c0-1.1.9-2 2-2h10c1.1 0 2 .9 2 2"/></svg>
+            <span>Samakan ke Pekerja 1</span>
+          </button>
+          <button class="btn btn-sm" onclick="tesSemuaPekerja()" style="background:#0f172a; color:#fff; border-color:#0f172a; font-weight:600;" title="Uji koneksi seluruh 6 pekerja sekaligus ke 9Router">
+            <svg class="svg-icon svg-icon-sm" viewBox="0 0 24 24"><path d="M10 2v7.31L4.69 18.5a2 2 0 0 0 1.73 3h15.16a2 2 0 0 0 1.73-3L18 9.31V2"/><line x1="8.5" x2="15.5" y1="2" y2="2"/><line x1="7" x2="17" y1="14" y2="14"/></svg>
+            <span>Uji Semua Pekerja</span>
+          </button>
+          <button class="btn btn-sm" onclick="lakukanSync9router(true)" title="Cek perubahan model di 9Router secara live">
+            <svg class="svg-icon svg-icon-sm" viewBox="0 0 24 24"><path d="M21 12a9 9 0 0 0-9-9 9.75 9.75 0 0 0-6.74 2.74L3 8"/><path d="M3 3v5h5"/><path d="M3 12a9 9 0 0 0 9 9 9.75 9.75 0 0 0 6.74-2.74L21 16"/><path d="M16 16h5v5"/></svg>
+            <span>Sync 9Router</span>
+          </button>
+          <button class="btn btn-primary btn-sm" onclick="simpanSemuaPekerja()" title="Simpan konfigurasi penugasan model 6 pekerja">
+            <svg class="svg-icon svg-icon-sm" viewBox="0 0 24 24"><path d="M19 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11l5 5v11a2 2 0 0 1-2 2z"/><polyline points="17 21 17 13 7 13 7 21"/><polyline points="7 3 7 8 15 8"/></svg>
+            <span>Simpan Tim</span>
+          </button>
         </div>
       </div>
 
-      <!-- Workers Cards Grid -->
       <div class="workers-grid" id="workers-container" style="margin-top:14px;">
         <div style="grid-column: 1/-1; text-align:center; padding:30px; color:var(--mute);">
           ⏳ Memuat daftar pekerja AI &amp; model 9router...
@@ -975,7 +1187,7 @@ PAGE = r'''<!DOCTYPE html>
     <div class="card">
       <div class="card-header">
         <div>
-          <div class="card-title">🚀 Konsol Riset &amp; Investigasi Hadis</div>
+          <div class="card-title" style="display:flex; align-items:center; gap:8px;"><svg class="svg-icon" viewBox="0 0 24 24" style="color:var(--emerald);"><circle cx="12" cy="12" r="10"/><polygon points="16.24 7.76 14.12 14.12 7.76 16.24 9.88 9.88 16.24 7.76"/></svg><span>Konsol Riset &amp; Investigasi Hadis</span></div>
           <div class="card-subtitle">Jalankan kolaborasi multi-agent untuk transliterasi syar'i, takhrij, sanad, rijal, dan syarah.</div>
         </div>
         <span id="research-progress-badge" class="tag">Siap Meneliti</span>
@@ -989,11 +1201,11 @@ PAGE = r'''<!DOCTYPE html>
             <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:8px; margin-bottom:10px;">
               <div style="display:flex; align-items:center; gap:6px; flex-wrap:wrap;">
                 <label style="margin:0; font-size:12px; font-weight:700; color:var(--ink);">NAVIGASI HADIS:</label>
-                <button class="btn btn-sm" onclick="navHadis(-1)" title="Hadis Sebelumnya">◀ Prev</button>
+                <button class="btn btn-sm" onclick="navHadis(-1)" title="Hadis Sebelumnya">‹ Prev</button>
                 <input type="number" id="ai-hid" value="1" min="1" max="38932" style="width:80px; padding:4px 6px; font-size:13px; text-align:center; font-weight:600;" onchange="ambilHadis()">
-                <button class="btn btn-sm" onclick="navHadis(1)" title="Hadis Berikutnya">Next ▶</button>
-                <button class="btn btn-sm" onclick="ambilHadis()" title="Muat Ulang Teks">📥 Muat</button>
-                <button class="btn btn-sm btn-gold" onclick="lompatKeTargetBelumLengkap()" title="Lompat ke hadis yang belum lengkap">⚡ Hadis Belum Lengkap</button>
+                <button class="btn btn-sm" onclick="navHadis(1)" title="Hadis Berikutnya">Next ›</button>
+                <button class="btn btn-sm" onclick="ambilHadis()" title="Muat Ulang Teks"><svg class="svg-icon svg-icon-sm" viewBox="0 0 24 24"><path d="M21 12a9 9 0 0 0-9-9 9.75 9.75 0 0 0-6.74 2.74L3 8"/><path d="M3 3v5h5"/><path d="M3 12a9 9 0 0 0 9 9 9.75 9.75 0 0 0 6.74-2.74L21 16"/><path d="M16 16h5v5"/></svg> Muat</button>
+                <button class="btn btn-sm btn-gold" onclick="lompatKeTargetBelumLengkap()" title="Lompat ke hadis yang belum lengkap"><svg class="svg-icon svg-icon-sm" viewBox="0 0 24 24"><polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"/></svg> Hadis Belum Lengkap</button>
               </div>
               <span id="hadis-status-badge" class="badge-status" style="font-size:11.5px;">Memeriksa...</span>
             </div>
@@ -1002,27 +1214,27 @@ PAGE = r'''<!DOCTYPE html>
             <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:8px; padding-top:10px; border-top:1px dashed var(--border);">
               <div style="display:flex; align-items:center; gap:12px; flex-wrap:wrap;">
                 <label class="div-label" style="font-weight:600; font-size:12px;">
-                  <input type="checkbox" id="chk-auto-skip" checked> ⚡ Smart Skip (Lewati hadis yang sudah lengkap)
+                  <input type="checkbox" id="chk-auto-skip" checked> Smart Skip (Lewati hadis yang sudah lengkap)
                 </label>
                 <label class="div-label" style="font-size:12px;">
-                  <input type="checkbox" id="chk-auto-save" checked> 💾 Otomatis simpan riset ke DB
+                  <input type="checkbox" id="chk-auto-save" checked> Otomatis simpan riset ke DB
                 </label>
                 <label class="div-label" style="font-size:12px; color:var(--gold); font-weight:600;" title="Bila dicentang, hadis yang faedahnya masih template bawaan lama (26.997 hadis) akan ikut dikaji & disempurnakan oleh Tim AI">
-                  <input type="checkbox" id="chk-upgrade-generic"> 💎 Sempurnakan faedah template (26.997)
+                  <input type="checkbox" id="chk-upgrade-generic"> Sempurnakan faedah template (26.997)
                 </label>
                 <label class="div-label" style="font-size:12px; font-weight:700; color:var(--primary); display:flex; align-items:center; gap:4px;">
-                  👥 Pekerja Serentak:
+                  Pekerja Serentak:
                   <select id="sel-concurrency" style="padding:2px 8px; font-size:12px; border-radius:6px; border:1px solid var(--border); font-weight:700; background:var(--card-bg); color:var(--ink);">
                     <option value="1">1 Hadis (Normal)</option>
-                    <option value="3" selected>3 Hadis Serentak (Cepat 3x ⚡)</option>
-                    <option value="5">5 Hadis Serentak (Turbo 5x 🚀)</option>
-                    <option value="8">8 Hadis Serentak (Super Turbo 8x 🔥)</option>
+                    <option value="3" selected>3 Hadis Serentak (Cepat 3x)</option>
+                    <option value="5">5 Hadis Serentak (Turbo 5x)</option>
+                    <option value="8">8 Hadis Serentak (Super Turbo 8x)</option>
                   </select>
                 </label>
               </div>
               <div>
                 <button id="btn-autopilot" class="btn btn-sm btn-primary" onclick="toggleAutoPilot()" style="background:#059669; border-color:#059669; font-size:12.5px; padding:6px 14px;">
-                  ▶ Mulai Riset Otomatis
+                  Mulai Riset Otomatis
                 </button>
               </div>
             </div>
@@ -1034,7 +1246,7 @@ PAGE = r'''<!DOCTYPE html>
             <!-- Multi-Worker Live Dashboard -->
             <div id="multi-worker-card" style="display:none; margin-top:10px; padding:12px; background:var(--card-bg, #f4f4f5); border-radius:8px; border:1px solid var(--border);">
               <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:8px;">
-                <span style="font-size:11.5px; font-weight:700; color:var(--ink);">👷 AKTIVITAS PEKERJA PARALEL</span>
+                <span style="font-size:11.5px; font-weight:700; color:var(--ink);">AKTIVITAS PEKERJA PARALEL</span>
                 <span id="multi-worker-rate" style="font-size:11.5px; color:var(--ok); font-weight:600;"></span>
               </div>
               <div id="multi-worker-slots" style="display:grid; grid-template-columns:repeat(auto-fit, minmax(130px, 1fr)); gap:8px;"></div>
@@ -1046,7 +1258,7 @@ PAGE = r'''<!DOCTYPE html>
             <div style="display:flex; gap:4px; align-items:center;">
               <button type="button" class="btn btn-sm" onclick="ubahFontMatan(-2)" title="Perkecil Font Arab" style="padding:2px 8px; font-weight:700;">A-</button>
               <button type="button" class="btn btn-sm" onclick="ubahFontMatan(2)" title="Perbesar Font Arab" style="padding:2px 8px; font-weight:700;">A+</button>
-              <button type="button" class="btn btn-sm" onclick="salinMatanArab()" title="Salin Teks Arab" style="padding:2px 8px;">📋 Salin Arab</button>
+              <button type="button" class="btn btn-sm" onclick="salinMatanArab()" title="Salin Teks Arab" style="padding:2px 8px;">Salin Arab</button>
             </div>
           </div>
           <textarea id="ai-matan" class="arabic-box" placeholder="Teks Arab hadis...">حَدَّثَنَا الْحُمَيْدِيُّ عَبْدُ اللَّهِ بْنُ الزُّبَيْرِ قَالَ حَدَّثَنَا سُفْيَانُ قَالَ حَدَّثَنَا يَحْيَى بْنُ سَعِيدٍ الْأَنْصَارِيُّ قَالَ أَخْبَرَنِي مُحَمَّدُ بْنُ إِبْرَاهِيمَ التَّيْمِيُّ أَنَّهُ سَمِعَ عَلْقَمَةَ بْنَ وَقَّاصٍ اللَّيْثِيَّ يَقُولُ سَمِعْتُ عُمَرَ بْنَ الْخَطَّابِ رَضِيَ اللَّهُ عَنْهُ عَلَى الْمِنْبَرِقَالَ سَمِعْتُ رَسُولَ اللَّهِ صَلَّى اللَّهُ عَلَيْهِ وَسَلَّمَ يَقُولُ إِنَّمَا الْأَعْمَالُ بِالنِّيَّاتِ وَإِنَّمَا لِكُلِّ امْرِئٍ مَا نَوَى فَمَنْ كَانَتْ هِجْرَتُهُ إِلَى دُنْيَا يُصِيبُهَا أَوْ إِلَى امْرَأَةٍ يَنْكِحُهَا فَهِجْرَتُهُ إِلَى مَا هَاجَرَ إِلَيْهِ</textarea>
@@ -1054,27 +1266,39 @@ PAGE = r'''<!DOCTYPE html>
           <label style="margin-top:14px;">PILIH DIVISI PEKERJA YANG DITUGASKAN:</label>
           <div class="div-grid">
             <label class="div-label">
-              <input type="checkbox" id="chk-mutarjim" checked> 🌐 Al-Mutarjim (Terjemah)
+              <input type="checkbox" id="chk-mutarjim" checked>
+              <svg class="svg-icon svg-icon-sm" style="color:#059669;" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><path d="M12 2a14.5 14.5 0 0 0 0 20 14.5 14.5 0 0 0 0-20"/><path d="M2 12h20"/></svg>
+              <span>Al-Mutarjim (Terjemah)</span>
             </label>
             <label class="div-label">
-              <input type="checkbox" id="chk-mukharrij" checked> 📚 Al-Mukharrij (Takhrij)
+              <input type="checkbox" id="chk-mukharrij" checked>
+              <svg class="svg-icon svg-icon-sm" style="color:#4f46e5;" viewBox="0 0 24 24"><path d="M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2z"/><path d="M22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z"/></svg>
+              <span>Al-Mukharrij (Takhrij)</span>
             </label>
             <label class="div-label">
-              <input type="checkbox" id="chk-musnid" checked> 🧬 Al-Musnid (Sanad)
+              <input type="checkbox" id="chk-musnid" checked>
+              <svg class="svg-icon svg-icon-sm" style="color:#d97706;" viewBox="0 0 24 24"><line x1="6" x2="6" y1="3" y2="15"/><circle cx="18" cy="6" r="3"/><circle cx="6" cy="18" r="3"/><path d="M18 9a9 9 0 0 1-9 9"/></svg>
+              <span>Al-Musnid (Sanad)</span>
             </label>
             <label class="div-label">
-              <input type="checkbox" id="chk-rijal" checked> ⚖️ Al-Mu'addil (Rijal)
+              <input type="checkbox" id="chk-rijal" checked>
+              <svg class="svg-icon svg-icon-sm" style="color:#0284c7;" viewBox="0 0 24 24"><path d="m16 16 3-8 3 8c-.87.65-1.92 1-3 1s-2.13-.35-3-1Z"/><path d="m2 16 3-8 3 8c-.87.65-1.92 1-3 1s-2.13-.35-3-1Z"/><path d="M7 21h10"/><path d="M12 3v18"/><path d="M3 7h2c2 0 5-1 7-2 2 1 5 2 7 2h2"/></svg>
+              <span>Al-Mu'addil (Rijal)</span>
             </label>
             <label class="div-label">
-              <input type="checkbox" id="chk-syarih" checked> 📖 Asy-Syarih (Syarah)
+              <input type="checkbox" id="chk-syarih" checked>
+              <svg class="svg-icon svg-icon-sm" style="color:#0d9488;" viewBox="0 0 24 24"><path d="M19 17V5a2 2 0 0 0-2-2H4"/><path d="M8 21h12a2 2 0 0 0 2-2v-1a1 1 0 0 0-1-1H11a1 1 0 0 0-1 1v2a1 1 0 0 0 1 1z"/><path d="M4 19a2 2 0 0 1-2-2V7a2 2 0 0 1 2-2h13a2 2 0 0 1 2 2v10a2 2 0 0 1-2 2H4z"/></svg>
+              <span>Asy-Syarih (Syarah)</span>
             </label>
             <label class="div-label">
-              <input type="checkbox" id="chk-auditor" checked> 🕵️ Al-Muhaqqiq (Footnote)
+              <input type="checkbox" id="chk-auditor" checked>
+              <svg class="svg-icon svg-icon-sm" style="color:#e11d48;" viewBox="0 0 24 24"><path d="M20 13c0 5-3.5 7.5-7.66 8.95a1 1 0 0 1-.67-.01C7.5 20.5 4 18 4 13V6a1 1 0 0 1 1-1c2 0 4.5-1.2 6.24-2.72a1.17 1.17 0 0 1 1.52 0C14.51 3.81 17 5 19 5a1 1 0 0 1 1 1z"/><path d="m9 12 2 2 4-4"/></svg>
+              <span>Al-Muhaqqiq (Footnote)</span>
             </label>
           </div>
 
-          <button id="btn-proses-suite" class="btn btn-gold" onclick="jalankanRisetTim()" style="width:100%; padding:11px; font-size:13.5px;">
-            🚀 Jalankan Riset Multi-Agent
+          <button id="btn-proses-suite" class="btn btn-gold" onclick="jalankanRisetTim()" style="width:100%; padding:11px; font-size:13.5px; display:inline-flex; align-items:center; justify-content:center; gap:7px;">
+            <svg class="svg-icon" viewBox="0 0 24 24"><polygon points="5 3 19 12 5 21 5 3"/></svg><span>Jalankan Riset Multi-Agent</span>
           </button>
         </div>
 
@@ -1087,27 +1311,27 @@ PAGE = r'''<!DOCTYPE html>
 
           <!-- Result Tabs -->
           <div class="res-tab-bar" id="res-tab-bar">
-            <button class="res-tab active" onclick="switchResultTab('all', this)">📑 Semua Laporan</button>
-            <button class="res-tab" onclick="switchResultTab('mutarjim', this)">🌐 Terjemah</button>
-            <button class="res-tab" onclick="switchResultTab('mukharrij', this)">📚 Takhrij</button>
-            <button class="res-tab" onclick="switchResultTab('musnid', this)">🧬 Sanad</button>
-            <button class="res-tab" onclick="switchResultTab('rijal', this)">⚖️ Rijal</button>
-            <button class="res-tab" onclick="switchResultTab('syarih', this)">📖 Syarah</button>
-            <button class="res-tab" onclick="switchResultTab('auditor', this)">🕵️ Footnote</button>
+            <button class="res-tab active" onclick="switchResultTab('all', this)"><svg class="svg-icon svg-icon-sm" viewBox="0 0 24 24"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="16" x2="8" y1="13" y2="13"/><line x1="16" x2="8" y1="17" y2="17"/><polyline points="10 9 9 9 8 9"/></svg> Semua Laporan</button>
+            <button class="res-tab" onclick="switchResultTab('mutarjim', this)"><svg class="svg-icon svg-icon-sm" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><path d="M12 2a14.5 14.5 0 0 0 0 20 14.5 14.5 0 0 0 0-20"/><path d="M2 12h20"/></svg> Terjemah</button>
+            <button class="res-tab" onclick="switchResultTab('mukharrij', this)"><svg class="svg-icon svg-icon-sm" viewBox="0 0 24 24"><path d="M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2z"/><path d="M22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z"/></svg> Takhrij</button>
+            <button class="res-tab" onclick="switchResultTab('musnid', this)"><svg class="svg-icon svg-icon-sm" viewBox="0 0 24 24"><line x1="6" x2="6" y1="3" y2="15"/><circle cx="18" cy="6" r="3"/><circle cx="6" cy="18" r="3"/><path d="M18 9a9 9 0 0 1-9 9"/></svg> Sanad</button>
+            <button class="res-tab" onclick="switchResultTab('rijal', this)"><svg class="svg-icon svg-icon-sm" viewBox="0 0 24 24"><path d="m16 16 3-8 3 8c-.87.65-1.92 1-3 1s-2.13-.35-3-1Z"/><path d="m2 16 3-8 3 8c-.87.65-1.92 1-3 1s-2.13-.35-3-1Z"/><path d="M7 21h10"/><path d="M12 3v18"/><path d="M3 7h2c2 0 5-1 7-2 2 1 5 2 7 2h2"/></svg> Rijal</button>
+            <button class="res-tab" onclick="switchResultTab('syarih', this)"><svg class="svg-icon svg-icon-sm" viewBox="0 0 24 24"><path d="M19 17V5a2 2 0 0 0-2-2H4"/><path d="M8 21h12a2 2 0 0 0 2-2v-1a1 1 0 0 0-1-1H11a1 1 0 0 0-1 1v2a1 1 0 0 0 1 1z"/><path d="M4 19a2 2 0 0 1-2-2V7a2 2 0 0 1 2-2h13a2 2 0 0 1 2 2v10a2 2 0 0 1-2 2H4z"/></svg> Syarah</button>
+            <button class="res-tab" onclick="switchResultTab('auditor', this)"><svg class="svg-icon svg-icon-sm" viewBox="0 0 24 24"><path d="M20 13c0 5-3.5 7.5-7.66 8.95a1 1 0 0 1-.67-.01C7.5 20.5 4 18 4 13V6a1 1 0 0 1 1-1c2 0 4.5-1.2 6.24-2.72a1.17 1.17 0 0 1 1.52 0C14.51 3.81 17 5 19 5a1 1 0 0 1 1 1z"/><path d="m9 12 2 2 4-4"/></svg> Footnote</button>
           </div>
 
           <!-- Result Box -->
           <div id="ai-research-result" class="report-viewer">
             <div style="color:var(--mute); text-align:center; padding:40px 10px;">
-              Pilih hadis dan klik <b>"🚀 Jalankan Riset Multi-Agent"</b> untuk memulai kajian mendalam secara komprehensif.
+              Pilih hadis dan klik <b>"Jalankan Riset Multi-Agent"</b> untuk memulai kajian mendalam secara komprehensif.
             </div>
           </div>
 
           <div style="margin-top:12px; display:flex; gap:8px; flex-wrap:wrap;">
-            <button class="btn btn-primary" id="btn-simpan-suite" onclick="simpanHasilSuiteKeDB()" style="flex:1;" disabled>
-              💾 Simpan Hasil ke Database (Draft Riset)
+            <button class="btn btn-primary" id="btn-simpan-suite" onclick="simpanHasilSuiteKeDB()" style="flex:1; display:inline-flex; align-items:center; justify-content:center; gap:6px;" disabled>
+              <svg class="svg-icon svg-icon-sm" viewBox="0 0 24 24"><path d="M19 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11l5 5v11a2 2 0 0 1-2 2z"/><polyline points="17 21 17 13 7 13 7 21"/><polyline points="7 3 7 8 15 8"/></svg><span>Simpan Hasil ke Database (Draft Riset)</span>
             </button>
-            <button class="btn" onclick="copyHasilSuite()">📋 Salin Laporan</button>
+            <button class="btn" onclick="copyHasilSuite()" style="display:inline-flex; align-items:center; gap:5px;"><svg class="svg-icon svg-icon-sm" viewBox="0 0 24 24"><rect width="14" height="14" x="8" y="8" rx="2" ry="2"/><path d="M4 16c-1.1 0-2-.9-2-2V4c0-1.1.9-2 2-2h10c1.1 0 2 .9 2 2"/></svg> Salin Laporan</button>
           </div>
           <div id="ai-suite-msg" style="font-size:12px; color:var(--ok); margin-top:6px; font-weight:600;"></div>
         </div>
@@ -1160,7 +1384,7 @@ PAGE = r'''<!DOCTYPE html>
     <!-- Control Box -->
     <div class="card" style="padding:16px 20px; margin-bottom:16px;">
       <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:12px; flex-wrap:wrap; gap:8px;">
-        <div class="card-title" style="font-size:15px;">⚡ Kontrol Eksekusi Batch Translator</div>
+        <div class="card-title" style="font-size:15px;">Kontrol Eksekusi Batch Translator</div>
         <span style="font-size:12px; color:var(--mute);">Transliterasi Baku Syariat (ā, ī, ū, ‘ayn, ḥ)</span>
       </div>
       <div style="display:flex; gap:10px; flex-wrap:wrap; align-items:flex-end;">
@@ -1356,7 +1580,7 @@ PAGE = r'''<!DOCTYPE html>
         <div style="flex:1; min-width:130px;">
           <label>Jumlah Hadis (Limit):</label>
           <select id="batch-limit-select" style="width:100%;">
-            <option value="0">🔥 Semua Hadis (Otomatis Sampai Selesai)</option>
+            <option value="0">Semua Hadis (Otomatis Sampai Selesai)</option>
             <option value="5">5 Hadis (Uji Cepat)</option>
             <option value="10" selected>10 Hadis Disempurnakan</option>
             <option value="25">25 Hadis Disempurnakan</option>
@@ -1369,9 +1593,9 @@ PAGE = r'''<!DOCTYPE html>
           <label>Pekerja Serentak:</label>
           <select id="batch-concurrency-select" style="width:100%;">
             <option value="1">1 Hadis (Normal)</option>
-            <option value="3" selected>3 Hadis Serentak (Cepat 3x ⚡)</option>
-            <option value="5">5 Hadis Serentak (Turbo 5x 🚀)</option>
-            <option value="8">8 Hadis Serentak (Super Turbo 8x 🔥)</option>
+            <option value="3" selected>3 Hadis Serentak (Cepat 3x)</option>
+            <option value="5">5 Hadis Serentak (Turbo 5x)</option>
+            <option value="8">8 Hadis Serentak (Super Turbo 8x)</option>
           </select>
         </div>
         <div style="display:flex; gap:8px; align-items:flex-end;">
@@ -1382,17 +1606,17 @@ PAGE = r'''<!DOCTYPE html>
             ⏹ Hentikan
           </button>
           <button class="btn" onclick="segarkanBatch(true)" title="Segarkan status">
-            🔄 Refresh
+            Segarkan
           </button>
         </div>
       </div>
       <div style="margin-top:10px; padding-top:8px; border-top:1px dashed var(--border); display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:8px;">
         <div style="display:flex; gap:16px; align-items:center; flex-wrap:wrap;">
           <label class="div-label" style="font-size:12px; font-weight:600; cursor:pointer;">
-            <input type="checkbox" id="batch-smart-skip" checked> ⚡ Smart Skip: Lewati hadis yang sudah lengkap
+            <input type="checkbox" id="batch-smart-skip" checked> Smart Skip: Lewati hadis yang sudah lengkap
           </label>
           <label class="div-label" style="font-size:12px; font-weight:600; color:var(--gold); cursor:pointer;" title="Sempurnakan hadis yang masih fawaid generic template bawaan (26.997 hadis)">
-            <input type="checkbox" id="batch-strict-mode"> 💎 Sempurnakan faedah template (26.997)
+            <input type="checkbox" id="batch-strict-mode"> Sempurnakan faedah template (26.997)
           </label>
         </div>
         <span style="font-size:11px; color:var(--mute);">Posisi Checkpoint tersimpan permanen di <code>batch_checkpoint.json</code></span>
@@ -1403,7 +1627,7 @@ PAGE = r'''<!DOCTYPE html>
     <div class="console-grid" style="grid-template-columns:1fr 1.25fr; gap:16px;">
       <div>
         <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:8px;">
-          <label style="margin:0;">📟 Live Log Stream Worker</label>
+          <label style="margin:0;">Live Log Stream Worker</label>
           <span style="font-size:11px; color:var(--mute);">Auto-refresh 2.5s</span>
         </div>
         <pre id="batch-console-log" style="background:#18181b; color:#a1a1aa; padding:12px; border-radius:8px; font-family:Consolas,monospace; font-size:12px; line-height:1.5; height:500px; overflow-y:auto; white-space:pre-wrap; border:1px solid #27272a; margin:0;">Menunggu stream log worker...</pre>
@@ -1411,7 +1635,7 @@ PAGE = r'''<!DOCTYPE html>
 
       <div>
         <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:8px;">
-          <label style="margin:0;">📜 Hasil Terjemahan Masuk Terkini</label>
+          <label style="margin:0;">Hasil Terjemahan Masuk Terkini</label>
           <span id="batch-feed-count" style="font-size:11px; color:var(--mute);">Terakhir diproses</span>
         </div>
         <div id="batch-translation-feed" style="height:500px; overflow-y:auto; padding-right:4px;"></div>
@@ -1436,7 +1660,7 @@ PAGE = r'''<!DOCTYPE html>
       <div style="display:flex; gap:8px; margin-bottom:14px;">
         <input type="text" id="q" placeholder="Cari... (ID hadis / nama / teks)" style="flex:1;">
         <button class="btn btn-primary" onclick="muat(1)">Cari</button>
-        <button class="btn" onclick="bangunEtalase()">🔨 Bangun Etalase</button>
+        <button class="btn" onclick="bangunEtalase()">Bangun Etalase</button>
       </div>
 
       <div id="stat" style="font-size:12.5px; color:var(--mute); margin-bottom:12px;"></div>
@@ -1469,7 +1693,7 @@ PAGE = r'''<!DOCTYPE html>
   <div style="padding:16px 20px; border-bottom:1px solid var(--border); display:flex; justify-content:space-between; align-items:center; background:#f8fafc;">
     <div>
       <h3 id="modal-log-title" style="margin:0; font-size:16px; font-weight:700; color:var(--ink); display:flex; align-items:center; gap:8px;">
-        📋 Log Uji Model 9Router
+        <svg class="svg-icon" viewBox="0 0 24 24" style="color:var(--emerald);"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="16" x2="8" y1="13" y2="13"/><line x1="16" x2="8" y1="17" y2="17"/><polyline points="10 9 9 9 8 9"/></svg><span>Log Uji Model 9Router</span>
       </h3>
       <p id="modal-log-subtitle" style="margin:2px 0 0 0; font-size:12px; color:var(--ink-secondary);">Detail status koneksi &amp; analisis error</p>
     </div>
@@ -1496,7 +1720,7 @@ PAGE = r'''<!DOCTYPE html>
     <!-- Diagnosis Pintar -->
     <div id="modal-log-diag-box" style="padding:12px 14px; border-radius:8px; border:1px solid #cbd5e1; background:#f8fafc;">
       <div style="font-size:12px; font-weight:700; color:#334155; margin-bottom:4px; display:flex; align-items:center; gap:6px;">
-        <span>💡 Analisis &amp; Solusi Pintar:</span>
+        <span style="display:flex; align-items:center; gap:5px;"><svg class="svg-icon svg-icon-sm" viewBox="0 0 24 24" style="color:var(--gold);"><line x1="12" y1="1" x2="12" y2="3"/><line x1="12" y1="21" x2="12" y2="23"/><line x1="4.22" y1="4.22" x2="5.64" y2="5.64"/><line x1="18.36" y1="18.36" x2="19.78" y2="19.78"/><line x1="1" y1="12" x2="3" y2="12"/><line x1="21" y1="12" x2="23" y2="12"/><line x1="4.22" y1="19.78" x2="5.64" y2="18.36"/><line x1="18.36" y1="5.64" x2="19.78" y2="4.22"/><circle cx="12" cy="12" r="5"/></svg><span>Analisis &amp; Solusi Pintar:</span></span>
       </div>
       <div id="modal-log-diagnosis" style="font-size:13px; color:#1e293b; line-height:1.5; font-weight:500;">-</div>
       <div id="modal-log-suggestion" style="font-size:12px; color:#0369a1; margin-top:6px; font-weight:600;">-</div>
@@ -1505,8 +1729,8 @@ PAGE = r'''<!DOCTYPE html>
     <!-- Raw Log dari 9Router -->
     <div>
       <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:6px;">
-        <span style="font-size:12px; font-weight:700; color:#475569;">📜 Raw Log Response dari 9Router:</span>
-        <button class="btn btn-sm" onclick="salinRawLog()" style="font-size:11px; padding:3px 8px;">📋 Salin Log</button>
+        <span style="font-size:12px; font-weight:700; color:#475569;">Raw Log Response dari 9Router:</span>
+        <button class="btn btn-sm" onclick="salinRawLog()" style="font-size:11px; padding:3px 8px; display:inline-flex; align-items:center; gap:4px;"><svg class="svg-icon svg-icon-sm" viewBox="0 0 24 24"><rect width="14" height="14" x="8" y="8" rx="2" ry="2"/><path d="M4 16c-1.1 0-2-.9-2-2V4c0-1.1.9-2 2-2h10c1.1 0 2 .9 2 2"/></svg> Salin Log</button>
       </div>
       <pre id="modal-log-raw" style="background:#0f172a; color:#f8fafc; padding:12px; border-radius:8px; font-size:11px; font-family:Consolas, Monaco, monospace; white-space:pre-wrap; word-break:break-all; max-height:220px; overflow-y:auto; margin:0; border:1px solid #334155;"></pre>
     </div>
@@ -1621,8 +1845,17 @@ function bangunEtalase(){
 /* ========================================================
    AI STUDIO & MULTI-AGENT SUITE
    ======================================================== */
+
+const WORKER_SVGS = {
+  mutarjim: `<svg class="svg-icon svg-icon-md" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><path d="M12 2a14.5 14.5 0 0 0 0 20 14.5 14.5 0 0 0 0-20"/><path d="M2 12h20"/></svg>`,
+  mukharrij: `<svg class="svg-icon svg-icon-md" viewBox="0 0 24 24"><path d="M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2z"/><path d="M22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z"/></svg>`,
+  musnid: `<svg class="svg-icon svg-icon-md" viewBox="0 0 24 24"><line x1="6" x2="6" y1="3" y2="15"/><circle cx="18" cy="6" r="3"/><circle cx="6" cy="18" r="3"/><path d="M18 9a9 9 0 0 1-9 9"/></svg>`,
+  rijal: `<svg class="svg-icon svg-icon-md" viewBox="0 0 24 24"><path d="m16 16 3-8 3 8c-.87.65-1.92 1-3 1s-2.13-.35-3-1Z"/><path d="m2 16 3-8 3 8c-.87.65-1.92 1-3 1s-2.13-.35-3-1Z"/><path d="M7 21h10"/><path d="M12 3v18"/><path d="M3 7h2c2 0 5-1 7-2 2 1 5 2 7 2h2"/></svg>`,
+  syarih: `<svg class="svg-icon svg-icon-md" viewBox="0 0 24 24"><path d="M19 17V5a2 2 0 0 0-2-2H4"/><path d="M8 21h12a2 2 0 0 0 2-2v-1a1 1 0 0 0-1-1H11a1 1 0 0 0-1 1v2a1 1 0 0 0 1 1z"/><path d="M4 19a2 2 0 0 1-2-2V7a2 2 0 0 1 2-2h13a2 2 0 0 1 2 2v10a2 2 0 0 1-2 2H4z"/></svg>`,
+  auditor: `<svg class="svg-icon svg-icon-md" viewBox="0 0 24 24"><path d="M20 13c0 5-3.5 7.5-7.66 8.95a1 1 0 0 1-.67-.01C7.5 20.5 4 18 4 13V6a1 1 0 0 1 1-1c2 0 4.5-1.2 6.24-2.72a1.17 1.17 0 0 1 1.52 0C14.51 3.81 17 5 19 5a1 1 0 0 1 1 1z"/><path d="m9 12 2 2 4-4"/></svg>`
+};
+
 let lastKnownModelCount = 0;
-let autoSyncInterval = null;
 
 async function lakukanSync9router(manual = false){
   const btnSync = document.getElementById('btn-sync-9router');
@@ -1631,10 +1864,10 @@ async function lakukanSync9router(manual = false){
   
   if(btnSync){
     btnSync.disabled = true;
-    btnSync.innerHTML = '🔄 Menyinkronkan...';
+    btnSync.innerHTML = '<svg class="svg-icon svg-icon-sm" viewBox="0 0 24 24"><path d="M21 12a9 9 0 0 0-9-9 9.75 9.75 0 0 0-6.74 2.74L3 8"/><path d="M3 3v5h5"/><path d="M3 12a9 9 0 0 0 9 9 9.75 9.75 0 0 0 6.74-2.74L21 16"/><path d="M16 16h5v5"/></svg> <span>Menyinkronkan...</span>';
   }
   if(manual){
-    showToast('🔄 Menghubungi 9router API secara live...', 'info', 2000);
+    showToast('Menghubungi 9router API secara live...', 'info', 2000);
   }
 
   try {
@@ -1643,7 +1876,7 @@ async function lakukanSync9router(manual = false){
     
     if(btnSync){
       btnSync.disabled = false;
-      btnSync.innerHTML = '🔄 Sync 9router';
+      btnSync.innerHTML = '<svg class="svg-icon svg-icon-sm" viewBox="0 0 24 24"><path d="M21 12a9 9 0 0 0-9-9 9.75 9.75 0 0 0-6.74 2.74L3 8"/><path d="M3 3v5h5"/><path d="M3 12a9 9 0 0 0 9 9 9.75 9.75 0 0 0 6.74-2.74L21 16"/><path d="M16 16h5v5"/></svg> <span>Sync 9Router</span>';
     }
 
     if(data.ok){
@@ -1652,11 +1885,11 @@ async function lakukanSync9router(manual = false){
       const count = data.total;
       
       if(badge) {
-        badge.textContent = `● 9router: ${count} Model (Live)`;
+        badge.innerHTML = `<span class="status-dot"></span> 9Router: ${count} Model (Live)`;
         badge.className = 'badge-status ok';
       }
       if(connBadge) {
-        connBadge.textContent = `● 9router Aktif (${count} Model)`;
+        connBadge.innerHTML = `<span class="status-dot"></span> 9Router Aktif (${count} Model)`;
         connBadge.className = 'badge-status ok';
       }
       
@@ -1664,33 +1897,33 @@ async function lakukanSync9router(manual = false){
       const wData = await wRes.json();
       aiWorkersConfig = wData.workers || {};
       
-      renderWorkersCards(aiWorkersConfig, aiModelsList);
+      const hasCards = document.querySelectorAll('#workers-container .worker-card').length > 0;
+      // Jangan pernah re-render kartu bila kartu sudah ada kecuali user meminta sync secara manual!
+      if(manual || !hasCards){
+        renderWorkersCards(aiWorkersConfig, aiModelsList);
+      }
       renderBatchModelSelect(aiModelsList);
 
-      // Cek apakah ada model yang di-heal otomatis karena dihapus di 9router
       if(data.healed && Object.keys(data.healed).length > 0){
         for(const [k, v] of Object.entries(data.healed)){
           const workerName = v.worker || k;
-          showToast(`⚠️ Model '${v.old}' telah dihapus di 9router! Pekerja '${workerName}' otomatis dialihkan ke '${v.new}'.`, 'warn', 9000);
+          showToast(`Model '${v.old}' telah dihapus di 9router! Pekerja '${workerName}' dialihkan ke '${v.new}'.`, 'warn', 8000);
         }
       } else if(manual){
-        showToast(`✅ Sinkronisasi live sukses! Ditemukan ${count} model aktif di 9router.`, 'ok', 4000);
+        showToast(`Sinkronisasi live sukses! Ditemukan ${count} model aktif di 9Router.`, 'ok', 4000);
       }
       
-      if(lastKnownModelCount > 0 && lastKnownModelCount !== count && !manual){
-        showToast(`⚡ Terdeteksi perubahan model di 9router (${lastKnownModelCount} ➔ ${count} model). Dropdown pekerja telah disinkronkan!`, 'warn', 6000);
-      }
       lastKnownModelCount = count;
     } else {
-      if(manual) showToast(`❌ Gagal sinkronisasi 9router: ${data.error || 'Timeout'}`, 'err');
+      if(manual) showToast(`Gagal sinkronisasi 9router: ${data.error || 'Timeout'}`, 'err');
     }
   } catch(e){
     if(btnSync){
       btnSync.disabled = false;
-      btnSync.innerHTML = '🔄 Sync 9router';
+      btnSync.innerHTML = '<svg class="svg-icon svg-icon-sm" viewBox="0 0 24 24"><path d="M21 12a9 9 0 0 0-9-9 9.75 9.75 0 0 0-6.74 2.74L3 8"/><path d="M3 3v5h5"/><path d="M3 12a9 9 0 0 0 9 9 9.75 9.75 0 0 0 6.74-2.74L21 16"/><path d="M16 16h5v5"/></svg> <span>Sync 9Router</span>';
     }
     console.error('Sync 9router error:', e);
-    if(manual) showToast('❌ Gagal menghubungi 9router: ' + e.message, 'err');
+    if(manual) showToast('Gagal menghubungi 9router: ' + e.message, 'err');
   }
 }
 
@@ -1698,24 +1931,29 @@ function muatAIStudio(){
   lakukanSync9router(false).then(() => {
     ambilHadis();
   });
-  
-  // Heartbeat Auto-Sync: cek perubahan 9router tiap 45 detik
-  if(!autoSyncInterval){
-    autoSyncInterval = setInterval(() => {
-      lakukanSync9router(false);
-    }, 45000);
-  }
+  // Auto-sync interval agresif dihapus permanen agar tidak merefresh atau mereset kartu pekerja!
 }
 
 function renderWorkersCards(workers, modelsData){
   const container = document.getElementById('workers-container');
   if(!container) return;
   
-  // Catat pilihan yang sedang dipilih Bos di DOM agar TIDAK TERTIMPA oleh auto-sync
+  // Simpan state aktif agar dropdown, input pencarian, dan status tes TIDAK TERTIMPA
   const activeDomSelections = {};
+  const activeSearchQueries = {};
+  const activeStatuses = {};
+
   document.querySelectorAll('.worker-select').forEach(sel => {
     const wid = sel.id.replace('select-worker-', '');
     if(sel.value) activeDomSelections[wid] = sel.value;
+  });
+  document.querySelectorAll('.worker-search-input').forEach(inp => {
+    const wid = inp.id.replace('search-worker-', '');
+    if(inp.value) activeSearchQueries[wid] = inp.value;
+  });
+  document.querySelectorAll('.worker-status-badge').forEach(badge => {
+    const wid = badge.id.replace('status-worker-', '');
+    activeStatuses[wid] = { html: badge.innerHTML, className: badge.className };
   });
 
   container.innerHTML = '';
@@ -1736,23 +1974,24 @@ function renderWorkersCards(workers, modelsData){
   for(const [wid, w] of Object.entries(workers)){
     const card = document.createElement('div');
     card.className = 'worker-card';
+    card.setAttribute('data-worker', wid);
 
     let optsHtml = '';
     for(const prov of provs){
       let provLabel = `Provider: ${prov.toUpperCase()} (${groups[prov].length} model)`;
-      if(prov.toLowerCase().includes('combo')) provLabel = `🚀 9ROUTER COMBOS (Anti-Antre & Failover)`;
-      else if(prov.toLowerCase().includes('xkiro')) provLabel = `⚡ XKIRO (Free & Kencang)`;
-      else if(prov.toLowerCase().includes('cavoti')) provLabel = `🌟 CAVOTI (Free Tier)`;
-      else if(prov.toLowerCase().includes('ninrut')) provLabel = `🔮 NINRUT (Free & Luna)`;
-      else if(prov.toLowerCase().includes('kira')) provLabel = `✨ KIRA (Free)`;
-      else if(prov.toLowerCase() === 'th') provLabel = `💎 TOKEN HARBOR`;
+      if(prov.toLowerCase().includes('combo')) provLabel = `9ROUTER COMBOS (Multi-Model Failover)`;
+      else if(prov.toLowerCase().includes('xkiro')) provLabel = `XKIRO (Free & Cepat)`;
+      else if(prov.toLowerCase().includes('cavoti')) provLabel = `CAVOTI (Free Tier)`;
+      else if(prov.toLowerCase().includes('ninrut')) provLabel = `NINRUT (Free Luna & Sonnet)`;
+      else if(prov.toLowerCase().includes('kira')) provLabel = `KIRA (Free)`;
+      else if(prov.toLowerCase() === 'th') provLabel = `TOKEN HARBOR`;
 
       optsHtml += `<optgroup label="${provLabel}">`;
       for(const m of groups[prov]){
         let tag = '';
         if(m.is_combo || prov.toLowerCase().includes('combo')){
           const countM = m.combo_models ? m.combo_models.length : 'Multi';
-          tag = ` [COMBO ${countM} MODEL FAILOVER]`;
+          tag = ` [COMBO ${countM} MODEL]`;
         } else if(m.id.toLowerCase().includes('free') || m.id.includes(':free')) tag = ' [GRATIS]';
         const targetModel = activeDomSelections[wid] || w.model;
         const sel = (m.id === targetModel) ? 'selected' : '';
@@ -1761,40 +2000,67 @@ function renderWorkersCards(workers, modelsData){
       optsHtml += '</optgroup>';
     }
 
+    const workerIcon = WORKER_SVGS[wid] || WORKER_SVGS['mutarjim'];
+    const initialStatusHtml = activeStatuses[wid]?.html || '<span class="status-dot"></span> Siaga';
+    const initialStatusClass = activeStatuses[wid]?.className || 'worker-status-badge';
+    const hasLog = !!LAST_TEST_LOGS[wid];
+
+    // Tombol salin ke semua khusus untuk Pekerja 1 (Al-Mutarjim)
+    const extraMutarjimBtn = (wid === 'mutarjim') ? `
+      <button class="btn btn-sm btn-samakan-worker" onclick="terapkanModelPilihanKeSemua()" title="Terapkan model terpilih ini ke Pekerja 2 s/d 6">
+        <svg class="svg-icon svg-icon-sm" viewBox="0 0 24 24"><rect width="14" height="14" x="8" y="8" rx="2" ry="2"/><path d="M4 16c-1.1 0-2-.9-2-2V4c0-1.1.9-2 2-2h10c1.1 0 2 .9 2 2"/></svg>
+        <span>Samakan ke Semua</span>
+      </button>
+    ` : '';
+
     card.innerHTML = `
       <div>
         <div class="worker-top">
-          <div class="worker-icon-box">${w.icon}</div>
+          <div class="worker-icon-box">${workerIcon}</div>
           <div style="flex:1;">
             <div class="worker-name">${w.title}</div>
             <div class="worker-ar">${w.ar_title}</div>
           </div>
-          <span id="status-worker-${wid}" class="worker-status-badge" onclick="bukaModalLog('${wid}')" style="cursor:pointer;" title="Klik untuk lihat detail log status">Siaga</span>
+          <span id="status-worker-${wid}" class="${initialStatusClass}" onclick="bukaModalLog('${wid}')" style="cursor:pointer;" title="Klik untuk lihat detail diagnosis uji model">${initialStatusHtml}</span>
         </div>
         <div class="worker-desc">${w.desc}</div>
       </div>
       <div class="worker-footer">
-        <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:4px;">
-          <label style="font-size:11px; margin:0; font-weight:700; color:var(--ink);">MODEL 9ROUTER PILIHAN:</label>
+        <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:5px;">
+          <label style="font-size:11px; margin:0; font-weight:700; color:var(--ink); letter-spacing:0.02em;">MODEL 9ROUTER PILIHAN:</label>
           <span id="search-count-${wid}" style="font-size:10px; color:var(--mute); font-weight:600;"></span>
         </div>
-        <div style="position:relative; margin-bottom:6px;">
+        <div class="worker-search-wrap">
+          <span class="search-icon">
+            <svg class="svg-icon svg-icon-sm" viewBox="0 0 24 24"><circle cx="11" cy="11" r="8"/><line x1="21" x2="16.65" y1="21" x2="16.65"/></svg>
+          </span>
           <input type="text" id="search-worker-${wid}" class="worker-search-input" 
-                 placeholder="🔍 Cari model (ketik: luna, qwen, hy3...)" 
+                 placeholder="Cari model (ketik: luna, qwen, flash...)" 
+                 value="${esc(activeSearchQueries[wid] || '')}"
                  oninput="filterModelWorker('${wid}', this.value)" 
-                 onkeydown="onSearchWorkerKeydown(event, '${wid}')"
-                 style="width:100%; font-size:11.5px; padding:5px 8px; border:1px solid var(--border); border-radius:6px; background:var(--surface-subtle); color:var(--ink); box-sizing:border-box;">
+                 onkeydown="onSearchWorkerKeydown(event, '${wid}')">
         </div>
-        <div style="display:flex; gap:6px; align-items:center;">
-          <select id="select-worker-${wid}" class="worker-select" onchange="gantiModelWorker('${wid}', this.value)" style="flex:1; font-size:12px; padding:6px 8px;">
+        <div style="display:flex; gap:6px; align-items:center; flex-wrap:wrap;">
+          <select id="select-worker-${wid}" class="worker-select" onchange="gantiModelWorker('${wid}', this.value)" style="flex:1; min-width:140px;">
             ${optsHtml}
           </select>
-          <button class="btn btn-sm" id="btn-test-${wid}" onclick="tesModelPekerja('${wid}')" title="Uji koneksi model ini ke 9Router">🔍 Tes</button>
-          <button class="btn btn-sm" id="btn-log-${wid}" onclick="bukaModalLog('${wid}')" style="display:none; font-size:11px; padding:5px 8px; background:#f1f5f9; border:1px solid #cbd5e1; font-weight:600;" title="Lihat detail log & diagnosis 9Router">📋 Log</button>
+          <button class="btn btn-sm btn-worker-test" id="btn-test-${wid}" onclick="tesModelPekerja('${wid}')" title="Uji koneksi live model ini ke 9Router">
+            <svg class="svg-icon svg-icon-sm" viewBox="0 0 24 24"><path d="M10 2v7.31L4.69 18.5a2 2 0 0 0 1.73 3h15.16a2 2 0 0 0 1.73-3L18 9.31V2"/><line x1="8.5" x2="15.5" y1="2" y2="2"/><line x1="7" x2="17" y1="14" y2="14"/></svg>
+            <span>Uji</span>
+          </button>
+          <button class="btn btn-sm btn-worker-log" id="btn-log-${wid}" onclick="bukaModalLog('${wid}')" style="${hasLog ? 'display:inline-flex;' : 'display:none;'}" title="Lihat detail log & diagnosis 9Router">
+            <svg class="svg-icon svg-icon-sm" viewBox="0 0 24 24"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="16" x2="8" y1="13" y2="13"/><line x1="16" x2="8" y1="17" y2="17"/><polyline points="10 9 9 9 8 9"/></svg>
+            <span>Log</span>
+          </button>
+          ${extraMutarjimBtn}
         </div>
       </div>
     `;
     container.appendChild(card);
+
+    if(activeSearchQueries[wid]){
+      filterModelWorker(wid, activeSearchQueries[wid]);
+    }
   }
 }
 
@@ -1846,7 +2112,7 @@ function onSearchWorkerKeydown(e, wid){
     if(firstOption){
       sel.value = firstOption.value;
       gantiModelWorker(wid, firstOption.value);
-      showToast(`🎯 Model '${firstOption.value}' dipilih untuk pekerja!`, 'ok', 3000);
+      showToast(`Model '${firstOption.value}' dipilih untuk pekerja!`, 'ok', 3000);
     }
   }
 }
@@ -1862,14 +2128,14 @@ async function tesModelPekerja(wid){
   const model = sel.value;
 
   let sec = 0;
-  statusEl.textContent = '⏳ Menguji (0s)...';
-  statusEl.className = 'worker-status-badge';
+  statusEl.innerHTML = '<span class="status-dot"></span> Menguji (0s)...';
+  statusEl.className = 'worker-status-badge testing';
   if(btnTest) btnTest.disabled = true;
 
   const timer = setInterval(() => {
     sec++;
     if(sec <= 8){
-      statusEl.textContent = `⏳ Menguji (${sec}s)...`;
+      statusEl.innerHTML = `<span class="status-dot"></span> Menguji (${sec}s)...`;
     }
   }, 1000);
 
@@ -1888,19 +2154,18 @@ async function tesModelPekerja(wid){
     clearTimeout(timeoutId);
     if(btnTest) btnTest.disabled = false;
 
-    // Simpan log lengkap untuk dilihat Bos kapan saja
     LAST_TEST_LOGS[wid] = d;
     if(btnLog) btnLog.style.display = 'inline-flex';
 
     if(d.ok){
-      statusEl.textContent = `✅ Aktif (${d.took}s)`;
+      statusEl.innerHTML = `<span class="status-dot"></span> Aktif (${d.took}s)`;
       statusEl.className = 'worker-status-badge ok';
-      showToast(`✅ Model [${d.model}] aktif & lancar (${d.took}s)!`, 'ok', 3500);
+      showToast(`Model [${d.model}] aktif & responsif (${d.took}s)`, 'ok', 3500);
     } else {
       const code = d.status_code || 'Gagal';
-      statusEl.textContent = `❌ ${code} (${d.took}s)`;
+      statusEl.innerHTML = `<span class="status-dot"></span> ${code} (${d.took}s)`;
       statusEl.className = 'worker-status-badge err';
-      showToast(`❌ Model [${model}] gagal: ${d.diagnosis || d.error}`, 'err', 6500);
+      showToast(`Model [${model}] gagal: ${d.diagnosis || d.error}`, 'err', 6500);
     }
   } catch(e){
     clearInterval(timer);
@@ -1912,17 +2177,17 @@ async function tesModelPekerja(wid){
       model: model,
       status_code: isTimeout ? 'Timeout' : 'Koneksi Error',
       took: sec,
-      diagnosis: isTimeout ? '⏳ 9Router antre atau timeout (>8 detik). Silakan coba lagi atau gunakan model combo SaungHadis-Turbo.' : `⚠️ Gagal menghubungi server: ${e.message}`,
-      suggested_fix: 'Periksa koneksi internet atau pilih model dari provider ag/Kira.',
+      diagnosis: isTimeout ? '9Router antre atau timeout (>8 detik). Silakan coba lagi atau pilih model alternatif.' : `Gagal menghubungi server: ${e.message}`,
+      suggested_fix: 'Pilih model alternatif dari provider Ninrut, XKiro, atau Cavoti.',
       raw_log: isTimeout ? 'Client aborted request after 9s timeout' : `Fetch Error: ${e.message}`,
       timestamp: new Date().toLocaleTimeString()
     };
     LAST_TEST_LOGS[wid] = errObj;
     if(btnLog) btnLog.style.display = 'inline-flex';
 
-    statusEl.textContent = isTimeout ? '❌ Timeout (8s)' : '❌ Error';
+    statusEl.innerHTML = `<span class="status-dot"></span> ${isTimeout ? 'Timeout (8s)' : 'Error'}`;
     statusEl.className = 'worker-status-badge err';
-    showToast(isTimeout ? `❌ Model [${model}] timeout (>8s) di 9Router.` : `❌ Error koneksi: ${e.message}`, 'err', 5000);
+    showToast(isTimeout ? `Model [${model}] timeout (>8s)` : `Error koneksi: ${e.message}`, 'err', 5000);
   }
 }
 
@@ -1932,7 +2197,7 @@ function bukaModalLog(wid){
   if(!dlg) return;
 
   const wCfg = (aiWorkersConfig && aiWorkersConfig[wid]) ? aiWorkersConfig[wid] : { title: wid };
-  document.getElementById('modal-log-title').innerHTML = `📋 Log Uji: ${wCfg.title || wid}`;
+  document.getElementById('modal-log-title').innerHTML = `Log Uji: ${wCfg.title || wid}`;
 
   if(!log){
     document.getElementById('modal-log-subtitle').textContent = 'Pekerja ini belum diuji sejak halaman dibuka.';
@@ -1940,7 +2205,7 @@ function bukaModalLog(wid){
     document.getElementById('modal-log-status').style.color = '#64748b';
     document.getElementById('modal-log-latency').textContent = '-';
     document.getElementById('modal-log-model').textContent = document.getElementById(`select-worker-${wid}`)?.value || '-';
-    document.getElementById('modal-log-diagnosis').textContent = 'Klik tombol 🔍 Tes untuk menguji koneksi model ini ke 9Router.';
+    document.getElementById('modal-log-diagnosis').textContent = 'Klik tombol Uji pada kartu pekerja untuk menguji koneksi model ini ke 9Router.';
     document.getElementById('modal-log-suggestion').textContent = '';
     document.getElementById('modal-log-raw').textContent = 'Belum ada data log.';
     dlg.showModal();
@@ -1966,7 +2231,7 @@ function bukaModalLog(wid){
   }
 
   document.getElementById('modal-log-diagnosis').textContent = log.diagnosis || (log.ok ? 'Model normal dan aktif.' : log.error || 'Terjadi kesalahan');
-  document.getElementById('modal-log-suggestion').textContent = log.suggested_fix ? `💡 Solusi: ${log.suggested_fix}` : '';
+  document.getElementById('modal-log-suggestion').textContent = log.suggested_fix ? `Solusi: ${log.suggested_fix}` : '';
   document.getElementById('modal-log-raw').textContent = log.raw_log || log.reply || 'Tidak ada raw payload.';
 
   dlg.showModal();
@@ -1976,7 +2241,7 @@ function salinRawLog(){
   const raw = document.getElementById('modal-log-raw').textContent;
   if(!raw) return;
   navigator.clipboard.writeText(raw).then(() => {
-    showToast('📋 Raw log berhasil disalin ke clipboard!', 'ok', 3000);
+    showToast('Raw log berhasil disalin ke clipboard!', 'ok', 3000);
   });
 }
 
@@ -1984,12 +2249,12 @@ async function tesSemuaPekerja(){
   const workerIds = Object.keys(aiWorkersConfig || {
     mutarjim:1, mukharrij:1, musnid:1, rijal:1, syarih:1, auditor:1
   });
-  showToast(`🧪 Menguji seluruh ${workerIds.length} pekerja secara berurutan...`, 'info', 3000);
+  showToast(`Menguji seluruh ${workerIds.length} pekerja secara berurutan...`, 'info', 3000);
 
   for(const wid of workerIds){
     await tesModelPekerja(wid);
   }
-  showToast(`🏁 Pengujian selesai! Klik tombol 📋 Log pada masing-masing pekerja untuk melihat rincian.`, 'ok', 6000);
+  showToast(`Pengujian selesai! Klik tombol Log pada masing-masing pekerja untuk melihat rincian.`, 'ok', 6000);
 }
 
 function showToast(msg, type='info', duration=4000){
@@ -2001,11 +2266,17 @@ function showToast(msg, type='info', duration=4000){
   }
   const t = document.createElement('div');
   t.className = `toast toast-${type}`;
-  let icon = 'ℹ️';
-  if(type === 'ok') icon = '✅';
-  else if(type === 'err') icon = '❌';
-  else if(type === 'warn') icon = '⚠️';
-  t.innerHTML = `<span>${icon}</span><span style="flex:1;">${esc(msg)}</span>`;
+  
+  let iconSvg = '<svg class="svg-icon svg-icon-sm" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><line x1="12" y1="16" x2="12" y2="12"/><line x1="12" y1="8" x2="12.01" y2="8"/></svg>';
+  if(type === 'ok') {
+    iconSvg = '<svg class="svg-icon svg-icon-sm" viewBox="0 0 24 24"><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"/><polyline points="22 4 12 14.01 9 11.01"/></svg>';
+  } else if(type === 'err') {
+    iconSvg = '<svg class="svg-icon svg-icon-sm" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><line x1="15" y1="9" x2="9" y2="15"/><line x1="9" y1="9" x2="15" y2="15"/></svg>';
+  } else if(type === 'warn') {
+    iconSvg = '<svg class="svg-icon svg-icon-sm" viewBox="0 0 24 24"><path d="m21.73 18-8-14a2 2 0 0 0-3.48 0l-8 14A2 2 0 0 0 4 21h16a2 2 0 0 0 1.73-3Z"/><line x1="12" y1="9" x2="12" y2="13"/><line x1="12" y1="17" x2="12.01" y2="17"/></svg>';
+  }
+
+  t.innerHTML = `<span style="display:inline-flex; align-items:center;">${iconSvg}</span><span style="flex:1;">${esc(msg)}</span>`;
   container.appendChild(t);
   setTimeout(() => {
     t.style.opacity = '0';
@@ -2015,13 +2286,15 @@ function showToast(msg, type='info', duration=4000){
 }
 
 function gantiModelWorker(wid, modelName){
-  // Otomatis simpan ke backend agar tidak ter-reset ke model lama
   const mapping = {};
   document.querySelectorAll('.worker-select').forEach(sel => {
     const id = sel.id.replace('select-worker-', '');
     mapping[id] = sel.value;
   });
   mapping[wid] = modelName;
+  if(aiWorkersConfig && aiWorkersConfig[wid]){
+    aiWorkersConfig[wid].model = modelName;
+  }
 
   fetch('/api/workers_config', {
     method: 'POST',
@@ -2029,7 +2302,7 @@ function gantiModelWorker(wid, modelName){
     body: JSON.stringify({ workers: mapping })
   }).then(r => r.json()).then(d => {
     if(d.ok){
-      showToast(`💾 Model pekerja [${wid}] otomatis disimpan: ${modelName}`, 'ok', 3000);
+      showToast(`Model pekerja [${wid}] disimpan: ${modelName}`, 'ok', 3000);
     }
   });
 }
@@ -2040,96 +2313,43 @@ function terapkanSatuModel(modelName){
     sel.value = modelName;
     const wid = sel.id.replace('select-worker-', '');
     mapping[wid] = modelName;
+    if(aiWorkersConfig && aiWorkersConfig[wid]){
+      aiWorkersConfig[wid].model = modelName;
+    }
+    const card = sel.closest('.worker-card');
+    if(card){
+      card.classList.add('flash-updated');
+      setTimeout(() => card.classList.remove('flash-updated'), 700);
+    }
   });
 
-  // Otomatis simpan ke backend agar permanen
   fetch('/api/workers_config', {
     method: 'POST',
     headers: { 'Content-Type': 'application/json' },
     body: JSON.stringify({ workers: mapping })
   }).then(r => r.json()).then(d => {
     if(d.ok){
-      showToast(`✅ Seluruh pekerja disetel & disimpan ke model: [${modelName}]`, 'ok', 4000);
+      showToast(`Seluruh pekerja disetel & disimpan ke model: [${modelName}]`, 'ok', 4000);
     }
   });
 }
 
-function terapkanPresetBedaProvider(){
-  const mapping = {
-    'mutarjim': 'oc/mimo-v2.5-free',
-    'mukharrij': 'Vyce/deepseek-v4-flash',
-    'musnid': 'SaungHadis-Musnid',
-    'rijal': 'Vyce/claude-sonnet-4-6',
-    'syarih': 'oc/mimo-v2.5-free',
-    'auditor': 'Vyce/deepseek-v4-flash'
-  };
-  for(const [wid, modelName] of Object.entries(mapping)){
-    const sel = document.getElementById(`select-worker-${wid}`);
-    if(sel) sel.value = modelName;
-  }
-  fetch('/api/workers_config', {
-    method: 'POST',
-    headers: { 'Content-Type': 'application/json' },
-    body: JSON.stringify({ workers: mapping })
-  }).then(r => r.json()).then(d => {
-    if(d.ok){
-      showToast('🎯 Preset Beda Provider (OpenCode + Vyce + Token Harbor) diterapkan & disimpan!', 'ok', 4500);
-    }
-  });
-}
-
-function terapkanPresetDreamTeam(){
-  const mapping = {
-    'mutarjim': 'cbai/deepseek-v4.1-flash',
-    'mukharrij': 'cbai/deepseek-v4.1-flash',
-    'musnid': 'SaungHadis-Musnid',
-    'rijal': 'Vyce/claude-sonnet-4-6',
-    'syarih': 'oc/mimo-v2.5-free',
-    'auditor': 'cbai/deepseek-v4.1-flash'
-  };
-  for(const [wid, modelName] of Object.entries(mapping)){
-    const sel = document.getElementById(`select-worker-${wid}`);
-    if(sel) sel.value = modelName;
-  }
-  fetch('/api/workers_config', {
-    method: 'POST',
-    headers: { 'Content-Type': 'application/json' },
-    body: JSON.stringify({ workers: mapping })
-  }).then(r => r.json()).then(d => {
-    if(d.ok){
-      showToast('🧠 Dream Team Cerdas (DeepSeek v4.1 Flash + Claude Sonnet 4.6 + MiMo) berhasil diterapkan & disimpan!', 'ok', 4500);
-    }
-  });
-}
-
-function terapkanPresetSpesialisasi(){
-  const mapping = {
-    'mutarjim': 'SaungHadis-Mutarjim',
-    'mukharrij': 'SaungHadis-Mukharrij',
-    'musnid': 'SaungHadis-Musnid',
-    'rijal': 'Vyce/claude-sonnet-4-6',
-    'syarih': 'SaungHadis-Mutarjim',
-    'auditor': 'SaungHadis-Mukharrij'
-  };
-  for(const [wid, modelName] of Object.entries(mapping)){
-    const sel = document.getElementById(`select-worker-${wid}`);
-    if(sel) sel.value = modelName;
-  }
-  fetch('/api/workers_config', {
-    method: 'POST',
-    headers: { 'Content-Type': 'application/json' },
-    body: JSON.stringify({ workers: mapping })
-  }).then(r => r.json()).then(d => {
-    if(d.ok){
-      showToast('⚡ Combo Spesialisasi Peran (Bebas Kira & Gemini) berhasil diterapkan & disimpan!', 'ok', 4500);
-    }
-  });
+function samakanModelKePekerja1(){
+  terapkanModelPilihanKeSemua();
 }
 
 function terapkanModelPilihanKeSemua(){
-  const firstSel = document.querySelector('.worker-select');
-  if(!firstSel) return;
-  terapkanSatuModel(firstSel.value);
+  const p1Sel = document.getElementById('select-worker-mutarjim') || document.querySelector('.worker-select');
+  if(!p1Sel){
+    showToast('Pekerja 1 (Al-Mutarjim) belum siap.', 'err');
+    return;
+  }
+  const modelName = p1Sel.value;
+  if(!modelName){
+    showToast('Pilih model untuk Pekerja 1 terlebih dahulu.', 'warn');
+    return;
+  }
+  terapkanSatuModel(modelName);
 }
 
 function simpanSemuaPekerja(){
@@ -2137,6 +2357,9 @@ function simpanSemuaPekerja(){
   document.querySelectorAll('.worker-select').forEach(sel => {
     const wid = sel.id.replace('select-worker-', '');
     mapping[wid] = sel.value;
+    if(aiWorkersConfig && aiWorkersConfig[wid]){
+      aiWorkersConfig[wid].model = sel.value;
+    }
   });
 
   fetch('/api/workers_config', {
@@ -2145,12 +2368,13 @@ function simpanSemuaPekerja(){
     body: JSON.stringify({ workers: mapping })
   }).then(r => r.json()).then(d => {
     if(d.ok){
-      showToast('Penugasan model untuk 6 pekerja AI berhasil disimpan!', 'ok');
+      showToast('Penugasan model seluruh tim pekerja berhasil disimpan!', 'ok');
     } else {
       showToast('Gagal menyimpan: ' + (d.error || 'Unknown error'), 'err');
     }
   });
 }
+
 
 function updateHadisStatusBadge(data){
   const badge = document.getElementById('hadis-status-badge');
@@ -2389,7 +2613,7 @@ async function toggleAutoPilot(){
 
   if(autoPilotRunning){
     autoPilotRunning = false;
-    btn.textContent = '▶ Mulai Riset Otomatis';
+    btn.textContent = 'Mulai Riset Otomatis';
     btn.style.background = '#059669';
     btn.style.borderColor = '#059669';
     banner.textContent = '⏸ Riset otomatis dijeda oleh Bos.';
@@ -2402,7 +2626,7 @@ async function toggleAutoPilot(){
 
   autoPilotRunning = true;
   autoPilotStartTime = Date.now();
-  btn.textContent = '⏸ Jeda Riset Otomatis';
+  btn.textContent = 'Jeda Riset Otomatis';
   btn.style.background = '#dc2626';
   btn.style.borderColor = '#dc2626';
   showToast(`▶ Menjalankan riset dengan ${concurrency} pekerja serentak...`, 'ok');
@@ -2454,7 +2678,7 @@ async function toggleAutoPilot(){
       banner.textContent = '⏸ Riset otomatis dijeda.';
     } else {
       autoPilotRunning = false;
-      btn.textContent = '▶ Mulai Riset Otomatis';
+      btn.textContent = 'Mulai Riset Otomatis';
       btn.style.background = '#059669';
       banner.textContent = '🎉 Seluruh hadis antrean telah selesai diteliti!';
       showToast('Seluruh hadis selesai diproses!', 'ok', 6000);
@@ -2518,7 +2742,7 @@ async function toggleAutoPilot(){
 
     if(hid > 38932){
       autoPilotRunning = false;
-      btn.textContent = '▶ Mulai Riset Otomatis';
+      btn.textContent = 'Mulai Riset Otomatis';
       btn.style.background = '#059669';
       banner.textContent = '🎉 Seluruh 38.932 hadis telah selesai diteliti!';
       showToast('Seluruh hadis selesai diproses!', 'ok', 6000);

@@ -22,15 +22,15 @@ WORKER_DEFINITIONS = {
         "id": "mutarjim",
         "title": "Penerjemah & Transliterasi",
         "ar_title": "المترجم",
-        "icon": "🌐",
+        "icon": "languages",
         "desc": "Menerjemahkan matan hadis dengan transliterasi baku syariat, nama sahabat berdiakritik, mufrodat kunci, dan konversi takaran klasik (shā‘, mudd, dirham, dīnār).",
-        "default_model": "XKiro/qwen/qwen3.8-max:free"
+        "default_model": "Ninrut/cx/gpt-5.6-luna-review"
     },
     "mukharrij": {
         "id": "mukharrij",
         "title": "Takhrij & Katalog Mukhrij",
         "ar_title": "المخرِّج",
-        "icon": "📚",
+        "icon": "library",
         "desc": "Menghimpun seluruh mukhrij (Bukhari, Muslim, Abu Dawud, dll.), mendeteksi jalur mutāba‘āt (penguat sejajar) dan syawāhid (makna serupa dari sahabat lain).",
         "default_model": "XKiro/qwen/qwen3.7-max:free"
     },
@@ -38,7 +38,7 @@ WORKER_DEFINITIONS = {
         "id": "musnid",
         "title": "Arsitek Silsilah Sanad Multijalur",
         "ar_title": "المسْنِد",
-        "icon": "🧬",
+        "icon": "network",
         "desc": "Menemukan simpul titik temu perawi poros (Madār al-Ḥadīts) dan memetakan struktur graf percabangan transmisi multijalur.",
         "default_model": "XKiro/qwen/qwen3-coder-plus:free"
     },
@@ -46,7 +46,7 @@ WORKER_DEFINITIONS = {
         "id": "rijal",
         "title": "Validator Rijalul Hadits",
         "ar_title": "المعدِّل والجارح",
-        "icon": "⚖️",
+        "icon": "scale",
         "desc": "Memeriksa ketersambungan transmisi (ittishāl vs inqithā‘), membandingkan tahun wafat guru-murid, dan menarik kutipan penilaian ulama jarh wa ta'dil.",
         "default_model": "XKiro/qwen/qwen3.8-max:free"
     },
@@ -54,7 +54,7 @@ WORKER_DEFINITIONS = {
         "id": "syarih",
         "title": "Pakar Syarah & Fawa'id Ilmiah",
         "ar_title": "الشارح",
-        "icon": "📖",
+        "icon": "scroll",
         "desc": "Mengekstrak Asbābul Wurūd, Fawa'id Fiqhiyyah (istimbath hukum), Fawa'id Tarbawiyyah/Akhlaqiyyah, dan Gharībul Hadīts bersumber dari kitab syarah induk.",
         "default_model": "XKiro/minimax/minimax-m3:free"
     },
@@ -62,9 +62,9 @@ WORKER_DEFINITIONS = {
         "id": "auditor",
         "title": "Chief Auditor & Anti-Halusinasi",
         "ar_title": "المحقِّق",
-        "icon": "🕵️",
+        "icon": "shield-check",
         "desc": "Menguji silang nomor hadis, nama kitab, keabsahan referensi, dan menyusun catatan kaki (footnote) akademik asli berstandar thurath.",
-        "default_model": "Kira/kira-3.5-pro"
+        "default_model": "Ninrut/cx/gpt-5.6-luna-review"
     }
 }
 
