@@ -35,13 +35,14 @@ Setelah deploy, lakukan hard reload (`Ctrl+Shift+R`) karena PWA/service worker m
 - **Dipertahankan:** Gading API (`openHadithDynamic`, `fetch('https://api.hadith.gading.dev/...')`) — untuk browsing nomor hadis tertentu nanti; jangan dilepas.
 - Halaman aktif: Beranda, Pencarian, Jelajah, Daftar Kajian, Tentang Kami.
 
-## Skill desain (Taste Skill)
+## Skill & Panduan Desain (Vibecoding UI Design System Blueprint)
 
-`design-taste-frontend` sudah terpasang global. Untuk memperbaiki tampilan, muat skill itu lalu
-lakukan audit/redesign mengikuti aturannya (disiplin tipografi, larangan AI-purple/serif default,
-eyebrow restraint, kontras CTA WCAG, dark-mode parity, pre-flight check). Skill berorientasi
-React/Tailwind; prinsipnya tetap berlaku untuk situs vanilla ini. Skill saudara yang bisa dipasang:
-`redesign-skill` (audit proyek existing), `minimalist-skill`, `soft-skill`, `brutalist-skill`.
+Proyek ini mengadopsi **`Vibecoding_UI_Design_System_Blueprint.md`** sebagai sumber kebenaran visual (*single source of truth*) tunggal untuk seluruh frontend (web utama `index.html` dan dashboard `admin/server.py`):
+1. **Prinsip Inti:** UI harus terasa terencana, konsisten, berhierarki jelas, dan elegan—bukan rakitan acak AI (bebas dari *AI-slop*, larangan gradien acak, batas neon ungu/biru, dan kartu mengambang berlebihan).
+2. **Sistem Warna:** Wajib menggunakan semantic tokens (`--studio-bg`, `--studio-surface`, `--studio-border`, `--studio-primary`, `--studio-accent`) dengan dukungan Dark (Zinc 950) & Light (Slate 50).
+3. **Skala Spasi & Grid:** Mengikuti basis kelipatan 4px (`4px`, `8px`, `12px`, `16px`, `24px`, `32px`). Tidak ada margin/padding sembarangan (hindari 13px, 17px, 21px).
+4. **Tipografi Berstandar Turats:** Latin menggunakan *Plus Jakarta Sans* / *Inter* dengan bobot terukur (400, 500, 600, 700); teks Arab menggunakan *Amiri* / *Scheherazade New* dengan `line-height: 1.75–1.85` yang lega untuk kemudahan membaca harakat.
+5. **Format Fawā'id Terstruktur:** Konten faedah hadis wajib diparsing rapi menjadi subbagian tematik (*Asbāb al-Wurūd*, *Fawā'id Fiqhiyyah*, *Fawā'id Tarbawiyyah & Adab*) dengan penomoran badge rapi dan judul berbobot tebal (`strong`), tidak boleh di-escape sebagai teks markdown mentah (`##` / `**`).
 
 <!-- ngodingpakeai:skill:start -->
 # NgodingPakeAI — Codebase Sync

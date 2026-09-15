@@ -1992,6 +1992,114 @@ function buildCard(h, q = "") {
   `;
 }
 
+function parseInlineMarkdown(s) {
+  if (!s) return "";
+  return s
+    .replace(/\*\*(.*?)\*\*/g, '<strong class="fawaid-bold">$1</strong>')
+    .replace(/(?<!\*)\*(?!\*)(.*?)(?<!\*)\*/g, '<em>$1</em>');
+}
+
+function countFawaidPoints(rawFawaid) {
+  if (!rawFawaid) return 0;
+  if (Array.isArray(rawFawaid)) {
+    if (rawFawaid.length > 1) return rawFawaid.length;
+    if (rawFawaid.length === 1 && typeof rawFawaid[0] === 'string') {
+      if (!rawFawaid[0].includes('##')) return 1;
+      return countFawaidPoints(rawFawaid[0]);
+    }
+    return rawFawaid.length;
+  }
+  const text = String(rawFawaid);
+  const matches = text.match(/^(?:(?:\d+[\.\)]|[\*\-•])\s+)/gm);
+  if (matches && matches.length > 0) return matches.length;
+  const sections = text.split(/^##\s+/m).filter(s => s.trim());
+  if (sections.length > 0) return sections.length;
+  return 1;
+}
+
+function formatFawaidHTML(rawFawaid, options = {}) {
+  if (!rawFawaid) return "";
+  let text = "";
+
+  if (Array.isArray(rawFawaid)) {
+    if (rawFawaid.length === 1 && typeof rawFawaid[0] === 'string') {
+      text = rawFawaid[0].trim();
+    } else {
+      const isSimplePoints = rawFawaid.every(x => typeof x === 'string' && !x.trim().startsWith('##'));
+      if (isSimplePoints) {
+        const list = options.preview ? rawFawaid.slice(0, 3) : rawFawaid;
+        const items = list.map((pt, idx) => {
+          const ptClean = parseInlineMarkdown(escapeHtml(typeof pt === 'string' ? pt.trim() : (pt.teks || '')));
+          return `<div class="fawaid-point-row"><span class="fawaid-badge">${idx + 1}</span><div class="fawaid-point-content">${ptClean}</div></div>`;
+        }).join('');
+        return `<div class="fawaid-structured-wrap"><div class="fawaid-card-section"><div class="fawaid-points-list">${items}</div></div></div>`;
+      }
+      text = rawFawaid.map(x => typeof x === 'string' ? x : (x.teks || '')).join('\n\n');
+    }
+  } else {
+    text = String(rawFawaid).trim();
+  }
+
+  if (text.startsWith('[') && text.endsWith(']')) {
+    try {
+      const parsed = JSON.parse(text);
+      if (Array.isArray(parsed)) return formatFawaidHTML(parsed, options);
+    } catch(e) {}
+  }
+
+  const rawSections = text.split(/^##\s+/m);
+  const sections = [];
+  for (let raw of rawSections) {
+    raw = raw.trim();
+    if (!raw) continue;
+    sections.push(raw);
+  }
+
+  if (sections.length === 0) {
+    return `<div class="fawaid-structured-wrap"><div class="fawaid-card-section"><div class="fawaid-para">${parseInlineMarkdown(escapeHtml(text))}</div></div></div>`;
+  }
+
+  const targetSections = options.preview ? sections.slice(0, 3) : sections;
+  let htmlParts = [];
+  for (const sec of targetSections) {
+    const lines = sec.split('\n');
+    const titleLine = lines[0].trim();
+    const content = lines.slice(1).join('\n').trim();
+
+    let headerHtml = '';
+    const mTitle = titleLine.match(/^(.*?)\s*\((.*?)\)$/);
+    if (mTitle) {
+      headerHtml = `<div class="fawaid-sec-header"><span class="fawaid-sec-title">${escapeHtml(mTitle[1].trim())}</span> <span class="fawaid-sec-sub">(${escapeHtml(mTitle[2].trim())})</span></div>`;
+    } else {
+      headerHtml = `<div class="fawaid-sec-header"><span class="fawaid-sec-title">${escapeHtml(titleLine)}</span></div>`;
+    }
+
+    let bodyHtml = '';
+    const rawItems = content.split(/^(?:(?:\d+[\.\)]|[\*\-•])\s+)/m);
+    if (rawItems.length > 1) {
+      let count = 0;
+      let points = [];
+      for (let item of rawItems) {
+        item = item.trim();
+        if (!item) continue;
+        count++;
+        if (options.preview && count > 2) break;
+        const itemParsed = parseInlineMarkdown(escapeHtml(item));
+        points.push(`<div class="fawaid-point-row"><span class="fawaid-badge">${count}</span><div class="fawaid-point-content">${itemParsed}</div></div>`);
+      }
+      bodyHtml = `<div class="fawaid-points-list">${points.join('')}</div>`;
+    } else if (content) {
+      const paras = content.split(/\n\n+/).filter(p => p.trim());
+      const parasHtml = (options.preview ? paras.slice(0, 1) : paras).map(p => `<p class="fawaid-para">${parseInlineMarkdown(escapeHtml(p.trim()))}</p>`).join('');
+      bodyHtml = `<div class="fawaid-body-plain">${parasHtml}</div>`;
+    }
+
+    htmlParts.push(`<div class="fawaid-card-section">${headerHtml}${bodyHtml}</div>`);
+  }
+
+  return `<div class="fawaid-structured-wrap">${htmlParts.join('')}</div>`;
+}
+
 function buildCardDetailContent(h, q = "") {
   h.terjemah = h.terjemah || '';
   h.arabic = h.arabic || '';
@@ -2373,6 +2481,13 @@ function buildCardDetailContent(h, q = "") {
 
   const isGenericFawaidList = (list) => {
     if (!list || list.length === 0) return true;
+    if (typeof list === 'string') {
+      const txt = list.trim().toLowerCase();
+      if (txt.includes('terdapat dalam shahih') || txt.includes('terdapat dalam sunan') || txt.includes('terdapat dalam musnad') || txt.length < 35) {
+        return true;
+      }
+      return false;
+    }
     if (list.length === 1) {
       const txt = (typeof list[0] === 'string' ? list[0] : (list[0].teks || '')).trim().toLowerCase();
       if (txt.includes('terdapat dalam shahih') || txt.includes('terdapat dalam sunan') || txt.includes('terdapat dalam musnad') || txt.length < 35) {
@@ -2382,26 +2497,21 @@ function buildCardDetailContent(h, q = "") {
     return false;
   };
 
-  const etaF = (h._eta && Array.isArray(h._eta.f) && h._eta.f.length) ? h._eta.f : (Array.isArray(h.fawaid) ? h.fawaid.map((t, idx) => ({ no: idx + 1, teks: t, sumber: 'Kutub at-Turāts wa Syurūḥ al-Ḥadīts' })) : []);
-  const hasGenuineFawaid = etaF.length > 0 && !isGenericFawaidList(etaF);
+  const rawFawaidData = (h._eta && Array.isArray(h._eta.f) && h._eta.f.length) ? h._eta.f : (h.fawaid || []);
+  const fawaidPointCount = countFawaidPoints(rawFawaidData);
+  const hasGenuineFawaid = fawaidPointCount > 0 && !isGenericFawaidList(rawFawaidData);
 
   let faidahHtml = "";
   if (hasGenuineFawaid) {
+    const formattedFawaid = formatFawaidHTML(rawFawaidData);
     faidahHtml = `
       <div style="border: 1px solid var(--apple-border); border-radius: 12px; overflow: hidden; background: var(--bg-card);">
         <div style="padding: 12px 16px; background: rgba(0,121,107,0.05); border-bottom: 1px solid var(--apple-border); display: flex; justify-content: space-between; align-items: center;">
-          <span style="font-weight: 700; font-size: 12px; letter-spacing: 0.5px; text-transform: uppercase; color: var(--accent-teal);">Fawā'id &amp; Pelajaran Hadis (${etaF.length} Poin)</span>
+          <span style="font-weight: 700; font-size: 12px; letter-spacing: 0.5px; text-transform: uppercase; color: var(--accent-teal);">Fawā'id &amp; Pelajaran Hadis (${fawaidPointCount} Poin)</span>
           <span style="font-size: 11px; color: var(--apple-grey);">Istinbāṭ Ulama Turāts</span>
         </div>
-        <div style="padding: 8px 16px;">
-          ${etaF.map((f, idx) => `
-            <div style="display: flex; gap: 12px; padding: 12px 0; border-bottom: ${idx < etaF.length - 1 ? '1px solid var(--apple-border)' : 'none'}; align-items: baseline;">
-              <span style="display: inline-flex; align-items: center; justify-content: center; width: 22px; height: 22px; border-radius: 50%; background: var(--accent-gold); color: #fff; font-size: 11px; font-weight: 700; flex: none;">${f.no || (idx + 1)}</span>
-              <div style="font-size: 13px; line-height: 1.65; color: var(--apple-dark); flex: 1;">
-                ${escapeHtml(typeof f === 'string' ? f : f.teks)}
-              </div>
-            </div>
-          `).join('')}
+        <div style="padding: 14px 16px;">
+          ${formattedFawaid}
         </div>
         <div style="padding: 10px 16px; background: rgba(0,0,0,0.02); border-top: 1px solid var(--apple-border); font-size: 11px; color: var(--apple-grey);">
           Sumber: Rujukan Kitab Syarah &amp; Istinbāṭ Mu‘tamad Para Ulama Hadis
@@ -2432,7 +2542,7 @@ function buildCardDetailContent(h, q = "") {
         <button class="tab-btn" onclick="switchTab('sanad', this)"><span class="hide-mobile">Silsilah </span>Sanad</button>
         <button class="tab-btn" onclick="switchTab('hukum', this)"><span class="hide-mobile">Status </span>Hukum</button>
         ${(etaS && etaS.length > 0) ? `<button class="tab-btn" onclick="switchTab('syarah', this)">Syarah<span class="hide-mobile"> Turāts</span> <span class="tab-count-badge">${etaS.length}</span></button>` : ''}
-        ${hasGenuineFawaid ? `<button class="tab-btn" onclick="switchTab('faidah', this)">Faidah<span class="hide-mobile"> Hadis</span> <span class="tab-count-badge">${etaF.length}</span></button>` : `<button class="tab-btn" onclick="switchTab('faidah', this)">Faidah<span class="hide-mobile"> Hadis</span></button>`}
+        ${hasGenuineFawaid ? `<button class="tab-btn" onclick="switchTab('faidah', this)">Faidah<span class="hide-mobile"> Hadis</span> <span class="tab-count-badge">${fawaidPointCount}</span></button>` : `<button class="tab-btn" onclick="switchTab('faidah', this)">Faidah<span class="hide-mobile"> Hadis</span></button>`}
         <button class="tab-btn" onclick="switchTab('takhrij', this)">Takhrij<span class="hide-mobile"> &amp; Mukhrij</span></button>
       </div>
       <button class="export-btn" onclick="shareWhatsApp('${h.id}')" title="Bagikan ke WhatsApp"><svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor" style="margin-right:6px;"><path d="M.057 24l1.687-6.163a11.867 11.867 0 0 1-1.587-5.946C.16 5.335 5.495 0 12.05 0a11.82 11.82 0 0 1 8.413 3.488 11.82 11.82 0 0 1 3.48 8.414c-.003 6.557-5.338 11.892-11.893 11.892a11.9 11.9 0 0 1-5.688-1.448L.057 24zM12.05 21.84c1.79 0 3.462-.476 4.96-1.31l.35-.21 3.556 1.868-.953-3.39.232-.383a9.84 9.84 0 0 0 1.62-5.43c-.003-5.45-4.44-9.888-9.89-9.888-2.645 0-5.13 1.03-7.008 2.908a9.83 9.83 0 0 0-2.88 7.01c.003 5.45 4.44 9.888 9.89 9.888z"/></svg>WhatsApp</button>

@@ -1067,6 +1067,88 @@ PAGE = r'''<!DOCTYPE html>
     border-radius: 0 6px 6px 0;
   }
 
+  /* Structured Fawā'id View (Vibecoding UI Design System) */
+  .fawaid-structured-wrap {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    margin-top: 8px;
+  }
+  .fawaid-card-section {
+    background: #ffffff;
+    border: 1px solid var(--border);
+    border-left: 3.5px solid var(--gold);
+    border-radius: 8px;
+    padding: 10px 14px;
+    box-shadow: 0 1px 2px rgba(0,0,0,0.02);
+  }
+  .fawaid-sec-header {
+    display: flex;
+    align-items: baseline;
+    gap: 8px;
+    margin-bottom: 6px;
+    flex-wrap: wrap;
+  }
+  .fawaid-sec-title {
+    font-weight: 700;
+    font-size: 12.5px;
+    color: #92400e;
+    letter-spacing: -0.01em;
+  }
+  .fawaid-sec-sub {
+    font-weight: 500;
+    font-size: 11px;
+    color: var(--mute);
+    background: var(--surface-subtle);
+    padding: 1px 6px;
+    border-radius: 4px;
+    border: 1px solid var(--border);
+  }
+  .fawaid-points-list {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+  }
+  .fawaid-point-row {
+    display: flex;
+    align-items: flex-start;
+    gap: 8px;
+    font-size: 12.5px;
+    line-height: 1.6;
+    color: var(--ink);
+  }
+  .fawaid-badge {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 20px;
+    height: 20px;
+    border-radius: 50%;
+    background: #fef3c7;
+    color: #92400e;
+    font-size: 10.5px;
+    font-weight: 700;
+    flex: none;
+    border: 1px solid #fde68a;
+    margin-top: 2px;
+  }
+  .fawaid-point-content {
+    flex: 1;
+  }
+  .fawaid-bold {
+    font-weight: 600;
+    color: var(--ink);
+  }
+  .fawaid-para {
+    font-size: 12.5px;
+    line-height: 1.6;
+    color: var(--ink);
+    margin: 0 0 6px;
+  }
+  .fawaid-para:last-child {
+    margin-bottom: 0;
+  }
+
   dialog:not([open]) { display: none !important; }
   dialog {
     border: 1px solid var(--border);
@@ -1899,6 +1981,97 @@ function esc(s){
   if(s === null || s === undefined) return '';
   return String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;');
 }
+
+function parseInlineMarkdown(s){
+  if(!s) return '';
+  return s
+    .replace(/\*\*(.*?)\*\*/g, '<strong class="fawaid-bold">$1</strong>')
+    .replace(/(?<!\*)\*(?!\*)(.*?)(?<!\*)\*/g, '<em>$1</em>');
+}
+
+function formatFawaidHTML(rawFawaid, options = {}){
+  if(!rawFawaid) return '';
+  let text = '';
+  
+  if(Array.isArray(rawFawaid)){
+    if(rawFawaid.length === 1 && typeof rawFawaid[0] === 'string'){
+      text = rawFawaid[0].trim();
+    } else {
+      const isSimplePoints = rawFawaid.every(x => typeof x === 'string' && !x.trim().startsWith('##'));
+      if(isSimplePoints){
+        const list = options.preview ? rawFawaid.slice(0, 3) : rawFawaid;
+        const items = list.map((pt, idx) => {
+          const ptClean = parseInlineMarkdown(esc(pt.trim()));
+          return `<div class="fawaid-point-row"><span class="fawaid-badge">${idx + 1}</span><div class="fawaid-point-content">${ptClean}</div></div>`;
+        }).join('');
+        return `<div class="fawaid-structured-wrap"><div class="fawaid-card-section"><div class="fawaid-points-list">${items}</div></div></div>`;
+      }
+      text = rawFawaid.join('\n\n');
+    }
+  } else {
+    text = String(rawFawaid).trim();
+  }
+
+  if(text.startsWith('[') && text.endsWith(']')){
+    try {
+      const parsed = JSON.parse(text);
+      if(Array.isArray(parsed)) return formatFawaidHTML(parsed, options);
+    } catch(e){}
+  }
+
+  const rawSections = text.split(/^##\s+/m);
+  const sections = [];
+  for(let raw of rawSections){
+    raw = raw.trim();
+    if(!raw) continue;
+    sections.push(raw);
+  }
+
+  if(sections.length === 0){
+    return `<div class="fawaid-structured-wrap"><div class="fawaid-card-section"><div class="fawaid-para">${parseInlineMarkdown(esc(text))}</div></div></div>`;
+  }
+
+  const targetSections = options.preview ? sections.slice(0, 3) : sections;
+  let htmlParts = [];
+  for(const sec of targetSections){
+    const lines = sec.split('\n');
+    const titleLine = lines[0].trim();
+    const content = lines.slice(1).join('\n').trim();
+
+    let headerHtml = '';
+    const mTitle = titleLine.match(/^(.*?)\s*\((.*?)\)$/);
+    if(mTitle){
+      headerHtml = `<div class="fawaid-sec-header"><span class="fawaid-sec-title">${esc(mTitle[1].trim())}</span> <span class="fawaid-sec-sub">(${esc(mTitle[2].trim())})</span></div>`;
+    } else {
+      headerHtml = `<div class="fawaid-sec-header"><span class="fawaid-sec-title">${esc(titleLine)}</span></div>`;
+    }
+
+    let bodyHtml = '';
+    const rawItems = content.split(/^(?:(?:\d+[\.\)]|[\*\-•])\s+)/m);
+    if(rawItems.length > 1){
+      let count = 0;
+      let points = [];
+      for(let item of rawItems){
+        item = item.trim();
+        if(!item) continue;
+        count++;
+        if(options.preview && count > 2) break;
+        const itemParsed = parseInlineMarkdown(esc(item));
+        points.push(`<div class="fawaid-point-row"><span class="fawaid-badge">${count}</span><div class="fawaid-point-content">${itemParsed}</div></div>`);
+      }
+      bodyHtml = `<div class="fawaid-points-list">${points.join('')}</div>`;
+    } else if(content) {
+      const paras = content.split(/\n\n+/).filter(p => p.trim());
+      const parasHtml = (options.preview ? paras.slice(0, 1) : paras).map(p => `<p class="fawaid-para">${parseInlineMarkdown(esc(p.trim()))}</p>`).join('');
+      bodyHtml = `<div class="fawaid-body-plain">${parasHtml}</div>`;
+    }
+
+    htmlParts.push(`<div class="fawaid-card-section">${headerHtml}${bodyHtml}</div>`);
+  }
+
+  return `<div class="fawaid-structured-wrap">${htmlParts.join('')}</div>`;
+}
+
 
 let MAIN_TAB = 'ai';
 let SUB_VERIF = 'grading';
@@ -3530,14 +3703,8 @@ function renderFeed(items){
   let html = '';
   for(const item of items){
     let fawaidHtml = '';
-    if(item.fawaid && item.fawaid.length > 0){
-      const listItems = item.fawaid.slice(0, 4).map(f => `<li>${esc(f)}</li>`).join('');
-      fawaidHtml = `
-        <div class="fawaid-box" style="margin-top:8px;">
-          <div style="font-weight:600; color:var(--gold); margin-bottom:4px; font-size:12px;">📌 Fawa'id &amp; Intisari:</div>
-          <ol style="margin:0; padding-left:18px;">${listItems}</ol>
-        </div>
-      `;
+    if(item.fawaid && (Array.isArray(item.fawaid) ? item.fawaid.length > 0 : String(item.fawaid).trim().length > 0)){
+      fawaidHtml = formatFawaidHTML(item.fawaid, { preview: true });
     }
 
     html += `
@@ -3719,7 +3886,10 @@ function muatGaleriAI(p = 1){
 
       let html = '<div style="display:flex; flex-direction:column; gap:12px;">';
       for(const item of d.items){
-        const fawaidSnippets = (item.fawaid || []).slice(0, 3).map(f => `<li>${esc(f)}</li>`).join('');
+        let fawaidHtml = '';
+        if(item.fawaid && (Array.isArray(item.fawaid) ? item.fawaid.length > 0 : String(item.fawaid).trim().length > 0)){
+          fawaidHtml = formatFawaidHTML(item.fawaid, { preview: true });
+        }
         
         let issueBadgesHtml = '';
         if(item.issues && item.issues.length > 0){
@@ -3756,10 +3926,10 @@ function muatGaleriAI(p = 1){
             <div style="font-size:13.5px; line-height:1.6; color:var(--ink); margin-bottom:8px;">
               <b>Terjemahan Baku:</b> ${esc(item.terjemah)}
             </div>
-            ${fawaidSnippets ? `
-              <div style="font-size:12.5px; background:#fffbeb; border:1px solid #fef3c7; border-left:3.5px solid var(--gold); border-radius:6px; padding:9px 14px; color:#92400e;">
-                <b style="color:#b45309;">Intisari Fawā’id:</b>
-                <ul style="margin:4px 0 0; padding-left:18px; line-height:1.55;">${fawaidSnippets}</ul>
+            ${fawaidHtml ? `
+              <div style="margin-top:10px;">
+                <div style="font-size:11.5px; font-weight:700; color:var(--gold); margin-bottom:4px; letter-spacing:0.3px; text-transform:uppercase;">📌 Intisari Fawā’id Ilmiah:</div>
+                ${fawaidHtml}
               </div>
             ` : ''}
           </div>
