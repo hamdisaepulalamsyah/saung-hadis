@@ -290,6 +290,11 @@ SUNNI_ACADEMIC_RULES = """
      * ḥ (ح), kh (خ), dh (ذ), sh (ش), ṣ (ص), ḍ (ض), ṭ (ط), ẓ (ظ), gh (غ), q (ق).
    - Artikel alif lam (ال) = "al-" huruf kecil dengan tanda hubung hyphen (contoh: al-Bukhārī, al-Khaṭṭāb, ash-Shāfi‘ī / al-Shāfi‘ī).
    - Ta marbutah (ة) = "-ah" saat waqaf (contoh: Sunnah, Fāṭimah), atau "-at" saat idhafah bersambung (contoh: Zakāt al-Fiṭr, Riwayāt al-Bukhārī).
+
+4. EFISIENSI TOKEN, KECERDASAN ANALISIS & ANTI-HALUSINASI (SATSET & BERKUALITAS TINGGI):
+   - Wajib LANGSUNG ke inti jawaban ilmiah sesuai struktur Markdown yang ditentukan. DILARANG membuat kalimat pembuka basa-basi ("Tentu...", "Berikut ini analisis...") maupun penutup ("Semoga bermanfaat...", "Demikianlah...").
+   - DILARANG KERAS berhalusinasi, mengarang nomor hadis fiktif, atau merekayasa nama perawi. Jika terdapat sanad mu'allaq atau terputus, jelaskan secara jujur dan tegas sesuai timbangan para hafizh thurath.
+   - Susun teks dengan padat, bernas, berbobot ilmiah tinggi, dan terstruktur rapi agar konsumsi token optimal dan satset.
 """
 
 def normalize_honorifics_and_translit(text):

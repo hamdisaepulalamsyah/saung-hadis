@@ -324,11 +324,17 @@ def call_ai(cfg, model, messages, max_tokens=3000):
             if not res and reasoning_text:
                 res = ''.join(reasoning_text).strip()
 
+            # Bersihkan tag penalaran <think>...</think> agar output bersih, satset, dan tidak acak-acakan
+            if res:
+                import re
+                res = re.sub(r'<think>.*?</think>', '', res, flags=re.DOTALL).strip()
+
             if res and len(res) >= 1:
                 return res
         except Exception as e:
             last_err = e
-            time.sleep(0.3)
+            print(f"[AI-Failover] Model '{m}' bermasalah ({e}), beralih ke cadangan berikutnya...", file=sys.stderr)
+            time.sleep(0.1)
             continue
 
     if last_err:
