@@ -304,7 +304,7 @@ def call_ai(cfg, model, messages, max_tokens=3000):
                         pass
 
                 for line in resp:
-                    if time.time() - t0 > 75.0:
+                    if time.time() - t0 > 120.0:
                         break
                     line_str = line.decode('utf-8', errors='replace').strip()
                     if not line_str or line_str.startswith(':'):

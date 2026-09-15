@@ -77,6 +77,10 @@ def get_batch_status_data():
     con = db()
     total_hadis = con.execute("SELECT COUNT(*) FROM hadis").fetchone()[0]
     total_translated = con.execute("SELECT COUNT(*) FROM hadis WHERE data_status='terjemah_ai'").fetchone()[0]
+    template_fawaid_count = con.execute("""
+        SELECT COUNT(*) FROM hadis 
+        WHERE (fawaid LIKE '["Hadits ini dinilai%' OR fawaid LIKE '[\"Hadits ini dinilai%')
+    """).fetchone()[0]
 
     recent_rows = con.execute("""
         SELECT id, matan_ar, terjemah, fawaid, sumber, raw_json 
@@ -114,6 +118,7 @@ def get_batch_status_data():
         'checkpoint': cp,
         'total_hadis': total_hadis,
         'total_translated': total_translated,
+        'template_fawaid_count': template_fawaid_count,
         'logs': logs,
         'recent': recent
     }
@@ -1256,6 +1261,7 @@ PAGE = r'''<!DOCTYPE html>
                 <button class="btn btn-sm" onclick="navHadis(1)" title="Hadis Berikutnya">Next ›</button>
                 <button class="btn btn-sm" onclick="ambilHadis()" title="Muat Ulang Teks"><svg class="svg-icon svg-icon-sm" viewBox="0 0 24 24"><path d="M21 12a9 9 0 0 0-9-9 9.75 9.75 0 0 0-6.74 2.74L3 8"/><path d="M3 3v5h5"/><path d="M3 12a9 9 0 0 0 9 9 9.75 9.75 0 0 0 6.74-2.74L21 16"/><path d="M16 16h5v5"/></svg> Muat</button>
                 <button class="btn btn-sm btn-gold" onclick="lompatKeTargetBelumLengkap()" title="Lompat ke hadis yang belum lengkap"><svg class="svg-icon svg-icon-sm" viewBox="0 0 24 24"><polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"/></svg> Hadis Belum Lengkap</button>
+                <button class="btn btn-sm" onclick="bukaModalGaleriAI(1)" style="border-color:var(--gold); color:var(--gold); font-weight:700; display:inline-flex; align-items:center; gap:5px;" title="Buka Galeri & Tinjauan Hasil Riset AI"><svg class="svg-icon svg-icon-sm" viewBox="0 0 24 24"><path d="M4 19.5v-15A2.5 2.5 0 0 1 6.5 2H20v20H6.5a2.5 2.5 0 0 1-2.5-2.5Z"/><path d="M6 6h10"/><path d="M6 10h10"/></svg> Galeri Riset AI (<span id="btn-count-ai-completed">0</span>)</button>
               </div>
               <span id="hadis-status-badge" class="badge-status" style="font-size:11.5px;">Memeriksa...</span>
             </div>
@@ -1269,8 +1275,8 @@ PAGE = r'''<!DOCTYPE html>
                 <label class="div-label" style="font-size:12px;">
                   <input type="checkbox" id="chk-auto-save" checked> Otomatis simpan riset ke DB
                 </label>
-                <label class="div-label" style="font-size:12px; color:var(--gold); font-weight:600;" title="Bila dicentang, hadis yang faedahnya masih template bawaan lama (26.997 hadis) akan ikut dikaji & disempurnakan oleh Tim AI">
-                  <input type="checkbox" id="chk-upgrade-generic"> Sempurnakan faedah template (26.997)
+                <label class="div-label" style="font-size:12px; color:var(--gold); font-weight:600;" title="Bila dicentang, hadis yang faedahnya masih template bawaan lama akan ikut dikaji & disempurnakan oleh Tim AI">
+                  <input type="checkbox" id="chk-upgrade-generic"> Sempurnakan faedah template <span id="lbl-template-count-nav" style="font-weight:700;">(memuat...)</span>
                 </label>
                 <label class="div-label" style="font-size:12px; font-weight:700; color:var(--primary); display:flex; align-items:center; gap:4px;">
                   Pekerja Serentak:
@@ -1665,8 +1671,8 @@ PAGE = r'''<!DOCTYPE html>
           <label class="div-label" style="font-size:12px; font-weight:600; cursor:pointer;">
             <input type="checkbox" id="batch-smart-skip" checked> Smart Skip: Lewati hadis yang sudah lengkap
           </label>
-          <label class="div-label" style="font-size:12px; font-weight:600; color:var(--gold); cursor:pointer;" title="Sempurnakan hadis yang masih fawaid generic template bawaan (26.997 hadis)">
-            <input type="checkbox" id="batch-strict-mode"> Sempurnakan faedah template (26.997)
+          <label class="div-label" style="font-size:12px; font-weight:600; color:var(--gold); cursor:pointer;" title="Sempurnakan hadis yang masih fawaid generic template bawaan">
+            <input type="checkbox" id="batch-strict-mode"> Sempurnakan faedah template <span id="lbl-template-count-batch" style="font-weight:700;">(memuat...)</span>
           </label>
         </div>
         <span style="font-size:11px; color:var(--mute);">Posisi Checkpoint tersimpan permanen di <code>batch_checkpoint.json</code></span>
@@ -1788,6 +1794,51 @@ PAGE = r'''<!DOCTYPE html>
 
   <div style="padding:12px 20px; border-top:1px solid var(--border); display:flex; justify-content:flex-end; gap:8px; background:#f8fafc;">
     <button class="btn btn-sm btn-primary" onclick="dlg_test_log.close()">Tutup</button>
+  </div>
+</dialog>
+
+<!-- Modal Galeri Hasil Riset AI Saung Hadis -->
+<dialog id="dlg_galeri_ai" style="border:1px solid var(--border); border-radius:12px; padding:0; width:95%; max-width:1100px; box-shadow:0 25px 50px -12px rgba(0,0,0,0.35); background:var(--card-bg, #fff); overflow:hidden;">
+  <div style="padding:16px 20px; border-bottom:1px solid var(--border); display:flex; justify-content:space-between; align-items:center; background:var(--surface-subtle, #f8fafc);">
+    <div style="display:flex; align-items:center; gap:10px;">
+      <svg class="svg-icon" viewBox="0 0 24 24" style="color:var(--gold); width:24px; height:24px;"><path d="M4 19.5v-15A2.5 2.5 0 0 1 6.5 2H20v20H6.5a2.5 2.5 0 0 1-2.5-2.5Z"/><path d="M6 6h10"/><path d="M6 10h10"/></svg>
+      <div>
+        <h3 style="margin:0; font-size:16px; font-weight:700; color:var(--ink);">Galeri Hasil Riset AI Saung Hadis</h3>
+        <p style="margin:2px 0 0; font-size:12px; color:var(--ink-secondary);">Daftar seluruh hadis yang telah diteliti &amp; diverifikasi oleh 6 Pekerja Tim AI</p>
+      </div>
+    </div>
+    <div style="display:flex; align-items:center; gap:12px;">
+      <span id="galeri-total-badge" class="badge-status" style="background:#ecfdf5; color:#065f46; border:1px solid #a7f3d0; font-size:12px; padding:4px 10px;">0 Hadis Selesai</span>
+      <button onclick="dlg_galeri_ai.close()" style="background:none; border:none; font-size:22px; cursor:pointer; color:var(--mute); line-height:1;">✕</button>
+    </div>
+  </div>
+
+  <!-- Filter & Search Toolbar -->
+  <div style="padding:12px 20px; background:var(--card-bg); border-bottom:1px solid var(--border); display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:10px;">
+    <div style="display:flex; gap:8px; align-items:center; flex:1; max-width:600px;">
+      <input type="text" id="galeri-search-inp" placeholder="Cari hadis... (No ID, kata kunci matan, terjemahan)" style="flex:1; padding:6px 12px; font-size:13px; border-radius:6px; border:1px solid var(--border); background:var(--surface-subtle); color:var(--ink);" onkeydown="if(event.key==='Enter') muatGaleriAI(1)">
+      <button class="btn btn-sm btn-primary" onclick="muatGaleriAI(1)">Cari</button>
+      <button class="btn btn-sm" onclick="resetFilterGaleri()">Reset</button>
+    </div>
+    <div style="display:flex; align-items:center; gap:8px;">
+      <span id="galeri-page-info" style="font-size:12px; color:var(--mute);">Hal 1 dari 1</span>
+      <button class="btn btn-sm" id="btn-galeri-prev" onclick="navigasiGaleri(-1)">‹ Prev</button>
+      <button class="btn btn-sm" id="btn-galeri-next" onclick="navigasiGaleri(1)">Next ›</button>
+    </div>
+  </div>
+
+  <!-- Container Tabel Hasil -->
+  <div style="padding:16px 20px; max-height:65vh; overflow-y:auto; background:var(--bg, #fafaf9);">
+    <div id="galeri-loading" style="text-align:center; padding:30px; color:var(--mute); display:none;">
+      <div>Memuat daftar hasil riset AI...</div>
+    </div>
+    <div id="galeri-container"></div>
+  </div>
+
+  <!-- Footer Modal -->
+  <div style="padding:12px 20px; border-top:1px solid var(--border); display:flex; justify-content:space-between; align-items:center; background:var(--surface-subtle, #f8fafc);">
+    <span style="font-size:11.5px; color:var(--mute);">Data tersimpan aman di database lokal <code>saung_master.db</code> (status: <code>terjemah_ai</code>) sebelum dipublikasikan ke etalase statis.</span>
+    <button class="btn btn-sm btn-primary" onclick="dlg_galeri_ai.close()">Tutup</button>
   </div>
 </dialog>
 
@@ -3249,6 +3300,7 @@ function simpanHasilSuiteKeDB(){
     if(d.ok){
       document.getElementById('ai-suite-msg').textContent = `✅ Berhasil disimpan sebagai draft riset Hadis #${hid}!`;
       setTimeout(() => { document.getElementById('ai-suite-msg').textContent = ''; }, 6000);
+      muatTemplateCount();
     } else {
       alert('Gagal menyimpan ke database.');
     }
@@ -3385,6 +3437,16 @@ function segarkanBatch(isManual){
     const selModel = document.getElementById('batch-model-select').value;
     document.getElementById('batch-active-model').textContent = 'Model: ' + (selModel || '-');
 
+    if(d.template_fawaid_count !== undefined){
+      const cntStr = `(${d.template_fawaid_count.toLocaleString('id-ID')})`;
+      const elNav = document.getElementById('lbl-template-count-nav');
+      if(elNav) elNav.textContent = cntStr;
+      const elBatch = document.getElementById('lbl-template-count-batch');
+      if(elBatch) elBatch.textContent = cntStr;
+    }
+    const btnBadge = document.getElementById('btn-count-ai-completed');
+    if(btnBadge) btnBadge.textContent = done.toLocaleString('id-ID');
+
     const logBox = document.getElementById('batch-console-log');
     if(d.logs){
       const wasAtBottom = logBox.scrollHeight - logBox.scrollTop <= logBox.clientHeight + 40;
@@ -3490,9 +3552,143 @@ function hentikanBatch(){
   });
 }
 
+/* ========================================================
+   GALERI HASIL RISET AI & TEMPLATE COUNTER LOGIC
+   ======================================================== */
+let galeriCurPage = 1;
+let galeriTotalPages = 1;
+
+function muatTemplateCount(){
+  fetch('/api/template_count')
+    .then(r => r.json())
+    .then(d => {
+      if(d.ok){
+        const cntStr = `(${d.template_count.toLocaleString('id-ID')})`;
+        const elNav = document.getElementById('lbl-template-count-nav');
+        if(elNav) elNav.textContent = cntStr;
+        const elBatch = document.getElementById('lbl-template-count-batch');
+        if(elBatch) elBatch.textContent = cntStr;
+        const btnBadge = document.getElementById('btn-count-ai-completed');
+        if(btnBadge) btnBadge.textContent = d.ai_completed_count.toLocaleString('id-ID');
+      }
+    })
+    .catch(e => console.error('Error template count:', e));
+}
+
+function bukaModalGaleriAI(page = 1){
+  const dlg = document.getElementById('dlg_galeri_ai');
+  if(dlg) {
+    if(typeof dlg.showModal === 'function') dlg.showModal();
+    else dlg.style.display = 'block';
+    muatGaleriAI(page);
+  }
+}
+
+function resetFilterGaleri(){
+  const inp = document.getElementById('galeri-search-inp');
+  if(inp) inp.value = '';
+  muatGaleriAI(1);
+}
+
+function navigasiGaleri(delta){
+  const targetPage = galeriCurPage + delta;
+  if(targetPage >= 1 && targetPage <= galeriTotalPages){
+    muatGaleriAI(targetPage);
+  }
+}
+
+function muatGaleriAI(p = 1){
+  galeriCurPage = p;
+  const qInp = document.getElementById('galeri-search-inp');
+  const q = qInp ? qInp.value.trim() : '';
+  const loading = document.getElementById('galeri-loading');
+  const container = document.getElementById('galeri-container');
+  if(loading) loading.style.display = 'block';
+  if(container) container.innerHTML = '';
+
+  fetch(`/api/ai_researched_list?page=${p}&limit=12&q=${encodeURIComponent(q)}`)
+    .then(r => r.json())
+    .then(d => {
+      if(loading) loading.style.display = 'none';
+      if(!d.ok){
+        container.innerHTML = `<div style="color:var(--err); padding:20px; text-align:center;">Gagal memuat: ${esc(d.error)}</div>`;
+        return;
+      }
+      galeriTotalPages = d.total_pages || 1;
+      const totalBadge = document.getElementById('galeri-total-badge');
+      if(totalBadge) totalBadge.textContent = `${d.total.toLocaleString('id-ID')} Hadis Selesai`;
+      const pageInfo = document.getElementById('galeri-page-info');
+      if(pageInfo) pageInfo.textContent = `Hal ${d.page} dari ${galeriTotalPages} (${d.total} total)`;
+      
+      const prevBtn = document.getElementById('btn-galeri-prev');
+      if(prevBtn) prevBtn.disabled = (d.page <= 1);
+      const nextBtn = document.getElementById('btn-galeri-next');
+      if(nextBtn) nextBtn.disabled = (d.page >= galeriTotalPages);
+
+      const btnBadge = document.getElementById('btn-count-ai-completed');
+      if(btnBadge) btnBadge.textContent = d.total.toLocaleString('id-ID');
+
+      if(!d.items || d.items.length === 0){
+        container.innerHTML = `
+          <div style="padding:40px; text-align:center; color:var(--mute);">
+            <svg class="svg-icon" viewBox="0 0 24 24" style="width:36px; height:36px; stroke-width:1.5; margin-bottom:8px; opacity:0.6;"><circle cx="12" cy="12" r="10"/><line x1="12" y1="8" x2="12" y2="12"/><line x1="12" y1="16" x2="12.01" y2="16"/></svg>
+            <div style="font-weight:600; color:var(--ink);">Belum ada hasil riset AI yang cocok.</div>
+            <div style="font-size:12px; margin-top:4px;">Gunakan tombol "Mulai Riset Otomatis" atau pilih hadis di AI Studio untuk memulai riset.</div>
+          </div>
+        `;
+        return;
+      }
+
+      let html = '<div style="display:flex; flex-direction:column; gap:12px;">';
+      for(const item of d.items){
+        const fawaidSnippets = (item.fawaid || []).slice(0, 3).map(f => `<li>${esc(f)}</li>`).join('');
+        html += `
+          <div style="border:1px solid var(--border); border-radius:10px; padding:14px; background:var(--card-bg); transition:border-color 0.2s; box-shadow:0 1px 3px rgba(0,0,0,0.04);">
+            <div style="display:flex; justify-content:space-between; align-items:flex-start; flex-wrap:wrap; gap:8px; margin-bottom:8px;">
+              <div style="display:flex; align-items:center; gap:8px;">
+                <span style="font-weight:800; font-size:14px; color:var(--ink);">Hadis #${item.id}</span>
+                <span class="badge-status" style="font-size:11px; font-weight:600; background:var(--surface-subtle);">${esc(item.source_label)}</span>
+                <span class="badge-status" style="font-size:11px; background:#f0fdf4; color:#166534; border:1px solid #bbf7d0;">${esc(item.derajat)}</span>
+              </div>
+              <div style="display:flex; gap:6px;">
+                <button class="btn btn-sm btn-gold" onclick="bukaHadisDiEditor(${item.id})" title="Buka hadis ini di AI Studio"><svg class="svg-icon svg-icon-sm" viewBox="0 0 24 24"><path d="M12 20h9"/><path d="M16.5 3.5a2.121 2.121 0 0 1 3 3L7 19l-4 1 1-4L16.5 3.5z"/></svg> Buka di Editor</button>
+              </div>
+            </div>
+            <div style="direction:rtl; font-family:'Scheherazade New', 'Amiri', serif; font-size:17px; line-height:1.7; background:var(--surface-subtle); padding:10px 12px; border-radius:6px; margin-bottom:8px; border:1px solid var(--border); color:var(--ink);">${esc(item.matan_ar)}</div>
+            <div style="font-size:13px; line-height:1.55; color:var(--ink); margin-bottom:8px;">
+              <b>Terjemahan Baku:</b> ${esc(item.terjemah)}
+            </div>
+            ${fawaidSnippets ? `
+              <div style="font-size:12px; background:#fffbeb; border:1px solid #fef3c7; border-radius:6px; padding:8px 12px; color:#92400e;">
+                <b style="color:#b45309;">Intisari Fawā’id:</b>
+                <ul style="margin:4px 0 0; padding-left:18px;">${fawaidSnippets}</ul>
+              </div>
+            ` : ''}
+          </div>
+        `;
+      }
+      html += '</div>';
+      container.innerHTML = html;
+    })
+    .catch(e => {
+      if(loading) loading.style.display = 'none';
+      container.innerHTML = `<div style="color:var(--err); padding:20px; text-align:center;">Error koneksi: ${esc(e.message)}</div>`;
+    });
+}
+
+function bukaHadisDiEditor(hadisId){
+  const dlg = document.getElementById('dlg_galeri_ai');
+  if(dlg) dlg.close();
+  pindahNav('ai');
+  document.getElementById('ai-hid').value = hadisId;
+  ambilHadis();
+  showToast(`Hadis #${hadisId} dimuat ke AI Studio.`, 'ok', 3000);
+}
+
 // Inisialisasi awal saat halaman dibuka
 window.addEventListener('DOMContentLoaded', () => {
   pindahNav('ai');
+  muatTemplateCount();
 });
 </script>
 </body>
@@ -3665,6 +3861,94 @@ class Handler(BaseHTTPRequestHandler):
                 self._json({'ok': False, 'error': 'Hadis tidak ditemukan'}, 404)
             return
 
+        # Endpoint Template Count Live
+        if u.path == '/api/template_count':
+            con = db()
+            template_cnt = con.execute("""
+                SELECT COUNT(*) FROM hadis 
+                WHERE (fawaid LIKE '["Hadits ini dinilai%' OR fawaid LIKE '[\"Hadits ini dinilai%')
+            """).fetchone()[0]
+            ai_cnt = con.execute("SELECT COUNT(*) FROM hadis WHERE data_status='terjemah_ai'").fetchone()[0]
+            total_cnt = con.execute("SELECT COUNT(*) FROM hadis").fetchone()[0]
+            con.close()
+            self._json({
+                'ok': True,
+                'template_count': template_cnt,
+                'ai_completed_count': ai_cnt,
+                'total_hadis': total_cnt
+            })
+            return
+
+        # Endpoint Galeri Hadis Hasil Riset AI
+        if u.path == '/api/ai_researched_list':
+            page = max(1, int((q.get('page') or ['1'])[0]))
+            limit = max(5, min(100, int((q.get('limit') or ['15'])[0])))
+            cari = (q.get('q') or [''])[0].strip()
+            kitab_filter = (q.get('kitab') or [''])[0].strip()
+            off = (page - 1) * limit
+
+            con = db()
+            where_clauses = ["data_status='terjemah_ai'"]
+            params = []
+
+            if cari:
+                if cari.isdigit():
+                    where_clauses.append("(id = ? OR terjemah LIKE ? OR matan_ar LIKE ?)")
+                    params.extend([int(cari), f"%{cari}%", f"%{cari}%"])
+                else:
+                    where_clauses.append("(terjemah LIKE ? OR matan_ar LIKE ? OR raw_json LIKE ?)")
+                    params.extend([f"%{cari}%", f"%{cari}%", f"%{cari}%"])
+
+            if kitab_filter:
+                where_clauses.append("raw_json LIKE ?")
+                params.append(f"%{kitab_filter}%")
+
+            where_str = " AND ".join(where_clauses)
+            total = con.execute(f"SELECT COUNT(*) FROM hadis WHERE {where_str}", params).fetchone()[0]
+
+            query = f"""
+                SELECT id, matan_ar, terjemah, fawaid, sumber, raw_json 
+                FROM hadis 
+                WHERE {where_str}
+                ORDER BY id ASC
+                LIMIT ? OFFSET ?
+            """
+            rows = con.execute(query, params + [limit, off]).fetchall()
+            con.close()
+
+            items = []
+            for r in rows:
+                rj = json.loads(r[5]) if r[5] else {}
+                sources = rj.get('sources') or []
+                source_label = sources[0] if sources else f"Hadis #{r[0]}"
+                fawaid_list = []
+                if r[3]:
+                    try:
+                        fawaid_list = json.loads(r[3]) if isinstance(r[3], str) and r[3].startswith('[') else [r[3]]
+                    except Exception:
+                        fawaid_list = [r[3]]
+                items.append({
+                    'id': r[0],
+                    'source_label': source_label,
+                    'kitab': sources[0] if sources else '',
+                    'matan_ar': r[1],
+                    'terjemah': r[2],
+                    'fawaid': fawaid_list,
+                    'sumber': r[4],
+                    'derajat': rj.get('derajat_ai') or rj.get('grading') or 'Terverifikasi Tim AI'
+                })
+
+            total_pages = max(1, (total + limit - 1) // limit)
+            self._json({
+                'ok': True,
+                'total': total,
+                'page': page,
+                'limit': limit,
+                'total_pages': total_pages,
+                'items': items
+            })
+            return
+
         # Endpoint Hadis Batch Targets (Multi-Worker Queue)
         if u.path == '/api/hadis_batch_targets':
             strict = (q.get('strict') or ['0'])[0] in ('1', 'true')
@@ -3720,7 +4004,7 @@ class Handler(BaseHTTPRequestHandler):
             if row:
                 self._json({'ok': True, 'target_id': row[0]})
             else:
-                self._json({'ok': True, 'target_id': None, 'message': 'Semua hadis sudah lengkap!'})
+                self._json({'ok': True, 'target_id': None, 'message': 'Semua hadis sesuai filter sudah lengkap!'})
             return
 
         status = (q.get('status') or ['perlu_verifikasi'])[0]

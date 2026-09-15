@@ -301,8 +301,92 @@ SUNNI_ACADEMIC_RULES = """
 4. EFISIENSI TOKEN, KECERDASAN ANALISIS & ANTI-HALUSINASI (SATSET & BERKUALITAS TINGGI):
    - Wajib LANGSUNG ke inti jawaban ilmiah sesuai struktur Markdown yang ditentukan. DILARANG membuat kalimat pembuka basa-basi ("Tentu...", "Berikut ini analisis...") maupun penutup ("Semoga bermanfaat...", "Demikianlah...").
    - DILARANG KERAS berhalusinasi, mengarang nomor hadis fiktif, atau merekayasa nama perawi. Jika terdapat sanad mu'allaq atau terputus, jelaskan secara jujur dan tegas sesuai timbangan para hafizh thurath.
-   - Susun teks dengan padat, bernas, berbobot ilmiah tinggi, dan terstruktur rapi agar konsumsi token optimal dan satset.
+   - Susun teks dengan padat, bernas, berbobot ilmiah tinggi, tuntas tanpa terpotong di tengah kalimat, dan terstruktur rapi.
+
+5. METODOLOGI SANAD & ARAH TRANSMISI HISTORIS (DILARANG INVERSI / SANAD TERBALIK):
+   - Alur transmisi sejarah mengalir MAJU (Antegrade):
+     Rasulullah ﷺ ──> Sahabat (raḍiyallāhu ‘anhu) ──> Tābi‘īn ──> Atbā‘ut Tābi‘īn ──> Guru Mukhrij (Syuyūkh) ──> Imām Pencatat Kitab (Al-Bukhārī, Muslim, Abū Dāwud, dll.).
+   - Sebaliknya, redaksi lafaz teks hadis dalam kitab dibuka dari Guru Mukhrij ('Haddathanā [A], haddathanā [B], 'an [C] ... 'an [Sahabat], qāla: qāla Rasūlullāh ﷺ').
+   - LARANGAN FATAL:
+     DILARANG KERAS mengira perawi pembuka matan ([A], misal Sahl bin Bakkar, Musaddad, Yahya) menerima langsung dari Rasulullah ﷺ! [A] adalah guru pencatat kitab (hidup ~thn 200-250 H) yang meriwayatkan kepada Imam Mukhrij, dan menerima dari gurunya [B].
+     Ketersambungan sanad (ittiṣāl) dianalisis antar perawi yang BERDAMPINGAN dalam rantai sanad, BUKAN melompat ke Rasulullah ﷺ!
 """
+
+def build_sanad_chronological_context(sanad_chain, raw_sanad_text=None):
+    """
+    Menyusun konteks sanad secara kronologis historis:
+    Rasulullah ﷺ -> Sahabat -> Tabi'in -> Tabi'ut Tabi'in -> Guru Mukhrij.
+    Mencegah kesalahan fatal inversi sanad (dimana AI mengira guru mukhrij menerima langsung dari Nabi ﷺ).
+    """
+    if not sanad_chain:
+        if raw_sanad_text:
+            return (
+                f"Teks Rantai Sanad Hadis:\n{raw_sanad_text}\n\n"
+                "⚠️ PERINGATAN PENTING METODOLOGI SANAD:\n"
+                "Redaksi lafaz hadis selalu dibuka oleh Guru Pencatat Kitab ('Haddathanā [A]...'). [A] TIDAK menerima langsung dari Rasulullah ﷺ melainkan dari gurunya [B], hingga bermuara ke Sahabat.\n\n"
+            )
+        return ""
+
+    prophet = None
+    sahabat_list = []
+    tabiin_list = []
+    atba_list = []
+    syuyukh_list = []
+    mukhrij_list = []
+    others = []
+
+    for sc in sanad_chain:
+        p = (sc.get('peran') or '').lower()
+        st = (sc.get('status') or '').lower()
+        nm = (sc.get('nama_translit') or '')
+        
+        if 'wahyu' in p or 'rasul' in p or 'nabi' in nm.lower() or 'rasul' in nm.lower():
+            prophet = sc
+        elif 'sahabat' in p or 'sahabat' in st:
+            sahabat_list.append(sc)
+        elif "tabi'ut" in p or "atba" in p:
+            atba_list.append(sc)
+        elif "tabi'in" in p or "tabiin" in p:
+            tabiin_list.append(sc)
+        elif 'mukhrij' in p or 'mushannif' in p:
+            mukhrij_list.append(sc)
+        elif 'guru' in p or 'syuyukh' in p or 'syaikh' in p:
+            syuyukh_list.append(sc)
+        else:
+            others.append(sc)
+
+    lines = [
+        "=== ALUR TRANSMISI SANAD HISTORIS (DARI RASULULLAH ﷺ KE IMAM MUKHRIJ) ===",
+        "1. [SUMBER WAHYU]       : Rasulullah ﷺ (ṣallallāhu ‘alayhi wa sallam)"
+    ]
+    step = 2
+    for s in sahabat_list:
+        lines.append(f"{step}. [SAHABAT NABI]       : {s.get('nama_translit')} ({s.get('nama_ar')}) — Status: {s.get('status')} (Mendengar langsung dari Rasulullah ﷺ)")
+        step += 1
+    for t in tabiin_list:
+        lines.append(f"{step}. [TABI'IN]            : {t.get('nama_translit')} ({t.get('nama_ar')}) — Status: {t.get('status')}")
+        step += 1
+    for at in atba_list:
+        lines.append(f"{step}. [ATBA'UT TABI'IN]   : {at.get('nama_translit')} ({at.get('nama_ar')}) — Status: {at.get('status')}")
+        step += 1
+    for o in others:
+        lines.append(f"{step}. [PERAWI PERANTARA]   : {o.get('nama_translit')} ({o.get('nama_ar')}) — Status: {o.get('status')} ({o.get('peran')})")
+        step += 1
+    for sy in syuyukh_list:
+        lines.append(f"{step}. [GURU MUKHRIJ]       : {sy.get('nama_translit')} ({sy.get('nama_ar')}) — Status: {sy.get('status')} (Guru pencatat kitab)")
+        step += 1
+    for m in mukhrij_list:
+        lines.append(f"{step}. [IMAM MUKHRIJ]       : {m.get('nama_translit')} ({m.get('nama_ar')}) — Pencatat Kitab")
+        step += 1
+
+    guidance = (
+        "\n⚠️ PERHATIAN PENTING METODOLOGI HADIS (ANTI-SANAD TERBALIK):\n"
+        "• Periwayatan mengalir MAJU: Rasulullah ﷺ ──> Sahabat ──> Tabi'in ──> Atba'ut Tabi'in ──> Guru Mukhrij ──> Imam Pencatat.\n"
+        "• Lafaz teks hadis di kitab dibuka oleh Guru Mukhrij (misal: 'Haddathanā Sahl bin Bakkar, haddathanā Wuhaib...').\n"
+        "• DILARANG KERAS menganggap Guru Mukhrij (seperti Sahl bin Bakkar) mendengar langsung dari Rasulullah ﷺ!\n"
+        "• Ketersambungan sanad (ittiṣāl) dianalisis antar guru dan murid yang berdampingan dalam alur di atas.\n\n"
+    )
+    return "\n".join(lines) + "\n" + guidance
 
 def normalize_honorifics_and_translit(text):
     if not text:
@@ -373,7 +457,7 @@ FORMAT OUTPUT:
         {"role": "system", "content": prompt_system},
         {"role": "user", "content": f"Terjemahkan matan hadis berikut:\n\n{arabic_text}"}
     ]
-    res = call_ai(cfg, model, messages, max_tokens=1200)
+    res = call_ai(cfg, model, messages, max_tokens=2000)
     res_norm = normalize_honorifics_and_translit(res)
     if not res_norm.startswith("## Terjemahan"):
         if "## Terjemahan" in res_norm:
@@ -398,7 +482,7 @@ def run_worker_mukharrij(arabic_text, hadis_meta=None, model=None):
 
     prompt_system = f"""Kamu adalah pakar Takhrij Hadits (Al-Mukharrij) Saung Hadis.
 Tugasmu: Menelusuri mukhrij hadis di Kutubut Tis‘ah dan kitab induk Sunni mu'tamad serta memetakan mutāba‘āt dan syawāhid.
-WAJIB JAWAB LANGSUNG DALAM BAHASA INDONESIA. DILARANG menulis pengantar atau pemikiran bahasa Inggris. Baris pertama WAJIB: ## Katalog Mukhrij (Kitab Induk Pencatat).
+WAJIB JAWAB LANGSUNG DALAM BAHASA INDONESIA. Tuliskan laporan secara tuntas, padat, lengkap, dan DILARANG terpotong di tengah kalimat. Baris pertama WAJIB: ## Katalog Mukhrij (Kitab Induk Pencatat).
 
 {SUNNI_ACADEMIC_RULES}
 
@@ -416,7 +500,7 @@ FORMAT OUTPUT:
         {"role": "system", "content": prompt_system},
         {"role": "user", "content": f"{meta_context}Lakukan takhrij komparatif terverifikasi untuk hadis ini:\n\n{arabic_text}"}
     ]
-    res = call_ai(cfg, model, messages, max_tokens=1500)
+    res = call_ai(cfg, model, messages, max_tokens=3500)
     return normalize_honorifics_and_translit(res)
 
 # =============================================================================
@@ -427,16 +511,11 @@ def run_worker_musnid(arabic_text, raw_sanad_text=None, model=None, sanad_chain=
     if not model:
         model = get_workers_config(cfg)["musnid"]["model"]
 
-    sanad_info = ""
-    if sanad_chain:
-        chain_str = " ──> ".join([f"[{sc['nama_translit']} ({sc['status']})]" for sc in sanad_chain])
-        sanad_info = f"Data Sanad Kanonik Database:\n{chain_str}\n\n"
-    elif raw_sanad_text:
-        sanad_info = f"Teks Sanad Database: {raw_sanad_text}\n\n"
+    sanad_info = build_sanad_chronological_context(sanad_chain, raw_sanad_text=raw_sanad_text)
 
     prompt_system = f"""Kamu adalah arsitek silsilah sanad hadis (Al-Musnid) Saung Hadis.
 Tugasmu: Menemukan titik temu perawi poros (Madār al-Ḥadīts) dan membuat bagan silsilah transmisi multi-cabang.
-WAJIB JAWAB LANGSUNG DALAM BAHASA INDONESIA. DILARANG menulis pengantar atau pemikiran bahasa Inggris.
+WAJIB JAWAB LANGSUNG DALAM BAHASA INDONESIA. Tulis tuntas tanpa terpotong.
 
 {SUNNI_ACADEMIC_RULES}
 
@@ -455,7 +534,7 @@ FORMAT OUTPUT:
         {"role": "system", "content": prompt_system},
         {"role": "user", "content": f"{sanad_info}Susun bagan sanad terverifikasi hadis berikut:\n\n{arabic_text}"}
     ]
-    res = call_ai(cfg, model, messages, max_tokens=1500)
+    res = call_ai(cfg, model, messages, max_tokens=2500)
     return normalize_honorifics_and_translit(res)
 
 # =============================================================================
@@ -466,16 +545,12 @@ def run_worker_rijal(arabic_text_or_sanad, model=None, sanad_chain=None):
     if not model:
         model = get_workers_config(cfg)["rijal"]["model"]
 
-    chain_context = ""
-    if sanad_chain:
-        chain_context = "Daftar Perawi dari Database:\n" + "\n".join([
-            f"- Urutan {sc['urutan']}: {sc['nama_translit']} ({sc['nama_ar']}) — Status: {sc['status']} ({sc['peran']})"
-            for sc in sanad_chain
-        ]) + "\n\n"
+    chain_context = build_sanad_chronological_context(sanad_chain, raw_sanad_text=None if sanad_chain else arabic_text_or_sanad)
 
     prompt_system = f"""Kamu adalah pakar Rijalul Hadits & Jarh wa Ta'dil Saung Hadis.
 Tugasmu: Menilai kredibilitas 2-4 perawi kunci berdasarkan kitab-kitab Jarh wa Ta'dil Sunni mu'tamad (Tahdhib al-Kamal, Taqrib, Mizanul I'tidal, Al-Jarh wat Ta'dil Ibn Abi Hatim) dan memastikan status ketersambungan sanad (Ittiṣāl).
 WAJIB JAWAB LANGSUNG DALAM BAHASA INDONESIA. DILARANG menulis pengantar atau pemikiran bahasa Inggris. Baris pertama WAJIB: ## Verifikasi Kredibilitas Perawi Kunci.
+PENTING: Perhatikan arah transmisi historis (Rasulullah ﷺ -> Sahabat -> Tabi'in -> Atba' -> Guru Mukhrij). Dilarang mengira perawi pembuka matan (seperti Sahl bin Bakkar, Musaddad, dll.) menerima langsung dari Rasulullah ﷺ!
 
 {SUNNI_ACADEMIC_RULES}
 
@@ -492,7 +567,7 @@ FORMAT OUTPUT:
         {"role": "system", "content": prompt_system},
         {"role": "user", "content": f"{chain_context}Lakukan verifikasi rijal dan ketersambungan transmisi untuk data berikut:\n\n{arabic_text_or_sanad}"}
     ]
-    res = call_ai(cfg, model, messages, max_tokens=1500)
+    res = call_ai(cfg, model, messages, max_tokens=2500)
     return normalize_honorifics_and_translit(res)
 
 # =============================================================================
@@ -527,7 +602,7 @@ FORMAT OUTPUT:
         {"role": "system", "content": prompt_system},
         {"role": "user", "content": f"{terj_context}Ekstrak syarah dan fawa'id ilmiah komprehensif hadis berikut:\n\n{arabic_text}"}
     ]
-    res = call_ai(cfg, model, messages, max_tokens=2200)
+    res = call_ai(cfg, model, messages, max_tokens=3500)
     return normalize_honorifics_and_translit(res)
 
 # =============================================================================
@@ -540,7 +615,7 @@ def run_worker_auditor(arabic_text, gathered_reports, model=None):
 
     prompt_system = f"""Kamu adalah Chief Auditor & Muhaqqiq Senior Saung Hadis.
 Tugasmu: Mengaudit silang seluruh laporan pekerja tim riset, menetapkan derajat hukum akhir hadis, dan menyusun catatan kaki (footnotes) akademik resmi berstandar thurath.
-WAJIB JAWAB LANGSUNG DALAM BAHASA INDONESIA TANPA BASA-BASI. DILARANG KERAS menulis pengantar atau penutup seperti 'Saya melakukan audit...', 'Berikut hasilnya...', 'Berikut analisis...', dsb. Baris pertama WAJIB: ## Status Derajat Akhir.
+WAJIB JAWAB LANGSUNG DALAM BAHASA INDONESIA TANPA BASA-BASI. Tulis secara tuntas dan lengkap hingga seluruh catatan kaki selesai, DILARANG terpotong di tengah kalimat. Baris pertama WAJIB: ## Status Derajat Akhir.
 
 {SUNNI_ACADEMIC_RULES}
 
@@ -556,9 +631,9 @@ FORMAT OUTPUT:
     compiled_inputs = json.dumps(gathered_reports, ensure_ascii=False, indent=2)
     messages = [
         {"role": "system", "content": prompt_system},
-        {"role": "user", "content": f"Matan Hadis:\n{arabic_text}\n\nLaporan Pekerja:\n{compiled_inputs}\n\nBuat audit final terverifikasi dan catatan kaki ilmiah resmi."}
+        {"role": "user", "content": f"Matan Hadis:\n{arabic_text}\n\nLaporan Pekerja:\n{compiled_inputs}\n\nBuat audit final terverifikasi dan catatan kaki ilmiah resmi secara tuntas."}
     ]
-    res = call_ai(cfg, model, messages, max_tokens=1500)
+    res = call_ai(cfg, model, messages, max_tokens=3500)
     return normalize_honorifics_and_translit(res)
 
 # =============================================================================
