@@ -41,7 +41,7 @@ CURRENT_RESEARCH_PROGRESS = {
 
 from pipeline.ai_studio import (
     load_config, save_config, fetch_9router_models, group_models,
-    translate_and_extract_faedah, save_to_database
+    translate_and_extract_faedah, save_to_database, call_ai
 )
 
 def is_batch_running():
@@ -573,13 +573,10 @@ PAGE = r'''<!DOCTYPE html>
     50% { box-shadow: 0 0 0 6px rgba(239, 68, 68, 0.45); }
   }
 
-  /* Distinct Top Border Accent per Worker Role */
-  .worker-card[data-worker="mutarjim"] { border-top: 3.5px solid #059669; }
-  .worker-card[data-worker="mukharrij"] { border-top: 3.5px solid #4f46e5; }
-  .worker-card[data-worker="musnid"] { border-top: 3.5px solid #d97706; }
-  .worker-card[data-worker="rijal"] { border-top: 3.5px solid #0284c7; }
-  .worker-card[data-worker="syarih"] { border-top: 3.5px solid #0d9488; }
-  .worker-card[data-worker="auditor"] { border-top: 3.5px solid #e11d48; }
+  /* Clean, unified card top - no rainbow borders */
+  .worker-card {
+    border-top: 1px solid var(--border);
+  }
 
   .worker-card > div {
     min-width: 0;
@@ -619,14 +616,10 @@ PAGE = r'''<!DOCTYPE html>
     align-items: center;
     justify-content: center;
     flex-shrink: 0;
-    border: 1px solid transparent;
+    background: var(--surface-subtle);
+    color: var(--ink);
+    border: 1px solid var(--border);
   }
-  .worker-card[data-worker="mutarjim"] .worker-icon-box { background: #ecfdf5; color: #059669; border-color: #a7f3d0; }
-  .worker-card[data-worker="mukharrij"] .worker-icon-box { background: #eef2ff; color: #4f46e5; border-color: #c7d2fe; }
-  .worker-card[data-worker="musnid"] .worker-icon-box { background: #fffbeb; color: #d97706; border-color: #fde68a; }
-  .worker-card[data-worker="rijal"] .worker-icon-box { background: #f0f9ff; color: #0284c7; border-color: #bae6fd; }
-  .worker-card[data-worker="syarih"] .worker-icon-box { background: #f0fdfa; color: #0d9488; border-color: #99f6e4; }
-  .worker-card[data-worker="auditor"] .worker-icon-box { background: #fff1f2; color: #e11d48; border-color: #fecdd3; }
 
   .worker-name {
     font-size: 13.5px;
@@ -1813,10 +1806,69 @@ PAGE = r'''<!DOCTYPE html>
     </div>
   </div>
 
+  <!-- Panel Audit Mutu & Pilihan Model AI -->
+  <div style="padding:12px 20px; background:var(--surface-subtle); border-bottom:1px solid var(--border);">
+    <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:10px;">
+      <div style="display:flex; align-items:center; gap:8px; flex-wrap:wrap;">
+        <span style="font-size:12.5px; font-weight:700; color:var(--ink); display:inline-flex; align-items:center; gap:5px;">
+          <svg class="svg-icon svg-icon-sm" viewBox="0 0 24 24" style="color:var(--primary);"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg> Model Auditor:
+        </span>
+        <select id="galeri-audit-model" style="padding:4px 8px; font-size:12px; border-radius:6px; border:1px solid var(--border); font-weight:600; background:#ffffff; color:var(--ink); max-width:270px;" title="Pilih model AI yang bertugas mengaudit & menyempurnakan hadis">
+          <option value="ag/gemini-3.6-flash-low" selected>⚡ Gemini 3.6 Flash (Low / Cepat &amp; Hemat Token)</option>
+          <option value="ag/gemini-3.6-flash-medium">⚖️ Gemini 3.6 Flash (Medium / Seimbang &amp; Akurat)</option>
+          <option value="ag/gemini-3.7-flash-medium">🧠 Gemini 3.7 Flash (Medium / Penalaran Tinggi)</option>
+          <option value="XKiro/qwen/qwen3.8-max:free">📚 Qwen 3.8 Max (Spesialis Turats &amp; Sanad)</option>
+          <option value="cbai/deepseek-v4.1-flash">⚡ DeepSeek V4.1 Flash</option>
+        </select>
+        <button class="btn btn-sm btn-primary" onclick="jalankanScanAuditGaleri()" id="btn-scan-audit-galeri" title="Pindai hadis galeri untuk mendeteksi teks terpotong atau kalimat pengantar bot AI">
+          🔍 Pindai Kualitas
+        </button>
+        <button class="btn btn-sm btn-gold" onclick="bersihkanArtefakGaleriCepat()" id="btn-clean-artefak-galeri" title="Bersihkan kata pengantar bot ('Berikut terjemahan...', 'Saya akan...', dll) langsung di database tanpa memakan token">
+          ⚡ Bersihkan Kata Pembuka AI
+        </button>
+      </div>
+      <div id="galeri-audit-status-summary" style="font-size:12px; color:var(--mute); display:flex; align-items:center; gap:6px;">
+        <span>Status mutu: <b style="color:var(--ink);">Belum dipindai</b></span>
+      </div>
+    </div>
+
+    <!-- Kotak Temuan & Progres Audit AI -->
+    <div id="galeri-audit-results-box" style="display:none; margin-top:10px; padding:10px 14px; background:#ffffff; border:1px solid var(--border); border-radius:8px;">
+      <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:8px;">
+        <div style="display:flex; gap:8px; font-size:12px; flex-wrap:wrap;" id="galeri-audit-chips">
+          <!-- Dipopulasikan lewat JS -->
+        </div>
+        <div style="display:flex; gap:6px; align-items:center;">
+          <button class="btn btn-sm" id="btn-perbaiki-semua-ai" onclick="mulaiBatchAutoAuditGaleri()" style="background:#059669; color:#fff; font-weight:700;">
+            🤖 Perbaiki Temuan via AI Terpilih
+          </button>
+          <button class="btn btn-sm" id="btn-stop-audit-ai" onclick="hentikanBatchAutoAuditGaleri()" style="display:none; background:#dc2626; color:#fff;">
+            ⏹ Hentikan
+          </button>
+        </div>
+      </div>
+      <!-- Progres Re-Audit Live -->
+      <div id="galeri-audit-progress-wrap" style="display:none; margin-top:8px;">
+        <div style="display:flex; justify-content:space-between; font-size:11.5px; margin-bottom:3px; color:var(--ink);">
+          <span id="galeri-audit-progress-text">Memperbaiki Hadis...</span>
+          <span id="galeri-audit-progress-percent" style="font-weight:700;">0%</span>
+        </div>
+        <div style="background:#e2e8f0; border-radius:4px; height:6px; overflow:hidden;">
+          <div id="galeri-audit-progress-bar" style="width:0%; height:100%; background:#059669; transition:width 0.3s;"></div>
+        </div>
+      </div>
+    </div>
+  </div>
+
   <!-- Filter & Search Toolbar -->
-  <div style="padding:12px 20px; background:var(--card-bg); border-bottom:1px solid var(--border); display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:10px;">
-    <div style="display:flex; gap:8px; align-items:center; flex:1; max-width:600px;">
+  <div style="padding:10px 20px; background:var(--card-bg); border-bottom:1px solid var(--border); display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:10px;">
+    <div style="display:flex; gap:8px; align-items:center; flex:1; max-width:640px;">
       <input type="text" id="galeri-search-inp" placeholder="Cari hadis... (No ID, kata kunci matan, terjemahan)" style="flex:1; padding:6px 12px; font-size:13px; border-radius:6px; border:1px solid var(--border); background:var(--surface-subtle); color:var(--ink);" onkeydown="if(event.key==='Enter') muatGaleriAI(1)">
+      <select id="galeri-filter-status" onchange="muatGaleriAI(1)" style="padding:6px 8px; font-size:12px; border-radius:6px; border:1px solid var(--border); background:var(--surface-subtle); color:var(--ink); width:155px;">
+        <option value="all">Semua Hadis AI</option>
+        <option value="need_audit">⚠️ Perlu Audit / Cacat</option>
+        <option value="clean">✅ Bersih &amp; Lengkap</option>
+      </select>
       <button class="btn btn-sm btn-primary" onclick="muatGaleriAI(1)">Cari</button>
       <button class="btn btn-sm" onclick="resetFilterGaleri()">Reset</button>
     </div>
@@ -2746,6 +2798,8 @@ async function runSingleWorkerThread(workerIndex, concurrency, isStrict, chkSkip
               results: rd.results
             })
           });
+          tambahHitunganGaleriLive(1);
+          muatTemplateCount();
         }
 
         autoPilotProcessed++;
@@ -3115,6 +3169,8 @@ function simpanHasilSuiteKeDBPromise(){
       })
     }).then(r => r.json()).then(d => {
       if(d && d.ok){
+        tambahHitunganGaleriLive(1);
+        muatTemplateCount();
         updateHadisStatusBadge({ is_complete: true });
         showToast(`✅ Hadis #${hid} berhasil disempurnakan & disimpan ke database!`, 'ok', 3500);
       }
@@ -3298,6 +3354,7 @@ function simpanHasilSuiteKeDB(){
     })
   }).then(r => r.json()).then(d => {
     if(d.ok){
+      tambahHitunganGaleriLive(1);
       document.getElementById('ai-suite-msg').textContent = `✅ Berhasil disimpan sebagai draft riset Hadis #${hid}!`;
       setTimeout(() => { document.getElementById('ai-suite-msg').textContent = ''; }, 6000);
       muatTemplateCount();
@@ -3557,6 +3614,21 @@ function hentikanBatch(){
    ======================================================== */
 let galeriCurPage = 1;
 let galeriTotalPages = 1;
+let galeriFlaggedIds = [];
+let isGaleriAuditRunning = false;
+
+function tambahHitunganGaleriLive(n = 1){
+  const btnBadge = document.getElementById('btn-count-ai-completed');
+  if(btnBadge){
+    const cur = parseInt(btnBadge.textContent.replace(/\./g, ''), 10) || 0;
+    btnBadge.textContent = (cur + n).toLocaleString('id-ID');
+  }
+  const totalBadge = document.getElementById('galeri-total-badge');
+  if(totalBadge){
+    const cur = parseInt(totalBadge.textContent.replace(/\./g, ''), 10) || 0;
+    totalBadge.textContent = `${(cur + n).toLocaleString('id-ID')} Hadis Selesai`;
+  }
+}
 
 function muatTemplateCount(){
   fetch('/api/template_count')
@@ -3570,6 +3642,8 @@ function muatTemplateCount(){
         if(elBatch) elBatch.textContent = cntStr;
         const btnBadge = document.getElementById('btn-count-ai-completed');
         if(btnBadge) btnBadge.textContent = d.ai_completed_count.toLocaleString('id-ID');
+        const totalBadge = document.getElementById('galeri-total-badge');
+        if(totalBadge) totalBadge.textContent = `${d.ai_completed_count.toLocaleString('id-ID')} Hadis Selesai`;
       }
     })
     .catch(e => console.error('Error template count:', e));
@@ -3581,12 +3655,17 @@ function bukaModalGaleriAI(page = 1){
     if(typeof dlg.showModal === 'function') dlg.showModal();
     else dlg.style.display = 'block';
     muatGaleriAI(page);
+    if(galeriFlaggedIds.length === 0){
+      jalankanScanAuditGaleri(true);
+    }
   }
 }
 
 function resetFilterGaleri(){
   const inp = document.getElementById('galeri-search-inp');
   if(inp) inp.value = '';
+  const sel = document.getElementById('galeri-filter-status');
+  if(sel) sel.value = 'all';
   muatGaleriAI(1);
 }
 
@@ -3601,12 +3680,14 @@ function muatGaleriAI(p = 1){
   galeriCurPage = p;
   const qInp = document.getElementById('galeri-search-inp');
   const q = qInp ? qInp.value.trim() : '';
+  const filterSel = document.getElementById('galeri-filter-status');
+  const filterVal = filterSel ? filterSel.value : 'all';
   const loading = document.getElementById('galeri-loading');
   const container = document.getElementById('galeri-container');
   if(loading) loading.style.display = 'block';
   if(container) container.innerHTML = '';
 
-  fetch(`/api/ai_researched_list?page=${p}&limit=12&q=${encodeURIComponent(q)}`)
+  fetch(`/api/ai_researched_list?page=${p}&limit=12&q=${encodeURIComponent(q)}&audit_filter=${encodeURIComponent(filterVal)}`)
     .then(r => r.json())
     .then(d => {
       if(loading) loading.style.display = 'none';
@@ -3625,15 +3706,12 @@ function muatGaleriAI(p = 1){
       const nextBtn = document.getElementById('btn-galeri-next');
       if(nextBtn) nextBtn.disabled = (d.page >= galeriTotalPages);
 
-      const btnBadge = document.getElementById('btn-count-ai-completed');
-      if(btnBadge) btnBadge.textContent = d.total.toLocaleString('id-ID');
-
       if(!d.items || d.items.length === 0){
         container.innerHTML = `
           <div style="padding:40px; text-align:center; color:var(--mute);">
             <svg class="svg-icon" viewBox="0 0 24 24" style="width:36px; height:36px; stroke-width:1.5; margin-bottom:8px; opacity:0.6;"><circle cx="12" cy="12" r="10"/><line x1="12" y1="8" x2="12" y2="12"/><line x1="12" y1="16" x2="12.01" y2="16"/></svg>
             <div style="font-weight:600; color:var(--ink);">Belum ada hasil riset AI yang cocok.</div>
-            <div style="font-size:12px; margin-top:4px;">Gunakan tombol "Mulai Riset Otomatis" atau pilih hadis di AI Studio untuk memulai riset.</div>
+            <div style="font-size:12px; margin-top:4px;">Gunakan tombol "Mulai Riset Otomatis" atau sesuaikan filter pencarian.</div>
           </div>
         `;
         return;
@@ -3642,26 +3720,46 @@ function muatGaleriAI(p = 1){
       let html = '<div style="display:flex; flex-direction:column; gap:12px;">';
       for(const item of d.items){
         const fawaidSnippets = (item.fawaid || []).slice(0, 3).map(f => `<li>${esc(f)}</li>`).join('');
+        
+        let issueBadgesHtml = '';
+        if(item.issues && item.issues.length > 0){
+          if(item.issues.includes('truncated')){
+            issueBadgesHtml += '<span class="badge-status" style="font-size:10.5px; background:#fee2e2; color:#991b1b; border:1px solid #fca5a5;">⚠️ Teks Terpotong</span>';
+          }
+          if(item.issues.includes('bot_filler')){
+            issueBadgesHtml += '<span class="badge-status" style="font-size:10.5px; background:#fef3c7; color:#92400e; border:1px solid #fde68a;">⚠️ Redaksi Bot</span>';
+          }
+          if(item.issues.includes('generic_fawaid')){
+            issueBadgesHtml += '<span class="badge-status" style="font-size:10.5px; background:#ffedd5; color:#9a3412; border:1px solid #fed7aa;">⚠️ Faedah Template</span>';
+          }
+        } else {
+          issueBadgesHtml = '<span class="badge-status" style="font-size:10.5px; background:#f0fdf4; color:#166534; border:1px solid #bbf7d0;">✓ Utuh &amp; Bersih</span>';
+        }
+
         html += `
-          <div style="border:1px solid var(--border); border-radius:10px; padding:14px; background:var(--card-bg); transition:border-color 0.2s; box-shadow:0 1px 3px rgba(0,0,0,0.04);">
-            <div style="display:flex; justify-content:space-between; align-items:flex-start; flex-wrap:wrap; gap:8px; margin-bottom:8px;">
-              <div style="display:flex; align-items:center; gap:8px;">
+          <div style="border:1px solid var(--border); border-radius:9px; padding:14px 16px; background:var(--card-bg); transition:border-color 0.2s; box-shadow:0 1px 3px rgba(0,0,0,0.03);">
+            <div style="display:flex; justify-content:space-between; align-items:flex-start; flex-wrap:wrap; gap:8px; margin-bottom:10px;">
+              <div style="display:flex; align-items:center; gap:8px; flex-wrap:wrap;">
                 <span style="font-weight:800; font-size:14px; color:var(--ink);">Hadis #${item.id}</span>
                 <span class="badge-status" style="font-size:11px; font-weight:600; background:var(--surface-subtle);">${esc(item.source_label)}</span>
                 <span class="badge-status" style="font-size:11px; background:#f0fdf4; color:#166534; border:1px solid #bbf7d0;">${esc(item.derajat)}</span>
+                ${issueBadgesHtml}
               </div>
               <div style="display:flex; gap:6px;">
-                <button class="btn btn-sm btn-gold" onclick="bukaHadisDiEditor(${item.id})" title="Buka hadis ini di AI Studio"><svg class="svg-icon svg-icon-sm" viewBox="0 0 24 24"><path d="M12 20h9"/><path d="M16.5 3.5a2.121 2.121 0 0 1 3 3L7 19l-4 1 1-4L16.5 3.5z"/></svg> Buka di Editor</button>
+                <button class="btn btn-sm" onclick="auditSingleHadisAI(${item.id})" style="border:1px solid var(--border); background:#ffffff; font-size:11px; padding:3px 9px; display:inline-flex; align-items:center; gap:4px;" title="Audit & perbaiki hadis ini langsung via model auditor terpilih">
+                  <svg class="svg-icon svg-icon-sm" viewBox="0 0 24 24" style="color:var(--primary);"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg> Audit AI
+                </button>
+                <button class="btn btn-sm btn-gold" onclick="bukaHadisDiEditor(${item.id})" style="font-size:11px; padding:3px 9px;" title="Buka hadis ini di AI Studio"><svg class="svg-icon svg-icon-sm" viewBox="0 0 24 24"><path d="M12 20h9"/><path d="M16.5 3.5a2.121 2.121 0 0 1 3 3L7 19l-4 1 1-4L16.5 3.5z"/></svg> Buka di Editor</button>
               </div>
             </div>
-            <div style="direction:rtl; font-family:'Scheherazade New', 'Amiri', serif; font-size:17px; line-height:1.7; background:var(--surface-subtle); padding:10px 12px; border-radius:6px; margin-bottom:8px; border:1px solid var(--border); color:var(--ink);">${esc(item.matan_ar)}</div>
-            <div style="font-size:13px; line-height:1.55; color:var(--ink); margin-bottom:8px;">
+            <div style="direction:rtl; font-family:'Amiri', 'Scheherazade New', serif; font-size:18px; line-height:1.8; background:var(--surface-subtle); padding:12px 14px; border-radius:8px; margin-bottom:10px; border:1px solid var(--border); color:var(--ink);">${esc(item.matan_ar)}</div>
+            <div style="font-size:13.5px; line-height:1.6; color:var(--ink); margin-bottom:8px;">
               <b>Terjemahan Baku:</b> ${esc(item.terjemah)}
             </div>
             ${fawaidSnippets ? `
-              <div style="font-size:12px; background:#fffbeb; border:1px solid #fef3c7; border-radius:6px; padding:8px 12px; color:#92400e;">
+              <div style="font-size:12.5px; background:#fffbeb; border:1px solid #fef3c7; border-left:3.5px solid var(--gold); border-radius:6px; padding:9px 14px; color:#92400e;">
                 <b style="color:#b45309;">Intisari Fawā’id:</b>
-                <ul style="margin:4px 0 0; padding-left:18px;">${fawaidSnippets}</ul>
+                <ul style="margin:4px 0 0; padding-left:18px; line-height:1.55;">${fawaidSnippets}</ul>
               </div>
             ` : ''}
           </div>
@@ -3674,6 +3772,160 @@ function muatGaleriAI(p = 1){
       if(loading) loading.style.display = 'none';
       container.innerHTML = `<div style="color:var(--err); padding:20px; text-align:center;">Error koneksi: ${esc(e.message)}</div>`;
     });
+}
+
+function jalankanScanAuditGaleri(isSilent = false){
+  const btn = document.getElementById('btn-scan-audit-galeri');
+  const summary = document.getElementById('galeri-audit-status-summary');
+  const box = document.getElementById('galeri-audit-results-box');
+  const chips = document.getElementById('galeri-audit-chips');
+  if(btn && !isSilent) { btn.disabled = true; btn.textContent = '⏳ Memindai...'; }
+  if(summary && !isSilent) summary.innerHTML = '<span>Sedang memindai database galeri...</span>';
+
+  fetch('/api/ai_gallery_audit/scan')
+    .then(r => r.json())
+    .then(d => {
+      if(btn) { btn.disabled = false; btn.textContent = '🔍 Pindai Kualitas'; }
+      if(!d.ok){
+        if(summary) summary.innerHTML = `<span style="color:var(--err);">Gagal: ${esc(d.error)}</span>`;
+        return;
+      }
+      galeriFlaggedIds = d.flagged_ids || [];
+      const totalAnomali = d.issue_counts ? d.issue_counts.total_anomalies : 0;
+      
+      if(summary){
+        if(totalAnomali === 0){
+          summary.innerHTML = `<span style="color:var(--ok); font-weight:700;">✅ Galeri 100% Bersih &amp; Terverifikasi (${d.total_ai.toLocaleString('id-ID')} Hadis)</span>`;
+        } else {
+          summary.innerHTML = `<span style="color:#b45309; font-weight:700;">⚠️ Ditemukan ${totalAnomali.toLocaleString('id-ID')} Hadis Perlu Perbaikan</span>`;
+        }
+      }
+
+      if(box){
+        box.style.display = 'block';
+        chips.innerHTML = `
+          <span class="badge-status" style="background:#f1f5f9; color:#334155; font-size:11.5px;">📦 Total Riset: <b>${d.total_ai.toLocaleString('id-ID')}</b></span>
+          <span class="badge-status" style="background:${d.issue_counts.truncated > 0 ? '#fef2f2' : '#f0fdf4'}; color:${d.issue_counts.truncated > 0 ? '#991b1b' : '#166534'}; font-size:11.5px;">
+            ✂️ Teks Terpotong: <b>${d.issue_counts.truncated}</b>
+          </span>
+          <span class="badge-status" style="background:${d.issue_counts.bot_fillers > 0 ? '#fffbeb' : '#f0fdf4'}; color:${d.issue_counts.bot_fillers > 0 ? '#92400e' : '#166534'}; font-size:11.5px;">
+            🤖 Kalimat Bot AI: <b>${d.issue_counts.bot_fillers}</b>
+          </span>
+          <span class="badge-status" style="background:${d.issue_counts.generic_fawaid > 0 ? '#fff7ed' : '#f0fdf4'}; color:${d.issue_counts.generic_fawaid > 0 ? '#c2410c' : '#166534'}; font-size:11.5px;">
+            📝 Faedah Template: <b>${d.issue_counts.generic_fawaid}</b>
+          </span>
+        `;
+      }
+    })
+    .catch(e => {
+      if(btn) { btn.disabled = false; btn.textContent = '🔍 Pindai Kualitas'; }
+      if(summary && !isSilent) summary.innerHTML = `<span style="color:var(--err);">Error: ${esc(e.message)}</span>`;
+    });
+}
+
+function bersihkanArtefakGaleriCepat(){
+  const btn = document.getElementById('btn-clean-artefak-galeri');
+  if(!confirm('Bersihkan seluruh kalimat pengantar bot AI ("Berikut...", "Saya akan...", "Sure,...") dari terjemahan hadis yang sudah diriset?\n\nProses ini dilakukan langsung di SQLite tanpa memakan kuota token AI.')) return;
+  if(btn) { btn.disabled = true; btn.textContent = '⏳ Membersihkan...'; }
+
+  fetch('/api/ai_gallery_audit/clean_heuristics', { method: 'POST' })
+    .then(r => r.json())
+    .then(d => {
+      if(btn) { btn.disabled = false; btn.textContent = '⚡ Bersihkan Kata Pembuka AI'; }
+      if(d.ok){
+        showToast(`✅ Berhasil membersihkan redaksi pada ${d.cleaned_count} hadis!`, 'ok', 4000);
+        jalankanScanAuditGaleri();
+        muatGaleriAI(galeriCurPage);
+      } else {
+        showToast('Gagal membersihkan: ' + (d.error || 'Unknown error'), 'err');
+      }
+    })
+    .catch(e => {
+      if(btn) { btn.disabled = false; btn.textContent = '⚡ Bersihkan Kata Pembuka AI'; }
+      showToast('Error koneksi: ' + e.message, 'err');
+    });
+}
+
+async function auditSingleHadisAI(hid){
+  const model = document.getElementById('galeri-audit-model').value || 'ag/gemini-3.6-flash-low';
+  showToast(`⏳ Al-Muhaqqiq sedang mengaudit Hadis #${hid} via [${model}]...`, 'info', 4000);
+  try {
+    const res = await fetch('/api/ai_gallery_audit/repair_single', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({ hadis_id: hid, model })
+    });
+    const d = await res.json();
+    if(d.ok){
+      showToast(`✅ Hadis #${hid} berhasil diaudit & disempurnakan!`, 'ok', 4000);
+      muatGaleriAI(galeriCurPage);
+      muatTemplateCount();
+    } else {
+      showToast(`Gagal audit Hadis #${hid}: ` + (d.error || 'Error'), 'err', 5000);
+    }
+  } catch(e) {
+    showToast(`Error koneksi audit Hadis #${hid}: ` + e.message, 'err', 5000);
+  }
+}
+
+async function mulaiBatchAutoAuditGaleri(){
+  if(isGaleriAuditRunning) return;
+  if(!galeriFlaggedIds || galeriFlaggedIds.length === 0){
+    alert('Silakan klik "Pindai Kualitas" terlebih dahulu untuk mendeteksi hadis yang perlu perbaikan.');
+    return;
+  }
+  const model = document.getElementById('galeri-audit-model').value || 'ag/gemini-3.6-flash-low';
+  if(!confirm(`Mulai proses perbaikan otomatis untuk ${galeriFlaggedIds.length} hadis bermasalah menggunakan model [${model}]?`)) return;
+
+  isGaleriAuditRunning = true;
+  document.getElementById('btn-perbaiki-semua-ai').style.display = 'none';
+  document.getElementById('btn-stop-audit-ai').style.display = 'inline-block';
+  const progressWrap = document.getElementById('galeri-audit-progress-wrap');
+  const progressText = document.getElementById('galeri-audit-progress-text');
+  const progressPercent = document.getElementById('galeri-audit-progress-percent');
+  const progressBar = document.getElementById('galeri-audit-progress-bar');
+  if(progressWrap) progressWrap.style.display = 'block';
+
+  let doneCount = 0;
+  const totalAudit = galeriFlaggedIds.length;
+
+  for(const hid of [...galeriFlaggedIds]){
+    if(!isGaleriAuditRunning) break;
+    if(progressText) progressText.textContent = `Memperbaiki Hadis #${hid} via [${model}] (${doneCount + 1}/${totalAudit})...`;
+    try {
+      const res = await fetch('/api/ai_gallery_audit/repair_single', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ hadis_id: hid, model })
+      });
+      const d = await res.json();
+      if(d.ok){
+        doneCount++;
+        const pct = Math.round((doneCount / totalAudit) * 100);
+        if(progressPercent) progressPercent.textContent = `${pct}%`;
+        if(progressBar) progressBar.style.width = `${pct}%`;
+      }
+    } catch(e) {
+      console.error(`Audit error on #${hid}:`, e);
+    }
+    await new Promise(r => setTimeout(r, 600));
+  }
+
+  isGaleriAuditRunning = false;
+  document.getElementById('btn-perbaiki-semua-ai').style.display = 'inline-block';
+  document.getElementById('btn-stop-audit-ai').style.display = 'none';
+  if(progressText) progressText.textContent = `✅ Selesai! Berhasil menyempurnakan ${doneCount} hadis.`;
+  jalankanScanAuditGaleri();
+  muatGaleriAI(galeriCurPage);
+  muatTemplateCount();
+}
+
+function hentikanBatchAutoAuditGaleri(){
+  isGaleriAuditRunning = false;
+  document.getElementById('btn-perbaiki-semua-ai').style.display = 'inline-block';
+  document.getElementById('btn-stop-audit-ai').style.display = 'none';
+  const progressText = document.getElementById('galeri-audit-progress-text');
+  if(progressText) progressText.textContent = '⏹ Proses audit dihentikan.';
 }
 
 function bukaHadisDiEditor(hadisId){
@@ -3885,6 +4137,7 @@ class Handler(BaseHTTPRequestHandler):
             limit = max(5, min(100, int((q.get('limit') or ['15'])[0])))
             cari = (q.get('q') or [''])[0].strip()
             kitab_filter = (q.get('kitab') or [''])[0].strip()
+            audit_filter = (q.get('audit_filter') or ['all'])[0].strip()
             off = (page - 1) * limit
 
             con = db()
@@ -3902,6 +4155,39 @@ class Handler(BaseHTTPRequestHandler):
             if kitab_filter:
                 where_clauses.append("raw_json LIKE ?")
                 params.append(f"%{kitab_filter}%")
+
+            if audit_filter == 'need_audit':
+                where_clauses.append("""(
+                    terjemah LIKE 'Berikut %' 
+                    OR terjemah LIKE 'Saya %' 
+                    OR terjemah LIKE 'Here is%' 
+                    OR terjemah LIKE 'Sure,%' 
+                    OR terjemah LIKE 'Sure %'
+                    OR terjemah LIKE '[Translation%'
+                    OR terjemah LIKE 'The user %'
+                    OR terjemah LIKE '%...' 
+                    OR terjemah LIKE '%-' 
+                    OR fawaid LIKE '%Hadits ini dinilai%' 
+                    OR fawaid IS NULL 
+                    OR fawaid = '' 
+                    OR fawaid = '[]'
+                )""")
+            elif audit_filter == 'clean':
+                where_clauses.append("""(
+                    terjemah NOT LIKE 'Berikut %' 
+                    AND terjemah NOT LIKE 'Saya %' 
+                    AND terjemah NOT LIKE 'Here is%' 
+                    AND terjemah NOT LIKE 'Sure,%' 
+                    AND terjemah NOT LIKE 'Sure %'
+                    AND terjemah NOT LIKE '[Translation%'
+                    AND terjemah NOT LIKE 'The user %'
+                    AND terjemah NOT LIKE '%...' 
+                    AND terjemah NOT LIKE '%-' 
+                    AND fawaid NOT LIKE '%Hadits ini dinilai%' 
+                    AND fawaid IS NOT NULL 
+                    AND fawaid != '' 
+                    AND fawaid != '[]'
+                )""")
 
             where_str = " AND ".join(where_clauses)
             total = con.execute(f"SELECT COUNT(*) FROM hadis WHERE {where_str}", params).fetchone()[0]
@@ -3927,6 +4213,17 @@ class Handler(BaseHTTPRequestHandler):
                         fawaid_list = json.loads(r[3]) if isinstance(r[3], str) and r[3].startswith('[') else [r[3]]
                     except Exception:
                         fawaid_list = [r[3]]
+
+                tr_val = (r[2] or '').strip()
+                fw_val = (r[3] or '').strip()
+                issues = []
+                if any(tr_val.startswith(p) for p in ['Berikut', 'Saya', 'Here is', 'Sure,', 'Sure ', '[Translation', 'The user', 'Let me']):
+                    issues.append('bot_filler')
+                if tr_val.endswith('...') or tr_val.endswith('-') or re.search(r'\b(?:yang|dan|atau|di|ke|dari|pada|mem|ter|ber)$', tr_val):
+                    issues.append('truncated')
+                if fw_val.startswith('["Hadits ini dinilai') or not fawaid_list or len(fawaid_list) == 0:
+                    issues.append('generic_fawaid')
+
                 items.append({
                     'id': r[0],
                     'source_label': source_label,
@@ -3935,7 +4232,8 @@ class Handler(BaseHTTPRequestHandler):
                     'terjemah': r[2],
                     'fawaid': fawaid_list,
                     'sumber': r[4],
-                    'derajat': rj.get('derajat_ai') or rj.get('grading') or 'Terverifikasi Tim AI'
+                    'derajat': rj.get('derajat_ai') or rj.get('grading') or 'Terverifikasi Tim AI',
+                    'issues': issues
                 })
 
             total_pages = max(1, (total + limit - 1) // limit)
@@ -3946,6 +4244,62 @@ class Handler(BaseHTTPRequestHandler):
                 'limit': limit,
                 'total_pages': total_pages,
                 'items': items
+            })
+            return
+
+        # Endpoint Scan Audit Mutu Khusus Galeri AI
+        if u.path == '/api/ai_gallery_audit/scan':
+            con = db()
+            total_ai = con.execute("SELECT COUNT(*) FROM hadis WHERE data_status='terjemah_ai'").fetchone()[0]
+
+            bot_fillers_rows = con.execute("""
+                SELECT id FROM hadis 
+                WHERE data_status='terjemah_ai' AND (
+                    terjemah LIKE 'Berikut %' 
+                    OR terjemah LIKE 'Saya %'
+                    OR terjemah LIKE 'Here is%'
+                    OR terjemah LIKE 'Sure,%'
+                    OR terjemah LIKE 'Sure %'
+                    OR terjemah LIKE '[Translation%'
+                    OR terjemah LIKE 'The user %'
+                )
+            """).fetchall()
+            bot_fillers_ids = set(r[0] for r in bot_fillers_rows)
+
+            generic_fw_rows = con.execute("""
+                SELECT id FROM hadis 
+                WHERE data_status='terjemah_ai' AND (
+                    fawaid LIKE '%Hadits ini dinilai%'
+                    OR fawaid IS NULL 
+                    OR fawaid = '' 
+                    OR fawaid = '[]'
+                )
+            """).fetchall()
+            generic_fw_ids = set(r[0] for r in generic_fw_rows)
+
+            truncated_rows = con.execute("""
+                SELECT id, terjemah, fawaid FROM hadis 
+                WHERE data_status='terjemah_ai' AND (
+                    terjemah LIKE '%...' 
+                    OR terjemah LIKE '%-'
+                    OR fawaid LIKE '%...'
+                )
+            """).fetchall()
+            truncated_ids = set(r[0] for r in truncated_rows)
+
+            all_flagged_ids = sorted(list(bot_fillers_ids | generic_fw_ids | truncated_ids))
+            con.close()
+
+            self._json({
+                'ok': True,
+                'total_ai': total_ai,
+                'issue_counts': {
+                    'bot_fillers': len(bot_fillers_ids),
+                    'generic_fawaid': len(generic_fw_ids),
+                    'truncated': len(truncated_ids),
+                    'total_anomalies': len(all_flagged_ids)
+                },
+                'flagged_ids': all_flagged_ids
             })
             return
 
@@ -4449,24 +4803,175 @@ class Handler(BaseHTTPRequestHandler):
                 clean_fawaid = re.sub(r'(?m)^Saya\s+[^\n]*\n*', '', clean_fawaid).strip()
                 clean_fawaid = re.sub(r'(?m)^Berikut\s+[^\n]*\n*', '', clean_fawaid).strip()
 
-            if clean_terjemah or clean_fawaid:
-                sql_parts = []
-                params = []
-                if clean_terjemah:
-                    sql_parts.append("terjemah = ?")
-                    params.append(clean_terjemah)
-                if clean_fawaid:
-                    sql_parts.append("fawaid = ?")
-                    params.append(clean_fawaid)
-                sql_parts.append("data_status = 'terverifikasi'")
-                params.append(hid)
-                
-                con.execute(f"UPDATE hadis SET {', '.join(sql_parts)} WHERE id = ?", tuple(params))
-                con.execute("INSERT INTO log (aksi, detail) VALUES ('ai_hadis_terjemah_update', ?)",
-                            (json.dumps({'hadis_id': hid, 'terjemah_len': len(clean_terjemah)}, ensure_ascii=False),))
-                con.commit()
+            # Selalu perbarui status ke 'terjemah_ai' di tabel hadis
+            sql_parts = ["data_status = 'terjemah_ai'"]
+            params = []
+            if clean_terjemah:
+                sql_parts.append("terjemah = ?")
+                params.append(clean_terjemah)
+            if clean_fawaid:
+                sql_parts.append("fawaid = ?")
+                params.append(clean_fawaid)
+            params.append(hid)
+            
+            con.execute(f"UPDATE hadis SET {', '.join(sql_parts)} WHERE id = ?", tuple(params))
+            con.execute("INSERT INTO log (aksi, detail) VALUES ('ai_hadis_terjemah_update', ?)",
+                        (json.dumps({'hadis_id': hid, 'terjemah_len': len(clean_terjemah), 'status': 'terjemah_ai'}, ensure_ascii=False),))
+            con.commit()
 
-            self._json({'ok': True, 'hadis_id': hid, 'updated_terjemah': bool(clean_terjemah)}); con.close(); return
+            ai_cnt = con.execute("SELECT COUNT(*) FROM hadis WHERE data_status='terjemah_ai'").fetchone()[0]
+            template_cnt = con.execute("""
+                SELECT COUNT(*) FROM hadis 
+                WHERE (fawaid LIKE '["Hadits ini dinilai%' OR fawaid LIKE '[\"Hadits ini dinilai%')
+            """).fetchone()[0]
+            con.close()
+
+            self._json({
+                'ok': True,
+                'hadis_id': hid,
+                'updated_terjemah': bool(clean_terjemah),
+                'ai_completed_count': ai_cnt,
+                'template_count': template_cnt
+            })
+            return
+
+        # Endpoint Bersihkan Kata Pembuka AI Khusus Galeri (Tanpa Token)
+        if u.path == '/api/ai_gallery_audit/clean_heuristics':
+            try:
+                rows = con.execute("""
+                    SELECT id, terjemah, fawaid FROM hadis 
+                    WHERE data_status='terjemah_ai' AND (
+                        terjemah LIKE 'Berikut %' 
+                        OR terjemah LIKE 'Saya %'
+                        OR terjemah LIKE 'Here is%'
+                        OR terjemah LIKE 'Sure,%'
+                        OR terjemah LIKE 'Sure %'
+                        OR terjemah LIKE '[Translation%'
+                        OR terjemah LIKE 'The user %'
+                        OR fawaid LIKE 'Berikut %'
+                        OR fawaid LIKE 'Saya %'
+                    )
+                """).fetchall()
+
+                cleaned_updates = []
+                for hid_item, tr, fw in rows:
+                    new_tr = tr or ''
+                    new_fw = fw or ''
+
+                    new_tr = re.sub(r'(?i)^(?:\s*#+\s*Terjemahan\s*\n*)?(?:Berikut\s+(?:adalah\s+)?(?:terjemahan\s+)?(?:hadis\s+)?(?:ini\s*)?:?\s*\n*|Berikut\s+ini\s+[^\n]*:?\s*\n*|Saya\s+(?:akan\s+)?(?:menerjemahkan|bantu)[^\n]*:?\s*\n*|Sure,?[^\n]*\n*|Here\s+is[^\n]*\n*|\[Translation[^\]]*\]\s*|The\s+user\s+[^\n]*\n*)', '', new_tr).strip()
+                    new_fw = re.sub(r'(?i)^(?:\s*#+\s*Faw[aā]’id\s*\n*)?(?:Berikut\s+(?:adalah\s+)?(?:faedah|fawaid|intisari)[^\n]*:?\s*\n*|Saya\s+[^\n]*\n*)', '', new_fw).strip()
+
+                    if (new_tr != tr) or (new_fw != fw):
+                        cleaned_updates.append((new_tr, new_fw, hid_item))
+
+                if cleaned_updates:
+                    con.executemany("UPDATE hadis SET terjemah = ?, fawaid = ? WHERE id = ?", cleaned_updates)
+                    con.execute("INSERT INTO log (aksi, detail) VALUES ('ai_gallery_clean_heuristics', ?)",
+                                (json.dumps({'cleaned_count': len(cleaned_updates)}, ensure_ascii=False),))
+                    con.commit()
+
+                con.close()
+                self._json({'ok': True, 'cleaned_count': len(cleaned_updates)})
+            except Exception as e:
+                con.close()
+                self._json({'ok': False, 'error': str(e)}, 500)
+            return
+
+        # Endpoint Re-Audit & Repair Hadis Spesifik via AI Model Terpilih
+        if u.path == '/api/ai_gallery_audit/repair_single':
+            hid = int(body.get('hadis_id', 0))
+            model = (body.get('model') or 'ag/gemini-3.6-flash-low').strip()
+            if not hid:
+                self._json({'ok': False, 'error': 'hadis_id wajib'}); con.close(); return
+
+            row = con.execute("SELECT id, matan_ar, terjemah, fawaid FROM hadis WHERE id = ?", (hid,)).fetchone()
+            if not row:
+                self._json({'ok': False, 'error': f'Hadis #{hid} tidak ditemukan'}); con.close(); return
+
+            hid, matan_ar, cur_tr, cur_fw = row
+            cfg = load_config()
+
+            sys_prompt = """Kamu adalah Al-Muhaqqiq (Auditor Senior Hadis Nabawi & Bahasa Arab).
+Tugasmu: Mengaudit, menyempurnakan terjemahan, dan menyusun intisari fawaid hadis agar utuh dan sesuai kaidah syariat Ahlus Sunnah wal Jama'ah.
+
+ATURAN AUDIT:
+1. TERJEMAHAN: Sempurnakan jika terpotong/menggantung di akhir, gunakan bahasa Indonesia baku yang lugas dan mengalir.
+2. FAWA'ID: Susun 2–4 butir faedah hukum/akidah/adab yang berbobot.
+3. HILANGKAN SEMUA kata pembuka/basa-basi ("Berikut...", "Saya akan...", "Sure...", "Here is...", dll).
+
+FORMAT KELUARAN WAJIB (HANYA INI):
+### TERJEMAHAN
+<Teks terjemahan bahasa Indonesia yang utuh dan baku>
+
+### FAWAID
+• <Poin faedah 1>
+• <Poin faedah 2>
+• <Poin faedah 3>"""
+
+            user_prompt = f"""Hadis ID: #{hid}
+Matan Arab:
+{matan_ar}
+
+Terjemahan Saat Ini (mungkin terpotong / ada teks bot):
+{cur_tr or '(kosong)'}
+
+Fawaid Saat Ini:
+{cur_fw or '(kosong)'}"""
+
+            messages = [
+                {"role": "system", "content": sys_prompt},
+                {"role": "user", "content": user_prompt}
+            ]
+
+            try:
+                ai_output = call_ai(cfg, model, messages, max_tokens=2500)
+                
+                clean_tr = ""
+                clean_fw_list = []
+
+                if "### TERJEMAHAN" in ai_output:
+                    p_tr = ai_output.split("### TERJEMAHAN", 1)[1]
+                    if "### FAWAID" in p_tr:
+                        clean_tr = p_tr.split("### FAWAID")[0].strip()
+                        raw_fw = p_tr.split("### FAWAID")[1].strip()
+                    else:
+                        clean_tr = p_tr.strip()
+                        raw_fw = ""
+                else:
+                    clean_tr = ai_output.strip()
+                    raw_fw = ""
+
+                if raw_fw:
+                    lines = [re.sub(r'^[\s•\-\*\d\.\)]+', '', l).strip() for l in raw_fw.split('\n') if l.strip()]
+                    clean_fw_list = [l for l in lines if len(l) > 3 and not l.lower().startswith('fawaid')]
+                elif cur_fw and not cur_fw.startswith('["Hadits ini dinilai'):
+                    try:
+                        clean_fw_list = json.loads(cur_fw) if cur_fw.startswith('[') else [cur_fw]
+                    except Exception:
+                        clean_fw_list = [cur_fw]
+
+                fw_json_str = json.dumps(clean_fw_list, ensure_ascii=False) if clean_fw_list else cur_fw
+                con.execute("""
+                    UPDATE hadis 
+                    SET terjemah = ?, fawaid = ?, data_status = 'terjemah_ai' 
+                    WHERE id = ?
+                """, (clean_tr, fw_json_str, hid))
+                con.execute("INSERT INTO log (aksi, detail) VALUES ('ai_gallery_repaired', ?)",
+                            (json.dumps({'hadis_id': hid, 'model': model, 'tr_len': len(clean_tr)}, ensure_ascii=False),))
+                con.commit()
+                con.close()
+
+                self._json({
+                    'ok': True,
+                    'hadis_id': hid,
+                    'model': model,
+                    'terjemah': clean_tr,
+                    'fawaid': clean_fw_list
+                })
+            except Exception as e:
+                con.close()
+                self._json({'ok': False, 'error': str(e)}, 500)
+            return
 
         if u.path == '/api/ai_set_default':
             model = body.get('model', '').strip()
