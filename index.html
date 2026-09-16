@@ -55,7 +55,7 @@
   
   <link rel="icon" type="image/png" href="icon_512.png">
   <link rel="shortcut icon" href="icon_512.png">
-  <link rel="stylesheet" href="index.css?v=81">
+  <link rel="stylesheet" href="index.css?v=82">
   
   <!-- PWA & Apple Web App support -->
   <link rel="manifest" href="manifest.json">
@@ -160,9 +160,10 @@
       <a href="#" class="admin-only-nav" data-page="admin-audit" onclick="showPage('admin-audit'); return false;" style="display: none; color: var(--studio-accent, #f59e0b); font-weight: 700; border-color: rgba(245,158,11,0.4);">⚡ Audit Global</a>
     </nav>
     <div class="header-actions">
-      <button class="header-quick-search" onclick="showPage('cari'); const el = document.getElementById('q-search'); if(el) el.focus();" title="Buka Pencarian Hadis">
+      <button class="header-quick-search" onclick="showPage('cari'); const el = document.getElementById('q-search'); if(el) el.focus();" title="Buka Pencarian Hadis (Ctrl+K)">
         <svg width="15" height="15" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24"><circle cx="11" cy="11" r="8"/><path d="M21 21l-4.35-4.35"/></svg>
         <span class="quick-search-text">Cari Hadis...</span>
+        <kbd class="header-search-kbd">Ctrl K</kbd>
       </button>
       <button class="theme-toggle-btn" onclick="toggleTheme()" aria-label="Ubah Tema" title="Ubah Tema (Siang/Malam)">
         <!-- Sun Icon (visible in dark mode) -->
