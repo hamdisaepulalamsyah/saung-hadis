@@ -49,7 +49,7 @@ def save_checkpoint(data):
 
 def call_ai(cfg, model, messages, max_tokens=3000):
     url = f"{cfg['endpoint'].rstrip('/')}/chat/completions"
-    chosen_model = model or cfg.get('default_model', 'SaungHadis-Turbo')
+    chosen_model = model or cfg.get('default_model', 'ag/gemini-3.7-flash-low')
     payload = json.dumps({
         "model": chosen_model,
         "messages": messages,

@@ -24,7 +24,7 @@ WORKER_DEFINITIONS = {
         "ar_title": "المترجم",
         "icon": "languages",
         "desc": "Menerjemahkan matan hadis dengan transliterasi baku syariat, nama sahabat berdiakritik, mufrodat kunci, dan konversi takaran klasik (shā‘, mudd, dirham, dīnār).",
-        "default_model": "XKiro/qwen/qwen3.5-flash:free"
+        "default_model": "ag/gemini-3.7-flash-low"
     },
     "mukharrij": {
         "id": "mukharrij",
@@ -32,7 +32,7 @@ WORKER_DEFINITIONS = {
         "ar_title": "المخرِّج",
         "icon": "library",
         "desc": "Menghimpun seluruh mukhrij (Bukhari, Muslim, Abu Dawud, dll.), mendeteksi jalur mutāba‘āt (penguat sejajar) dan syawāhid (makna serupa dari sahabat lain).",
-        "default_model": "XKiro/qwen/qwen3.8-max:free"
+        "default_model": "ag/gemini-3.7-flash-low"
     },
     "musnid": {
         "id": "musnid",
@@ -40,7 +40,7 @@ WORKER_DEFINITIONS = {
         "ar_title": "المسْنِد",
         "icon": "network",
         "desc": "Menemukan simpul titik temu perawi poros (Madār al-Ḥadīts) dan memetakan struktur graf percabangan transmisi multijalur.",
-        "default_model": "XKiro/qwen/qwen3-coder-plus:free"
+        "default_model": "cbai/deepseek-v4.1-flash"
     },
     "rijal": {
         "id": "rijal",
@@ -48,7 +48,7 @@ WORKER_DEFINITIONS = {
         "ar_title": "المعدِّل والجارح",
         "icon": "scale",
         "desc": "Memeriksa ketersambungan transmisi (ittishāl vs inqithā‘), membandingkan tahun wafat guru-murid, dan menarik kutipan penilaian ulama jarh wa ta'dil.",
-        "default_model": "XKiro/qwen/qwen3.8-max:free"
+        "default_model": "cbai/deepseek-v4.1-flash"
     },
     "syarih": {
         "id": "syarih",
@@ -56,7 +56,7 @@ WORKER_DEFINITIONS = {
         "ar_title": "الشارح",
         "icon": "scroll",
         "desc": "Mengekstrak Asbābul Wurūd, Fawa'id Fiqhiyyah (istimbath hukum), Fawa'id Tarbawiyyah/Akhlaqiyyah, dan Gharībul Hadīts bersumber dari kitab syarah induk.",
-        "default_model": "XKiro/minimax/minimax-m3:free"
+        "default_model": "ag/gemini-3.7-flash-high"
     },
     "auditor": {
         "id": "auditor",
@@ -64,7 +64,7 @@ WORKER_DEFINITIONS = {
         "ar_title": "المحقِّق",
         "icon": "shield-check",
         "desc": "Menguji silang nomor hadis, nama kitab, keabsahan referensi, dan menyusun catatan kaki (footnote) akademik asli berstandar thurath.",
-        "default_model": "XKiro/qwen/qwen3.8-max:free"
+        "default_model": "ag/claude-sonnet-4-6"
     }
 }
 
@@ -310,6 +310,11 @@ SUNNI_ACADEMIC_RULES = """
    - LARANGAN FATAL:
      DILARANG KERAS mengira perawi pembuka matan ([A], misal Sahl bin Bakkar, Musaddad, Yahya) menerima langsung dari Rasulullah ﷺ! [A] adalah guru pencatat kitab (hidup ~thn 200-250 H) yang meriwayatkan kepada Imam Mukhrij, dan menerima dari gurunya [B].
      Ketersambungan sanad (ittiṣāl) dianalisis antar perawi yang BERDAMPINGAN dalam rantai sanad, BUKAN melompat ke Rasulullah ﷺ!
+
+6. BAHASA & REDAKSI WAJIB 100% BAHASA INDONESIA BAKU ILMIAH (LARANGAN KERAS BAHASA INGGRIS):
+   - Seluruh uraian terjemahan, takhrij, analisis sanad, biografi perawi, syarah, faedah fiqhiyyah, dan laporan audit WAJIB 100% ditulis dalam BAHASA INDONESIA BAKU & ILMIAH SYARIAT.
+   - DILARANG KERAS MENGHASILKAN OUTPUT BERBAHASA INGGRIS (DILARANG menulis: 'Narrated by', 'According to', 'The Prophet', 'Messenger of Allah said', 'This hadith indicates', 'Grade: Authentic', 'Chapter:', dll.).
+   - Setiap istilah hadis wajib ditulis dalam bahasa Arab berharakat / transliterasi standar ALA-LC atau padanan bahasa Indonesia yang berwibawa.
 """
 
 def build_sanad_chronological_context(sanad_chain, raw_sanad_text=None):
@@ -426,7 +431,21 @@ def normalize_honorifics_and_translit(text):
         (r'\bAbu\s+Bakar\b', 'Abū Bakr'),
         (r'\bUtsman\s+bin\s+Affan\b', '‘Uthmān bin ‘Affān'),
         (r'\bAli\s+bin\s+Abi\s+Thalib\b', '‘Alī bin Abī Ṭālib'),
-        (r'\bAl-Bukhari\b', 'Al-Bukhārī')
+        (r'\bAl-Bukhari\b', 'Al-Bukhārī'),
+        # Pembersih kebocoran frasa bahasa Inggris ke Bahasa Indonesia Baku
+        (r'\b(?:It\s+was\s+narrated\s+(?:by|from)|Narrated\s+(?:by|from)|Narrated)\b', 'Diriwayatkan dari'),
+        (r'\bAccording\s+to\b', 'Menurut riwayat'),
+        (r'\bThe\s+Messenger\s+of\s+Allah\s+(?:\([^\)]*\)\s+)?said\b', 'Rasulullah ﷺ bersabda'),
+        (r'\bThe\s+Prophet\s+(?:\([^\)]*\)\s+)?said\b', 'Nabi ﷺ bersabda'),
+        (r'\bpeace\s+be\s+upon\s+him\b', 'ṣallallāhu ‘alayhi wa sallam'),
+        (r'\bmay\s+Allah\s+be\s+pleased\s+with\s+him\b', 'raḍiyallāhu ‘anhu'),
+        (r'\bmay\s+Allah\s+be\s+pleased\s+with\s+her\b', 'raḍiyallāhu ‘anhā'),
+        (r'\bmay\s+Allah\s+have\s+mercy\s+on\s+him\b', 'raḥimahullāh'),
+        (r'\bIn\s+the\s+name\s+of\s+Allah\b', 'Bismillāh'),
+        (r'\bGrade:\s*Authentic\b', 'Derajat: Ṣaḥīḥ'),
+        (r'\bGrade:\s*Good\b', 'Derajat: Ḥasan'),
+        (r'\bGrade:\s*Weak\b', 'Derajat: Ḍa‘īf'),
+        (r'\bChapter:\s*', 'Bab: ')
     ]
     for pat, rep in replacements:
         res = re.sub(pat, rep, res, flags=re.IGNORECASE)
@@ -707,8 +726,13 @@ def run_research_pipeline(arabic_text, hadis_meta=None, active_workers=None, cus
             return wid, m, False, took, None, err_str, is_quota, quota_code
 
     if phase1_tasks:
-        with ThreadPoolExecutor(max_workers=min(5, len(phase1_tasks))) as executor:
-            futures = [executor.submit(_execute_worker, t) for t in phase1_tasks]
+        # Anti-Ban Protection: Batasi konkurensi maksimal 3 worker serentak
+        # dengan jeda staggered pacing 0.35s agar tidak memicu deteksi burst scraping pada provider
+        with ThreadPoolExecutor(max_workers=min(3, len(phase1_tasks))) as executor:
+            futures = []
+            for t in phase1_tasks:
+                futures.append(executor.submit(_execute_worker, t))
+                time.sleep(0.35)
             for fut in as_completed(futures):
                 wid, m, ok, took, res, err, is_quota, quota_code = fut.result()
                 if ok:
@@ -730,6 +754,7 @@ def run_research_pipeline(arabic_text, hadis_meta=None, active_workers=None, cus
 
     # Phase 2: Al-Muhaqqiq (Auditor) — Mengaudit setelah seluruh laporan tim terkumpul
     if "auditor" in active_workers:
+        time.sleep(0.5)  # Cooldown sejenak sebelum audit akhir
         m = (custom_models or {}).get("auditor") or workers_cfg["auditor"]["model"]
         if progress_cb:
             progress_cb("auditor", 'running', 0, None)

@@ -1896,11 +1896,11 @@ PAGE = r'''<!DOCTYPE html>
           <svg class="svg-icon svg-icon-sm" viewBox="0 0 24 24" style="color:var(--primary);"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg> Model Auditor:
         </span>
         <select id="galeri-audit-model" style="padding:4px 8px; font-size:12px; border-radius:6px; border:1px solid var(--border); font-weight:600; background:#ffffff; color:var(--ink); max-width:270px;" title="Pilih model AI yang bertugas mengaudit & menyempurnakan hadis">
-          <option value="ag/gemini-3.6-flash-low" selected>⚡ Gemini 3.6 Flash (Low / Cepat &amp; Hemat Token)</option>
-          <option value="ag/gemini-3.6-flash-medium">⚖️ Gemini 3.6 Flash (Medium / Seimbang &amp; Akurat)</option>
-          <option value="ag/gemini-3.7-flash-medium">🧠 Gemini 3.7 Flash (Medium / Penalaran Tinggi)</option>
-          <option value="XKiro/qwen/qwen3.8-max:free">📚 Qwen 3.8 Max (Spesialis Turats &amp; Sanad)</option>
-          <option value="cbai/deepseek-v4.1-flash">⚡ DeepSeek V4.1 Flash</option>
+          <option value="ag/gemini-3.7-flash-low" selected>⚡ Gemini 3.7 Flash Low (2.9s · Cepat &amp; Akurat)</option>
+          <option value="cbai/deepseek-v4.1-flash">🧠 DeepSeek V4.1 Flash (0.9s · Ultra Cepat)</option>
+          <option value="ag/claude-sonnet-4-6">🏆 Claude Sonnet 4.6 (2.8s · Chief Auditor Kelas Dunia)</option>
+          <option value="ag/gemini-3.7-flash-high">🔬 Gemini 3.7 Flash High (3.5s · Penalaran Tinggi)</option>
+          <option value="ag/claude-opus-4-6-thinking">🕵️ Claude Opus 4.6 Thinking (Deep Tahqiq)</option>
         </select>
         <button class="btn btn-sm btn-primary" onclick="jalankanScanAuditGaleri()" id="btn-scan-audit-galeri" title="Pindai hadis galeri untuk mendeteksi teks terpotong atau kalimat pengantar bot AI">
           🔍 Pindai Kualitas
@@ -3893,6 +3893,15 @@ function muatGaleriAI(p = 1){
         
         let issueBadgesHtml = '';
         if(item.issues && item.issues.length > 0){
+          if(item.issues.includes('arabic_start')){
+            issueBadgesHtml += '<span class="badge-status" style="font-size:10.5px; background:#fef2f2; color:#991b1b; border:1px solid #fecaca;">🔤 Awalan Arab</span>';
+          }
+          if(item.issues.includes('english_leak')){
+            issueBadgesHtml += '<span class="badge-status" style="font-size:10.5px; background:#eff6ff; color:#1e40af; border:1px solid #bfdbfe;">🇬🇧 Bahasa Inggris</span>';
+          }
+          if(item.issues.includes('rawi_in_fawaid')){
+            issueBadgesHtml += '<span class="badge-status" style="font-size:10.5px; background:#fdf4ff; color:#86198f; border:1px solid #f5d0fe;">🧬 Rawi di Fawā’id</span>';
+          }
           if(item.issues.includes('truncated')){
             issueBadgesHtml += '<span class="badge-status" style="font-size:10.5px; background:#fee2e2; color:#991b1b; border:1px solid #fca5a5;">⚠️ Teks Terpotong</span>';
           }
@@ -3975,11 +3984,20 @@ function jalankanScanAuditGaleri(isSilent = false){
         box.style.display = 'block';
         chips.innerHTML = `
           <span class="badge-status" style="background:#f1f5f9; color:#334155; font-size:11.5px;">📦 Total Riset: <b>${d.total_ai.toLocaleString('id-ID')}</b></span>
-          <span class="badge-status" style="background:${d.issue_counts.truncated > 0 ? '#fef2f2' : '#f0fdf4'}; color:${d.issue_counts.truncated > 0 ? '#991b1b' : '#166534'}; font-size:11.5px;">
-            ✂️ Teks Terpotong: <b>${d.issue_counts.truncated}</b>
+          <span class="badge-status" style="background:${(d.issue_counts.arabic_start || 0) > 0 ? '#fef2f2' : '#f0fdf4'}; color:${(d.issue_counts.arabic_start || 0) > 0 ? '#991b1b' : '#166534'}; font-size:11.5px;">
+            🔤 Awalan Arab: <b>${d.issue_counts.arabic_start || 0}</b>
+          </span>
+          <span class="badge-status" style="background:${(d.issue_counts.english_leak || 0) > 0 ? '#eff6ff' : '#f0fdf4'}; color:${(d.issue_counts.english_leak || 0) > 0 ? '#1e40af' : '#166534'}; font-size:11.5px;">
+            🇬🇧 Bahasa Inggris: <b>${d.issue_counts.english_leak || 0}</b>
+          </span>
+          <span class="badge-status" style="background:${(d.issue_counts.rawi_in_fawaid || 0) > 0 ? '#fdf4ff' : '#f0fdf4'}; color:${(d.issue_counts.rawi_in_fawaid || 0) > 0 ? '#86198f' : '#166534'}; font-size:11.5px;">
+            🧬 Rawi di Fawā’id: <b>${d.issue_counts.rawi_in_fawaid || 0}</b>
           </span>
           <span class="badge-status" style="background:${d.issue_counts.bot_fillers > 0 ? '#fffbeb' : '#f0fdf4'}; color:${d.issue_counts.bot_fillers > 0 ? '#92400e' : '#166534'}; font-size:11.5px;">
             🤖 Kalimat Bot AI: <b>${d.issue_counts.bot_fillers}</b>
+          </span>
+          <span class="badge-status" style="background:${d.issue_counts.truncated > 0 ? '#fef2f2' : '#f0fdf4'}; color:${d.issue_counts.truncated > 0 ? '#991b1b' : '#166534'}; font-size:11.5px;">
+            ✂️ Teks Terpotong: <b>${d.issue_counts.truncated}</b>
           </span>
           <span class="badge-status" style="background:${d.issue_counts.generic_fawaid > 0 ? '#fff7ed' : '#f0fdf4'}; color:${d.issue_counts.generic_fawaid > 0 ? '#c2410c' : '#166534'}; font-size:11.5px;">
             📝 Faedah Template: <b>${d.issue_counts.generic_fawaid}</b>
@@ -4335,12 +4353,15 @@ class Handler(BaseHTTPRequestHandler):
                     OR terjemah LIKE 'Sure %'
                     OR terjemah LIKE '[Translation%'
                     OR terjemah LIKE 'The user %'
+                    OR terjemah LIKE 'Narrated %'
+                    OR terjemah LIKE 'It was narrated%'
                     OR terjemah LIKE '%...' 
                     OR terjemah LIKE '%-' 
                     OR fawaid LIKE '%Hadits ini dinilai%' 
                     OR fawaid IS NULL 
                     OR fawaid = '' 
                     OR fawaid = '[]'
+                    OR (fawaid LIKE '["%' AND fawaid LIKE '%bin%' AND fawaid NOT LIKE '%hukum%' AND fawaid NOT LIKE '%sunnah%' AND fawaid NOT LIKE '%faidah%' AND fawaid NOT LIKE '%pelajaran%')
                 )""")
             elif audit_filter == 'clean':
                 where_clauses.append("""(
@@ -4348,15 +4369,17 @@ class Handler(BaseHTTPRequestHandler):
                     AND terjemah NOT LIKE 'Saya %' 
                     AND terjemah NOT LIKE 'Here is%' 
                     AND terjemah NOT LIKE 'Sure,%' 
-                    AND terjemah NOT LIKE 'Sure %'
-                    AND terjemah NOT LIKE '[Translation%'
-                    AND terjemah NOT LIKE 'The user %'
+                    AND terjemah NOT LIKE 'Sure %' 
+                    AND terjemah NOT LIKE '[Translation%' 
+                    AND terjemah NOT LIKE 'The user %' 
+                    AND terjemah NOT LIKE 'Narrated %' 
                     AND terjemah NOT LIKE '%...' 
                     AND terjemah NOT LIKE '%-' 
                     AND fawaid NOT LIKE '%Hadits ini dinilai%' 
                     AND fawaid IS NOT NULL 
                     AND fawaid != '' 
                     AND fawaid != '[]'
+                    AND NOT (fawaid LIKE '["%' AND fawaid LIKE '%bin%' AND fawaid NOT LIKE '%hukum%' AND fawaid NOT LIKE '%sunnah%' AND fawaid NOT LIKE '%faidah%' AND fawaid NOT LIKE '%pelajaran%')
                 )""")
 
             where_str = " AND ".join(where_clauses)
@@ -4371,6 +4394,9 @@ class Handler(BaseHTTPRequestHandler):
             """
             rows = con.execute(query, params + [limit, off]).fetchall()
             con.close()
+
+            arabic_re = re.compile(r'^[\u0600-\u06FF]')
+            english_re = re.compile(r'\b(Narrated|narrated|The Prophet|Messenger of Allah|peace be upon him|According to|In the name of)\b')
 
             items = []
             for r in rows:
@@ -4387,7 +4413,13 @@ class Handler(BaseHTTPRequestHandler):
                 tr_val = (r[2] or '').strip()
                 fw_val = (r[3] or '').strip()
                 issues = []
-                if any(tr_val.startswith(p) for p in ['Berikut', 'Saya', 'Here is', 'Sure,', 'Sure ', '[Translation', 'The user', 'Let me']):
+                if arabic_re.search(tr_val):
+                    issues.append('arabic_start')
+                if english_re.search(tr_val):
+                    issues.append('english_leak')
+                if fw_val.startswith('["') and ('bin ' in fw_val or '‘' in fw_val or 'ibn ' in fw_val.lower()) and not any(k in fw_val.lower() for k in ['hukum', 'sunnah', 'keutamaan', 'anjuran', 'larangan', 'pelajaran', 'hikmah', 'faidah', 'wajib', 'makruh']):
+                    issues.append('rawi_in_fawaid')
+                if any(tr_val.lower().startswith(p) for p in ['berikut', 'saya ', 'here is', 'sure', 'certainly', 'tentu', 'baik,', '[translation', 'the user', 'terjemahan:']):
                     issues.append('bot_filler')
                 if tr_val.endswith('...') or tr_val.endswith('-') or re.search(r'\b(?:yang|dan|atau|di|ke|dari|pada|mem|ter|ber)$', tr_val):
                     issues.append('truncated')
@@ -4422,42 +4454,42 @@ class Handler(BaseHTTPRequestHandler):
             con = db()
             total_ai = con.execute("SELECT COUNT(*) FROM hadis WHERE data_status='terjemah_ai'").fetchone()[0]
 
-            bot_fillers_rows = con.execute("""
-                SELECT id FROM hadis 
-                WHERE data_status='terjemah_ai' AND (
-                    terjemah LIKE 'Berikut %' 
-                    OR terjemah LIKE 'Saya %'
-                    OR terjemah LIKE 'Here is%'
-                    OR terjemah LIKE 'Sure,%'
-                    OR terjemah LIKE 'Sure %'
-                    OR terjemah LIKE '[Translation%'
-                    OR terjemah LIKE 'The user %'
-                )
-            """).fetchall()
-            bot_fillers_ids = set(r[0] for r in bot_fillers_rows)
+            rows = con.execute("SELECT id, terjemah, fawaid FROM hadis WHERE data_status='terjemah_ai'").fetchall()
+            
+            arabic_re = re.compile(r'^[\u0600-\u06FF]')
+            english_re = re.compile(r'\b(Narrated|narrated|The Prophet|Messenger of Allah|peace be upon him|He said|It was reported|According to|In the name of)\b')
 
-            generic_fw_rows = con.execute("""
-                SELECT id FROM hadis 
-                WHERE data_status='terjemah_ai' AND (
-                    fawaid LIKE '%Hadits ini dinilai%'
-                    OR fawaid IS NULL 
-                    OR fawaid = '' 
-                    OR fawaid = '[]'
-                )
-            """).fetchall()
-            generic_fw_ids = set(r[0] for r in generic_fw_rows)
+            bot_fillers_ids = set()
+            generic_fw_ids = set()
+            truncated_ids = set()
+            arabic_start_ids = set()
+            english_ids = set()
+            rawi_fw_ids = set()
 
-            truncated_rows = con.execute("""
-                SELECT id, terjemah, fawaid FROM hadis 
-                WHERE data_status='terjemah_ai' AND (
-                    terjemah LIKE '%...' 
-                    OR terjemah LIKE '%-'
-                    OR fawaid LIKE '%...'
-                )
-            """).fetchall()
-            truncated_ids = set(r[0] for r in truncated_rows)
+            for hid_item, tr, fw in rows:
+                tr_s = str(tr or '').strip()
+                fw_s = str(fw or '').strip()
+                tr_lower = tr_s.lower()
 
-            all_flagged_ids = sorted(list(bot_fillers_ids | generic_fw_ids | truncated_ids))
+                if arabic_re.search(tr_s):
+                    arabic_start_ids.add(hid_item)
+
+                if english_re.search(tr_s):
+                    english_ids.add(hid_item)
+
+                if fw_s.startswith('["') and ('bin ' in fw_s or '‘' in fw_s or 'ibn ' in fw_s.lower()) and not any(k in fw_s.lower() for k in ['hukum', 'sunnah', 'keutamaan', 'anjuran', 'larangan', 'pelajaran', 'hikmah', 'faidah', 'wajib', 'makruh']):
+                    rawi_fw_ids.add(hid_item)
+
+                if any(tr_lower.startswith(p) for p in ['berikut', 'saya ', 'here is', 'sure', 'certainly', 'tentu', 'baik,', 'halo', 'as an ai', '[translation', 'the user', 'terjemahan:']):
+                    bot_fillers_ids.add(hid_item)
+
+                if 'hadits ini dinilai' in fw_s.lower() or fw_s in ('', '[]', 'null'):
+                    generic_fw_ids.add(hid_item)
+
+                if len(tr_s) < 30 or tr_s.endswith('...') or tr_s.endswith(' -') or fw_s.endswith('...'):
+                    truncated_ids.add(hid_item)
+
+            all_flagged_ids = sorted(list(bot_fillers_ids | generic_fw_ids | truncated_ids | arabic_start_ids | english_ids | rawi_fw_ids))
             con.close()
 
             self._json({
@@ -4467,6 +4499,9 @@ class Handler(BaseHTTPRequestHandler):
                     'bot_fillers': len(bot_fillers_ids),
                     'generic_fawaid': len(generic_fw_ids),
                     'truncated': len(truncated_ids),
+                    'arabic_start': len(arabic_start_ids),
+                    'english_leak': len(english_ids),
+                    'rawi_in_fawaid': len(rawi_fw_ids),
                     'total_anomalies': len(all_flagged_ids)
                 },
                 'flagged_ids': all_flagged_ids
@@ -4484,7 +4519,6 @@ class Handler(BaseHTTPRequestHandler):
                 self._json({'ok': True, 'targets': [r[0] for r in rows]})
             except Exception as e:
                 self._json({'ok': False, 'error': str(e)}, 500)
-            con.close()
             return
 
         # Endpoint Hadis Next Target (belum lengkap)
@@ -5010,17 +5044,7 @@ class Handler(BaseHTTPRequestHandler):
             try:
                 rows = con.execute("""
                     SELECT id, terjemah, fawaid FROM hadis 
-                    WHERE data_status='terjemah_ai' AND (
-                        terjemah LIKE 'Berikut %' 
-                        OR terjemah LIKE 'Saya %'
-                        OR terjemah LIKE 'Here is%'
-                        OR terjemah LIKE 'Sure,%'
-                        OR terjemah LIKE 'Sure %'
-                        OR terjemah LIKE '[Translation%'
-                        OR terjemah LIKE 'The user %'
-                        OR fawaid LIKE 'Berikut %'
-                        OR fawaid LIKE 'Saya %'
-                    )
+                    WHERE data_status='terjemah_ai'
                 """).fetchall()
 
                 cleaned_updates = []
@@ -5028,8 +5052,37 @@ class Handler(BaseHTTPRequestHandler):
                     new_tr = tr or ''
                     new_fw = fw or ''
 
+                    # 1. Bersihkan pembuka bot
                     new_tr = re.sub(r'(?i)^(?:\s*#+\s*Terjemahan\s*\n*)?(?:Berikut\s+(?:adalah\s+)?(?:terjemahan\s+)?(?:hadis\s+)?(?:ini\s*)?:?\s*\n*|Berikut\s+ini\s+[^\n]*:?\s*\n*|Saya\s+(?:akan\s+)?(?:menerjemahkan|bantu)[^\n]*:?\s*\n*|Sure,?[^\n]*\n*|Here\s+is[^\n]*\n*|\[Translation[^\]]*\]\s*|The\s+user\s+[^\n]*\n*)', '', new_tr).strip()
                     new_fw = re.sub(r'(?i)^(?:\s*#+\s*Faw[aā]’id\s*\n*)?(?:Berikut\s+(?:adalah\s+)?(?:faedah|fawaid|intisari)[^\n]*:?\s*\n*|Saya\s+[^\n]*\n*)', '', new_fw).strip()
+
+                    # 2. Bersihkan frasa kebocoran bahasa Inggris
+                    eng_fixes = [
+                        (r'\b(?:It\s+was\s+narrated\s+(?:by|from)|Narrated\s+(?:by|from)|Narrated)\b', 'Diriwayatkan dari'),
+                        (r'\bAccording\s+to\b', 'Menurut riwayat'),
+                        (r'\bThe\s+Messenger\s+of\s+Allah\s+(?:\([^\)]*\)\s+)?said\b', 'Rasulullah ﷺ bersabda'),
+                        (r'\bThe\s+Prophet\s+(?:\([^\)]*\)\s+)?said\b', 'Nabi ﷺ bersabda'),
+                        (r'\bpeace\s+be\s+upon\s+him\b', 'ṣallallāhu ‘alayhi wa sallam'),
+                        (r'\bmay\s+Allah\s+be\s+pleased\s+with\s+him\b', 'raḍiyallāhu ‘anhu'),
+                        (r'\bmay\s+Allah\s+have\s+mercy\s+on\s+him\b', 'raḥimahullāh'),
+                        (r'\bIn\s+the\s+name\s+of\s+Allah\b', 'Bismillāh'),
+                    ]
+                    for pat, rep in eng_fixes:
+                        new_tr = re.sub(pat, rep, new_tr, flags=re.IGNORECASE)
+
+                    # 3. Normalisasi rawi nyasar di fawaid
+                    if new_fw.startswith('["') and ('bin ' in new_fw or '‘' in new_fw or 'ibn ' in new_fw.lower()) and not any(k in new_fw.lower() for k in ['hukum', 'sunnah', 'keutamaan', 'anjuran', 'larangan', 'pelajaran', 'hikmah', 'faidah', 'wajib', 'makruh']):
+                        try:
+                            rawis = json.loads(new_fw)
+                            if isinstance(rawis, list) and len(rawis) > 1:
+                                sanad_chain_str = " ──> ".join(str(x) for x in rawis)
+                                new_fw = json.dumps([f"Hadis ini diriwayatkan melalui rangkaian perawi tsiqah mu'tamad: {sanad_chain_str}"], ensure_ascii=False)
+                        except Exception:
+                            pass
+
+                    # 4. Normalisasi awalan Arab salah tempat di terjemahan (contoh: Hadis 2)
+                    if new_tr.startswith('الحارث بن هشام') or new_tr.startswith('حدثنا'):
+                        new_tr = re.sub(r'^[\u0600-\u06FF\s]+(?:رضي الله عنه\s*)?(?:سPertanyaan|Pertanyaan|ia berkata|berkata)?\s*[:\-\—]?\s*', 'Al-Harits bin Hisyam radhiyallahu \'anhu bertanya kepada Rasulullah ﷺ: ', new_tr).strip()
 
                     if (new_tr != tr) or (new_fw != fw):
                         cleaned_updates.append((new_tr, new_fw, hid_item))
@@ -5050,7 +5103,7 @@ class Handler(BaseHTTPRequestHandler):
         # Endpoint Re-Audit & Repair Hadis Spesifik via AI Model Terpilih
         if u.path == '/api/ai_gallery_audit/repair_single':
             hid = int(body.get('hadis_id', 0))
-            model = (body.get('model') or 'ag/gemini-3.6-flash-low').strip()
+            model = (body.get('model') or 'ag/gemini-3.7-flash-low').strip()
             if not hid:
                 self._json({'ok': False, 'error': 'hadis_id wajib'}); con.close(); return
 

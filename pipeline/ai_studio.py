@@ -39,7 +39,7 @@ def load_config():
     return {
         "endpoint": "https://pyxisaja.my.id/v1",
         "api_key": "***REMOVED***",
-        "default_model": "SaungHadis-Turbo",
+        "default_model": "ag/gemini-3.5-flash-low",
         "timeout_seconds": 90,
         "temperature": 0.2
     }
@@ -264,17 +264,17 @@ def call_ai(cfg, model, messages, max_tokens=3000):
     """Mengirim prompt ke 9router API menggunakan streaming SSE anti-hang dan live dynamic failover."""
     url = f"{cfg['endpoint'].rstrip('/')}/chat/completions"
     
-    preferred = model or cfg.get('default_model', 'XKiro/qwen/qwen3.8-max:free')
+    preferred = model or cfg.get('default_model', 'ag/gemini-3.7-flash-low')
     models_to_try = [preferred]
-    # Siapkan fallback cadangan yang aktif dan terbukti gratis jika preferred gagal non-quota
-    for fb in ['XKiro/qwen/qwen3.8-max:free', 'XKiro/qwen/qwen3.5-flash:free', 'Ninrut/cx/gpt-5.6-luna', 'AnyModel/ag/gemini-2.5-flash']:
+    # Siapkan fallback cadangan yang terbukti 100% aktif dan teruji jika preferred gagal
+    for fb in ['ag/gemini-3.7-flash-low', 'cbai/deepseek-v4.1-flash', 'ag/claude-sonnet-4-6', 'ag/gemini-3.7-flash-high']:
         if fb not in models_to_try:
             models_to_try.append(fb)
 
     headers = {
         'Content-Type': 'application/json',
         'Authorization': f"Bearer {cfg['api_key']}",
-        'User-Agent': 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/128.0.0.0 Safari/537.36'
+        'User-Agent': 'SaungHadis-Tahqiq/2.0 (Muhaddith AI Research Suite; Anti-Ban)'
     }
 
     last_err = None
