@@ -2598,6 +2598,8 @@ function buildCardDetailContent(h, q = "") {
   const bookDisplayName = primaryBookObj ? primaryBookObj.translit : (h.rawi || 'Kutub at-Turāts');
   const hadithNoDisplay = h.no || (h.sources && h.sources[0] && (h.sources[0].match(/No\.?\s*(\d+)/i) || [])[1]) || '';
 
+  const detailMode = getHadithDetailMode();
+
   return `
     <!-- 1. HERO READING WELL (MATAN NABAWI & TERJEMAHAN) -->
     <div class="tahqiq-hero-well">
@@ -2608,21 +2610,37 @@ function buildCardDetailContent(h, q = "") {
             ${escapeHtml(bookDisplayName)}${hadithNoDisplay ? ' · No. ' + escapeHtml(hadithNoDisplay) : ''}
           </span>
           <span class="tahqiq-hero-rasm">Matan Nabawi · Rasm Utsmani</span>
+          <div class="mode-toggle-wrap" title="Pilih Kedalaman Riset (Ringkas vs Penelitian Ilmiah)">
+            <button class="mode-toggle-btn ${detailMode === 'ringkas' ? 'active' : ''}" onclick="setHadithDetailMode('ringkas', '${h.id}')">Ringkas</button>
+            <button class="mode-toggle-btn ${detailMode === 'penelitian' ? 'active' : ''}" onclick="setHadithDetailMode('penelitian', '${h.id}')">Penelitian</button>
+          </div>
         </div>
         <div class="tahqiq-hero-actions">
-          <button class="tahqiq-btn-action" onclick="adjustArabicFontSize('${h.id}', -2)" title="Perkecil Ukuran Teks Arab" aria-label="Perkecil Ukuran Arab">A-</button>
+          <button class="tahqiq-btn-action" onclick="adjustArabicFontSize('${h.id}', -2)" title="Perkecil Ukuran Teks Arab" aria-label="Perkecil Ukuran Arab">A−</button>
           <button class="tahqiq-btn-action" onclick="adjustArabicFontSize('${h.id}', 2)" title="Perbesar Ukuran Teks Arab" aria-label="Perbesar Ukuran Arab">A+</button>
-          <button class="tahqiq-btn-action" onclick="copyMatanOnly('${h.id}', event)" title="Salin Matan Arab Saja">
+          <button class="tahqiq-btn-action desktop-only-action" onclick="copyMatanOnly('${h.id}', event)" title="Salin Matan Arab Saja">
             <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="9" width="13" height="13" rx="2" ry="2"></rect><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path></svg>
             Salin Arab
           </button>
-          <button class="tahqiq-btn-action" onclick="copyHadithReport('${h.id}')" title="Salin Laporan Hadis Lengkap (Arab + Latin + Terjemahan)">
+          <button class="tahqiq-btn-action desktop-only-action" onclick="copyHadithReport('${h.id}')" title="Salin Laporan Hadis Lengkap (Arab + Latin + Terjemahan)">
             <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"></path><polyline points="14 2 14 8 20 8"></polyline><line x1="16" y1="13" x2="8" y2="13"></line><line x1="16" y1="17" x2="8" y2="17"></line></svg>
             Salin Lengkap
           </button>
-          <button class="tahqiq-btn-action" onclick="shareWhatsApp('${h.id}')" title="Bagikan ke WhatsApp">
+          <button class="tahqiq-btn-action desktop-only-action" onclick="copyCitationFootnote('${h.id}', event)" title="Salin Format Sitasi Ilmiah (Catatan Kaki)">
+            <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M16 4h2a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2h2"></path><rect x="8" y="2" width="8" height="4" rx="1" ry="1"></rect></svg>
+            Sitasi
+          </button>
+          <button class="tahqiq-btn-action desktop-only-action" onclick="openFocusMode('${h.id}')" title="Mode Baca Khusyuk / Fokus (Ctrl+Shift+F)">
+            <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"></path><circle cx="12" cy="12" r="3"></circle></svg>
+            Fokus
+          </button>
+          <button class="tahqiq-btn-action desktop-only-action" onclick="shareWhatsApp('${h.id}')" title="Bagikan ke WhatsApp">
             <svg width="12" height="12" viewBox="0 0 24 24" fill="currentColor"><path d="M.057 24l1.687-6.163a11.867 11.867 0 0 1-1.587-5.946C.16 5.335 5.495 0 12.05 0a11.82 11.82 0 0 1 8.413 3.488 11.82 11.82 0 0 1 3.48 8.414c-.003 6.557-5.338 11.892-11.893 11.892a11.9 11.9 0 0 1-5.688-1.448L.057 24zM12.05 21.84c1.79 0 3.462-.476 4.96-1.31l.35-.21 3.556 1.868-.953-3.39.232-.383a9.84 9.84 0 0 0 1.62-5.43c-.003-5.45-4.44-9.888-9.89-9.888-2.645 0-5.13 1.03-7.008 2.908a9.83 9.83 0 0 0-2.88 7.01c.003 5.45 4.44 9.888 9.89 9.888z"/></svg>
             WhatsApp
+          </button>
+          <!-- Mobile Overflow Button (§77 & §93) -->
+          <button class="tahqiq-btn-action mobile-overflow-btn" onclick="openHadithActionSheet('${h.id}')" title="Menu Opsi Hadis" aria-label="Menu Opsi Hadis">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="1"></circle><circle cx="19" cy="12" r="1"></circle><circle cx="5" cy="12" r="1"></circle></svg>
           </button>
           ${isAdminActive() ? `
             <button class="tahqiq-btn-action admin-audit-btn" onclick="openAdminAuditModal('${h.id}')" title="Audit Ulang Mendalam 9Router (Khusus Admin)">
@@ -4833,11 +4851,11 @@ Diunduh dari Saung Hadis. Created by ILHA24.
 }
 
 // ==========================================================================
-// DYNAMIC HADITH API RETRIEVER & SANAD RAWI MODAL HANDLERS
+// DYNAMIC HADITH API RETRIEVER & SANAD RAWI HANDLERS (CONSTITUTION v2 & v2.1)
 // ==========================================================================
 const CRED_EXPLANATION = {
   "ma'shum": {
-    label: "Ma‘��ūm (Terjaga dari Dosa & Salah)",
+    label: "Ma‘ṣūm (Terjaga dari Dosa & Salah)",
     desc: "Derajat tertinggi dan mutlak, khusus disematkan kepada baginda Rasulullah Muhammad ﷺ. Semua ucapan, perbuatan, dan ketetapan beliau merupakan wahyu yang terhindar dari kekeliruan."
   },
   "sahabat": {
@@ -4862,12 +4880,9 @@ const CRED_EXPLANATION = {
   }
 };
 
+// 1. DETAIL PERAWI (MODAL ON DESKTOP, BOTTOM SHEET ON MOBILE §79 & §93)
 function showRawiDetail(nameTr, nameAr, role, status) {
-  const modal = document.getElementById('rawi-modal');
-  const body = document.getElementById('rawi-modal-body');
-  if (!modal || !body) return;
-  
-  const normStatus = status.toLowerCase();
+  const normStatus = (status || '').toLowerCase();
   const expl = CRED_EXPLANATION[normStatus] || {
     label: getCredLabel(status),
     desc: "Tingkat kredibilitas perawi dalam transmisi periwayatan hadis."
@@ -4879,42 +4894,572 @@ function showRawiDetail(nameTr, nameAr, role, status) {
   else if (normStatus === 'tsiqah') badgeClass = "rc-tsiqah";
   else if (normStatus === 'shaduq') badgeClass = "rc-shaduq";
   else if (normStatus === 'dhaif') badgeClass = "rc-dhaif";
-  
-  body.innerHTML = `
-    <div style="text-align: center; padding-top: 12px; margin-bottom: 20px;">
-      <div style="font-size: 11px; font-weight: 700; color: var(--apple-grey); text-transform: uppercase; letter-spacing: 0.08em; margin-bottom: 12px;">Profil Perawi Jalur Sanad</div>
-      <div class="arabic" style="font-size: 32px; color: var(--accent-gold); margin-bottom: 8px; font-weight: normal; line-height: 1.25;">${nameAr || "---"}</div>
-      <h3 style="font-size: 18px; font-weight: 700; color: var(--apple-dark); margin: 0 0 4px 0; letter-spacing: -0.02em;">${nameTr}</h3>
-      <div style="font-size: 12px; color: var(--apple-grey); font-weight: 500; text-transform: uppercase; letter-spacing: 0.04em;">${role}</div>
+
+  const rawiHtml = `
+    <div style="text-align: center; padding-top: 6px; margin-bottom: 20px;">
+      <div style="font-size: 11px; font-weight: 700; color: var(--studio-muted); text-transform: uppercase; letter-spacing: 0.08em; margin-bottom: 8px;">Profil Perawi Jalur Sanad</div>
+      <div class="arabic" style="font-size: 32px; color: var(--studio-accent); margin-bottom: 8px; font-weight: normal; line-height: 1.25;">${nameAr || "---"}</div>
+      <h3 style="font-size: 17.5px; font-weight: 700; color: var(--studio-primary); margin: 0 0 4px 0; letter-spacing: -0.02em;">${nameTr}</h3>
+      <div style="font-size: 12px; color: var(--studio-muted); font-weight: 500; text-transform: uppercase; letter-spacing: 0.04em;">${role}</div>
     </div>
     
-    <div style="background: rgba(255, 255, 255, 0.02); border: 1px solid var(--apple-border); border-radius: 12px; padding: 16px; margin-bottom: 24px;">
+    <div style="background: var(--studio-deck); border: 1px solid var(--studio-border); border-radius: 12px; padding: 16px; margin-bottom: 20px;">
       <div style="display: flex; align-items: center; gap: 8px; margin-bottom: 8px;">
         <span class="rawi-cred ${badgeClass}" style="margin: 0; font-size: 11px; padding: 3px 10px; font-weight: 700;">${getCredLabel(status)}</span>
-        <span style="font-size: 13px; font-weight: 700; color: var(--apple-dark);">${expl.label}</span>
+        <span style="font-size: 13px; font-weight: 700; color: var(--studio-primary);">${expl.label}</span>
       </div>
-      <p style="font-size: 13px; line-height: 1.55; color: var(--text-muted); margin: 0;">${expl.desc}</p>
+      <p style="font-size: 12.5px; line-height: 1.55; color: var(--studio-secondary); margin: 0;">${expl.desc}</p>
     </div>
     
-    <div style="display: flex; gap: 12px;">
-      <button class="pg-btn" style="flex: 1; padding: 12px; font-size: 13.5px; font-weight: 600; display: flex; align-items: center; justify-content: center; gap: 6px;" onclick="searchHadithByRawi('${nameTr.replace(/'/g, "\\'")}')">
-        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg> Cari Riwayat Perawi Ini
+    <div style="display: flex; gap: 10px; flex-wrap: wrap;">
+      <button class="pg-btn" style="flex: 1; min-height: 44px; padding: 10px 14px; font-size: 13px; font-weight: 600; display: flex; align-items: center; justify-content: center; gap: 6px;" onclick="searchHadithByRawi('${nameTr.replace(/'/g, "\\'")}')">
+        <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg> Cari Riwayat Perawi Ini
       </button>
-      <button class="export-btn" style="padding: 12px 18px; font-size: 13.5px; font-weight: 600; border: 1px solid var(--apple-border); background: var(--apple-white); color: var(--apple-dark);" onclick="closeRawiModal()">
+      <button class="export-btn" style="min-height: 44px; padding: 10px 18px; font-size: 13px; font-weight: 600; border: 1px solid var(--studio-border); background: var(--studio-surface); color: var(--studio-primary);" onclick="closeRawiModal(); closeBottomSheet();">
         Tutup
       </button>
     </div>
   `;
   
-  modal.classList.add('active');
+  // Mobile (<768px): tampilkan via Universal Bottom Sheet (§79 & §93)
+  if (window.innerWidth <= 768) {
+    openBottomSheet("Profil Perawi", rawiHtml);
+    return;
+  }
+
+  // Desktop: tampilkan via Modal
+  const modal = document.getElementById('rawi-modal');
+  const body = document.getElementById('rawi-modal-body');
+  if (modal && body) {
+    body.innerHTML = rawiHtml;
+    modal.classList.add('active');
+  }
 }
 
 function closeRawiModal(e) {
   const modal = document.getElementById('rawi-modal');
-  if (modal) {
-    modal.classList.remove('active');
+  if (modal) modal.classList.remove('active');
+}
+
+// 2. UNIVERSAL MOBILE BOTTOM SHEET CONTROLLER (§93)
+function openBottomSheet(title, htmlContent) {
+  const sheet = document.getElementById('universal-bottom-sheet');
+  const backdrop = document.getElementById('bottom-sheet-backdrop');
+  const titleEl = document.getElementById('bottom-sheet-title');
+  const contentEl = document.getElementById('bottom-sheet-content');
+  if (!sheet || !backdrop || !contentEl) return;
+  
+  if (titleEl) titleEl.textContent = title || "Detail";
+  contentEl.innerHTML = htmlContent;
+  
+  backdrop.classList.add('active');
+  sheet.classList.add('active');
+  document.body.style.overflow = 'hidden';
+}
+
+function closeBottomSheet() {
+  const sheet = document.getElementById('universal-bottom-sheet');
+  const backdrop = document.getElementById('bottom-sheet-backdrop');
+  if (sheet) sheet.classList.remove('active');
+  if (backdrop) backdrop.classList.remove('active');
+  document.body.style.overflow = '';
+}
+
+// 3. QUICK COPY ACTIONS (§32 & §33)
+async function copyTranslationOnly(id, event) {
+  if (event) event.stopPropagation();
+  const h = findHadith(id);
+  if (!h || !h.terjemah) return;
+  try {
+    await navigator.clipboard.writeText(h.terjemah);
+    showToast("Terjemahan resmi berhasil disalin!");
+  } catch(e) {
+    showToast("Gagal menyalin terjemahan.");
   }
 }
+
+async function copyCitationFootnote(id, event) {
+  if (event) event.stopPropagation();
+  const h = findHadith(id);
+  if (!h) return;
+  try {
+    await ensureHadithDetails(h);
+  } catch(_) {}
+  
+  let primaryBook = "";
+  let hadithNo = h.no || "";
+  if (h.sources && h.sources.length > 0) {
+    const s = h.sources[0];
+    const m = s.match(/(.*?)(?:No\.?\s*(\d+)|$)/i);
+    if (m) {
+      primaryBook = m[1].trim();
+      if (!hadithNo && m[2]) hadithNo = m[2];
+    }
+  }
+  const bookName = primaryBook || (h.rawi || "Kutub at-Turats");
+  const rawiAwal = h.rawi_awal || (h.sanad && h.sanad.length > 1 ? h.sanad[1].name_translit : "Sahabat Nabi ﷺ");
+  
+  const citation = `HR. ${bookName}${hadithNo ? ', no. ' + hadithNo : ''}, dari ${rawiAwal}. Derajat: ${getBadgeTranslitLabel(h.status)}. (Rujukan Takhrij: Saung Hadis).`;
+  
+  try {
+    await navigator.clipboard.writeText(citation);
+    showToast("Format sitasi ilmiah disalin ke clipboard!");
+  } catch(e) {
+    showToast("Gagal menyalin sitasi.");
+  }
+}
+
+// 4. MOBILE ACTION OVERFLOW MENU (§77 & §93)
+function openHadithActionSheet(hadithId) {
+  const h = findHadith(hadithId);
+  if (!h) return;
+  
+  const contentHtml = `
+    <div class="action-sheet-list">
+      <button class="action-sheet-item" onclick="copyMatanOnly('${h.id}'); closeBottomSheet();">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="9" width="13" height="13" rx="2" ry="2"></rect><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path></svg>
+        <div>
+          <div>Salin Matan Arab</div>
+          <div class="action-sheet-item-desc">Salin teks Arab nabawi berharakat</div>
+        </div>
+      </button>
+
+      <button class="action-sheet-item" onclick="copyTranslationOnly('${h.id}'); closeBottomSheet();">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2z"></path><path d="M22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z"></path></svg>
+        <div>
+          <div>Salin Terjemahan Resmi</div>
+          <div class="action-sheet-item-desc">Salin teks terjemahan bahasa Indonesia</div>
+        </div>
+      </button>
+
+      <button class="action-sheet-item" onclick="copyHadithReport('${h.id}'); closeBottomSheet();">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"></path><polyline points="14 2 14 8 20 8"></polyline><line x1="16" y1="13" x2="8" y2="13"></line><line x1="16" y1="17" x2="8" y2="17"></line></svg>
+        <div>
+          <div>Salin Laporan Lengkap</div>
+          <div class="action-sheet-item-desc">Paket lengkap: Matan, Terjemah, Sanad, & Mukhrij</div>
+        </div>
+      </button>
+
+      <button class="action-sheet-item" onclick="copyCitationFootnote('${h.id}'); closeBottomSheet();">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M16 4h2a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2h2"></path><rect x="8" y="2" width="8" height="4" rx="1" ry="1"></rect></svg>
+        <div>
+          <div>Salin Sitasi Ilmiah (Footnote)</div>
+          <div class="action-sheet-item-desc">Format rujukan baku karya tulis ilmiah</div>
+        </div>
+      </button>
+
+      <button class="action-sheet-item" onclick="closeBottomSheet(); openFocusMode('${h.id}');">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"></path><circle cx="12" cy="12" r="3"></circle></svg>
+        <div>
+          <div>Mode Baca Khusyuk (Focus Mode)</div>
+          <div class="action-sheet-item-desc">Membaca hening tanpa distraksi navigasi luar</div>
+        </div>
+      </button>
+
+      <button class="action-sheet-item" onclick="shareWhatsApp('${h.id}'); closeBottomSheet();">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><path d="M.057 24l1.687-6.163a11.867 11.867 0 0 1-1.587-5.946C.16 5.335 5.495 0 12.05 0a11.82 11.82 0 0 1 8.413 3.488 11.82 11.82 0 0 1 3.48 8.414c-.003 6.557-5.338 11.892-11.893 11.892a11.9 11.9 0 0 1-5.688-1.448L.057 24zM12.05 21.84c1.79 0 3.462-.476 4.96-1.31l.35-.21 3.556 1.868-.953-3.39.232-.383a9.84 9.84 0 0 0 1.62-5.43c-.003-5.45-4.44-9.888-9.89-9.888-2.645 0-5.13 1.03-7.008 2.908a9.83 9.83 0 0 0-2.88 7.01c.003 5.45 4.44 9.888 9.89 9.888z"/></svg>
+        <div>
+          <div>Bagikan ke WhatsApp</div>
+          <div class="action-sheet-item-desc">Bagikan hadis langsung ke chat atau grup</div>
+        </div>
+      </button>
+    </div>
+  `;
+  
+  openBottomSheet(`Opsi Hadis #${h.id}`, contentHtml);
+}
+
+// 5. READING & FOCUS MODE CONTROLLER (§14 & §15)
+let currentFocusFontSize = 30;
+
+function openFocusMode(hadithId) {
+  const h = findHadith(hadithId);
+  if (!h) return;
+  
+  const overlay = document.getElementById('reading-focus-overlay');
+  const metaEl = document.getElementById('focus-mode-meta');
+  const contentEl = document.getElementById('focus-mode-content');
+  if (!overlay || !contentEl) return;
+  
+  let primaryBook = "";
+  let hadithNo = h.no || "";
+  if (h.sources && h.sources.length > 0) {
+    const s = h.sources[0];
+    const m = s.match(/(.*?)(?:No\.?\s*(\d+)|$)/i);
+    if (m) {
+      primaryBook = m[1].trim();
+      if (!hadithNo && m[2]) hadithNo = m[2];
+    }
+  }
+  const bookName = primaryBook || (h.rawi || "Kutub at-Turats");
+  
+  if (metaEl) {
+    metaEl.innerHTML = `
+      <span>${escapeHtml(bookName)}${hadithNo ? ' · No. ' + escapeHtml(hadithNo) : ''}</span>
+      <span class="badge ${getBadgeClass(h.status)}" style="margin-left: 8px; font-size: 11px;">${getBadgeTranslitLabel(h.status)}</span>
+    `;
+  }
+  
+  contentEl.innerHTML = `
+    <div class="focus-matan-arabic" style="font-size: ${currentFocusFontSize}px;">
+      ${h.arabic}
+    </div>
+    <div class="focus-trans-text">
+      ${h.terjemah}
+    </div>
+    <div style="font-size: 12px; color: var(--studio-muted); border-top: 1px solid var(--studio-border); padding-top: 16px;">
+      Sumber Rujukan: <strong>${escapeHtml(bookName)}</strong> ${hadithNo ? 'No. ' + escapeHtml(hadithNo) : ''} · Jalur Rawi Awal: <strong>${escapeHtml(h.rawi_awal || 'Sahabat Nabi ﷺ')}</strong>
+    </div>
+  `;
+  
+  overlay.style.display = 'flex';
+  document.body.style.overflow = 'hidden';
+}
+
+function closeFocusMode() {
+  const overlay = document.getElementById('reading-focus-overlay');
+  if (overlay) overlay.style.display = 'none';
+  document.body.style.overflow = '';
+}
+
+function adjustFocusModeFontSize(delta) {
+  currentFocusFontSize = Math.max(20, Math.min(48, currentFocusFontSize + delta));
+  const matanEl = document.querySelector('#focus-mode-content .focus-matan-arabic');
+  if (matanEl) matanEl.style.fontSize = currentFocusFontSize + 'px';
+}
+
+// 6. COMMAND PALETTE CONTROLLER (§10 & §87)
+let paletteSelectedIndex = 0;
+let paletteCurrentItems = [];
+
+function openCommandPalette() {
+  const overlay = document.getElementById('command-palette-overlay');
+  const input = document.getElementById('palette-search-input');
+  if (!overlay || !input) return;
+  
+  overlay.style.display = 'flex';
+  input.value = '';
+  document.body.style.overflow = 'hidden';
+  input.focus();
+  handlePaletteSearch('');
+}
+
+function closeCommandPalette() {
+  const overlay = document.getElementById('command-palette-overlay');
+  if (overlay) overlay.style.display = 'none';
+  document.body.style.overflow = '';
+}
+
+function handlePaletteSearch(q) {
+  const resultsBox = document.getElementById('palette-results');
+  if (!resultsBox) return;
+  
+  const query = (q || '').trim().toLowerCase();
+  paletteCurrentItems = [];
+  
+  const actions = [
+    { type: 'action', id: 'page_beranda', title: 'Beranda Saung Hadis', meta: 'Halaman Utama', icon: '<path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"></path><polyline points="9 22 9 12 15 12 15 22"></polyline>', run: () => showPage('beranda') },
+    { type: 'action', id: 'page_cari', title: 'Pencarian Komprehensif', meta: 'Cari Hadis & Sanad', icon: '<circle cx="11" cy="11" r="8"></circle><line x1="21" y1="21" x2="16.65" y2="16.65"></line>', run: () => showPage('cari') },
+    { type: 'action', id: 'page_jelajah', title: 'Jelajah Kutubut Tis\'ah', meta: '9 Kitab Induk', icon: '<path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"></path><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"></path>', run: () => showPage('jelajah') },
+    { type: 'action', id: 'page_perawi', title: 'Ensiklopedia Perawi Hadis', meta: 'Biografi & Jarh Wa Ta\'dil', icon: '<path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"></path><circle cx="9" cy="7" r="4"></circle>', run: () => showPage('perawi') },
+    { type: 'action', id: 'toggle_theme', title: 'Ganti Tema (Dark / Light)', meta: 'Tampilan Visual', icon: '<circle cx="12" cy="12" r="5"></circle><line x1="12" y1="1" x2="12" y2="3"></line><line x1="12" y1="21" x2="12" y2="23"></line>', run: () => toggleTheme() }
+  ];
+
+  let filteredActions = actions.filter(a => !query || a.title.toLowerCase().includes(query) || a.meta.toLowerCase().includes(query));
+  
+  let hadithItems = [];
+  if (query.length >= 2 && Array.isArray(ALL_HADIS)) {
+    for (const h of ALL_HADIS) {
+      if (hadithItems.length >= 5) break;
+      const t = (h.terjemah || '').toLowerCase();
+      const r = (h.rawi_awal || '').toLowerCase();
+      const s = (h.sources || []).join(' ').toLowerCase();
+      if (t.includes(query) || r.includes(query) || s.includes(query) || (h.id && h.id.toString() === query)) {
+        hadithItems.push({
+          type: 'hadith',
+          id: h.id,
+          title: `Hadis #${h.id}: ${(h.terjemah || '').substring(0, 55)}...`,
+          meta: `${getBadgeTranslitLabel(h.status)} · ${h.rawi_awal || ''}`,
+          icon: '<path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"></path>',
+          run: () => {
+            showPage('cari');
+            openHadithFromJelajah(h.id);
+          }
+        });
+      }
+    }
+  }
+
+  let html = '';
+  if (filteredActions.length > 0) {
+    html += `<div class="palette-group-title">Aksi & Navigasi Cepat</div>`;
+    filteredActions.forEach(a => {
+      const idx = paletteCurrentItems.length;
+      paletteCurrentItems.push(a);
+      html += `
+        <div class="palette-item ${idx === paletteSelectedIndex ? 'selected' : ''}" onclick="executePaletteItem(${idx})">
+          <div class="palette-item-left">
+            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="color:var(--studio-accent); flex-shrink:0;">${a.icon}</svg>
+            <span class="palette-item-title">${escapeHtml(a.title)}</span>
+          </div>
+          <span class="palette-item-meta">${escapeHtml(a.meta)}</span>
+        </div>
+      `;
+    });
+  }
+
+  if (hadithItems.length > 0) {
+    html += `<div class="palette-group-title" style="margin-top:8px;">Hasil Hadis Relevan</div>`;
+    hadithItems.forEach(h => {
+      const idx = paletteCurrentItems.length;
+      paletteCurrentItems.push(h);
+      html += `
+        <div class="palette-item ${idx === paletteSelectedIndex ? 'selected' : ''}" onclick="executePaletteItem(${idx})">
+          <div class="palette-item-left">
+            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="color:var(--studio-accent); flex-shrink:0;">${h.icon}</svg>
+            <span class="palette-item-title">${escapeHtml(h.title)}</span>
+          </div>
+          <span class="palette-item-meta">${escapeHtml(h.meta)}</span>
+        </div>
+      `;
+    });
+  }
+
+  if (paletteCurrentItems.length === 0) {
+    html = `<div style="padding: 24px; text-align: center; color: var(--studio-muted); font-size: 13px;">Tidak ada perintah atau hadis yang cocok dengan "${escapeHtml(query)}".</div>`;
+  }
+
+  resultsBox.innerHTML = html;
+}
+
+function handlePaletteKeydown(e) {
+  if (e.key === 'Escape') {
+    closeCommandPalette();
+  } else if (e.key === 'ArrowDown') {
+    e.preventDefault();
+    if (paletteCurrentItems.length > 0) {
+      paletteSelectedIndex = (paletteSelectedIndex + 1) % paletteCurrentItems.length;
+      updatePaletteSelection();
+    }
+  } else if (e.key === 'ArrowUp') {
+    e.preventDefault();
+    if (paletteCurrentItems.length > 0) {
+      paletteSelectedIndex = (paletteSelectedIndex - 1 + paletteCurrentItems.length) % paletteCurrentItems.length;
+      updatePaletteSelection();
+    }
+  } else if (e.key === 'Enter') {
+    e.preventDefault();
+    if (paletteCurrentItems[paletteSelectedIndex]) {
+      executePaletteItem(paletteSelectedIndex);
+    }
+  }
+}
+
+function updatePaletteSelection() {
+  const items = document.querySelectorAll('#palette-results .palette-item');
+  items.forEach((el, idx) => {
+    if (idx === paletteSelectedIndex) {
+      el.classList.add('selected');
+      el.scrollIntoView({ block: 'nearest' });
+    } else {
+      el.classList.remove('selected');
+    }
+  });
+}
+
+function executePaletteItem(index) {
+  const item = paletteCurrentItems[index];
+  if (item && typeof item.run === 'function') {
+    closeCommandPalette();
+    item.run();
+  }
+}
+
+// 7. RIWAYAT COMPARISON CONTROLLER (§16, §25, §95)
+async function openParallelCompare(mainId, otherId) {
+  const mainHadith = findHadith(mainId);
+  const otherHadith = findHadith(otherId);
+  if (!mainHadith || !otherHadith) {
+    showToast("Data hadis tidak ditemukan untuk komparasi.");
+    return;
+  }
+  
+  try {
+    await Promise.all([ensureHadithDetails(mainHadith), ensureHadithDetails(otherHadith)]);
+  } catch (_) {}
+
+  const overlay = document.getElementById('riwayat-compare-overlay');
+  const titleEl = document.getElementById('riwayat-compare-title');
+  const bodyEl = document.getElementById('riwayat-compare-body');
+  if (!overlay || !bodyEl) return;
+  
+  if (titleEl) {
+    titleEl.textContent = `Komparasi Redaksi: Hadis #${mainHadith.id} vs #${otherHadith.id}`;
+  }
+  
+  const wordsMain = (mainHadith.arabic || '').split(/\s+/);
+  const wordsOther = (otherHadith.arabic || '').split(/\s+/);
+  const otherSet = new Set(wordsOther);
+  
+  const highlightedMain = wordsMain.map(w => otherSet.has(w) ? w : `<span class="matan-diff-highlight">${w}</span>`).join(' ');
+  const mainSet = new Set(wordsMain);
+  const highlightedOther = wordsOther.map(w => mainSet.has(w) ? w : `<span class="matan-diff-highlight">${w}</span>`).join(' ');
+  
+  bodyEl.innerHTML = `
+    <div style="font-size: 12.5px; color: var(--studio-muted); margin-bottom: 16px; line-height: 1.5;">
+      Menampilkan perbandingan redaksi matan nabawi secara berdampingan. Lafaz atau kata pembeda diberi penekanan warna hangat:
+    </div>
+    <div class="compare-table-wrap">
+      <table class="compare-table">
+        <thead>
+          <tr>
+            <th class="compare-th" style="width: 50%;">
+              <div style="font-size: 11px; text-transform: uppercase; color: var(--studio-accent); font-weight: 700;">Riwayat Utama</div>
+              <div style="font-size: 14px; color: var(--studio-primary); font-weight: 700;">
+                ${mainHadith.sources && mainHadith.sources[0] ? mainHadith.sources[0] : ('Hadis #' + mainHadith.id)}
+              </div>
+              <span class="badge ${getBadgeClass(mainHadith.status)}" style="font-size: 10px; margin-top: 4px;">${getBadgeTranslitLabel(mainHadith.status)}</span>
+            </th>
+            <th class="compare-th" style="width: 50%;">
+              <div style="font-size: 11px; text-transform: uppercase; color: var(--studio-accent); font-weight: 700;">Riwayat Pembanding</div>
+              <div style="font-size: 14px; color: var(--studio-primary); font-weight: 700;">
+                ${otherHadith.sources && otherHadith.sources[0] ? otherHadith.sources[0] : ('Hadis #' + otherHadith.id)}
+              </div>
+              <span class="badge ${getBadgeClass(otherHadith.status)}" style="font-size: 10px; margin-top: 4px;">${getBadgeTranslitLabel(otherHadith.status)}</span>
+            </th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td class="compare-td compare-arabic-cell">${highlightedMain}</td>
+            <td class="compare-td compare-arabic-cell">${highlightedOther}</td>
+          </tr>
+          <tr>
+            <td class="compare-td" style="font-size: 12.5px; line-height: 1.6; color: var(--studio-secondary); background: var(--studio-deck);">
+              <strong>Terjemahan:</strong><br>${mainHadith.terjemah}
+            </td>
+            <td class="compare-td" style="font-size: 12.5px; line-height: 1.6; color: var(--studio-secondary); background: var(--studio-deck);">
+              <strong>Terjemahan:</strong><br>${otherHadith.terjemah}
+            </td>
+          </tr>
+          <tr>
+            <td class="compare-td" style="font-size: 11.5px; color: var(--studio-muted);">
+              <strong>Sahabat Perdana:</strong> ${mainHadith.rawi_awal || (mainHadith.sanad && mainHadith.sanad.length > 1 ? mainHadith.sanad[1].name_translit : '-')}
+            </td>
+            <td class="compare-td" style="font-size: 11.5px; color: var(--studio-muted);">
+              <strong>Sahabat Perdana:</strong> ${otherHadith.rawi_awal || (otherHadith.sanad && otherHadith.sanad.length > 1 ? otherHadith.sanad[1].name_translit : '-')}
+            </td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+  `;
+  
+  overlay.style.display = 'flex';
+  document.body.style.overflow = 'hidden';
+}
+
+function openRiwayatComparison(mainId) {
+  const h = findHadith(mainId);
+  if (!h) return;
+  const parallels = findParallelRiwayat(h);
+  if (parallels && parallels.length > 0 && parallels[0].ph) {
+    openParallelCompare(mainId, parallels[0].ph.id);
+  } else {
+    showToast("Belum ditemukan riwayat paralel yang cocok untuk hadis ini.");
+  }
+}
+
+function closeRiwayatComparison() {
+  const overlay = document.getElementById('riwayat-compare-overlay');
+  if (overlay) overlay.style.display = 'none';
+  document.body.style.overflow = '';
+}
+
+// 8. PROGRESSIVE DISCLOSURE TOGGLE (§53)
+function getHadithDetailMode() {
+  try {
+    return localStorage.getItem('saung_detail_mode') || 'penelitian';
+  } catch(e) {
+    return 'penelitian';
+  }
+}
+
+function setHadithDetailMode(mode, hadithId) {
+  try {
+    localStorage.setItem('saung_detail_mode', mode);
+  } catch(e) {}
+  
+  document.querySelectorAll('.mode-toggle-btn').forEach(btn => {
+    if (btn.textContent.trim().toLowerCase() === mode) {
+      btn.classList.add('active');
+    } else {
+      btn.classList.remove('active');
+    }
+  });
+
+  const folios = document.querySelectorAll('.tahqiq-hero-well');
+  folios.forEach(folio => {
+    const parent = folio.closest('.detail-container') || folio.parentElement;
+    if (parent) {
+      const toolbar = parent.querySelector('.detail-toolbar');
+      const sanadPanel = parent.querySelector('.tab-panel-sanad');
+      const hukumPanel = parent.querySelector('.tab-panel-hukum');
+      const faidahPanel = parent.querySelector('.tab-panel-faidah');
+      
+      if (mode === 'ringkas') {
+        if (toolbar) toolbar.style.display = 'none';
+        if (sanadPanel) sanadPanel.style.display = 'none';
+        if (hukumPanel) hukumPanel.style.display = 'block';
+        if (faidahPanel) faidahPanel.style.display = 'block';
+      } else {
+        if (toolbar) toolbar.style.display = '';
+        if (sanadPanel) sanadPanel.style.display = '';
+        if (hukumPanel) hukumPanel.style.display = '';
+        if (faidahPanel) faidahPanel.style.display = '';
+      }
+    }
+  });
+  
+  showToast(`Mode tampilan: ${mode === 'ringkas' ? 'Ringkas (Umum)' : 'Penelitian Ilmiah'}`);
+}
+
+// 9. GLOBAL KEYBOARD SHORTCUTS LISTENER (§10 & §15)
+window.addEventListener('keydown', function(e) {
+  // Command Palette (Ctrl+K or Cmd+K)
+  if ((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === 'k') {
+    e.preventDefault();
+    const overlay = document.getElementById('command-palette-overlay');
+    if (overlay && overlay.style.display === 'flex') {
+      closeCommandPalette();
+    } else {
+      openCommandPalette();
+    }
+  }
+  // Focus Mode (Ctrl+Shift+F or Cmd+Shift+F)
+  if ((e.ctrlKey || e.metaKey) && e.shiftKey && e.key.toLowerCase() === 'f') {
+    e.preventDefault();
+    const focusOverlay = document.getElementById('reading-focus-overlay');
+    if (focusOverlay && focusOverlay.style.display === 'flex') {
+      closeFocusMode();
+    } else {
+      const activeCard = document.querySelector('.result-card.open');
+      if (activeCard && activeCard.dataset && activeCard.dataset.id) {
+        openFocusMode(activeCard.dataset.id);
+      } else if (typeof ALL_HADIS !== 'undefined' && ALL_HADIS && ALL_HADIS.length > 0) {
+        openFocusMode(ALL_HADIS[0].id);
+      }
+    }
+  }
+  // Escape closes any active dialog
+  if (e.key === 'Escape') {
+    closeCommandPalette();
+    closeFocusMode();
+    closeRiwayatComparison();
+    closeBottomSheet();
+    closeRawiModal();
+  }
+});
 
 function searchHadithByRawi(rawiName) {
   closeRawiModal();
