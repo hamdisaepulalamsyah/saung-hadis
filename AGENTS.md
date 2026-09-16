@@ -34,6 +34,7 @@ Setelah deploy, lakukan hard reload (`Ctrl+Shift+R`) karena PWA/service worker m
 - **Dihapus (cleanup):** Penyusun Sanad (composer), Syarah/HadeethEnc, fetch API Dorar, TTS.
 - **Dipertahankan:** Gading API (`openHadithDynamic`, `fetch('https://api.hadith.gading.dev/...')`) — untuk browsing nomor hadis tertentu nanti; jangan dilepas.
 - Halaman aktif: Beranda, Pencarian, Jelajah, Daftar Kajian, Tentang Kami.
+- **Draft Masa Depan:** `DRAFT_RENCANA_EKSPANSI_TURATS.md` — rencana pelengkapan naskah asli non-AI (Musnad Ahmad, Shahih Ibnu Hibban, dll. via Maktabah Syamilah & Sunnah.com) yang akan dieksekusi setelah fitur utama tuntas.
 
 ## Skill & Panduan Desain (Vibecoding UI Design System Blueprint)
 
