@@ -1,12 +1,12 @@
-const CACHE_NAME = "saung-hadis-cache-v82";
-const EXPECTED_VERSION = "saung-hadis-cache-v82";
+const CACHE_NAME = "saung-hadis-cache-v83";
+const EXPECTED_VERSION = "saung-hadis-cache-v83";
 
 // Core app shell — lightweight assets only (zero render blocking)
 const APP_ASSETS = [
   './',
   './index.html',
-  './index.css?v=82',
-  './app.js?v=81',
+  './index.css?v=83',
+  './app.js?v=83',
   './manifest.json',
   './hadith_library_bg.webp',
   './icon_512.png'
@@ -76,23 +76,18 @@ self.addEventListener('fetch', (e) => {
     return;
   }
 
-  // HTML navigations: serve cached index.html immediately (instant TTFB < 5ms), update in background
+  // HTML navigations: Network-first agar pembaruan UI langsung tampil seketika; fallback ke cache jika offline
   if (req.mode === 'navigate') {
     e.respondWith(
-      caches.match('./index.html').then((cached) => {
-        const netFetch = fetch('./index.html').then((networkRes) => {
+      fetch(req)
+        .then((networkRes) => {
           if (networkRes && networkRes.status === 200) {
             const resCopy = networkRes.clone();
             caches.open(CACHE_NAME).then((cache) => cache.put('./index.html', resCopy).catch(() => {}));
           }
           return networkRes;
-        }).catch(() => null);
-
-        if (cached) {
-          return cached;
-        }
-        return netFetch.then((res) => res || offlineFallback());
-      })
+        })
+        .catch(() => caches.match('./index.html').then((cached) => cached || offlineFallback()))
     );
     return;
   }
