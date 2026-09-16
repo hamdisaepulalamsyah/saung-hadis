@@ -2066,12 +2066,22 @@ function formatFawaidHTML(rawFawaid, options = {}) {
     const titleLine = lines[0].trim();
     const content = lines.slice(1).join('\n').trim();
 
+    let iconSvg = '<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="flex-shrink:0; color:var(--studio-accent);"><path d="M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2z"></path><path d="M22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z"></path></svg>';
+    const titleLower = titleLine.toLowerCase();
+    if (titleLower.includes('asbab') || titleLower.includes('sebab') || titleLower.includes('latar') || titleLower.includes('wurud')) {
+      iconSvg = '<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="flex-shrink:0; color:var(--studio-accent);"><circle cx="12" cy="12" r="10"></circle><polyline points="12 6 12 12 16 14"></polyline></svg>';
+    } else if (titleLower.includes('fiqh') || titleLower.includes('hukum') || titleLower.includes('madzhab') || titleLower.includes('istinb')) {
+      iconSvg = '<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="flex-shrink:0; color:var(--studio-accent);"><path d="M12 3v18"></path><rect x="4" y="7" width="4" height="12" rx="1"></rect><rect x="16" y="7" width="4" height="12" rx="1"></rect><path d="M4 10h16"></path></svg>';
+    } else if (titleLower.includes('tarbaw') || titleLower.includes('adab') || titleLower.includes('akhlak') || titleLower.includes('jiwa')) {
+      iconSvg = '<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="flex-shrink:0; color:var(--studio-accent);"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"></path></svg>';
+    }
+
     let headerHtml = '';
     const mTitle = titleLine.match(/^(.*?)\s*\((.*?)\)$/);
     if (mTitle) {
-      headerHtml = `<div class="fawaid-sec-header"><span class="fawaid-sec-title">${escapeHtml(mTitle[1].trim())}</span> <span class="fawaid-sec-sub">(${escapeHtml(mTitle[2].trim())})</span></div>`;
+      headerHtml = `<div class="fawaid-sec-header" style="display:flex; align-items:center; gap:8px;">${iconSvg}<span class="fawaid-sec-title">${escapeHtml(mTitle[1].trim())}</span> <span class="fawaid-sec-sub">(${escapeHtml(mTitle[2].trim())})</span></div>`;
     } else {
-      headerHtml = `<div class="fawaid-sec-header"><span class="fawaid-sec-title">${escapeHtml(titleLine)}</span></div>`;
+      headerHtml = `<div class="fawaid-sec-header" style="display:flex; align-items:center; gap:8px;">${iconSvg}<span class="fawaid-sec-title">${escapeHtml(titleLine)}</span></div>`;
     }
 
     let bodyHtml = '';
@@ -2279,8 +2289,7 @@ function buildCardDetailContent(h, q = "") {
     parallelRiwayatHtml = "";
   }
 
-  // ============ GENERATE INTERACTIVE SANAD TREE — BRANCHING MULTI-PATH ============
-  // Kumpulkan jalur sanad dari hadis paralel (Mutāba'ah/Syāhid) utk branching
+  // ============ GENERATE INTERACTIVE SANAD TREE — TIMELINE GRAPH ============
   let branchChains = [];
   try {
     const parallels = findParallelRiwayat(h);
@@ -2293,10 +2302,50 @@ function buildCardDetailContent(h, q = "") {
     }
   } catch(_) {}
 
-  let sanadTreeHtml = '<div class="sanad-container"><div class="direction-label">Alur Transmisi Hadis (Muballigh ke Mushannif) <span style="font-size:9px; text-transform:none; color:var(--accent-gold); display:block; margin-top:2px;">(Klik perawi untuk detail & pencarian)</span></div>';
+  const rawiAwalText = h.rawi_awal || (h.sanad.length > 1 ? h.sanad[1].name_translit : 'Sahabat Nabi ﷺ');
+  const mushannifText = h.sanad.length > 0 ? h.sanad[h.sanad.length - 1].name_translit : (h.rawi || '-');
 
-  // === JALUR UTAMA (vertical) ===
-  sanadTreeHtml += '<div class="sanad-primary-path">';
+  let sanadTreeHtml = `
+    <div class="sanad-container">
+      <div class="sanad-metrics-bar">
+        <div class="sanad-metric-cell">
+          <span class="sanad-metric-label">
+            <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polygon points="12 2 2 7 12 12 22 7 12 2"></polygon><polyline points="2 17 12 22 22 17"></polyline><polyline points="2 12 12 17 22 12"></polyline></svg>
+            Kedalaman Sanad
+          </span>
+          <span class="sanad-metric-val">${h.sanad.length} Tingkat Periwayatan</span>
+        </div>
+        <div class="sanad-metric-cell">
+          <span class="sanad-metric-label">
+            <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"></circle><polyline points="9 12 11 14 15 9"></polyline></svg>
+            Status Ketersambungan
+          </span>
+          <span class="sanad-metric-val">Ittiṣāl (Bersambung)</span>
+        </div>
+        <div class="sanad-metric-cell">
+          <span class="sanad-metric-label">
+            <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"></path><circle cx="12" cy="7" r="4"></circle></svg>
+            Sahabat Perdana
+          </span>
+          <span class="sanad-metric-val" title="${escapeHtml(rawiAwalText)}">${escapeHtml(rawiAwalText)}</span>
+        </div>
+        <div class="sanad-metric-cell">
+          <span class="sanad-metric-label">
+            <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"></path><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"></path></svg>
+            Mushannif Akhir
+          </span>
+          <span class="sanad-metric-val" title="${escapeHtml(mushannifText)}">${escapeHtml(mushannifText)}</span>
+        </div>
+      </div>
+      
+      <div class="direction-label" style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:8px;">
+        <span>Alur Transmisi Hadis (Muballigh ke Mushannif)</span>
+        <span style="font-size:11px; font-weight:500; color:var(--studio-muted);">Ketuk perawi untuk profil biografi &amp; jarh wa ta'dil</span>
+      </div>
+
+      <div class="sanad-timeline-track">
+  `;
+
   for (let i = 0; i < h.sanad.length; i++) {
     let r = { ...h.sanad[i] };
     const rNameL = (r.name_translit || '').toLowerCase();
@@ -2307,10 +2356,7 @@ function buildCardDetailContent(h, q = "") {
       r.name_ar = "الرسول محمد ﷺ";
       r.role = "Muballigh Al-Wahyu";
       r.status = "ma'shum";
-    }
-    // Node 1: Resolusi & Disambiguasi Sahabat langsung di bawah Nabi
-    else if (i === 1) {
-      // Perbaikan fatal: 'Malik bin Anas' di bawah Nabi adalah Sahabat Malik bin al-Huwayrith
+    } else if (i === 1) {
       if (rNameL === 'malik bin anas' || rNameL === 'malik' || (h.rawi_awal && h.rawi_awal.toLowerCase().includes('malik') && !rNameL.includes('auf') && !rNameL.includes("sha'sha"))) {
         r.name_translit = "Mālik ibn al-Ḥuwayrīts";
         r.name_ar = "مالك بن الحويرث";
@@ -2330,27 +2376,49 @@ function buildCardDetailContent(h, q = "") {
     const cleanRole = (r.role || "").replace(/'/g, "\\'");
     const cleanStatus = (r.status || "").replace(/'/g, "\\'");
 
+    let nodeIndicatorHtml = "";
+    let nodeBorderClass = "";
+    if (i === 0 || r.status === "ma'shum") {
+      nodeIndicatorHtml = `<span class="sanad-node-indicator node-mashum" title="Muballigh Al-Wahyu">ﷺ</span>`;
+      nodeBorderClass = "rc-mashum-border";
+    } else if (r.role === 'Sahabat' || r.status === 'sahabat' || i === 1) {
+      nodeIndicatorHtml = `<span class="sanad-node-indicator node-sahabat" title="Sahabat Nabi">S</span>`;
+      nodeBorderClass = "rc-sahabat-border";
+    } else if (i === h.sanad.length - 1) {
+      nodeIndicatorHtml = `<span class="sanad-node-indicator node-mushannif" title="Mushannif">${i + 1}</span>`;
+      nodeBorderClass = "rc-imam-border";
+    } else {
+      nodeIndicatorHtml = `<span class="sanad-node-indicator node-tsiqah">${i + 1}</span>`;
+      nodeBorderClass = getCredNodeClass(r.status) + "-border";
+    }
+
     sanadTreeHtml += `
-      <div class="rawi-node ${getCredNodeClass(r.status)}-border" onclick="event.stopPropagation(); showRawiDetail('${cleanNameTr}', '${cleanNameAr}', '${cleanRole}', '${cleanStatus}')" style="cursor: pointer;">
-        <div class="rawi-details">
-          <div class="rawi-title-id" style="display: flex; align-items: center; gap: 6px;">
-            <span class="translit-placeholder" data-arabic="${r.name_ar}" data-fallback="${r.name_translit}">${r.name_translit}</span>
-            <svg class="rawi-info-icon" width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" style="opacity: 0.5; transition: opacity 0.2s;"><circle cx="12" cy="12" r="10"></circle><line x1="12" y1="16" x2="12" y2="12"></line><line x1="12" y1="8" x2="12.01" y2="8"></line></svg>
+      <div class="sanad-node-card ${nodeBorderClass}" onclick="event.stopPropagation(); showRawiDetail('${cleanNameTr}', '${cleanNameAr}', '${cleanRole}', '${cleanStatus}')" title="Buka Detail &amp; Profil Perawi">
+        <div class="sanad-node-left">
+          ${nodeIndicatorHtml}
+          <div class="sanad-node-info">
+            <div class="sanad-node-name">
+              <span class="translit-placeholder" data-arabic="${r.name_ar}" data-fallback="${r.name_translit}">${r.name_translit}</span>
+            </div>
+            <div class="sanad-node-role">${r.role || 'Perawi Hadis'}</div>
           </div>
-          <div class="rawi-role">${r.role}</div>
         </div>
-        <div class="rawi-meta-ar">
-          <div class="rawi-title-ar arabic">${r.name_ar}</div>
-          <div class="rawi-cred ${getCredNodeClass(r.status)}">${getCredLabel(r.status)}</div>
+        <div class="sanad-node-right">
+          <div class="sanad-node-arabic">${r.name_ar || ''}</div>
+          <div style="display:flex; align-items:center; gap:6px;">
+            <span class="sanad-cred-pill ${getCredNodeClass(r.status)}">${getCredLabel(r.status)}</span>
+            <span class="sanad-node-click-hint">Detail <svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><line x1="5" y1="12" x2="19" y2="12"></line><polyline points="12 5 19 12 12 19"></polyline></svg></span>
+          </div>
         </div>
       </div>
     `;
+
     if (i < h.sanad.length - 1) {
       sanadTreeHtml += `
-        <div class="tree-connector">
-          <svg width="24" height="32" viewBox="0 0 24 32">
-            <line x1="12" y1="0" x2="12" y2="32" class="flow-line" />
-            <polygon points="12,32 8,24 16,24" class="flow-arrow" />
+        <div class="sanad-timeline-connector">
+          <svg width="18" height="24" viewBox="0 0 18 24">
+            <line x1="9" y1="0" x2="9" y2="24" class="sanad-flow-line" />
+            <polygon points="9,24 5,16 13,16" class="sanad-flow-arrow" />
           </svg>
         </div>
       `;
@@ -2358,56 +2426,46 @@ function buildCardDetailContent(h, q = "") {
   }
   sanadTreeHtml += '</div>';
 
-  // === JALUR CABANG (dari hadis paralel) ===
   if (branchChains.length > 0) {
-    sanadTreeHtml += '<div class="sanad-branches">';
+    sanadTreeHtml += `
+      <div class="sanad-branches">
+        <div style="font-size:12px; font-weight:700; color:var(--studio-primary); margin-bottom:8px; display:flex; align-items:center; gap:6px;">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="6" y1="3" x2="6" y2="15"></line><circle cx="18" cy="6" r="3"></circle><circle cx="6" cy="18" r="3"></circle><path d="M18 9a9 9 0 0 1-9 9"></path></svg>
+          Jalur Percabangan Penguat (Mutāba‘āt &amp; Syawāhid)
+        </div>
+    `;
     for (const branch of branchChains) {
-      const modeColor = branch.mode === 'mutabaah' ? '#2e7d32' : '#1976d2';
-      const modeLabel = branch.mode === 'mutabaah' ? "Mutāba'ah" : 'Syāhid';
+      const modeColor = branch.mode === 'mutabaah' ? '#10b981' : '#0284c7';
+      const modeLabel = branch.mode === 'mutabaah' ? "Mutāba'ah (Sahabat Sama)" : 'Syāhid (Sahabat Lain)';
       const simPct = Math.round((branch.sim || 0.5) * 100);
       sanadTreeHtml += `
-        <div class="sanad-branch-chain" style="border-left: 3px solid ${modeColor}; padding-left: 12px; margin-left: 8px; margin-bottom: 16px;">
-          <div style="display:flex; align-items:center; gap:6px; margin-bottom:6px;">
-            <span style="background:${modeColor}18; color:${modeColor}; padding:2px 8px; border-radius:12px; font-size:10px; font-weight:700;">${modeLabel}</span>
-            <span style="font-size:11px; font-weight:600; color:var(--accent-gold);">${branch.label}</span>
-            <span style="font-size:10px; color:var(--apple-grey);">(${simPct}% serupa)</span>
+        <div class="sanad-branch-chain" style="border-left: 3px solid ${modeColor};">
+          <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:6px;">
+            <div style="display:flex; align-items:center; gap:6px;">
+              <span style="background:${modeColor}18; color:${modeColor}; border:1px solid ${modeColor}40; padding:2px 8px; border-radius:12px; font-size:10.5px; font-weight:700;">${modeLabel}</span>
+              <span style="font-size:12px; font-weight:600; color:var(--studio-primary);">${branch.label}</span>
+            </div>
+            <span style="font-size:11px; color:var(--studio-muted); font-weight:500;">${simPct}% kemiripan lafaz</span>
           </div>
           <div class="sanad-branch-nodes">
       `;
-      // Render jalur cabang secara compact (horizontal chips)
       for (let i = 0; i < Math.min(branch.chain.length, 8); i++) {
         const r = branch.chain[i];
-        const chipColor = getCredNodeClass(r.status) === 'cred-sahih' ? '#2e7d32'
-          : getCredNodeClass(r.status) === 'cred-hasan' ? '#f57c00'
-          : getCredNodeClass(r.status) === 'cred-daif' ? '#c62828' : '#666';
-        sanadTreeHtml += `<span class="sanad-branch-chip" onclick="event.stopPropagation(); showRawiDetail('${(r.name_translit||'').replace(/'/g,"\\'")}', '${(r.name_ar||'').replace(/'/g,"\\'")}', '${(r.role||'').replace(/'/g,"\\'")}', '${(r.status||'').replace(/'/g,"\\'")}')" style="display:inline-flex; align-items:center; gap:3px; padding:2px 7px; margin:2px; border-radius:10px; font-size:10px; background:${chipColor}12; color:${chipColor}; border:1px solid ${chipColor}30; cursor:pointer; white-space:nowrap; transition:all .2s;">${r.name_translit||''}</span>`;
+        const chipColor = getCredNodeClass(r.status) === 'cred-sahih' ? '#10b981'
+          : getCredNodeClass(r.status) === 'cred-hasan' ? '#f59e0b'
+          : getCredNodeClass(r.status) === 'cred-daif' ? '#ef4444' : '#64748b';
+        sanadTreeHtml += `<span class="sanad-branch-chip" onclick="event.stopPropagation(); showRawiDetail('${(r.name_translit||'').replace(/'/g,"\\'")}', '${(r.name_ar||'').replace(/'/g,"\\'")}', '${(r.role||'').replace(/'/g,"\\'")}', '${(r.status||'').replace(/'/g,"\\'")}')" style="background:${chipColor}12; color:${chipColor}; border:1px solid ${chipColor}30;">${r.name_translit||''}</span>`;
         if (i < branch.chain.length - 1 && i < 7) {
-          sanadTreeHtml += '<span style="color:var(--apple-grey); font-size:9px;">→</span>';
+          sanadTreeHtml += '<span style="color:var(--studio-muted); font-size:10px;">→</span>';
         }
       }
-      if (branch.chain.length > 8) sanadTreeHtml += '<span style="font-size:9px;color:var(--apple-grey);">…</span>';
+      if (branch.chain.length > 8) sanadTreeHtml += '<span style="font-size:10px; color:var(--studio-muted);">…</span>';
       sanadTreeHtml += '</div></div>';
     }
     sanadTreeHtml += '</div>';
   }
 
-  sanadTreeHtml += `
-    <div class="sanad-info-grid" style="margin-top: 1rem;">
-      <div class="sanad-info-cell">
-        <div class="sanad-info-label">Rantai Kedalaman</div>
-        <div class="sanad-info-val">${h.sanad.length} Tingkat Periwayatan</div>
-      </div>
-      <div class="sanad-info-cell">
-        <div class="sanad-info-label">Sumber Pertama (Sahabat)</div>
-        <div class="sanad-info-val">${h.rawi_awal}</div>
-      </div>
-      <div class="sanad-info-cell">
-        <div class="sanad-info-label">Mushannif Akhir</div>
-        <div class="sanad-info-val">${h.sanad.length > 0 ? h.sanad[h.sanad.length - 1].name_translit : '-'}</div>
-      </div>
-    </div>
-  </div>
-  `;
+  sanadTreeHtml += '</div>';
 
   const isMuttafaq = isMuttafaqAlayh(h);
   const primaryBook = getPrimaryBookKey(h);
@@ -2520,79 +2578,112 @@ function buildCardDetailContent(h, q = "") {
     `;
   } else {
     faidahHtml = `
-      <div style="border: 1px dashed var(--apple-border); border-radius: 12px; padding: 26px 20px; text-align: center; background: rgba(217,119,6,0.02);">
-        <div style="font-size: 26px; margin-bottom: 8px;">📜</div>
-        <div style="font-weight: 700; font-size: 14px; color: var(--apple-dark); margin-bottom: 6px;">Fawā'id Sedang Dalam Tahap Riset Turāts</div>
-        <p style="color: var(--apple-grey); margin: 0 auto 16px; font-size: 12.5px; max-width: 500px; line-height: 1.6;">
+      <div style="border: 1px dashed var(--studio-border); border-radius: 10px; padding: 26px 20px; text-align: center; background: var(--studio-deck);">
+        <svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="var(--studio-accent)" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" style="margin: 0 auto 10px; display: block;"><path d="M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2z"></path><path d="M22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z"></path></svg>
+        <div style="font-weight: 700; font-size: 14px; color: var(--studio-primary); margin-bottom: 6px;">Fawā'id Sedang Dalam Tahap Riset Turāts</div>
+        <p style="color: var(--studio-muted); margin: 0 auto 16px; font-size: 12.5px; max-width: 500px; line-height: 1.6;">
           Poin-poin istinbāṭ hukum dan faidah fiqhiyyah untuk riwayat ini sedang dianalisis mendalam dari kutub syurūḥ mu'tamad melalui multi-agent pipeline Saung Hadis.
         </p>
         ${isAdminActive() ? `
           <button class="export-btn admin-audit-btn" onclick="openAdminAuditModal('${h.id}')" style="padding: 7px 16px; font-size: 12px;">
-            <span>⚡</span> Jalankan Audit Fawā'id 9Router Sekarang
+            <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" style="margin-right: 5px;"><polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"></polygon></svg>
+            Jalankan Audit Fawā'id 9Router Sekarang
           </button>
         ` : ''}
       </div>
     `;
   }
 
+  const primaryBookObj = primaryBook && TRANSLIT_REGISTRY.books[primaryBook];
+  const bookDisplayName = primaryBookObj ? primaryBookObj.translit : (h.rawi || 'Kutub at-Turāts');
+  const hadithNoDisplay = h.no || (h.sources && h.sources[0] && (h.sources[0].match(/No\.?\s*(\d+)/i) || [])[1]) || '';
+
   return `
+    <!-- 1. HERO READING WELL (MATAN NABAWI & TERJEMAHAN) -->
+    <div class="tahqiq-hero-well">
+      <div class="tahqiq-hero-header">
+        <div class="tahqiq-hero-badge-group">
+          <span class="tahqiq-hero-source-pill">
+            <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"></path><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"></path></svg>
+            ${escapeHtml(bookDisplayName)}${hadithNoDisplay ? ' · No. ' + escapeHtml(hadithNoDisplay) : ''}
+          </span>
+          <span class="tahqiq-hero-rasm">Matan Nabawi · Rasm Utsmani</span>
+        </div>
+        <div class="tahqiq-hero-actions">
+          <button class="tahqiq-btn-action" onclick="adjustArabicFontSize('${h.id}', -2)" title="Perkecil Ukuran Teks Arab" aria-label="Perkecil Ukuran Arab">A-</button>
+          <button class="tahqiq-btn-action" onclick="adjustArabicFontSize('${h.id}', 2)" title="Perbesar Ukuran Teks Arab" aria-label="Perbesar Ukuran Arab">A+</button>
+          <button class="tahqiq-btn-action" onclick="copyMatanOnly('${h.id}', event)" title="Salin Matan Arab Saja">
+            <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="9" width="13" height="13" rx="2" ry="2"></rect><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path></svg>
+            Salin Arab
+          </button>
+          <button class="tahqiq-btn-action" onclick="copyHadithReport('${h.id}')" title="Salin Laporan Hadis Lengkap (Arab + Latin + Terjemahan)">
+            <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"></path><polyline points="14 2 14 8 20 8"></polyline><line x1="16" y1="13" x2="8" y2="13"></line><line x1="16" y1="17" x2="8" y2="17"></line></svg>
+            Salin Lengkap
+          </button>
+          <button class="tahqiq-btn-action" onclick="shareWhatsApp('${h.id}')" title="Bagikan ke WhatsApp">
+            <svg width="12" height="12" viewBox="0 0 24 24" fill="currentColor"><path d="M.057 24l1.687-6.163a11.867 11.867 0 0 1-1.587-5.946C.16 5.335 5.495 0 12.05 0a11.82 11.82 0 0 1 8.413 3.488 11.82 11.82 0 0 1 3.48 8.414c-.003 6.557-5.338 11.892-11.893 11.892a11.9 11.9 0 0 1-5.688-1.448L.057 24zM12.05 21.84c1.79 0 3.462-.476 4.96-1.31l.35-.21 3.556 1.868-.953-3.39.232-.383a9.84 9.84 0 0 0 1.62-5.43c-.003-5.45-4.44-9.888-9.89-9.888-2.645 0-5.13 1.03-7.008 2.908a9.83 9.83 0 0 0-2.88 7.01c.003 5.45 4.44 9.888 9.89 9.888z"/></svg>
+            WhatsApp
+          </button>
+          ${isAdminActive() ? `
+            <button class="tahqiq-btn-action admin-audit-btn" onclick="openAdminAuditModal('${h.id}')" title="Audit Ulang Mendalam 9Router (Khusus Admin)">
+              <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"></polygon></svg>
+              Audit 9Router
+            </button>
+          ` : ''}
+        </div>
+      </div>
+      <div class="tahqiq-matan-arabic arabic" id="matan-block-${h.id}">${highlightedArabic}</div>
+      <div class="tahqiq-trans-block">
+        <div class="tahqiq-trans-label">
+          <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2z"></path><path d="M22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z"></path></svg>
+          Terjemahan Resmi Bahasa Indonesia
+        </div>
+        <p class="tahqiq-trans-text">${highlightedTerjemah}</p>
+      </div>
+    </div>
+
+    <!-- 2. SEGMENTED TABS CONTROLLER (shadcn/ui Style) -->
     <div class="detail-toolbar">
-      <div class="tab-row" style="margin-bottom: 0;">
-        <button class="tab-btn active" onclick="switchTab('matan', this)">Matan <span class="hide-mobile">&amp; Terjemah</span></button>
-        <button class="tab-btn" onclick="switchTab('sanad', this)"><span class="hide-mobile">Silsilah </span>Sanad</button>
-        <button class="tab-btn" onclick="switchTab('hukum', this)"><span class="hide-mobile">Status </span>Hukum</button>
-        ${(etaS && etaS.length > 0) ? `<button class="tab-btn" onclick="switchTab('syarah', this)">Syarah<span class="hide-mobile"> Turāts</span> <span class="tab-count-badge">${etaS.length}</span></button>` : ''}
-        ${hasGenuineFawaid ? `<button class="tab-btn" onclick="switchTab('faidah', this)">Faidah<span class="hide-mobile"> Hadis</span> <span class="tab-count-badge">${fawaidPointCount}</span></button>` : `<button class="tab-btn" onclick="switchTab('faidah', this)">Faidah<span class="hide-mobile"> Hadis</span></button>`}
-        <button class="tab-btn" onclick="switchTab('takhrij', this)">Takhrij<span class="hide-mobile"> &amp; Mukhrij</span></button>
-      </div>
-      <button class="export-btn" onclick="shareWhatsApp('${h.id}')" title="Bagikan ke WhatsApp"><svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor" style="margin-right:6px;"><path d="M.057 24l1.687-6.163a11.867 11.867 0 0 1-1.587-5.946C.16 5.335 5.495 0 12.05 0a11.82 11.82 0 0 1 8.413 3.488 11.82 11.82 0 0 1 3.48 8.414c-.003 6.557-5.338 11.892-11.893 11.892a11.9 11.9 0 0 1-5.688-1.448L.057 24zM12.05 21.84c1.79 0 3.462-.476 4.96-1.31l.35-.21 3.556 1.868-.953-3.39.232-.383a9.84 9.84 0 0 0 1.62-5.43c-.003-5.45-4.44-9.888-9.89-9.888-2.645 0-5.13 1.03-7.008 2.908a9.83 9.83 0 0 0-2.88 7.01c.003 5.45 4.44 9.888 9.89 9.888z"/></svg>WhatsApp</button>
-      <button class="export-btn" onclick="shareHadith('${h.id}')" title="Bagikan / Salin Teks"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" style="margin-right:6px;"><circle cx="18" cy="5" r="3"></circle><circle cx="6" cy="12" r="3"></circle><circle cx="18" cy="19" r="3"></circle><line x1="8.59" y1="13.51" x2="15.42" y2="17.49"></line><line x1="15.41" y1="6.51" x2="8.59" y2="10.49"></line></svg>Bagikan</button>
-      <button class="export-btn" onclick="copyHadithReport('${h.id}')" title="Salin Laporan Hadis Lengkap">
-        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" style="margin-right: 6px;">
-          <rect x="9" y="9" width="13" height="13" rx="2" ry="2"></rect>
-          <path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path>
-        </svg>
-        Salin Laporan Hadis
-      </button>
-      ${isAdminActive() ? `
-        <button class="export-btn admin-audit-btn" onclick="openAdminAuditModal('${h.id}')" title="Audit Ulang Mendalam 9Router (Khusus Admin)">
-          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" style="margin-right: 4px;">
-            <polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"></polygon>
-          </svg>
-          Audit 9Router
+      <div class="tab-row" role="tablist">
+        <button class="tab-btn active" role="tab" onclick="switchTab('sanad', this)">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="6" y1="3" x2="6" y2="15"></line><circle cx="18" cy="6" r="3"></circle><circle cx="6" cy="18" r="3"></circle><path d="M18 9a9 9 0 0 1-9 9"></path></svg>
+          Silsilah Sanad
         </button>
-      ` : ''}
-    </div>
-
-    <div class="tab-panel active tab-panel-matan" style="position: relative;">
-      <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 10px; flex-wrap: wrap; gap: 8px;">
-        <div style="display: flex; align-items: center; gap: 6px;">
-          <span style="font-size: 11px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.05em; color: var(--tadhhib-gold);">Matan Nabawi</span>
-          <span style="font-size: 11px; color: var(--apple-grey);">· Rasm Utsmani</span>
-        </div>
-        <div class="arabic-tools-bar" style="display: flex; align-items: center; gap: 6px;">
-          <button class="export-btn" style="padding: 3px 8px; font-size: 11px;" onclick="adjustArabicFontSize('${h.id}', -2)" title="Perkecil Ukuran Teks Arab">A-</button>
-          <button class="export-btn" style="padding: 3px 8px; font-size: 11px;" onclick="adjustArabicFontSize('${h.id}', 2)" title="Perbesar Ukuran Teks Arab">A+</button>
-          <button class="export-btn" style="padding: 3px 8px; font-size: 11px;" onclick="copyMatanOnly('${h.id}', event)" title="Salin Matan Arab Saja">Salin Arab</button>
-        </div>
-      </div>
-      <div class="matan-block arabic" id="matan-block-${h.id}" style="margin-top: 0; padding-right: 8px;">${highlightedArabic}</div>
-      <div class="trans-block">
-        <div class="trans-label">Terjemahan Resmi Indonesia</div>
-        ${highlightedTerjemah}
+        <button class="tab-btn" role="tab" onclick="switchTab('hukum', this)">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"></path><polyline points="9 12 11 14 15 10"></polyline></svg>
+          Status &amp; Nuqqād
+        </button>
+        <button class="tab-btn" role="tab" onclick="switchTab('faidah', this)">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2z"></path><path d="M22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z"></path></svg>
+          Fawā'id Hadis ${hasGenuineFawaid ? `<span class="tab-count-badge">${fawaidPointCount}</span>` : ''}
+        </button>
+        <button class="tab-btn" role="tab" onclick="switchTab('takhrij', this)">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polygon points="12 2 2 7 12 12 22 7 12 2"></polygon><polyline points="2 17 12 22 22 17"></polyline><polyline points="2 12 12 17 22 12"></polyline></svg>
+          Takhrīj &amp; Mukhrīj
+        </button>
+        ${(etaS && etaS.length > 0) ? `
+          <button class="tab-btn" role="tab" onclick="switchTab('syarah', this)">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"></path><polyline points="14 2 14 8 20 8"></polyline><line x1="16" y1="13" x2="8" y2="13"></line><line x1="16" y1="17" x2="8" y2="17"></line></svg>
+            Syarah Turāts <span class="tab-count-badge">${etaS.length}</span>
+          </button>` : ''}
       </div>
     </div>
 
-    <div class="tab-panel tab-panel-sanad">
+    <!-- TAB PANEL 0: ALIAS MATAN (UNTUK KOMPATIBILITAS SKRIP LAMA) -->
+    <div class="tab-panel tab-panel-matan" style="display: none;" aria-hidden="true"></div>
+
+    <!-- TAB PANEL 1: SILSILAH SANAD (ACTIVE DEFAULT) -->
+    <div class="tab-panel active tab-panel-sanad" style="display: block;">
       ${sanadTreeHtml}
     </div>
 
+    <!-- TAB PANEL 2: STATUS HUKUM & NUQQĀD -->
     <div class="tab-panel tab-panel-hukum">
       <div class="hukum-auth-card">
         <div class="hukum-auth-title">
           <div>
-            <div style="font-size: 11px; text-transform: uppercase; letter-spacing: 0.5px; color: var(--accent-gold); font-weight: 700; margin-bottom: 3px;">Otentisitas &amp; Martabat Hadis</div>
-            <div style="font-size: 17px; font-weight: 700; color: var(--apple-dark);" class="scholarly-translit">
+            <div style="font-size: 11px; text-transform: uppercase; letter-spacing: 0.5px; color: var(--studio-accent); font-weight: 700; margin-bottom: 3px;">Otentisitas &amp; Martabat Hadis</div>
+            <div style="font-size: 17px; font-weight: 700; color: var(--studio-primary);" class="scholarly-translit">
               ${authTitle} <span class="arabic" style="font-size: 15px; font-weight: normal; opacity: 0.9; margin-left: 4px;">(${authArabic})</span>
             </div>
           </div>
@@ -2608,63 +2699,81 @@ function buildCardDetailContent(h, q = "") {
       </div>
 
       <!-- 5 Kaidah Keshahihan Hadis (Al-Qawa'id al-Khamsah) -->
-      <div class="kaidah-khamsah-card" style="margin-top: 1.25rem; background: var(--studio-deck); border: 1px solid var(--apple-border); border-radius: 12px; padding: 14px 16px;">
+      <div class="kaidah-khamsah-card" style="margin-top: 1.25rem; background: var(--studio-deck); border: 1px solid var(--studio-border); border-radius: 10px; padding: 14px 16px;">
         <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 8px;">
-          <div style="font-size: 11.5px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.04em; color: var(--tadhhib-gold); display: flex; align-items: center; gap: 6px;">
+          <div style="font-size: 11.5px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.04em; color: var(--studio-accent); display: flex; align-items: center; gap: 6px;">
+            <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"></circle><polyline points="9 12 11 14 15 9"></polyline></svg>
             <span>5 Rukun Keshahihan Hadis (القواعد الخمسة)</span>
           </div>
-          <span style="font-size: 10.5px; color: var(--apple-grey);">Kaidah Ulama Hadis</span>
+          <span style="font-size: 10.5px; color: var(--studio-muted);">Standar Mu‘tamad Nuqqād</span>
         </div>
-        <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 8px; font-size: 11.5px; color: var(--apple-dark);">
-          <div style="padding: 6px 10px; background: var(--studio-surface); border-radius: 8px; border: 1px solid var(--apple-border);">
-            <strong style="color: var(--zanjar-green);">1. Ittiṣāl as-Sanad</strong><br>
-            <span style="color: var(--apple-grey); font-size: 10.5px;">Sanad bersambung tanpa celah perawi terputus.</span>
+        <div class="kaidah-khamsah-grid">
+          <div class="kaidah-khamsah-item">
+            <svg class="kaidah-khamsah-check" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"></polyline></svg>
+            <div>
+              <strong style="color: var(--studio-primary); font-size: 12px;">1. Ittiṣāl as-Sanad</strong><br>
+              <span style="color: var(--studio-muted); font-size: 11px;">Sanad bersambung sempurna tanpa celah perawi gugur.</span>
+            </div>
           </div>
-          <div style="padding: 6px 10px; background: var(--studio-surface); border-radius: 8px; border: 1px solid var(--apple-border);">
-            <strong style="color: var(--zanjar-green);">2. ‘Adālah ar-Ruwāh</strong><br>
-            <span style="color: var(--apple-grey); font-size: 10.5px;">Seluruh perawi bertaqwa, lurus, dan menjaga muru'ah.</span>
+          <div class="kaidah-khamsah-item">
+            <svg class="kaidah-khamsah-check" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"></polyline></svg>
+            <div>
+              <strong style="color: var(--studio-primary); font-size: 12px;">2. ‘Adālah ar-Ruwāh</strong><br>
+              <span style="color: var(--studio-muted); font-size: 11px;">Seluruh perawi bertaqwa, lurus, dan menjaga muru'ah.</span>
+            </div>
           </div>
-          <div style="padding: 6px 10px; background: var(--studio-surface); border-radius: 8px; border: 1px solid var(--apple-border);">
-            <strong style="color: var(--zanjar-green);">3. Ḍabṭ ar-Ruwāh</strong><br>
-            <span style="color: var(--apple-grey); font-size: 10.5px;">Kekokohan ingatan hafalan dan catatan naskah.</span>
+          <div class="kaidah-khamsah-item">
+            <svg class="kaidah-khamsah-check" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"></polyline></svg>
+            <div>
+              <strong style="color: var(--studio-primary); font-size: 12px;">3. Ḍabṭ ar-Ruwāh</strong><br>
+              <span style="color: var(--studio-muted); font-size: 11px;">Kekokohan ingatan hafalan dan presisi catatan naskah.</span>
+            </div>
           </div>
-          <div style="padding: 6px 10px; background: var(--studio-surface); border-radius: 8px; border: 1px solid var(--apple-border);">
-            <strong style="color: var(--zanjar-green);">4. Salāmah minasy-Syudhūdz</strong><br>
-            <span style="color: var(--apple-grey); font-size: 10.5px;">Tidak menyelisih perawi yang lebih tsiqah.</span>
+          <div class="kaidah-khamsah-item">
+            <svg class="kaidah-khamsah-check" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"></polyline></svg>
+            <div>
+              <strong style="color: var(--studio-primary); font-size: 12px;">4. Salāmah minasy-Syudhūdz</strong><br>
+              <span style="color: var(--studio-muted); font-size: 11px;">Tidak menyelisihi periwayatan rawi yang lebih tsiqah.</span>
+            </div>
           </div>
-          <div style="padding: 6px 10px; background: var(--studio-surface); border-radius: 8px; border: 1px solid var(--apple-border);">
-            <strong style="color: var(--zanjar-green);">5. Salāmah minal-‘Illah</strong><br>
-            <span style="color: var(--apple-grey); font-size: 10.5px;">Bebas cacat tersembunyi yang merusak keshahihan.</span>
+          <div class="kaidah-khamsah-item">
+            <svg class="kaidah-khamsah-check" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"></polyline></svg>
+            <div>
+              <strong style="color: var(--studio-primary); font-size: 12px;">5. Salāmah minal-‘Illah</strong><br>
+              <span style="color: var(--studio-muted); font-size: 11px;">Terbebas dari cacat tersembunyi yang merusak keshahihan.</span>
+            </div>
           </div>
         </div>
       </div>
 
-      <div class="section-label" style="margin-top: 1.75rem; margin-bottom: 0.5rem;">Penilaian Para Muḥaddits &amp; Nuqqād</div>
-      <div style="font-size: 12px; color: var(--apple-grey); margin-bottom: 0.75rem;">Verifikasi derajat riwayat dari para ulama dan pakar kritik hadis:</div>
+      <div class="section-label" style="margin-top: 1.5rem; margin-bottom: 0.5rem;">Penilaian Para Muḥaddits &amp; Nuqqād</div>
+      <div style="font-size: 12px; color: var(--studio-muted); margin-bottom: 0.75rem;">Verifikasi derajat riwayat dari para pakar tahqiq dan kritik hadis:</div>
 
       ${gradingRowsHtml ? `
-        <div style="border: 1px solid var(--apple-border); border-radius: 12px; overflow: hidden;">${gradingRowsHtml}</div>
+        <div style="border: 1px solid var(--studio-border); border-radius: 8px; overflow: hidden;">${gradingRowsHtml}</div>
       ` : `
-        <div class="grading-row" style="border: 1px solid var(--apple-border); border-radius: 12px;">
+        <div class="grading-row" style="border: 1px solid var(--studio-border); border-radius: 8px;">
           <div style="flex: 1;">
             <div style="display: flex; justify-content: space-between; align-items: center; gap: 8px;">
-              <span style="font-weight: 700; font-size: 13px; color: var(--apple-dark);">${escapeHtml(h.rawi || 'Kutub at-Turāts')}</span>
+              <span style="font-weight: 700; font-size: 13px; color: var(--studio-primary);">${escapeHtml(h.rawi || 'Kutub at-Turāts')}</span>
               <span class="badge ${getBadgeClass(h.status)}" style="font-size: 10px; padding: 2px 8px;">${getBadgeTranslitLabel(h.status, true)}</span>
             </div>
-            <div style="font-size: 12px; color: var(--text-muted); margin-top: 4px; line-height: 1.5;">${escapeHtml(h.hukum_detail || 'Penilaian termaktub dalam naskah tahqiq kitab induk hadis.')}</div>
-            <div style="font-size: 11px; color: var(--apple-grey); margin-top: 4px;">Sumber: Manuskrip &amp; Kitab Cetak Mu‘tamad</div>
+            <div style="font-size: 12px; color: var(--studio-muted); margin-top: 4px; line-height: 1.5;">${escapeHtml(h.hukum_detail || 'Penilaian termaktub dalam naskah tahqiq kitab induk hadis.')}</div>
+            <div style="font-size: 11px; color: var(--studio-muted); margin-top: 4px;">Sumber: Manuskrip &amp; Kitab Cetak Mu‘tamad</div>
           </div>
         </div>
       `}
     </div>
 
+    <!-- TAB PANEL 3: SYARAH TURĀTS -->
     <div class="tab-panel tab-panel-syarah">
       <div class="section-label" style="margin-bottom: 1rem;">
-        <span>Syarah Hadis Klasik (Domain Publik)</span>
+        <span>Syarah Hadis Klasik (Karya Para Imam Turats)</span>
       </div>
       ${syarahHtml}
     </div>
 
+    <!-- TAB PANEL 4: FAWĀ'ID HADIS -->
     <div class="tab-panel tab-panel-faidah">
       <div class="section-label" style="margin-bottom: 1rem;">
         <span>Fawā'id &amp; Kandungan Hukum</span>
@@ -2672,13 +2781,14 @@ function buildCardDetailContent(h, q = "") {
       ${faidahHtml}
     </div>
 
+    <!-- TAB PANEL 5: TAKHRĪJ & MUKHRĪJ -->
     <div class="tab-panel tab-panel-takhrij">
       <div class="section-label" style="margin-bottom: 0.75rem;">
         <span>Takhrij &amp; Riwayat Paralel (Mutāba‘āt &amp; Syawāhid)</span>
       </div>
       ${parallelRiwayatHtml || `
-        <div class="empty" style="padding: 16px; text-align: center; margin-bottom: 1.25rem;">
-          <p style="color: var(--apple-grey); margin: 0; font-size: 13px;">Tidak ditemukan riwayat serupa langsung di kitab lain untuk hadis ini.</p>
+        <div class="empty" style="padding: 16px; text-align: center; margin-bottom: 1.25rem; border: 1px dashed var(--studio-border); border-radius: 8px;">
+          <p style="color: var(--studio-muted); margin: 0; font-size: 13px;">Tidak ditemukan riwayat serupa langsung di kitab lain untuk hadis ini.</p>
         </div>
       `}
 
@@ -2733,10 +2843,10 @@ async function toggleCard(headerEl) {
           const content = buildCardDetailContent(h, q);
           det.innerHTML = content;
           det.setAttribute('data-loaded', 'true');
-          // CRITICAL: Force first tab visible via inline style
-          const firstPanel = det.querySelector('.tab-panel-matan');
+          // CRITICAL: Force active tab visible via inline style
+          const firstPanel = det.querySelector('.tab-panel.active') || det.querySelector('.tab-panel-sanad') || det.querySelector('.tab-panel');
           if (firstPanel) firstPanel.style.display = 'block';
-          const firstBtn = det.querySelector('.tab-btn');
+          const firstBtn = det.querySelector('.tab-btn.active') || det.querySelector('.tab-btn');
           if (firstBtn) { firstBtn.classList.add('active'); firstBtn.style.fontWeight = '700'; }
           // Resolve transliterations inside the newly rendered tabs
           resolveTransliterationPlaceholders();
@@ -4520,9 +4630,9 @@ async function openHadithFromJelajah(id, skipPush = false) {
         det.style.display = 'block';
         det.classList.add('open');
         tog.classList.add('open');
-        const firstPanel = det.querySelector('.tab-panel-matan');
+        const firstPanel = det.querySelector('.tab-panel.active') || det.querySelector('.tab-panel-sanad') || det.querySelector('.tab-panel');
         if (firstPanel) firstPanel.style.display = 'block';
-        const firstBtn = det.querySelector('.tab-btn');
+        const firstBtn = det.querySelector('.tab-btn.active') || det.querySelector('.tab-btn');
         if (firstBtn) { firstBtn.classList.add('active'); firstBtn.style.fontWeight = '700'; }
       }
       
@@ -4547,10 +4657,10 @@ async function openHadithFromJelajah(id, skipPush = false) {
           const content = buildCardDetailContent(hadis, q);
           det.innerHTML = content;
           det.setAttribute('data-loaded', 'true');
-          // CRITICAL: Force first tab visible via inline style
-          const firstPanel2 = det.querySelector('.tab-panel-matan');
+          // CRITICAL: Force active tab visible via inline style
+          const firstPanel2 = det.querySelector('.tab-panel.active') || det.querySelector('.tab-panel-sanad') || det.querySelector('.tab-panel');
           if (firstPanel2) firstPanel2.style.display = 'block';
-          const firstBtn2 = det.querySelector('.tab-btn');
+          const firstBtn2 = det.querySelector('.tab-btn.active') || det.querySelector('.tab-btn');
           if (firstBtn2) { firstBtn2.classList.add('active'); firstBtn2.style.fontWeight = '700'; }
           resolveTransliterationPlaceholders();
           // Lazy-load parallel index in idle without blocking main thread
@@ -4562,8 +4672,8 @@ async function openHadithFromJelajah(id, skipPush = false) {
                   const content2 = buildCardDetailContent(hadis, q);
                   det.innerHTML = content2;
                   det.setAttribute('data-loaded', 'true');
-                  // CRITICAL: Force first tab visible after parallel re-render
-                  const fp3 = det.querySelector('.tab-panel-matan');
+                  // CRITICAL: Force active tab visible after parallel re-render
+                  const fp3 = det.querySelector('.tab-panel.active') || det.querySelector('.tab-panel-sanad') || det.querySelector('.tab-panel');
                   if (fp3) fp3.style.display = 'block';
                   resolveTransliterationPlaceholders();
                 } catch(e) { console.warn('[parallel re-render error]', e); }

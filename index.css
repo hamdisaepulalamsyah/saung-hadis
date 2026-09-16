@@ -1354,108 +1354,298 @@ body.light-theme .search-btn,
 }
 
 /* --------------------------------------------------------------------------
-   FOLIO TABS SYSTEM (LISĀN AL-KITĀB / BOOKMARK TABS)
+   TAHQIQ FOLIO DETAIL SYSTEM (SEGMENTED TAHQIQ FOLIO)
+   Adopting shadcn/ui Craftsmanship & Turats Standards
    -------------------------------------------------------------------------- */
 .card-detail {
-  border-top: 1px solid var(--line-ruling);
-  padding: 1.75rem 2rem;
-  background: var(--paper-subtle);
+  border-top: 1px solid var(--studio-border);
+  padding: 1.5rem;
+  background: var(--studio-deck);
+  border-bottom-left-radius: var(--studio-radius, 8px);
+  border-bottom-right-radius: var(--studio-radius, 8px);
 }
 
+@media (max-width: 640px) {
+  .card-detail {
+    padding: 1rem 0.85rem;
+  }
+}
+
+/* 1. HERO READING WELL (MATAN NABAWI & TERJEMAHAN) */
+.tahqiq-hero-well {
+  background: var(--studio-surface);
+  border: 1px solid var(--studio-border);
+  border-radius: 10px;
+  overflow: hidden;
+  box-shadow: var(--shadow-xs);
+  margin-bottom: 1.25rem;
+}
+
+.tahqiq-hero-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 10px 16px;
+  background: var(--studio-deck);
+  border-bottom: 1px solid var(--studio-border);
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.tahqiq-hero-badge-group {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+
+.tahqiq-hero-source-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  font-size: 11.5px;
+  font-weight: 700;
+  color: var(--studio-primary);
+  background: var(--studio-surface);
+  border: 1px solid var(--studio-border);
+  padding: 3px 9px;
+  border-radius: 6px;
+  letter-spacing: -0.01em;
+}
+
+.tahqiq-hero-rasm {
+  font-size: 11px;
+  color: var(--studio-muted);
+  font-weight: 500;
+}
+
+.tahqiq-hero-actions {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  flex-wrap: wrap;
+}
+
+.tahqiq-btn-action {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 5px;
+  background: var(--studio-surface);
+  border: 1px solid var(--studio-border);
+  border-radius: 6px;
+  padding: 4px 10px;
+  font-size: 12px;
+  font-weight: 500;
+  color: var(--studio-muted);
+  cursor: pointer;
+  transition: all 0.15s ease;
+  line-height: 1.4;
+}
+
+.tahqiq-btn-action:hover {
+  border-color: var(--studio-accent);
+  color: var(--studio-primary);
+  background: var(--studio-hover);
+}
+
+.tahqiq-matan-arabic {
+  font-family: var(--font-arabic, 'Amiri', serif);
+  font-size: 24px;
+  line-height: 2.3;
+  direction: rtl;
+  text-align: right;
+  color: var(--studio-primary);
+  padding: 1.5rem 1.75rem;
+  background: var(--studio-surface);
+  word-spacing: 2px;
+}
+
+@media (max-width: 640px) {
+  .tahqiq-matan-arabic {
+    font-size: 21px;
+    line-height: 2.1;
+    padding: 1.25rem 1rem;
+  }
+}
+
+.tahqiq-trans-block {
+  padding: 1.25rem 1.75rem;
+  background: var(--studio-deck);
+  border-top: 1px solid var(--studio-border);
+  border-left: 3.5px solid var(--studio-accent);
+}
+
+@media (max-width: 640px) {
+  .tahqiq-trans-block {
+    padding: 1rem;
+  }
+}
+
+.tahqiq-trans-label {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 11px;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  color: var(--studio-accent);
+  margin-bottom: 6px;
+}
+
+.tahqiq-trans-text {
+  font-family: var(--font-editorial, var(--font-latin));
+  font-size: 14.5px;
+  line-height: 1.75;
+  color: var(--studio-primary);
+  margin: 0;
+}
+
+/* 2. SEGMENTED DETAIL CONTROLLER (shadcn/ui Tabs Style) */
 .detail-toolbar {
   display: flex;
   flex-wrap: wrap;
   align-items: center;
   justify-content: space-between;
-  gap: 12px;
-  margin-bottom: 1.5rem;
-  border-bottom: 1px solid var(--line-ruling);
-  padding-bottom: 6px;
+  gap: 10px;
+  margin: 1.25rem 0 1rem;
+  padding: 0;
+  border-bottom: none;
 }
 
 .tab-row {
-  display: flex;
-  gap: 2px;
+  display: inline-flex;
+  align-items: center;
+  background: var(--studio-hover);
+  border: 1px solid var(--studio-border);
+  border-radius: 8px;
+  padding: 3px;
+  gap: 3px;
   overflow-x: auto;
+  max-width: 100%;
   scrollbar-width: none;
 }
+
 .tab-row::-webkit-scrollbar { display: none; }
 
 .tab-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
   background: transparent;
   border: none;
-  border-bottom: 2px solid transparent;
-  padding: 8px 12px;
+  border-radius: 6px;
+  padding: 6px 12px;
   font-family: var(--font-latin);
-  font-size: 13px;
+  font-size: 12.5px;
   font-weight: 500;
-  color: var(--ink-secondary);
+  color: var(--studio-muted);
   cursor: pointer;
   transition: all 0.15s ease;
   white-space: nowrap;
 }
-.tab-btn:hover {
-  color: var(--ink-primary);
+
+.tab-btn:hover:not(.active) {
+  color: var(--studio-primary);
+  background: rgba(125, 125, 125, 0.08);
 }
+
 .tab-btn.active {
-  color: var(--tadhhib-gold);
+  color: var(--studio-primary);
+  font-weight: 600;
+  background: var(--studio-surface);
+  box-shadow: 0 1px 2px rgba(0, 0, 0, 0.06);
+  border: 1px solid var(--studio-border);
+}
+
+.tab-btn svg {
+  flex-shrink: 0;
+  opacity: 0.85;
+}
+
+.tab-btn.active svg {
+  opacity: 1;
+  color: var(--studio-accent);
+}
+
+.tab-count-badge {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 1px 6px;
+  font-size: 10.5px;
   font-weight: 700;
-  border-bottom-color: var(--tadhhib-gold);
+  border-radius: 10px;
+  background: var(--studio-hover);
+  color: var(--studio-primary);
+  border: 1px solid var(--studio-border);
+  margin-left: 2px;
+}
+
+.tab-btn.active .tab-count-badge {
+  background: var(--studio-accent-subtle);
+  color: var(--studio-accent);
+  border-color: var(--studio-accent-border);
 }
 
 .export-btn {
   display: inline-flex;
   align-items: center;
-  background: var(--paper-surface);
-  border: 1px solid var(--line-ruling);
+  background: var(--studio-surface);
+  border: 1px solid var(--studio-border);
   border-radius: 6px;
-  padding: 6px 10px;
+  padding: 5px 10px;
   font-size: 12px;
   font-weight: 500;
-  color: var(--ink-secondary);
+  color: var(--studio-muted);
   cursor: pointer;
   transition: all 0.15s ease;
 }
+
 .export-btn:hover {
-  border-color: var(--tadhhib-gold);
-  color: var(--tadhhib-gold);
+  border-color: var(--studio-accent);
+  color: var(--studio-primary);
+  background: var(--studio-hover);
 }
 
 .tab-panel {
   display: none;
-  animation: tabFade 0.2s ease;
+  animation: tabFade 0.18s ease-out;
 }
+
 .tab-panel.active {
   display: block;
 }
+
 @keyframes tabFade {
-  from { opacity: 0; }
-  to { opacity: 1; }
+  from { opacity: 0; transform: translateY(2px); }
+  to { opacity: 1; transform: translateY(0); }
 }
 
-/* Matan & Translation in Tab View */
+/* Legacy alias backwards-compatibility */
 .matan-block {
   font-family: var(--font-arabic);
   font-size: 24px;
-  line-height: 2.2;
+  line-height: 2.3;
   direction: rtl;
   text-align: right;
-  color: var(--ink-primary);
-  background: var(--paper-surface);
-  border: 1px solid var(--line-ruling);
-  border-right: 4px solid var(--tadhhib-gold);
+  color: var(--studio-primary);
+  background: var(--studio-surface);
+  border: 1px solid var(--studio-border);
+  border-right: 4px solid var(--studio-accent);
   border-radius: 8px;
   padding: 1.5rem;
   margin-bottom: 1.5rem;
 }
 .trans-block {
-  font-family: var(--font-editorial);
-  font-size: 16px;
-  line-height: 1.7;
-  color: var(--ink-primary);
-  background: var(--paper-surface);
-  border: 1px solid var(--line-ruling);
-  border-left: 3px solid var(--lazward-blue);
+  font-family: var(--font-editorial, var(--font-latin));
+  font-size: 15px;
+  line-height: 1.75;
+  color: var(--studio-primary);
+  background: var(--studio-deck);
+  border: 1px solid var(--studio-border);
+  border-left: 3.5px solid var(--studio-accent);
   border-radius: 8px;
   padding: 1.25rem 1.5rem;
 }
@@ -1465,7 +1655,7 @@ body.light-theme .search-btn,
   font-weight: 700;
   text-transform: uppercase;
   letter-spacing: 0.04em;
-  color: var(--tadhhib-gold);
+  color: var(--studio-accent);
   margin-bottom: 6px;
 }
 
@@ -1557,214 +1747,444 @@ body.light-theme .search-btn,
 }
 
 /* --------------------------------------------------------------------------
-   INTERACTIVE SANAD TREE (VISUAL DELIGHT CENTERPIECE)
-   Clean genealogical pedigree diagram with generational badges
+   3. SILSILAH SANAD TIMELINE & TRANSMISSION GRAPH
+   Clean genealogical timeline with generational indicators and clear affordances
    -------------------------------------------------------------------------- */
 .sanad-container {
-  padding: 1.5rem;
-  background: var(--paper-surface);
-  border: 1px solid var(--line-ruling);
+  padding: 1.25rem;
+  background: var(--studio-surface);
+  border: 1px solid var(--studio-border);
   border-radius: 10px;
-}
-.direction-label {
-  font-size: 12px;
-  font-weight: 600;
-  color: var(--ink-muted);
-  text-align: center;
-  margin-bottom: 1.25rem;
-  padding-bottom: 0.5rem;
-  border-bottom: 1px dashed var(--line-ruling);
+  box-shadow: var(--shadow-xs);
 }
 
-.sanad-primary-path {
+@media (max-width: 640px) {
+  .sanad-container {
+    padding: 1rem 0.75rem;
+  }
+}
+
+.sanad-metrics-bar {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(135px, 1fr));
+  gap: 8px;
+  margin-bottom: 1.25rem;
+  padding-bottom: 1rem;
+  border-bottom: 1px solid var(--studio-border);
+}
+
+.sanad-metric-cell {
+  display: flex;
+  flex-direction: column;
+  padding: 8px 12px;
+  background: var(--studio-deck);
+  border: 1px solid var(--studio-border);
+  border-radius: 6px;
+}
+
+.sanad-metric-label {
+  display: flex;
+  align-items: center;
+  gap: 5px;
+  font-size: 11px;
+  font-weight: 500;
+  color: var(--studio-muted);
+}
+
+.sanad-metric-val {
+  font-size: 12.5px;
+  font-weight: 600;
+  color: var(--studio-primary);
+  margin-top: 3px;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.sanad-timeline-track {
   display: flex;
   flex-direction: column;
   align-items: center;
+  position: relative;
   width: 100%;
 }
 
+.sanad-node-card {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  width: 100%;
+  max-width: 620px;
+  padding: 12px 16px;
+  background: var(--studio-surface);
+  border: 1px solid var(--studio-border);
+  border-radius: 8px;
+  cursor: pointer;
+  transition: all 0.18s cubic-bezier(0.2, 0.8, 0.2, 1);
+  box-shadow: var(--shadow-xs);
+  position: relative;
+}
+
+.sanad-node-card:hover {
+  border-color: var(--studio-accent);
+  box-shadow: 0 3px 12px rgba(0, 0, 0, 0.06);
+  background: var(--studio-hover);
+}
+
+.sanad-node-left {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  min-width: 0;
+  flex: 1;
+}
+
+.sanad-node-indicator {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 26px;
+  height: 26px;
+  border-radius: 50%;
+  flex-shrink: 0;
+  border: 1.5px solid currentColor;
+  background: var(--studio-surface);
+  font-size: 11px;
+  font-weight: 700;
+}
+
+.sanad-node-info {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  min-width: 0;
+}
+
+.sanad-node-name {
+  font-size: 13.5px;
+  font-weight: 600;
+  color: var(--studio-primary);
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  flex-wrap: wrap;
+}
+
+.sanad-node-role {
+  font-size: 11px;
+  color: var(--studio-muted);
+}
+
+.sanad-node-right {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  gap: 4px;
+  flex-shrink: 0;
+  margin-left: 12px;
+}
+
+.sanad-node-arabic {
+  font-family: var(--font-arabic, 'Amiri', serif);
+  font-size: 16px;
+  color: var(--studio-primary);
+  direction: rtl;
+}
+
+.sanad-cred-pill {
+  font-size: 10.5px;
+  font-weight: 600;
+  padding: 2px 7px;
+  border-radius: 4px;
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+}
+
+.sanad-node-click-hint {
+  font-size: 10.5px;
+  color: var(--studio-accent);
+  font-weight: 600;
+  display: inline-flex;
+  align-items: center;
+  gap: 3px;
+  opacity: 0.9;
+}
+
+/* Timeline vertical connectors */
+.sanad-timeline-connector {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  height: 24px;
+  margin: -2px 0;
+}
+
+.sanad-flow-line {
+  stroke: var(--studio-border);
+  stroke-width: 1.5;
+  stroke-dasharray: 4, 3;
+}
+
+.sanad-flow-arrow {
+  fill: var(--studio-accent);
+}
+
+/* Generational status classes */
+.node-mashum {
+  color: var(--studio-accent);
+  border-left: 3.5px solid var(--studio-accent) !important;
+}
+.node-sahabat {
+  color: #10b981;
+  border-left: 3.5px solid #10b981 !important;
+}
+.node-tsiqah {
+  color: #0284c7;
+  border-left: 3.5px solid #0284c7 !important;
+}
+.node-shaduq {
+  color: #f59e0b;
+  border-left: 3.5px solid #f59e0b !important;
+}
+.node-dhaif {
+  color: #ef4444;
+  border-left: 3.5px solid #ef4444 !important;
+}
+.node-mushannif {
+  color: #8b5cf6;
+  border-left: 3.5px solid #8b5cf6 !important;
+}
+
+.rc-mashum { background: rgba(217, 119, 6, 0.08); color: var(--studio-accent); border: 1px solid rgba(217, 119, 6, 0.2); }
+.rc-sahabat { background: rgba(16, 185, 129, 0.08); color: #10b981; border: 1px solid rgba(16, 185, 129, 0.2); }
+.rc-tsiqah { background: rgba(2, 132, 199, 0.08); color: #0284c7; border: 1px solid rgba(2, 132, 199, 0.2); }
+.rc-shaduq { background: rgba(245, 158, 11, 0.08); color: #f59e0b; border: 1px solid rgba(245, 158, 11, 0.2); }
+.rc-dhaif { background: rgba(239, 68, 68, 0.08); color: #ef4444; border: 1px solid rgba(239, 68, 68, 0.2); }
+.rc-imam { background: rgba(139, 92, 246, 0.08); color: #8b5cf6; border: 1px solid rgba(139, 92, 246, 0.2); }
+
+.rc-mashum-border { border-left: 3.5px solid var(--studio-accent) !important; }
+.rc-sahabat-border { border-left: 3.5px solid #10b981 !important; }
+.rc-tsiqah-border { border-left: 3.5px solid #0284c7 !important; }
+.rc-shaduq-border { border-left: 3.5px solid #f59e0b !important; }
+.rc-dhaif-border { border-left: 3.5px solid #ef4444 !important; }
+.rc-imam-border { border-left: 3.5px solid #8b5cf6 !important; }
+
+/* Legacy rawi node mapping */
 .rawi-node {
   display: flex;
   justify-content: space-between;
   align-items: center;
   width: 100%;
-  max-width: 580px;
-  padding: 12px 18px;
-  background: var(--paper-surface);
-  border: 1px solid var(--line-ruling);
+  max-width: 620px;
+  padding: 12px 16px;
+  background: var(--studio-surface);
+  border: 1px solid var(--studio-border);
   border-radius: 8px;
   cursor: pointer;
-  transition: all 0.2s cubic-bezier(0.2, 0.8, 0.2, 1);
+  transition: all 0.18s ease;
   box-shadow: var(--shadow-xs);
 }
 .rawi-node:hover {
-  border-color: var(--tadhhib-gold);
-  box-shadow: 0 4px 12px rgba(146, 101, 20, 0.08);
+  border-color: var(--studio-accent);
+  background: var(--studio-hover);
 }
-.rawi-details {
-  display: flex;
-  flex-direction: column;
-  gap: 2px;
-}
-.rawi-title-id {
-  font-size: 13.5px;
-  font-weight: 600;
-  color: var(--ink-primary);
-}
-.rawi-role {
-  font-size: 11.5px;
-  color: var(--ink-muted);
-}
-.rawi-meta-ar {
-  display: flex;
-  flex-direction: column;
-  align-items: flex-end;
-  gap: 4px;
-}
-.rawi-title-ar {
-  font-family: var(--font-arabic);
-  font-size: 16.5px;
-  color: var(--ink-primary);
-}
-.rawi-cred {
-  font-size: 11px;
-  font-weight: 600;
-  padding: 2px 7px;
-  border-radius: 4px;
-}
+.rawi-details { display: flex; flex-direction: column; gap: 2px; }
+.rawi-title-id { font-size: 13.5px; font-weight: 600; color: var(--studio-primary); }
+.rawi-role { font-size: 11px; color: var(--studio-muted); }
+.rawi-meta-ar { display: flex; flex-direction: column; align-items: flex-end; gap: 4px; }
+.rawi-title-ar { font-family: var(--font-arabic); font-size: 16px; color: var(--studio-primary); }
+.rawi-cred { font-size: 10.5px; font-weight: 600; padding: 2px 7px; border-radius: 4px; }
 
-/* Tree Connectors */
 .tree-connector {
   display: flex;
   justify-content: center;
   align-items: center;
-  height: 28px;
+  height: 24px;
   margin: -2px 0;
 }
-.flow-line {
-  stroke: var(--line-strong);
-  stroke-width: 2;
-  stroke-dasharray: 4, 3;
-}
-.flow-arrow {
-  fill: var(--tadhhib-gold);
-}
+.flow-line { stroke: var(--studio-border); stroke-width: 1.5; stroke-dasharray: 4, 3; }
+.flow-arrow { fill: var(--studio-accent); }
 
-/* Rawi Credibility Colors & Borders */
-.rc-mashum-border { border-left: 3px solid var(--tadhhib-gold) !important; }
-.rc-sahabat-border { border-left: 3px solid var(--tadhhib-gold) !important; }
-.rc-tsiqah-border { border-left: 3px solid var(--zanjar-green) !important; }
-.rc-shaduq-border { border-left: 3px solid var(--hasan-amber) !important; }
-.rc-dhaif-border { border-left: 3px solid var(--shinjraf-red) !important; }
-.rc-imam-border { border-left: 3px solid var(--lazward-blue) !important; }
-
-.rc-mashum { background: var(--tadhhib-gold-bg); color: var(--tadhhib-gold); }
-.rc-sahabat { background: var(--tadhhib-gold-bg); color: var(--tadhhib-gold); }
-.rc-tsiqah { background: var(--zanjar-green-bg); color: var(--zanjar-green); }
-.rc-shaduq { background: var(--hasan-amber-bg); color: var(--hasan-amber); }
-.rc-dhaif { background: var(--shinjraf-red-bg); color: var(--shinjraf-red); }
-.rc-imam { background: var(--lazward-blue-bg); color: var(--lazward-blue); }
-
-.sanad-info-grid {
-  display: grid;
-  grid-template-columns: repeat(3, 1fr);
-  gap: 12px;
-  border-top: 1px solid var(--line-ruling);
-  padding-top: 1rem;
-  margin-top: 1rem;
-}
-.sanad-info-cell {
-  text-align: center;
-}
-.sanad-info-label {
-  font-size: 11px;
-  color: var(--ink-muted);
-}
-.sanad-info-val {
-  font-size: 13px;
-  font-weight: 600;
-  color: var(--ink-primary);
-  margin-top: 2px;
-}
-
-/* Branching Sanad */
 .sanad-branches {
   margin-top: 1.5rem;
   padding-top: 1rem;
-  border-top: 1px dashed var(--line-ruling);
+  border-top: 1px solid var(--studio-border);
+}
+
+.sanad-branch-chain {
+  background: var(--studio-deck);
+  border: 1px solid var(--studio-border);
+  border-radius: 8px;
+  padding: 10px 14px;
+  margin-bottom: 10px;
+}
+
+.sanad-branch-nodes {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 4px;
+  margin-top: 6px;
+}
+
+.sanad-branch-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  padding: 3px 8px;
+  border-radius: 6px;
+  font-size: 11px;
+  font-weight: 500;
+  cursor: pointer;
+  transition: all 0.15s ease;
+}
+
+.sanad-branch-chip:hover {
+  transform: translateY(-1px);
 }
 
 /* --------------------------------------------------------------------------
-   STATUS HUKUM / CERTIFICATION OF AUTHENTICITY (TAQRĪR)
+   4. STATUS HUKUM & NUQQĀD CONSENSUS
    -------------------------------------------------------------------------- */
 .hukum-auth-card {
-  background: var(--paper-surface);
-  border: 1px solid var(--line-ruling);
-  border-radius: 8px;
-  padding: 1.5rem;
+  background: var(--studio-surface);
+  border: 1px solid var(--studio-border);
+  border-radius: 10px;
+  padding: 1.25rem 1.5rem;
+  box-shadow: var(--shadow-xs);
 }
+
 .hukum-auth-title {
   display: flex;
   justify-content: space-between;
   align-items: flex-start;
   margin-bottom: 12px;
-  border-bottom: 1px solid var(--line-ruling);
+  border-bottom: 1px solid var(--studio-border);
   padding-bottom: 12px;
+  flex-wrap: wrap;
+  gap: 8px;
 }
+
 .hukum-auth-rujukan {
   font-size: 12.5px;
-  color: var(--ink-secondary);
+  color: var(--studio-muted);
   margin-bottom: 10px;
 }
+
 .hukum-auth-kaidah {
   font-size: 13.5px;
-  line-height: 1.65;
-  color: var(--ink-primary);
+  line-height: 1.7;
+  color: var(--studio-primary);
 }
+
+.kaidah-khamsah-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+  gap: 8px;
+  margin-top: 10px;
+}
+
+.kaidah-khamsah-item {
+  padding: 8px 12px;
+  background: var(--studio-surface);
+  border: 1px solid var(--studio-border);
+  border-radius: 6px;
+  display: flex;
+  align-items: flex-start;
+  gap: 8px;
+}
+
+.kaidah-khamsah-check {
+  color: #10b981;
+  flex-shrink: 0;
+  margin-top: 2px;
+}
+
+.nuqqad-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+  gap: 10px;
+  margin-top: 10px;
+}
+
+.nuqqad-card {
+  background: var(--studio-surface);
+  border: 1px solid var(--studio-border);
+  border-radius: 8px;
+  padding: 12px 14px;
+  transition: border-color 0.15s ease;
+}
+
+.nuqqad-card:hover {
+  border-color: var(--studio-accent);
+}
+
 .grading-row {
   display: flex;
   align-items: flex-start;
   gap: 10px;
   padding: 12px 14px;
-  background: var(--paper-surface);
-  border-bottom: 1px solid var(--line-ruling);
+  background: var(--studio-surface);
+  border-bottom: 1px solid var(--studio-border);
 }
+
 .grading-row:last-child {
   border-bottom: none;
 }
 
 /* --------------------------------------------------------------------------
-   SYARAH TURĀTS & FAIDAH
+   5. SYARAH TURĀTS & FAWĀ'ID
    -------------------------------------------------------------------------- */
 .syarah-item {
-  border: 1px solid var(--line-ruling);
+  border: 1px solid var(--studio-border);
   border-radius: 8px;
   padding: 16px 18px;
   margin-bottom: 14px;
-  background: var(--paper-surface);
+  background: var(--studio-surface);
 }
 
 /* --------------------------------------------------------------------------
-   TAKHRĪJ SILANG & MUKHRIJ
+   6. TAKHRĪJ SILANG & MUKHRĪJ
    -------------------------------------------------------------------------- */
 .takhrij-row {
   padding: 12px 14px;
-  border: 1px solid var(--line-ruling);
+  border: 1px solid var(--studio-border);
   border-radius: 8px;
-  background: var(--paper-surface);
+  background: var(--studio-surface);
   margin-bottom: 8px;
   cursor: pointer;
   transition: all 0.15s ease;
 }
+
 .takhrij-row:hover {
-  border-color: var(--tadhhib-gold);
-  background: var(--paper-subtle);
+  border-color: var(--studio-accent);
+  background: var(--studio-hover);
 }
+
 .takhrij-dorar {
-  border-left: 3px solid var(--lazward-blue);
+  border-left: 3.5px solid #0284c7;
 }
+
 .clickable-mukhrij {
   cursor: pointer;
+}
+
+.mukhrij-item {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 10px 14px;
+  background: var(--studio-surface);
+  border: 1px solid var(--studio-border);
+  border-radius: 8px;
+  margin-bottom: 6px;
+  transition: all 0.15s ease;
+}
+
+.mukhrij-item:hover {
+  border-color: var(--studio-accent);
+  background: var(--studio-hover);
 }
 
 /* --------------------------------------------------------------------------
