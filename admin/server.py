@@ -1149,6 +1149,179 @@ PAGE = r'''<!DOCTYPE html>
     margin-bottom: 0;
   }
 
+  /* ========================================================
+     RESPONSIVE MOBILE STYLES (< 768px and < 440px)
+     Optimal for smartphone checks (iPhone / Android)
+     ======================================================== */
+  @media (max-width: 768px) {
+    header {
+      padding: 10px 14px;
+      flex-direction: column;
+      align-items: stretch;
+      gap: 10px;
+    }
+    .brand {
+      justify-content: space-between;
+      width: 100%;
+    }
+    .brand-logo {
+      width: 32px;
+      height: 32px;
+      font-size: 16px;
+      flex-shrink: 0;
+    }
+    .brand-text h1 {
+      font-size: 13.5px;
+      gap: 6px;
+    }
+    .brand-text p {
+      display: none; /* Sembunyikan subtitle panjang di layar sempit */
+    }
+    .header-actions {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      overflow-x: auto;
+      width: 100%;
+      padding-bottom: 2px;
+      scrollbar-width: none;
+      -webkit-overflow-scrolling: touch;
+      flex-wrap: nowrap;
+    }
+    .header-actions::-webkit-scrollbar { display: none; }
+    .header-actions .badge-status {
+      font-size: 10.5px;
+      padding: 3px 8px;
+      white-space: nowrap;
+      flex-shrink: 0;
+    }
+    .header-actions .btn-sm {
+      padding: 5px 10px;
+      font-size: 11px;
+      white-space: nowrap;
+      flex-shrink: 0;
+    }
+    .link-website {
+      padding: 5px 10px;
+      font-size: 11px;
+      white-space: nowrap;
+      flex-shrink: 0;
+    }
+
+    /* Navigation: Horizontal scrollable pills */
+    nav.main-nav {
+      padding: 0 10px;
+      overflow-x: auto;
+      scrollbar-width: none;
+      -webkit-overflow-scrolling: touch;
+      gap: 2px;
+      background: var(--surface);
+    }
+    nav.main-nav::-webkit-scrollbar { display: none; }
+    .nav-btn {
+      padding: 11px 12px;
+      font-size: 12.5px;
+      gap: 5px;
+      white-space: nowrap;
+    }
+    .nav-btn svg {
+      width: 14px;
+      height: 14px;
+    }
+
+    /* Container & Cards */
+    main {
+      padding: 12px 10px 48px;
+    }
+    .card {
+      padding: 14px 12px;
+      border-radius: 10px;
+      margin-bottom: 14px;
+    }
+    .card-header {
+      flex-direction: column;
+      align-items: flex-start;
+      gap: 8px;
+    }
+    .card-header > div:last-child {
+      width: 100%;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+    }
+
+    /* Banner */
+    .card[style*="linear-gradient"] {
+      padding: 14px !important;
+    }
+    .card[style*="linear-gradient"] h2 {
+      font-size: 15px !important;
+    }
+    .card[style*="linear-gradient"] p {
+      font-size: 11.5px !important;
+      line-height: 1.5 !important;
+    }
+
+    /* Multi-Agent Workers Grid: 1 column on mobile */
+    .workers-grid {
+      grid-template-columns: 1fr !important;
+      gap: 12px !important;
+    }
+    .worker-card {
+      padding: 14px 12px;
+    }
+    .worker-card select, .worker-card .worker-select {
+      font-size: 13px;
+      padding: 8px 10px;
+      min-height: 38px;
+    }
+
+    /* Batch Grid Stat Cards */
+    #panel-batch > div:first-child {
+      grid-template-columns: 1fr 1fr !important;
+      gap: 8px !important;
+    }
+
+    /* Tables: horizontal smooth touch scroll */
+    table {
+      display: block;
+      width: 100%;
+      overflow-x: auto;
+      -webkit-overflow-scrolling: touch;
+      font-size: 12px;
+    }
+    th, td {
+      padding: 8px 10px;
+    }
+
+    /* Console log: prevent mobile width blowout */
+    #batch-console-log {
+      max-height: 260px !important;
+      font-size: 11px !important;
+      padding: 10px !important;
+    }
+
+    /* Dialogs & Modals */
+    dialog {
+      width: 95vw !important;
+      max-height: 88vh !important;
+      padding: 16px !important;
+    }
+  }
+
+  @media (max-width: 440px) {
+    #panel-batch > div:first-child {
+      grid-template-columns: 1fr !important;
+    }
+    .brand-text h1 {
+      font-size: 12.5px;
+    }
+    .nav-btn {
+      padding: 10px 9px;
+      font-size: 11.5px;
+    }
+  }
+
   dialog:not([open]) { display: none !important; }
   dialog {
     border: 1px solid var(--border);
@@ -1169,7 +1342,7 @@ PAGE = r'''<!DOCTYPE html>
       <svg class="svg-icon svg-icon-md" viewBox="0 0 24 24" style="stroke:#34d399;"><path d="M4 19.5v-15A2.5 2.5 0 0 1 6.5 2H20v20H6.5a2.5 2.5 0 0 1-2.5-2.5Z"/><path d="M6 6h10"/><path d="M6 10h10"/></svg>
     </div>
     <div class="brand-text">
-      <h1>Saung Hadis — AI Studio &amp; Admin Panel</h1>
+      <h1>Saung Hadis — AI Research Suite &amp; Studio</h1>
       <p>Standar Thurath Ahlus Sunnah wal Jama'ah · Transliterasi CAMeL Lab ALA-LC</p>
     </div>
   </div>
@@ -1196,19 +1369,19 @@ PAGE = r'''<!DOCTYPE html>
   </div>
 </header>
 
-<!-- Main Navigation (3 Clean Tabs) -->
+<!-- Unified AI Research Suite Navigation -->
 <nav class="main-nav">
   <button class="nav-btn special-ai active" id="tabbtn-ai" onclick="pindahNav('ai')">
     <svg class="svg-icon" viewBox="0 0 24 24"><rect width="16" height="16" x="4" y="4" rx="2"/><rect width="6" height="6" x="9" y="9" rx="1"/><path d="M15 2v2"/><path d="M15 20v2"/><path d="M2 15h2"/><path d="M2 9h2"/><path d="M20 15h2"/><path d="M20 9h2"/><path d="M9 2v2"/><path d="M9 20v2"/></svg>
-    <span>AI Research Suite</span>
+    <span>1. Multi-Agent Lab</span>
   </button>
   <button class="nav-btn" id="tabbtn-batch" onclick="pindahNav('batch')">
     <svg class="svg-icon" viewBox="0 0 24 24"><polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"/></svg>
-    <span>Live Batch Monitor</span>
+    <span>2. Batch Execution &amp; Monitor</span>
   </button>
   <button class="nav-btn" id="tabbtn-verif" onclick="pindahNav('verif')">
     <svg class="svg-icon" viewBox="0 0 24 24"><path d="m9 11 3 3L22 4"/><path d="M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11"/></svg>
-    <span>Verifikasi Data</span>
+    <span>3. Antrean Verifikasi (QA)</span>
   </button>
 </nav>
 
