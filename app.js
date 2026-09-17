@@ -2258,27 +2258,27 @@ function buildCardDetailContent(h, q = "") {
 
       rowsHtml.push(`
         <div class="mukhrij-item clickable-mukhrij takhrij-row" onclick="event.stopPropagation(); openHadithFromJelajah('${ph.id}', false)">
-          <div style="display:flex; justify-content:space-between; gap:8px; align-items:center; flex-wrap:wrap;">
-            <strong style="color: var(--accent-gold);">${otherBook}${noLabel}</strong>
-            <span style="display:flex; gap:6px; align-items:center;">
+          <div style="display:flex; justify-content:space-between; gap:10px; align-items:center; flex-wrap:wrap;">
+            <strong style="color: var(--studio-accent); font-size: 14.5px;">${otherBook}${noLabel}</strong>
+            <span style="display:flex; gap:8px; align-items:center;">
               ${modeTag}
-              <button onclick="event.stopPropagation(); openParallelCompare('${h.id}', '${ph.id}')" style="background:transparent; border:1px solid rgba(184,134,11,.4); color:var(--accent-gold); border-radius:6px; padding:2px 8px; font-size:11px; font-weight:600; cursor:pointer;" title="Bandingkan redaksi matan berdampingan">Banding</button>
-              <span style="font-size: 11px; font-weight: 600; color: var(--accent-gold); white-space:nowrap;">Lihat →</span>
+              <button onclick="event.stopPropagation(); openParallelCompare('${h.id}', '${ph.id}')" style="background:transparent; border:1px solid var(--studio-border); color:var(--studio-accent); border-radius:6px; padding:4px 10px; font-size:12px; font-weight:600; cursor:pointer;" title="Bandingkan redaksi matan berdampingan">Banding</button>
+              <span style="font-size: 12px; font-weight: 600; color: var(--studio-accent); white-space:nowrap;">Lihat →</span>
             </span>
           </div>
-          <div style="font-size:11px; color:${relInfo.textColor}; margin-top:3px; font-weight:500;">${relSubtext}</div>
-          <div class="arabic" style="margin-top:6px; font-size:13.5px; line-height:1.7; color: var(--text); opacity:0.9;">${(ph.arabic || "").split(" ").slice(0,10).join(" ")}...</div>
-          <div style="margin-top:4px; font-size:11.5px; color: var(--apple-grey);">${snippet}</div>
+          <div style="font-size:12px; color:${relInfo.textColor}; margin-top:4px; font-weight:500;">${relSubtext}</div>
+          <div class="arabic" style="margin-top:8px; font-size:17px; line-height:2.2; color: var(--studio-primary);">${(ph.arabic || "").split(" ").slice(0,10).join(" ")}...</div>
+          <div style="margin-top:6px; font-size:13.5px; line-height:1.65; color: var(--studio-muted);">${snippet}</div>
         </div>`);
     });
     if (rowsHtml.length) {
       parallelRiwayatHtml = `
-        <div style="margin-top: 2.5rem; padding-top: 1.5rem; border-top: 1px solid var(--apple-border);">
-          <div class="section-label" style="margin-bottom: 1rem;">
-            <span>Takhrij Silang: Riwayat di Kitab Lain</span>
-            <span style="font-size: 10px; color: var(--apple-grey); font-weight: 500; display: block; margin-top: 2px;">${rowsHtml.length} riwayat${etaD.length ? ` · ${etaD.length} dari takhrij resmi dorar.net` : ''}</span>
+        <div style="margin-top: 2.5rem; padding-top: 1.5rem; border-top: 1px solid var(--studio-border);">
+          <div class="section-label" style="margin-bottom: 1.25rem;">
+            <span style="font-size: 15px; font-weight: 700; color: var(--studio-primary);">Takhrij Silang: Riwayat di Kitab Lain</span>
+            <span style="font-size: 12px; color: var(--studio-muted); font-weight: 500; display: block; margin-top: 4px;">${rowsHtml.length} riwayat${etaD.length ? ` · ${etaD.length} dari takhrij resmi dorar.net` : ''}</span>
           </div>
-          <div style="display:flex; flex-direction:column; gap:8px;">
+          <div style="display:flex; flex-direction:column; gap:12px;">
             ${rowsHtml.join('')}
           </div>
         </div>
@@ -2563,15 +2563,15 @@ function buildCardDetailContent(h, q = "") {
   if (hasGenuineFawaid) {
     const formattedFawaid = formatFawaidHTML(rawFawaidData);
     faidahHtml = `
-      <div style="border: 1px solid var(--apple-border); border-radius: 12px; overflow: hidden; background: var(--bg-card);">
-        <div style="padding: 12px 16px; background: rgba(0,121,107,0.05); border-bottom: 1px solid var(--apple-border); display: flex; justify-content: space-between; align-items: center;">
-          <span style="font-weight: 700; font-size: 12px; letter-spacing: 0.5px; text-transform: uppercase; color: var(--accent-teal);">Fawā'id &amp; Pelajaran Hadis (${fawaidPointCount} Poin)</span>
-          <span style="font-size: 11px; color: var(--apple-grey);">Istinbāṭ Ulama Turāts</span>
+      <div style="border: 1px solid var(--studio-border); border-radius: 12px; overflow: hidden; background: var(--studio-surface); box-shadow: var(--shadow-xs);">
+        <div style="padding: 14px 20px; background: var(--studio-deck); border-bottom: 1px solid var(--studio-border); display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 8px;">
+          <span style="font-weight: 700; font-size: 13px; letter-spacing: 0.04em; text-transform: uppercase; color: var(--studio-accent);">Fawā'id &amp; Pelajaran Hadis (${fawaidPointCount} Poin)</span>
+          <span style="font-size: 12px; color: var(--studio-muted); font-weight: 500;">Istinbāṭ Ulama Turāts</span>
         </div>
-        <div style="padding: 14px 16px;">
+        <div style="padding: 20px 24px;">
           ${formattedFawaid}
         </div>
-        <div style="padding: 10px 16px; background: rgba(0,0,0,0.02); border-top: 1px solid var(--apple-border); font-size: 11px; color: var(--apple-grey);">
+        <div style="padding: 12px 20px; background: var(--studio-deck); border-top: 1px solid var(--studio-border); font-size: 12px; color: var(--studio-muted);">
           Sumber: Rujukan Kitab Syarah &amp; Istinbāṭ Mu‘tamad Para Ulama Hadis
         </div>
       </div>
@@ -2717,48 +2717,48 @@ function buildCardDetailContent(h, q = "") {
       </div>
 
       <!-- 5 Kaidah Keshahihan Hadis (Al-Qawa'id al-Khamsah) -->
-      <div class="kaidah-khamsah-card" style="margin-top: 1.25rem; background: var(--studio-deck); border: 1px solid var(--studio-border); border-radius: 10px; padding: 14px 16px;">
-        <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 8px;">
-          <div style="font-size: 11.5px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.04em; color: var(--studio-accent); display: flex; align-items: center; gap: 6px;">
-            <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"></circle><polyline points="9 12 11 14 15 9"></polyline></svg>
+      <div class="kaidah-khamsah-card" style="margin-top: 1.5rem; background: var(--studio-deck); border: 1px solid var(--studio-border); border-radius: 12px; padding: 18px 22px;">
+        <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 12px; flex-wrap: wrap; gap: 8px;">
+          <div style="font-size: 12.5px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.04em; color: var(--studio-accent); display: flex; align-items: center; gap: 7px;">
+            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"></circle><polyline points="9 12 11 14 15 9"></polyline></svg>
             <span>5 Rukun Keshahihan Hadis (القواعد الخمسة)</span>
           </div>
-          <span style="font-size: 10.5px; color: var(--studio-muted);">Standar Mu‘tamad Nuqqād</span>
+          <span style="font-size: 11.5px; color: var(--studio-muted); font-weight: 500;">Standar Mu‘tamad Nuqqād</span>
         </div>
         <div class="kaidah-khamsah-grid">
           <div class="kaidah-khamsah-item">
-            <svg class="kaidah-khamsah-check" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"></polyline></svg>
+            <svg class="kaidah-khamsah-check" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"></polyline></svg>
             <div>
-              <strong style="color: var(--studio-primary); font-size: 12px;">1. Ittiṣāl as-Sanad</strong><br>
-              <span style="color: var(--studio-muted); font-size: 11px;">Sanad bersambung sempurna tanpa celah perawi gugur.</span>
+              <strong style="color: var(--studio-primary); font-size: 13.5px;">1. Ittiṣāl as-Sanad</strong><br>
+              <span style="color: var(--studio-muted); font-size: 12px; line-height: 1.55; display: inline-block; margin-top: 2px;">Sanad bersambung sempurna tanpa celah perawi gugur.</span>
             </div>
           </div>
           <div class="kaidah-khamsah-item">
-            <svg class="kaidah-khamsah-check" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"></polyline></svg>
+            <svg class="kaidah-khamsah-check" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"></polyline></svg>
             <div>
-              <strong style="color: var(--studio-primary); font-size: 12px;">2. ‘Adālah ar-Ruwāh</strong><br>
-              <span style="color: var(--studio-muted); font-size: 11px;">Seluruh perawi bertaqwa, lurus, dan menjaga muru'ah.</span>
+              <strong style="color: var(--studio-primary); font-size: 13.5px;">2. ‘Adālah ar-Ruwāh</strong><br>
+              <span style="color: var(--studio-muted); font-size: 12px; line-height: 1.55; display: inline-block; margin-top: 2px;">Seluruh perawi bertaqwa, lurus, dan menjaga muru'ah.</span>
             </div>
           </div>
           <div class="kaidah-khamsah-item">
-            <svg class="kaidah-khamsah-check" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"></polyline></svg>
+            <svg class="kaidah-khamsah-check" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"></polyline></svg>
             <div>
-              <strong style="color: var(--studio-primary); font-size: 12px;">3. Ḍabṭ ar-Ruwāh</strong><br>
-              <span style="color: var(--studio-muted); font-size: 11px;">Kekokohan ingatan hafalan dan presisi catatan naskah.</span>
+              <strong style="color: var(--studio-primary); font-size: 13.5px;">3. Ḍabṭ ar-Ruwāh</strong><br>
+              <span style="color: var(--studio-muted); font-size: 12px; line-height: 1.55; display: inline-block; margin-top: 2px;">Kekokohan ingatan hafalan dan presisi catatan naskah.</span>
             </div>
           </div>
           <div class="kaidah-khamsah-item">
-            <svg class="kaidah-khamsah-check" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"></polyline></svg>
+            <svg class="kaidah-khamsah-check" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"></polyline></svg>
             <div>
-              <strong style="color: var(--studio-primary); font-size: 12px;">4. Salāmah minasy-Syudhūdz</strong><br>
-              <span style="color: var(--studio-muted); font-size: 11px;">Tidak menyelisihi periwayatan rawi yang lebih tsiqah.</span>
+              <strong style="color: var(--studio-primary); font-size: 13.5px;">4. Salāmah minasy-Syudhūdz</strong><br>
+              <span style="color: var(--studio-muted); font-size: 12px; line-height: 1.55; display: inline-block; margin-top: 2px;">Tidak menyelisihi periwayatan rawi yang lebih tsiqah.</span>
             </div>
           </div>
           <div class="kaidah-khamsah-item">
-            <svg class="kaidah-khamsah-check" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"></polyline></svg>
+            <svg class="kaidah-khamsah-check" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"></polyline></svg>
             <div>
-              <strong style="color: var(--studio-primary); font-size: 12px;">5. Salāmah minal-‘Illah</strong><br>
-              <span style="color: var(--studio-muted); font-size: 11px;">Terbebas dari cacat tersembunyi yang merusak keshahihan.</span>
+              <strong style="color: var(--studio-primary); font-size: 13.5px;">5. Salāmah minal-‘Illah</strong><br>
+              <span style="color: var(--studio-muted); font-size: 12px; line-height: 1.55; display: inline-block; margin-top: 2px;">Terbebas dari cacat tersembunyi yang merusak keshahihan.</span>
             </div>
           </div>
         </div>

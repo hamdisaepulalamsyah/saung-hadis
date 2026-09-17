@@ -191,7 +191,7 @@ body {
   font-family: var(--font-latin);
   background-color: var(--paper-bg);
   color: var(--ink-primary);
-  line-height: 1.6;
+  line-height: 1.72;
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
   min-height: 100vh;
@@ -208,7 +208,8 @@ body, header, footer, .result-card, .rawi-node, .search-box, .tab-btn {
   font-family: var(--font-arabic);
   direction: rtl;
   text-align: right;
-  line-height: 2.1;
+  line-height: 2.45;
+  word-spacing: 2px;
   font-feature-settings: "cv01" on, "ss01" on;
 }
 
@@ -1228,10 +1229,10 @@ body.light-theme .search-btn,
   box-shadow: 0 6px 16px rgba(0, 0, 0, 0.08);
 }
 .card-header {
-  padding: 1.25rem 1.5rem;
+  padding: 1.5rem 1.75rem;
   cursor: pointer;
   display: flex;
-  gap: 1.25rem;
+  gap: 1.5rem;
   align-items: flex-start;
   transition: background-color 0.15s ease;
 }
@@ -1244,20 +1245,20 @@ body.light-theme .search-btn,
 }
 .card-meta {
   display: flex;
-  gap: 6px;
+  gap: 8px;
   flex-wrap: wrap;
   align-items: center;
-  margin-bottom: 12px;
+  margin-bottom: 14px;
 }
 .badge {
   display: inline-flex;
   align-items: center;
-  gap: 4px;
+  gap: 5px;
   border-radius: 6px;
-  padding: 2px 8px;
-  font-size: 11.5px;
-  font-weight: 500;
-  line-height: 1.3;
+  padding: 3px 10px;
+  font-size: 12px;
+  font-weight: 600;
+  line-height: 1.35;
   letter-spacing: 0.01em;
   border: 1px solid transparent;
 }
@@ -1287,29 +1288,31 @@ body.light-theme .search-btn,
   color: var(--studio-secondary);
   border: 1px solid var(--studio-border);
   border-radius: 6px;
-  padding: 2px 8px;
+  padding: 3px 9px;
   font-family: var(--font-mono);
-  font-size: 11px;
+  font-size: 11.5px;
 }
 .hadis-text {
   font-family: 'Amiri', 'Scheherazade New', serif;
-  font-size: 23px;
-  line-height: 2.2;
+  font-size: 25px;
+  line-height: 2.5;
   direction: rtl;
   text-align: right;
   color: var(--studio-primary);
-  margin: 12px 0 14px;
-  padding: 16px 20px;
+  margin: 16px 0 18px;
+  padding: 22px 26px;
   background: var(--studio-deck);
   border-radius: 12px;
   border: 1px solid var(--studio-border);
+  word-spacing: 2.5px;
 }
 .hadis-trans {
   font-family: var(--font-latin);
-  font-size: 14.5px;
+  font-size: 15.5px;
   color: var(--studio-secondary);
-  line-height: 1.75;
+  line-height: 1.85;
   font-style: normal;
+  margin-top: 10px;
 }
 .card-actions {
   display: flex;
@@ -1375,21 +1378,21 @@ body.light-theme .search-btn,
 .tahqiq-hero-well {
   background: var(--studio-surface);
   border: 1px solid var(--studio-border);
-  border-radius: 10px;
+  border-radius: 12px;
   overflow: hidden;
   box-shadow: var(--shadow-xs);
-  margin-bottom: 1.25rem;
+  margin-bottom: 1.5rem;
 }
 
 .tahqiq-hero-header {
   display: flex;
   justify-content: space-between;
   align-items: center;
-  padding: 10px 16px;
+  padding: 13px 20px;
   background: var(--studio-deck);
   border-bottom: 1px solid var(--studio-border);
   flex-wrap: wrap;
-  gap: 8px;
+  gap: 12px;
 }
 
 .tahqiq-hero-badge-group {
@@ -1422,7 +1425,7 @@ body.light-theme .search-btn,
 .tahqiq-hero-actions {
   display: flex;
   align-items: center;
-  gap: 6px;
+  gap: 8px;
   flex-wrap: wrap;
 }
 
@@ -1430,12 +1433,12 @@ body.light-theme .search-btn,
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  gap: 5px;
+  gap: 6px;
   background: var(--studio-surface);
   border: 1px solid var(--studio-border);
   border-radius: 6px;
-  padding: 4px 10px;
-  font-size: 12px;
+  padding: 5px 12px;
+  font-size: 12.5px;
   font-weight: 500;
   color: var(--studio-muted);
   cursor: pointer;
@@ -1451,26 +1454,26 @@ body.light-theme .search-btn,
 
 .tahqiq-matan-arabic {
   font-family: var(--font-arabic, 'Amiri', serif);
-  font-size: 24px;
-  line-height: 2.3;
+  font-size: 26px;
+  line-height: 2.55;
   direction: rtl;
   text-align: right;
   color: var(--studio-primary);
-  padding: 1.5rem 1.75rem;
+  padding: 2.25rem 2.5rem;
   background: var(--studio-surface);
-  word-spacing: 2px;
+  word-spacing: 3px;
 }
 
 @media (max-width: 640px) {
   .tahqiq-matan-arabic {
-    font-size: 21px;
-    line-height: 2.1;
-    padding: 1.25rem 1rem;
+    font-size: 22px;
+    line-height: 2.3;
+    padding: 1.5rem 1.25rem;
   }
 }
 
 .tahqiq-trans-block {
-  padding: 1.25rem 1.75rem;
+  padding: 1.75rem 2.25rem;
   background: var(--studio-deck);
   border-top: 1px solid var(--studio-border);
   border-left: 3.5px solid var(--studio-accent);
@@ -1478,7 +1481,7 @@ body.light-theme .search-btn,
 
 @media (max-width: 640px) {
   .tahqiq-trans-block {
-    padding: 1rem;
+    padding: 1.25rem;
   }
 }
 
@@ -1486,18 +1489,18 @@ body.light-theme .search-btn,
   display: flex;
   align-items: center;
   gap: 6px;
-  font-size: 11px;
+  font-size: 11.5px;
   font-weight: 700;
   text-transform: uppercase;
-  letter-spacing: 0.04em;
+  letter-spacing: 0.05em;
   color: var(--studio-accent);
-  margin-bottom: 6px;
+  margin-bottom: 8px;
 }
 
 .tahqiq-trans-text {
   font-family: var(--font-editorial, var(--font-latin));
-  font-size: 14.5px;
-  line-height: 1.75;
+  font-size: 16px;
+  line-height: 1.9;
   color: var(--studio-primary);
   margin: 0;
 }
@@ -1508,8 +1511,8 @@ body.light-theme .search-btn,
   flex-wrap: wrap;
   align-items: center;
   justify-content: space-between;
-  gap: 10px;
-  margin: 1.25rem 0 1rem;
+  gap: 12px;
+  margin: 1.75rem 0 1.25rem;
   padding: 0;
   border-bottom: none;
 }
@@ -1519,9 +1522,9 @@ body.light-theme .search-btn,
   align-items: center;
   background: var(--studio-hover);
   border: 1px solid var(--studio-border);
-  border-radius: 8px;
-  padding: 3px;
-  gap: 3px;
+  border-radius: 9px;
+  padding: 4px;
+  gap: 4px;
   overflow-x: auto;
   max-width: 100%;
   scrollbar-width: none;
@@ -1532,13 +1535,13 @@ body.light-theme .search-btn,
 .tab-btn {
   display: inline-flex;
   align-items: center;
-  gap: 6px;
+  gap: 7px;
   background: transparent;
   border: none;
-  border-radius: 6px;
-  padding: 6px 12px;
+  border-radius: 7px;
+  padding: 8px 14px;
   font-family: var(--font-latin);
-  font-size: 12.5px;
+  font-size: 13px;
   font-weight: 500;
   color: var(--studio-muted);
   cursor: pointer;
@@ -1665,69 +1668,70 @@ body.light-theme .search-btn,
 .fawaid-structured-wrap {
   display: flex;
   flex-direction: column;
-  gap: 12px;
-  margin-top: 8px;
+  gap: 16px;
+  margin-top: 10px;
 }
 .fawaid-card-section {
   background: var(--studio-surface);
   border: 1px solid var(--studio-border);
   border-left: 3.5px solid var(--studio-accent);
-  border-radius: 8px;
-  padding: 14px 18px;
+  border-radius: 10px;
+  padding: 20px 24px;
   box-shadow: var(--shadow-xs);
   transition: border-color 0.15s ease;
+  margin-bottom: 4px;
 }
 .fawaid-sec-header {
   display: flex;
   align-items: baseline;
-  gap: 8px;
-  margin-bottom: 8px;
+  gap: 10px;
+  margin-bottom: 12px;
   flex-wrap: wrap;
 }
 .fawaid-sec-title {
   font-family: var(--font-latin, 'Plus Jakarta Sans', sans-serif);
   font-weight: 700;
-  font-size: 13.5px;
+  font-size: 14.5px;
   color: var(--studio-accent);
   letter-spacing: -0.01em;
 }
 .fawaid-sec-sub {
   font-family: var(--font-latin, 'Plus Jakarta Sans', sans-serif);
   font-weight: 500;
-  font-size: 11.5px;
+  font-size: 12px;
   color: var(--studio-muted);
   background: var(--studio-hover);
-  padding: 2px 8px;
+  padding: 3px 9px;
   border-radius: 4px;
   border: 1px solid var(--studio-border);
 }
 .fawaid-points-list {
   display: flex;
   flex-direction: column;
-  gap: 10px;
+  gap: 14px;
 }
 .fawaid-point-row {
   display: flex;
   align-items: flex-start;
-  gap: 10px;
-  font-size: 13.5px;
-  line-height: 1.65;
+  gap: 14px;
+  font-size: 15px;
+  line-height: 1.85;
   color: var(--studio-primary);
 }
 .fawaid-badge {
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  width: 22px;
-  height: 22px;
+  width: 24px;
+  height: 24px;
   border-radius: 50%;
   background: var(--studio-accent-subtle);
   color: var(--studio-accent);
-  font-size: 11px;
+  font-size: 12px;
   font-weight: 700;
   flex: none;
   border: 1px solid var(--studio-accent-border);
-  margin-top: 2px;
+  margin-top: 3px;
 }
 .fawaid-point-content {
   flex: 1;
@@ -1737,10 +1741,10 @@ body.light-theme .search-btn,
   color: var(--studio-primary);
 }
 .fawaid-para {
-  font-size: 13.5px;
-  line-height: 1.7;
+  font-size: 15px;
+  line-height: 1.85;
   color: var(--studio-primary);
-  margin: 0 0 8px;
+  margin: 0 0 10px;
 }
 .fawaid-para:last-child {
   margin-bottom: 0;
@@ -1751,51 +1755,51 @@ body.light-theme .search-btn,
    Clean genealogical timeline with generational indicators and clear affordances
    -------------------------------------------------------------------------- */
 .sanad-container {
-  padding: 1.25rem;
+  padding: 1.75rem 2rem;
   background: var(--studio-surface);
   border: 1px solid var(--studio-border);
-  border-radius: 10px;
+  border-radius: 12px;
   box-shadow: var(--shadow-xs);
 }
 
 @media (max-width: 640px) {
   .sanad-container {
-    padding: 1rem 0.75rem;
+    padding: 1.25rem 1rem;
   }
 }
 
 .sanad-metrics-bar {
   display: grid;
   grid-template-columns: repeat(auto-fit, minmax(135px, 1fr));
-  gap: 8px;
-  margin-bottom: 1.25rem;
-  padding-bottom: 1rem;
+  gap: 10px;
+  margin-bottom: 1.5rem;
+  padding-bottom: 1.25rem;
   border-bottom: 1px solid var(--studio-border);
 }
 
 .sanad-metric-cell {
   display: flex;
   flex-direction: column;
-  padding: 8px 12px;
+  padding: 10px 14px;
   background: var(--studio-deck);
   border: 1px solid var(--studio-border);
-  border-radius: 6px;
+  border-radius: 8px;
 }
 
 .sanad-metric-label {
   display: flex;
   align-items: center;
   gap: 5px;
-  font-size: 11px;
+  font-size: 11.5px;
   font-weight: 500;
   color: var(--studio-muted);
 }
 
 .sanad-metric-val {
-  font-size: 12.5px;
+  font-size: 13.5px;
   font-weight: 600;
   color: var(--studio-primary);
-  margin-top: 3px;
+  margin-top: 4px;
   white-space: nowrap;
   overflow: hidden;
   text-overflow: ellipsis;
@@ -1814,11 +1818,11 @@ body.light-theme .search-btn,
   justify-content: space-between;
   align-items: center;
   width: 100%;
-  max-width: 620px;
-  padding: 12px 16px;
+  max-width: 680px;
+  padding: 16px 22px;
   background: var(--studio-surface);
   border: 1px solid var(--studio-border);
-  border-radius: 8px;
+  border-radius: 10px;
   cursor: pointer;
   transition: all 0.18s cubic-bezier(0.2, 0.8, 0.2, 1);
   box-shadow: var(--shadow-xs);
@@ -1827,14 +1831,14 @@ body.light-theme .search-btn,
 
 .sanad-node-card:hover {
   border-color: var(--studio-accent);
-  box-shadow: 0 3px 12px rgba(0, 0, 0, 0.06);
+  box-shadow: 0 4px 16px rgba(0, 0, 0, 0.07);
   background: var(--studio-hover);
 }
 
 .sanad-node-left {
   display: flex;
   align-items: center;
-  gap: 12px;
+  gap: 14px;
   min-width: 0;
   flex: 1;
 }
@@ -1843,71 +1847,74 @@ body.light-theme .search-btn,
   display: flex;
   align-items: center;
   justify-content: center;
-  width: 26px;
-  height: 26px;
+  width: 28px;
+  height: 28px;
   border-radius: 50%;
   flex-shrink: 0;
   border: 1.5px solid currentColor;
   background: var(--studio-surface);
-  font-size: 11px;
+  font-size: 11.5px;
   font-weight: 700;
 }
 
 .sanad-node-info {
   display: flex;
   flex-direction: column;
-  gap: 2px;
+  gap: 3px;
   min-width: 0;
 }
 
 .sanad-node-name {
-  font-size: 13.5px;
+  font-size: 15px;
   font-weight: 600;
   color: var(--studio-primary);
   display: flex;
   align-items: center;
-  gap: 6px;
+  gap: 8px;
   flex-wrap: wrap;
+  line-height: 1.5;
 }
 
 .sanad-node-role {
-  font-size: 11px;
+  font-size: 12px;
   color: var(--studio-muted);
+  margin-top: 2px;
 }
 
 .sanad-node-right {
   display: flex;
   flex-direction: column;
   align-items: flex-end;
-  gap: 4px;
+  gap: 5px;
   flex-shrink: 0;
-  margin-left: 12px;
+  margin-left: 14px;
 }
 
 .sanad-node-arabic {
   font-family: var(--font-arabic, 'Amiri', serif);
-  font-size: 16px;
+  font-size: 19px;
   color: var(--studio-primary);
   direction: rtl;
+  line-height: 1.45;
 }
 
 .sanad-cred-pill {
-  font-size: 10.5px;
+  font-size: 11px;
   font-weight: 600;
-  padding: 2px 7px;
-  border-radius: 4px;
+  padding: 3px 8px;
+  border-radius: 5px;
   display: inline-flex;
   align-items: center;
-  gap: 4px;
+  gap: 5px;
 }
 
 .sanad-node-click-hint {
-  font-size: 10.5px;
+  font-size: 11px;
   color: var(--studio-accent);
   font-weight: 600;
   display: inline-flex;
   align-items: center;
-  gap: 3px;
+  gap: 4px;
   opacity: 0.9;
 }
 
@@ -1916,7 +1923,7 @@ body.light-theme .search-btn,
   display: flex;
   justify-content: center;
   align-items: center;
-  height: 24px;
+  height: 28px;
   margin: -2px 0;
 }
 
@@ -2050,8 +2057,8 @@ body.light-theme .search-btn,
 .hukum-auth-card {
   background: var(--studio-surface);
   border: 1px solid var(--studio-border);
-  border-radius: 10px;
-  padding: 1.25rem 1.5rem;
+  border-radius: 12px;
+  padding: 1.75rem 2rem;
   box-shadow: var(--shadow-xs);
 }
 
@@ -2059,40 +2066,40 @@ body.light-theme .search-btn,
   display: flex;
   justify-content: space-between;
   align-items: flex-start;
-  margin-bottom: 12px;
+  margin-bottom: 14px;
   border-bottom: 1px solid var(--studio-border);
-  padding-bottom: 12px;
+  padding-bottom: 14px;
   flex-wrap: wrap;
-  gap: 8px;
+  gap: 12px;
 }
 
 .hukum-auth-rujukan {
-  font-size: 12.5px;
+  font-size: 13.5px;
   color: var(--studio-muted);
-  margin-bottom: 10px;
+  margin-bottom: 12px;
 }
 
 .hukum-auth-kaidah {
-  font-size: 13.5px;
-  line-height: 1.7;
+  font-size: 15px;
+  line-height: 1.85;
   color: var(--studio-primary);
 }
 
 .kaidah-khamsah-grid {
   display: grid;
   grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
-  gap: 8px;
-  margin-top: 10px;
+  gap: 10px;
+  margin-top: 12px;
 }
 
 .kaidah-khamsah-item {
-  padding: 8px 12px;
+  padding: 12px 16px;
   background: var(--studio-surface);
   border: 1px solid var(--studio-border);
-  border-radius: 6px;
+  border-radius: 8px;
   display: flex;
   align-items: flex-start;
-  gap: 8px;
+  gap: 10px;
 }
 
 .kaidah-khamsah-check {
@@ -2104,15 +2111,15 @@ body.light-theme .search-btn,
 .nuqqad-grid {
   display: grid;
   grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
-  gap: 10px;
-  margin-top: 10px;
+  gap: 12px;
+  margin-top: 12px;
 }
 
 .nuqqad-card {
   background: var(--studio-surface);
   border: 1px solid var(--studio-border);
-  border-radius: 8px;
-  padding: 12px 14px;
+  border-radius: 10px;
+  padding: 16px 18px;
   transition: border-color 0.15s ease;
 }
 
@@ -2123,8 +2130,8 @@ body.light-theme .search-btn,
 .grading-row {
   display: flex;
   align-items: flex-start;
-  gap: 10px;
-  padding: 12px 14px;
+  gap: 12px;
+  padding: 14px 18px;
   background: var(--studio-surface);
   border-bottom: 1px solid var(--studio-border);
 }
@@ -2138,9 +2145,9 @@ body.light-theme .search-btn,
    -------------------------------------------------------------------------- */
 .syarah-item {
   border: 1px solid var(--studio-border);
-  border-radius: 8px;
-  padding: 16px 18px;
-  margin-bottom: 14px;
+  border-radius: 10px;
+  padding: 18px 22px;
+  margin-bottom: 16px;
   background: var(--studio-surface);
 }
 
@@ -2148,11 +2155,11 @@ body.light-theme .search-btn,
    6. TAKHRĪJ SILANG & MUKHRĪJ
    -------------------------------------------------------------------------- */
 .takhrij-row {
-  padding: 12px 14px;
+  padding: 16px 20px;
   border: 1px solid var(--studio-border);
-  border-radius: 8px;
+  border-radius: 10px;
   background: var(--studio-surface);
-  margin-bottom: 8px;
+  margin-bottom: 12px;
   cursor: pointer;
   transition: all 0.15s ease;
 }
@@ -2174,11 +2181,11 @@ body.light-theme .search-btn,
   display: flex;
   align-items: center;
   justify-content: space-between;
-  padding: 10px 14px;
+  padding: 14px 18px;
   background: var(--studio-surface);
   border: 1px solid var(--studio-border);
-  border-radius: 8px;
-  margin-bottom: 6px;
+  border-radius: 10px;
+  margin-bottom: 10px;
   transition: all 0.15s ease;
 }
 
