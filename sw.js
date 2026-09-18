@@ -1,12 +1,12 @@
-const CACHE_NAME = "saung-hadis-cache-v87";
-const EXPECTED_VERSION = "saung-hadis-cache-v87";
+const CACHE_NAME = "saung-hadis-cache-v88";
+const EXPECTED_VERSION = "saung-hadis-cache-v88";
 
 // Core app shell — lightweight assets only (zero render blocking)
 const APP_ASSETS = [
   './',
   './index.html',
-  './index.css?v=87',
-  './app.js?v=87',
+  './index.css?v=88',
+  './app.js?v=88',
   './manifest.json',
   './hadith_library_bg.webp',
   './icon_512.png'
