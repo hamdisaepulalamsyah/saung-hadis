@@ -55,7 +55,7 @@
   
   <link rel="icon" type="image/png" href="icon_512.png">
   <link rel="shortcut icon" href="icon_512.png">
-  <link rel="stylesheet" href="index.css?v=86">
+  <link rel="stylesheet" href="index.css?v=87">
   
   <!-- PWA & Apple Web App support -->
   <link rel="manifest" href="manifest.json">
@@ -132,22 +132,17 @@
   <div class="header-container">
     <a class="logo" href="#" onclick="showPage('beranda'); return false;">
       <div class="logo-mark">
-        <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
-          <!-- Pavilion / Saung Roof -->
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
           <path d="M3 10L12 3L21 10" />
-          <!-- Pillars -->
           <path d="M6 10V20" />
           <path d="M18 10V20" />
-          <!-- Base platform -->
           <path d="M4 20H20" />
-          <!-- Little book pages inside -->
           <path d="M9 16c1.5-1 3.5-1 5 0" />
           <path d="M12 16v3" />
         </svg>
       </div>
-      <div>
-        <div class="logo-name">Saung Hadis</div>
-        <div class="logo-tagline">Ensiklopedia &amp; Verifikasi Hadis</div>
+      <div class="logo-text-wrap">
+        <span class="logo-name">Saung Hadis</span>
       </div>
     </a>
     <nav class="nav" id="main-nav">
@@ -155,19 +150,19 @@
       <a href="#" data-page="cari" onclick="showPage('cari'); return false;">Pencarian</a>
       <a href="#" data-page="jelajah" onclick="showPage('jelajah'); return false;">Jelajah Bab</a>
       <a href="#" data-page="perawi" onclick="showPage('perawi'); return false;">Perawi</a>
-      <a href="#" data-page="favorit" onclick="showPage('favorit'); return false;">Daftar Kajian</a>
+      <a href="#" data-page="favorit" onclick="showPage('favorit'); return false;">Kajian</a>
       <a href="#" data-page="tentang" onclick="showPage('tentang'); return false;">Tentang</a>
-      <a href="#" class="admin-only-nav" data-page="admin-audit" onclick="showPage('admin-audit'); return false;" style="display: none; color: var(--studio-accent, #f59e0b); font-weight: 700; border-color: rgba(245,158,11,0.4);">⚡ Audit Global</a>
+      <a href="#" class="admin-only-nav" data-page="admin-audit" onclick="showPage('admin-audit'); return false;" style="display: none; color: var(--studio-accent, #b45309); font-weight: 600;">Audit Global</a>
     </nav>
     <div class="header-actions">
       <button class="header-quick-search" onclick="showPage('cari'); const el = document.getElementById('q-search'); if(el) el.focus();" title="Buka Pencarian Hadis (Ctrl+K)">
-        <svg width="15" height="15" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24"><circle cx="11" cy="11" r="8"/><path d="M21 21l-4.35-4.35"/></svg>
-        <span class="quick-search-text">Cari Hadis...</span>
+        <svg width="14" height="14" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24"><circle cx="11" cy="11" r="8"/><path d="M21 21l-4.35-4.35"/></svg>
+        <span class="quick-search-text">Cari...</span>
         <kbd class="header-search-kbd">Ctrl K</kbd>
       </button>
       <button class="theme-toggle-btn" onclick="toggleTheme()" aria-label="Ubah Tema" title="Ubah Tema (Siang/Malam)">
         <!-- Sun Icon (visible in dark mode) -->
-        <svg class="sun-icon" width="19" height="19" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+        <svg class="sun-icon" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
           <circle cx="12" cy="12" r="5"></circle>
           <line x1="12" y1="1" x2="12" y2="3"></line>
           <line x1="12" y1="21" x2="12" y2="23"></line>
@@ -179,17 +174,17 @@
           <line x1="18.36" y1="5.64" x2="19.78" y2="4.22"></line>
         </svg>
         <!-- Moon Icon (visible in light mode) -->
-        <svg class="moon-icon" width="19" height="19" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+        <svg class="moon-icon" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
           <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path>
         </svg>
       </button>
-      <!-- Admin Access Lock Button -->
-      <button id="header-admin-btn" class="theme-toggle-btn" onclick="toggleAdminAccess()" aria-label="Akses Admin Al-Kasyif" title="Panel Audit Admin Al-Kāsyif (9Router) · [Ctrl+Shift+A]" style="position: relative;">
-        <svg id="admin-icon-svg" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+      <!-- Admin Access Lock Button (hidden from public view, accessible via Ctrl+Shift+A) -->
+      <button id="header-admin-btn" class="theme-toggle-btn" onclick="toggleAdminAccess()" aria-label="Akses Admin Al-Kasyif" title="Panel Audit Admin Al-Kāsyif (9Router) · [Ctrl+Shift+A]" style="position: relative; display: none;">
+        <svg id="admin-icon-svg" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
           <rect x="3" y="11" width="18" height="11" rx="2" ry="2"></rect>
           <path d="M7 11V7a5 5 0 0 1 10 0v4"></path>
         </svg>
-        <span id="admin-active-dot" style="display: none; position: absolute; top: 6px; right: 6px; width: 7px; height: 7px; border-radius: 50%; background: #16a34a; box-shadow: 0 0 6px #16a34a;"></span>
+        <span id="admin-active-dot" style="display: none; position: absolute; top: 6px; right: 6px; width: 7px; height: 7px; border-radius: 50%; background: #10b981;"></span>
       </button>
     </div>
   </div>
@@ -198,21 +193,19 @@
 <!-- ===== PAGE: BERANDA ===== -->
 <div class="page active" id="pg-beranda">
   <div class="hero">
-    
     <div class="hero-bismillah">بِسْمِ ٱللَّٰهِ ٱلرَّحْمَٰنِ ٱلرَّحِيمِ</div>
-    <h1>Saung Hadis</h1>
-    <div class="hero-arabic">البحث والتحقق في الحديث النبوي الشريف</div>
+    <h1 class="hero-title">Saung Hadis</h1>
     <p class="hero-subtext">
-      Telusuri keaslian sabda Rasulullah <span class="sallallahu-text">ﷺ</span>, periksa silsilah perawi secara visual, dan peroleh ketetapan hukum dari rujukan ulama kredibel.
+      Ensiklopedia, Takhrij &amp; Visualisasi Silsilah Sanad Hadis Nabawi
     </p>
 
     <div class="search-wrap">
       <div class="search-box">
-        <svg class="search-icon" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><circle cx="11" cy="11" r="8"/><path d="M21 21l-4.35-4.35"/></svg>
-        <input class="search-input" id="q-home" placeholder="ابحث عن الحديث (Cari hadis dalam teks Arab atau Indonesia...)" autocomplete="off">
-        <button class="clear-btn" id="q-home-clear" onclick="clearSearchInput('q-home')" style="display: none; background: none; border: none; font-size: 16px; color: var(--apple-grey); cursor: pointer; padding: 0 8px; align-items: center; justify-content: center; z-index: 5;" title="Bersihkan">✕</button>
+        <svg class="search-icon" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><circle cx="11" cy="11" r="8"/><path d="M21 21l-4.35-4.35"/></svg>
+        <input class="search-input" id="q-home" placeholder="Cari hadis dalam teks Arab, terjemahan, atau nama sahabat..." autocomplete="off">
+        <button class="clear-btn" id="q-home-clear" onclick="clearSearchInput('q-home')" style="display: none; background: none; border: none; font-size: 15px; color: var(--studio-muted); cursor: pointer; padding: 0 8px; align-items: center; justify-content: center; z-index: 5;" title="Bersihkan">✕</button>
         <button class="kb-trigger-btn" onclick="toggleArabicKeyboard('q-home', event)" title="Keyboard Arab">
-          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
             <rect x="2" y="4" width="20" height="16" rx="2" ry="2"></rect>
             <line x1="6" y1="8" x2="6.01" y2="8"></line>
             <line x1="10" y1="8" x2="10.01" y2="8"></line>
@@ -224,7 +217,7 @@
             <line x1="10" y1="12" x2="14" y2="12"></line>
           </svg>
         </button>
-                <button class="search-btn" onclick="doSearch()">Cari Hadis</button>
+        <button class="search-btn" onclick="doSearch()">Cari Hadis</button>
       </div>
       <div class="filter-row" id="filter-row">
         <button class="chip active" data-filter="all" onclick="setFilter(this,'all')">Semua Derajat</button>
@@ -234,132 +227,182 @@
         <button class="chip" data-filter="maudu" onclick="setFilter(this,'maudu')">Mawḍū‘</button>
       </div>
     </div>
-    
-
-    
   </div>
 
   <div class="main">
-    <div class="section-label">Kitab Rujukan Utama (Kutubut Tis‘ah)</div>
+    <div class="section-header-wrap">
+      <h2 class="section-title">Koleksi 9 Kitab Induk (Kutubut Tis‘ah)</h2>
+      <p class="section-desc">Katalog hadis nabawi berdasarkan rujukan thurath mu‘tamad Ahlus Sunnah.</p>
+    </div>
     <div class="kutub-grid">
-      <!-- Sahih Al-Bukhari -->
-      <div class="kutub-card kutub-featured" onclick="selectBook('Ṣaḥīḥ al-Bukhārī'); showPage('jelajah', true);">
-        <div class="kutub-card-content">
-          <div class="kutub-badge">Aṣaḥḥul Kutub · أصح الكتب</div>
-          <div>
-            <h3 class="kutub-title">Ṣaḥīḥ al-Bukhārī <span class="arabic" style="font-size: 17px; margin-left: 8px; color: var(--tadhhib-gold);">صَحِيحُ البُخَارِيِّ</span></h3>
-            <p class="kutub-desc">Kitab hadis paling otentik yang dihimpun oleh Al-Imām Muḥammad bin Ismā‘īl al-Bukhārī (w. 256 H) dengan standar seleksi sanad terketat.</p>
+      <!-- 01. Sahih Al-Bukhari -->
+      <div class="kutub-card" onclick="selectBook('Ṣaḥīḥ al-Bukhārī'); showPage('jelajah', true);">
+        <div class="kutub-card-top">
+          <span class="kutub-num">01</span>
+          <span class="kutub-count">7.563 Hadis</span>
+        </div>
+        <div class="kutub-card-main">
+          <div class="kutub-titles">
+            <h3 class="kutub-title">Ṣaḥīḥ al-Bukhārī</h3>
+            <span class="kutub-arabic-name">صَحِيحُ البُخَارِيِّ</span>
           </div>
-          <div style="margin-top: 1rem;">
-            <button class="kutub-btn">Buka Koleksi Hadis</button>
-          </div>
+          <div class="kutub-author">Al-Imām al-Bukhārī (w. 256 H)</div>
+          <p class="kutub-desc">Kitab hadis paling otentik dengan standar ketersambungan sanad dan seleksi rawi terketat.</p>
+        </div>
+        <div class="kutub-card-foot">
+          <span class="kutub-action-link">Buka Kitab →</span>
         </div>
       </div>
 
-      <!-- Sahih Muslim -->
-      <div class="kutub-card kutub-secondary" onclick="selectBook('Ṣaḥīḥ Muslim'); showPage('jelajah', true);">
-        <div class="kutub-card-content">
-          <div class="kutub-header-row">
-            <span class="kutub-badge" style="margin-bottom:0;">Aṣ-Ṣaḥīḥayn</span>
-            <span class="kutub-meta">7.500+ Hadis</span>
+      <!-- 02. Sahih Muslim -->
+      <div class="kutub-card" onclick="selectBook('Ṣaḥīḥ Muslim'); showPage('jelajah', true);">
+        <div class="kutub-card-top">
+          <span class="kutub-num">02</span>
+          <span class="kutub-count">7.500 Hadis</span>
+        </div>
+        <div class="kutub-card-main">
+          <div class="kutub-titles">
+            <h3 class="kutub-title">Ṣaḥīḥ Muslim</h3>
+            <span class="kutub-arabic-name">صَحِيحُ مُسْلِمٍ</span>
           </div>
-          <div>
-            <h3 class="kutub-title">Ṣaḥīḥ Muslim <span class="arabic" style="font-size: 16px; margin-left: 6px; color: var(--tadhhib-gold);">صَحِيحُ مُسْلِمٍ</span></h3>
-            <p class="kutub-desc">Disusun oleh Al-Imām Muslim bin al-Hajjāj an-Naisābūrī (w. 261 H), termahsyur dengan sistematika bab dan pembandingan matan.</p>
-          </div>
+          <div class="kutub-author">Al-Imām Muslim an-Naisābūrī (w. 261 H)</div>
+          <p class="kutub-desc">Termahsyur dengan sistematika bab tematik dan komparasi redaksi matan presisi.</p>
+        </div>
+        <div class="kutub-card-foot">
+          <span class="kutub-action-link">Buka Kitab →</span>
         </div>
       </div>
 
-      <!-- Jami' at-Tirmidhi -->
-      <div class="kutub-card kutub-small" onclick="selectBook('Jāmi‘ at-Tirmidhī'); showPage('jelajah', true);">
-        <div class="kutub-card-content">
-          <div class="kutub-header-row">
-            <span class="kutub-meta">Kutub as-Sunan</span>
+      <!-- 03. Jami' at-Tirmidhi -->
+      <div class="kutub-card" onclick="selectBook('Jāmi‘ at-Tirmidhī'); showPage('jelajah', true);">
+        <div class="kutub-card-top">
+          <span class="kutub-num">03</span>
+          <span class="kutub-count">3.956 Hadis</span>
+        </div>
+        <div class="kutub-card-main">
+          <div class="kutub-titles">
+            <h3 class="kutub-title">Jāmi‘ at-Tirmidhī</h3>
+            <span class="kutub-arabic-name">جَامِعُ التِّرْمِذِيِّ</span>
           </div>
-          <div>
-            <h3 class="kutub-title text-sm">Jāmi‘ at-Tirmidhī <span class="arabic" style="font-size: 15px; margin-left: 6px; color: var(--tadhhib-gold);">جَامِعُ التِّرْمِذِيِّ</span></h3>
-            <p class="kutub-desc text-xs">Al-Imām at-Tirmidhī (w. 279 H). Memuat analisis derajat hadis dan komparasi pendapat fiqih para sahabat serta tabi'in.</p>
-          </div>
+          <div class="kutub-author">Al-Imām at-Tirmidhī (w. 279 H)</div>
+          <p class="kutub-desc">Memuat analisis derajat keshahihan hadis dan komparasi pendapat fiqih para ulama.</p>
+        </div>
+        <div class="kutub-card-foot">
+          <span class="kutub-action-link">Buka Kitab →</span>
         </div>
       </div>
 
-      <!-- Sunan Abi Dawud -->
-      <div class="kutub-card kutub-small" onclick="selectBook('Sunan Abī Dāwud'); showPage('jelajah', true);">
-        <div class="kutub-card-content">
-          <div class="kutub-header-row">
-            <span class="kutub-meta">Aḥkām al-Fiqhiyyah</span>
+      <!-- 04. Sunan Abi Dawud -->
+      <div class="kutub-card" onclick="selectBook('Sunan Abī Dāwud'); showPage('jelajah', true);">
+        <div class="kutub-card-top">
+          <span class="kutub-num">04</span>
+          <span class="kutub-count">5.274 Hadis</span>
+        </div>
+        <div class="kutub-card-main">
+          <div class="kutub-titles">
+            <h3 class="kutub-title">Sunan Abī Dāwud</h3>
+            <span class="kutub-arabic-name">سُنَنُ أَبِي دَاوُدَ</span>
           </div>
-          <div>
-            <h3 class="kutub-title text-sm">Sunan Abī Dāwud <span class="arabic" style="font-size: 15px; margin-left: 6px; color: var(--tadhhib-gold);">سُنَنُ أَبِي دَاوُدَ</span></h3>
-            <p class="kutub-desc text-xs">Al-Imām Abū Dāwud as-Sijistānī (w. 275 H). Rujukan utama hadis-hadis hukum syariat dan landasan istinbath fuqaha.</p>
-          </div>
+          <div class="kutub-author">Al-Imām Abū Dāwud as-Sijistānī (w. 275 H)</div>
+          <p class="kutub-desc">Rujukan utama hadis-hadis hukum syariat dan landasan istinbāṭ para fuqaha.</p>
+        </div>
+        <div class="kutub-card-foot">
+          <span class="kutub-action-link">Buka Kitab →</span>
         </div>
       </div>
 
-      <!-- Sunan an-Nasā'ī -->
-      <div class="kutub-card kutub-small" onclick="selectBook('Sunan an-Nasā’ī'); showPage('jelajah', true);">
-        <div class="kutub-card-content">
-          <div class="kutub-header-row">
-            <span class="kutub-meta">Al-Mujtabā</span>
+      <!-- 05. Sunan an-Nasā'ī -->
+      <div class="kutub-card" onclick="selectBook('Sunan an-Nasā’ī'); showPage('jelajah', true);">
+        <div class="kutub-card-top">
+          <span class="kutub-num">05</span>
+          <span class="kutub-count">5.758 Hadis</span>
+        </div>
+        <div class="kutub-card-main">
+          <div class="kutub-titles">
+            <h3 class="kutub-title">Sunan an-Nasā’ī</h3>
+            <span class="kutub-arabic-name">سُنَنُ النَّسَائِيِّ</span>
           </div>
-          <div>
-            <h3 class="kutub-title text-sm">Sunan an-Nasā’ī <span class="arabic" style="font-size: 15px; margin-left: 6px; color: var(--tadhhib-gold);">سُنَنُ النَّسَائِيِّ</span></h3>
-            <p class="kutub-desc text-xs">Al-Imām an-Nasā’ī (w. 303 H). Terkenal dengan kritik ‘illat (cacat tersembunyi sanad) yang sangat teliti.</p>
-          </div>
+          <div class="kutub-author">Al-Imām an-Nasā’ī (w. 303 H)</div>
+          <p class="kutub-desc">Sangat teliti dalam menguji cacat tersembunyi sanad (‘illat) dan variasi jalur periwayatan.</p>
+        </div>
+        <div class="kutub-card-foot">
+          <span class="kutub-action-link">Buka Kitab →</span>
         </div>
       </div>
 
-      <!-- Sunan Ibn Mājah -->
-      <div class="kutub-card kutub-small" onclick="selectBook('Sunan Ibn Mājah'); showPage('jelajah', true);">
-        <div class="kutub-card-content">
-          <div class="kutub-header-row">
-            <span class="kutub-meta">Kutub as-Sittah</span>
+      <!-- 06. Sunan Ibn Mājah -->
+      <div class="kutub-card" onclick="selectBook('Sunan Ibn Mājah'); showPage('jelajah', true);">
+        <div class="kutub-card-top">
+          <span class="kutub-num">06</span>
+          <span class="kutub-count">4.341 Hadis</span>
+        </div>
+        <div class="kutub-card-main">
+          <div class="kutub-titles">
+            <h3 class="kutub-title">Sunan Ibn Mājah</h3>
+            <span class="kutub-arabic-name">سُنَنُ ابْنِ مَاجَهْ</span>
           </div>
-          <div>
-            <h3 class="kutub-title text-sm">Sunan Ibn Mājah <span class="arabic" style="font-size: 15px; margin-left: 6px; color: var(--tadhhib-gold);">سُنَنُ ابْنِ مَاجَهْ</span></h3>
-            <p class="kutub-desc text-xs">Al-Imām Ibn Mājah al-Qazwīnī (w. 273 H). Memuat faedah tambahan dan hadis-hadis gharib yang melengkapi kutub lainnya.</p>
-          </div>
+          <div class="kutub-author">Al-Imām Ibn Mājah al-Qazwīnī (w. 273 H)</div>
+          <p class="kutub-desc">Penutup Kutub as-Sittah dengan faedah matan unik dan susunan bab fiqih yang rapi.</p>
+        </div>
+        <div class="kutub-card-foot">
+          <span class="kutub-action-link">Buka Kitab →</span>
         </div>
       </div>
 
-      <!-- Muwaṭṭa’ Mālik -->
-      <div class="kutub-card kutub-secondary" onclick="selectBook('Muwaṭṭa’ Mālik'); showPage('jelajah', true);">
-        <div class="kutub-card-content">
-          <div class="kutub-header-row">
-            <span class="kutub-badge" style="margin-bottom:0;">Turāts Tertua</span>
-            <span class="kutub-meta">Imam Daril Hijrah</span>
+      <!-- 07. Muwaṭṭa’ Mālik -->
+      <div class="kutub-card" onclick="selectBook('Muwaṭṭa’ Mālik'); showPage('jelajah', true);">
+        <div class="kutub-card-top">
+          <span class="kutub-num">07</span>
+          <span class="kutub-count">1.850 Hadis</span>
+        </div>
+        <div class="kutub-card-main">
+          <div class="kutub-titles">
+            <h3 class="kutub-title">Muwaṭṭa’ Mālik</h3>
+            <span class="kutub-arabic-name">مُوَطَّأُ الإِمَامِ مَالِكٍ</span>
           </div>
-          <div>
-            <h3 class="kutub-title">Muwaṭṭa’ Mālik <span class="arabic" style="font-size: 16px; margin-left: 6px; color: var(--tadhhib-gold);">مُوَطَّأُ الإِمَامِ مَالِكٍ</span></h3>
-            <p class="kutub-desc">Karya monumentil Al-Imām Mālik bin Anas (w. 179 H), memadukan transmisi hadis nabawi otentik dengan atsar dan amalan ahlul Madinah.</p>
-          </div>
+          <div class="kutub-author">Al-Imām Mālik bin Anas (w. 179 H)</div>
+          <p class="kutub-desc">Kitab hadis tertua yang memadukan transmisi nabawi otentik dengan amalan ahlul Madinah.</p>
+        </div>
+        <div class="kutub-card-foot">
+          <span class="kutub-action-link">Buka Kitab →</span>
         </div>
       </div>
 
-      <!-- Musnad Ahmad -->
-      <div class="kutub-card kutub-secondary" onclick="selectBook('Musnad Aḥmad'); showPage('jelajah', true);">
-        <div class="kutub-card-content">
-          <div class="kutub-header-row">
-            <span class="kutub-badge" style="margin-bottom:0;">Musnad Akbar</span>
-            <span class="kutub-meta">27.000+ Hadis</span>
+      <!-- 08. Musnad Ahmad -->
+      <div class="kutub-card" onclick="selectBook('Musnad Aḥmad'); showPage('jelajah', true);">
+        <div class="kutub-card-top">
+          <span class="kutub-num">08</span>
+          <span class="kutub-count">27.647 Hadis</span>
+        </div>
+        <div class="kutub-card-main">
+          <div class="kutub-titles">
+            <h3 class="kutub-title">Musnad Aḥmad</h3>
+            <span class="kutub-arabic-name">مُسْنَدُ الإِمَامِ أَحْمَدَ</span>
           </div>
-          <div>
-            <h3 class="kutub-title">Musnad Aḥmad <span class="arabic" style="font-size: 16px; margin-left: 6px; color: var(--tadhhib-gold);">مُسْنَدُ الإِمَامِ أَحْمَدَ</span></h3>
-            <p class="kutub-desc">Ensiklopedi hadis raksasa Al-Imām Aḥmad bin Ḥanbal (w. 241 H) yang disusun berdasarkan nama sahabat periwayat.</p>
-          </div>
+          <div class="kutub-author">Al-Imām Aḥmad bin Ḥanbal (w. 241 H)</div>
+          <p class="kutub-desc">Ensiklopedi hadis akbar yang dikelompokkan secara komprehensif menurut nama sahabat.</p>
+        </div>
+        <div class="kutub-card-foot">
+          <span class="kutub-action-link">Buka Kitab →</span>
         </div>
       </div>
 
-      <!-- Sunan ad-Darimi -->
-      <div class="kutub-card kutub-small" onclick="selectBook('Sunan ad-Dārimī'); showPage('jelajah', true);">
-        <div class="kutub-card-content">
-          <div class="kutub-header-row">
-            <span class="kutub-meta">Al-Musnad al-Jāmi‘</span>
+      <!-- 09. Sunan ad-Darimi -->
+      <div class="kutub-card" onclick="selectBook('Sunan ad-Dārimī'); showPage('jelajah', true);">
+        <div class="kutub-card-top">
+          <span class="kutub-num">09</span>
+          <span class="kutub-count">3.500 Hadis</span>
+        </div>
+        <div class="kutub-card-main">
+          <div class="kutub-titles">
+            <h3 class="kutub-title">Sunan ad-Dārimī</h3>
+            <span class="kutub-arabic-name">سُنَنُ الدَّارِمِيِّ</span>
           </div>
-          <div>
-            <h3 class="kutub-title text-sm">Sunan ad-Dārimī <span class="arabic" style="font-size: 15px; margin-left: 6px; color: var(--tadhhib-gold);">سُنَنُ الدَّارِمِيِّ</span></h3>
-            <p class="kutub-desc text-xs">Al-Imām ‘Abdullāh ad-Dārimī (w. 255 H). Dikenal dengan sanad-sanad ‘ālī (tinggi) dan mukadimah komprehensif tentang adab ilmu.</p>
-          </div>
+          <div class="kutub-author">Al-Imām ad-Dārimī (w. 255 H)</div>
+          <p class="kutub-desc">Terkenal dengan sanad-sanad ‘ālī (tinggi) serta mukadimah agung seputar adab ilmu.</p>
+        </div>
+        <div class="kutub-card-foot">
+          <span class="kutub-action-link">Buka Kitab →</span>
         </div>
       </div>
     </div>
@@ -1058,7 +1101,7 @@
   </div>
 </footer>
 
-<script src="app.js?v=86" defer></script>
+<script src="app.js?v=87" defer></script>
 
 <!-- Mobile Bottom Navigation (Streamlined 5 Core Tabs) -->
 <nav class="mobile-bottom-nav">
@@ -1246,7 +1289,7 @@
 <!-- Force reload if SW version mismatch -->
 <script>
 (function() {
-  var EXPECTED_SW = "saung-hadis-cache-v86";
+  var EXPECTED_SW = "saung-hadis-cache-v87";
   var saved = localStorage.getItem("sw_version");
   if (saved && saved !== EXPECTED_SW) {
     localStorage.setItem("sw_version", EXPECTED_SW);
