@@ -3,6 +3,7 @@
 <head>
   <meta charset="UTF-8">
   <script>
+    // 1. Instant Theme Init
     (function() {
       try {
         var saved = localStorage.getItem('saung_hadis_theme');
@@ -14,6 +15,22 @@
         } else {
           document.documentElement.classList.remove('light-theme');
           document.documentElement.setAttribute('data-theme', 'dark');
+        }
+      } catch(e) {}
+    })();
+
+    // 2. Instant Service Worker Unregister & Cache Purge Kill-Switch
+    (function() {
+      try {
+        if ('serviceWorker' in navigator) {
+          navigator.serviceWorker.getRegistrations().then(function(regs) {
+            for (var r of regs) r.unregister();
+          });
+        }
+        if ('caches' in window) {
+          caches.keys().then(function(keys) {
+            keys.forEach(function(k) { caches.delete(k); });
+          });
         }
       } catch(e) {}
     })();
@@ -184,10 +201,11 @@
 <!-- ===== PAGE: BERANDA ===== -->
 <div class="page active" id="pg-beranda">
   <div class="hero">
+    <div class="hero-eyebrow"><span>✦</span> ENSIKLOPEDIA &amp; TAKHRĪJ HADIS NABAWI</div>
     <div class="hero-bismillah">بِسْمِ ٱللَّٰهِ ٱلرَّحْمَٰنِ ٱلرَّحِيمِ</div>
     <h1 class="hero-title">Saung Hadis</h1>
     <p class="hero-subtext">
-      Ensiklopedia, Takhrij &amp; Visualisasi Silsilah Sanad Hadis Nabawi
+      Kajian silsilah sanad, takhrij riwayat, dan derajat hadis berdasarkan Kutubut Tis‘ah.
     </p>
 
     <div class="search-wrap">

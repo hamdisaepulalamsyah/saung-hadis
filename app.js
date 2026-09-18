@@ -6498,27 +6498,10 @@ function initializeApp() {
   // Muat index teks-penuh di belakang layar (pelengkap pencarian, opsional)
   scheduleFtsLoad();
   
-  // Register PWA Service Worker with auto-update
+  // Unregister any active service worker to prevent stale caching
   if ('serviceWorker' in navigator) {
-    window.addEventListener('load', () => {
-      navigator.serviceWorker.register(getAppRoot() + 'sw.js', { scope: getAppRoot() })
-        .then(reg => {
-          console.log('ServiceWorker registered:', reg.scope);
-          // Proactively check for new service worker on every page load
-          try { reg.update(); } catch(e) {}
-          reg.onupdatefound = () => {
-            const installing = reg.installing;
-            if (installing) {
-              installing.onstatechange = () => {
-                if (installing.state === 'installed' && navigator.serviceWorker.controller) {
-                  console.log('[SW] New version detected, reloading for instant update...');
-                  window.location.reload();
-                }
-              };
-            }
-          };
-        })
-        .catch(err => console.error('ServiceWorker registration failed:', err));
+    navigator.serviceWorker.getRegistrations().then(function(regs) {
+      for (var r of regs) r.unregister();
     });
   }
 }
