@@ -1542,10 +1542,11 @@ function showPage(id, keepState = false) {
 function setFilter(el, val) {
   activeFilter = val;
   document.querySelectorAll('.chip').forEach(c => c.classList.remove('active'));
-  el.classList.add('active');
+  if (el) el.classList.add('active');
   
   // Refilter active search if on the search page
-  const searchVal = document.getElementById('q-search').value.trim();
+  const searchEl = document.getElementById('q-search');
+  const searchVal = searchEl ? searchEl.value.trim() : '';
   if (searchVal) {
     runSearch(searchVal);
   }

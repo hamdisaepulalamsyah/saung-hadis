@@ -13,25 +13,25 @@
 :root,
 [data-theme="dark"] {
   /* --------------------------------------------------------------------------
-     STUDIO DARK PALETTE (NgodingPakeAI Charcoal Slate & Warm Amber Standard)
+     STUDIO DARK PALETTE (Clean Midnight Slate & Scholarly Teal Standard)
      -------------------------------------------------------------------------- */
-  --studio-bg: #16171d;               /* Deep Charcoal Slate Canvas */
-  --studio-surface: #20222a;          /* Card / Modal Elevated Surface */
-  --studio-hover: #282a35;            /* Secondary Surface / Hover */
-  --studio-deck: #13141a;             /* Inset Terminal / Matan Well */
+  --studio-bg: #0b0f17;               /* Deep Clean Slate Canvas - Sejuk & Nyaman */
+  --studio-surface: #141b26;          /* Card / Modal Elevated Surface */
+  --studio-hover: #1c2636;            /* Secondary Surface / Hover */
+  --studio-deck: #080c13;             /* Inset Terminal / Matan Well */
   
-  --studio-border: #323544;           /* 2px Solid Precision Border */
-  --studio-border-hover: #4e5369;     /* Border Hover */
+  --studio-border: #222f42;           /* Precision 1.5px/2px Border */
+  --studio-border-hover: #33435c;     /* Border Hover */
   
-  --studio-accent: #f97316;           /* High-Contrast Warm Amber/Terracotta - WCAG AA (5.69:1) */
-  --studio-accent-hover: #ea580c;     /* Orange 600 */
-  --studio-accent-cta: #c2410c;       /* Ultra High-Contrast Terracotta (5.22:1 with #fff) */
-  --studio-accent-subtle: rgba(249, 115, 22, 0.12);
-  --studio-accent-border: rgba(249, 115, 22, 0.28);
+  --studio-accent: #2dd4bf;           /* Fresh Luminous Teal 400 - Nyaman di mata & WCAG AA */
+  --studio-accent-hover: #14b8a6;     /* Teal 500 */
+  --studio-accent-cta: #0d9488;       /* Teal 600 */
+  --studio-accent-subtle: rgba(45, 212, 191, 0.12);
+  --studio-accent-border: rgba(45, 212, 191, 0.28);
   
   --studio-primary: #f8fafc;          /* High-Contrast Pure Light (Slate 50) */
-  --studio-secondary: #cbd5e1;        /* Crisp High-Contrast Secondary (Slate 300) - WCAG AAA */
-  --studio-muted: #94a3b8;            /* Legible Muted Metadata (Slate 400) - WCAG AA (5.4:1) */
+  --studio-secondary: #cbd5e1;        /* Crisp Secondary (Slate 300) - WCAG AAA */
+  --studio-muted: #94a3b8;            /* Legible Muted Metadata (Slate 400) - WCAG AA */
 
   /* Semantic Alerts & Grade Seals */
   --zanjar-green: #10b981;
@@ -54,13 +54,13 @@
   --mawdu-purple-bg: rgba(192, 132, 252, 0.12);
   --mawdu-purple-border: rgba(192, 132, 252, 0.28);
 
-  --shadow-xs: 0 1px 2px rgba(0, 0, 0, 0.4);
-  --shadow-sm: 0 2px 8px rgba(0, 0, 0, 0.45);
-  --shadow-md: 0 8px 24px -4px rgba(0, 0, 0, 0.6);
-  --shadow-lg: 0 20px 40px -8px rgba(0, 0, 0, 0.8);
+  --shadow-xs: 0 1px 2px rgba(0, 0, 0, 0.35);
+  --shadow-sm: 0 2px 8px rgba(0, 0, 0, 0.4);
+  --shadow-md: 0 8px 24px -4px rgba(0, 0, 0, 0.55);
+  --shadow-lg: 0 20px 40px -8px rgba(0, 0, 0, 0.7);
 
-  --header-bg: rgba(9, 9, 11, 0.85);
-  --nav-active-bg: rgba(245, 158, 11, 0.12);
+  --header-bg: rgba(11, 15, 23, 0.9);
+  --nav-active-bg: rgba(45, 212, 191, 0.12);
 
   /* Shared Semantic Aliases */
   --ink-primary: var(--studio-primary);
@@ -131,25 +131,25 @@
 html.light-theme,
 body.light-theme {
   /* --------------------------------------------------------------------------
-     CLEAN SLATE LIGHT PALETTE (NgodingPakeAI Modern Standard)
+     CLEAN SLATE LIGHT PALETTE (Clean Slate & Scholarly Forest Teal)
      -------------------------------------------------------------------------- */
-  --studio-bg: #f4f5f7;               /* Soft Clean Slate Gray */
+  --studio-bg: #f8fafc;               /* Crisp Clean Slate 50 - Sangat nyaman di mata */
   --studio-surface: #ffffff;          /* Pure White Cards & Elevated Panels */
-  --studio-hover: #eaecee;            /* Light Gray Hover */
-  --studio-deck: #f0f2f5;             /* Inset Well */
+  --studio-hover: #f1f5f9;            /* Slate 100 Hover */
+  --studio-deck: #f1f5f9;             /* Inset Well */
   
-  --studio-border: #e2e5e9;           /* 2px Precision Border (Slate 200) */
-  --studio-border-hover: #cbd5e1;     /* Active Border */
+  --studio-border: #e2e8f0;           /* Slate 200 Precision Border */
+  --studio-border-hover: #cbd5e1;     /* Slate 300 Active Border */
   
-  --studio-accent: #c2410c;           /* High-Contrast Warm Amber/Terracotta - WCAG AA (5.22:1) */
-  --studio-accent-hover: #9a3412;     /* Orange 800 */
-  --studio-accent-cta: #c2410c;       /* Ultra High-Contrast Terracotta (5.22:1 with #fff) */
-  --studio-accent-subtle: rgba(194, 65, 12, 0.08);
-  --studio-accent-border: rgba(194, 65, 12, 0.22);
+  --studio-accent: #0d9488;           /* Scholarly Teal 600 - Sejuk & Berkelas */
+  --studio-accent-hover: #0f766e;     /* Teal 700 */
+  --studio-accent-cta: #0f766e;       /* Deep Forest Teal (Kontras 5.25:1 dengan #ffffff) */
+  --studio-accent-subtle: rgba(13, 148, 136, 0.08);
+  --studio-accent-border: rgba(13, 148, 136, 0.22);
   
   --studio-primary: #0f172a;          /* Slate 900 Ultra High Contrast Text */
   --studio-secondary: #334155;        /* Slate 700 Crisp Secondary Text - WCAG AAA */
-  --studio-muted: #64748b;            /* Slate 500 Legible Muted Text - WCAG AA (5.1:1) */
+  --studio-muted: #64748b;            /* Slate 500 Legible Muted Text - WCAG AA */
 
   --zanjar-green: #059669;
   --zanjar-green-bg: rgba(5, 150, 105, 0.09);
@@ -176,8 +176,8 @@ body.light-theme {
   --shadow-md: 0 8px 24px -4px rgba(15, 23, 42, 0.08);
   --shadow-lg: 0 20px 40px -8px rgba(15, 23, 42, 0.12);
 
-  --header-bg: rgba(255, 255, 255, 0.88);
-  --nav-active-bg: rgba(217, 119, 6, 0.1);
+  --header-bg: rgba(255, 255, 255, 0.9);
+  --nav-active-bg: rgba(13, 148, 136, 0.09);
 }
 
 /* --------------------------------------------------------------------------
@@ -428,9 +428,9 @@ body.light-theme .moon-icon {
 }
 
 .main {
-  max-width: 1140px;
+  max-width: 1160px;
   margin: 0 auto;
-  padding: 2rem 1.5rem 5rem;
+  padding: 1rem 1.5rem 4rem;
 }
 
 /* --------------------------------------------------------------------------
@@ -440,48 +440,38 @@ body.light-theme .moon-icon {
 .hero {
   position: relative;
   text-align: center;
-  padding: 3.5rem 1.5rem 2rem;
+  padding: 2.75rem 1.25rem 0.5rem;
   width: 100%;
 }
 .hero-bismillah {
-  font-family: var(--font-arabic);
-  font-size: 22px;
-  font-weight: 400;
-  color: var(--studio-accent);
-  margin-bottom: 0.75rem;
-  letter-spacing: 0.04em;
-  line-height: 1.6;
-  user-select: none;
+  display: none;
 }
 .hero-title, .hero h1 {
   font-family: var(--font-latin);
-  font-size: clamp(32px, 5vw, 48px);
+  font-size: clamp(30px, 4.5vw, 42px);
   font-weight: 800;
-  letter-spacing: -0.035em;
+  letter-spacing: -0.03em;
   color: var(--studio-primary);
-  margin-bottom: 0.75rem;
-  line-height: 1.15;
+  margin-bottom: 0.5rem;
+  line-height: 1.18;
 }
 .hero-subtext, .hero p {
   font-family: var(--font-latin);
-  font-size: clamp(14.5px, 2vw, 16px);
+  font-size: clamp(14px, 1.8vw, 15.5px);
   color: var(--studio-secondary);
-  max-width: 580px;
-  font-size: clamp(15px, 2vw, 17px);
-  color: var(--studio-secondary);
-  max-width: 600px;
-  margin: 0 auto 2.25rem;
-  line-height: 1.6;
+  max-width: 560px;
+  margin: 0 auto 1.35rem;
+  line-height: 1.55;
   letter-spacing: -0.01em;
 }
 
 /* --------------------------------------------------------------------------
-   SPOTLIGHT COMMAND DECK SEARCH BOX (NGODINGPAKEAI SPEC)
+   SPOTLIGHT COMMAND DECK SEARCH BOX (CLEAN & BALANCED)
    -------------------------------------------------------------------------- */
 .search-wrap {
-  max-width: 760px;
+  max-width: 680px;
   width: 100%;
-  margin: 0 auto 1.5rem;
+  margin: 0 auto 0.75rem;
   position: relative;
   z-index: 10;
   display: flex;
@@ -494,7 +484,7 @@ body.light-theme .moon-icon {
   display: flex;
   align-items: center;
   background: var(--studio-surface);
-  border: 2px solid var(--studio-border);
+  border: 1.5px solid var(--studio-border);
   border-radius: 12px;
   padding: 6px 8px 6px 16px;
   transition: border-color 0.15s ease, box-shadow 0.15s ease;
@@ -581,12 +571,12 @@ body.light-theme .moon-icon {
   flex-shrink: 0;
 }
 .search-btn {
-  background: var(--studio-accent-cta, #c2410c);
+  background: var(--studio-accent-cta, #0f766e);
   color: #ffffff;
   border: none;
   border-radius: 8px;
   min-height: 44px;
-  padding: 10px 24px;
+  padding: 10px 22px;
   font-family: var(--font-heading);
   font-size: 14px;
   font-weight: 700;
@@ -594,26 +584,27 @@ body.light-theme .moon-icon {
   cursor: pointer;
   transition: background-color 0.15s ease, transform 0.15s ease, box-shadow 0.15s ease;
   white-space: nowrap;
-  box-shadow: 0 2px 8px rgba(194, 65, 12, 0.32);
+  box-shadow: 0 2px 8px rgba(15, 118, 110, 0.22);
   display: inline-flex;
   align-items: center;
   justify-content: center;
   flex-shrink: 0;
 }
 .search-btn:hover {
-  background: var(--studio-accent);
+  background: var(--studio-accent-hover, #0d9488);
   transform: translateY(-1px);
-  box-shadow: 0 4px 12px rgba(194, 65, 12, 0.42);
+  box-shadow: 0 4px 12px rgba(15, 118, 110, 0.32);
 }
 .search-btn:active {
   transform: translateY(0);
-  box-shadow: 0 1px 3px rgba(194, 65, 12, 0.2);
+  box-shadow: 0 1px 3px rgba(15, 118, 110, 0.18);
 }
 @media (max-width: 640px) {
-  .hero h1 { font-size: 32px; }
-  .hero { padding: 2.5rem 1rem 1.5rem; }
-  .search-box { padding: 5px 6px 5px 12px; }
-  .search-btn { padding: 10px 16px; font-size: 13px; min-height: 44px; }
+  .hero h1 { font-size: 27px; }
+  .hero { padding: 1.75rem 1rem 0.25rem; }
+  .hero-subtext, .hero p { font-size: 13.5px; margin-bottom: 1.15rem; }
+  .search-box { padding: 5px 6px 5px 12px; min-height: 48px; border-radius: 10px; }
+  .search-btn { padding: 10px 18px; font-size: 13.5px; min-height: 44px; }
   .kbd-shortcut { display: none; }
 }
 
@@ -674,8 +665,8 @@ body.light-theme .moon-icon {
    CANONICAL HADITH LIBRARIES (KUTUBUT TIS'AH EDITORIAL CATALOG)
    -------------------------------------------------------------------------- */
 .section-header-wrap {
-  margin-bottom: 1.5rem;
-  padding-bottom: 0.85rem;
+  margin-bottom: 1.25rem;
+  padding-bottom: 0.75rem;
   border-bottom: 1px solid var(--studio-border);
 }
 .section-title {
@@ -696,30 +687,26 @@ body.light-theme .moon-icon {
   display: grid;
   grid-template-columns: repeat(3, 1fr);
   gap: 16px;
-  margin-bottom: 3.5rem;
+  margin-bottom: 2.5rem;
 }
 .kutub-card {
   background: var(--studio-surface);
-  border: 1px solid var(--studio-border);
+  border: 1.5px solid var(--studio-border);
   border-radius: 12px;
-  padding: 18px 20px;
+  padding: 20px 22px;
   cursor: pointer;
-  border-radius: 10px;
-  border: 2px solid var(--studio-border);
-  border-radius: 12px;
-  padding: 24px;
-  cursor: pointer;
-  transition: border-color 0.15s ease, background-color 0.15s ease, transform 0.15s ease;
+  transition: border-color 0.15s ease, background-color 0.15s ease, transform 0.15s ease, box-shadow 0.15s ease;
   display: flex;
   flex-direction: column;
   justify-content: space-between;
-  min-height: 220px;
+  min-height: 200px;
   position: relative;
   overflow: hidden;
 }
 .kutub-card:hover {
   border-color: var(--studio-accent);
   transform: translateY(-2px);
+  box-shadow: var(--shadow-sm);
 }
 .kutub-card-top {
   display: flex;
@@ -1846,76 +1833,89 @@ body.light-theme .moon-icon {
    -------------------------------------------------------------------------- */
 .book-grid {
   display: grid;
-  grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+  grid-template-columns: repeat(auto-fill, minmax(290px, 1fr));
   gap: 16px;
 }
 .book-card {
-  background: var(--paper-surface);
-  border: 1px solid var(--line-ruling);
-  border-radius: 8px;
-  padding: 1.25rem;
+  background: var(--studio-surface);
+  border: 1.5px solid var(--studio-border);
+  border-radius: 12px;
+  padding: 18px 20px;
   cursor: pointer;
-  transition: all 0.2s ease;
+  transition: border-color 0.15s ease, transform 0.15s ease, box-shadow 0.15s ease;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
 }
 .book-card:hover {
-  border-color: var(--tadhhib-gold);
+  border-color: var(--studio-accent);
+  transform: translateY(-2px);
   box-shadow: var(--shadow-sm);
 }
 .book-header-row {
   display: flex;
   gap: 12px;
   align-items: center;
-  margin-bottom: 10px;
+  margin-bottom: 12px;
 }
 .book-icon {
-  width: 36px;
-  height: 36px;
-  background: var(--paper-subtle);
-  border: 1px solid var(--line-ruling);
-  border-radius: 8px;
+  width: 38px;
+  height: 38px;
+  background: var(--studio-hover);
+  border: 1.5px solid var(--studio-border);
+  border-radius: 10px;
   display: flex;
   align-items: center;
   justify-content: center;
-  color: var(--tadhhib-gold);
+  color: var(--studio-accent);
   flex-shrink: 0;
+  transition: border-color 0.15s ease, color 0.15s ease;
+}
+.book-card:hover .book-icon {
+  border-color: var(--studio-accent);
+  color: var(--studio-accent);
 }
 .book-title {
-  font-size: 15px;
+  font-size: 15.5px;
   font-weight: 700;
-  color: var(--ink-primary);
+  color: var(--studio-primary);
+  line-height: 1.25;
 }
 .book-count {
-  font-size: 11.5px;
-  color: var(--ink-muted);
+  font-size: 12px;
+  color: var(--studio-muted);
+  margin-top: 2px;
 }
 .book-grade-chips {
   display: flex;
   gap: 6px;
-  margin-bottom: 8px;
+  margin-bottom: 10px;
+  flex-wrap: wrap;
 }
 .book-grade-chip {
-  font-size: 10.5px;
+  font-size: 11px;
   font-weight: 600;
-  padding: 2px 6px;
-  border-radius: 4px;
+  padding: 2px 8px;
+  border-radius: 6px;
 }
-.book-grade-chip.sahih { background: var(--zanjar-green-bg); color: var(--zanjar-green); }
-.book-grade-chip.hasan { background: var(--hasan-amber-bg); color: var(--hasan-amber); }
-.book-grade-chip.dhaif { background: var(--shinjraf-red-bg); color: var(--shinjraf-red); }
+.book-grade-chip.sahih { background: var(--zanjar-green-bg); color: var(--zanjar-green); border: 1px solid var(--zanjar-green-border); }
+.book-grade-chip.hasan { background: var(--hasan-amber-bg); color: var(--hasan-amber); border: 1px solid var(--hasan-amber-border); }
+.book-grade-chip.dhaif { background: var(--shinjraf-red-bg); color: var(--shinjraf-red); border: 1px solid var(--shinjraf-red-border); }
 
 .book-desc {
-  font-size: 12px;
-  color: var(--ink-secondary);
-  line-height: 1.5;
-  margin-bottom: 10px;
+  font-size: 12.5px;
+  color: var(--studio-secondary);
+  line-height: 1.55;
+  margin-bottom: 12px;
 }
 .book-card-action {
   font-size: 12px;
   font-weight: 600;
-  color: var(--tadhhib-gold);
+  color: var(--studio-accent);
   display: flex;
   align-items: center;
   gap: 4px;
+  margin-top: auto;
 }
 
 /* Number Grid in Book Detail */
@@ -2471,31 +2471,32 @@ body.light-theme .moon-icon {
     display: none;
   }
   .main {
-    padding: 1.25rem 1rem calc(48px + env(safe-area-inset-bottom, 0px)) !important;
+    padding: 0.5rem 1rem calc(64px + env(safe-area-inset-bottom, 0px)) !important;
   }
   .hero {
-    padding: 2.75rem 1rem 1.75rem;
+    padding: 1.75rem 1rem 0.25rem;
   }
   .hero-title, .hero h1 {
-    font-size: 28px;
+    font-size: 26px;
     letter-spacing: -0.025em;
+    margin-bottom: 0.35rem;
   }
   .hero-subtext, .hero p {
     font-size: 13.5px;
-    margin-bottom: 1.5rem;
-    line-height: 1.55;
+    margin-bottom: 1.15rem;
+    line-height: 1.5;
   }
   .search-wrap {
-    margin-bottom: 1.25rem;
+    margin-bottom: 0.5rem;
   }
   .search-box {
     padding: 6px 8px 6px 12px;
     border-radius: 10px;
-    min-height: 52px;
+    min-height: 48px;
   }
   .search-input {
     font-size: 14px;
-    min-height: 40px;
+    min-height: 38px;
   }
   .search-btn {
     min-height: 44px !important;
@@ -2525,7 +2526,8 @@ body.light-theme .moon-icon {
     padding: 10px 16px !important;
   }
   .section-header-wrap {
-    margin-bottom: 1.25rem;
+    margin-bottom: 1rem;
+    padding-bottom: 0.5rem;
   }
   .section-title {
     font-size: 16px;
@@ -2536,12 +2538,12 @@ body.light-theme .moon-icon {
   .kutub-grid {
     grid-template-columns: 1fr;
     gap: 12px;
-    margin-bottom: 2rem;
+    margin-bottom: 1.5rem;
   }
   .kutub-card {
-    padding: 18px 20px;
+    padding: 16px 18px;
     min-height: auto;
-    border-radius: 10px;
+    border-radius: 12px;
   }
   .kutub-title {
     font-size: 15px;
@@ -2552,6 +2554,28 @@ body.light-theme .moon-icon {
   .kutub-desc {
     font-size: 12.5px;
     margin-bottom: 10px;
+  }
+  .about-wrap {
+    padding: 1.25rem 1rem calc(64px + env(safe-area-inset-bottom, 0px)) !important;
+  }
+  .about-header {
+    margin-bottom: 1rem !important;
+    padding-bottom: 0.65rem !important;
+  }
+  .about-header h1 {
+    font-size: 22px !important;
+  }
+  .about-header p {
+    font-size: 13px !important;
+    line-height: 1.5 !important;
+  }
+  .book-grid {
+    grid-template-columns: 1fr !important;
+    gap: 12px !important;
+  }
+  .book-card {
+    padding: 16px !important;
+    border-radius: 12px !important;
   }
   .card-header {
     padding: 1.25rem 1rem;
@@ -4264,29 +4288,29 @@ body.light-theme .kb-key-close,
    EDITORIAL & EXPLORER PAGES (ABOUT, JELAJAH, PERAWI, KAJIAN)
    -------------------------------------------------------------------------- */
 .about-wrap {
-  max-width: 900px;
+  max-width: 960px;
   margin: 0 auto;
-  padding: 3rem 1.5rem 5rem;
+  padding: 1.75rem 1.25rem 3.5rem;
 }
 .about-header {
-  margin-bottom: 2.5rem;
-  padding-bottom: 1.25rem;
+  margin-bottom: 1.25rem;
+  padding-bottom: 0.85rem;
   border-bottom: 1px solid var(--studio-border);
 }
 .about-header h1 {
   font-family: var(--font-latin);
-  font-size: clamp(28px, 4vw, 36px);
+  font-size: clamp(24px, 3.5vw, 32px);
   font-weight: 800;
   letter-spacing: -0.03em;
   color: var(--studio-primary);
-  margin-bottom: 0.5rem;
+  margin-bottom: 0.4rem;
   line-height: 1.2;
 }
 .about-header p {
-  font-size: 15px;
+  font-size: 14.5px;
   color: var(--studio-secondary);
-  line-height: 1.6;
-  max-width: 640px;
+  line-height: 1.55;
+  max-width: 620px;
   margin: 0;
 }
 .about-section {

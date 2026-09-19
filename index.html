@@ -72,7 +72,7 @@
   
   <link rel="icon" type="image/png" href="icon_512.png">
   <link rel="shortcut icon" href="icon_512.png">
-  <link rel="stylesheet" href="index.css?v=91">
+  <link rel="stylesheet" href="index.css?v=92">
   
   <!-- PWA & Apple Web App support -->
   <link rel="manifest" href="manifest.json">
@@ -81,12 +81,12 @@
   <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
   <meta name="apple-mobile-web-app-title" content="Saung Hadis">
   <link rel="apple-touch-icon" href="icon_512.png">
-  <meta name="theme-color" content="#15130F">
+  <meta name="theme-color" content="#0b0f17">
   <!-- Force no-cache for fresh deployments -->
   <meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate">
   <meta http-equiv="Pragma" content="no-cache">
   <meta http-equiv="Expires" content="0">
-  <meta name="version" content="v91">
+  <meta name="version" content="v92">
   <!-- Tailwind CSS & Lucide Icons -->
   <script src="https://cdn.tailwindcss.com"></script>
   <script>
@@ -96,16 +96,16 @@
         extend: {
           colors: {
             brand: {
-              50: '#fffbeb',
-              100: '#fef3c7',
-              200: '#fde68a',
-              300: '#fcd34d',
-              400: '#fbbf24',
-              500: '#f59e0b',
-              600: '#d97706',
-              700: '#b45309',
-              800: '#92400e',
-              900: '#78350f',
+              50: '#f0fdfa',
+              100: '#ccfbf1',
+              200: '#99f6e4',
+              300: '#5eead4',
+              400: '#2dd4bf',
+              500: '#14b8a6',
+              600: '#0d9488',
+              700: '#0f766e',
+              800: '#115e59',
+              900: '#134e4a',
             }
           },
           fontFamily: {
@@ -201,7 +201,6 @@
 <!-- ===== PAGE: BERANDA ===== -->
 <div class="page active" id="pg-beranda">
   <div class="hero">
-    <div class="hero-bismillah">بِسْمِ ٱللَّٰهِ ٱلرَّحْمَٰنِ ٱلرَّحِيمِ</div>
     <h1 class="hero-title">Saung Hadis</h1>
     <p class="hero-subtext">
       Kajian silsilah sanad, takhrij riwayat, dan derajat hadis berdasarkan Kutubut Tis‘ah.
@@ -226,13 +225,6 @@
           </svg>
         </button>
         <button class="search-btn" onclick="doSearch()">Cari Hadis</button>
-      </div>
-      <div class="filter-row" id="filter-row">
-        <button class="chip active" data-filter="all" onclick="setFilter(this,'all')">Semua Derajat</button>
-        <button class="chip" data-filter="sahih" onclick="setFilter(this,'sahih')">Ṣaḥīḥ</button>
-        <button class="chip" data-filter="hasan" onclick="setFilter(this,'hasan')">Ḥasan</button>
-        <button class="chip" data-filter="dhaif" onclick="setFilter(this,'dhaif')">Ḍa‘īf</button>
-        <button class="chip" data-filter="maudu" onclick="setFilter(this,'maudu')">Mawḍū‘</button>
       </div>
     </div>
   </div>
@@ -435,8 +427,8 @@
 
 <!-- ===== PAGE: PERAWI (Rawi Explorer) ===== -->
 <div class="page" id="pg-perawi">
-  <div class="about-wrap" style="padding-top: 4rem;">
-    <div class="about-header" style="margin-bottom: 2rem;">
+  <div class="about-wrap">
+    <div class="about-header">
       <h1>Jelajah Perawi</h1>
       <p>Telusuri 26.000+ perawi dari 253.000 simpul sanad untuk meninjau riwayat, kitab, dan derajat hadis yang diriwayatkannya.</p>
     </div>
@@ -526,8 +518,8 @@
 
 <!-- ===== PAGE: DAFTAR KAJIAN ===== -->
 <div class="page" id="pg-favorit">
-  <div class="about-wrap" style="padding-top: 4rem;">
-    <div class="about-header" style="margin-bottom: 2.5rem;">
+  <div class="about-wrap">
+    <div class="about-header">
       <h1>Daftar Kajian Anda</h1>
       <p>Kumpulan hadis yang Anda simpan untuk kajian lebih mendalam, riset, atau hafalan secara persisten.</p>
     </div>
@@ -762,10 +754,10 @@
 <!-- RAWI EXPLORER PROFILE OVERLAY -->
 <div id="rawi-profile-overlay" style="display:none; position:fixed; inset:0; z-index:10000;"></div>
 
-<!-- Aggressive SW Cache Synchronizer (v88) -->
+<!-- Aggressive SW Cache Synchronizer (v92) -->
 <script>
 (function() {
-  var EXPECTED_SW = "saung-hadis-cache-v91";
+  var EXPECTED_SW = "saung-hadis-cache-v92";
   var saved = localStorage.getItem("sw_version");
   if (saved !== EXPECTED_SW) {
     localStorage.setItem("sw_version", EXPECTED_SW);
