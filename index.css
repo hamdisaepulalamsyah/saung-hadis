@@ -13,21 +13,21 @@
 :root,
 [data-theme="dark"] {
   /* --------------------------------------------------------------------------
-     STUDIO DARK PALETTE (Clean Midnight Slate & Scholarly Teal Standard)
+     STUDIO DARK PALETTE (Clean Obsidian Slate & Warm Turats Amber Standard)
      -------------------------------------------------------------------------- */
-  --studio-bg: #0b0f17;               /* Deep Clean Slate Canvas - Sejuk & Nyaman */
-  --studio-surface: #141b26;          /* Card / Modal Elevated Surface */
-  --studio-hover: #1c2636;            /* Secondary Surface / Hover */
-  --studio-deck: #080c13;             /* Inset Terminal / Matan Well */
+  --studio-bg: #111317;               /* Deep Clean Slate Canvas - Alami & Nyaman */
+  --studio-surface: #191b22;          /* Card / Modal Elevated Surface */
+  --studio-hover: #222530;            /* Secondary Surface / Hover */
+  --studio-deck: #0d0e12;             /* Inset Terminal / Matan Well */
   
-  --studio-border: #222f42;           /* Precision 1.5px/2px Border */
-  --studio-border-hover: #33435c;     /* Border Hover */
+  --studio-border: #292d3b;           /* Precision 1.5px/2px Border */
+  --studio-border-hover: #3d4357;     /* Border Hover */
   
-  --studio-accent: #2dd4bf;           /* Fresh Luminous Teal 400 - Nyaman di mata & WCAG AA */
-  --studio-accent-hover: #14b8a6;     /* Teal 500 */
-  --studio-accent-cta: #0d9488;       /* Teal 600 */
-  --studio-accent-subtle: rgba(45, 212, 191, 0.12);
-  --studio-accent-border: rgba(45, 212, 191, 0.28);
+  --studio-accent: #f59e0b;           /* Warm Classic Amber / Emas Turats Kalem - Tidak Silau */
+  --studio-accent-hover: #d97706;     /* Amber 600 */
+  --studio-accent-cta: #d97706;       /* Warm Amber CTA */
+  --studio-accent-subtle: rgba(245, 158, 11, 0.12);
+  --studio-accent-border: rgba(245, 158, 11, 0.28);
   
   --studio-primary: #f8fafc;          /* High-Contrast Pure Light (Slate 50) */
   --studio-secondary: #cbd5e1;        /* Crisp Secondary (Slate 300) - WCAG AAA */
@@ -59,8 +59,8 @@
   --shadow-md: 0 8px 24px -4px rgba(0, 0, 0, 0.55);
   --shadow-lg: 0 20px 40px -8px rgba(0, 0, 0, 0.7);
 
-  --header-bg: rgba(11, 15, 23, 0.9);
-  --nav-active-bg: rgba(45, 212, 191, 0.12);
+  --header-bg: rgba(17, 19, 23, 0.92);
+  --nav-active-bg: rgba(245, 158, 11, 0.12);
 
   /* Shared Semantic Aliases */
   --ink-primary: var(--studio-primary);
@@ -131,7 +131,7 @@
 html.light-theme,
 body.light-theme {
   /* --------------------------------------------------------------------------
-     CLEAN SLATE LIGHT PALETTE (Clean Slate & Scholarly Forest Teal)
+     CLEAN SLATE LIGHT PALETTE (Clean Slate & Warm Classical Amber)
      -------------------------------------------------------------------------- */
   --studio-bg: #f8fafc;               /* Crisp Clean Slate 50 - Sangat nyaman di mata */
   --studio-surface: #ffffff;          /* Pure White Cards & Elevated Panels */
@@ -141,11 +141,11 @@ body.light-theme {
   --studio-border: #e2e8f0;           /* Slate 200 Precision Border */
   --studio-border-hover: #cbd5e1;     /* Slate 300 Active Border */
   
-  --studio-accent: #0d9488;           /* Scholarly Teal 600 - Sejuk & Berkelas */
-  --studio-accent-hover: #0f766e;     /* Teal 700 */
-  --studio-accent-cta: #0f766e;       /* Deep Forest Teal (Kontras 5.25:1 dengan #ffffff) */
-  --studio-accent-subtle: rgba(13, 148, 136, 0.08);
-  --studio-accent-border: rgba(13, 148, 136, 0.22);
+  --studio-accent: #d97706;           /* Warm Classical Amber 600 - Tenang & Nyaman */
+  --studio-accent-hover: #b45309;     /* Amber 700 */
+  --studio-accent-cta: #b45309;       /* Deep Amber (Kontras 5.1:1 dengan #ffffff) */
+  --studio-accent-subtle: rgba(217, 119, 6, 0.08);
+  --studio-accent-border: rgba(217, 119, 6, 0.22);
   
   --studio-primary: #0f172a;          /* Slate 900 Ultra High Contrast Text */
   --studio-secondary: #334155;        /* Slate 700 Crisp Secondary Text - WCAG AAA */
@@ -176,8 +176,8 @@ body.light-theme {
   --shadow-md: 0 8px 24px -4px rgba(15, 23, 42, 0.08);
   --shadow-lg: 0 20px 40px -8px rgba(15, 23, 42, 0.12);
 
-  --header-bg: rgba(255, 255, 255, 0.9);
-  --nav-active-bg: rgba(13, 148, 136, 0.09);
+  --header-bg: rgba(255, 255, 255, 0.92);
+  --nav-active-bg: rgba(217, 119, 6, 0.09);
 }
 
 /* --------------------------------------------------------------------------
@@ -571,7 +571,7 @@ body.light-theme .moon-icon {
   flex-shrink: 0;
 }
 .search-btn {
-  background: var(--studio-accent-cta, #0f766e);
+  background: var(--studio-accent-cta, #b45309);
   color: #ffffff;
   border: none;
   border-radius: 8px;
@@ -584,20 +584,20 @@ body.light-theme .moon-icon {
   cursor: pointer;
   transition: background-color 0.15s ease, transform 0.15s ease, box-shadow 0.15s ease;
   white-space: nowrap;
-  box-shadow: 0 2px 8px rgba(15, 118, 110, 0.22);
+  box-shadow: 0 2px 8px rgba(180, 83, 9, 0.22);
   display: inline-flex;
   align-items: center;
   justify-content: center;
   flex-shrink: 0;
 }
 .search-btn:hover {
-  background: var(--studio-accent-hover, #0d9488);
+  background: var(--studio-accent-hover, #d97706);
   transform: translateY(-1px);
-  box-shadow: 0 4px 12px rgba(15, 118, 110, 0.32);
+  box-shadow: 0 4px 12px rgba(180, 83, 9, 0.32);
 }
 .search-btn:active {
   transform: translateY(0);
-  box-shadow: 0 1px 3px rgba(15, 118, 110, 0.18);
+  box-shadow: 0 1px 3px rgba(180, 83, 9, 0.18);
 }
 @media (max-width: 640px) {
   .hero h1 { font-size: 27px; }
@@ -1969,9 +1969,10 @@ body.light-theme .moon-icon {
   color: var(--ink-primary);
 }
 .book-toggle-btn.active {
-  background: var(--tadhhib-gold);
-  color: #fff;
-  border-color: var(--tadhhib-gold);
+  background: var(--studio-surface);
+  color: var(--studio-primary);
+  border-color: var(--studio-accent);
+  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.1);
 }
 
 /* Bab Container & Cards */
@@ -2576,6 +2577,122 @@ body.light-theme .moon-icon {
   .book-card {
     padding: 16px !important;
     border-radius: 12px !important;
+  }
+  
+  /* Mobile Book Detail Fixes: Anti-Overlap & Clean Spacing */
+  .mushannif-card-header {
+    flex-direction: column !important;
+    align-items: stretch !important;
+    padding: 14px 16px !important;
+    gap: 10px !important;
+  }
+  .mushannif-header-left {
+    display: flex !important;
+    align-items: flex-start !important;
+    gap: 12px !important;
+    width: 100% !important;
+  }
+  .mushannif-icon {
+    margin-top: 2px !important;
+    flex-shrink: 0 !important;
+  }
+  .mushannif-card-title {
+    font-size: 13.5px !important;
+    font-weight: 700 !important;
+  }
+  .mushannif-card-sub {
+    font-size: 12.5px !important;
+    line-height: 1.55 !important;
+    margin-top: 5px !important;
+    color: var(--studio-secondary) !important;
+  }
+  .mushannif-toggle-btn {
+    width: 100% !important;
+    justify-content: center !important;
+    padding: 8px 12px !important;
+    background: var(--studio-hover) !important;
+    border: 1px solid var(--studio-border) !important;
+    font-size: 12px !important;
+  }
+  
+  .jelajah-controls-card {
+    padding: 10px 12px !important;
+    gap: 10px !important;
+  }
+  .book-view-toggle {
+    width: 100% !important;
+    display: flex !important;
+    background: var(--studio-deck) !important;
+    padding: 3px !important;
+    border-radius: 9px !important;
+    border: 1px solid var(--studio-border) !important;
+  }
+  .book-toggle-btn {
+    flex: 1 !important;
+    justify-content: center !important;
+    padding: 8px 6px !important;
+    font-size: 11.5px !important;
+    border-radius: 7px !important;
+    border: none !important;
+  }
+  .book-toggle-btn.active {
+    background: var(--studio-surface) !important;
+    color: var(--studio-primary) !important;
+    border: 1px solid var(--studio-border) !important;
+    box-shadow: 0 1px 3px rgba(0, 0, 0, 0.15) !important;
+  }
+  .book-search-container {
+    width: 100% !important;
+    min-width: 100% !important;
+  }
+
+  /* Bab Header Mobile: 100% Anti-Overlap for Arabic Title */
+  .bab-kitab-header {
+    flex-direction: column !important;
+    align-items: stretch !important;
+    padding: 12px 14px !important;
+    gap: 10px !important;
+  }
+  .bab-header-main {
+    width: 100% !important;
+    display: flex !important;
+    align-items: center !important;
+    justify-content: space-between !important;
+    gap: 12px !important;
+  }
+  .bab-number-badge {
+    width: 32px !important;
+    height: 32px !important;
+    font-size: 12px !important;
+    order: 1 !important;
+    flex-shrink: 0 !important;
+  }
+  .bab-title-block {
+    order: 2 !important;
+    flex: 1 !important;
+    min-width: 0 !important;
+    text-align: right !important;
+  }
+  .bab-kitab-title-ar {
+    font-size: 18px !important;
+    line-height: 1.5 !important;
+    text-align: right !important;
+    direction: rtl !important;
+    white-space: normal !important;
+    word-break: break-word !important;
+  }
+  .bab-header-side {
+    width: 100% !important;
+    display: flex !important;
+    align-items: center !important;
+    justify-content: space-between !important;
+    padding-top: 8px !important;
+    border-top: 1px dashed var(--studio-border) !important;
+    margin-top: 2px !important;
+  }
+  .bab-hadith-range-badge {
+    font-size: 11.5px !important;
+    padding: 4px 10px !important;
   }
   .card-header {
     padding: 1.25rem 1rem;
@@ -3296,9 +3413,10 @@ body.light-theme .kb-key-close,
   border-color: var(--studio-border-hover);
 }
 .book-toggle-btn.active {
-  background: var(--studio-accent);
-  color: #fff;
+  background: var(--studio-surface);
+  color: var(--studio-primary);
   border-color: var(--studio-accent);
+  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.1);
 }
 .book-search-container {
   position: relative;
