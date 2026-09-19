@@ -13,24 +13,24 @@
 :root,
 [data-theme="dark"] {
   /* --------------------------------------------------------------------------
-     STUDIO DARK PALETTE (Zinc 950 / Obsidian Standard)
+     STUDIO DARK PALETTE (NgodingPakeAI Charcoal Slate & Warm Amber Standard)
      -------------------------------------------------------------------------- */
-  --studio-bg: #09090b;               /* Deep Zinc 950 Canvas */
-  --studio-surface: #121215;          /* Card / Modal Surface */
-  --studio-hover: #18181b;            /* Secondary Surface / Hover */
-  --studio-deck: #050507;             /* Inset Terminal / Matan Well */
+  --studio-bg: #16171d;               /* Deep Charcoal Slate Canvas */
+  --studio-surface: #20222a;          /* Card / Modal Elevated Surface */
+  --studio-hover: #282a35;            /* Secondary Surface / Hover */
+  --studio-deck: #13141a;             /* Inset Terminal / Matan Well */
   
-  --studio-border: #27272a;           /* 1px Precision Border (Zinc 800) */
-  --studio-border-hover: #3f3f46;     /* Border Hover (Zinc 700) */
+  --studio-border: #323544;           /* 2px Solid Precision Border */
+  --studio-border-hover: #4e5369;     /* Border Hover */
   
-  --studio-accent: #f59e0b;           /* Amber 500 Warm Gold Accent */
-  --studio-accent-hover: #fbbf24;     /* Amber 400 */
-  --studio-accent-subtle: rgba(245, 158, 11, 0.12);
-  --studio-accent-border: rgba(245, 158, 11, 0.28);
+  --studio-accent: #ea580c;           /* NgodingPakeAI Signature Warm Amber/Terracotta */
+  --studio-accent-hover: #f97316;     /* Orange 500 */
+  --studio-accent-subtle: rgba(234, 88, 12, 0.12);
+  --studio-accent-border: rgba(234, 88, 12, 0.28);
   
-  --studio-primary: #f4f4f5;          /* High-Contrast Zinc 100 */
-  --studio-secondary: #a1a1aa;        /* Secondary Zinc 400 */
-  --studio-muted: #71717a;            /* Muted Zinc 500 */
+  --studio-primary: #ececf0;          /* High-Contrast Clean Text */
+  --studio-secondary: #9ca3af;        /* Readable Secondary Slate 400 */
+  --studio-muted: #6b7280;            /* Muted Slate 500 */
 
   /* Semantic Alerts & Grade Seals */
   --zanjar-green: #10b981;
@@ -114,11 +114,12 @@
 
   --radius-sm: 6px;
   --radius-md: 10px;
-  --radius-lg: 14px;
-  --radius-xl: 18px;
+  --radius-lg: 12px;
+  --radius-xl: 16px;
   --radius-pill: 9999px;
 
-  --font-latin: 'Plus Jakarta Sans', 'Inter', system-ui, -apple-system, sans-serif;
+  --font-heading: 'DM Sans', -apple-system, BlinkMacSystemFont, 'Plus Jakarta Sans', sans-serif;
+  --font-latin: 'Inter', 'Plus Jakarta Sans', system-ui, -apple-system, sans-serif;
   --font-mono: 'JetBrains Mono', monospace;
   --font-editorial: 'Newsreader', Georgia, serif;
   --font-arabic: 'Amiri', 'Scheherazade New', serif;
@@ -129,23 +130,23 @@
 html.light-theme,
 body.light-theme {
   /* --------------------------------------------------------------------------
-     CLEAN SLATE & PURE WHITE LIGHT PALETTE (Modern Clean Standard)
+     CLEAN SLATE LIGHT PALETTE (NgodingPakeAI Modern Standard)
      -------------------------------------------------------------------------- */
-  --studio-bg: #f8fafc;               /* Slate 50 Crisp Background */
-  --studio-surface: #ffffff;          /* Pure White Cards & Panels */
-  --studio-hover: #f1f5f9;            /* Slate 100 Hover */
-  --studio-deck: #f8fafc;             /* Subtle Inset Well */
+  --studio-bg: #f4f5f7;               /* Soft Clean Slate Gray */
+  --studio-surface: #ffffff;          /* Pure White Cards & Elevated Panels */
+  --studio-hover: #eaecee;            /* Light Gray Hover */
+  --studio-deck: #f0f2f5;             /* Inset Well */
   
-  --studio-border: #e2e8f0;           /* Slate 200 1px Border */
-  --studio-border-hover: #cbd5e1;     /* Slate 300 Active Border */
+  --studio-border: #e2e5e9;           /* 2px Precision Border (Slate 200) */
+  --studio-border-hover: #cbd5e1;     /* Active Border */
   
-  --studio-accent: #d97706;           /* Amber 600 Gold Accent */
-  --studio-accent-hover: #b45309;     /* Amber 700 */
-  --studio-accent-subtle: rgba(217, 119, 6, 0.08);
-  --studio-accent-border: rgba(217, 119, 6, 0.22);
+  --studio-accent: #ea580c;           /* NgodingPakeAI Signature Warm Amber */
+  --studio-accent-hover: #c2410c;     /* Darker Amber */
+  --studio-accent-subtle: rgba(234, 88, 12, 0.08);
+  --studio-accent-border: rgba(234, 88, 12, 0.22);
   
-  --studio-primary: #0f172a;          /* Slate 900 High Contrast Text */
-  --studio-secondary: #475569;        /* Slate 600 Secondary Text */
+  --studio-primary: #1e293b;          /* Slate 900 High Contrast Text */
+  --studio-secondary: #64748b;        /* Slate 600 Secondary Text */
   --studio-muted: #94a3b8;            /* Slate 400 Muted Text */
 
   --zanjar-green: #059669;
@@ -270,39 +271,45 @@ body, header, footer, .result-card, .rawi-node, .search-box, .tab-btn {
 .logo-mark {
   width: 38px;
   height: 38px;
-  background: var(--paper-subtle);
-  border: 1px solid var(--tadhhib-gold-border);
+  width: 36px;
+  height: 36px;
+  background: var(--studio-surface);
+  border: 2px solid var(--studio-border);
   border-radius: 10px;
   display: flex;
   align-items: center;
   justify-content: center;
-  color: var(--tadhhib-gold);
+  color: var(--studio-accent);
   flex-shrink: 0;
+  transition: border-color 0.15s ease;
+}
+.logo:hover .logo-mark {
+  border-color: var(--studio-accent);
 }
 .logo-name {
-  font-size: 17px;
+  font-family: var(--font-heading);
+  font-size: 18px;
   font-weight: 700;
-  letter-spacing: -0.02em;
-  color: var(--ink-primary);
+  letter-spacing: -0.03em;
+  color: var(--studio-primary);
   line-height: 1.2;
 }
-.logo-tagline {
-  font-size: 11px;
-  color: var(--ink-muted);
-  font-weight: 500;
+.logo-accent {
+  color: var(--studio-accent);
 }
 
 .nav {
   display: flex;
-  gap: 4px;
+  gap: 6px;
   align-items: center;
 }
 .nav a {
   text-decoration: none;
+  font-family: var(--font-heading);
   font-size: 13.5px;
-  font-weight: 500;
-  color: var(--ink-secondary);
-  padding: 7px 14px;
+  font-weight: 600;
+  color: var(--studio-secondary);
+  padding: 6px 14px;
   border-radius: 8px;
   transition: all 0.15s ease;
   position: relative;
@@ -456,16 +463,19 @@ body.light-theme .moon-icon {
   font-size: clamp(14.5px, 2vw, 16px);
   color: var(--studio-secondary);
   max-width: 580px;
-  margin: 0 auto 2rem;
-  line-height: 1.65;
+  font-size: clamp(15px, 2vw, 17px);
+  color: var(--studio-secondary);
+  max-width: 600px;
+  margin: 0 auto 2.25rem;
+  line-height: 1.6;
   letter-spacing: -0.01em;
 }
 
 /* --------------------------------------------------------------------------
-   SPOTLIGHT COMMAND DECK SEARCH BOX
+   SPOTLIGHT COMMAND DECK SEARCH BOX (NGODINGPAKEAI SPEC)
    -------------------------------------------------------------------------- */
 .search-wrap {
-  max-width: 740px;
+  max-width: 760px;
   width: 100%;
   margin: 0 auto 1.5rem;
   position: relative;
@@ -479,31 +489,29 @@ body.light-theme .moon-icon {
   display: flex;
   align-items: center;
   background: var(--studio-surface);
-  border: 1px solid var(--studio-border);
-  border-radius: 10px;
-  padding: 6px 8px 6px 14px;
-  box-shadow: 0 1px 2px rgba(0, 0, 0, 0.04);
+  border: 2px solid var(--studio-border);
+  border-radius: 12px;
+  padding: 6px 8px 6px 16px;
   transition: border-color 0.15s ease, box-shadow 0.15s ease;
 }
 .search-box:focus-within {
-  border-color: var(--studio-primary);
-  box-shadow: 0 0 0 1px var(--studio-primary);
-  background: var(--studio-surface);
+  border-color: var(--studio-accent);
+  box-shadow: 0 0 0 1px var(--studio-accent);
 }
 .search-icon {
   color: var(--studio-muted);
   flex-shrink: 0;
-  margin-right: 10px;
+  margin-right: 12px;
   transition: color 0.15s ease;
 }
 .search-box:focus-within .search-icon {
-  color: var(--studio-primary);
+  color: var(--studio-accent);
 }
 .search-input {
   font-family: var(--font-latin);
   background: transparent;
   border: none;
-  font-size: 14.5px;
+  font-size: 15px;
   color: var(--studio-primary);
   width: 100%;
   padding: 8px 4px;
@@ -514,56 +522,48 @@ body.light-theme .moon-icon {
 }
 .search-input::placeholder {
   color: var(--studio-muted);
-  font-size: 14px;
+  font-size: 14.5px;
 }
 .kbd-shortcut {
   background: var(--studio-hover);
   border: 1px solid var(--studio-border);
-  border-radius: 5px;
+  border-radius: 6px;
   color: var(--studio-muted);
   font-family: var(--font-mono);
   font-size: 11px;
-  font-weight: 500;
-  padding: 2px 6px;
+  font-weight: 600;
+  padding: 2px 7px;
   margin-right: 8px;
   user-select: none;
   flex-shrink: 0;
 }
 .search-btn {
-  background: var(--studio-primary);
-  color: var(--studio-bg);
-  border: 1px solid transparent;
+  background: var(--studio-accent);
+  color: #ffffff;
+  border: none;
   border-radius: 8px;
-  padding: 8px 18px;
+  padding: 9px 22px;
+  font-family: var(--font-heading);
   font-size: 13.5px;
-  font-weight: 600;
+  font-weight: 700;
+  letter-spacing: -0.01em;
   cursor: pointer;
-  transition: opacity 0.15s ease, background-color 0.15s ease;
+  transition: background-color 0.15s ease, transform 0.15s ease;
   white-space: nowrap;
-  box-shadow: 0 1px 2px rgba(0, 0, 0, 0.05);
 }
 .search-btn:hover {
-  opacity: 0.9;
+  background: var(--studio-accent-hover);
+  transform: translateY(-1px);
 }
 .search-btn:active {
-  opacity: 0.95;
+  transform: translateY(0);
 }
 @media (max-width: 640px) {
   .hero h1 { font-size: 32px; }
-  .hero { padding: 3rem 1rem 2rem; }
-  .search-box { padding: 5px 6px 5px 10px; }
+  .hero { padding: 2.5rem 1rem 1.5rem; }
+  .search-box { padding: 5px 6px 5px 12px; }
   .search-btn { padding: 8px 14px; font-size: 12.5px; }
   .kbd-shortcut { display: none; }
-}
-body.dark-theme .search-btn,
-:root[data-theme="dark"] .search-btn {
-  background: #f4f4f5;
-  color: #09090b;
-}
-body.light-theme .search-btn,
-:root[data-theme="light"] .search-btn {
-  background: #0f172a;
-  color: #f8fafc;
 }
 
 /* Sticky Search Wrapper on Search Page */
@@ -650,42 +650,45 @@ body.light-theme .search-btn,
   padding: 18px 20px;
   cursor: pointer;
   border-radius: 10px;
-  padding: 20px;
+  border: 2px solid var(--studio-border);
+  border-radius: 12px;
+  padding: 24px;
   cursor: pointer;
-  transition: background-color 0.15s ease, border-color 0.15s ease, transform 0.15s ease;
+  transition: border-color 0.15s ease, background-color 0.15s ease, transform 0.15s ease;
   display: flex;
   flex-direction: column;
   justify-content: space-between;
-  min-height: 200px;
+  min-height: 220px;
   position: relative;
+  overflow: hidden;
 }
 .kutub-card:hover {
-  border-color: var(--studio-border-hover);
-  background: var(--studio-hover);
-  transform: translateY(-1px);
+  border-color: var(--studio-accent);
+  transform: translateY(-2px);
 }
 .kutub-card-top {
   display: flex;
   justify-content: space-between;
   align-items: center;
-  margin-bottom: 14px;
+  margin-bottom: 16px;
 }
 .kutub-num {
   font-family: var(--font-mono);
-  font-size: 11px;
-  font-weight: 600;
+  font-size: 12px;
+  font-weight: 700;
   color: var(--studio-muted);
   letter-spacing: 0.05em;
 }
 .kutub-count {
-  font-family: var(--font-mono);
+  font-family: var(--font-heading);
   font-size: 11px;
-  font-weight: 500;
-  color: var(--studio-secondary);
-  background: var(--studio-hover);
-  padding: 2px 8px;
-  border-radius: 4px;
-  border: 1px solid var(--studio-border);
+  font-weight: 700;
+  color: var(--studio-accent);
+  background: var(--studio-accent-subtle);
+  padding: 3px 10px;
+  border-radius: 9999px;
+  border: 1px solid var(--studio-accent-border);
+  letter-spacing: 0.02em;
 }
 .kutub-card-main {
   flex: 1;
@@ -719,32 +722,40 @@ body.light-theme .search-btn,
   font-size: 12px;
   color: var(--studio-muted);
   font-weight: 500;
-  margin-top: 4px;
+  font-size: 12.5px;
+  color: var(--studio-muted);
+  font-weight: 500;
+  margin-top: 5px;
   margin-bottom: 10px;
 }
 .kutub-desc {
-  font-size: 13px;
+  font-size: 13.5px;
   color: var(--studio-secondary);
   line-height: 1.6;
-  margin: 0 0 16px 0;
+  margin: 0 0 18px 0;
 }
 .kutub-card-foot {
   margin-top: auto;
-  padding-top: 10px;
+  padding-top: 12px;
   border-top: 1px solid var(--studio-border);
   display: flex;
   align-items: center;
   justify-content: flex-end;
 }
 .kutub-action-link {
-  font-size: 12.5px;
-  font-weight: 600;
-  color: var(--studio-muted);
-  transition: color 0.15s ease;
+  font-family: var(--font-heading);
+  font-size: 13px;
+  font-weight: 700;
+  color: var(--studio-accent);
+  transition: transform 0.15s ease, color 0.15s ease;
   letter-spacing: -0.01em;
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
 }
 .kutub-card:hover .kutub-action-link {
-  color: var(--studio-primary);
+  color: var(--studio-accent-hover);
+  transform: translateX(3px);
 }
 
 @media (max-width: 960px) {
@@ -796,20 +807,17 @@ body.light-theme .search-btn,
    -------------------------------------------------------------------------- */
 .result-card {
   background: var(--studio-surface);
-  border: 1px solid var(--studio-border);
-  border-radius: 10px;
+  border: 2px solid var(--studio-border);
+  border-radius: 12px;
   margin-bottom: 16px;
-  transition: border-color 0.15s ease, box-shadow 0.15s ease;
+  transition: border-color 0.15s ease, background-color 0.15s ease;
   overflow: hidden;
-  box-shadow: 0 1px 2px rgba(0, 0, 0, 0.04);
 }
 .result-card:hover {
   border-color: var(--studio-border-hover);
-  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.05);
 }
 .result-card:has(.card-detail.open) {
   border-color: var(--studio-accent);
-  box-shadow: 0 6px 16px rgba(0, 0, 0, 0.08);
 }
 .card-header {
   padding: 1.5rem 1.75rem;
