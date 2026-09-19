@@ -3582,7 +3582,7 @@ function renderRawiExplorer() {
   if (!top.length) {
     html += '<div style="text-align:center; padding:2.5rem 1rem; color:var(--apple-grey);">Tidak ada perawi cocok.</div>';
   } else {
-    html += '<div style="display:grid; grid-template-columns:repeat(auto-fill,minmax(240px,1fr)); gap:10px;">';
+    html += '<div class="rawi-grid">';
     for (const [k, v] of top) {
       const name = v[0] || k;
       const role = canonRole(v[1] || '');
@@ -3591,20 +3591,22 @@ function renderRawiExplorer() {
       const grades = v[4] || [0,0,0,0];
       const roleCls = role.toLowerCase().replace(/[^a-z]/g, '');
       html += `
-        <div class="rawi-card" onclick="openRawiProfile('${encodeURIComponent(k)}')" style="cursor:pointer; padding:12px 14px; border-radius:12px; border:1px solid var(--apple-border); background:var(--card-bg);">
-          <div style="font-weight:600; font-size:13.5px; color:var(--text-primary); line-height:1.4; margin-bottom:6px;">${escapeHtml(name)}</div>
-          <div style="font-size:11.5px; color:var(--apple-grey); margin-bottom:8px; display:flex; align-items:center; gap:6px;">
-            <span class="rawi-tabaqah-badge tabaqah-${roleCls}">${escapeHtml(role || 'Perawi')}</span>
-            <span>·</span>
-            <span>${cnt} riwayat</span>
+        <div class="rawi-card" onclick="openRawiProfile('${encodeURIComponent(k)}')">
+          <div class="rawi-card-top">
+            <div class="rawi-card-name">${escapeHtml(name)}</div>
+            <div class="rawi-card-meta">
+              <span class="rawi-tabaqah-badge tabaqah-${roleCls}">${escapeHtml(role || 'Perawi')}</span>
+              <span class="rawi-dot">·</span>
+              <span class="rawi-count">${cnt.toLocaleString('id-ID')} riwayat</span>
+            </div>
           </div>
-          <div style="display:flex; gap:4px; flex-wrap:wrap;">
-            ${(books || []).map(b => `<span style="font-size:10px; padding:2px 7px; border-radius:20px; background:rgba(184,134,11,.1); color:#b8860b; font-weight:600;">${escapeHtml(b)}</span>`).join('')}
+          <div class="rawi-books-wrap">
+            ${(books || []).map(b => `<span class="rawi-book-tag">${escapeHtml(b)}</span>`).join('')}
           </div>
-          <div style="display:flex; gap:6px; margin-top:8px; font-size:10.5px;">
-            <span style="color:#2e7d32;">Ṣ ${grades[0]}</span>
-            <span style="color:#f9a825;">Ḥ ${grades[1]}</span>
-            <span style="color:#c62828;">Ḍ ${grades[2]}</span>
+          <div class="rawi-grades-row">
+            <span class="rawi-grade-pill sahih">Sahih ${grades[0]}</span>
+            <span class="rawi-grade-pill hasan">Hasan ${grades[1]}</span>
+            <span class="rawi-grade-pill dhaif">Dhaif ${grades[2]}</span>
           </div>
         </div>`;
     }
@@ -3900,7 +3902,10 @@ function renderJelajah() {
             </div>
           </div>
           ${gradeChips}
-          ${bookInfo ? `<div class="book-desc">${bookInfo.imam} <span style="color:var(--tadhhib-gold, #b8860b);">• ${bookInfo.wafat}</span><br><span style="font-size:11.5px; opacity:0.9;">${bookInfo.desc}</span></div>` : ''}
+          ${bookInfo ? `
+            <div class="book-author">${escapeHtml(bookInfo.imam)} <span class="book-wafat">· ${escapeHtml(bookInfo.wafat)}</span></div>
+            <div class="book-desc">${escapeHtml(bookInfo.desc)}</div>
+          ` : ''}
           <div class="book-card-action">
             Buka Koleksi Hadis
             <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round" style="margin-left: 4px;"><line x1="5" y1="12" x2="19" y2="12"></line><polyline points="12 5 19 12 12 19"></polyline></svg>
