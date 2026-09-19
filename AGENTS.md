@@ -44,6 +44,7 @@ Proyek ini mengadopsi **`Vibecoding_UI_Design_System_Blueprint.md`** sebagai sum
 3. **Skala Spasi & Grid:** Mengikuti basis kelipatan 4px (`4px`, `8px`, `12px`, `16px`, `24px`, `32px`). Tidak ada margin/padding sembarangan (hindari 13px, 17px, 21px).
 4. **Tipografi Berstandar Turats:** Latin menggunakan *Plus Jakarta Sans* / *Inter* dengan bobot terukur (400, 500, 600, 700); teks Arab menggunakan *Amiri* / *Scheherazade New* dengan `line-height: 1.75–1.85` yang lega untuk kemudahan membaca harakat.
 5. **Format Fawā'id Terstruktur:** Konten faedah hadis wajib diparsing rapi menjadi subbagian tematik (*Asbāb al-Wurūd*, *Fawā'id Fiqhiyyah*, *Fawā'id Tarbawiyyah & Adab*) dengan penomoran badge rapi dan judul berbobot tebal (`strong`), tidak boleh di-escape sebagai teks markdown mentah (`##` / `**`).
+6. **Standar Aksesibilitas & UI v91 (DesignMeter Compliant):** Mengadopsi gaya visual *NgodingPakeAI.com* (DM Sans, border presisi 2px solid, palet Charcoal Slate & Warm Amber), kontras WCAG AA/AAA (`--studio-primary: #f8fafc`, `--studio-secondary: #cbd5e1`, `--studio-accent-cta: #c2410c`), touch targets interaktif wajib `>= 44px`, fixed mobile bottom nav bar dengan padding clearance `body` / `.main`, serta zero layout overlap.
 
 <!-- ngodingpakeai:skill:start -->
 # NgodingPakeAI — Codebase Sync
