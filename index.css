@@ -3085,6 +3085,380 @@ body.light-theme .moon-icon {
     gap: 4px !important;
   }
 
+  /* ==========================================================================
+     MOBILE COMPACT FOLIO & ANTI-COLLISION ENGINE (<= 768px)
+     ========================================================================== */
+  *, *::before, *::after {
+    box-sizing: border-box !important;
+  }
+  .main, .hero, .search-wrap, .result-card, .card-header, .card-body, .card-detail, .sanad-container, .tahqiq-hero-well {
+    max-width: 100% !important;
+    overflow-wrap: break-word !important;
+  }
+  .hadis-text, .hadis-trans, .tahqiq-matan-arabic, .tahqiq-trans-text, .fawaid-point-content, .sanad-node-name, .sanad-node-arabic {
+    overflow-wrap: break-word !important;
+    word-break: break-word !important;
+  }
+
+  /* Card Detail Accordion Wrapper */
+  .card-detail {
+    padding: 8px 6px !important;
+  }
+
+  /* Tahqiq Hero Well Mobile */
+  .tahqiq-hero-well {
+    border-radius: 10px !important;
+    margin-bottom: 10px !important;
+    width: 100% !important;
+    max-width: 100% !important;
+    box-sizing: border-box !important;
+  }
+  .tahqiq-hero-header {
+    padding: 8px 10px !important;
+    flex-direction: column !important;
+    align-items: stretch !important;
+    gap: 6px !important;
+  }
+  .tahqiq-hero-badge-group {
+    width: 100% !important;
+    display: flex !important;
+    align-items: center !important;
+    justify-content: space-between !important;
+    gap: 6px !important;
+    flex-wrap: wrap !important;
+  }
+  .tahqiq-hero-source-pill {
+    font-size: 11px !important;
+    padding: 2px 7px !important;
+  }
+  .tahqiq-hero-rasm {
+    display: none !important;
+  }
+  .mode-toggle-wrap {
+    display: flex !important;
+    gap: 2px !important;
+  }
+  .mode-toggle-btn {
+    padding: 3px 8px !important;
+    font-size: 10.5px !important;
+  }
+  .tahqiq-hero-actions {
+    width: 100% !important;
+    display: flex !important;
+    align-items: center !important;
+    justify-content: flex-end !important;
+    gap: 6px !important;
+    padding-top: 5px !important;
+    border-top: 1px dashed var(--studio-border) !important;
+  }
+  .tahqiq-btn-action {
+    padding: 4px 8px !important;
+    font-size: 11.5px !important;
+    min-height: 30px !important;
+  }
+  .tahqiq-matan-arabic {
+    font-size: 18px !important;
+    line-height: 1.95 !important;
+    padding: 12px 10px !important;
+    word-break: break-word !important;
+    overflow-wrap: break-word !important;
+  }
+  .tahqiq-trans-block {
+    padding: 10px 10px !important;
+  }
+  .tahqiq-trans-label {
+    font-size: 10.5px !important;
+    margin-bottom: 4px !important;
+  }
+  .tahqiq-trans-text {
+    font-size: 13px !important;
+    line-height: 1.55 !important;
+    word-break: break-word !important;
+    overflow-wrap: break-word !important;
+  }
+
+  /* Detail Tabs Bar Mobile */
+  .detail-toolbar {
+    margin: 8px 0 6px !important;
+    width: 100% !important;
+  }
+  .tab-row {
+    display: flex !important;
+    width: 100% !important;
+    overflow-x: auto !important;
+    -webkit-overflow-scrolling: touch !important;
+    scrollbar-width: none !important;
+    padding: 3px !important;
+    gap: 4px !important;
+    border-radius: 8px !important;
+  }
+  .tab-row::-webkit-scrollbar {
+    display: none !important;
+  }
+  .tab-btn {
+    flex-shrink: 0 !important;
+    padding: 6px 10px !important;
+    font-size: 11.5px !important;
+    white-space: nowrap !important;
+    border-radius: 6px !important;
+    gap: 5px !important;
+  }
+  .tab-btn svg {
+    width: 13px !important;
+    height: 13px !important;
+  }
+
+  /* Silsilah Sanad Mobile - Zero Collision & Compact Flow */
+  .sanad-container {
+    padding: 10px 8px !important;
+    border-radius: 10px !important;
+    width: 100% !important;
+    box-sizing: border-box !important;
+  }
+  .sanad-metrics-bar {
+    grid-template-columns: 1fr 1fr !important;
+    gap: 6px !important;
+    margin-bottom: 8px !important;
+    padding-bottom: 8px !important;
+  }
+  .sanad-metric-cell {
+    padding: 6px 8px !important;
+    border-radius: 6px !important;
+    min-width: 0 !important;
+    overflow: hidden !important;
+  }
+  .sanad-metric-label {
+    font-size: 10px !important;
+    gap: 3px !important;
+    white-space: nowrap !important;
+  }
+  .sanad-metric-label svg {
+    width: 10px !important;
+    height: 10px !important;
+  }
+  .sanad-metric-val {
+    font-size: 11px !important;
+    margin-top: 2px !important;
+    white-space: nowrap !important;
+    overflow: hidden !important;
+    text-overflow: ellipsis !important;
+  }
+  .direction-label {
+    font-size: 10.5px !important;
+    margin-bottom: 8px !important;
+  }
+  .direction-label span {
+    font-size: 10px !important;
+  }
+  .sanad-timeline-track {
+    width: 100% !important;
+  }
+  .sanad-node-card {
+    padding: 8px 10px !important;
+    flex-direction: column !important;
+    align-items: stretch !important;
+    gap: 5px !important;
+    border-radius: 8px !important;
+    width: 100% !important;
+    max-width: 100% !important;
+    box-sizing: border-box !important;
+  }
+  .sanad-node-left {
+    width: 100% !important;
+    display: flex !important;
+    align-items: center !important;
+    gap: 8px !important;
+    min-width: 0 !important;
+  }
+  .sanad-node-indicator {
+    width: 24px !important;
+    height: 24px !important;
+    font-size: 10px !important;
+    flex-shrink: 0 !important;
+  }
+  .sanad-node-info {
+    flex: 1 !important;
+    min-width: 0 !important;
+  }
+  .sanad-node-name {
+    font-size: 13px !important;
+    line-height: 1.35 !important;
+    word-break: break-word !important;
+    overflow-wrap: break-word !important;
+    white-space: normal !important;
+  }
+  .sanad-node-role {
+    font-size: 10.5px !important;
+    margin-top: 1px !important;
+    color: var(--studio-muted) !important;
+  }
+  .sanad-node-right {
+    width: 100% !important;
+    display: flex !important;
+    flex-direction: row !important;
+    justify-content: space-between !important;
+    align-items: center !important;
+    margin-left: 0 !important;
+    padding-top: 5px !important;
+    border-top: 1px dashed var(--studio-border) !important;
+    gap: 6px !important;
+  }
+  .sanad-node-arabic {
+    font-size: 14.5px !important;
+    line-height: 1.3 !important;
+    order: 2 !important;
+    text-align: right !important;
+    direction: rtl !important;
+  }
+  .sanad-node-right > div:last-child {
+    order: 1 !important;
+    display: flex !important;
+    align-items: center !important;
+    gap: 5px !important;
+  }
+  .sanad-cred-pill {
+    font-size: 10px !important;
+    padding: 2px 6px !important;
+    border-radius: 4px !important;
+  }
+  .sanad-node-click-hint {
+    font-size: 10px !important;
+    gap: 2px !important;
+  }
+  .sanad-timeline-connector {
+    height: 14px !important;
+    margin: -1px 0 !important;
+  }
+  .sanad-timeline-connector svg {
+    height: 14px !important;
+    width: 14px !important;
+  }
+
+  /* Status Hukum & Nuqqād Mobile */
+  .hukum-auth-card {
+    padding: 10px 12px !important;
+    border-radius: 8px !important;
+  }
+  .hukum-auth-title {
+    flex-direction: column !important;
+    align-items: flex-start !important;
+    gap: 6px !important;
+    margin-bottom: 8px !important;
+    padding-bottom: 8px !important;
+  }
+  .hukum-auth-rujukan {
+    font-size: 12px !important;
+    margin-bottom: 8px !important;
+  }
+  .hukum-auth-kaidah {
+    font-size: 12.5px !important;
+    line-height: 1.55 !important;
+    word-break: break-word !important;
+  }
+  .kaidah-khamsah-card {
+    padding: 10px 12px !important;
+    margin-top: 8px !important;
+    border-radius: 8px !important;
+  }
+  .kaidah-khamsah-grid {
+    grid-template-columns: 1fr !important;
+    gap: 5px !important;
+    margin-top: 6px !important;
+  }
+  .kaidah-khamsah-item {
+    padding: 6px 8px !important;
+    gap: 6px !important;
+    border-radius: 6px !important;
+  }
+  .kaidah-khamsah-item strong {
+    font-size: 12px !important;
+  }
+  .kaidah-khamsah-item span {
+    font-size: 11px !important;
+    line-height: 1.4 !important;
+  }
+  .grading-row {
+    padding: 8px 10px !important;
+    gap: 8px !important;
+  }
+  .grading-row span[style*="font-weight:700"] {
+    font-size: 12.5px !important;
+  }
+
+  /* Fawā'id Hadis Mobile */
+  .fawaid-card-container {
+    border-radius: 10px !important;
+  }
+  .fawaid-card-header {
+    padding: 8px 10px !important;
+  }
+  .fawaid-card-title {
+    font-size: 11.5px !important;
+  }
+  .fawaid-card-meta {
+    font-size: 10.5px !important;
+  }
+  .fawaid-card-body {
+    padding: 8px 8px !important;
+  }
+  .fawaid-card-footer {
+    padding: 8px 10px !important;
+    font-size: 10.5px !important;
+  }
+  .fawaid-card-section {
+    padding: 9px 11px !important;
+    border-radius: 8px !important;
+    margin-bottom: 6px !important;
+  }
+  .fawaid-sec-header {
+    margin-bottom: 6px !important;
+    gap: 6px !important;
+  }
+  .fawaid-sec-title {
+    font-size: 12.5px !important;
+  }
+  .fawaid-sec-sub {
+    font-size: 10.5px !important;
+    padding: 1px 6px !important;
+  }
+  .fawaid-points-list {
+    gap: 6px !important;
+  }
+  .fawaid-point-row {
+    gap: 8px !important;
+    font-size: 12px !important;
+    line-height: 1.5 !important;
+  }
+  .fawaid-badge {
+    width: 18px !important;
+    height: 18px !important;
+    font-size: 10px !important;
+    margin-top: 2px !important;
+  }
+  .fawaid-point-content {
+    word-break: break-word !important;
+    overflow-wrap: break-word !important;
+  }
+  .fawaid-para {
+    font-size: 12px !important;
+    line-height: 1.5 !important;
+    margin-bottom: 6px !important;
+    word-break: break-word !important;
+    overflow-wrap: break-word !important;
+  }
+
+  /* Takhrīj & Mukhrīj Mobile */
+  .takhrij-row {
+    padding: 8px 10px !important;
+    margin-bottom: 6px !important;
+    border-radius: 8px !important;
+  }
+  .mukhrij-item {
+    padding: 8px 10px !important;
+    margin-bottom: 6px !important;
+    border-radius: 8px !important;
+  }
+
   /* Fixed, Sleek Mobile Bottom Navigation */
   .mobile-bottom-nav {
     display: flex !important;

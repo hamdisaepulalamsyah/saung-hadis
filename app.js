@@ -2169,7 +2169,7 @@ function buildCardDetailContent(h, q = "") {
   const GRADE_ORDER = { sahih: 0, hasan_sahih: 1, hasan: 2, dhaif: 3, maudhu: 4, lainnya: 5 };
   const graded = etaG.slice().sort((a, b) =>
     (a.status === b.status ? ((GRADE_ORDER[a.grade] ?? 9) - (GRADE_ORDER[b.grade] ?? 9)) : (a.status === 'terverifikasi' ? -1 : 1)));
-  const gradingRowsHtml = graded.map(e => {
+  const renderScholarRow = (e) => {
     const verif = e.status === 'terverifikasi';
     const mark = verif
       ? '<svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" style="color:#2e7d32; flex:none;"><polyline points="20 6 9 17 4 12"/></svg>'
@@ -2183,14 +2183,34 @@ function buildCardDetailContent(h, q = "") {
             <span style="font-weight:700; font-size:13px; color:var(--apple-dark);">${scholarNameFormatted}</span>
             ${gradeChip(e.grade)}
           </div>
-          ${e.grade_teks ? `<div style="font-size:12px; color:var(--text-muted); margin-top:4px; line-height:1.6; ">"${escapeHtml(e.grade_teks)}"</div>` : ''}
+          ${e.grade_teks ? `<div style="font-size:12px; color:var(--text-muted); margin-top:4px; line-height:1.6;">"${escapeHtml(e.grade_teks)}"</div>` : ''}
           ${e.kutipan ? `<div style="font-size:12px; color:var(--text-muted); margin-top:4px; line-height:1.6;">${escapeHtml(e.kutipan)}</div>` : ''}
           <div style="font-size:11px; color:var(--apple-grey); margin-top:4px; line-height:1.5;">
             Sumber: ${escapeHtml((e.sumber && !e.sumber.includes('dataset lama')) ? String(e.sumber).replace(/—/g, '·') : 'Rujukan Turāts & Tahqīq Mu‘tamad')}${e.kitab ? ' · ' + escapeHtml(e.kitab) : ''}
           </div>
         </div>
       </div>`;
-  }).join('');
+  };
+
+  let gradingRowsHtml = "";
+  if (graded.length <= 4) {
+    gradingRowsHtml = graded.map(renderScholarRow).join('');
+  } else {
+    const topRows = graded.slice(0, 4).map(renderScholarRow).join('');
+    const moreRows = graded.slice(4).map(renderScholarRow).join('');
+    const extraCount = graded.length - 4;
+    gradingRowsHtml = `
+      ${topRows}
+      <div class="nuqqad-more-rows" id="nuqqad-more-${h.id}" style="display: none;">
+        ${moreRows}
+      </div>
+      <div style="padding: 8px 12px; text-align: center; background: var(--studio-surface); border-top: 1px solid var(--studio-border);">
+        <button class="nuqqad-expand-btn" data-expand-text="Tampilkan ${extraCount} Penilai Lainnya ↓" onclick="toggleNuqqadRows('${h.id}', this)" style="background: transparent; border: 1px solid var(--studio-border); border-radius: 6px; padding: 6px 14px; font-size: 12px; font-weight: 600; color: var(--studio-accent); cursor: pointer;">
+          Tampilkan ${extraCount} Penilai Lainnya ↓
+        </button>
+      </div>
+    `;
+  }
   
   // BOOK COMPILERS / MUKHRIJ — dirender via buildMukhrijListHtml(h) (dgn verifikasi sunnah.com)
 
@@ -2553,15 +2573,15 @@ function buildCardDetailContent(h, q = "") {
   if (hasGenuineFawaid) {
     const formattedFawaid = formatFawaidHTML(rawFawaidData);
     faidahHtml = `
-      <div style="border: 1px solid var(--studio-border); border-radius: 12px; overflow: hidden; background: var(--studio-surface); box-shadow: var(--shadow-xs);">
-        <div style="padding: 14px 20px; background: var(--studio-deck); border-bottom: 1px solid var(--studio-border); display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 8px;">
+      <div class="fawaid-card-container" style="border: 1px solid var(--studio-border); border-radius: 12px; overflow: hidden; background: var(--studio-surface); box-shadow: var(--shadow-xs);">
+        <div class="fawaid-card-header" style="padding: 12px 18px; background: var(--studio-deck); border-bottom: 1px solid var(--studio-border); display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 8px;">
           <span style="font-weight: 700; font-size: 13px; letter-spacing: 0.04em; text-transform: uppercase; color: var(--studio-accent);">Fawā'id &amp; Pelajaran Hadis (${fawaidPointCount} Poin)</span>
           <span style="font-size: 12px; color: var(--studio-muted); font-weight: 500;">Istinbāṭ Ulama Turāts</span>
         </div>
-        <div style="padding: 20px 24px;">
+        <div class="fawaid-card-body" style="padding: 14px 16px;">
           ${formattedFawaid}
         </div>
-        <div style="padding: 12px 20px; background: var(--studio-deck); border-top: 1px solid var(--studio-border); font-size: 12px; color: var(--studio-muted);">
+        <div class="fawaid-card-footer" style="padding: 10px 18px; background: var(--studio-deck); border-top: 1px solid var(--studio-border); font-size: 12px; color: var(--studio-muted);">
           Sumber: Rujukan Kitab Syarah &amp; Istinbāṭ Mu‘tamad Para Ulama Hadis
         </div>
       </div>
@@ -2785,7 +2805,7 @@ function buildCardDetailContent(h, q = "") {
         <span>Takhrij &amp; Riwayat Paralel (Mutāba‘āt &amp; Syawāhid)</span>
       </div>
       ${parallelRiwayatHtml || `
-        <div class="empty" style="padding: 16px; text-align: center; margin-bottom: 1.25rem; border: 1px dashed var(--studio-border); border-radius: 8px;">
+          <div class="empty" style="padding: 16px; text-align: center; margin-bottom: 1.25rem; border: 1px dashed var(--studio-border); border-radius: 8px;">
           <p style="color: var(--studio-muted); margin: 0; font-size: 13px;">Tidak ditemukan riwayat serupa langsung di kitab lain untuk hadis ini.</p>
         </div>
       `}
@@ -2798,6 +2818,16 @@ function buildCardDetailContent(h, q = "") {
     
     ${notesHtml}
   `;
+}
+
+function toggleNuqqadRows(id, btn) {
+  const moreBox = document.getElementById('nuqqad-more-' + id);
+  if (!moreBox) return;
+  const isHidden = moreBox.style.display === 'none';
+  moreBox.style.display = isHidden ? 'block' : 'none';
+  if (btn) {
+    btn.innerText = isHidden ? 'Tutup Penilai Tambahan ↑' : (btn.getAttribute('data-expand-text') || 'Tampilkan Penilai Lainnya ↓');
+  }
 }
 
 // ==========================================================================
