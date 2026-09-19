@@ -19,3 +19,6 @@ pipeline/batch_checkpoint.json
 pipeline/ai_config.json
 .ngodingpakeai/
 .ngodingpakeai*
+designmeter_*.json
+scratch_*
+scratch/
