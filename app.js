@@ -417,7 +417,7 @@ function initSearchWorker() {
   if (typeof Worker === 'undefined') return;
   try {
     if (searchWorker) return;
-    searchWorker = new Worker('searchWorker.js?v=106');
+    searchWorker = new Worker('searchWorker.js?v=107');
     searchWorker.onmessage = function(event) {
       const data = event.data;
       if (!data) return;
@@ -5189,14 +5189,27 @@ function showRawiDetail(nameTr, nameAr, role, status) {
     return;
   }
 
-  // Desktop: tampilkan via Modal
-  const modal = document.getElementById('rawi-modal');
-  const body = document.getElementById('rawi-modal-body');
-  if (modal && body) {
-    body.innerHTML = rawiHtml;
-    modal.style.display = 'flex';
-    modal.classList.add('active');
+  // Desktop: tampilkan via Modal Dinamis (dibuat hanya saat diklik)
+  let modal = document.getElementById('rawi-modal');
+  if (!modal) {
+    modal = document.createElement('div');
+    modal.id = 'rawi-modal';
+    modal.className = 'modal-overlay';
+    modal.onclick = closeRawiModal;
+    modal.innerHTML = `
+      <div class="modal-content" onclick="event.stopPropagation()">
+        <button class="modal-close-btn" onclick="closeRawiModal()">&times;</button>
+        <div id="rawi-modal-body"></div>
+      </div>
+    `;
+    document.body.appendChild(modal);
   }
+  const body = document.getElementById('rawi-modal-body');
+  if (body) {
+    body.innerHTML = rawiHtml;
+  }
+  modal.style.display = 'flex';
+  modal.classList.add('active');
 }
 
 function openRawiInExplorer(rawiName) {
