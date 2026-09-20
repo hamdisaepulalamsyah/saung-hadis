@@ -944,6 +944,8 @@ html.light-theme .sticky-search-container {
   border: 1.5px solid var(--studio-border);
   border-radius: 10px;
   padding: 12px 16px;
+  min-height: 48px;
+  box-sizing: border-box;
   display: flex;
   justify-content: space-between;
   align-items: center;
@@ -966,39 +968,83 @@ html.light-theme .sticky-search-container {
 }
 
 .sanad-node-indicator {
-  width: 30px;
-  height: 30px;
+  width: 32px;
+  height: 32px;
   border-radius: 50%;
   display: flex;
   align-items: center;
   justify-content: center;
-  font-size: 12px;
+  font-size: 13px;
   font-weight: 700;
   flex-shrink: 0;
 }
 
 .node-mashum {
-  background: var(--zanjar-green-bg);
-  color: var(--zanjar-green);
-  border: 1.5px solid var(--zanjar-green);
+  background: var(--grade-shahih-bg);
+  color: var(--grade-shahih-text);
+  border: 1.5px solid var(--grade-shahih-border);
+  font-family: var(--font-arabic);
+  font-size: 15px;
 }
 
 .node-sahabat {
-  background: var(--hasan-amber-bg);
-  color: var(--hasan-amber);
-  border: 1.5px solid var(--hasan-amber);
+  background: var(--grade-hasan-bg);
+  color: var(--grade-hasan-text);
+  border: 1.5px solid var(--grade-hasan-border);
 }
 
 .node-tsiqah {
-  background: var(--lazward-blue-bg);
-  color: var(--lazward-blue);
-  border: 1.5px solid var(--lazward-blue);
+  background: var(--grade-shahih-bg);
+  color: var(--grade-shahih-text);
+  border: 1.5px solid var(--grade-shahih-border);
+}
+
+.node-shaduq {
+  background: var(--grade-hasan-bg);
+  color: var(--grade-hasan-text);
+  border: 1.5px solid var(--grade-hasan-border);
+}
+
+.node-weakest {
+  background: var(--grade-dhaif-bg);
+  color: var(--grade-dhaif-text);
+  border: 1.5px solid var(--grade-dhaif-border);
+  box-shadow: 0 0 10px rgba(216, 168, 87, 0.25);
 }
 
 .node-mushannif {
   background: var(--studio-hover);
   color: var(--studio-primary);
   border: 1.5px solid var(--studio-border);
+}
+
+.sanad-node-card.weakest-link-node {
+  border-color: var(--grade-dhaif-border);
+  background: rgba(216, 168, 87, 0.04);
+}
+
+.sanad-node-card.weakest-link-node:hover {
+  border-color: var(--grade-dhaif-text);
+  background: rgba(216, 168, 87, 0.08);
+}
+
+.weakest-link-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  padding: 2px 7px;
+  border-radius: 4px;
+  font-size: 10.5px;
+  font-weight: 700;
+  background: var(--grade-dhaif-bg);
+  color: var(--grade-dhaif-text);
+  border: 1px solid var(--grade-dhaif-border);
+  margin-top: 5px;
+}
+
+.status-weakest {
+  color: var(--grade-dhaif-text);
+  font-weight: 700;
 }
 
 .sanad-node-info {
@@ -1029,9 +1075,12 @@ html.light-theme .sticky-search-container {
 
 .sanad-node-arabic {
   font-family: var(--font-arabic);
-  font-size: 15px;
+  font-size: 16px;
   color: var(--studio-secondary);
   direction: rtl;
+  unicode-bidi: isolate;
+  padding-block: 0.15em;
+  line-height: 1.75;
 }
 
 .sanad-cred-pill {
@@ -1041,12 +1090,12 @@ html.light-theme .sticky-search-container {
   border-radius: 4px;
 }
 
-.rc-mashum { background: var(--zanjar-green-bg); color: var(--zanjar-green); }
-.rc-sahabat { background: var(--hasan-amber-bg); color: var(--hasan-amber); }
-.rc-tsiqah { background: var(--lazward-blue-bg); color: var(--lazward-blue); }
-.rc-shaduq { background: var(--hasan-amber-bg); color: var(--hasan-amber); }
-.rc-dhaif { background: var(--shinjraf-red-bg); color: var(--shinjraf-red); }
-.rc-imam { background: var(--studio-hover); color: var(--studio-primary); }
+.rc-mashum { background: var(--grade-shahih-bg); color: var(--grade-shahih-text); border: 1px solid var(--grade-shahih-border); }
+.rc-sahabat { background: var(--grade-hasan-bg); color: var(--grade-hasan-text); border: 1px solid var(--grade-hasan-border); }
+.rc-tsiqah { background: var(--grade-shahih-bg); color: var(--grade-shahih-text); border: 1px solid var(--grade-shahih-border); }
+.rc-shaduq { background: var(--grade-hasan-bg); color: var(--grade-hasan-text); border: 1px solid var(--grade-hasan-border); }
+.rc-dhaif { background: var(--grade-dhaif-bg); color: var(--grade-dhaif-text); border: 1px solid var(--grade-dhaif-border); }
+.rc-imam { background: var(--studio-hover); color: var(--studio-primary); border: 1px solid var(--studio-border); }
 
 .sanad-node-click-hint {
   font-size: 11px;
@@ -1071,6 +1120,15 @@ html.light-theme .sticky-search-container {
 
 .sanad-flow-arrow {
   fill: var(--studio-accent);
+}
+
+.sanad-timeline-connector.weakest-connector .sanad-flow-line {
+  stroke: var(--grade-dhaif-border);
+  stroke-dasharray: 4 2;
+}
+
+.sanad-timeline-connector.weakest-connector .sanad-flow-arrow {
+  fill: var(--grade-dhaif-text);
 }
 
 .sanad-branches {

@@ -417,7 +417,7 @@ function initSearchWorker() {
   if (typeof Worker === 'undefined') return;
   try {
     if (searchWorker) return;
-    searchWorker = new Worker('searchWorker.js?v=104');
+    searchWorker = new Worker('searchWorker.js?v=105');
     searchWorker.onmessage = function(event) {
       const data = event.data;
       if (!data) return;
@@ -2028,12 +2028,80 @@ function getBadgeLabel(status) {
 function getCredNodeClass(cred) {
   if (!cred || typeof cred !== 'string') return 'rc-imam';
   const norm = cred.toLowerCase();
-  if (norm.includes('ma\'shum')) return 'rc-mashum';
+  if (norm.includes('ma\'shum') || norm.includes('mashum')) return 'rc-mashum';
   if (norm.includes('sahabat')) return 'rc-sahabat';
-  if (norm.includes('tsiqah')) return 'rc-tsiqah';
-  if (norm.includes('shaduq')) return 'rc-shaduq';
-  if (norm.includes('dhaif')) return 'rc-dhaif';
+  if (norm.includes('tsiqah') || norm.includes('hafizh') || norm.includes('tsabit')) return 'rc-tsiqah';
+  if (norm.includes('shaduq') || norm.includes('hasan') || norm.includes('maqbul')) return 'rc-shaduq';
+  if (norm.includes('dhaif') || norm.includes('daif') || norm.includes('majhul') || norm.includes('layyin') || norm.includes('mastur')) return 'rc-dhaif';
   return 'rc-imam';
+}
+
+// ==========================================================================
+// EPIK 2.1: SANAD KNOWLEDGE ENGINE & WEAKEST LINK ANALYZER (§4.4 C-2 & FR-C4)
+// ==========================================================================
+function getRawiCredScore(status, role, index, totalNodes) {
+  const s = (status || '').toLowerCase().trim();
+  const r = (role || '').toLowerCase().trim();
+  
+  // Node 0: Nabi ﷺ (Muballigh Al-Wahyu)
+  if (index === 0 || s === "ma'shum" || s === "mashum" || r.includes('nabi') || r.includes('rasul')) {
+    return 100;
+  }
+  // Sahabat Nabi: 'Udūl bil-ijmā'
+  if (index === 1 || s === 'sahabat' || r.includes('sahabat') || r.includes('shahabat')) {
+    return 100;
+  }
+  // Mushannif: Penyusun kitab induk mu'tamad
+  if (index === totalNodes - 1 || s === 'mushannif' || s === 'imam' || r.includes('mushannif') || r.includes('imam')) {
+    return 95;
+  }
+  
+  // Rawi perantara:
+  if (s.includes('tsiqah') || s.includes('hafizh') || s.includes('tsabit') || s.includes('hujjah')) return 90;
+  if (s.includes('shaduq') || s.includes('hasan') || s.includes('maqbul') || s.includes("la ba'sa")) return 75;
+  if (s.includes('layyin') || s.includes('mukhtalath') || s.includes('yahim')) return 55;
+  if (s.includes('dhaif') || s.includes('daif') || s.includes('majhul') || s.includes('mastur') || s.includes('mudallis') || s.includes('sayyi')) return 35;
+  if (s.includes('matruk') || s.includes('kadzdzab') || s.includes('wadh') || s.includes('maudhu')) return 10;
+  
+  return 70;
+}
+
+function analyzeSanadWeakestLink(sanadArray, hadithStatus) {
+  if (!Array.isArray(sanadArray) || sanadArray.length === 0) {
+    return { weakestIndex: -1, isAllTsiqah: true, weakestNode: null, lowestScore: 100 };
+  }
+  
+  let lowestScore = 100;
+  let weakestIndex = -1;
+  
+  // Analisis rawi perantara (lewati index 0: Nabi ﷺ dan index 1: Sahabat, serta lewati mushannif terakhir)
+  for (let i = 2; i < sanadArray.length - 1; i++) {
+    const node = sanadArray[i];
+    const score = getRawiCredScore(node.status, node.role, i, sanadArray.length);
+    if (score < lowestScore) {
+      lowestScore = score;
+      weakestIndex = i;
+    }
+  }
+
+  // Jika sanad hanya <= 3 tingkat (Nabi -> Sahabat -> Mushannif), tidak ada rawi perantara yang rentan
+  if (weakestIndex === -1 || sanadArray.length <= 3) {
+    return { weakestIndex: -1, isAllTsiqah: true, weakestNode: null, lowestScore: 90 };
+  }
+  
+  const normStatus = (hadithStatus || '').toLowerCase();
+  const isHadithDhaif = normStatus.includes('dhaif') || normStatus.includes('daif') || normStatus.includes('maudhu');
+  
+  // Titik kritis dinyatakan bila ada perawi dengan score < 70 (artinya perawi layyin/dhaif/majhul)
+  // atau bila hadits dinilai dhaif dan ada rawi perantara dengan skor terendah
+  const hasWeakLink = (lowestScore < 70) || (isHadithDhaif && lowestScore < 85);
+  
+  return {
+    weakestIndex: hasWeakLink ? weakestIndex : -1,
+    isAllTsiqah: !hasWeakLink,
+    weakestNode: hasWeakLink && weakestIndex !== -1 ? sanadArray[weakestIndex] : null,
+    lowestScore: lowestScore
+  };
 }
 
 // ==========================================================================
@@ -2455,8 +2523,19 @@ function buildCardDetailContent(h, q = "") {
     }
   } catch(_) {}
 
+  const sanadAnalysis = analyzeSanadWeakestLink(h.sanad, h.status);
   const rawiAwalText = h.rawi_awal || (h.sanad.length > 1 ? h.sanad[1].name_translit : 'Sahabat Nabi ﷺ');
   const mushannifText = h.sanad.length > 0 ? h.sanad[h.sanad.length - 1].name_translit : (h.rawi || '-');
+
+  let statusSanadBadge = "";
+  if (sanadAnalysis.isAllTsiqah) {
+    statusSanadBadge = `<span class="spec-val status-ittisal" title="Sanad bersambung dan seluruh perawi tsiqah/shaduq"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" style="display:inline-block; vertical-align:middle; margin-right:3px;"><polyline points="20 6 9 17 4 12"></polyline></svg>Ittiṣāl (Kulluhum Tsiqāt)</span>`;
+  } else if (sanadAnalysis.weakestNode) {
+    const wName = sanadAnalysis.weakestNode.name_translit || 'Perawi';
+    statusSanadBadge = `<span class="spec-val status-weakest" title="Titik kritis: terdapat perawi yang diperbincangkan dalam rantai periwayatan"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" style="display:inline-block; vertical-align:middle; margin-right:3px;"><path d="M10.29 3.86L1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0z"/><line x1="12" y1="9" x2="12" y2="13"/><line x1="12" y1="17" x2="12.01" y2="17"/></svg>Titik Kritis: ${escapeHtml(wName)}</span>`;
+  } else {
+    statusSanadBadge = `<span class="spec-val status-ittisal">Ittiṣāl (Bersambung)</span>`;
+  }
 
   let sanadTreeHtml = `
     <div class="sanad-container">
@@ -2468,7 +2547,7 @@ function buildCardDetailContent(h, q = "") {
         <span class="spec-separator">·</span>
         <div class="sanad-spec-item">
           <span class="spec-label">Status:</span>
-          <span class="spec-val status-ittisal">Ittiṣāl (Bersambung)</span>
+          ${statusSanadBadge}
         </div>
         <span class="spec-separator">·</span>
         <div class="sanad-spec-item">
@@ -2522,17 +2601,25 @@ function buildCardDetailContent(h, q = "") {
 
     let nodeIndicatorHtml = "";
     let nodeBorderClass = "";
+    const isWeakestNode = (i === sanadAnalysis.weakestIndex);
+
     if (i === 0 || r.status === "ma'shum") {
-      nodeIndicatorHtml = `<span class="sanad-node-indicator node-mashum" title="Muballigh Al-Wahyu">ﷺ</span>`;
+      nodeIndicatorHtml = `<span class="sanad-node-indicator node-mashum" title="Muballigh Al-Wahyu (Baginda Rasulullah ﷺ)">ﷺ</span>`;
       nodeBorderClass = "rc-mashum-border";
     } else if (r.role === 'Sahabat' || r.status === 'sahabat' || i === 1) {
-      nodeIndicatorHtml = `<span class="sanad-node-indicator node-sahabat" title="Sahabat Nabi">S</span>`;
+      nodeIndicatorHtml = `<span class="sanad-node-indicator node-sahabat" title="Tabaqah Sahabat Nabi">◆</span>`;
       nodeBorderClass = "rc-sahabat-border";
     } else if (i === h.sanad.length - 1) {
-      nodeIndicatorHtml = `<span class="sanad-node-indicator node-mushannif" title="Mushannif">${i + 1}</span>`;
+      nodeIndicatorHtml = `<span class="sanad-node-indicator node-mushannif" title="Imām Mushannif (Penyusun Kitab)">■</span>`;
       nodeBorderClass = "rc-imam-border";
+    } else if (isWeakestNode) {
+      nodeIndicatorHtml = `<span class="sanad-node-indicator node-weakest" title="Mata Rantai Terlemah (Titik Kritis Sanad)">⚠</span>`;
+      nodeBorderClass = "weakest-link-node";
+    } else if ((r.status || '').toLowerCase().includes('shaduq') || (r.status || '').toLowerCase().includes('hasan')) {
+      nodeIndicatorHtml = `<span class="sanad-node-indicator node-shaduq" title="Perawi Shaduq (Hasanul Hadits)">▲</span>`;
+      nodeBorderClass = "rc-shaduq-border";
     } else {
-      nodeIndicatorHtml = `<span class="sanad-node-indicator node-tsiqah">${i + 1}</span>`;
+      nodeIndicatorHtml = `<span class="sanad-node-indicator node-tsiqah" title="Perawi Tsiqah (Terpercaya)">●</span>`;
       nodeBorderClass = getCredNodeClass(r.status) + "-border";
     }
 
@@ -2545,6 +2632,12 @@ function buildCardDetailContent(h, q = "") {
               <span class="translit-placeholder" data-arabic="${r.name_ar}" data-fallback="${r.name_translit}">${r.name_translit}</span>
             </div>
             <div class="sanad-node-role">${r.role || 'Perawi Hadis'}</div>
+            ${isWeakestNode ? `
+              <div class="weakest-link-badge">
+                <svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M10.29 3.86L1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0z"/><line x1="12" y1="9" x2="12" y2="13"/><line x1="12" y1="17" x2="12.01" y2="17"/></svg>
+                <span>Mata Rantai Terlemah (Weakest Link)</span>
+              </div>
+            ` : ''}
           </div>
         </div>
         <div class="sanad-node-right">
@@ -2558,8 +2651,9 @@ function buildCardDetailContent(h, q = "") {
     `;
 
     if (i < h.sanad.length - 1) {
+      const isWeakestConnector = (i === sanadAnalysis.weakestIndex || i + 1 === sanadAnalysis.weakestIndex);
       sanadTreeHtml += `
-        <div class="sanad-timeline-connector">
+        <div class="sanad-timeline-connector ${isWeakestConnector ? 'weakest-connector' : ''}">
           <svg width="18" height="24" viewBox="0 0 18 24">
             <line x1="9" y1="0" x2="9" y2="24" class="sanad-flow-line" />
             <polygon points="9,24 5,16 13,16" class="sanad-flow-arrow" />
@@ -5017,13 +5111,29 @@ const CRED_EXPLANATION = {
     label: "Ṣadūq (Jujur)",
     desc: "Perawi yang jujur dan adil dalam kepribadiannya, namun tingkat kekuatan hafalannya (dhabth) sedikit di bawah kategori thiqah. Hadis yang diriwayatkan perawi shaduq umumnya bernilai Hasan, kecuali jika didukung jalur lain yang menaikkannya menjadi Shahih."
   },
+  "layyin": {
+    label: "Layyin al-Ḥadīts (Agak Lemah)",
+    desc: "Perawi yang keilmuan dan hafalannya memiliki sedikit kelemahan ringan. Riwayatnya ditulis oleh para ulama untuk komparasi (i'tibar) namun tidak menjadi hujjah mandiri."
+  },
   "dhaif": {
     label: "Ḍa‘īf (Lemah)",
     desc: "Perawi yang dinilai lemah karena memiliki cacat pada kekuatan hafalannya (sering keliru/lupa) atau cacat pada sifat keadilannya. Hadis dari perawi tunggal berpangkat dhaif tidak dapat dijadikan hujjah kecuali ada penguat dari jalur lain."
   },
+  "majhul": {
+    label: "Majhūl (Tidak Dikenal)",
+    desc: "Perawi yang tidak dikenal jati dirinya (majhul 'ain) atau tidak diketahui kredibilitas keadilannya (majhul hal / mastur) oleh para kritikus ulama hadis."
+  },
+  "mudallis": {
+    label: "Mudallis (Menyamarkan Sanad)",
+    desc: "Perawi yang terkadang meriwayatkan hadis dari gurunya menggunakan redaksi 'an tanpa mendengar langsung, sehingga riwayatnya memerlukan penegasan sima' (tashrih bis-sima')."
+  },
+  "matruk": {
+    label: "Matrūk (Ditinggalkan Riwayatnya)",
+    desc: "Perawi yang dituduh berdusta atau sering melakukan kekeliruan fatal yang keterlaluan, sehingga hadisnya ditinggalkan dan tidak dapat dijadikan sebagai penguat."
+  },
   "imam": {
     label: "Imām (Imam Penyusun Hadis)",
-    desc: "Para ulama besar penyusun kitab induk hadis (Mushannif/Mukharrij) seperti Imam al-Bukhari, Muslim, at-Tirmidzi, dll. Mereka adalah penghimpun sanad terakhir yang memiliki kredibilitas, ketelitian, dan keilmuan hadis yang luar biasa tinggi."
+    desc: "Para ulama besar penyusun kitab induk hadis (Mushannif/Mukharrij) seperti Imam al-Bukhari, Muslim, at-Tirmidzi, Abu Dawud, dll. Mereka adalah penghimpun sanad terakhir yang memiliki kredibilitas dan keilmuan hadis mu'tamad."
   }
 };
 
@@ -5042,6 +5152,8 @@ function showRawiDetail(nameTr, nameAr, role, status) {
   else if (normStatus === 'shaduq') badgeClass = "rc-shaduq";
   else if (normStatus === 'dhaif') badgeClass = "rc-dhaif";
 
+  const cleanNameEscaped = nameTr.replace(/'/g, "\\'");
+
   const rawiHtml = `
     <div style="text-align: center; padding-top: 6px; margin-bottom: 20px;">
       <div style="font-size: 11px; font-weight: 700; color: var(--studio-muted); text-transform: uppercase; letter-spacing: 0.08em; margin-bottom: 8px;">Profil Perawi Jalur Sanad</div>
@@ -5059,8 +5171,11 @@ function showRawiDetail(nameTr, nameAr, role, status) {
     </div>
     
     <div style="display: flex; gap: 10px; flex-wrap: wrap;">
-      <button class="pg-btn" style="flex: 1; min-height: 44px; padding: 10px 14px; font-size: 13px; font-weight: 600; display: flex; align-items: center; justify-content: center; gap: 6px;" onclick="searchHadithByRawi('${nameTr.replace(/'/g, "\\'")}')">
+      <button class="pg-btn" style="flex: 1; min-height: 44px; padding: 10px 14px; font-size: 13px; font-weight: 600; display: flex; align-items: center; justify-content: center; gap: 6px;" onclick="searchHadithByRawi('${cleanNameEscaped}')">
         <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg> Cari Riwayat Perawi Ini
+      </button>
+      <button class="export-btn" style="min-height: 44px; padding: 10px 14px; font-size: 13px; font-weight: 600; border: 1px solid var(--studio-border); background: var(--studio-surface); color: var(--studio-primary); display: flex; align-items: center; justify-content: center; gap: 6px;" onclick="openRawiInExplorer('${cleanNameEscaped}')">
+        <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"></path><circle cx="9" cy="7" r="4"></circle></svg> Jelajah Perawi
       </button>
       <button class="export-btn" style="min-height: 44px; padding: 10px 18px; font-size: 13px; font-weight: 600; border: 1px solid var(--studio-border); background: var(--studio-surface); color: var(--studio-primary);" onclick="closeRawiModal(); closeBottomSheet();">
         Tutup
@@ -5080,6 +5195,19 @@ function showRawiDetail(nameTr, nameAr, role, status) {
   if (modal && body) {
     body.innerHTML = rawiHtml;
     modal.classList.add('active');
+  }
+}
+
+function openRawiInExplorer(rawiName) {
+  closeRawiModal();
+  closeBottomSheet();
+  showPage('perawi');
+  const input = document.getElementById('rawi-search-input');
+  if (input) {
+    let clean = rawiName.replace(/\\'/g, "'").replace(/[ﷺ]/g, "").trim();
+    if (clean.toLowerCase().startsWith('al-rasul') || clean.toLowerCase().startsWith('rasulullah')) clean = "Rasulullah";
+    input.value = clean;
+    renderRawiExplorer();
   }
 }
 
