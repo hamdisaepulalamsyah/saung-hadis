@@ -417,7 +417,7 @@ function initSearchWorker() {
   if (typeof Worker === 'undefined') return;
   try {
     if (searchWorker) return;
-    searchWorker = new Worker('searchWorker.js?v=101');
+    searchWorker = new Worker('searchWorker.js?v=102');
     searchWorker.onmessage = function(event) {
       const data = event.data;
       if (!data) return;
@@ -972,18 +972,9 @@ async function ensureHadithDetails(h) {
     h.rawi_awal = fullHadith.rawi_awal || h.rawi_awal || '';
     h.sources = fullHadith.sources || h.sources || [];
     h.status = fullHadith.status || h.status || '';
-    // Jangan menimpa fallback terjemahan dengan undefined dari chunk lama.
+    // Integritas Naskah Turats (Epik 1.1 & 1.5): Hindari injeksi terjemahan AI sintetis.
     if (!h.terjemah || h.terjemah.toLowerCase().includes('belum tersedia')) {
-      if (!AI_TRANSLATIONS_BY_ID) {
-        try { await ensureAiTranslationsLoaded(); } catch(e) {}
-      }
-      if (AI_TRANSLATIONS_BY_ID) {
-        const aiT = AI_TRANSLATIONS_BY_ID[String(h.id)];
-        if (aiT) {
-          h.terjemah = aiT.t + (aiT.c ? `\n\n${aiT.c}` : '');
-          h._aiTranslation = true;
-        }
-      }
+      h._isUntranslated = true;
     }
     // Perkaya peta sumber (kitab+nomor → id hadis) dari katalog mukhrij lengkap.
     (Array.isArray(h.mukhrij) ? h.mukhrij : []).forEach(rawSource => {
@@ -1316,10 +1307,10 @@ function openParallelCompare(idA, idB) {
     try { await Promise.all([ensureHadithDetails(a), ensureHadithDetails(b)]); }
     catch (e) { console.warn('[openParallelCompare] detail load gagal:', e.message); }
     // Fallback terjemah AI bila terjemahan utama kosong/placeholder
+    // Integritas Naskah Turats (Epik 1.1 & 1.5): Hindari injeksi terjemahan AI sintetis
     [a, b].forEach((h) => {
-      const aiT = getAiTranslationSync(h);
-      if ((!h.terjemah || h.terjemah.toLowerCase().includes('belum tersedia')) && aiT) {
-        h.terjemah = aiT.t + (aiT.c ? `\n\n${aiT.c}` : '');
+      if (!h.terjemah || h.terjemah.toLowerCase().includes('belum tersedia')) {
+        h._isUntranslated = true;
       }
     });
     const overlay = document.getElementById('rawi-profile-overlay');
@@ -2051,22 +2042,28 @@ function getCredNodeClass(cred) {
 function buildCard(h, q = "") {
   h.terjemah = h.terjemah || '';
   h.arabic = h.arabic || '';
-  // Terjemah AI fallback untuk placeholder
-  const aiT = getAiTranslationSync(h);
-  if ((!h.terjemah || h.terjemah.toLowerCase().includes('belum tersedia')) && aiT) {
-    h.terjemah = aiT.t + (aiT.c ? `\n\n${aiT.c}` : '');
-    h._aiTranslation = true;
-  }
+  
+  const isUntranslated = !h.terjemah || h.terjemah.toLowerCase().includes('belum tersedia');
+  const isArabicEmpty = !h.arabic || !h.arabic.trim();
+
   const srcBadges = (h.sources || []).slice(0, 2).map(s => `<span class="badge b-src">${s}</span>`).join('');
   const bookmarked = isBookmarked(h.id);
   const bookmarkActive = bookmarked ? 'active' : '';
   const bookmarkLabel = bookmarked ? 'Hapus dari Daftar Kajian' : 'Simpan ke Daftar Kajian';
 
-  // Penyorot Stabilo
-  const highlightedArabic = q ? highlightArabic(h.arabic, q) : escapeHtml(h.arabic);
+  // Penyorot Stabilo & Guard Matan
+  const highlightedArabic = isArabicEmpty
+    ? `<div class="quarantine-matan-notice" style="font-size: 13px; font-family: var(--font-sans); color: var(--studio-muted); font-style: italic; direction: ltr; text-align: left; padding: 8px 12px; background: var(--studio-deck); border: 1px dashed var(--studio-border); border-radius: 6px;">📖 Naskah teks Arab hadis ini sedang dalam antrian verifikasi &amp; tahqīq manuskrip.</div>`
+    : (q ? highlightArabic(h.arabic, q) : escapeHtml(h.arabic));
   
-  const shortTransText = h.terjemah.substring(0, 130) + (h.terjemah.length > 130 ? '...' : '');
-  const highlightedShortTerjemah = q ? highlightIndonesian(shortTransText, q) : escapeHtml(shortTransText);
+  let highlightedShortTerjemah = "";
+  if (isUntranslated) {
+    highlightedShortTerjemah = `<span style="color: var(--studio-muted); font-style: italic;">Terjemahan resmi belum tersedia dalam korpus mu‘tamad.</span>`;
+  } else {
+    const shortTransText = h.terjemah.substring(0, 140) + (h.terjemah.length > 140 ? '...' : '');
+    const formatted = q ? highlightIndonesian(shortTransText, q) : escapeHtml(shortTransText);
+    highlightedShortTerjemah = parseInlineMarkdown(formatted);
+  }
 
   // Detail dianggap lengkap HANYA bila data takhrij inti (sanad/ulama/mukhrij/hukum)
   // benar-benar ada. Data ringkas hasil pencarian hanya berisi teks terpotong (±100
@@ -2124,17 +2121,28 @@ function parseInlineMarkdown(s) {
     .replace(/(?<!\*)\*(?!\*)(.*?)(?<!\*)\*/g, '<em>$1</em>');
 }
 
+// Sanitasi Residu Chatbot AI & Meta Leakage (Epik 1.1 Tahap 5)
+function cleanFawaidText(s) {
+  if (!s) return "";
+  let text = String(s).trim();
+  // Potong kata pengantar percakapan AI seperti 'Berikut adalah ekstrak syarah...' atau 'Berikut ini adalah...'
+  text = text.replace(/^(?:berikut\s+adalah|berikut\s+ini\s+adalah)[\s\S]*?(?=(?:##|\d+[\.\)]|[\*\-•]|\n\n))/i, '').trim();
+  text = text.replace(/^(?:berikut\s+adalah|berikut\s+ini\s+adalah)[^\n:]*[:\n]/i, '').trim();
+  return text;
+}
+
 function countFawaidPoints(rawFawaid) {
   if (!rawFawaid) return 0;
   if (Array.isArray(rawFawaid)) {
     if (rawFawaid.length > 1) return rawFawaid.length;
     if (rawFawaid.length === 1 && typeof rawFawaid[0] === 'string') {
-      if (!rawFawaid[0].includes('##')) return 1;
-      return countFawaidPoints(rawFawaid[0]);
+      const clean = cleanFawaidText(rawFawaid[0]);
+      if (!clean.includes('##')) return 1;
+      return countFawaidPoints(clean);
     }
     return rawFawaid.length;
   }
-  const text = String(rawFawaid);
+  const text = cleanFawaidText(rawFawaid);
   const matches = text.match(/^(?:(?:\d+[\.\)]|[\*\-•])\s+)/gm);
   if (matches && matches.length > 0) return matches.length;
   const sections = text.split(/^##\s+/m).filter(s => s.trim());
@@ -2148,21 +2156,22 @@ function formatFawaidHTML(rawFawaid, options = {}) {
 
   if (Array.isArray(rawFawaid)) {
     if (rawFawaid.length === 1 && typeof rawFawaid[0] === 'string') {
-      text = rawFawaid[0].trim();
+      text = cleanFawaidText(rawFawaid[0]);
     } else {
       const isSimplePoints = rawFawaid.every(x => typeof x === 'string' && !x.trim().startsWith('##'));
       if (isSimplePoints) {
         const list = options.preview ? rawFawaid.slice(0, 3) : rawFawaid;
         const items = list.map((pt, idx) => {
-          const ptClean = parseInlineMarkdown(escapeHtml(typeof pt === 'string' ? pt.trim() : (pt.teks || '')));
+          const rawStr = typeof pt === 'string' ? pt.trim() : (pt.teks || '');
+          const ptClean = parseInlineMarkdown(escapeHtml(cleanFawaidText(rawStr)));
           return `<div class="fawaid-point-row"><span class="fawaid-badge">${idx + 1}</span><div class="fawaid-point-content">${ptClean}</div></div>`;
         }).join('');
         return `<div class="fawaid-structured-wrap"><div class="fawaid-card-section"><div class="fawaid-points-list">${items}</div></div></div>`;
       }
-      text = rawFawaid.map(x => typeof x === 'string' ? x : (x.teks || '')).join('\n\n');
+      text = rawFawaid.map(x => cleanFawaidText(typeof x === 'string' ? x : (x.teks || ''))).join('\n\n');
     }
   } else {
-    text = String(rawFawaid).trim();
+    text = cleanFawaidText(rawFawaid);
   }
 
   if (text.startsWith('[') && text.endsWith(']')) {
@@ -2268,17 +2277,16 @@ function buildCardDetailContent(h, q = "") {
       seenMukhrij.add(key);
       return true;
     });
-  // Terjemah AI fallback untuk placeholder
-  const aiTd = getAiTranslationSync(h);
-  if ((!h.terjemah || h.terjemah.toLowerCase().includes('belum tersedia')) && aiTd) {
-    h.terjemah = aiTd.t + (aiTd.c ? `\n\n${aiTd.c}` : '');
-    h._aiTranslation = true;
-  }
+  // Integritas Naskah Turats (Epik 1.1 & 1.5): Hindari injeksi terjemahan AI sintetis
+  const isUntranslated = !h.terjemah || h.terjemah.toLowerCase().includes('belum tersedia');
+  const isMatanEmpty = !h.arabic || !h.arabic.trim();
+
   const bookmarked = isBookmarked(h.id);
   
-  // Penyorot Stabilo
+  // Penyorot Stabilo & Parsing Markdown
   const highlightedArabic = q ? highlightArabic(h.arabic, q) : escapeHtml(h.arabic);
-  const highlightedTerjemah = q ? highlightIndonesian(h.terjemah, q) : escapeHtml(h.terjemah);
+  const rawTerjemah = q ? highlightIndonesian(h.terjemah, q) : escapeHtml(h.terjemah);
+  const highlightedTerjemah = parseInlineMarkdown(rawTerjemah);
 
   // Notes HTML (Only if bookmarked)
   let notesHtml = "";
@@ -2759,13 +2767,30 @@ function buildCardDetailContent(h, q = "") {
           </button>
         </div>
       </div>
-      <div class="tahqiq-matan-arabic arabic" id="matan-block-${h.id}">${highlightedArabic}</div>
+      ${isMatanEmpty ? `
+        <div style="font-size: 13px; font-family: var(--font-sans); color: var(--studio-muted); font-style: italic; direction: ltr; text-align: left; padding: 14px 16px; background: var(--studio-deck); border: 1px dashed var(--studio-border); border-radius: 8px; margin-bottom: 14px;">
+          📖 Naskah teks Arab hadis ini sedang dalam antrian verifikasi &amp; tahqīq manuskrip digital. Silakan rujuk nomor hadis ini pada kitab fisik rujukan atau laporkan bila antum memiliki naskah berharakat mu‘tamad.
+        </div>
+      ` : `
+        <div class="tahqiq-matan-arabic arabic" id="matan-block-${h.id}">${highlightedArabic}</div>
+      `}
       <div class="tahqiq-trans-block">
         <div class="tahqiq-trans-label">
           <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2z"></path><path d="M22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z"></path></svg>
-          Terjemahan Resmi Bahasa Indonesia
+          ${isUntranslated ? 'Status Terjemahan Naskah' : 'Terjemahan Resmi Bahasa Indonesia'}
         </div>
-        <p class="tahqiq-trans-text">${highlightedTerjemah}</p>
+        ${isUntranslated ? `
+          <div style="background: var(--studio-deck); border: 1px dashed var(--studio-border); border-radius: 8px; padding: 14px 16px; margin-top: 8px;">
+            <div style="font-size: 13px; color: var(--studio-muted); font-style: italic; line-height: 1.6; margin-bottom: 10px;">
+              Terjemahan resmi berbahasa Indonesia untuk hadis ini belum tersedia dalam korpus rujukan mu‘tamad. Saung Hadis menolak menggunakan terjemahan sintetis AI demi menjaga amanah ilmiah sabda Nabi ﷺ.
+            </div>
+            <button class="tahqiq-btn-action" style="font-size: 12px; padding: 6px 14px;" onclick="reportHadithCorrection('${h.id}')">
+              Usulkan Terjemahan / Laporkan Naskah
+            </button>
+          </div>
+        ` : `
+          <p class="tahqiq-trans-text">${highlightedTerjemah}</p>
+        `}
       </div>
     </div>
 

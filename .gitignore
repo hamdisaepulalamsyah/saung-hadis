@@ -11,7 +11,9 @@ hadis_mentah.txt
 test_load.js
 .env*
 hadis_search_fts.json
-data/*.db
+data/*.db*
+data/*.db-shm
+data/*.db-wal
 data/models_cache.json
 data/etalase/
 pipeline/*.log

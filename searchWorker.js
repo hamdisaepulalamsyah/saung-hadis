@@ -73,6 +73,14 @@ self.addEventListener('message', (event) => {
 
     for (let i = 0; i < len; i++) {
       const h = HADIS_STORE[i];
+
+      // Karantina Integritas Data (Epik 1.1): Jangan tampilkan hadis yang matan dan terjemahannya sama-sama kosong
+      const hasMatan = !!((h.arabic && h.arabic.trim()) || (h._normArabic && h._normArabic.trim()));
+      const hasTerjemah = !!((h.terjemah && h.terjemah.trim() && !h.terjemah.toLowerCase().includes('belum tersedia')));
+      if (!hasMatan && !hasTerjemah) {
+        continue;
+      }
+
       let matchQ = false;
 
       // Pelengkap teks-penuh FTS
