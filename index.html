@@ -72,7 +72,7 @@
   
   <link rel="icon" type="image/png" href="icon_512.png">
   <link rel="shortcut icon" href="icon_512.png">
-  <link rel="stylesheet" href="index.css?v=100">
+  <link rel="stylesheet" href="index.css?v=101">
   
   <!-- PWA & Apple Web App support -->
   <link rel="manifest" href="manifest.json">
@@ -86,7 +86,7 @@
   <meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate">
   <meta http-equiv="Pragma" content="no-cache">
   <meta http-equiv="Expires" content="0">
-  <meta name="version" content="v100">
+  <meta name="version" content="v101">
   <script src="https://unpkg.com/lucide@latest"></script>
 </head>
 <body>
@@ -138,7 +138,7 @@
       <a href="#" data-page="jelajah" onclick="showPage('jelajah'); return false;">Jelajah Bab</a>
       <a href="#" data-page="perawi" onclick="showPage('perawi'); return false;">Perawi</a>
       <a href="#" data-page="favorit" onclick="showPage('favorit'); return false;">Kajian</a>
-      <a href="#" data-page="tentang" onclick="showPage('tentang'); return false;">Tentang</a>
+      <a href="#" data-page="tentang" onclick="showPage('tentang'); return false;">Metodologi</a>
     </nav>
     <div class="header-actions">
       <button class="header-quick-search" onclick="showPage('cari'); const el = document.getElementById('q-search'); if(el) el.focus();" title="Buka Pencarian Hadis (Ctrl+K)">
@@ -499,8 +499,8 @@
 <div class="page" id="pg-tentang">
   <div class="about-wrap">
     <div class="about-header">
-      <h1>Tentang Saung Hadis</h1>
-      <p>Platform visualisasi silsilah periwayatan dan verifikasi otentisitas hadis nabawi terintegrasi.</p>
+      <h1>Tentang &amp; Metodologi Saung Hadis</h1>
+      <p>Prinsip amanah ilmiah, kebijakan Nol-Generasi AI, dan visualisasi silsilah periwayatan hadis nabawi terintegrasi.</p>
       <!-- PWA Install Banner -->
       <div id="pwa-install-container" style="display: none; justify-content: center; margin-top: 1.5rem;">
         <button id="pwa-install-btn" class="trivia-btn" style="display: inline-flex; align-items: center; gap: 8px; padding: 10px 20px; font-weight: 600; background: var(--accent-gold); color: white; border: none; border-radius: 8px; cursor: pointer; transition: all 0.2s ease;" onclick="installPWA()">
@@ -548,6 +548,31 @@
       </div>
     </div>
 
+    <!-- Kebijakan Zero-Generation AI (Epik 1.5) -->
+    <div class="about-section">
+      <div style="display: inline-flex; align-items: center; gap: 6px; padding: 4px 10px; border-radius: 6px; background: rgba(194, 65, 12, 0.1); color: var(--studio-accent); font-size: 11px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.05em; margin-bottom: 8px;">
+        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
+        Amanah Ilmiah &amp; Orisinalitas Turats
+      </div>
+      <h2>Kebijakan Zero-Generation AI (Nol-Generasi AI)</h2>
+      <p>Dalam memfasilitasi kajian hadis nabawi, <strong>Saung Hadis memegang komitmen mutlak untuk TIDAK PERNAH menggunakan Large Language Model (LLM) ataupun kecerdasan buatan generatif (Gen-AI)</strong> untuk merangkai matan hadis, mengarang silsilah sanad, merekayasa biografi perawi, menerjemahkan sabda nabi secara sintesis, maupun menetapkan hukum derajat hadis.</p>
+      
+      <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 12px; margin-top: 14px;">
+        <div style="background: var(--studio-surface); border: 1px solid var(--studio-border); border-radius: 8px; padding: 14px 16px;">
+          <h4 style="font-size: 13.5px; font-weight: 700; color: var(--studio-primary); margin: 0 0 6px 0;">1. Integritas Naskah Turats</h4>
+          <p style="font-size: 12px; color: var(--studio-muted); line-height: 1.6; margin: 0;">Seluruh naskah teks Arab dan terjemahan bersumber 100% dari korpus digital kitab induk mu'tamad (Kutubut Tis'ah) yang telah melalui proses tahqiq ulama.</p>
+        </div>
+        <div style="background: var(--studio-surface); border: 1px solid var(--studio-border); border-radius: 8px; padding: 14px 16px;">
+          <h4 style="font-size: 13.5px; font-weight: 700; color: var(--studio-primary); margin: 0 0 6px 0;">2. Perlindungan dari Halusinasi AI</h4>
+          <p style="font-size: 12px; color: var(--studio-muted); line-height: 1.6; margin: 0;">Teknologi komputasi (Web Worker, FTS, IndexedDB) hanya difungsikan sebagai mesin indeks &amp; pencarian cepat tanpa mengubah karakter orisinal hadis.</p>
+        </div>
+        <div style="background: var(--studio-surface); border: 1px solid var(--studio-border); border-radius: 8px; padding: 14px 16px;">
+          <h4 style="font-size: 13.5px; font-weight: 700; color: var(--studio-primary); margin: 0 0 6px 0;">3. Mekanisme Pelaporan Transparan</h4>
+          <p style="font-size: 12px; color: var(--studio-muted); line-height: 1.6; margin: 0;">Tersedia opsi <em>"Laporkan Koreksi / Typo"</em> pada setiap hadis guna memfasilitasi audit tashif/tahrif publik bersama para asatidz dan penuntut ilmu.</p>
+        </div>
+      </div>
+    </div>
+
     <div class="about-section">
       <h2>Istilah Penting Hadis</h2>
       <div class="istilah-grid">
@@ -588,7 +613,7 @@
   </div>
 </footer>
 
-<script src="app.js?v=100" defer></script>
+<script src="app.js?v=101" defer></script>
 
 <!-- Mobile Bottom Navigation (Streamlined 5 Core Tabs) -->
 <nav class="mobile-bottom-nav">
@@ -720,7 +745,7 @@
 <!-- Aggressive SW Cache Synchronizer (v97) -->
 <script>
 (function() {
-  var EXPECTED_SW = "saung-hadis-cache-v100";
+  var EXPECTED_SW = "saung-hadis-cache-v101";
   var saved = localStorage.getItem("sw_version");
   if (saved !== EXPECTED_SW) {
     localStorage.setItem("sw_version", EXPECTED_SW);

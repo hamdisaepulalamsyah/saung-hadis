@@ -393,6 +393,82 @@ let activeFilter = 'all';
 let currentSearchResults = [];
 let currentSearchPage = 1;
 
+// ==========================================================================
+// BACKGROUND SEARCH WORKER ORCHESTRATION (Epik 1.4)
+// ==========================================================================
+let searchWorker = null;
+let activeSearchId = 0;
+
+function syncSearchWorkerDb() {
+  if (searchWorker && HADIS_DB && HADIS_DB.length > 0) {
+    try {
+      searchWorker.postMessage({
+        type: 'INIT_DB',
+        db: HADIS_DB,
+        fts: (typeof HADIS_FTS !== 'undefined' ? HADIS_FTS : null)
+      });
+    } catch (e) {
+      console.warn('[syncSearchWorkerDb] Error syncing worker db:', e);
+    }
+  }
+}
+
+function initSearchWorker() {
+  if (typeof Worker === 'undefined') return;
+  try {
+    if (searchWorker) return;
+    searchWorker = new Worker('searchWorker.js?v=101');
+    searchWorker.onmessage = function(event) {
+      const data = event.data;
+      if (!data) return;
+
+      if (data.type === 'INIT_DONE') {
+        console.log(`[SearchWorker] Database siap dengan ${data.count} hadis.`);
+        return;
+      }
+
+      if (data.type === 'SEARCH_RESULTS') {
+        if (data.searchId !== activeSearchId) return;
+        const container = document.getElementById('results-container');
+        const loadingView = document.getElementById('loading-view');
+
+        const results = [];
+        for (let i = 0; i < data.resultIds.length; i++) {
+          const item = HADIS_ID_MAP[data.resultIds[i]];
+          if (item) results.push(item);
+        }
+
+        currentSearchResults = results;
+        currentSearchPage = 1;
+        resultsNavigationStack = [];
+        pushToNavigationStack({
+          type: 'list',
+          query: currentSearchQuery,
+          results: currentSearchResults,
+          page: 1
+        });
+
+        if (container) {
+          renderResults(container);
+          container.style.display = 'block';
+        }
+        if (loadingView) loadingView.style.display = 'none';
+      }
+    };
+
+    searchWorker.onerror = function(err) {
+      console.warn('[SearchWorker] Worker error, falling back to main thread:', err);
+    };
+
+    if (isDatabaseLoaded && HADIS_DB && HADIS_DB.length > 0) {
+      syncSearchWorkerDb();
+    }
+  } catch (err) {
+    console.warn('[SearchWorker] Cannot instantiate worker, using fallback:', err);
+    searchWorker = null;
+  }
+}
+
 // Initialize initial index structures for instant zero-latency home display
 groupHadithsByBook();
 
@@ -1738,12 +1814,12 @@ function runSearch(q) {
   }
 
   saveSearchQuery(q);
+  currentSearchQuery = q;
 
   if (!isDatabaseLoaded) {
     pendingSearchQuery = q;
     loadHadisDatabase();
-    // Hide regular shimmer and show custom loading inside container
-    loadingView.style.display = 'none';
+    if (loadingView) loadingView.style.display = 'none';
     container.style.display = 'block';
     container.innerHTML = `
       <div class="empty" style="padding: 40px 20px;">
@@ -1756,11 +1832,27 @@ function runSearch(q) {
     return;
   }
 
-  // Display Premium Shimmer Screen & Hide Results
-  container.style.display = 'none';
-  loadingView.style.display = 'block';
+  // 1. Delegasi ke Background Web Worker (Ultra Smooth, Non-blocking UI)
+  if (searchWorker) {
+    activeSearchId++;
+    const currentId = activeSearchId;
+    
+    container.style.display = 'none';
+    if (loadingView) loadingView.style.display = 'block';
 
-  // Simulate High Performance API Response Delay
+    searchWorker.postMessage({
+      type: 'SEARCH',
+      query: q,
+      filter: activeFilter,
+      searchId: currentId
+    });
+    return;
+  }
+
+  // 2. Fallback sinkronus jika browser tidak mendukung Web Worker
+  container.style.display = 'none';
+  if (loadingView) loadingView.style.display = 'block';
+
   setTimeout(() => {
     try {
       const normQ = normalizeArabic(q);
@@ -1772,7 +1864,6 @@ function runSearch(q) {
       currentSearchResults = HADIS_DB.filter(h => {
         let matchQ = !q;
         if (q) {
-          // Pelengkap teks-penuh (opsional): teks Arab & terjemah yang lebih panjang
           const ftsEntry = (HADIS_FTS && HADIS_FTS[String(h.id)]) || null;
           if (hasArabic && h._normArabic && h._normArabic.includes(normQ)) {
             matchQ = true;
@@ -1828,13 +1919,57 @@ function runSearch(q) {
           <p>Gagal memproses pencarian: ${err.message}</p>
         </div>`;
     } finally {
-      // Hide Shimmer & Reveal Beautiful Rendered Cards
-      loadingView.style.display = 'none';
+      if (loadingView) loadingView.style.display = 'none';
       container.style.display = 'block';
     }
-  }, 250);
+  }, 10);
 }
 
+// Status Normalizer for robust mapping of variants (e.g. hasan sahih, dhaif jiddan)
+function normalizeStatus(status) {
+  if (!status) return 'maudu';
+  const norm = status.toLowerCase().trim();
+  if (norm.includes('hasan') && (norm.includes('sahih') || norm.includes('shahih') || norm.includes('sahiih') || norm.includes('shohih'))) {
+    return 'hasan_sahih';
+  }
+  if (norm.includes('sahih') || norm.includes('shahih') || norm.includes('sahiih') || norm.includes('shohih') || norm.includes('diterima') || norm.includes('maqbul')) {
+    return 'sahih';
+  }
+  if (norm.includes('hasan')) {
+    return 'hasan';
+  }
+  if (norm.includes('dhaif') || norm.includes('daif') || norm.includes('lemah') || norm.includes('jiddan')) {
+    return 'dhaif';
+  }
+  return 'maudu';
+}
+
+// Map the readable status keys to their exact ALA-LC transliterations
+function getBadgeTranslitLabel(status, withArabic = false) {
+  const norm = normalizeStatus(status);
+  const info = TRANSLIT_REGISTRY.grades[norm];
+  if (withArabic && info && info.ar) {
+    return `${info.translit} (${info.ar})`;
+  }
+  if (info) return info.translit;
+  if (norm === 'hasan_sahih') return 'Ḥasan Ṣaḥīḥ';
+  if (norm === 'sahih') return 'Ṣaḥīḥ';
+  if (norm === 'hasan') return 'Ḥasan';
+  if (norm === 'dhaif') return 'Ḍa‘īf';
+  return 'Mawḍū‘';
+}
+
+function getCredLabel(status) {
+  if (!status || typeof status !== 'string') return '';
+  const norm = status.toLowerCase().trim();
+  if (norm === 'ma\'shum' || norm === 'mashum') return 'Ma‘ṣūm (معصوم)';
+  if (norm === 'sahabat') return 'Ṣaḥābī (صحابي)';
+  if (norm === 'tsiqah') return 'Thiqah (ثقة)';
+  if (norm === 'shaduq') return 'Ṣadūq (صدوق)';
+  if (norm === 'dhaif') return 'Ḍa‘īf (ضعيف)';
+  if (norm === 'imam') return 'Imām Mukhrij (إمام مخرج)';
+  return status.charAt(0).toUpperCase() + status.slice(1);
+}
 
 // ==========================================================================
 // RESULT CARDS RENDERING (Dynamic HTML constructor)
@@ -5050,10 +5185,56 @@ function openHadithActionSheet(hadithId) {
           <div class="action-sheet-item-desc">Bagikan hadis langsung ke chat atau grup</div>
         </div>
       </button>
+
+      <button class="action-sheet-item" onclick="closeBottomSheet(); reportHadithCorrection('${h.id}');">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="color:var(--studio-accent);"><path d="M10.29 3.86L1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0z"></path><line x1="12" y1="9" x2="12" y2="13"></line><line x1="12" y1="17" x2="12.01" y2="17"></line></svg>
+        <div>
+          <div style="color:var(--studio-accent);">Laporkan Koreksi / Typo</div>
+          <div class="action-sheet-item-desc">Kirim masukan koreksi teks atau cacat riwayat ini</div>
+        </div>
+      </button>
     </div>
   `;
   
   openBottomSheet(`Opsi Hadis #${h.id}`, contentHtml);
+}
+
+function reportHadithCorrection(hadithId) {
+  const h = findHadith(hadithId);
+  if (!h) return;
+  const bookName = (h.sources && h.sources[0]) || ('Hadis #' + h.id);
+  const title = `Laporan Koreksi Hadis: ${bookName}`;
+  const reportBody = `Assalamualaikum Tim Saung Hadis,\n\nSaya ingin melaporkan koreksi naskah/riwayat:\n- ID Hadis: #${h.id}\n- Rujukan: ${bookName}\n- Cuplikan Matan: ${(h.arabic || '').substring(0, 60)}...\n\nCatatan Koreksi / Typo:\n[Tuliskan koreksi atau catatan antum di sini...]`;
+  
+  const mailtoLink = `mailto:koreksi@saunghadis.com?subject=${encodeURIComponent(title)}&body=${encodeURIComponent(reportBody)}`;
+  const waLink = `https://wa.me/?text=${encodeURIComponent(title + '\n\n' + reportBody)}`;
+
+  const modalHtml = `
+    <div style="padding: 4px 0;">
+      <div style="font-size: 11.5px; color: var(--studio-accent); font-weight: 700; text-transform: uppercase; letter-spacing: 0.04em; margin-bottom: 6px;">Amanah Ilmiah &amp; Tahqiq</div>
+      <h3 style="font-size: 16px; font-weight: 700; color: var(--studio-primary); margin-bottom: 8px;">Laporkan Koreksi / Typo Naskah</h3>
+      <p style="font-size: 13px; color: var(--studio-muted); line-height: 1.6; margin-bottom: 14px;">
+        Demi menjaga kemurnian sabda Rasulullah ﷺ dan akurasi naskah turats, kami sangat berterima kasih atas setiap koreksi dari para penuntut ilmu.
+      </p>
+      
+      <div style="background: var(--studio-deck); border: 1px solid var(--studio-border); border-radius: 8px; padding: 10px 14px; margin-bottom: 14px; font-size: 12.5px;">
+        <strong style="color: var(--studio-primary);">${escapeHtml(bookName)}</strong> <span style="color: var(--studio-muted);">(ID: #${h.id})</span>
+      </div>
+
+      <div style="display: flex; flex-direction: column; gap: 8px;">
+        <button class="tahqiq-btn-action" style="padding: 10px 14px; justify-content: center; font-size: 13px;" onclick="navigator.clipboard.writeText(\`${reportBody.replace(/`/g, '\\`')}\`); showToast('Template koreksi disalin ke clipboard!'); closeBottomSheet();">
+          Salin Format Laporan ke Clipboard
+        </button>
+        <a href="${mailtoLink}" class="tahqiq-btn-action" style="padding: 10px 14px; justify-content: center; font-size: 13px; text-decoration: none; text-align: center;" onclick="closeBottomSheet();">
+          Kirim via Email
+        </a>
+        <a href="${waLink}" target="_blank" rel="noopener" class="tahqiq-btn-action" style="padding: 10px 14px; justify-content: center; font-size: 13px; text-decoration: none; text-align: center; color: #10b981; border-color: rgba(16,185,129,0.3);" onclick="closeBottomSheet();">
+          Kirim via WhatsApp
+        </a>
+      </div>
+    </div>
+  `;
+  openBottomSheet(`Koreksi Hadis #${h.id}`, modalHtml);
 }
 
 // 5. READING & FOCUS MODE CONTROLLER (§14 & §15)
@@ -5720,6 +5901,7 @@ function groupHadithsByBook() {
   Object.keys(GROUPED_BOOKS).forEach(bookName => {
     GROUPED_BOOKS[bookName].sort((a, b) => parseInt(a.no) - intOrZero(b.no));
   });
+  syncSearchWorkerDb();
 }
 
 // ==========================================================================
@@ -6748,3 +6930,14 @@ document.addEventListener('keydown', (e) => {
 // ==========================================================================
 
 function isAdminActive() { return false; }
+
+// Initialize Background Search Worker
+try {
+  if (document.readyState === 'loading') {
+    document.addEventListener('DOMContentLoaded', initSearchWorker);
+  } else {
+    initSearchWorker();
+  }
+} catch(e) {
+  console.warn('initSearchWorker startup error:', e);
+}
