@@ -157,7 +157,7 @@ const TRANSLIT_REGISTRY = {
       translit: "Ṭarīq Mumātsil",
       badge: "Sesumber Kitab",
       color: "rgba(184,134,11,0.15)",
-      textColor: "var(--accent-gold)",
+      textColor: "var(--studio-accent)",
       desc: "Riwayat dengan nomor atau bab sama dalam kitab rujukan primer."
     }
   }
@@ -742,9 +742,9 @@ function buildMukhrijListHtml(h) {
 
     return `
       <div class="mukhrij-item clickable-mukhrij mukhrij-row" ${clickAttr}>
-        <span style="color: var(--accent-gold); margin-inline-end: 8px;">•</span>
+        <span style="color: var(--studio-accent); margin-inline-end: 8px;">•</span>
         <span>
-          <strong>${bookName}</strong>, bab <span class="translit-placeholder" data-arabic="${babAr || kitabAr}" data-fallback="${babFallback || kitabFallback}">${babFallback || kitabFallback}</span>, no. ${m.no} <span style="font-size: 11px; color: var(--accent-gold); margin-inline-start: 6px; font-weight: 600;">${matchedHadith ? '(Lihat Hadis →)' : '(Sumber →)'}</span>
+          <strong>${bookName}</strong>, bab <span class="translit-placeholder" data-arabic="${babAr || kitabAr}" data-fallback="${babFallback || kitabFallback}">${babFallback || kitabFallback}</span>, no. ${m.no} <span style="font-size: 11px; color: var(--studio-accent); margin-inline-start: 6px; font-weight: 600;">${matchedHadith ? '(Lihat Hadis →)' : '(Sumber →)'}</span>
         </span>
         ${vHtml}
       </div>
@@ -780,7 +780,7 @@ function buildMukhrijListHtml(h) {
           <div class="mukhrij-item clickable-mukhrij mukhrij-row parallel-extra" onclick="event.stopPropagation(); openHadithFromJelajah('${p.hadith.id}')">
             <span style="color:var(--grade-shahih-text); margin-inline-end: 8px;">⇄</span>
             <span>
-              <strong>${otherBook}</strong>${noLabel} <span style="font-size:11px; color:var(--grade-shahih-text); font-weight:600;">(riwayat paralel · ${chainLabel} · ${simPct}%)</span> <span style="font-size:11px; color:var(--accent-gold); font-weight:600;">Lihat →</span>
+              <strong>${otherBook}</strong>${noLabel} <span style="font-size:11px; color:var(--grade-shahih-text); font-weight:600;">(riwayat paralel · ${chainLabel} · ${simPct}%)</span> <span style="font-size:11px; color:var(--studio-accent); font-weight:600;">Lihat →</span>
             </span>
           </div>`;
       }).join('');
@@ -1326,38 +1326,38 @@ function openParallelCompare(idA, idB) {
 
     overlay.innerHTML = `
       <div class="modal-backdrop" onclick="closeRawiProfile()" style="position:fixed; inset:0; background:rgba(0,0,0,0.55); z-index:9998;"></div>
-      <div style="position:fixed; top:50%; left:50%; transform:translate(-50%,-50%); z-index:9999; width:min(860px,94vw); max-height:86vh; overflow-y:auto; background:var(--apple-white); border-radius:16px; padding:20px; box-shadow:0 12px 40px rgba(0,0,0,.35); border:1px solid var(--apple-border); opacity:1;">
+      <div style="position:fixed; top:50%; left:50%; transform:translate(-50%,-50%); z-index:9999; width:min(860px,94vw); max-height:86vh; overflow-y:auto; background:var(--studio-surface); border-radius:16px; padding:20px; box-shadow:0 12px 40px rgba(0,0,0,.35); border:1px solid var(--studio-border); opacity:1;">
         <div style="display:flex; align-items:center; justify-content:space-between; margin-bottom:12px;">
-          <div style="font-size:16px; font-weight:700; color:var(--apple-dark);" class="scholarly-translit">⇄ Perbandingan Redaksi Matan &amp; Takhrij Silang</div>
-          <button onclick="closeRawiProfile()" style="background:none; border:none; font-size:18px; cursor:pointer; color:var(--apple-grey);" title="Tutup">✕</button>
+          <div style="font-size:16px; font-weight:700; color:var(--studio-primary);" class="scholarly-translit">⇄ Perbandingan Redaksi Matan &amp; Takhrij Silang</div>
+          <button onclick="closeRawiProfile()" style="background:none; border:none; font-size:18px; cursor:pointer; color:var(--studio-muted);" title="Tutup">✕</button>
         </div>
         <div style="margin-bottom:12px; padding:8px 12px; border-radius:8px; background:${rel.color}; border:1px solid ${rel.textColor}33; display:flex; align-items:center; justify-content:space-between; gap:8px; font-size:12px; flex-wrap:wrap;">
           <div>
             <strong style="color:${rel.textColor};">${rel.translit} (${rel.ar})</strong>: ${rel.desc}
           </div>
-          <div style="font-size:11px; color:var(--apple-grey);">
-            Sahabat: <b style="color:var(--text);">${escapeHtml(rawiA)}</b> ${isSameRawi ? '≡ (Sama)' : '≠ (Lain)'} <b style="color:var(--text);">${escapeHtml(rawiB)}</b>
+          <div style="font-size:11px; color:var(--studio-muted);">
+            Sahabat: <b style="color:var(--studio-primary);">${escapeHtml(rawiA)}</b> ${isSameRawi ? '≡ (Sama)' : '≠ (Lain)'} <b style="color:var(--studio-primary);">${escapeHtml(rawiB)}</b>
           </div>
         </div>
         <div style="display:grid; grid-template-columns:1fr 1fr; gap:12px;">
-          <div style="border:1px solid rgba(184,134,11,.3); border-radius:12px; padding:14px; background:var(--apple-white);">
+          <div style="border:1px solid rgba(184,134,11,.3); border-radius:12px; padding:14px; background:var(--studio-surface);">
             <div style="font-size:12px; font-weight:700; color:var(--studio-accent); margin-bottom:6px; display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:4px;">
               <span>${escapeHtml(bookA)}</span>
               ${statusA}
             </div>
-            <div class="arabic" style="font-size:15px; line-height:2; direction:rtl; text-align:right; color:var(--apple-dark);">${diffArabicHtml(b.arabic, a.arabic)}</div>
-            <div style="margin-top:10px; padding-top:8px; border-top:1px dashed var(--apple-border); font-size:12px; color:var(--apple-grey); line-height:1.6;">${escapeHtml(a.terjemah || '')}</div>
+            <div class="arabic" style="font-size:15px; line-height:2; direction:rtl; text-align:right; color:var(--studio-primary);">${diffArabicHtml(b.arabic, a.arabic)}</div>
+            <div style="margin-top:10px; padding-top:8px; border-top:1px dashed var(--studio-border); font-size:12px; color:var(--studio-muted); line-height:1.6;">${escapeHtml(a.terjemah || '')}</div>
           </div>
-          <div style="border:1px solid rgba(25,118,210,.3); border-radius:12px; padding:14px; background:var(--apple-white);">
+          <div style="border:1px solid rgba(25,118,210,.3); border-radius:12px; padding:14px; background:var(--studio-surface);">
             <div style="font-size:12px; font-weight:700; color:#1976d2; margin-bottom:6px; display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:4px;">
               <span>${escapeHtml(bookB)}</span>
               ${statusB}
             </div>
-            <div class="arabic" style="font-size:15px; line-height:2; direction:rtl; text-align:right; color:var(--apple-dark);">${diffArabicHtml(a.arabic, b.arabic)}</div>
-            <div style="margin-top:10px; padding-top:8px; border-top:1px dashed var(--apple-border); font-size:12px; color:var(--apple-grey); line-height:1.6;">${escapeHtml(b.terjemah || '')}</div>
+            <div class="arabic" style="font-size:15px; line-height:2; direction:rtl; text-align:right; color:var(--studio-primary);">${diffArabicHtml(a.arabic, b.arabic)}</div>
+            <div style="margin-top:10px; padding-top:8px; border-top:1px dashed var(--studio-border); font-size:12px; color:var(--studio-muted); line-height:1.6;">${escapeHtml(b.terjemah || '')}</div>
           </div>
         </div>
-        <div style="margin-top:14px; font-size:11px; color:var(--apple-grey); text-align:center;">Perbedaan lafadz disorot untuk analisis ikhtilāf al-riwāyah (variasi periwayatan).</div>
+        <div style="margin-top:14px; font-size:11px; color:var(--studio-muted); text-align:center;">Perbedaan lafadz disorot untuk analisis ikhtilāf al-riwāyah (variasi periwayatan).</div>
       </div>`;
     overlay.style.display = 'block';
   });
@@ -1638,24 +1638,24 @@ function quickTakhrijCheck() {
   if (!input || !resultEl) return;
   const q = input.value.trim();
   if (!q) {
-    resultEl.innerHTML = '<div style="font-size:13px; color:var(--apple-grey);">Masukkan potongan teks Arab hadis terlebih dahulu.</div>';
+    resultEl.innerHTML = '<div style="font-size:13px; color:var(--studio-muted);">Masukkan potongan teks Arab hadis terlebih dahulu.</div>';
     return;
   }
   if (!isDatabaseLoaded) {
-    resultEl.innerHTML = '<div style="font-size:13px; color:var(--apple-grey);">Database masih dimuat, coba lagi sebentar...</div>';
+    resultEl.innerHTML = '<div style="font-size:13px; color:var(--studio-muted);">Database masih dimuat, coba lagi sebentar...</div>';
     pendingSearchQuery = q;
     setFilter(document.querySelector('.chip[data-filter="all"]') || document.querySelector('.chip'), 'all');
     return;
   }
   const normQ = normalizeArabic(q);
   if (!normQ) {
-    resultEl.innerHTML = '<div style="font-size:13px; color:var(--apple-grey);">Tidak dapat memproses teks tersebut.</div>';
+    resultEl.innerHTML = '<div style="font-size:13px; color:var(--studio-muted);">Tidak dapat memproses teks tersebut.</div>';
     return;
   }
   // Scoring: cari hadits yang _normArabic mengandung potongan teks
   const terms = normQ.split(/\s+/).filter(t => t.length > 1);
   if (terms.length === 0) {
-    resultEl.innerHTML = '<div style="font-size:13px; color:var(--apple-grey);">Teks terlalu pendek.</div>';
+    resultEl.innerHTML = '<div style="font-size:13px; color:var(--studio-muted);">Teks terlalu pendek.</div>';
     return;
   }
   let best = null;
@@ -1688,7 +1688,7 @@ function quickTakhrijCheck() {
   
   if (!best) {
     resultEl.innerHTML = `
-      <div style="padding:12px 14px; border-radius:10px; background:rgba(198,40,40,0.08); border:1px solid rgba(198,40,40,0.25); font-size:13px; color:var(--text);">
+      <div style="padding:12px 14px; border-radius:10px; background:rgba(198,40,40,0.08); border:1px solid rgba(198,40,40,0.25); font-size:13px; color:var(--studio-primary);">
         <strong style="color:var(--grade-maudu-text);">Tidak ditemukan:</strong> teks ini tidak terindeks di 38.932 hadis Saung Hadis. Coba potongan yang lebih ringkas.
       </div>`;
     return;
@@ -1703,25 +1703,25 @@ function quickTakhrijCheck() {
     const srcList = (hh.sources || []).slice(0, 3).join(' • ');
     const snipAr = (hh.arabic || '').split(/\s+/).slice(0, 7).join(' ');
     const exact = c.score >= 150 ? '✔ cocok' : (c.score >= 100 ? '≈ mirip' : '~ agak mirip');
-    const borderColor = idx === 0 ? 'rgba(46,125,50,0.4)' : 'var(--apple-border)';
+    const borderColor = idx === 0 ? 'rgba(46,125,50,0.4)' : 'var(--studio-border)';
     const bgColor = idx === 0 ? 'rgba(46,125,50,0.05)' : 'rgba(0,0,0,0.02)';
     return `
-      <div style="padding:10px 12px; border-radius:10px; background:${bgColor}; border:1px solid ${borderColor}; font-size:13px; color:var(--text); margin-bottom:6px;">
+      <div style="padding:10px 12px; border-radius:10px; background:${bgColor}; border:1px solid ${borderColor}; font-size:13px; color:var(--studio-primary); margin-bottom:6px;">
         <div style="display:flex; align-items:center; gap:8px; flex-wrap:wrap; margin-bottom:4px;">
           <span class="badge ${stCls}" style="font-size:11px; padding:2px 10px;">${stLabel}</span>
-          <span style="font-size:11px; color:var(--apple-grey);">${exact} · skor ${Math.round(c.score)}</span>
+          <span style="font-size:11px; color:var(--studio-muted);">${exact} · skor ${Math.round(c.score)}</span>
         </div>
         <div class="arabic" style="font-size:13px; line-height:1.7; margin-bottom:4px; direction:rtl; text-align:right;">${snipAr}…</div>
-        <div style="font-size:11px; color:var(--apple-grey); margin-bottom:6px;">${srcList}</div>
+        <div style="font-size:11px; color:var(--studio-muted); margin-bottom:6px;">${srcList}</div>
         <button class="pg-btn" onclick="openHadithFromJelajah('${hh.id}')" style="font-size:11px; padding:6px 12px;">Buka Detail →</button>
       </div>`;
   }).join('');
 
   resultEl.innerHTML = `
-    <div style="padding:12px 14px; border-radius:10px; background:rgba(184,134,11,0.05); border:1px solid rgba(184,134,11,0.25); font-size:13px; color:var(--text);">
+    <div style="padding:12px 14px; border-radius:10px; background:rgba(184,134,11,0.05); border:1px solid rgba(184,134,11,0.25); font-size:13px; color:var(--studio-primary);">
       <div style="display:flex; align-items:center; gap:8px; flex-wrap:wrap; margin-bottom:8px;">
-        <strong style="color:var(--accent-gold);">${foundList.length} hadis mirip ditemukan</strong>
-        <span style="font-size:11px; color:var(--apple-grey);">(buka detail untuk verifikasi teks asli & derajat ulama sunnah.com)</span>
+        <strong style="color:var(--studio-accent);">${foundList.length} hadis mirip ditemukan</strong>
+        <span style="font-size:11px; color:var(--studio-muted);">(buka detail untuk verifikasi teks asli & derajat ulama sunnah.com)</span>
       </div>
       ${candHtml}
     </div>`;
@@ -1822,9 +1822,9 @@ function runSearch(q) {
     container.style.display = 'block';
     container.innerHTML = `
       <div class="empty" style="padding: 40px 20px;">
-        <div style="width: 50px; height: 50px; border: 3px solid rgba(0,0,0,0.1); border-top-color: var(--accent-gold, #b8860b); border-radius: 50%; animation: db-spin 1s linear infinite; margin: 0 auto 20px;"></div>
+        <div style="width: 50px; height: 50px; border: 3px solid rgba(0,0,0,0.1); border-top-color: var(--studio-accent, #b8860b); border-radius: 50%; animation: db-spin 1s linear infinite; margin: 0 auto 20px;"></div>
         <h3>Memuat Database Hadis...</h3>
-        <p style="max-width: 380px; margin: 8px auto 0; color: var(--apple-grey);">
+        <p style="max-width: 380px; margin: 8px auto 0; color: var(--studio-muted);">
           Mohon tunggu sejenak. Database sedang diunduh/dimuat untuk pencarian luring yang super cepat. Pencarian Anda akan otomatis berjalan setelah siap.
         </p>
       </div>`;
@@ -1933,7 +1933,7 @@ function renderResults(container) {
       <div class="empty">
         <div class="empty-icon"><svg width="38" height="38" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/><line x1="8" y1="11" x2="14" y2="11"/></svg></div>
         <h3>Tidak Ditemukan Hasil</h3>
-        <p>Tidak ada hadis yang cocok dengan kata kunci "<span style="font-weight:600; color:var(--apple-dark);">${currentSearchQuery}</span>".<br>Coba hapus harakat, periksa ejaan Arab, atau ubah filter derajat hadis.</p>
+        <p>Tidak ada hadis yang cocok dengan kata kunci "<span style="font-weight:600; color:var(--studio-primary);">${currentSearchQuery}</span>".<br>Coba hapus harakat, periksa ejaan Arab, atau ubah filter derajat hadis.</p>
       </div>`;
     return;
   }
@@ -2104,8 +2104,8 @@ function buildCard(h, q = "") {
     || (Array.isArray(h.mukhrij) && h.mukhrij.length > 0)
     || (h.hukum_detail && String(h.hukum_detail).trim().length > 0)));
   const detailHtml = hasDetails ? (() => { try { return buildCardDetailContent(h, q); } catch(e) { console.error('[buildCard] render error:', e); return `<div class="api-notice" style="color:#dc3545;text-align:center;padding:2rem;">Gagal render detail: ${e.message}</div>`; } })() : `
-    <div class="api-notice" style="margin: 1.5rem auto; text-align: center; color: var(--apple-grey);">
-      <div class="db-loading-spinner" style="margin: 0 auto 12px; border: 3px solid rgba(184,134,11,0.1); border-top: 3px solid var(--accent-gold); width: 24px; height: 24px; border-radius: 50%; animation: db-spin 0.8s linear infinite;"></div>
+    <div class="api-notice" style="margin: 1.5rem auto; text-align: center; color: var(--studio-muted);">
+      <div class="db-loading-spinner" style="margin: 0 auto 12px; border: 3px solid rgba(184,134,11,0.1); border-top: 3px solid var(--studio-accent); width: 24px; height: 24px; border-radius: 50%; animation: db-spin 0.8s linear infinite;"></div>
       Memuat silsilah sanad & detail hadis...
     </div>
   `;
@@ -2323,10 +2323,10 @@ function buildCardDetailContent(h, q = "") {
   if (bookmarked) {
     const currentNote = getNote(h.id);
     notesHtml = `
-      <div class="notes-section" style="margin-top: 2rem; padding-top: 1.5rem; border-top: 1px dashed var(--apple-border);">
+      <div class="notes-section" style="margin-top: 2rem; padding-top: 1.5rem; border-top: 1px dashed var(--studio-border);">
         <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 8px;">
-          <div class="trans-label" style="margin-bottom: 0; color: var(--accent-gold); font-weight: 700;">Catatan Kajian Pribadi</div>
-          <span id="save-status-${h.id}" style="font-size: 11px; color: var(--apple-grey); opacity: 0; transition: opacity 0.3s ease; font-weight: 600;"></span>
+          <div class="trans-label" style="margin-bottom: 0; color: var(--studio-accent); font-weight: 700;">Catatan Kajian Pribadi</div>
+          <span id="save-status-${h.id}" style="font-size: 11px; color: var(--studio-muted); opacity: 0; transition: opacity 0.3s ease; font-weight: 600;"></span>
         </div>
         <textarea class="notes-textarea" placeholder="Tulis refleksi, catatan pelajaran, atau target hafalan untuk hadis ini..." oninput="saveNote('${h.id}', this.value)">${escapeHtml(currentNote)}</textarea>
       </div>
@@ -2346,19 +2346,19 @@ function buildCardDetailContent(h, q = "") {
     const verif = e.status === 'terverifikasi';
     const mark = verif
       ? '<svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" style="color:var(--grade-shahih-text); flex:none;"><polyline points="20 6 9 17 4 12"/></svg>'
-      : '<span style="width:8px; height:8px; border:1.5px solid var(--apple-grey); border-radius:50%; flex:none; display:inline-block;"></span>';
+      : '<span style="width:8px; height:8px; border:1.5px solid var(--studio-muted); border-radius:50%; flex:none; display:inline-block;"></span>';
     const scholarNameFormatted = formatAcademicScholarName(e.penilai);
     return `
       <div class="grading-row">
         ${mark}
         <div style="flex:1; min-width:0;">
           <div style="display:flex; gap:8px; align-items:center; flex-wrap:wrap; justify-content:space-between;">
-            <span style="font-weight:700; font-size:13px; color:var(--apple-dark);">${scholarNameFormatted}</span>
+            <span style="font-weight:700; font-size:13px; color:var(--studio-primary);">${scholarNameFormatted}</span>
             ${gradeChip(e.grade)}
           </div>
-          ${e.grade_teks ? `<div style="font-size:12px; color:var(--text-muted); margin-top:4px; line-height:1.6;">"${escapeHtml(e.grade_teks)}"</div>` : ''}
-          ${e.kutipan ? `<div style="font-size:12px; color:var(--text-muted); margin-top:4px; line-height:1.6;">${escapeHtml(e.kutipan)}</div>` : ''}
-          <div style="font-size:11px; color:var(--apple-grey); margin-top:4px; line-height:1.5;">
+          ${e.grade_teks ? `<div style="font-size:12px; color:var(--studio-muted); margin-top:4px; line-height:1.6;">"${escapeHtml(e.grade_teks)}"</div>` : ''}
+          ${e.kutipan ? `<div style="font-size:12px; color:var(--studio-muted); margin-top:4px; line-height:1.6;">${escapeHtml(e.kutipan)}</div>` : ''}
+          <div style="font-size:11px; color:var(--studio-muted); margin-top:4px; line-height:1.5;">
             Sumber: ${escapeHtml((e.sumber && !e.sumber.includes('dataset lama')) ? String(e.sumber).replace(/—/g, '·') : 'Rujukan Turāts & Tahqīq Mu‘tamad')}${e.kitab ? ' · ' + escapeHtml(e.kitab) : ''}
           </div>
         </div>
@@ -2409,11 +2409,11 @@ function buildCardDetailContent(h, q = "") {
       rowsHtml.push(`
         <div class="takhrij-row takhrij-dorar">
           <div style="display:flex; justify-content:space-between; gap:8px; align-items:center; flex-wrap:wrap;">
-            <strong style="color:var(--accent-teal);">${escapeHtml(d.kitab || 'Kitab')}${d.nomor ? ' · No. ' + escapeHtml(d.nomor) : ''}</strong>
-            ${gradeTxt ? `<span style="background:rgba(0,121,107,0.1); color:var(--accent-teal); padding:2px 8px; border-radius:20px; font-size:10px; font-weight:700;">${escapeHtml(gradeTxt)}</span>` : ''}
+            <strong style="color:var(--studio-accent);">${escapeHtml(d.kitab || 'Kitab')}${d.nomor ? ' · No. ' + escapeHtml(d.nomor) : ''}</strong>
+            ${gradeTxt ? `<span style="background:rgba(0,121,107,0.1); color:var(--studio-accent); padding:2px 8px; border-radius:20px; font-size:10px; font-weight:700;">${escapeHtml(gradeTxt)}</span>` : ''}
           </div>
           ${d.muhaddith ? `<div style="margin-top:4px; font-size:11px;">Penilai: <b>${formatAcademicScholarName(d.muhaddith)}</b></div>` : ''}
-          <div style="margin-top:6px; font-size:11px; color:var(--apple-grey);">Sumber takhrij: dorar.net${d.url && d.url !== 'https://dorar.net' ? ` · <a href="${escapeHtml(d.url)}" target="_blank" rel="noopener" style="color:var(--accent-teal);">lihat rujukan</a>` : ''}</div>
+          <div style="margin-top:6px; font-size:11px; color:var(--studio-muted);">Sumber takhrij: dorar.net${d.url && d.url !== 'https://dorar.net' ? ` · <a href="${escapeHtml(d.url)}" target="_blank" rel="noopener" style="color:var(--studio-accent);">lihat rujukan</a>` : ''}</div>
         </div>`);
     });
     parallel.forEach(p => {
@@ -2707,30 +2707,30 @@ function buildCardDetailContent(h, q = "") {
   let syarahHtml = "";
   if (etaS.length > 0) {
     syarahHtml = etaS.map((s) => `
-      <div class="syarah-item" style="border: 1px solid var(--apple-border); border-radius: 12px; padding: 18px 20px; margin-bottom: 16px; background: var(--bg-card);">
-        <div style="display: flex; justify-content: space-between; align-items: flex-start; gap: 12px; margin-bottom: 12px; border-bottom: 1px solid var(--apple-border); padding-bottom: 10px;">
+      <div class="syarah-item" style="border: 1px solid var(--studio-border); border-radius: 12px; padding: 18px 20px; margin-bottom: 16px; background: var(--studio-surface);">
+        <div style="display: flex; justify-content: space-between; align-items: flex-start; gap: 12px; margin-bottom: 12px; border-bottom: 1px solid var(--studio-border); padding-bottom: 10px;">
           <div>
-            <div style="font-weight: 700; font-size: 15px; color: var(--accent-gold);">${escapeHtml(s.kitab)}</div>
-            <div style="font-size: 13px; color: var(--apple-dark); font-weight: 600; margin-top: 2px;">Karya: ${escapeHtml(s.penulis)}</div>
+            <div style="font-weight: 700; font-size: 15px; color: var(--studio-accent);">${escapeHtml(s.kitab)}</div>
+            <div style="font-size: 13px; color: var(--studio-primary); font-weight: 600; margin-top: 2px;">Karya: ${escapeHtml(s.penulis)}</div>
           </div>
-          <div style="text-align: right; font-size: 11px; color: var(--apple-grey); white-space: nowrap;">
+          <div style="text-align: right; font-size: 11px; color: var(--studio-muted); white-space: nowrap;">
             ${s.jilid ? `<span>${escapeHtml(s.jilid)}</span><br>` : ''}
-            <span class="badge" style="background: rgba(0,121,107,0.08); color: var(--accent-teal); border: 1px solid rgba(0,121,107,0.25); font-size: 10px;">Domain Publik</span>
+            <span class="badge" style="background: rgba(0,121,107,0.08); color: var(--studio-accent); border: 1px solid rgba(0,121,107,0.25); font-size: 10px;">Domain Publik</span>
           </div>
         </div>
-        ${s.bab ? `<div style="font-size: 12px; font-weight: 600; color: var(--apple-grey); margin-bottom: 10px;">${escapeHtml(s.bab)}</div>` : ''}
-        ${s.teks_ar ? `<div class="matan-block arabic" style="font-size: 18px; line-height: 2.1; margin: 12px 0; color: var(--apple-dark);">${escapeHtml(s.teks_ar)}</div>` : ''}
-        ${s.teks_id ? `<div style="font-size: 13px; line-height: 1.7; color: var(--apple-dark); margin-top: 10px; padding-top: 10px; border-top: 1px dashed var(--apple-border);"><div style="font-size: 11px; text-transform: uppercase; font-weight: 700; color: var(--apple-grey); margin-bottom: 4px;">Uraian Makna:</div>${escapeHtml(s.teks_id)}</div>` : ''}
-        <div style="font-size: 11px; color: var(--apple-grey); margin-top: 12px; padding-top: 6px;">
+        ${s.bab ? `<div style="font-size: 12px; font-weight: 600; color: var(--studio-muted); margin-bottom: 10px;">${escapeHtml(s.bab)}</div>` : ''}
+        ${s.teks_ar ? `<div class="matan-block arabic" style="font-size: 18px; line-height: 2.1; margin: 12px 0; color: var(--studio-primary);">${escapeHtml(s.teks_ar)}</div>` : ''}
+        ${s.teks_id ? `<div style="font-size: 13px; line-height: 1.7; color: var(--studio-primary); margin-top: 10px; padding-top: 10px; border-top: 1px dashed var(--studio-border);"><div style="font-size: 11px; text-transform: uppercase; font-weight: 700; color: var(--studio-muted); margin-bottom: 4px;">Uraian Makna:</div>${escapeHtml(s.teks_id)}</div>` : ''}
+        <div style="font-size: 11px; color: var(--studio-muted); margin-top: 12px; padding-top: 6px;">
           Sumber teks: <strong>${escapeHtml(s.sumber || 'Korpus Terbuka Al-Maktaba Al-Syamilah / OpenITI')}</strong> (Bebas hak cipta / Domain Publik)
         </div>
       </div>
     `).join('');
   } else {
     syarahHtml = `
-      <div style="border: 1px dashed var(--apple-border); border-radius: 12px; padding: 24px; text-align: center; background: var(--bg-card);">
-        <div style="font-weight: 700; font-size: 14px; color: var(--apple-dark); margin-bottom: 6px;">Teks Syarah Klasik Belum Diimpor</div>
-        <p style="font-size: 13px; color: var(--apple-grey); margin: 0 auto; max-width: 520px; line-height: 1.6;">
+      <div style="border: 1px dashed var(--studio-border); border-radius: 12px; padding: 24px; text-align: center; background: var(--studio-surface);">
+        <div style="font-weight: 700; font-size: 14px; color: var(--studio-primary); margin-bottom: 6px;">Teks Syarah Klasik Belum Diimpor</div>
+        <p style="font-size: 13px; color: var(--studio-muted); margin: 0 auto; max-width: 520px; line-height: 1.6;">
           Syarah untuk nomor hadis ini dapat diimpor secara sah dari korpus terbuka domain publik (misalnya <em>Fatḥ al-Bārī</em> atau <em>Syarḥ Ṣaḥīḥ Muslim</em> via Al-Maktaba Al-Syamilah) menggunakan modul <code>pipeline/import_data.py</code> tanpa scraping pihak ketiga.
         </p>
       </div>
@@ -3575,11 +3575,11 @@ function toggleBookmark(id, event) {
         if (!notesArea) {
           const div = document.createElement('div');
           div.className = 'notes-section';
-          div.style.cssText = 'margin-top: 2rem; padding-top: 1.5rem; border-top: 1px dashed var(--apple-border);';
+          div.style.cssText = 'margin-top: 2rem; padding-top: 1.5rem; border-top: 1px dashed var(--studio-border);';
           div.innerHTML = `
             <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 8px;">
-          <div class="trans-label" style="margin-bottom: 0; color: var(--accent-gold); font-weight: 700;">Catatan Kajian Pribadi</div>
-              <span id="save-status-${strId}" style="font-size: 11px; color: var(--apple-grey); opacity: 0; transition: opacity 0.3s ease; font-weight: 600;"></span>
+          <div class="trans-label" style="margin-bottom: 0; color: var(--studio-accent); font-weight: 700;">Catatan Kajian Pribadi</div>
+              <span id="save-status-${strId}" style="font-size: 11px; color: var(--studio-muted); opacity: 0; transition: opacity 0.3s ease; font-weight: 600;"></span>
             </div>
             <textarea class="notes-textarea" placeholder="Tulis refleksi, catatan pelajaran, atau target hafalan untuk hadis ini..." oninput="saveNote('${strId}', this.value)">${escapeHtml(getNote(strId))}</textarea>
           `;
@@ -3618,7 +3618,7 @@ function renderBookmarks() {
     container.innerHTML = `
       <div class="empty">
         <div class="empty-icon" style="margin-bottom:0.75rem;">
-          <svg width="40" height="40" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" style="color:var(--apple-grey);"><path d="M19 21l-7-5-7 5V5a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2z"></path></svg>
+          <svg width="40" height="40" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" style="color:var(--studio-muted);"><path d="M19 21l-7-5-7 5V5a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2z"></path></svg>
         </div>
         <h3>Daftar Kajian Kosong</h3>
         <p>Anda belum menyimpan hadis ke dalam daftar kajian. Cari hadis dan klik ikon bookmark di pojok kartu hasil pencarian.</p>
@@ -3755,7 +3755,7 @@ function renderRawiExplorer() {
   const q = (document.getElementById('rawi-search-input') || {}).value || '';
   rawiSearchQ = q.trim().toLowerCase();
   if (!RAWI_INDEX) {
-    container.innerHTML = '<div style="text-align:center; padding:3rem 1rem; color:var(--apple-grey); font-size:14px;">⏳ Memuat indeks 26.000+ perawi…</div>';
+    container.innerHTML = '<div style="text-align:center; padding:3rem 1rem; color:var(--studio-muted); font-size:14px;">⏳ Memuat indeks 26.000+ perawi…</div>';
     ensureRawiIndexLoaded().then(() => renderRawiExplorer()).catch(() => {
       container.innerHTML = '<div style="text-align:center; padding:3rem 1rem; color:var(--grade-maudu-text); font-size:14px;">Gagal memuat indeks perawi. Muat ulang halaman.</div>';
     });
@@ -3798,9 +3798,9 @@ function renderRawiExplorer() {
   const allChip = document.querySelector('.rawi-filter-chip[data-filter="all"]');
   if (allChip) allChip.textContent = `Semua (${entries.length.toLocaleString()})`;
 
-  let html = `<div style="margin-bottom:0.75rem; font-size:12px; color:var(--apple-grey);">Menampilkan ${list.length.toLocaleString()} dari ${entries.length.toLocaleString()} perawi${rawiFilter !== 'all' ? ' (filter: ' + rawiFilter + ')' : ''}</div>`;
+  let html = `<div style="margin-bottom:0.75rem; font-size:12px; color:var(--studio-muted);">Menampilkan ${list.length.toLocaleString()} dari ${entries.length.toLocaleString()} perawi${rawiFilter !== 'all' ? ' (filter: ' + rawiFilter + ')' : ''}</div>`;
   if (!top.length) {
-    html += '<div style="text-align:center; padding:2.5rem 1rem; color:var(--apple-grey);">Tidak ada perawi cocok.</div>';
+    html += '<div style="text-align:center; padding:2.5rem 1rem; color:var(--studio-muted);">Tidak ada perawi cocok.</div>';
   } else {
     html += '<div class="rawi-grid">';
     for (const [k, v] of top) {
@@ -3873,18 +3873,18 @@ function openRawiProfile(keyEnc) {
   let html = `
     <div class="rawi-profile" style="padding: 0;">
       <div style="display:flex; align-items:flex-start; gap:14px; margin-bottom:1rem;">
-        <div class="rawi-tabaqah-avatar" style="width:38px; height:38px; border-radius:8px; background:rgba(0,121,107,0.08); border:1px solid rgba(0,121,107,0.2); display:flex; align-items:center; justify-content:center; font-family:'Amiri', serif; font-size:16px; color:var(--accent-teal); font-weight:700; flex-shrink:0;">
+        <div class="rawi-tabaqah-avatar" style="width:38px; height:38px; border-radius:8px; background:rgba(0,121,107,0.08); border:1px solid rgba(0,121,107,0.2); display:flex; align-items:center; justify-content:center; font-family:'Amiri', serif; font-size:16px; color:var(--studio-accent); font-weight:700; flex-shrink:0;">
           ${role === 'Nabi' ? 'رسول' : role === 'Sahabat' ? 'صح' : 'رو'}
         </div>
         <div style="flex:1;">
-          <div style="font-size:16px; font-weight:700; color:var(--text-primary); line-height:1.35;">${escapeHtml(name)}</div>
-          <div style="font-size:13px; color:var(--apple-grey); margin-top:4px; display:flex; align-items:center; gap:6px;">
+          <div style="font-size:16px; font-weight:700; color:var(--studio-primary); line-height:1.35;">${escapeHtml(name)}</div>
+          <div style="font-size:13px; color:var(--studio-muted); margin-top:4px; display:flex; align-items:center; gap:6px;">
             <span class="rawi-tabaqah-badge tabaqah-${role.toLowerCase().replace(/[^a-z]/g, '')}">${role}</span>
             <span>·</span>
             <span>${cnt} riwayat dalam database</span>
           </div>
         </div>
-        <button onclick="closeRawiProfile()" style="background:none; border:none; font-size:18px; cursor:pointer; color:var(--apple-grey); padding:4px;">✕</button>
+        <button onclick="closeRawiProfile()" style="background:none; border:none; font-size:18px; cursor:pointer; color:var(--studio-muted); padding:4px;">✕</button>
       </div>
       <div id="rawi-bio-section" style="margin-bottom:1rem;"></div>
       <div style="display:flex; gap:6px; flex-wrap:wrap; margin-bottom:1.25rem;">
@@ -3894,14 +3894,14 @@ function openRawiProfile(keyEnc) {
         <div style="font-size:12px;"><span style="color:var(--grade-shahih-text); font-weight:700;">Ṣaḥīḥ ${grades[0]}</span></div>
         <div style="font-size:12px;"><span style="color:#f9a825; font-weight:700;">Ḥasan ${grades[1]}</span></div>
         <div style="font-size:12px;"><span style="color:var(--grade-maudu-text); font-weight:700;">Ḍa'īf ${grades[2]}</span></div>
-        <div style="font-size:12px;"><span style="color:var(--apple-grey); font-weight:700;">Lain ${grades[3]}</span></div>
+        <div style="font-size:12px;"><span style="color:var(--studio-muted); font-weight:700;">Lain ${grades[3]}</span></div>
       </div>
-      <div style="font-size:12px; font-weight:600; color:var(--text-primary); margin-bottom:8px;">Daftar hadis yang diriwayatkan (${ids.length} ditampilkan)</div>
+      <div style="font-size:12px; font-weight:600; color:var(--studio-primary); margin-bottom:8px;">Daftar hadis yang diriwayatkan (${ids.length} ditampilkan)</div>
       <div id="rawi-profile-hadith-list" style="display:flex; flex-direction:column; gap:6px;"></div>
-      <div id="rawi-profile-loading" style="text-align:center; color:var(--apple-grey); font-size:13px; padding:1rem;">Memuat…</div>
+      <div id="rawi-profile-loading" style="text-align:center; color:var(--studio-muted); font-size:13px; padding:1rem;">Memuat…</div>
     </div>`;
   const overlay = document.getElementById('rawi-profile-overlay');
-  overlay.innerHTML = `<div class="modal-backdrop" onclick="closeRawiProfile()" style="position:fixed; inset:0; background:rgba(0,0,0,0.45); z-index:9998;"></div><div class="rawi-profile-modal" style="position:fixed; top:50%; left:50%; transform:translate(-50%,-50%); z-index:9999; width:min(640px,92vw); max-height:82vh; overflow-y:auto; background:var(--card-bg); border-radius:16px; padding:20px; box-shadow:0 12px 40px rgba(0,0,0,.3); border:1px solid var(--apple-border);">${html}</div>`;
+  overlay.innerHTML = `<div class="modal-backdrop" onclick="closeRawiProfile()" style="position:fixed; inset:0; background:rgba(0,0,0,0.45); z-index:9998;"></div><div class="rawi-profile-modal" style="position:fixed; top:50%; left:50%; transform:translate(-50%,-50%); z-index:9999; width:min(640px,92vw); max-height:82vh; overflow-y:auto; background:var(--studio-surface); border-radius:16px; padding:20px; box-shadow:0 12px 40px rgba(0,0,0,.3); border:1px solid var(--studio-border);">${html}</div>`;
   overlay.style.display = 'block';
   loadRawiProfileHadiths(ids, name);
   renderRawiBio(name);
@@ -3999,20 +3999,20 @@ function renderRawiBio(nama) {
   ensureRawiBiosLoaded().then(() => {
     const b = findBio(nama);
     if (!b) {
-      sec.innerHTML = '<div style="font-size:11px; color:var(--apple-grey); ">(Belum ada biografi otomatis untuk perawi ini)</div>';
+      sec.innerHTML = '<div style="font-size:11px; color:var(--studio-muted); ">(Belum ada biografi otomatis untuk perawi ini)</div>';
       return;
     }
     if (b.raw) {
-      sec.innerHTML = `<div style="font-size:13px; color:var(--text-primary); line-height:1.6; background:rgba(184,134,11,.05); border:1px solid rgba(184,134,11,.15); border-radius:10px; padding:10px 12px;">${escapeHtml(String(b.raw))}</div>`;
+      sec.innerHTML = `<div style="font-size:13px; color:var(--studio-primary); line-height:1.6; background:rgba(184,134,11,.05); border:1px solid rgba(184,134,11,.15); border-radius:10px; padding:10px 12px;">${escapeHtml(String(b.raw))}</div>`;
       return;
     }
     if (b.error) {
-      sec.innerHTML = '<div style="font-size:11px; color:var(--apple-grey); ">(Biografi gagal dimuat)</div>';
+      sec.innerHTML = '<div style="font-size:11px; color:var(--studio-muted); ">(Biografi gagal dimuat)</div>';
       return;
     }
     let bioHtml = `<div style="background:rgba(184,134,11,.05); border:1px solid rgba(184,134,11,.15); border-radius:10px; padding:12px 14px;">
       <div style="font-size:11px; font-weight:700; text-transform:uppercase; letter-spacing:.5px; color:var(--studio-accent); margin-bottom:8px;">Tarājim ar-Rijāl (Biografi Perawi)</div>`;
-    if (b.sebutan) bioHtml += `<div style="font-size:13px; color:var(--text-primary); line-height:1.6; margin-bottom:8px;">${escapeHtml(String(b.sebutan))}</div>`;
+    if (b.sebutan) bioHtml += `<div style="font-size:13px; color:var(--studio-primary); line-height:1.6; margin-bottom:8px;">${escapeHtml(String(b.sebutan))}</div>`;
     const rows = [
       ['Wafat', b.wafat],
       ['Generasi', b.generasi],
@@ -4021,8 +4021,8 @@ function renderRawiBio(nama) {
       ['Penilaian', b.penilaian],
       ['Peran', b.peran],
     ];
-    bioHtml += rows.filter(r => r[1]).map(([lbl, val]) => `<div style="display:flex; gap:8px; margin-top:5px; font-size:12px;"><span style="color:var(--studio-accent); font-weight:700; min-width:64px;">${lbl}:</span><span style="color:var(--text-secondary); line-height:1.5;">${escapeHtml(String(val))}</span></div>`).join('');
-    bioHtml += `<div style="font-size:10px; color:var(--apple-grey); margin-top:8px;">Kompilasi ringkas bersumber dari Kutub ar-Rijāl (Tahdhīb al-Kamāl & Siyar A‘lām an-Nubalā’).</div></div>`;
+    bioHtml += rows.filter(r => r[1]).map(([lbl, val]) => `<div style="display:flex; gap:8px; margin-top:5px; font-size:12px;"><span style="color:var(--studio-accent); font-weight:700; min-width:64px;">${lbl}:</span><span style="color:var(--studio-secondary); line-height:1.5;">${escapeHtml(String(val))}</span></div>`).join('');
+    bioHtml += `<div style="font-size:10px; color:var(--studio-muted); margin-top:8px;">Kompilasi ringkas bersumber dari Kutub ar-Rijāl (Tahdhīb al-Kamāl & Siyar A‘lām an-Nubalā’).</div></div>`;
     sec.innerHTML = bioHtml;
   });
 }
@@ -4056,17 +4056,17 @@ function loadRawiProfileHadiths(ids, rawiName) {
     if (loadingEl) loadingEl.style.display = 'none';
     if (!listEl) return;
     if (!valid.length) {
-      listEl.innerHTML = '<div style="color:var(--apple-grey); font-size:13px;">Tidak ada hadis ditemukan.</div>';
+      listEl.innerHTML = '<div style="color:var(--studio-muted); font-size:13px;">Tidak ada hadis ditemukan.</div>';
       return;
     }
     listEl.innerHTML = valid.map(it => `
-      <div style="display:flex; align-items:center; gap:10px; padding:8px 10px; border-radius:8px; border:1px solid var(--apple-border); cursor:pointer;" onclick="closeRawiProfile(); openHadithFromJelajah(${it.id}, true);">
-        <div style="font-size:11px; color:var(--apple-grey); font-weight:700; min-width:32px;">No. ${it.no}</div>
+      <div style="display:flex; align-items:center; gap:10px; padding:8px 10px; border-radius:8px; border:1px solid var(--studio-border); cursor:pointer;" onclick="closeRawiProfile(); openHadithFromJelajah(${it.id}, true);">
+        <div style="font-size:11px; color:var(--studio-muted); font-weight:700; min-width:32px;">No. ${it.no}</div>
         <div style="flex:1; min-width:0;">
           <div style="font-size:11px; color:var(--studio-accent); font-weight:600; margin-bottom:2px;">${escapeHtml(it.book || '')}</div>
-          <div style="font-size:12px; color:var(--text-primary); direction:rtl; text-align:right; white-space:nowrap; overflow:hidden; text-overflow:ellipsis;">${it.arabic || ''}</div>
+          <div style="font-size:12px; color:var(--studio-primary); direction:rtl; text-align:right; white-space:nowrap; overflow:hidden; text-overflow:ellipsis;">${it.arabic || ''}</div>
         </div>
-        <div style="font-size:10px; color:var(--apple-grey);">${escapeHtml(it.status || '')}</div>
+        <div style="font-size:10px; color:var(--studio-muted);">${escapeHtml(it.status || '')}</div>
       </div>`).join('');
   });
 }
@@ -4281,7 +4281,7 @@ function renderBookImamBio(dBookInfo, bookName) {
       if (b) break;
     }
     if (!b) { 
-      sec.innerHTML = `<p style="font-size:13px; color:var(--ink-secondary); margin:0;">Biografi mendalam untuk mushannif ini sedang dilengkapi.</p>`; 
+      sec.innerHTML = `<p style="font-size:13px; color:var(--studio-secondary); margin:0;">Biografi mendalam untuk mushannif ini sedang dilengkapi.</p>`; 
       return; 
     }
     
@@ -4400,8 +4400,8 @@ async function renderBookBabView(query = "") {
   const kode = kitabKodeDari(selectedBookName);
   if (!BAB_DB) {
     container.innerHTML = `
-      <div style="padding: 3rem 1.5rem; text-align:center; color:var(--ink-secondary);">
-        <div style="width:36px; height:36px; border:3px solid rgba(184,134,11,0.2); border-top-color:var(--tadhhib-gold, #b8860b); border-radius:50%; animation:db-spin 0.8s linear infinite; margin:0 auto 14px;"></div>
+      <div style="padding: 3rem 1.5rem; text-align:center; color:var(--studio-secondary);">
+        <div style="width:36px; height:36px; border:3px solid rgba(184,134,11,0.2); border-top-color:var(--studio-accent, #b8860b); border-radius:50%; animation:db-spin 0.8s linear infinite; margin:0 auto 14px;"></div>
         <div style="font-weight:600; font-size:14px;">Memuat susunan bab kitab (abwāb)...</div>
       </div>
     `;
@@ -4413,7 +4413,7 @@ async function renderBookBabView(query = "") {
       <div class="empty-search-state" style="padding:3rem 1.5rem; text-align:center;">
         <div class="empty-search-icon"><svg width="36" height="36" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/></svg></div>
         <h4>Susunan Bab Belum Tersedia</h4>
-        <p style="color:var(--ink-secondary); font-size:13px; margin:8px 0 20px;">Daftar bab tematik (abwāb) untuk kitab ini sedang disinkronkan. Anda tetap dapat meninjau seluruh hadis melalui tampilan nomor.</p>
+        <p style="color:var(--studio-secondary); font-size:13px; margin:8px 0 20px;">Daftar bab tematik (abwāb) untuk kitab ini sedang disinkronkan. Anda tetap dapat meninjau seluruh hadis melalui tampilan nomor.</p>
         <button class="book-toggle-btn active" style="margin:0 auto;" onclick="switchBookView('nomor')">Lihat Semua Nomor Hadis</button>
       </div>
     `;
@@ -4477,7 +4477,7 @@ async function renderBookBabView(query = "") {
       <div class="empty-search-state" style="padding:3rem 1.5rem; text-align:center;">
         <div class="empty-search-icon"><svg width="36" height="36" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg></div>
         <h4>Tidak ada bab atau nomor hadis yang cocok</h4>
-        <p style="color:var(--ink-secondary); font-size:13px; margin-top:8px;">Coba gunakan kata kunci lain (mis. shalat, iman, zakat) atau masukkan nomor hadis langsung.</p>
+        <p style="color:var(--studio-secondary); font-size:13px; margin-top:8px;">Coba gunakan kata kunci lain (mis. shalat, iman, zakat) atau masukkan nomor hadis langsung.</p>
         <button class="book-toggle-btn" style="margin:16px auto 0;" onclick="clearBookSearch()">Reset Pencarian</button>
       </div>
     `;
@@ -4784,9 +4784,9 @@ async function openHadithFromJelajah(id, skipPush = false) {
   if (!hadis || !hadis.arabic) {
     // Show instant skeleton while loading single chunk
     container.innerHTML = `
-      <div class="result-card-skeleton" style="max-width:800px; margin:1.5rem auto; padding:2.5rem 1.5rem; border-radius:16px; border:1px solid var(--apple-border); background:var(--card-bg); text-align:center;">
-        <div style="width: 36px; height: 36px; border: 3px solid rgba(184,134,11,0.2); border-top-color: var(--accent-gold, #b8860b); border-radius: 50%; animation: db-spin 0.8s linear infinite; margin: 0 auto 14px;"></div>
-        <div style="font-size: 14px; font-weight: 600; color: var(--apple-grey);">Memuat Hadis #${id}...</div>
+      <div class="result-card-skeleton" style="max-width:800px; margin:1.5rem auto; padding:2.5rem 1.5rem; border-radius:16px; border:1px solid var(--studio-border); background:var(--studio-surface); text-align:center;">
+        <div style="width: 36px; height: 36px; border: 3px solid rgba(184,134,11,0.2); border-top-color: var(--studio-accent, #b8860b); border-radius: 50%; animation: db-spin 0.8s linear infinite; margin: 0 auto 14px;"></div>
+        <div style="font-size: 14px; font-weight: 600; color: var(--studio-muted);">Memuat Hadis #${id}...</div>
       </div>`;
     const numId = parseInt(id, 10);
     if (!isNaN(numId)) {
@@ -4805,7 +4805,7 @@ async function openHadithFromJelajah(id, skipPush = false) {
   if (!hadis && !isDatabaseLoaded) {
     container.innerHTML = `
       <div class="empty" style="padding: 40px 20px;">
-        <div style="width: 50px; height: 50px; border: 3px solid rgba(0,0,0,0.1); border-top-color: var(--accent-gold, #b8860b); border-radius: 50%; animation: db-spin 1s linear infinite; margin: 0 auto 20px;"></div>
+        <div style="width: 50px; height: 50px; border: 3px solid rgba(0,0,0,0.1); border-top-color: var(--studio-accent, #b8860b); border-radius: 50%; animation: db-spin 1s linear infinite; margin: 0 auto 20px;"></div>
         <h3>Memuat Detail Hadis...</h3>
       </div>`;
     await loadHadisDatabase();
@@ -4814,13 +4814,13 @@ async function openHadithFromJelajah(id, skipPush = false) {
   if (!hadis) {
     isOpeningHadithDetail = false;
     container.innerHTML = `
-      <div style="max-width:560px; margin:2.5rem auto; text-align:center; padding:2rem 1.5rem; border-radius:16px; border:1px solid var(--apple-border); background:var(--card-bg);">
-        <div style="margin-bottom:.75rem; display:inline-flex; align-items:center; justify-content:center; width:44px; height:44px; border-radius:50%; background:rgba(0,0,0,0.04); color:var(--apple-grey);">
+      <div style="max-width:560px; margin:2.5rem auto; text-align:center; padding:2rem 1.5rem; border-radius:16px; border:1px solid var(--studio-border); background:var(--studio-surface);">
+        <div style="margin-bottom:.75rem; display:inline-flex; align-items:center; justify-content:center; width:44px; height:44px; border-radius:50%; background:rgba(0,0,0,0.04); color:var(--studio-muted);">
           <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"></circle><line x1="21" y1="21" x2="16.65" y2="16.65"></line></svg>
         </div>
-        <div style="font-size:15px; font-weight:700; color:var(--text-primary); margin-bottom:.5rem;">Hadis tidak ditemukan</div>
-        <div style="font-size:13px; color:var(--apple-grey); line-height:1.5;">Id <b>${id}</b> tidak ada di database atau datanya belum dimuat. Coba muat ulang halaman.</div>
-        <button onclick="location.reload()" style="margin-top:1rem; padding:8px 18px; border-radius:10px; background:var(--accent-gold); color:#fff; border:none; font-weight:700; cursor:pointer;">Muat Ulang</button>
+        <div style="font-size:15px; font-weight:700; color:var(--studio-primary); margin-bottom:.5rem;">Hadis tidak ditemukan</div>
+        <div style="font-size:13px; color:var(--studio-muted); line-height:1.5;">Id <b>${id}</b> tidak ada di database atau datanya belum dimuat. Coba muat ulang halaman.</div>
+        <button onclick="location.reload()" style="margin-top:1rem; padding:8px 18px; border-radius:10px; background:var(--studio-accent); color:#fff; border:none; font-weight:700; cursor:pointer;">Muat Ulang</button>
       </div>`;
     return;
   }
@@ -4933,7 +4933,7 @@ async function openHadithFromJelajah(id, skipPush = false) {
           det.innerHTML = `
             <div class="api-notice" style="margin: 1.5rem auto; text-align: center; color: #dc3545;">
               Gagal memuat detail: ${err.message}. Ketuk untuk coba lagi.
-              <button onclick="openHadithFromJelajah('${hadis.id}')" style="margin-top:10px;padding:8px 16px;border-radius:8px;background:var(--accent-gold);color:#fff;border:none;cursor:pointer;font-weight:600;">Coba Lagi</button>
+              <button onclick="openHadithFromJelajah('${hadis.id}')" style="margin-top:10px;padding:8px 16px;border-radius:8px;background:var(--studio-accent);color:#fff;border:none;cursor:pointer;font-weight:600;">Coba Lagi</button>
             </div>
           `;
           det.setAttribute('data-loaded', 'false');
@@ -6179,8 +6179,8 @@ function openHadithDynamic(bookKey, number, bookName, skipPush = false) {
   container.innerHTML = backBtnHtml + `
     <div class="api-notice">Saung Hadis: Mengambil data dari Server Referensi Hadis Online...</div>
     <div style="display:flex; flex-direction:column; align-items:center; justify-content:center; padding: 6rem 2rem; gap: 1.5rem;">
-      <div class="spinner" style="width: 36px; height: 36px; border: 3px solid rgba(184, 134, 11, 0.15); border-top-color: var(--accent-gold); border-radius: 50%; animation: db-loading-spin 1s infinite linear;"></div>
-      <div style="font-size: 14px; color: var(--apple-grey); font-weight: 500;">Menghubungkan ke API ${bookName} No. ${number}...</div>
+      <div class="spinner" style="width: 36px; height: 36px; border: 3px solid rgba(184, 134, 11, 0.15); border-top-color: var(--studio-accent); border-radius: 50%; animation: db-loading-spin 1s infinite linear;"></div>
+      <div style="font-size: 14px; color: var(--studio-muted); font-weight: 500;">Menghubungkan ke API ${bookName} No. ${number}...</div>
     </div>
   `;
   
@@ -6866,10 +6866,10 @@ function updateHomeStats() {
         { label: 'Mawḍū‘', n: counts.maudu, color: '#6a1b9a', cls: 'b-maudu' }
       ];
       gradeRow.innerHTML = chips.map(c => `
-        <div class="grade-chip" style="display:inline-flex; align-items:center; gap:7px; padding:6px 13px; border-radius:999px; background:${c.color}14; border:1px solid ${c.color}40; font-size:13px; font-weight:600; color:var(--text);">
+        <div class="grade-chip" style="display:inline-flex; align-items:center; gap:7px; padding:6px 13px; border-radius:999px; background:${c.color}14; border:1px solid ${c.color}40; font-size:13px; font-weight:600; color:var(--studio-primary);">
           <span class="badge ${c.cls}" style="font-size:11px; padding:2px 9px;">${c.label}</span>
-          <span style="color:var(--text);">${c.n.toLocaleString('id-ID')}</span>
-          <span style="font-size:11px; color:var(--apple-grey);">(${pct(c.n)}%)</span>
+          <span style="color:var(--studio-primary);">${c.n.toLocaleString('id-ID')}</span>
+          <span style="font-size:11px; color:var(--studio-muted);">(${pct(c.n)}%)</span>
         </div>
       `).join('');
       gradeRow.style.display = 'flex';
@@ -6882,7 +6882,7 @@ function renderPopularHadiths() {
   if (!grid) return;
   
   if (HADIS_DB.length === 0) {
-    grid.innerHTML = '<div style="grid-column: 1/-1; text-align: center; color: var(--apple-grey);">Belum ada data hadis terindeks.</div>';
+    grid.innerHTML = '<div style="grid-column: 1/-1; text-align: center; color: var(--studio-muted);">Belum ada data hadis terindeks.</div>';
     return;
   }
   
@@ -6925,7 +6925,7 @@ function renderPopularHadiths() {
       <div class="quick-card" onclick="quickSearch('${escapedSearchVal}', '${h.id}')">
         <div class="qc-icon">${icon}</div>
         <div class="qc-title">${title}</div>
-        <div class="qc-desc" style="font-size: 11px; color: var(--apple-grey); margin-top: 4px; line-height: 1.45; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden;">${transSnippet}</div>
+        <div class="qc-desc" style="font-size: 11px; color: var(--studio-muted); margin-top: 4px; line-height: 1.45; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden;">${transSnippet}</div>
         <div class="qc-arabic" style="margin-top: auto; padding-top: 8px; font-size: 13px; font-weight: 500; opacity: 0.8; letter-spacing: -0.01em;">${arSnippet}</div>
       </div>
     `;
@@ -7341,7 +7341,7 @@ function renderSearchHistory() {
       <p style="margin-bottom: 2rem;">Ketik kata kunci potongan hadis dalam bahasa Arab maupun Indonesia di kolom atas.</p>
       
       <div class="history-wrap" style="max-width: 500px; margin: 0 auto; text-align: center;">
-        <div style="font-size: 11px; font-weight: 700; color: var(--apple-grey); margin-bottom: 12px; text-transform: uppercase; letter-spacing: 0.08em; opacity: 0.8;">Pencarian Terkini</div>
+        <div style="font-size: 11px; font-weight: 700; color: var(--studio-muted); margin-bottom: 12px; text-transform: uppercase; letter-spacing: 0.08em; opacity: 0.8;">Pencarian Terkini</div>
         <div style="display: flex; flex-wrap: wrap; gap: 8px; justify-content: center; margin-bottom: 20px;">
           ${chipsHtml}
         </div>

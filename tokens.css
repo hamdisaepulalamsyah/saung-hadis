@@ -72,21 +72,23 @@
   --studio-secondary: #cbd5e1;
   --studio-muted: #94a3b8;
 
-  /* Canonical Turats Color Tokens (§4.2.2) */
-  --color-bg: #0e1015;
-  --color-surface: #161821;
-  --color-surface-2: #1d2024;
-  --color-surface-sunk: #0a0c10;
-  --color-border: #262a38;
-  --color-border-strong: #383d44;
-  --color-text: #f8fafc;
-  --color-text-muted: #94a3b8;
-  --color-text-subtle: #6e6c67;
-  --color-text-arabic: #f2f0eb;
-  --color-accent: #f59e0b;
-  --color-accent-hover: #d97706;
-  --color-accent-soft: rgba(245, 158, 11, 0.12);
-  --color-accent-border: rgba(245, 158, 11, 0.28);
+  /* Canonical Turats Color Tokens (§4.2.2)
+     FASE 3 (v113): dijadikan ALIAS murni ke --studio-* agar SATU sumber kebenaran.
+     Mengubah --studio-* otomatis mengubah --color-* (mencegah drift nilai). */
+  --color-bg: var(--studio-bg);
+  --color-surface: var(--studio-surface);
+  --color-surface-2: var(--studio-hover);
+  --color-surface-sunk: var(--studio-deck);
+  --color-border: var(--studio-border);
+  --color-border-strong: var(--studio-border-hover);
+  --color-text: var(--studio-primary);
+  --color-text-muted: var(--studio-muted);
+  --color-text-subtle: var(--studio-muted);
+  --color-text-arabic: var(--studio-primary);
+  --color-accent: var(--studio-accent);
+  --color-accent-hover: var(--studio-accent-hover);
+  --color-accent-soft: var(--studio-accent-subtle);
+  --color-accent-border: var(--studio-accent-border);
 
   /* Semantic Hadith Grades Tokens (§4.2.3) */
   --grade-shahih-bg: #132218;
@@ -183,21 +185,22 @@ html.light-theme,
   --studio-secondary: #334155;
   --studio-muted: #64748b;
 
-  /* Canonical Turats Color Tokens (§4.2.1) */
-  --color-bg: #f8fafc;
-  --color-surface: #ffffff;
-  --color-surface-2: #f1f5f9;
-  --color-surface-sunk: #e2e8f0;
-  --color-border: #e2e8f0;
-  --color-border-strong: #cbd5e1;
-  --color-text: #0f172a;
-  --color-text-muted: #64748b;
-  --color-text-subtle: #8a8378;
-  --color-text-arabic: #0f172a;
-  --color-accent: #b45309;
-  --color-accent-hover: #92400e;
-  --color-accent-soft: rgba(180, 83, 9, 0.08);
-  --color-accent-border: rgba(180, 83, 9, 0.22);
+  /* Canonical Turats Color Tokens (§4.2.1)
+     FASE 3 (v113): alias murni ke --studio-* (lihat blok Dark untuk keterangan). */
+  --color-bg: var(--studio-bg);
+  --color-surface: var(--studio-surface);
+  --color-surface-2: var(--studio-hover);
+  --color-surface-sunk: var(--studio-deck);
+  --color-border: var(--studio-border);
+  --color-border-strong: var(--studio-border-hover);
+  --color-text: var(--studio-primary);
+  --color-text-muted: var(--studio-muted);
+  --color-text-subtle: var(--studio-muted);
+  --color-text-arabic: var(--studio-primary);
+  --color-accent: var(--studio-accent);
+  --color-accent-hover: var(--studio-accent-hover);
+  --color-accent-soft: var(--studio-accent-subtle);
+  --color-accent-border: var(--studio-accent-border);
 
   /* Semantic Hadith Grades Tokens (§4.2.3) */
   --grade-shahih-bg: #e8f2ea;
