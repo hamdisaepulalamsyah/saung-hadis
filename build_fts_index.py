@@ -3,7 +3,8 @@
 # Sumber data: chunks/chunk_*.json (satu-satunya sumber kebenaran detail hadis).
 # Tidak ada teks yang dibuat/diubah — hanya dinormalisasi dengan ATURAN YANG SAMA
 # persis dengan normalizeArabic()/normalizeIndonesian() di app.js, lalu dipotong.
-import json, glob, unicodedata
+import json, glob, unicodedata, sys
+sys.stdout.reconfigure(encoding='utf-8')
 
 CAP_SA = 500   # batas karakter teks Arab ternormalisasi per hadis
 CAP_ST = 700   # batas karakter terjemah ternormalisasi per hadis

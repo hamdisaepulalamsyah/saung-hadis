@@ -1085,20 +1085,57 @@ body.light-theme .moon-icon {
   gap: 6px;
   background: var(--studio-surface);
   border: 1px solid var(--studio-border);
-  border-radius: 6px;
-  padding: 5px 12px;
+  border-radius: 7px;
+  padding: 6px 12px;
   font-size: 12.5px;
   font-weight: 500;
-  color: var(--studio-muted);
+  color: var(--studio-secondary);
   cursor: pointer;
   transition: all 0.15s ease;
   line-height: 1.4;
+  user-select: none;
 }
 
 .tahqiq-btn-action:hover {
   border-color: var(--studio-accent);
   color: var(--studio-primary);
   background: var(--studio-hover);
+}
+
+.tahqiq-btn-action.font-step-btn {
+  font-family: var(--font-mono);
+  font-weight: 700;
+  padding: 5px 9px;
+  min-width: 32px;
+}
+
+.tahqiq-btn-action.quick-copy-btn {
+  background: var(--studio-hover);
+  border-color: var(--studio-border);
+  color: var(--studio-primary);
+  font-weight: 600;
+}
+
+.tahqiq-btn-action.action-menu-trigger {
+  background: var(--studio-surface);
+  border-color: var(--studio-accent);
+  color: var(--studio-accent);
+  font-weight: 600;
+}
+
+.tahqiq-btn-action.action-menu-trigger:hover {
+  background: var(--studio-accent);
+  color: #ffffff;
+}
+
+.desktop-only-text {
+  display: inline;
+}
+
+@media (max-width: 640px) {
+  .desktop-only-text {
+    display: none;
+  }
 }
 
 .tahqiq-matan-arabic {
@@ -1115,9 +1152,9 @@ body.light-theme .moon-icon {
 
 @media (max-width: 640px) {
   .tahqiq-matan-arabic {
-    font-size: 18.5px;
-    line-height: 1.95;
-    padding: 12px 14px;
+    font-size: 21px !important;
+    line-height: 2.2 !important;
+    padding: 14px 16px !important;
   }
 }
 
@@ -1462,75 +1499,61 @@ body.light-theme .moon-icon {
   }
 }
 
-.sanad-metrics-bar {
-  display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(135px, 1fr));
-  gap: 8px;
-  margin-bottom: 1.15rem;
-  padding-bottom: 1rem;
-  border-bottom: 1px solid var(--studio-border);
-}
-
-@media (max-width: 640px) {
-  .sanad-metrics-bar {
-    grid-template-columns: repeat(2, 1fr);
-    gap: 6px;
-    margin-bottom: 10px;
-    padding-bottom: 8px;
-  }
-}
-
-.sanad-metric-cell {
-  display: flex;
-  flex-direction: column;
-  padding: 8px 12px;
-  background: var(--studio-deck);
-  border: 1px solid var(--studio-border);
-  border-radius: 8px;
-}
-
-@media (max-width: 640px) {
-  .sanad-metric-cell {
-    padding: 6px 8px;
-    border-radius: 6px;
-  }
-}
-
-.sanad-metric-label {
+/* Modern Sleek Academic Sanad Spec-Strip */
+.sanad-spec-strip {
   display: flex;
   align-items: center;
+  flex-wrap: wrap;
+  gap: 8px 12px;
+  padding: 10px 14px;
+  background: var(--studio-deck);
+  border: 1px solid var(--studio-border);
+  border-radius: 9px;
+  margin-bottom: 1.15rem;
+}
+.sanad-spec-item {
+  display: inline-flex;
+  align-items: center;
   gap: 5px;
-  font-size: 11.5px;
-  font-weight: 500;
+  font-size: 12.5px;
+}
+.spec-label {
   color: var(--studio-muted);
+  font-weight: 500;
 }
-
-@media (max-width: 640px) {
-  .sanad-metric-label {
-    font-size: 10.5px;
-    gap: 4px;
-  }
-  .sanad-metric-label svg {
-    width: 11px;
-    height: 11px;
-  }
-}
-
-.sanad-metric-val {
-  font-size: 13px;
-  font-weight: 600;
+.spec-val {
   color: var(--studio-primary);
-  margin-top: 3px;
-  white-space: nowrap;
-  overflow: hidden;
-  text-overflow: ellipsis;
+  font-weight: 600;
+}
+.spec-val.status-ittisal {
+  color: #10b981;
+}
+.spec-separator {
+  color: var(--studio-border);
+  font-weight: 700;
 }
 
 @media (max-width: 640px) {
-  .sanad-metric-val {
-    font-size: 11.5px;
-    margin-top: 2px;
+  .sanad-spec-strip {
+    padding: 8px 10px;
+    gap: 6px;
+    border-radius: 8px;
+    margin-bottom: 0.85rem;
   }
+  .sanad-spec-item {
+    font-size: 11.5px;
+    background: var(--studio-surface);
+    padding: 4px 8px;
+    border-radius: 6px;
+    border: 1px solid var(--studio-border);
+  }
+  .spec-separator {
+    display: none;
+  }
+}
+
+.sanad-metrics-bar {
+  display: none;
 }
 
 .sanad-timeline-track {
@@ -2020,7 +2043,10 @@ body.light-theme .moon-icon {
 /* --------------------------------------------------------------------------
    6. TAKHRĪJ SILANG & MUKHRĪJ
    -------------------------------------------------------------------------- */
-.takhrij-row {
+.takhrij-row,
+.takhrij-row.mukhrij-item {
+  display: block !important;
+  width: 100%;
   padding: 12px 16px;
   border: 1px solid var(--studio-border);
   border-radius: 10px;
@@ -2031,14 +2057,16 @@ body.light-theme .moon-icon {
 }
 
 @media (max-width: 640px) {
-  .takhrij-row {
-    padding: 9px 11px;
-    margin-bottom: 6px;
+  .takhrij-row,
+  .takhrij-row.mukhrij-item {
+    padding: 10px 12px !important;
+    margin-bottom: 8px;
     border-radius: 8px;
   }
 }
 
-.takhrij-row:hover {
+.takhrij-row:hover,
+.takhrij-row.mukhrij-item:hover {
   border-color: var(--studio-accent);
   background: var(--studio-hover);
 }
@@ -4438,174 +4466,7 @@ body.light-theme .kb-key-close,
   color: #fff;
 }
 
-/* ==========================================================================
-   ADMIN DEEP-AUDIT CONSOLE (AL-KĀSYIF 9ROUTER MULTI-AGENT)
-   ========================================================================== */
-.admin-audit-btn {
-  background: linear-gradient(135deg, rgba(217, 119, 6, 0.12), rgba(184, 134, 11, 0.22)) !important;
-  border: 1px solid rgba(217, 119, 6, 0.4) !important;
-  color: #d97706 !important;
-  font-weight: 700 !important;
-  display: inline-flex !important;
-  align-items: center !important;
-  gap: 6px !important;
-  transition: all 0.2s cubic-bezier(0.16, 1, 0.3, 1) !important;
-}
-.admin-audit-btn:hover {
-  background: var(--studio-accent) !important;
-  border-color: var(--studio-accent) !important;
-  color: #fff !important;
-  transform: translateY(-1px);
-  box-shadow: 0 4px 14px rgba(217, 119, 6, 0.35) !important;
-}
-.admin-modal-overlay {
-  position: fixed;
-  inset: 0;
-  background: rgba(0, 0, 0, 0.72);
-  backdrop-filter: blur(8px);
-  -webkit-backdrop-filter: blur(8px);
-  z-index: 10001;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  padding: 16px;
-  animation: adminFadeIn 0.2s ease-out;
-}
-@keyframes adminFadeIn {
-  from { opacity: 0; }
-  to { opacity: 1; }
-}
-.admin-modal-card {
-  background: var(--studio-surface);
-  border: 1px solid var(--studio-border);
-  border-radius: 18px;
-  width: 100%;
-  max-width: 860px;
-  max-height: 90vh;
-  display: flex;
-  flex-direction: column;
-  box-shadow: 0 24px 60px rgba(0, 0, 0, 0.6);
-  overflow: hidden;
-  animation: adminScaleIn 0.24s cubic-bezier(0.16, 1, 0.3, 1);
-}
-@keyframes adminScaleIn {
-  from { transform: scale(0.96) translateY(12px); opacity: 0; }
-  to { transform: scale(1) translateY(0); opacity: 1; }
-}
-.admin-modal-header {
-  padding: 18px 24px;
-  border-bottom: 1px solid var(--studio-border);
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
-  background: var(--studio-bg);
-}
-.admin-modal-body {
-  padding: 24px;
-  overflow-y: auto;
-  flex: 1;
-}
-.admin-modal-footer {
-  padding: 16px 24px;
-  border-top: 1px solid var(--studio-border);
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
-  background: var(--studio-bg);
-  gap: 12px;
-  flex-wrap: wrap;
-}
-.admin-worker-grid {
-  display: grid;
-  grid-template-columns: repeat(auto-fill, minmax(240px, 1fr));
-  gap: 10px;
-  margin-bottom: 20px;
-}
-.admin-worker-chip {
-  padding: 10px 14px;
-  border-radius: 10px;
-  background: var(--studio-deck);
-  border: 1px solid var(--studio-border);
-  display: flex;
-  align-items: center;
-  gap: 10px;
-  cursor: pointer;
-  user-select: none;
-  transition: all 0.16s ease;
-}
-.admin-worker-chip:hover {
-  border-color: var(--studio-accent-border);
-  background: var(--studio-hover);
-}
-.admin-worker-chip.active {
-  border-color: var(--studio-accent);
-  background: var(--studio-accent-subtle);
-}
-.admin-worker-chip input[type="checkbox"] {
-  accent-color: var(--studio-accent);
-  width: 16px;
-  height: 16px;
-  cursor: pointer;
-}
-.admin-tab-row {
-  display: flex;
-  gap: 6px;
-  border-bottom: 1px solid var(--studio-border);
-  padding-bottom: 8px;
-  margin-bottom: 16px;
-  overflow-x: auto;
-}
-.admin-tab-btn {
-  padding: 6px 14px;
-  border-radius: 8px;
-  background: transparent;
-  border: 1px solid transparent;
-  color: var(--studio-secondary);
-  font-size: 13px;
-  font-weight: 600;
-  cursor: pointer;
-  white-space: nowrap;
-  transition: all 0.15s ease;
-}
-.admin-tab-btn:hover {
-  color: var(--studio-primary);
-  background: var(--studio-hover);
-}
-.admin-tab-btn.active {
-  color: var(--studio-accent);
-  background: var(--studio-accent-subtle);
-  border-color: var(--studio-accent-border);
-}
-.admin-diff-box {
-  background: var(--studio-deck);
-  border: 1px solid var(--studio-border);
-  border-radius: 12px;
-  padding: 16px;
-  margin-bottom: 14px;
-  font-size: 13px;
-  line-height: 1.65;
-}
-.admin-progress-container {
-  padding: 20px;
-  background: var(--studio-deck);
-  border: 1px solid var(--studio-border);
-  border-radius: 14px;
-  text-align: center;
-  margin-bottom: 20px;
-}
-.admin-pulse-dot {
-  display: inline-block;
-  width: 10px;
-  height: 10px;
-  border-radius: 50%;
-  background: var(--studio-accent);
-  animation: adminPulse 1.4s infinite ease-in-out;
-  margin-right: 8px;
-}
-@keyframes adminPulse {
-  0%, 100% { transform: scale(0.8); opacity: 0.5; }
-  50% { transform: scale(1.3); opacity: 1; box-shadow: 0 0 12px var(--studio-accent); }
-}
+
 
 /* ==========================================================================
    GLOBAL ADMIN MISSION CONTROL & WEB DIAGNOSTIC SUITE

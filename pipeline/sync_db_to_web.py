@@ -1,0 +1,160 @@
+#!/usr/bin/env python3
+# -*- coding: utf-8 -*-
+# =============================================================================
+# pipeline/sync_db_to_web.py — Sinkronisasi Master DB ke Web Utama Saung Hadis
+#
+# Mengalirkan data bersih dari data/saung_master.db ke:
+# 1. chunks/chunk_X.json & chunks/chunk_X.js (78 chunk)
+# 2. hadis_search_index_slim.json (pencarian instan & offline IndexedDB)
+# 3. hadis_search_fts.json & hadis_search_fts.js (full-text search)
+# =============================================================================
+
+import os
+import sys
+import json
+import sqlite3
+import unicodedata
+import argparse
+
+sys.stdout.reconfigure(encoding='utf-8')
+
+ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+DB_PATH = os.path.join(ROOT, 'data', 'saung_master.db')
+CHUNKS_DIR = os.path.join(ROOT, 'chunks')
+SLIM_INDEX_PATH = os.path.join(ROOT, 'hadis_search_index_slim.json')
+
+def norm_id(s):
+    if s is None:
+        return ''
+    t = str(s)
+    for c in ['-', "'", '`', '\u2019', '\u2018']:
+        t = t.replace(c, '')
+    t = t.lower()
+    t = unicodedata.normalize('NFD', t)
+    t = ''.join(ch for ch in t if not unicodedata.combining(ch))
+    for a, b in [('ṣ','s'),('ḥ','h'),('ṭ','t'),('ḍ','d'),('ẓ','z'),('ā','a'),('ī','i'),('ū','u'),
+                 ('ş','s'),('ţ','t'),('ṉ','n'),('ṃ','m'),('ś','s'),('ź','z')]:
+        t = t.replace(a, b)
+    return ' '.join(t.split())
+
+def sync_to_web(apply=False):
+    if not os.path.exists(DB_PATH):
+        print(f"[Error] Database master tidak ditemukan di {DB_PATH}")
+        return
+
+    print("=" * 65)
+    print("🚀 SINKRONISASI MASTER DATABASE KE WEB UTAMA SAUNG HADIS")
+    print(f"   Sumber Master: {DB_PATH}")
+    print(f"   Target Web   : chunks/, hadis_search_index_slim.json, FTS")
+    print(f"   Mode         : {'APPLY (Tulis ke Web)' if apply else 'DRY-RUN (Simulasi saja)'}")
+    print("=" * 65)
+
+    con = sqlite3.connect(DB_PATH)
+    cur = con.cursor()
+    cur.execute("SELECT id, terjemah, fawaid FROM hadis ORDER BY id ASC;")
+    master_map = {r[0]: {'terjemah': r[1], 'fawaid': r[2]} for r in cur.fetchall()}
+    con.close()
+
+    total_chunks = 78
+    updated_terjemah_total = 0
+    updated_fawaid_total = 0
+
+    for ci in range(total_chunks):
+        json_file = os.path.join(CHUNKS_DIR, f"chunk_{ci}.json")
+        js_file = os.path.join(CHUNKS_DIR, f"chunk_{ci}.js")
+
+        if not os.path.exists(json_file):
+            continue
+
+        with open(json_file, 'r', encoding='utf-8') as f:
+            chunk_data = json.load(f)
+
+        chunk_modified = False
+
+        for h in chunk_data:
+            hid = h.get('id')
+            m = master_map.get(hid)
+            if not m:
+                continue
+
+            new_tr = m['terjemah']
+            new_fw_raw = m['fawaid']
+
+            # Parsing fawaid
+            new_fw = new_fw_raw
+            if isinstance(new_fw_raw, str) and new_fw_raw.strip().startswith('[') and new_fw_raw.strip().endswith(']'):
+                try:
+                    parsed = json.loads(new_fw_raw)
+                    if isinstance(parsed, list):
+                        new_fw = parsed
+                except Exception:
+                    pass
+
+            if new_tr and new_tr != h.get('terjemah'):
+                h['terjemah'] = new_tr
+                updated_terjemah_total += 1
+                chunk_modified = True
+
+            if new_fw and str(new_fw) != str(h.get('fawaid')):
+                h['fawaid'] = new_fw
+                updated_fawaid_total += 1
+                chunk_modified = True
+
+        if apply and chunk_modified:
+            with open(json_file, 'w', encoding='utf-8') as f:
+                json.dump(chunk_data, f, ensure_ascii=False, indent=2)
+
+            with open(js_file, 'w', encoding='utf-8') as f:
+                f.write(f"if (typeof LOADED_HADITH_CHUNKS === 'undefined') LOADED_HADITH_CHUNKS = {{}}; LOADED_HADITH_CHUNKS[{ci}] = ")
+                json.dump(chunk_data, f, ensure_ascii=False)
+                f.write(";\n")
+
+    print(f"\n📦 Hasil Perbandingan Chunks:")
+    print(f"   - Hadis dengan terjemahan diperbarui : {updated_terjemah_total} hadis")
+    print(f"   - Hadis dengan fawaid diperbarui     : {updated_fawaid_total} hadis")
+
+    # Update hadis_search_index_slim.json
+    slim_modified = 0
+    if os.path.exists(SLIM_INDEX_PATH):
+        with open(SLIM_INDEX_PATH, 'r', encoding='utf-8') as f:
+            slim_data = json.load(f)
+
+        for item in slim_data:
+            hid = item.get('i')
+            m = master_map.get(hid)
+            if not m or not m.get('terjemah'):
+                continue
+            norm_snippet = norm_id(m['terjemah'])[:100]
+            if item.get('t') != norm_snippet:
+                item['t'] = norm_snippet
+                slim_modified += 1
+
+        print(f"\n🔍 Indeks Pencarian Instan (hadis_search_index_slim.json):")
+        print(f"   - Entri pencarian yang disegarkan : {slim_modified} hadis")
+
+        if apply and slim_modified > 0:
+            with open(SLIM_INDEX_PATH, 'w', encoding='utf-8') as f:
+                json.dump(slim_data, f, ensure_ascii=False, separators=(',', ':'))
+            print("   ✅ hadis_search_index_slim.json berhasil diperbarui.")
+
+    if apply:
+        # Re-run build_fts_index.py
+        fts_script = os.path.join(ROOT, 'build_fts_index.py')
+        if os.path.exists(fts_script):
+            print("\n⚙️  Membangun ulang indeks Full-Text Search (FTS)...")
+            import subprocess
+            res = subprocess.run([sys.executable, fts_script], capture_output=True, text=True)
+            if res.returncode == 0:
+                print("   ✅ Indeks FTS (hadis_search_fts.json & hadis_search_fts.js) berhasil diperbarui.")
+            else:
+                print(f"   ⚠️ Gagal FTS: {res.stderr}")
+
+        print("\n🎉 SELURUH DATA WEB UTAMA TELAH BERHASIL DISINKRONKAN 100%!")
+    else:
+        print("\nℹ️  Mode DRY-RUN selesai. Jalankan dengan flag '--apply' untuk menulis perubahan ke file web.")
+
+if __name__ == '__main__':
+    parser = argparse.ArgumentParser(description='Sinkronisasi Master DB ke Web')
+    parser.add_argument('--apply', action='store_true', help='Terapkan perubahan ke file web')
+    args = parser.parse_args()
+    sync_to_web(apply=args.apply)

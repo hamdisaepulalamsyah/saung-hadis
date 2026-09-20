@@ -2317,34 +2317,25 @@ function buildCardDetailContent(h, q = "") {
 
   let sanadTreeHtml = `
     <div class="sanad-container">
-      <div class="sanad-metrics-bar">
-        <div class="sanad-metric-cell">
-          <span class="sanad-metric-label">
-            <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polygon points="12 2 2 7 12 12 22 7 12 2"></polygon><polyline points="2 17 12 22 22 17"></polyline><polyline points="2 12 12 17 22 12"></polyline></svg>
-            Kedalaman Sanad
-          </span>
-          <span class="sanad-metric-val">${h.sanad.length} Tingkat Periwayatan</span>
+      <div class="sanad-spec-strip">
+        <div class="sanad-spec-item">
+          <span class="spec-label">Kedalaman:</span>
+          <span class="spec-val">${h.sanad.length} Tingkat</span>
         </div>
-        <div class="sanad-metric-cell">
-          <span class="sanad-metric-label">
-            <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"></circle><polyline points="9 12 11 14 15 9"></polyline></svg>
-            Status Ketersambungan
-          </span>
-          <span class="sanad-metric-val">Ittiṣāl (Bersambung)</span>
+        <span class="spec-separator">·</span>
+        <div class="sanad-spec-item">
+          <span class="spec-label">Status:</span>
+          <span class="spec-val status-ittisal">Ittiṣāl (Bersambung)</span>
         </div>
-        <div class="sanad-metric-cell">
-          <span class="sanad-metric-label">
-            <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"></path><circle cx="12" cy="7" r="4"></circle></svg>
-            Sahabat Perdana
-          </span>
-          <span class="sanad-metric-val" title="${escapeHtml(rawiAwalText)}">${escapeHtml(rawiAwalText)}</span>
+        <span class="spec-separator">·</span>
+        <div class="sanad-spec-item">
+          <span class="spec-label">Sahabat:</span>
+          <span class="spec-val" title="${escapeHtml(rawiAwalText)}">${escapeHtml(rawiAwalText)}</span>
         </div>
-        <div class="sanad-metric-cell">
-          <span class="sanad-metric-label">
-            <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"></path><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"></path></svg>
-            Mushannif Akhir
-          </span>
-          <span class="sanad-metric-val" title="${escapeHtml(mushannifText)}">${escapeHtml(mushannifText)}</span>
+        <span class="spec-separator">·</span>
+        <div class="sanad-spec-item">
+          <span class="spec-label">Mushannif:</span>
+          <span class="spec-val" title="${escapeHtml(mushannifText)}">${escapeHtml(mushannifText)}</span>
         </div>
       </div>
       
@@ -2615,39 +2606,22 @@ function buildCardDetailContent(h, q = "") {
             ${escapeHtml(bookDisplayName)}${hadithNoDisplay ? ' · No. ' + escapeHtml(hadithNoDisplay) : ''}
           </span>
           <span class="tahqiq-hero-rasm">Matan Nabawi · Rasm Utsmani</span>
-          <div class="mode-toggle-wrap" title="Pilih Kedalaman Riset (Ringkas vs Penelitian Ilmiah)">
-            <button class="mode-toggle-btn ${detailMode === 'ringkas' ? 'active' : ''}" onclick="setHadithDetailMode('ringkas', '${h.id}')">Ringkas</button>
-            <button class="mode-toggle-btn ${detailMode === 'penelitian' ? 'active' : ''}" onclick="setHadithDetailMode('penelitian', '${h.id}')">Penelitian</button>
-          </div>
         </div>
         <div class="tahqiq-hero-actions">
-          <button class="tahqiq-btn-action" onclick="adjustArabicFontSize('${h.id}', -2)" title="Perkecil Ukuran Teks Arab" aria-label="Perkecil Ukuran Arab">A−</button>
-          <button class="tahqiq-btn-action" onclick="adjustArabicFontSize('${h.id}', 2)" title="Perbesar Ukuran Teks Arab" aria-label="Perbesar Ukuran Arab">A+</button>
-          <button class="tahqiq-btn-action desktop-only-action" onclick="copyMatanOnly('${h.id}', event)" title="Salin Matan Arab Saja">
-            <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="9" width="13" height="13" rx="2" ry="2"></rect><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path></svg>
-            Salin Arab
-          </button>
-          <button class="tahqiq-btn-action desktop-only-action" onclick="copyHadithReport('${h.id}')" title="Salin Laporan Hadis Lengkap (Arab + Latin + Terjemahan)">
-            <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"></path><polyline points="14 2 14 8 20 8"></polyline><line x1="16" y1="13" x2="8" y2="13"></line><line x1="16" y1="17" x2="8" y2="17"></line></svg>
-            Salin Lengkap
-          </button>
-          <button class="tahqiq-btn-action desktop-only-action" onclick="copyCitationFootnote('${h.id}', event)" title="Salin Format Sitasi Ilmiah (Catatan Kaki)">
-            <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M16 4h2a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2h2"></path><rect x="8" y="2" width="8" height="4" rx="1" ry="1"></rect></svg>
-            Sitasi
+          <button class="tahqiq-btn-action font-step-btn" onclick="adjustArabicFontSize('${h.id}', -2)" title="Perkecil Font Arab" aria-label="Perkecil Font Arab">A−</button>
+          <button class="tahqiq-btn-action font-step-btn" onclick="adjustArabicFontSize('${h.id}', 2)" title="Perbesar Font Arab" aria-label="Perbesar Font Arab">A+</button>
+          <button class="tahqiq-btn-action quick-copy-btn" onclick="copyHadithText('${h.id}', event)" title="Salin Matan &amp; Terjemah">
+            <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="9" width="13" height="13" rx="2" ry="2"></rect><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path></svg>
+            <span>Salin</span>
           </button>
           <button class="tahqiq-btn-action desktop-only-action" onclick="openFocusMode('${h.id}')" title="Mode Baca Khusyuk / Fokus (Ctrl+Shift+F)">
-            <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"></path><circle cx="12" cy="12" r="3"></circle></svg>
-            Fokus
+            <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"></path><circle cx="12" cy="12" r="3"></circle></svg>
+            <span>Fokus</span>
           </button>
-          <button class="tahqiq-btn-action desktop-only-action" onclick="shareWhatsApp('${h.id}')" title="Bagikan ke WhatsApp">
-            <svg width="12" height="12" viewBox="0 0 24 24" fill="currentColor"><path d="M.057 24l1.687-6.163a11.867 11.867 0 0 1-1.587-5.946C.16 5.335 5.495 0 12.05 0a11.82 11.82 0 0 1 8.413 3.488 11.82 11.82 0 0 1 3.48 8.414c-.003 6.557-5.338 11.892-11.893 11.892a11.9 11.9 0 0 1-5.688-1.448L.057 24zM12.05 21.84c1.79 0 3.462-.476 4.96-1.31l.35-.21 3.556 1.868-.953-3.39.232-.383a9.84 9.84 0 0 0 1.62-5.43c-.003-5.45-4.44-9.888-9.89-9.888-2.645 0-5.13 1.03-7.008 2.908a9.83 9.83 0 0 0-2.88 7.01c.003 5.45 4.44 9.888 9.89 9.888z"/></svg>
-            WhatsApp
+          <button class="tahqiq-btn-action action-menu-trigger" onclick="openHadithActionSheet('${h.id}')" title="Menu Opsi &amp; Berbagi Hadis" aria-label="Menu Opsi Hadis">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="1.5"></circle><circle cx="12" cy="5" r="1.5"></circle><circle cx="12" cy="19" r="1.5"></circle></svg>
+            <span class="desktop-only-text">Menu</span>
           </button>
-          <!-- Mobile Overflow Button (§77 & §93) -->
-          <button class="tahqiq-btn-action mobile-overflow-btn" onclick="openHadithActionSheet('${h.id}')" title="Menu Opsi Hadis" aria-label="Menu Opsi Hadis">
-            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="1"></circle><circle cx="19" cy="12" r="1"></circle><circle cx="5" cy="12" r="1"></circle></svg>
-          </button>
-          
         </div>
       </div>
       <div class="tahqiq-matan-arabic arabic" id="matan-block-${h.id}">${highlightedArabic}</div>
@@ -2666,10 +2640,6 @@ function buildCardDetailContent(h, q = "") {
         <button class="tab-btn active" role="tab" onclick="switchTab('sanad', this)">
           <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="6" y1="3" x2="6" y2="15"></line><circle cx="18" cy="6" r="3"></circle><circle cx="6" cy="18" r="3"></circle><path d="M18 9a9 9 0 0 1-9 9"></path></svg>
           Silsilah Sanad
-        </button>
-        <button class="tab-btn" role="tab" onclick="switchTab('hukum', this)">
-          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"></path><polyline points="9 12 11 14 15 10"></polyline></svg>
-          Status &amp; Nuqqād
         </button>
         <button class="tab-btn" role="tab" onclick="switchTab('faidah', this)">
           <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2z"></path><path d="M22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z"></path></svg>
@@ -2695,8 +2665,8 @@ function buildCardDetailContent(h, q = "") {
       ${sanadTreeHtml}
     </div>
 
-    <!-- TAB PANEL 2: STATUS HUKUM & NUQQĀD -->
-    <div class="tab-panel tab-panel-hukum">
+    <!-- TAB PANEL 2: STATUS HUKUM & NUQQĀD (HIDDEN BY REQUEST) -->
+    <div class="tab-panel tab-panel-hukum" style="display: none !important;">
       <div class="hukum-auth-card">
         <div class="hukum-auth-title">
           <div>
@@ -3614,12 +3584,14 @@ function renderRawiExplorer() {
   } else {
     html += '<div class="rawi-grid">';
     for (const [k, v] of top) {
-      const name = v[0] || k;
+      let name = v[0] || k;
+      if (name === 'Bapakku' || k === 'Bapakku') name = 'Abī (Ayah Rawī)';
       const role = canonRole(v[1] || '');
       const cnt = v[2] || 0;
       const books = v[3] || [];
       const grades = v[4] || [0,0,0,0];
       const roleCls = role.toLowerCase().replace(/[^a-z]/g, '');
+      const fmtG = n => (n >= 1000 ? (n / 1000).toFixed(1).replace('.0', '') + 'rb' : String(n || 0));
       html += `
         <div class="rawi-card" onclick="openRawiProfile('${encodeURIComponent(k)}')">
           <div class="rawi-card-top">
@@ -3634,9 +3606,9 @@ function renderRawiExplorer() {
             ${(books || []).map(b => `<span class="rawi-book-tag">${escapeHtml(b)}</span>`).join('')}
           </div>
           <div class="rawi-grades-row">
-            <span class="rawi-grade-pill sahih">Sahih ${grades[0]}</span>
-            <span class="rawi-grade-pill hasan">Hasan ${grades[1]}</span>
-            <span class="rawi-grade-pill dhaif">Dhaif ${grades[2]}</span>
+            <span class="rawi-grade-pill sahih">Ṣaḥīḥ ${fmtG(grades[0])}</span>
+            <span class="rawi-grade-pill hasan">Ḥasan ${fmtG(grades[1])}</span>
+            <span class="rawi-grade-pill dhaif">Ḍa‘īf ${fmtG(grades[2])}</span>
           </div>
         </div>`;
     }

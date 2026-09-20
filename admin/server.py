@@ -43,6 +43,7 @@ from pipeline.ai_studio import (
     load_config, save_config, fetch_9router_models, group_models,
     translate_and_extract_faedah, save_to_database, call_ai
 )
+from pipeline.purify_corpus import sanitize_terjemah, sanitize_fawaid
 
 def is_batch_running():
     global BATCH_PROCESS
@@ -5165,9 +5166,14 @@ class Handler(BaseHTTPRequestHandler):
                 elif mutarjim_out:
                     clean_terjemah = mutarjim_out.strip()
 
+            # Ambil naskah asli dari raw_json untuk fallback/verifikasi
+            row_raw = con.execute("SELECT raw_json FROM hadis WHERE id = ?", (hid,)).fetchone()
+            raw_data = json.loads(row_raw[0]) if (row_raw and row_raw[0]) else {}
+            raw_tr = raw_data.get('terjemah') or raw_data.get('terjemahan') or ''
+            raw_fw = raw_data.get('fawaid')
+
             if clean_terjemah:
-                clean_terjemah = re.sub(r'(?m)^Saya\s+[^\n]*\n*', '', clean_terjemah).strip()
-                clean_terjemah = re.sub(r'(?m)^Berikut\s+[^\n]*\n*', '', clean_terjemah).strip()
+                clean_terjemah, _ = sanitize_terjemah(hid, clean_terjemah, raw_tr)
 
             # Ekstrak fawaid jika ada
             syarih_out = ""
@@ -5177,8 +5183,7 @@ class Handler(BaseHTTPRequestHandler):
             if not clean_fawaid and "## Fawā'id" in save_text:
                 clean_fawaid = save_text.split("## Fawā'id", 1)[1].split("##")[0].strip()
             if clean_fawaid:
-                clean_fawaid = re.sub(r'(?m)^Saya\s+[^\n]*\n*', '', clean_fawaid).strip()
-                clean_fawaid = re.sub(r'(?m)^Berikut\s+[^\n]*\n*', '', clean_fawaid).strip()
+                clean_fawaid, _ = sanitize_fawaid(hid, clean_fawaid, raw_fw)
 
             # Selalu perbarui status ke 'terjemah_ai' di tabel hadis
             sql_parts = ["data_status = 'terjemah_ai'"]
@@ -5216,46 +5221,18 @@ class Handler(BaseHTTPRequestHandler):
         if u.path == '/api/ai_gallery_audit/clean_heuristics':
             try:
                 rows = con.execute("""
-                    SELECT id, terjemah, fawaid FROM hadis 
+                    SELECT id, terjemah, fawaid, raw_json FROM hadis 
                     WHERE data_status='terjemah_ai'
                 """).fetchall()
 
                 cleaned_updates = []
-                for hid_item, tr, fw in rows:
-                    new_tr = tr or ''
-                    new_fw = fw or ''
+                for hid_item, tr, fw, rj_str in rows:
+                    raw_data = json.loads(rj_str) if rj_str else {}
+                    raw_tr = raw_data.get('terjemah') or raw_data.get('terjemahan') or ''
+                    raw_fw = raw_data.get('fawaid')
 
-                    # 1. Bersihkan pembuka bot
-                    new_tr = re.sub(r'(?i)^(?:\s*#+\s*Terjemahan\s*\n*)?(?:Berikut\s+(?:adalah\s+)?(?:terjemahan\s+)?(?:hadis\s+)?(?:ini\s*)?:?\s*\n*|Berikut\s+ini\s+[^\n]*:?\s*\n*|Saya\s+(?:akan\s+)?(?:menerjemahkan|bantu)[^\n]*:?\s*\n*|Sure,?[^\n]*\n*|Here\s+is[^\n]*\n*|\[Translation[^\]]*\]\s*|The\s+user\s+[^\n]*\n*)', '', new_tr).strip()
-                    new_fw = re.sub(r'(?i)^(?:\s*#+\s*Faw[aā]’id\s*\n*)?(?:Berikut\s+(?:adalah\s+)?(?:faedah|fawaid|intisari)[^\n]*:?\s*\n*|Saya\s+[^\n]*\n*)', '', new_fw).strip()
-
-                    # 2. Bersihkan frasa kebocoran bahasa Inggris
-                    eng_fixes = [
-                        (r'\b(?:It\s+was\s+narrated\s+(?:by|from)|Narrated\s+(?:by|from)|Narrated)\b', 'Diriwayatkan dari'),
-                        (r'\bAccording\s+to\b', 'Menurut riwayat'),
-                        (r'\bThe\s+Messenger\s+of\s+Allah\s+(?:\([^\)]*\)\s+)?said\b', 'Rasulullah ﷺ bersabda'),
-                        (r'\bThe\s+Prophet\s+(?:\([^\)]*\)\s+)?said\b', 'Nabi ﷺ bersabda'),
-                        (r'\bpeace\s+be\s+upon\s+him\b', 'ṣallallāhu ‘alayhi wa sallam'),
-                        (r'\bmay\s+Allah\s+be\s+pleased\s+with\s+him\b', 'raḍiyallāhu ‘anhu'),
-                        (r'\bmay\s+Allah\s+have\s+mercy\s+on\s+him\b', 'raḥimahullāh'),
-                        (r'\bIn\s+the\s+name\s+of\s+Allah\b', 'Bismillāh'),
-                    ]
-                    for pat, rep in eng_fixes:
-                        new_tr = re.sub(pat, rep, new_tr, flags=re.IGNORECASE)
-
-                    # 3. Normalisasi rawi nyasar di fawaid
-                    if new_fw.startswith('["') and ('bin ' in new_fw or '‘' in new_fw or 'ibn ' in new_fw.lower()) and not any(k in new_fw.lower() for k in ['hukum', 'sunnah', 'keutamaan', 'anjuran', 'larangan', 'pelajaran', 'hikmah', 'faidah', 'wajib', 'makruh']):
-                        try:
-                            rawis = json.loads(new_fw)
-                            if isinstance(rawis, list) and len(rawis) > 1:
-                                sanad_chain_str = " ──> ".join(str(x) for x in rawis)
-                                new_fw = json.dumps([f"Hadis ini diriwayatkan melalui rangkaian perawi tsiqah mu'tamad: {sanad_chain_str}"], ensure_ascii=False)
-                        except Exception:
-                            pass
-
-                    # 4. Normalisasi awalan Arab salah tempat di terjemahan (contoh: Hadis 2)
-                    if new_tr.startswith('الحارث بن هشام') or new_tr.startswith('حدثنا'):
-                        new_tr = re.sub(r'^[\u0600-\u06FF\s]+(?:رضي الله عنه\s*)?(?:سPertanyaan|Pertanyaan|ia berkata|berkata)?\s*[:\-\—]?\s*', 'Al-Harits bin Hisyam radhiyallahu \'anhu bertanya kepada Rasulullah ﷺ: ', new_tr).strip()
+                    new_tr, _ = sanitize_terjemah(hid_item, tr, raw_tr)
+                    new_fw, _ = sanitize_fawaid(hid_item, fw, raw_fw)
 
                     if (new_tr != tr) or (new_fw != fw):
                         cleaned_updates.append((new_tr, new_fw, hid_item))
