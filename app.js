@@ -417,7 +417,7 @@ function initSearchWorker() {
   if (typeof Worker === 'undefined') return;
   try {
     if (searchWorker) return;
-    searchWorker = new Worker('searchWorker.js?v=105');
+    searchWorker = new Worker('searchWorker.js?v=106');
     searchWorker.onmessage = function(event) {
       const data = event.data;
       if (!data) return;
@@ -5194,6 +5194,7 @@ function showRawiDetail(nameTr, nameAr, role, status) {
   const body = document.getElementById('rawi-modal-body');
   if (modal && body) {
     body.innerHTML = rawiHtml;
+    modal.style.display = 'flex';
     modal.classList.add('active');
   }
 }
@@ -5213,7 +5214,10 @@ function openRawiInExplorer(rawiName) {
 
 function closeRawiModal(e) {
   const modal = document.getElementById('rawi-modal');
-  if (modal) modal.classList.remove('active');
+  if (modal) {
+    modal.classList.remove('active');
+    modal.style.display = 'none';
+  }
 }
 
 // 2. UNIVERSAL MOBILE BOTTOM SHEET CONTROLLER (§93)
@@ -5596,7 +5600,105 @@ function executePaletteItem(index) {
   }
 }
 
-// 7. RIWAYAT COMPARISON CONTROLLER (§16, §25, §95)
+// // ==========================================================================
+// EPIK 2.2: WORD-LEVEL DIFF ENGINE FOR HADITH MATAN (§4.4 C-7 & FR-D3)
+// ==========================================================================
+function stripHarakatForDiff(str) {
+  if (!str) return '';
+  return str
+    .replace(/[\u064B-\u065F\u0670\u0640]/g, '') // strip harakat, sukun, shaddah, tatweel
+    .replace(/[إأآٱ]/g, 'ا')
+    .replace(/[ة]/g, 'ه')
+    .replace(/[ى]/g, 'ي')
+    .replace(/[^\u0621-\u064A\w]/g, '')
+    .trim();
+}
+
+function computeWordLevelDiff(textA, textB) {
+  const wordsA = (textA || '').trim().split(/\s+/).filter(Boolean);
+  const wordsB = (textB || '').trim().split(/\s+/).filter(Boolean);
+  
+  const normA = wordsA.map(stripHarakatForDiff);
+  const normB = wordsB.map(stripHarakatForDiff);
+  
+  const m = normA.length;
+  const n = normB.length;
+  
+  // LCS Dynamic Programming Table
+  const dp = Array.from({ length: m + 1 }, () => new Uint16Array(n + 1));
+  
+  for (let i = 0; i < m; i++) {
+    for (let j = 0; j < n; j++) {
+      if (normA[i] === normB[j] && normA[i] !== '') {
+        dp[i + 1][j + 1] = dp[i][j] + 1;
+      } else {
+        dp[i + 1][j + 1] = Math.max(dp[i + 1][j], dp[i][j + 1]);
+      }
+    }
+  }
+  
+  let i = m;
+  let j = n;
+  const diffA = [];
+  const diffB = [];
+  let sameCount = 0;
+  
+  while (i > 0 || j > 0) {
+    if (i > 0 && j > 0 && normA[i - 1] === normB[j - 1] && normA[i - 1] !== '') {
+      diffA.unshift({ type: 'same', text: wordsA[i - 1] });
+      diffB.unshift({ type: 'same', text: wordsB[j - 1] });
+      sameCount++;
+      i--;
+      j--;
+    } else if (j > 0 && (i === 0 || dp[i][j - 1] >= dp[i - 1][j])) {
+      diffB.unshift({ type: 'added', text: wordsB[j - 1] });
+      j--;
+    } else if (i > 0 && (j === 0 || dp[i][j - 1] < dp[i - 1][j])) {
+      diffA.unshift({ type: 'omitted', text: wordsA[i - 1] });
+      i--;
+    }
+  }
+  
+  const maxLen = Math.max(wordsA.length, wordsB.length, 1);
+  const similarityScore = Math.round((sameCount / maxLen) * 100);
+  
+  return {
+    diffA,
+    diffB,
+    similarityScore,
+    totalA: wordsA.length,
+    totalB: wordsB.length,
+    sameCount
+  };
+}
+
+function renderDiffTokenHtml(tokens) {
+  return tokens.map(t => {
+    if (t.type === 'same') {
+      return `<span>${escapeHtml(t.text)}</span>`;
+    }
+    if (t.type === 'added') {
+      return `<span class="matan-diff-added" title="Lafaz Tambahan / Varian Redaksi">${escapeHtml(t.text)}</span>`;
+    }
+    if (t.type === 'omitted') {
+      return `<span class="matan-diff-omitted" title="Tidak Tercantum di Riwayat Pembanding">${escapeHtml(t.text)}</span>`;
+    }
+    return escapeHtml(t.text);
+  }).join(' ');
+}
+
+function switchDiffView(mode, btn) {
+  const grid = document.getElementById('diff-split-grid');
+  if (!grid) return;
+  grid.classList.remove('view-a', 'view-b');
+  if (mode === 'a') grid.classList.add('view-a');
+  else if (mode === 'b') grid.classList.add('view-b');
+  
+  document.querySelectorAll('.matan-diff-mobile-nav .diff-nav-btn').forEach(b => b.classList.remove('active'));
+  if (btn) btn.classList.add('active');
+}
+
+// 7. RIWAYAT COMPARISON CONTROLLER (§16, §25, §95 & C-7)
 async function openParallelCompare(mainId, otherId) {
   const mainHadith = findHadith(mainId);
   const otherHadith = findHadith(otherId);
@@ -5618,66 +5720,106 @@ async function openParallelCompare(mainId, otherId) {
     titleEl.textContent = `Komparasi Redaksi: Hadis #${mainHadith.id} vs #${otherHadith.id}`;
   }
   
-  const wordsMain = (mainHadith.arabic || '').split(/\s+/);
-  const wordsOther = (otherHadith.arabic || '').split(/\s+/);
-  const otherSet = new Set(wordsOther);
+  const diff = computeWordLevelDiff(mainHadith.arabic || '', otherHadith.arabic || '');
+  const renderedA = renderDiffTokenHtml(diff.diffA);
+  const renderedB = renderDiffTokenHtml(diff.diffB);
   
-  const highlightedMain = wordsMain.map(w => otherSet.has(w) ? w : `<span class="matan-diff-highlight">${w}</span>`).join(' ');
-  const mainSet = new Set(wordsMain);
-  const highlightedOther = wordsOther.map(w => mainSet.has(w) ? w : `<span class="matan-diff-highlight">${w}</span>`).join(' ');
+  const sourceA = (mainHadith.sources && mainHadith.sources[0]) ? mainHadith.sources[0] : `Hadis #${mainHadith.id}`;
+  const sourceB = (otherHadith.sources && otherHadith.sources[0]) ? otherHadith.sources[0] : `Hadis #${otherHadith.id}`;
+  
+  const rawiAwalA = mainHadith.rawi_awal || (mainHadith.sanad && mainHadith.sanad.length > 1 ? mainHadith.sanad[1].name_translit : '-');
+  const rawiAwalB = otherHadith.rawi_awal || (otherHadith.sanad && otherHadith.sanad.length > 1 ? otherHadith.sanad[1].name_translit : '-');
   
   bodyEl.innerHTML = `
-    <div style="font-size: 12.5px; color: var(--studio-muted); margin-bottom: 16px; line-height: 1.5;">
-      Menampilkan perbandingan redaksi matan nabawi secara berdampingan. Lafaz atau kata pembeda diberi penekanan warna hangat:
-    </div>
-    <div class="compare-table-wrap">
-      <table class="compare-table">
-        <thead>
-          <tr>
-            <th class="compare-th" style="width: 50%;">
-              <div style="font-size: 11px; text-transform: uppercase; color: var(--studio-accent); font-weight: 700;">Riwayat Utama</div>
-              <div style="font-size: 14px; color: var(--studio-primary); font-weight: 700;">
-                ${mainHadith.sources && mainHadith.sources[0] ? mainHadith.sources[0] : ('Hadis #' + mainHadith.id)}
-              </div>
-              <span class="badge ${getBadgeClass(mainHadith.status)}" style="font-size: 10px; margin-top: 4px;">${getBadgeTranslitLabel(mainHadith.status)}</span>
-            </th>
-            <th class="compare-th" style="width: 50%;">
-              <div style="font-size: 11px; text-transform: uppercase; color: var(--studio-accent); font-weight: 700;">Riwayat Pembanding</div>
-              <div style="font-size: 14px; color: var(--studio-primary); font-weight: 700;">
-                ${otherHadith.sources && otherHadith.sources[0] ? otherHadith.sources[0] : ('Hadis #' + otherHadith.id)}
-              </div>
-              <span class="badge ${getBadgeClass(otherHadith.status)}" style="font-size: 10px; margin-top: 4px;">${getBadgeTranslitLabel(otherHadith.status)}</span>
-            </th>
-          </tr>
-        </thead>
-        <tbody>
-          <tr>
-            <td class="compare-td compare-arabic-cell">${highlightedMain}</td>
-            <td class="compare-td compare-arabic-cell">${highlightedOther}</td>
-          </tr>
-          <tr>
-            <td class="compare-td" style="font-size: 12.5px; line-height: 1.6; color: var(--studio-secondary); background: var(--studio-deck);">
-              <strong>Terjemahan:</strong><br>${mainHadith.terjemah}
-            </td>
-            <td class="compare-td" style="font-size: 12.5px; line-height: 1.6; color: var(--studio-secondary); background: var(--studio-deck);">
-              <strong>Terjemahan:</strong><br>${otherHadith.terjemah}
-            </td>
-          </tr>
-          <tr>
-            <td class="compare-td" style="font-size: 11.5px; color: var(--studio-muted);">
-              <strong>Sahabat Perdana:</strong> ${mainHadith.rawi_awal || (mainHadith.sanad && mainHadith.sanad.length > 1 ? mainHadith.sanad[1].name_translit : '-')}
-            </td>
-            <td class="compare-td" style="font-size: 11.5px; color: var(--studio-muted);">
-              <strong>Sahabat Perdana:</strong> ${otherHadith.rawi_awal || (otherHadith.sanad && otherHadith.sanad.length > 1 ? otherHadith.sanad[1].name_translit : '-')}
-            </td>
-          </tr>
-        </tbody>
-      </table>
+    <div class="matan-diff-card">
+      <div class="matan-diff-stats-bar">
+        <div style="display:flex; align-items:center; gap:8px; flex-wrap:wrap;">
+          <span style="font-weight:700; color:var(--studio-primary);">Tingkat Kemiripan Redaksi:</span>
+          <span style="font-weight:700; color:var(--studio-accent);">${diff.similarityScore}%</span>
+          <span style="color:var(--studio-muted);">(${diff.sameCount} lafaz bersesuaian)</span>
+        </div>
+        <div style="display:flex; gap:10px; align-items:center; flex-wrap:wrap; font-size:11.5px; color:var(--studio-muted);">
+          <span><span class="matan-diff-added" style="font-size:10px;">Lafaz Tambahan</span></span>
+          <span><span class="matan-diff-omitted" style="font-size:10px;">Lafaz Omitted</span></span>
+        </div>
+      </div>
+
+      <div class="matan-diff-mobile-nav">
+        <button class="diff-nav-btn active" onclick="switchDiffView('split', this)">Berdampingan</button>
+        <button class="diff-nav-btn" onclick="switchDiffView('a', this)">Riwayat A</button>
+        <button class="diff-nav-btn" onclick="switchDiffView('b', this)">Riwayat B</button>
+      </div>
+
+      <div class="matan-diff-grid" id="diff-split-grid">
+        <!-- Kolom A: Riwayat Utama -->
+        <div class="matan-diff-pane pane-a">
+          <div class="matan-diff-pane-header">
+            <div>
+              <div style="font-size:10.5px; font-weight:700; text-transform:uppercase; color:var(--studio-accent);">Riwayat Utama (A)</div>
+              <div style="font-size:13.5px; font-weight:700; color:var(--studio-primary);">${escapeHtml(sourceA)}</div>
+            </div>
+            <span class="badge ${getBadgeClass(mainHadith.status)}" style="font-size:10px;">${getBadgeTranslitLabel(mainHadith.status)}</span>
+          </div>
+          <div class="matan-diff-pane-body" id="diff-pane-a-body">
+            <div class="matan-diff-arabic-text arabic">${renderedA}</div>
+          </div>
+          <div class="matan-diff-meta-box">
+            <div style="font-weight:600; margin-bottom:3px; color:var(--studio-primary);">Terjemahan:</div>
+            <div>${escapeHtml(mainHadith.terjemah || 'Terjemahan resmi belum tersedia.')}</div>
+            <div style="margin-top:6px; font-size:11.5px; color:var(--studio-muted);">
+              <strong>Jalur Sahabat:</strong> ${escapeHtml(rawiAwalA)}
+            </div>
+          </div>
+        </div>
+
+        <!-- Kolom B: Riwayat Pembanding -->
+        <div class="matan-diff-pane pane-b">
+          <div class="matan-diff-pane-header">
+            <div>
+              <div style="font-size:10.5px; font-weight:700; text-transform:uppercase; color:var(--studio-accent);">Riwayat Pembanding (B)</div>
+              <div style="font-size:13.5px; font-weight:700; color:var(--studio-primary);">${escapeHtml(sourceB)}</div>
+            </div>
+            <span class="badge ${getBadgeClass(otherHadith.status)}" style="font-size:10px;">${getBadgeTranslitLabel(otherHadith.status)}</span>
+          </div>
+          <div class="matan-diff-pane-body" id="diff-pane-b-body">
+            <div class="matan-diff-arabic-text arabic">${renderedB}</div>
+          </div>
+          <div class="matan-diff-meta-box">
+            <div style="font-weight:600; margin-bottom:3px; color:var(--studio-primary);">Terjemahan:</div>
+            <div>${escapeHtml(otherHadith.terjemah || 'Terjemahan resmi belum tersedia.')}</div>
+            <div style="margin-top:6px; font-size:11.5px; color:var(--studio-muted);">
+              <strong>Jalur Sahabat:</strong> ${escapeHtml(rawiAwalB)}
+            </div>
+          </div>
+        </div>
+      </div>
     </div>
   `;
   
   overlay.style.display = 'flex';
+  overlay.classList.add('active');
   document.body.style.overflow = 'hidden';
+
+  // Desktop sync scrolling
+  const paneA = document.getElementById('diff-pane-a-body');
+  const paneB = document.getElementById('diff-pane-b-body');
+  if (paneA && paneB) {
+    let isSyncing = false;
+    paneA.onscroll = () => {
+      if (!isSyncing && window.innerWidth > 768) {
+        isSyncing = true;
+        paneB.scrollTop = paneA.scrollTop;
+        setTimeout(() => isSyncing = false, 50);
+      }
+    };
+    paneB.onscroll = () => {
+      if (!isSyncing && window.innerWidth > 768) {
+        isSyncing = true;
+        paneA.scrollTop = paneB.scrollTop;
+        setTimeout(() => isSyncing = false, 50);
+      }
+    };
+  }
 }
 
 function openRiwayatComparison(mainId) {
@@ -5693,7 +5835,10 @@ function openRiwayatComparison(mainId) {
 
 function closeRiwayatComparison() {
   const overlay = document.getElementById('riwayat-compare-overlay');
-  if (overlay) overlay.style.display = 'none';
+  if (overlay) {
+    overlay.style.display = 'none';
+    overlay.classList.remove('active');
+  }
   document.body.style.overflow = '';
 }
 
