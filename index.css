@@ -17,10 +17,13 @@ html {
   font-size: 16px;
   scroll-behavior: smooth;
   -webkit-text-size-adjust: 100%;
+  overflow-x: hidden;
+  max-width: 100vw;
 }
 
 body {
   width: 100%;
+  max-width: 100vw;
   min-height: 100vh;
   font-family: var(--font-sans);
   background-color: var(--studio-bg);
@@ -447,6 +450,7 @@ html.light-theme .header {
   background: var(--studio-accent-cta);
   color: #ffffff;
   border: none;
+  min-height: 44px;
   padding: 10px 18px;
   border-radius: 8px;
   font-weight: 600;
@@ -455,6 +459,9 @@ html.light-theme .header {
   transition: background 0.15s;
   white-space: nowrap;
   flex-shrink: 0;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
 }
 
 .search-btn:hover {
@@ -465,13 +472,15 @@ html.light-theme .header {
   background: transparent;
   border: none;
   color: var(--studio-muted);
+  min-width: 44px;
+  min-height: 44px;
   padding: 6px;
   cursor: pointer;
   border-radius: 6px;
   display: flex;
   align-items: center;
   justify-content: center;
-  transition: color 0.15s;
+  transition: color 0.15s, background 0.15s;
 }
 
 .clear-btn:hover, .kb-trigger-btn:hover {
@@ -700,13 +709,20 @@ html.light-theme .sticky-search-container {
 .hadis-text.arabic {
   font-family: var(--font-arabic);
   font-size: 22px;
-  line-height: 2.2;
+  line-height: 2.25;
   color: var(--studio-primary);
   direction: rtl;
   text-align: right;
   margin-bottom: 12px;
   word-break: break-word;
   overflow-wrap: break-word;
+  letter-spacing: 0;
+  word-spacing: 0.05em;
+  font-feature-settings: "liga" 1, "calt" 1, "kern" 1;
+  text-rendering: optimizeLegibility;
+  padding-block: 0.25em;
+  hyphens: none;
+  unicode-bidi: isolate;
 }
 
 .hadis-trans {
@@ -719,14 +735,16 @@ html.light-theme .sticky-search-container {
   display: flex;
   flex-direction: column;
   align-items: center;
-  gap: 10px;
+  gap: 8px;
   flex-shrink: 0;
   padding-top: 2px;
 }
 
 .bookmark-btn {
-  width: 34px;
-  height: 34px;
+  min-width: 44px;
+  min-height: 44px;
+  width: 44px;
+  height: 44px;
   border-radius: 8px;
   border: 1px solid var(--studio-border);
   background: var(--studio-deck);
@@ -849,6 +867,13 @@ html.light-theme .sticky-search-container {
   margin: 16px 0;
   word-break: break-word;
   overflow-wrap: break-word;
+  letter-spacing: 0;
+  word-spacing: 0.05em;
+  font-feature-settings: "liga" 1, "calt" 1, "kern" 1;
+  text-rendering: optimizeLegibility;
+  padding-block: 0.25em;
+  hyphens: none;
+  unicode-bidi: isolate;
 }
 
 .tahqiq-trans-block {
@@ -901,6 +926,7 @@ html.light-theme .sticky-search-container {
   align-items: center;
   gap: 6px;
   padding: 8px 16px;
+  min-height: 44px;
   border-radius: 8px;
   border: 1px solid transparent;
   background: transparent;
@@ -2281,7 +2307,14 @@ html.light-theme .sticky-search-container {
 
   .hadis-text.arabic {
     font-size: 20px;
-    line-height: 2.1;
+    line-height: 2.25;
+    padding-block: 0.25em;
+    letter-spacing: 0;
+    word-spacing: 0.05em;
+    font-feature-settings: "liga" 1, "calt" 1, "kern" 1;
+    text-rendering: optimizeLegibility;
+    hyphens: none;
+    overflow-wrap: break-word;
   }
 
   .tahqiq-hero-well {
@@ -2290,7 +2323,25 @@ html.light-theme .sticky-search-container {
 
   .tahqiq-matan-arabic.arabic {
     font-size: 21px;
-    line-height: 2.1;
+    line-height: 2.25;
+    padding-block: 0.25em;
+    letter-spacing: 0;
+    word-spacing: 0.05em;
+    font-feature-settings: "liga" 1, "calt" 1, "kern" 1;
+    text-rendering: optimizeLegibility;
+    hyphens: none;
+    overflow-wrap: break-word;
+  }
+
+  .tahqiq-btn-action {
+    min-height: 44px;
+    padding: 8px 14px;
+    font-size: 12.5px;
+  }
+
+  .font-step-btn {
+    min-width: 44px;
+    min-height: 44px;
   }
 
   .desktop-only-action {
@@ -2307,6 +2358,98 @@ html.light-theme .sticky-search-container {
 
   .bab-kitab-title-ar {
     font-size: 16px;
+  }
+}
+
+/* --------------------------------------------------------------------------
+   20b. EXTREME MOBILE VIEWPORTS AUDIT (360px - 480px, §NFR-8 & Epik 1.2)
+   -------------------------------------------------------------------------- */
+@media (max-width: 480px) {
+  .main, .hero, .about-wrap {
+    padding-left: 12px;
+    padding-right: 12px;
+    max-width: 100vw;
+    box-sizing: border-box;
+  }
+
+  .card-header {
+    padding: 12px;
+    gap: 8px;
+  }
+
+  .card-actions {
+    gap: 6px;
+  }
+
+  .bookmark-btn {
+    min-width: 44px;
+    min-height: 44px;
+    width: 44px;
+    height: 44px;
+  }
+
+  .search-box {
+    padding: 4px 6px;
+    gap: 4px;
+  }
+
+  .search-input {
+    font-size: 13.5px;
+  }
+
+  .tahqiq-hero-well {
+    padding: 12px;
+  }
+
+  .tahqiq-hero-header {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 8px;
+  }
+
+  .tahqiq-hero-actions {
+    width: 100%;
+    justify-content: flex-end;
+    gap: 6px;
+  }
+
+  .hadis-text.arabic {
+    font-size: 19px;
+    line-height: 2.25;
+  }
+
+  .tahqiq-matan-arabic.arabic {
+    font-size: 20px;
+    line-height: 2.25;
+  }
+
+  .tab-row {
+    gap: 4px;
+  }
+
+  .tab-btn {
+    min-height: 44px;
+    padding: 8px 12px;
+    font-size: 12px;
+  }
+
+  .sanad-spec-strip {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 6px;
+    padding: 8px 12px;
+  }
+
+  .spec-separator {
+    display: none;
+  }
+
+  .fawaid-card-body {
+    padding: 10px 12px;
+  }
+
+  .fawaid-point-row {
+    gap: 8px;
   }
 }
 
