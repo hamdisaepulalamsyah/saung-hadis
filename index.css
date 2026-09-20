@@ -2125,6 +2125,153 @@ html.light-theme .sticky-search-container {
 }
 
 /* --------------------------------------------------------------------------
+   16b. EPIK 2.3 (MODUL F) — EKSPOR SITASI ILMIAH MULTI-FORMAT
+   Aksen warm amber/gold (C-7). Tanpa merah/hijau. Basis spasi 4px.
+   -------------------------------------------------------------------------- */
+.citation-sheet {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.citation-seg {
+  display: flex;
+  gap: 4px;
+  background: var(--studio-deck);
+  border: 1px solid var(--studio-border);
+  border-radius: 10px;
+  padding: 4px;
+}
+
+.citation-seg-btn {
+  flex: 1;
+  min-height: 44px;
+  padding: 8px 8px;
+  border: none;
+  background: transparent;
+  color: var(--studio-muted);
+  font-size: 12px;
+  font-weight: 600;
+  border-radius: 7px;
+  cursor: pointer;
+  transition: background 0.15s, color 0.15s;
+  font-family: var(--font-sans);
+}
+
+.citation-seg-btn:hover {
+  color: var(--studio-secondary);
+}
+
+.citation-seg-btn.active {
+  background: var(--studio-accent-subtle);
+  color: var(--studio-accent);
+  border: 1px solid var(--studio-accent-border);
+}
+
+.citation-preview-card {
+  background: var(--studio-deck);
+  border: 1px solid var(--studio-border);
+  border-left: 3px solid var(--studio-accent);
+  border-radius: 10px;
+  padding: 16px;
+}
+
+.citation-preview-label {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 11px;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  color: var(--studio-accent);
+  margin-bottom: 12px;
+}
+
+.citation-book-hint {
+  color: var(--studio-muted);
+  text-transform: none;
+  letter-spacing: 0;
+  font-weight: 600;
+}
+
+.citation-preview-body {
+  font-size: 14px;
+  line-height: 1.7;
+  color: var(--studio-secondary);
+  margin: 0;
+  word-break: break-word;
+  font-family: var(--font-sans);
+}
+
+.citation-meta-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.citation-meta-chip {
+  font-size: 12px;
+  color: var(--studio-muted);
+  background: var(--studio-surface);
+  border: 1px solid var(--studio-border);
+  border-radius: 999px;
+  padding: 6px 12px;
+}
+
+.citation-meta-chip strong {
+  color: var(--studio-secondary);
+  font-weight: 700;
+}
+
+.citation-actions {
+  display: flex;
+}
+
+.citation-copy-primary {
+  flex: 1;
+  min-height: 44px;
+  justify-content: center;
+  background: var(--studio-accent-subtle);
+  border-color: var(--studio-accent-border);
+  color: var(--studio-accent);
+  font-size: 13px;
+  font-weight: 700;
+}
+
+.citation-copy-primary:hover {
+  background: var(--studio-accent);
+  color: var(--studio-bg);
+  border-color: var(--studio-accent);
+}
+
+.citation-tip {
+  font-size: 11px;
+  line-height: 1.6;
+  color: var(--studio-muted);
+  margin: 0;
+  text-align: center;
+}
+
+.citation-tip strong {
+  color: var(--studio-secondary);
+  font-weight: 600;
+}
+
+/* Tombol sitasi di hero detail */
+.cite-btn {
+  color: var(--studio-accent);
+  border-color: var(--studio-accent-border);
+  background: var(--studio-accent-subtle);
+}
+
+.cite-btn:hover {
+  background: var(--studio-accent);
+  color: var(--studio-bg);
+  border-color: var(--studio-accent);
+}
+
+/* --------------------------------------------------------------------------
    17. COMMAND PALETTE (CTRL+K)
    -------------------------------------------------------------------------- */
 .palette-backdrop {

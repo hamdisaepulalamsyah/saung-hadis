@@ -2859,6 +2859,10 @@ function buildCardDetailContent(h, q = "") {
             <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="9" width="13" height="13" rx="2" ry="2"></rect><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path></svg>
             <span>Salin</span>
           </button>
+          <button class="tahqiq-btn-action cite-btn" onclick="openCitationSheet('${h.id}')" title="Ekspor Sitasi Ilmiah (Footnote PTKIN, APA 7th, Turabian)" aria-label="Ekspor Sitasi Ilmiah">
+            <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 21c3 0 7-1 7-8V5c0-1.25-.756-2.017-2-2H4c-1.25 0-2 .75-2 1.972V11c0 1.25.75 2 2 2 1 0 1 0 1 1v1c0 1-1 2-2 2s-1 .008-1 1.031V20c0 1 0 1 1 1z"></path><path d="M15 21c3 0 7-1 7-8V5c0-1.25-.757-2.017-2-2h-4c-1.25 0-2 .75-2 1.972V11c0 1.25.75 2 2 2h.75c0 2.25.25 4-2.75 4v3c0 1 0 1 1 1z"></path></svg>
+            <span>Sitasi</span>
+          </button>
           <button class="tahqiq-btn-action desktop-only-action" onclick="openFocusMode('${h.id}')" title="Mode Baca Khusyuk / Fokus (Ctrl+Shift+F)">
             <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"></path><circle cx="12" cy="12" r="3"></circle></svg>
             <span>Fokus</span>
@@ -5297,36 +5301,235 @@ async function copyTranslationOnly(id, event) {
   }
 }
 
+// ==========================================================================
+// EPIK 2.3 (MODUL F) — EKSPOR SITASI ILMIAH MULTI-FORMAT
+// Standar: Footnote PTKIN/Kemenag, APA 7th Edition, Turabian (Notes-Biblio).
+// Transliterasi memakai TRANSLIT_REGISTRY (ALA-LC) + getRomanization (Camel Lab).
+// Catatan C-7: seluruh aksen UI memakai token warm amber / gold (--studio-accent).
+// ==========================================================================
+
+// Peta kunci registry kitab dari nama kitab (translit / Indonesia) → kunci TRANSLIT_REGISTRY.books
+const CITATION_BOOKKEY_MAP = [
+  { keys: ['bukhari', 'bukhārī'], reg: 'bukhari' },
+  { keys: ['muslim'], reg: 'muslim' },
+  { keys: ['tirmidzi', 'tirmidhi', 'tirmidhī'], reg: 'tirmidhi' },
+  { keys: ['abu dawud', 'abi dawud', 'dāwud', 'dawud'], reg: 'abi_dawud' },
+  { keys: ['nasai', 'nasā'], reg: 'an_nasai' },
+  { keys: ['ibnu majah', 'ibn majah', 'mājah'], reg: 'ibn_majah' },
+  { keys: ['ahmad'], reg: 'ahmad' },
+  { keys: ['malik', 'mālik'], reg: 'malik' },
+  { keys: ['darimi', 'dārimī'], reg: 'darimi' }
+];
+
+// Ambil entri registry kitab dari sebuah teks nama kitab (return objek registry atau null)
+function resolveBookRegistry(bookText) {
+  if (!bookText) return null;
+  const low = String(bookText).toLowerCase();
+  for (const item of CITATION_BOOKKEY_MAP) {
+    if (item.keys.some(k => low.includes(k))) {
+      return { key: item.reg, data: TRANSLIT_REGISTRY.books[item.reg] };
+    }
+  }
+  return null;
+}
+
+// Ekstrak nomor hadis dari berbagai bentuk sumber ("Ṣaḥīḥ al-Bukhārī No. 1", "HR. Muslim, no. 55", dst.)
+function extractHadithNumber(text) {
+  if (!text) return '';
+  const m = String(text).match(/No\.?\s*([\d,\-\s]+)/i) || String(text).match(/(\d+)/);
+  return m ? (m[1] || m[0]).trim() : '';
+}
+
+// Bangun metadata sitasi lengkap & ternormalisasi dari objek hadis
+async function resolveCitationMeta(h) {
+  try { await ensureHadithDetails(h); } catch (_) {}
+
+  // Sumber utama: utamakan mukhrij[0] (paling akurat), fallback ke sources[0]
+  let bookNameRaw = '';
+  let hadithNo = h.no || '';
+  let babTranslit = '';
+
+  if (h.mukhrij && h.mukhrij.length > 0) {
+    const m0 = h.mukhrij[0];
+    bookNameRaw = m0.n_translit || m0.n_ar || '';
+    if (!hadithNo && m0.no) hadithNo = String(m0.no);
+    if (m0.b_translit) babTranslit = String(m0.b_translit).split(' - ')[0].trim();
+  }
+  if (!bookNameRaw && h.sources && h.sources.length > 0) {
+    const s = h.sources[0];
+    const m = s.match(/(.*?)(?:No\.?\s*[\d,]+|$)/i);
+    bookNameRaw = (m && m[1] ? m[1] : s).trim();
+    if (!hadithNo) hadithNo = extractHadithNumber(s);
+  }
+
+  const reg = resolveBookRegistry(bookNameRaw) || resolveBookRegistry(h.rawi);
+  const kitabTranslit = reg ? reg.data.translit : (bookNameRaw || h.rawi || 'Kutub at-Turāts');
+  const kitabIndo = getIndoBookName(bookNameRaw, (h.mukhrij && h.mukhrij[0] && h.mukhrij[0].n_ar) || '') || kitabTranslit;
+  const imamTranslit = reg ? reg.data.imam : (kitabTranslit);
+
+  const rawiAwal = h.rawi_awal
+    || (h.sanad && h.sanad.length > 1 ? h.sanad[1].name_translit : '')
+    || 'Sahabat Nabi ﷺ';
+
+  // Mukhrij (imam penyusun) untuk takhrij: gabungkan semua mukhrij bila ada
+  let mukhrijList = '';
+  if (h.mukhrij && h.mukhrij.length > 0) {
+    mukhrijList = h.mukhrij
+      .map(m => (m.n_translit || '') + (m.no ? ' no. ' + m.no : ''))
+      .filter(Boolean)
+      .join('; ');
+  }
+
+  const status = h.status || '';
+  const derajat = getBadgeTranslitLabel(status) || 'Tidak disebutkan';
+  const derajatAr = (TRANSLIT_REGISTRY.grades[status] && TRANSLIT_REGISTRY.grades[status].ar) || '';
+
+  // Ekstrak tahun wafat imam dari string imam (mis. "... (w. 256 H)") untuk APA 7th.
+  let wafatTahun = '';
+  const wm = imamTranslit.match(/\(w\.\s*(\d+)\s*H\)/);
+  if (wm) wafatTahun = wm[1] + ' H';
+
+  return {
+    id: h.id,
+    kitabTranslit,
+    kitabIndo,
+    imamTranslit,
+    babTranslit,
+    hadithNo: hadithNo || '',
+    rawiAwal,
+    mukhrijList,
+    derajat,
+    derajatAr,
+    wafatTahun,
+    tahun: new Date().getFullYear()
+  };
+}
+
+// Generator 3 format sitasi ilmiah
+function buildCitation(meta, format) {
+  const no = meta.hadithNo ? `no. ${meta.hadithNo}` : 'tanpa nomor';
+  const bab = meta.babTranslit ? `, ${meta.babTranslit}` : '';
+  const url = 'https://saunghadis.web.id';
+
+  switch (format) {
+    // 1. FOOTNOTE SKRIPSI INDONESIA (standar Kemenag/PTKIN)
+    case 'ptkin': {
+      return `${meta.imamTranslit}, ${meta.kitabTranslit}${bab}, ${no}, diriwayatkan dari ${meta.rawiAwal}, status: ${meta.derajat}. Diakses melalui Saung Hadis, ${url}.`;
+    }
+    // 2. APA 7th EDITION
+    case 'apa7': {
+      // Penulis = nama imam (short). Format: NamaAkhir, Inisial. (Tahun). *Judul kitab* (No. x). Penerbit. URL
+      const author = meta.kitabTranslit.includes('al-Bukhārī') ? 'al-Bukhārī, A. ʿA. M.'
+        : meta.kitabTranslit.includes('Muslim') ? 'Muslim, A. al-Ḥ.'
+        : meta.kitabTranslit;
+      // Bila nama penulis sudah berakhiran titik (inisial), jangan tambah titik kedua sebelum tanda kurung.
+      const authorClean = author.endsWith('.') ? author : author + '.';
+      const tahun = meta.wafatTahun || meta.tahun;
+      return `${authorClean} (${tahun}). *${meta.kitabTranslit}* (No. ${meta.hadithNo || 'n/a'}). Saung Hadis: Digital Takhrij Encyclopedia. ${url}`;
+    }
+    // 3. TURABIAN (Notes-Bibliography)
+    case 'turabian':
+    default: {
+      const tgl = new Date().toLocaleDateString('id-ID', { day: 'numeric', month: 'long', year: 'numeric' });
+      return `${meta.imamTranslit}, ${meta.kitabTranslit}${bab}, ${no}, dalam "Saung Hadis: Digital Takhrij Encyclopedia", diakses ${tgl}, ${url}.`;
+    }
+  }
+}
+
+// Legacy wrapper: tombol lama tetap berfungsi (default = Footnote PTKIN)
 async function copyCitationFootnote(id, event) {
   if (event) event.stopPropagation();
   const h = findHadith(id);
   if (!h) return;
-  try {
-    await ensureHadithDetails(h);
-  } catch(_) {}
-  
-  let primaryBook = "";
-  let hadithNo = h.no || "";
-  if (h.sources && h.sources.length > 0) {
-    const s = h.sources[0];
-    const m = s.match(/(.*?)(?:No\.?\s*(\d+)|$)/i);
-    if (m) {
-      primaryBook = m[1].trim();
-      if (!hadithNo && m[2]) hadithNo = m[2];
-    }
-  }
-  const bookName = primaryBook || (h.rawi || "Kutub at-Turats");
-  const rawiAwal = h.rawi_awal || (h.sanad && h.sanad.length > 1 ? h.sanad[1].name_translit : "Sahabat Nabi ﷺ");
-  
-  const citation = `HR. ${bookName}${hadithNo ? ', no. ' + hadithNo : ''}, dari ${rawiAwal}. Derajat: ${getBadgeTranslitLabel(h.status)}. (Rujukan Takhrij: Saung Hadis).`;
-  
+  const meta = await resolveCitationMeta(h);
+  const citation = buildCitation(meta, 'ptkin');
   try {
     await navigator.clipboard.writeText(citation);
     showToast("Format sitasi ilmiah disalin ke clipboard!");
-  } catch(e) {
+  } catch (e) {
     showToast("Gagal menyalin sitasi.");
   }
 }
+
+// Salin salah satu format dari dalam sheet
+async function copyCitationFormat(id, format) {
+  const h = findHadith(id);
+  if (!h) return;
+  const meta = await resolveCitationMeta(h);
+  const text = buildCitation(meta, format);
+  try {
+    await navigator.clipboard.writeText(text);
+    const labels = { ptkin: 'Footnote PTKIN', apa7: 'APA 7th Edition', turabian: 'Turabian' };
+    showToast(`${labels[format] || 'Sitasi'} disalin ke clipboard!`);
+  } catch (e) {
+    showToast("Gagal menyalin sitasi.");
+  }
+}
+
+// Ganti preview saat segmented control diklik
+function switchCitationPreview(id, format) {
+  const bodyEl = document.getElementById('citation-preview-body');
+  if (!bodyEl) return;
+  const h = findHadith(id);
+  if (!h) return;
+  resolveCitationMeta(h).then(meta => {
+    bodyEl.textContent = buildCitation(meta, format);
+    bodyEl.setAttribute('data-format', format);
+  });
+  // Update status aktif tombol segmented
+  document.querySelectorAll('.citation-seg-btn').forEach(btn => {
+    btn.classList.toggle('active', btn.getAttribute('data-format') === format);
+  });
+  const copyBtn = document.getElementById('citation-copy-btn');
+  if (copyBtn) copyBtn.setAttribute('onclick', `copyCitationFormat('${h.id}', '${format}')`);
+}
+
+// Buka bottom sheet ekspor sitasi 3 format
+async function openCitationSheet(id) {
+  const h = findHadith(id);
+  if (!h) return;
+  const meta = await resolveCitationMeta(h);
+
+  const segBtn = (fmt, label) =>
+    `<button type="button" class="citation-seg-btn${fmt === 'ptkin' ? ' active' : ''}" data-format="${fmt}" onclick="switchCitationPreview('${h.id}', '${fmt}')">${label}</button>`;
+
+  const contentHtml = `
+    <div class="citation-sheet">
+      <div class="citation-seg" role="tablist">
+        ${segBtn('ptkin', 'Footnote PTKIN')}
+        ${segBtn('apa7', 'APA 7th')}
+        ${segBtn('turabian', 'Turabian')}
+      </div>
+
+      <div class="citation-preview-card">
+        <div class="citation-preview-label">
+          <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 21c3 0 7-1 7-8V5c0-1.25-.756-2.017-2-2H4c-1.25 0-2 .75-2 1.972V11c0 1.25.75 2 2 2 1 0 1 0 1 1v1c0 1-1 2-2 2s-1 .008-1 1.031V20c0 1 0 1 1 1z"></path><path d="M15 21c3 0 7-1 7-8V5c0-1.25-.757-2.017-2-2h-4c-1.25 0-2 .75-2 1.972V11c0 1.25.75 2 2 2h.75c0 2.25.25 4-2.75 4v3c0 1 0 1 1 1z"></path></svg>
+          Pratinjau Sitasi — <span class="citation-book-hint">${escapeHtml(meta.kitabTranslit)}${meta.hadithNo ? ' · No. ' + escapeHtml(meta.hadithNo) : ''}</span>
+        </div>
+        <p class="citation-preview-body" id="citation-preview-body" data-format="ptkin">${escapeHtml(buildCitation(meta, 'ptkin'))}</p>
+      </div>
+
+      <div class="citation-meta-row">
+        <span class="citation-meta-chip">Derajat: <strong>${escapeHtml(meta.derajat)}${meta.derajatAr ? ' (' + escapeHtml(meta.derajatAr) + ')' : ''}</strong></span>
+        <span class="citation-meta-chip">Rawi: <strong>${escapeHtml(meta.rawiAwal)}</strong></span>
+      </div>
+
+      <div class="citation-actions">
+        <button type="button" class="tahqiq-btn-action citation-copy-primary" id="citation-copy-btn" onclick="copyCitationFormat('${h.id}', 'ptkin')">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="9" width="13" height="13" rx="2" ry="2"></rect><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path></svg>
+          Salin ke Clipboard
+        </button>
+      </div>
+
+      <p class="citation-tip">
+        Transliterasi Arab memakai standar <strong>ALA-LC</strong> (konsisten Camel Lab) &amp; SKB 2 Menteri. Sumber: <strong>Saung Hadis</strong> · saunghadis.web.id
+      </p>
+    </div>
+  `;
+
+  openBottomSheet('Ekspor Sitasi Ilmiah', contentHtml);
+}
+
 
 // 4. MOBILE ACTION OVERFLOW MENU (§77 & §93)
 function openHadithActionSheet(hadithId) {
@@ -5359,11 +5562,11 @@ function openHadithActionSheet(hadithId) {
         </div>
       </button>
 
-      <button class="action-sheet-item" onclick="copyCitationFootnote('${h.id}'); closeBottomSheet();">
+      <button class="action-sheet-item" onclick="closeBottomSheet(); openCitationSheet('${h.id}');">
         <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M16 4h2a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2h2"></path><rect x="8" y="2" width="8" height="4" rx="1" ry="1"></rect></svg>
         <div>
-          <div>Salin Sitasi Ilmiah (Footnote)</div>
-          <div class="action-sheet-item-desc">Format rujukan baku karya tulis ilmiah</div>
+          <div>Ekspor Sitasi Ilmiah</div>
+          <div class="action-sheet-item-desc">Footnote PTKIN, APA 7th, &amp; Turabian</div>
         </div>
       </button>
 
