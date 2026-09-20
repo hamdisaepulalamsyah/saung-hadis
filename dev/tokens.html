@@ -1,0 +1,293 @@
+<!DOCTYPE html>
+<html lang="id" dir="ltr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Saung Hadis · Design System Tokens & Style Guide (Epik 1.3)</title>
+  
+  <!-- Non-blocking Google Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Amiri:wght@400;700&family=Plus+Jakarta+Sans:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&family=Scheherazade+New:wght@400;700&display=swap">
+  
+  <link rel="stylesheet" href="../tokens.css?v=104">
+  <link rel="stylesheet" href="../index.css?v=104">
+
+  <style>
+    .dev-body {
+      max-width: 1100px;
+      margin: 0 auto;
+      padding: 40px 20px 80px;
+    }
+    .dev-hero {
+      margin-bottom: 40px;
+      border-bottom: 1px solid var(--studio-border);
+      padding-bottom: 24px;
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      flex-wrap: wrap;
+      gap: 16px;
+    }
+    .dev-title {
+      font-size: 26px;
+      font-weight: 700;
+      color: var(--studio-primary);
+      margin-bottom: 6px;
+    }
+    .dev-sub {
+      font-size: 14px;
+      color: var(--studio-muted);
+    }
+    .dev-section {
+      margin-bottom: 48px;
+    }
+    .dev-section-title {
+      font-size: 18px;
+      font-weight: 700;
+      color: var(--studio-primary);
+      margin-bottom: 16px;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      border-left: 3px solid var(--studio-accent);
+      padding-left: 12px;
+    }
+    .token-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+      gap: 14px;
+    }
+    .token-card {
+      background: var(--studio-surface);
+      border: 1px solid var(--studio-border);
+      border-radius: var(--radius-md);
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+    }
+    .token-swatch {
+      height: 64px;
+      width: 100%;
+      border-bottom: 1px solid var(--studio-border);
+    }
+    .token-info {
+      padding: 12px;
+      font-size: 12px;
+    }
+    .token-name {
+      font-family: var(--font-mono);
+      font-weight: 600;
+      color: var(--studio-primary);
+      margin-bottom: 4px;
+    }
+    .token-val {
+      font-family: var(--font-mono);
+      color: var(--studio-muted);
+      font-size: 11px;
+    }
+    .specimen-box {
+      background: var(--studio-surface);
+      border: 1px solid var(--studio-border);
+      border-radius: var(--radius-md);
+      padding: 24px;
+      margin-bottom: 16px;
+    }
+    .specimen-ar {
+      font-family: var(--font-arabic);
+      font-size: 28px;
+      line-height: 2.25;
+      direction: rtl;
+      text-align: right;
+      color: var(--studio-primary);
+      padding-block: 0.25em;
+      border-bottom: 1px dashed var(--studio-border);
+      margin-bottom: 16px;
+      padding-bottom: 16px;
+    }
+    .touch-target-specimen {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      min-width: 44px;
+      min-height: 44px;
+      background: var(--studio-accent-subtle);
+      border: 1px solid var(--studio-accent-border);
+      border-radius: var(--radius-sm);
+      color: var(--studio-accent);
+      font-size: 13px;
+      font-weight: 600;
+    }
+  </style>
+</head>
+<body class="dev-body">
+
+  <div class="dev-hero">
+    <div>
+      <div style="display:inline-flex; align-items:center; gap:6px; padding:4px 10px; border-radius:6px; background:var(--studio-accent-subtle); color:var(--studio-accent); font-size:11px; font-weight:700; text-transform:uppercase; letter-spacing:0.04em; margin-bottom:8px;">
+        Single Source of Truth · Blueprint §4.2 &amp; §4.3
+      </div>
+      <h1 class="dev-title">Saung Hadis · Design System Tokens</h1>
+      <p class="dev-sub">Spesifikasi kanonik token desain, tipografi turats berharakat, dan standar aksesibilitas komponen.</p>
+    </div>
+    <div style="display:flex; gap:10px; align-items:center;">
+      <a href="../index.html" class="tahqiq-btn-action" style="text-decoration:none;">← Kembali ke Web</a>
+      <button class="tahqiq-btn-action" onclick="toggleTheme();">Ubah Tema (Siang/Malam)</button>
+    </div>
+  </div>
+
+  <!-- SECTION 1: WARNA SURFACE & PALET DASAR -->
+  <div class="dev-section">
+    <h2 class="dev-section-title">01. Surface, Border &amp; Teks Tokens</h2>
+    <div class="token-grid">
+      <div class="token-card">
+        <div class="token-swatch" style="background: var(--studio-bg);"></div>
+        <div class="token-info">
+          <div class="token-name">--studio-bg</div>
+          <div class="token-val">Canvas Latar Belakang</div>
+        </div>
+      </div>
+      <div class="token-card">
+        <div class="token-swatch" style="background: var(--studio-surface);"></div>
+        <div class="token-info">
+          <div class="token-name">--studio-surface</div>
+          <div class="token-val">Kartu &amp; Elemen Utama</div>
+        </div>
+      </div>
+      <div class="token-card">
+        <div class="token-swatch" style="background: var(--studio-deck);"></div>
+        <div class="token-info">
+          <div class="token-name">--studio-deck</div>
+          <div class="token-val">Well / Input Sunk Surface</div>
+        </div>
+      </div>
+      <div class="token-card">
+        <div class="token-swatch" style="background: var(--studio-border);"></div>
+        <div class="token-info">
+          <div class="token-name">--studio-border</div>
+          <div class="token-val">Batas Pemisah Standar</div>
+        </div>
+      </div>
+      <div class="token-card">
+        <div class="token-swatch" style="background: var(--studio-accent);"></div>
+        <div class="token-info">
+          <div class="token-name">--studio-accent</div>
+          <div class="token-val">Aksen Emas Turats</div>
+        </div>
+      </div>
+      <div class="token-card">
+        <div class="token-swatch" style="background: var(--studio-primary);"></div>
+        <div class="token-info">
+          <div class="token-name">--studio-primary</div>
+          <div class="token-val">Teks Utama Kontras Tinggi</div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- SECTION 2: WARNA SEMANTIK DERAJAT HADIS -->
+  <div class="dev-section">
+    <h2 class="dev-section-title">02. Semantic Hadith Grade Tokens (§4.2.3)</h2>
+    <div class="token-grid">
+      <div class="token-card">
+        <div class="token-swatch" style="background: var(--grade-shahih-bg); border-color: var(--grade-shahih-border); display:flex; align-items:center; justify-content:center;">
+          <span style="color: var(--grade-shahih-text); font-weight:700; font-size:13px;">Ṣaḥīḥ (صحيح)</span>
+        </div>
+        <div class="token-info">
+          <div class="token-name">--grade-shahih-*</div>
+          <div class="token-val">Derajat Shahih Bersambung</div>
+        </div>
+      </div>
+
+      <div class="token-card">
+        <div class="token-swatch" style="background: var(--grade-hasan-bg); border-color: var(--grade-hasan-border); display:flex; align-items:center; justify-content:center;">
+          <span style="color: var(--grade-hasan-text); font-weight:700; font-size:13px;">Ḥasan (حسن)</span>
+        </div>
+        <div class="token-info">
+          <div class="token-name">--grade-hasan-*</div>
+          <div class="token-val">Derajat Hasan Diterima</div>
+        </div>
+      </div>
+
+      <div class="token-card">
+        <div class="token-swatch" style="background: var(--grade-dhaif-bg); border-color: var(--grade-dhaif-border); display:flex; align-items:center; justify-content:center;">
+          <span style="color: var(--grade-dhaif-text); font-weight:700; font-size:13px;">Ḍa‘īf (ضعيف)</span>
+        </div>
+        <div class="token-info">
+          <div class="token-name">--grade-dhaif-*</div>
+          <div class="token-val">Derajat Dhaif Lemah</div>
+        </div>
+      </div>
+
+      <div class="token-card">
+        <div class="token-swatch" style="background: var(--grade-maudu-bg); border-color: var(--grade-maudu-border); display:flex; align-items:center; justify-content:center;">
+          <span style="color: var(--grade-maudu-text); font-weight:700; font-size:13px;">Mawḍū‘ (موضوع)</span>
+        </div>
+        <div class="token-info">
+          <div class="token-name">--grade-maudu-*</div>
+          <div class="token-val">Derajat Palsu Terlarang</div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- SECTION 3: TIPOGRAFI ARAB & UJI ANTI-HARAKAT CLIPPING -->
+  <div class="dev-section">
+    <h2 class="dev-section-title">03. Tipografi Turats &amp; Uji Anti-Harakat Clipping (§4.3.2)</h2>
+    <div class="specimen-box">
+      <div style="font-size:12px; color:var(--studio-accent); font-weight:700; text-transform:uppercase; margin-bottom:8px;">
+        Uji Harakat Ekstrem (Tanwin Fathah Atas, Kasrah Bawah, &amp; Syaddah Bertumpuk)
+      </div>
+      <div class="specimen-ar">
+        بِسْمِ ٱللَّهِ ٱلرَّحْمَٰنِ ٱلرَّحِيمِ · إِنَّمَا ٱلْأَعْمَالُ بِٱلنِّيَّاتِ وَإِنَّمَا لِكُلِّ ٱمْرِئٍ مَّا نَوَىٰ
+      </div>
+      <div style="display:flex; gap:16px; flex-wrap:wrap; font-size:12px; color:var(--studio-muted);">
+        <span>✓ <code>line-height: 2.25</code></span>
+        <span>✓ <code>padding-block: 0.25em</code></span>
+        <span>✓ <code>letter-spacing: 0</code></span>
+        <span>✓ <code>font-feature-settings: "liga" 1, "calt" 1, "kern" 1</code></span>
+      </div>
+    </div>
+  </div>
+
+  <!-- SECTION 4: TOUCH TARGET VERIFICATION -->
+  <div class="dev-section">
+    <h2 class="dev-section-title">04. Standar Touch Target Interaktif (NFR-8: ≥ 44x44 px)</h2>
+    <div style="display:flex; gap:14px; align-items:center; flex-wrap:wrap;">
+      <div style="text-align:center;">
+        <div class="touch-target-specimen">44px</div>
+        <div style="font-size:11px; color:var(--studio-muted); margin-top:4px;">Min Target</div>
+      </div>
+      <div style="text-align:center;">
+        <button class="bookmark-btn active" title="Bookmark specimen">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M19 21l-7-5-7 5V5a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2z"></path></svg>
+        </button>
+        <div style="font-size:11px; color:var(--studio-muted); margin-top:4px;">.bookmark-btn</div>
+      </div>
+      <div style="text-align:center;">
+        <button class="tab-btn active">Tab Segmen (44px)</button>
+        <div style="font-size:11px; color:var(--studio-muted); margin-top:4px;">.tab-btn</div>
+      </div>
+      <div style="text-align:center;">
+        <button class="tahqiq-btn-action">Aksi Detail (44px)</button>
+        <div style="font-size:11px; color:var(--studio-muted); margin-top:4px;">.tahqiq-btn-action</div>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    function toggleTheme() {
+      const isLight = document.documentElement.classList.toggle('light-theme');
+      document.documentElement.setAttribute('data-theme', isLight ? 'light' : 'dark');
+      localStorage.setItem('saung_hadis_theme', isLight ? 'light' : 'dark');
+    }
+    (function() {
+      const saved = localStorage.getItem('saung_hadis_theme');
+      if (saved === 'light') {
+        document.documentElement.classList.add('light-theme');
+        document.documentElement.setAttribute('data-theme', 'light');
+      }
+    })();
+  </script>
+</body>
+</html>

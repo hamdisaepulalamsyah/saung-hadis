@@ -54,6 +54,15 @@
       ]
     },
     {
+      "source": "/tokens.css",
+      "headers": [
+        {
+          "key": "Cache-Control",
+          "value": "no-cache, no-store, must-revalidate"
+        }
+      ]
+    },
+    {
       "source": "/hadis_search_index_slim.js",
       "headers": [
         {
