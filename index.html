@@ -34,7 +34,36 @@
         }
       } catch(e) {}
     })();
+
+    // 3. Immediate DOM Rogue Element Annihilator
+    (function() {
+      var killRogue = function() {
+        var r = document.getElementById('rawi-modal');
+        if (r && !r.classList.contains('active')) r.remove();
+        document.querySelectorAll('.modal-overlay').forEach(function(o) {
+          if (!o.classList.contains('active') && !o.classList.contains('open')) {
+            o.style.setProperty('display', 'none', 'important');
+          }
+        });
+      };
+      if (document.readyState === 'loading') {
+        document.addEventListener('DOMContentLoaded', killRogue);
+      } else {
+        killRogue();
+      }
+    })();
   </script>
+  <style>
+    /* Absolute Safeguard: Zero rogue modal or ghost overlay on startup */
+    .modal-overlay:not(.active):not(.open),
+    #rawi-modal:not(.active),
+    #riwayat-compare-overlay:not(.active) {
+      display: none !important;
+      visibility: hidden !important;
+      pointer-events: none !important;
+      opacity: 0 !important;
+    }
+  </style>
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Saung Hadis · Ensiklopedia & Verifikasi Hadis</title>
   <meta name="description" content="Pencarian, verifikasi, dan visualisasi silsilah sanad hadis dari sumber terpercaya.">
@@ -72,8 +101,8 @@
   
   <link rel="icon" type="image/png" href="icon_512.png">
   <link rel="shortcut icon" href="icon_512.png">
-  <link rel="stylesheet" href="tokens.css?v=107">
-  <link rel="stylesheet" href="index.css?v=107">
+  <link rel="stylesheet" href="tokens.css?v=108">
+  <link rel="stylesheet" href="index.css?v=108">
   
   <!-- PWA & Apple Web App support -->
   <link rel="manifest" href="manifest.json">
@@ -87,7 +116,7 @@
   <meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate">
   <meta http-equiv="Pragma" content="no-cache">
   <meta http-equiv="Expires" content="0">
-  <meta name="version" content="v107">
+  <meta name="version" content="v108">
   <script src="https://unpkg.com/lucide@latest"></script>
 </head>
 <body>
@@ -614,7 +643,7 @@
   </div>
 </footer>
 
-<script src="app.js?v=107" defer></script>
+<script src="app.js?v=108" defer></script>
 
 <!-- Mobile Bottom Navigation (Streamlined 5 Core Tabs) -->
 <nav class="mobile-bottom-nav">
@@ -715,7 +744,7 @@
 </div>
 
 <!-- RIWAYAT COMPARISON DIALOG OVERLAY (§16 & §25) -->
-<div id="riwayat-compare-overlay" class="modal-overlay" style="display:none;" onclick="if(event.target===this) closeRiwayatComparison();">
+<div id="riwayat-compare-overlay" class="modal-overlay" style="display:none !important;" onclick="if(event.target===this) closeRiwayatComparison();">
   <div class="modal-content riwayat-compare-dialog" onclick="event.stopPropagation()">
     <div class="modal-header-clean">
       <div>
@@ -735,10 +764,10 @@
 <!-- RAWI EXPLORER PROFILE OVERLAY -->
 <div id="rawi-profile-overlay" style="display:none; position:fixed; inset:0; z-index:10000;"></div>
 
-<!-- Aggressive SW Cache Synchronizer (v97) -->
+<!-- Aggressive SW Cache Synchronizer (v108) -->
 <script>
 (function() {
-  var EXPECTED_SW = "saung-hadis-cache-v107";
+  var EXPECTED_SW = "saung-hadis-cache-v108";
   var saved = localStorage.getItem("sw_version");
   if (saved !== EXPECTED_SW) {
     localStorage.setItem("sw_version", EXPECTED_SW);

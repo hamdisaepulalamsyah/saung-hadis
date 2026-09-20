@@ -5230,6 +5230,7 @@ function closeRawiModal(e) {
   if (modal) {
     modal.classList.remove('active');
     modal.style.display = 'none';
+    modal.remove();
   }
 }
 
