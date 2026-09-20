@@ -135,6 +135,28 @@
   --shadow-sm: 0 2px 8px rgba(0, 0, 0, 0.40);
   --shadow-md: 0 8px 24px -4px rgba(0, 0, 0, 0.55);
   --shadow-lg: 0 20px 40px -8px rgba(0, 0, 0, 0.70);
+
+  /* ------------------------------------------------------------------------
+     LEGACY ALIAS MAP (Epik 1.4 — UI/UX Cleanup v111)
+     Token warisan yang dipakai app.js/inline style tapi TAK pernah didefinisikan
+     (127 kemunculan "ghost token"). Di-alias ke token resmi --studio-* agar
+     seluruh UI ikut tema Dark/Light secara konsisten. Definisi di kedua scope
+     (dark & light) menjamin nilai selalu ter-resolve.
+     ------------------------------------------------------------------------ */
+  --apple-grey: var(--studio-muted);
+  --apple-dark: var(--studio-primary);
+  --apple-border: var(--studio-border);
+  --apple-white: var(--studio-surface);
+  --text: var(--studio-primary);
+  --text-primary: var(--studio-primary);
+  --text-secondary: var(--studio-secondary);
+  --text-muted: var(--studio-muted);
+  --accent-gold: var(--studio-accent);
+  --accent-teal: var(--studio-accent);
+  --ink-secondary: var(--studio-secondary);
+  --bg-card: var(--studio-surface);
+  --card-bg: var(--studio-surface);
+  --tadhhib-gold: var(--studio-accent);
 }
 
 /* --------------------------------------------------------------------------
@@ -224,6 +246,22 @@ html.light-theme,
   --shadow-sm: 0 2px 8px rgba(0, 0, 0, 0.06);
   --shadow-md: 0 8px 20px -4px rgba(0, 0, 0, 0.08);
   --shadow-lg: 0 16px 32px -8px rgba(0, 0, 0, 0.12);
+
+  /* Legacy Alias Map — Light Mode (lihat blok Dark untuk keterangan) */
+  --apple-grey: var(--studio-muted);
+  --apple-dark: var(--studio-primary);
+  --apple-border: var(--studio-border);
+  --apple-white: var(--studio-surface);
+  --text: var(--studio-primary);
+  --text-primary: var(--studio-primary);
+  --text-secondary: var(--studio-secondary);
+  --text-muted: var(--studio-muted);
+  --accent-gold: var(--studio-accent);
+  --accent-teal: var(--studio-accent);
+  --ink-secondary: var(--studio-secondary);
+  --bg-card: var(--studio-surface);
+  --card-bg: var(--studio-surface);
+  --tadhhib-gold: var(--studio-accent);
 }
 
 /* Reduced Motion Override */
