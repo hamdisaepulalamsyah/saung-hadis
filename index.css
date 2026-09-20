@@ -1279,6 +1279,171 @@ html.light-theme .sticky-search-container {
 /* --------------------------------------------------------------------------
    14. JELAJAH KITAB & BAB EXPLORER
    -------------------------------------------------------------------------- */
+.book-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(320px, 1fr));
+  gap: 18px;
+  margin-top: 1.5rem;
+}
+
+.book-card {
+  background: var(--studio-surface);
+  border: 1.5px solid var(--studio-border);
+  border-radius: 14px;
+  padding: 22px;
+  cursor: pointer;
+  transition: all 0.2s cubic-bezier(0.16, 1, 0.3, 1);
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  box-shadow: var(--shadow-xs);
+  min-height: 220px;
+}
+
+.book-card:hover {
+  border-color: var(--studio-accent);
+  transform: translateY(-2px);
+  box-shadow: var(--shadow-md);
+  background: var(--studio-hover);
+}
+
+.book-header-row {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  margin-bottom: 12px;
+}
+
+.book-icon {
+  width: 44px;
+  height: 44px;
+  border-radius: 10px;
+  background: var(--studio-accent-subtle);
+  border: 1px solid var(--studio-accent-border);
+  color: var(--studio-accent);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+}
+
+.book-icon svg {
+  width: 22px;
+  height: 22px;
+}
+
+.book-meta {
+  flex: 1;
+  min-width: 0;
+}
+
+.book-titles-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: 8px;
+  margin-bottom: 3px;
+}
+
+.book-title {
+  font-size: 16.5px;
+  font-weight: 700;
+  color: var(--studio-primary);
+  letter-spacing: -0.01em;
+}
+
+.book-arabic-title {
+  font-family: var(--font-arabic);
+  font-size: 18px;
+  color: var(--studio-accent);
+  direction: rtl;
+  unicode-bidi: isolate;
+}
+
+.book-count {
+  font-size: 12px;
+  font-weight: 600;
+  color: var(--studio-muted);
+}
+
+.book-grade-chips {
+  display: flex;
+  gap: 6px;
+  flex-wrap: wrap;
+  margin: 10px 0 12px 0;
+}
+
+.book-grade-chip {
+  font-size: 11px;
+  font-weight: 600;
+  padding: 3px 8px;
+  border-radius: 6px;
+  letter-spacing: 0.2px;
+}
+
+.book-grade-chip.sahih {
+  background: var(--grade-shahih-bg);
+  color: var(--grade-shahih-text);
+  border: 1px solid var(--grade-shahih-border);
+}
+
+.book-grade-chip.hasan {
+  background: var(--grade-hasan-bg);
+  color: var(--grade-hasan-text);
+  border: 1px solid var(--grade-hasan-border);
+}
+
+.book-grade-chip.dhaif {
+  background: var(--grade-dhaif-bg);
+  color: var(--grade-dhaif-text);
+  border: 1px solid var(--grade-dhaif-border);
+}
+
+.book-author {
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--studio-secondary);
+  margin-bottom: 6px;
+}
+
+.book-wafat {
+  font-size: 11.5px;
+  font-weight: 500;
+  color: var(--studio-muted);
+}
+
+.book-desc {
+  font-size: 12.5px;
+  line-height: 1.6;
+  color: var(--studio-muted);
+  margin-bottom: 16px;
+  flex: 1;
+}
+
+.book-card-action {
+  border-top: 1px solid var(--studio-border);
+  padding-top: 12px;
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 6px;
+  font-size: 12.5px;
+  font-weight: 700;
+  color: var(--studio-accent);
+  transition: color 0.15s;
+}
+
+.book-card:hover .book-card-action {
+  color: var(--studio-accent-hover);
+}
+
+.bab-list-container {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  margin-top: 16px;
+}
+
 .jelajah-book-nav {
   display: flex;
   align-items: center;

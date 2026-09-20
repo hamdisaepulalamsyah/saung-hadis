@@ -1594,6 +1594,14 @@ function showPage(id, keepState = false) {
   
   
   activePage = id;
+  if (!keepState) {
+    if (id === 'beranda') pushRoute('/');
+    else if (id === 'jelajah') pushRoute('/jelajah');
+    else if (id === 'cari' && (typeof isOpeningHadithDetail === 'undefined' || !isOpeningHadithDetail)) pushRoute('/cari');
+    else if (id === 'perawi') pushRoute('/perawi');
+    else if (id === 'favorit') pushRoute('/kajian');
+    else if (id === 'tentang') pushRoute('/metodologi');
+  }
   try {
     window.scrollTo({ top: 0, behavior: 'smooth' });
   } catch (err) {
@@ -4127,10 +4135,23 @@ function renderJelajah() {
 
     // Render Book Grid (Daftar Kitab) + distribusi derajat per kitab
     let html = '<div class="book-grid">';
+    const arabicBookMap = {
+      "Ṣaḥīḥ al-Bukhārī": "صحيح البخاري",
+      "Ṣaḥīḥ Muslim": "صحيح مسلم",
+      "Jāmi‘ at-Tirmidhī": "جامع الترمذي",
+      "Sunan Abī Dāwud": "سنن أبي داود",
+      "Sunan an-Nasā’ī": "سنن النسائي",
+      "Sunan Ibn Mājah": "سنن ابن ماجه",
+      "Musnad Aḥmad": "مسند أحمد",
+      "Muwaṭṭa’ Mālik": "موطأ مالك",
+      "Sunan ad-Dārimī": "سنن الدارمي"
+    };
+
     Object.keys(GROUPED_BOOKS).forEach(bookName => {
       const list = GROUPED_BOOKS[bookName];
       const escapedBookName = escapeJsString(bookName);
       const bookInfo = getBookInfo(bookName);
+      const arTitle = arabicBookMap[bookName] || "";
       
       // Hitung distribusi derajat
       let cS=0, cH=0, cD=0;
@@ -4150,18 +4171,23 @@ function renderJelajah() {
       
       html += `
         <div class="book-card clickable" onclick="selectBook('${escapedBookName}')">
-          <div class="book-header-row">
-            <div class="book-icon"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/></svg></div>
-            <div class="book-meta">
-              <div class="book-title">${bookName}</div>
-              <div class="book-count">${list.length.toLocaleString('id-ID')} Hadis Terindeks</div>
+          <div>
+            <div class="book-header-row">
+              <div class="book-icon"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/></svg></div>
+              <div class="book-meta">
+                <div class="book-titles-row">
+                  <div class="book-title">${bookName}</div>
+                  ${arTitle ? `<div class="book-arabic-title">${arTitle}</div>` : ''}
+                </div>
+                <div class="book-count">${list.length.toLocaleString('id-ID')} Hadis Terindeks</div>
+              </div>
             </div>
+            ${gradeChips}
+            ${bookInfo ? `
+              <div class="book-author">${escapeHtml(bookInfo.imam)} <span class="book-wafat">· ${escapeHtml(bookInfo.wafat)}</span></div>
+              <div class="book-desc">${escapeHtml(bookInfo.desc)}</div>
+            ` : ''}
           </div>
-          ${gradeChips}
-          ${bookInfo ? `
-            <div class="book-author">${escapeHtml(bookInfo.imam)} <span class="book-wafat">· ${escapeHtml(bookInfo.wafat)}</span></div>
-            <div class="book-desc">${escapeHtml(bookInfo.desc)}</div>
-          ` : ''}
           <div class="book-card-action">
             Buka Koleksi Hadis
             <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round" style="margin-left: 4px;"><line x1="5" y1="12" x2="19" y2="12"></line><polyline points="12 5 19 12 12 19"></polyline></svg>
