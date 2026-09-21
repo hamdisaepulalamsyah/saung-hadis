@@ -384,18 +384,55 @@ let activeSearchId = 0;
 // Bug fix v121: safety net agar pencarian tidak pernah "diam" tanpa hasil.
 let searchFallbackTimer = 0;
 let pendingWorkerQuery = null;
+// Optimasi v127: status kesiapan worker (agar pencarian tahu harus tunggu/fallback).
+let workerDbReady = false;
 
 function syncSearchWorkerDb() {
-  if (searchWorker && HADIS_DB && HADIS_DB.length > 0) {
+  if (!searchWorker || !HADIS_DB || HADIS_DB.length === 0) return;
+
+  // Optimasi (v127): kirim HANYA field yang dibutuhkan worker, bukan seluruh
+  // objek. Mengurangi structured-clone ~60-70% sehingga sinkronisasi lebih
+  // cepat & tidak membekukan UI. Dijalankan di idle agar tidak menghambat.
+  const run = () => {
     try {
+      const slim = new Array(HADIS_DB.length);
+      for (let i = 0; i < HADIS_DB.length; i++) {
+        const h = HADIS_DB[i];
+        slim[i] = {
+          id: h.id,
+          status: h.status,
+          arabic: h.arabic,
+          terjemah: h.terjemah,
+          rawi_awal: h.rawi_awal,
+          sources: h.sources,
+          _normArabic: h._normArabic,
+          _normTerjemah: h._normTerjemah,
+          _normRawiAwal: h._normRawiAwal,
+          _normSources: h._normSources
+        };
+      }
       searchWorker.postMessage({
         type: 'INIT_DB',
-        db: HADIS_DB,
-        fts: (typeof HADIS_FTS !== 'undefined' ? HADIS_FTS : null)
+        db: slim,
+        // FTS dikirim terpisah (bisa besar) — null di awal, kirim saat tersedia.
+        fts: null
       });
     } catch (e) {
       console.warn('[syncSearchWorkerDb] Error syncing worker db:', e);
     }
+  };
+
+  if ('requestIdleCallback' in window) requestIdleCallback(run, { timeout: 2000 });
+  else setTimeout(run, 50);
+}
+
+// Kirim index FTS ke worker setelah tersedia (dipanggil dari ensureFtsIndexLoaded).
+function syncSearchWorkerFts() {
+  if (!searchWorker || !HADIS_FTS) return;
+  try {
+    searchWorker.postMessage({ type: 'INIT_FTS', fts: HADIS_FTS });
+  } catch (e) {
+    console.warn('[syncSearchWorkerFts] Error:', e);
   }
 }
 
@@ -403,13 +440,25 @@ function initSearchWorker() {
   if (typeof Worker === 'undefined') return;
   try {
     if (searchWorker) return;
-    searchWorker = new Worker('searchWorker.js?v=121');
+    searchWorker = new Worker('searchWorker.js?v=127');
     searchWorker.onmessage = function(event) {
       const data = event.data;
       if (!data) return;
 
       if (data.type === 'INIT_DONE') {
+        workerDbReady = true;
         console.log(`[SearchWorker] Database siap dengan ${data.count} hadis.`);
+        // Jalankan pencarian yang tertunda (bila ada) begitu worker siap.
+        if (pendingWorkerQuery) {
+          const q = pendingWorkerQuery;
+          pendingWorkerQuery = null;
+          runSearch(q);
+        }
+        return;
+      }
+
+      if (data.type === 'FTS_DONE') {
+        console.log(`[SearchWorker] Index FTS siap dengan ${data.count} entri.`);
         return;
       }
 
@@ -1077,6 +1126,8 @@ function ensureFtsIndexLoaded() {
     script.onload = () => {
       HADIS_FTS = (typeof window !== 'undefined' && window.HADIS_FTS) ? window.HADIS_FTS : null;
       console.log('Index teks-penuh dimuat:', HADIS_FTS ? Object.keys(HADIS_FTS).length : 0, 'hadits');
+      // Optimasi v127: teruskan FTS ke worker (terpisah agar sync awal ringan).
+      syncSearchWorkerFts();
       resolve();
     };
     script.onerror = () => {
@@ -1723,7 +1774,9 @@ function runSearch(q) {
   }
 
   // 1. Delegasi ke Background Web Worker (Ultra Smooth, Non-blocking UI)
-  if (searchWorker) {
+  // Optimasi v127: hanya pakai worker bila DB-nya SUDAH siap. Bila belum,
+  // langsung ke main thread -> hasil muncul seketika (tidak menunggu 4 detik).
+  if (searchWorker && workerDbReady) {
     activeSearchId++;
     const currentId = activeSearchId;
     pendingWorkerQuery = q;
@@ -1738,8 +1791,7 @@ function runSearch(q) {
       searchId: currentId
     });
 
-    // Safety net (v121): jika worker tidak merespons dalam 4 detik
-    // (db belum tersinkron / worker diam), alihkan ke main thread.
+    // Safety net: jika worker tidak merespons (mis. crash), alihkan ke main thread.
     if (searchFallbackTimer) clearTimeout(searchFallbackTimer);
     searchFallbackTimer = setTimeout(function() {
       if (currentId === activeSearchId) {

@@ -55,6 +55,13 @@ self.addEventListener('message', (event) => {
     return;
   }
 
+  // Optimasi (v127): index FTS dikirim terpisah & opsional (bisa besar).
+  if (data.type === 'INIT_FTS') {
+    FTS_STORE = data.fts || null;
+    self.postMessage({ type: 'FTS_DONE', count: FTS_STORE ? Object.keys(FTS_STORE).length : 0 });
+    return;
+  }
+
   if (data.type === 'SEARCH') {
     const { query, filter, searchId } = data;
     if (!query) {

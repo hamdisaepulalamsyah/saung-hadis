@@ -2553,13 +2553,18 @@ html.light-theme .sticky-search-container {
 }
 
 .toast {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  max-width: min(360px, 88vw);
   background: var(--studio-surface);
   border: 1px solid var(--studio-border);
   color: var(--studio-primary);
-  padding: 10px 16px;
+  padding: 10px 14px;
   border-radius: var(--radius-md);
   font-size: 13px;
   font-weight: 500;
+  line-height: 1.5;
   box-shadow: var(--shadow-md);
   animation: slideToast 0.2s ease;
   pointer-events: auto;
@@ -3407,13 +3412,39 @@ html.light-theme .sticky-search-container {
 }
 
 /* --- Toast notifikasi --- */
+/* Bug fix (v127): sebelumnya ikon SVG tanpa ukuran -> mengembang jadi kotak
+   besar. Sekarang dibatasi tegas 16px. */
 .toast-icon {
   flex-shrink: 0;
   color: var(--studio-accent);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  line-height: 0;
+}
+.toast-icon svg {
+  width: 16px;
+  height: 16px;
+  display: block;
 }
 .toast-text {
   flex: 1;
   min-width: 0;
+  overflow-wrap: anywhere;
+}
+
+/* Mobile: toast full-width di atas bottom-nav, tidak menutupi konten */
+@media (max-width: 480px) {
+  #toast-container {
+    bottom: 84px;
+    inset-inline: 12px;
+    align-items: stretch;
+  }
+  .toast {
+    max-width: 100%;
+    font-size: 12.5px;
+    padding: 10px 12px;
+  }
 }
 
 /* --- Modal backdrop (dibuat dinamis) --- */
@@ -3473,38 +3504,64 @@ html.light-theme .sticky-search-container {
 }
 
 /* --- Mushannif (penyusun) bio grid --- */
+/* Biografi mushannif (Fase 16 v127): layout list vertikal (label kiri, nilai
+   kanan) agar rapi untuk data campuran pendek/panjang. Sebelumnya grid 2 kolom
+   membuat kolom timpang (Wafat pendek di samping Peran yang panjang). */
 .mushannif-bio-grid {
-  display: grid;
-  grid-template-columns: repeat(2, 1fr);
-  gap: 12px 16px;
-}
-.mushannif-bio-row {
   display: flex;
   flex-direction: column;
-  gap: 2px;
+  gap: 0;
+  border: 1px solid var(--studio-border);
+  border-radius: var(--radius-md);
+  overflow: hidden;
+}
+.mushannif-bio-row {
+  display: grid;
+  grid-template-columns: minmax(120px, 34%) 1fr;
+  gap: 4px 16px;
   min-width: 0;
+  padding: 10px 14px;
+  border-bottom: 1px solid var(--studio-border);
+}
+.mushannif-bio-row:last-child {
+  border-bottom: none;
 }
 .mushannif-bio-row.full {
-  grid-column: 1 / -1;
+  grid-template-columns: 1fr;
 }
 .mushannif-lbl {
   font-size: 11px;
-  font-weight: 600;
+  font-weight: 700;
   text-transform: uppercase;
   letter-spacing: 0.03em;
   color: var(--studio-muted);
+  padding-top: 2px;
 }
 .mushannif-val {
-  font-size: 13px;
+  font-size: 13.5px;
   font-weight: 500;
   color: var(--studio-primary);
-  line-height: 1.6;
+  line-height: 1.7;
   word-break: break-word;
+  overflow-wrap: anywhere;
+  min-width: 0;
 }
 .mushannif-bio-footer {
-  margin-top: 16px;
-  padding-top: 12px;
-  border-top: 1px solid var(--studio-border);
+  margin-top: 12px;
+  padding-top: 10px;
+  border-top: 1px dashed var(--studio-border);
+  font-size: 11px;
+  color: var(--studio-muted);
+  line-height: 1.6;
+}
+/* Mobile: label di atas nilai (tak cukup ruang untuk 2 kolom) */
+@media (max-width: 560px) {
+  .mushannif-bio-row {
+    grid-template-columns: 1fr;
+    gap: 2px;
+    padding: 10px 12px;
+  }
+  .mushannif-lbl { padding-top: 0; }
 }
 
 /* --- Kartu Faedah (fawaid) --- */
@@ -3716,6 +3773,13 @@ html.light-theme .sticky-search-container {
 .qc-icon {
   color: var(--studio-accent);
   margin-bottom: 8px;
+  line-height: 0;
+}
+/* Fix (v127): batasi ukuran ikon SVG agar tidak mengembang besar */
+.qc-icon svg {
+  width: 20px;
+  height: 20px;
+  display: block;
 }
 .qc-title {
   font-size: 14px;
@@ -4210,23 +4274,36 @@ html.light-theme .sticky-search-container {
 .orb-chain-branch .orb-node { max-width: 100%; }
 
 @media (max-width: 480px) {
-  /* Mobile: rantai tetap memakai grid pemusat (kolom tengah mengecil),
-     agar .orb-edge tetap sejajar sumbu orb (bukan kolom penuh terpisah). */
+  /* Mobile (Fase 16 v127): rantai orb dirapikan agar tidak berdesakan.
+     Sumbu orb = padding-inline(10) + level(20) + gap(8) + orb/2(17) = 55px. */
+  .orb-chain { padding: 4px 0; }
   .orb-row {
     grid-template-columns: minmax(0, 1fr);
     justify-items: stretch;
   }
   .orb-node {
-    grid-template-columns: 20px 36px minmax(0, 1fr);
+    grid-template-columns: 20px 34px minmax(0, 1fr);
     column-gap: 8px;
-    padding: 6px 8px;
+    padding: 7px 10px;
   }
-  .orb { width: 36px; height: 36px; }
-  /* Sumbu orb = padding(8) + level(20) + gap(8) + setengah orb(18) = 54; -1 = 53 */
-  .orb-edge { margin-inline-start: 53px; height: 32px; }
+  .orb { width: 34px; height: 34px; }
+  /* Sumbu orb = padding(10) + level(20) + gap(8) + orb/2(17) = 55; -1 = 54 */
+  .orb-edge { margin-inline-start: 54px; height: 30px; }
   .orb-level { width: 20px; height: 20px; font-size: 10px; }
-  .orb-legend { font-size: 10px; gap: 8px 10px; }
-  .orb-name { font-size: 13px; }
+  .orb-legend { font-size: 10px; gap: 6px 10px; }
+  .orb-name {
+    font-size: 12.5px;
+    line-height: 1.45;
+    /* Nama panjang dibatasi 2 baris agar rantai tetap rapi */
+    display: -webkit-box;
+    -webkit-line-clamp: 2;
+    -webkit-box-orient: vertical;
+    overflow: hidden;
+  }
+  .orb-meta { font-size: 10px; gap: 6px; }
+  .orb-cred { padding: 1px 6px; }
+  /* Info orb jangan mendorong orb keluar (min-width:0 sudah ada) */
+  .orb-info { gap: 1px; }
 }
 
 
@@ -4294,4 +4371,27 @@ html.light-theme .sticky-search-container {
 @media (prefers-reduced-motion: reduce) {
   .bg-glow::before,
   .bg-glow::after { animation: none; }
+}
+
+/* --------------------------------------------------------------------------
+   FASE 16 (v127) — PENJAGA UKURAN IKON SVG
+   Mencegah ikon SVG tanpa width/height mengembang jadi kotak besar
+   (bug notif toast & ikon quick-card). Semua SVG dalam konteks ikon
+   dibatasi; SVG yang sudah punya ukuran eksplisit tidak terpengaruh.
+   -------------------------------------------------------------------------- */
+.toast-icon svg,
+.qc-icon svg,
+.empty-icon svg,
+.empty-search-icon svg,
+.mushannif-icon svg,
+.book-search-icon svg {
+  width: 1.1em;
+  height: 1.1em;
+  flex-shrink: 0;
+  display: block;
+}
+.empty-icon svg,
+.empty-search-icon svg {
+  width: 1.4em;
+  height: 1.4em;
 }

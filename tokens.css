@@ -69,7 +69,7 @@
   --studio-accent-cta: #d97706;
   --studio-accent-subtle: rgba(245, 158, 11, 0.12);
   /* --- Dot Grid Background (Fase 7 v117) --- */
-  --grid-dot-color: rgba(245, 158, 11, 0.18);
+  --grid-dot-color: rgba(245, 158, 11, 0.11);
   --grid-dot-size: 1.5px;
   --grid-gap: 32px;
   --grid-glow-1: rgba(245, 158, 11, 0.10);
@@ -78,7 +78,7 @@
   /* --- Dot -> Buku Mini Background (Fase 13 v124) --- */
   --book-particle-idle: 245, 158, 11;    /* RGB titik & buku mini */
   --book-particle-form: 245, 158, 11;
-  --book-particle-opacity: 0.30;         /* kehalusan */
+  --book-particle-opacity: 0.17;         /* kehalusan */
   --book-particle-size: 1.6;
   --book-gap: 28;                        /* jarak antar titik (px) */
   --book-mini-w: 9;                      /* lebar buku mini (px) */
@@ -197,7 +197,7 @@ html.light-theme,
   --studio-accent-cta: #b45309;
   --studio-accent-subtle: rgba(180, 83, 9, 0.08);
   /* --- Dot Grid Background (Fase 7 v117) --- */
-  --grid-dot-color: rgba(180, 83, 9, 0.16);
+  --grid-dot-color: rgba(180, 83, 9, 0.10);
   --grid-dot-size: 1.5px;
   --grid-gap: 32px;
   --grid-glow-1: rgba(245, 158, 11, 0.14);
@@ -206,7 +206,7 @@ html.light-theme,
   /* --- Dot -> Buku Mini Background (Fase 13 v124) --- */
   --book-particle-idle: 180, 83, 9;
   --book-particle-form: 180, 83, 9;
-  --book-particle-opacity: 0.28;
+  --book-particle-opacity: 0.15;
   --book-particle-size: 1.6;
   --book-gap: 28;
   --book-mini-w: 9;
