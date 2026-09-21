@@ -7642,94 +7642,48 @@ try {
 })();
 
 // ==========================================================================
-// BACKGROUND: BUKU PARTIKEL (Fase 12 v123)
-// Titik-titik dot (grid) bermorph membentuk siluet BUKU TERTUTUP (tampak
-// samping), lalu tetap sebagai buku dengan denyut halus. Canvas 2D native.
-// Perilaku: sekali morph -> tetap buku. Halus & samar agar teks tetap nyaman.
-// Hormati prefers-reduced-motion (langsung tampilkan buku statis) & pause
-// animation saat tab tidak aktif (hemat baterai).
+// BACKGROUND: DOT BERMORPH MENJADI BUKU MINI (Fase 13 v124)
+// Setiap titik dot perlahan NYALA & bermorph menjadi ikon BUKU TERBUKA mini
+// (dua halaman miring), dengan pola BERGELOMBANG (wave) mengikuti posisi.
+// Seluruh latar bergeser SANGAT PELAN (drift) dan loop tanpa batas.
+// Canvas 2D native, tanpa library. Hormati prefers-reduced-motion.
 // ==========================================================================
-(function initBookParticleBackground() {
+(function initBookDotBackground() {
   var canvas = document.getElementById('bg-canvas');
   if (!canvas || !canvas.getContext) return;
-
   var ctx = canvas.getContext('2d');
   if (!ctx) return;
 
   var reduceMotion = window.matchMedia &&
     window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
-  // --- Baca token dari CSS (agar warna/ukuran ikut tema) ---
   function readTokens() {
     var cs = getComputedStyle(document.documentElement);
-    function rgb(name, fallback) {
+    function rgb(name, fb) {
       var v = (cs.getPropertyValue(name) || '').trim();
       var m = v.match(/(\d+)\s*,\s*(\d+)\s*,\s*(\d+)/);
-      return m ? [parseInt(m[1], 10), parseInt(m[2], 10), parseInt(m[3], 10)] : fallback;
+      return m ? [parseInt(m[1], 10), parseInt(m[2], 10), parseInt(m[3], 10)] : fb;
     }
-    function num(name, fallback) {
+    function num(name, fb) {
       var v = parseFloat(cs.getPropertyValue(name));
-      return isNaN(v) ? fallback : v;
+      return isNaN(v) ? fb : v;
     }
     return {
-      idle: rgb('--book-particle-idle', [245, 158, 11]),
-      form: rgb('--book-particle-form', [245, 158, 11]),
-      opacity: num('--book-particle-opacity', 0.3),
-      size: num('--book-particle-size', 1.6),
-      gap: num('--book-gap', 26)
+      color: rgb('--book-particle-idle', [245, 158, 11]),
+      opacity: num('--book-particle-opacity', 0.28),
+      gap: num('--book-gap', 28),
+      bookW: num('--book-mini-w', 9),   // lebar total buku mini (px)
+      bookH: num('--book-mini-h', 7)    // tinggi buku mini (px)
     };
   }
   var T = readTokens();
 
   var dpr = Math.min(window.devicePixelRatio || 1, 2);
   var W = 0, H = 0;
-  var particles = [];
-  var running = true;
-  var rafId = 0;
-
-  // Titik-titik siluet BUKU TERTUTUP (tampak samping) — ternormalisasi 0..1.
-  // Sampul depan (persegi panjang sedikit melengkung) + punggung + garis tepi.
-  function buildBookTargets() {
-    var pts = [];
-    // Bentuk dasar: buku tertutup dilihat dari sisi samping-tiga-perempat
-    //   - Sampul depan: persegi tinggi
-    //   - Punggung (spine): sisi kiri lebih tebal
-    //   - Halaman: garis-garis horizontal di sisi kanan (tebal kitab)
-    var bx0 = 0.36, bx1 = 0.64;   // rentang horizontal sampul
-    var by0 = 0.24, by1 = 0.76;   // rentang vertikal
-    var step = 0.022;
-
-    // 1) Tepi atas & bawah sampul (horizontal, dua baris titik)
-    for (var x = bx0; x <= bx1 + 1e-6; x += step) {
-      pts.push([x, by0]);
-      pts.push([x, by1]);
-    }
-    // 2) Tepi kiri (punggung) & kanan (bukaan halaman)
-    for (var y = by0; y <= by1 + 1e-6; y += step) {
-      pts.push([bx0, y]);
-      pts.push([bx1, y]);
-    }
-    // 3) Garis-garis halaman (tebal kitab) di sisi kanan — beberapa baris
-    for (var i = 0; i < 6; i++) {
-      var yy = by0 + 0.06 + i * 0.075;
-      for (var xx = bx0 + 0.05; xx <= bx1 - 0.01; xx += step) {
-        pts.push([xx, yy]);
-      }
-    }
-    // 4) Punggung lebih tebal (3 kolom titik) — memberi kesan ketebalan kitab
-    for (var k = 0; k < 3; k++) {
-      var px = bx0 - k * 0.014;
-      for (var y2 = by0 + 0.02; y2 <= by1 - 0.02; y2 += step) {
-        pts.push([px, y2]);
-      }
-    }
-    return pts;
-  }
-
-  function rand(a, b) { return a + Math.random() * (b - a); }
-  function easeInOut(t) {
-    return t < 0.5 ? 4 * t * t * t : 1 - Math.pow(-2 * t + 2, 3) / 2;
-  }
+  var cols = 0, rows = 0, gap = 0;
+  var driftX = 0, driftY = 0;
+  var running = false, rafId = 0;
+  var t0 = 0;
 
   function build() {
     W = window.innerWidth;
@@ -7738,76 +7692,87 @@ try {
     canvas.height = Math.floor(H * dpr);
     ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
 
-    // Skala jarak grid: kurangi partikel di layar kecil
-    var gap = T.gap * (W < 600 ? 1.35 : 1);
-    var cols = Math.ceil(W / gap) + 1;
-    var rows = Math.ceil(H / gap) + 1;
-
-    var targets = buildBookTargets();
-    // Skala target ke area buku yang proporsional di tengah layar
-    var bookW = Math.min(W * 0.5, 360);
-    var bookH = Math.min(H * 0.5, 380);
-    var cx = W / 2, cy = H / 2;
-    var scaledTargets = targets.map(function (p) {
-      return [cx + (p[0] - 0.5) * bookW, cy + (p[1] - 0.5) * bookH];
-    });
-
-    var n = cols * rows;
-    // Ambil target secara merata (round-robin) untuk tiap titik grid
-    particles = new Array(n);
-    var ti = 0;
-    var idx = 0;
-    for (var r = 0; r < rows; r++) {
-      for (var c = 0; c < cols; c++) {
-        var gx = c * gap;
-        var gy = r * gap;
-        var tgt = scaledTargets[ti % scaledTargets.length];
-        ti++;
-        particles[idx++] = {
-          gx: gx, gy: gy,          // posisi grid (awal)
-          tx: tgt[0], ty: tgt[1],  // posisi target (buku)
-          x: gx, y: gy,            // posisi saat ini
-          // delay kecil acak agar morph terasa organik
-          d: rand(0, 0.35),
-          // denyut fase
-          ph: rand(0, Math.PI * 2)
-        };
-      }
-    }
+    gap = T.gap;
+    // +2 sel ekstra agar drift tidak memperlihatkan tepi kosong
+    cols = Math.ceil(W / gap) + 2;
+    rows = Math.ceil(H / gap) + 2;
   }
 
-  var MORPH = reduceMotion ? 0 : 2600; // durasi morph (ms)
-  var startTs = 0;
+  // Menggambar satu ikon BUKU TERBUKA mini (dua halaman miring + punggung)
+  function drawBookMini(cx, cy, w, h, alpha, col) {
+    var halfW = w / 2;
+    var lift = h * 0.18;   // sudut miring halaman
+    var rgbc = 'rgba(' + col[0] + ',' + col[1] + ',' + col[2] + ',' + alpha + ')';
+
+    ctx.strokeStyle = rgbc;
+    ctx.lineWidth = 1;
+    ctx.lineJoin = 'round';
+    ctx.lineCap = 'round';
+
+    // Halaman kiri (trapesium miring)
+    ctx.beginPath();
+    ctx.moveTo(cx, cy + h * 0.5 - lift);
+    ctx.lineTo(cx - halfW, cy + h * 0.5);
+    ctx.lineTo(cx - halfW, cy - h * 0.5 + lift);
+    ctx.lineTo(cx, cy - h * 0.5);
+    ctx.closePath();
+    ctx.stroke();
+
+    // Halaman kanan (cermin)
+    ctx.beginPath();
+    ctx.moveTo(cx, cy + h * 0.5 - lift);
+    ctx.lineTo(cx + halfW, cy + h * 0.5);
+    ctx.lineTo(cx + halfW, cy - h * 0.5 + lift);
+    ctx.lineTo(cx, cy - h * 0.5);
+    ctx.closePath();
+    ctx.stroke();
+
+    // Punggung buku (garis tengah)
+    ctx.beginPath();
+    ctx.moveTo(cx, cy - h * 0.5);
+    ctx.lineTo(cx, cy + h * 0.5 - lift);
+    ctx.stroke();
+  }
 
   function draw(ts) {
-    if (!startTs) startTs = ts;
-    var t = MORPH > 0 ? Math.min((ts - startTs) / MORPH, 1) : 1;
+    if (!t0) t0 = ts;
+    var t = (ts - t0) / 1000; // detik
 
     ctx.clearRect(0, 0, W, H);
 
-    // denyut halus global
-    var pulse = reduceMotion ? 0 : Math.sin(ts / 1400) * 0.12 + 1;
+    // Drift sangat pelan (px per detik) + loop per satu sel grid
+    var speed = reduceMotion ? 0 : 3.2; // px/detik (~0.053 px/frame @60fps)
+    driftX = (driftX + speed / 60) % gap;
+    driftY = (driftY + (speed * 0.5) / 60) % gap;
 
-    for (var i = 0; i < particles.length; i++) {
-      var p = particles[i];
-      // progres per-partikel (dengan delay)
-      var pt = MORPH > 0 ? Math.max(0, Math.min((t - p.d) / (1 - p.d), 1)) : 1;
-      var e = easeInOut(pt);
-      p.x = p.gx + (p.tx - p.gx) * e;
-      p.y = p.gy + (p.ty - p.gy) * e;
+    var col = T.color;
+    var alpha = T.opacity;
 
-      // warna: transisi dari idle -> form
-      var cr = Math.round(T.idle[0] + (T.form[0] - T.idle[0]) * e);
-      var cg = Math.round(T.idle[1] + (T.form[1] - T.idle[1]) * e);
-      var cb = Math.round(T.idle[2] + (T.form[2] - T.idle[2]) * e);
+    for (var r = -1; r < rows; r++) {
+      for (var c = -1; c < cols; c++) {
+        var x = c * gap + driftX;
+        var y = r * gap + driftY;
 
-      // ukuran: titik yang membentuk buku sedikit lebih besar
-      var rad = T.size * (1 + e * 0.4) * pulse;
+        // Fase gelombang: morph bergantung posisi (diagonal) + waktu lambat.
+        // 0 = titik biasa, 1 = buku penuh.
+        var phase = (x * 0.010 + y * 0.02) - t * 0.55;
+        var wv = reduceMotion ? 1 : (Math.sin(phase) * 0.5 + 0.5);
+        // Pertegas: hanya bagian atas gelombang yang jadi buku penuh
+        var m = wv * wv; // ease in
 
-      ctx.beginPath();
-      ctx.arc(p.x, p.y, rad, 0, Math.PI * 2);
-      ctx.fillStyle = 'rgba(' + cr + ',' + cg + ',' + cb + ',' + T.opacity + ')';
-      ctx.fill();
+        if (m < 0.06) {
+          // Titik biasa
+          ctx.beginPath();
+          ctx.arc(x, y, 1.1, 0, Math.PI * 2);
+          ctx.fillStyle = 'rgba(' + col[0] + ',' + col[1] + ',' + col[2] + ',' + (alpha * 0.9) + ')';
+          ctx.fill();
+        } else {
+          // Morph bertahap: titik menguat -> buku terbuka
+          var bw = T.bookW * m;
+          var bh = T.bookH * m;
+          drawBookMini(x, y, bw, bh, alpha * m, col);
+        }
+      }
     }
 
     if (running) rafId = requestAnimationFrame(draw);
@@ -7817,16 +7782,20 @@ try {
     build();
     canvas.classList.add('is-ready');
     if (reduceMotion) {
-      // Tampilkan buku statis sekali (tanpa loop)
-      draw(performance.now() + MORPH + 1);
+      // Tampilkan buku statis merata (tanpa animasi)
       running = false;
-    } else {
-      running = true;
-      rafId = requestAnimationFrame(draw);
+      var col = T.color, alpha = T.opacity;
+      for (var r = 0; r < rows; r++) {
+        for (var c = 0; c < cols; c++) {
+          drawBookMini(c * gap, r * gap, T.bookW, T.bookH, alpha, col);
+        }
+      }
+      return;
     }
+    running = true;
+    rafId = requestAnimationFrame(draw);
   }
 
-  // Pause saat tab tidak aktif (hemat baterai/CPU)
   document.addEventListener('visibilitychange', function () {
     if (document.hidden) {
       running = false;
@@ -7837,23 +7806,17 @@ try {
     }
   });
 
-  // Rebuild saat resize (debounced)
   var resizeTimer = 0;
   window.addEventListener('resize', function () {
     if (resizeTimer) clearTimeout(resizeTimer);
-    resizeTimer = setTimeout(function() {
+    resizeTimer = setTimeout(function () {
       T = readTokens();
       build();
     }, 200);
   });
 
-  // Rebuild saat tema berubah (dark <-> light) agar warna titik ikut
-  var themeObserver = new MutationObserver(function () {
-    T = readTokens();
-  });
-  themeObserver.observe(document.documentElement, {
-    attributes: true, attributeFilter: ['class', 'data-theme']
-  });
+  new MutationObserver(function () { T = readTokens(); })
+    .observe(document.documentElement, { attributes: true, attributeFilter: ['class', 'data-theme'] });
 
   if (document.readyState === 'loading') {
     document.addEventListener('DOMContentLoaded', start);
