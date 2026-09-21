@@ -1339,7 +1339,7 @@ function openParallelCompare(idA, idB) {
             Sahabat: <b style="color:var(--studio-primary);">${escapeHtml(rawiA)}</b> ${isSameRawi ? '≡ (Sama)' : '≠ (Lain)'} <b style="color:var(--studio-primary);">${escapeHtml(rawiB)}</b>
           </div>
         </div>
-        <div style="display:grid; grid-template-columns:1fr 1fr; gap:12px;">
+        <div class="matan-diff-grid">
           <div style="border:1px solid var(--studio-accent-border); border-radius: var(--radius-lg); padding:14px; background:var(--studio-surface);">
             <div style="font-size:12px; font-weight:700; color:var(--studio-accent); margin-bottom:6px; display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:4px;">
               <span>${escapeHtml(bookA)}</span>

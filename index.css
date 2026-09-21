@@ -24,6 +24,40 @@
   border-radius: var(--radius-xs);
 }
 
+/* Anti-overflow global (Fase 8 v118): cegah teks panjang / kata Arab panjang
+   meluber keluar frame. Semua elemen teks boleh membungkus kata panjang. */
+.arabic,
+[lang="ar"],
+[dir="rtl"] {
+  word-break: break-word;
+  overflow-wrap: anywhere;
+  min-width: 0;
+}
+
+/* Kontainer flex/grid item tidak boleh memaksa lebar (penyebab #1 overflow) */
+.sanad-node-info,
+.sanad-node-card,
+.kutub-card-main,
+.card-body,
+.rawi-card,
+.book-titles-row {
+  min-width: 0;
+}
+
+/* Jaring pengaman (Fase 8 v118): semua judul & teks blok boleh membungkus
+   kata panjang (nama kitab transliterasi, dll) agar tidak menembus frame. */
+h1, h2, h3, h4, h5, h6,
+.kutub-title,
+.book-title,
+.rawi-card-name,
+.section-title,
+.mushannif-card-title,
+.tahqiq-hero-title {
+  overflow-wrap: break-word;
+  word-break: break-word;
+  min-width: 0;
+}
+
 /* Jangan tampilkan outline ganda pada input yang sudah punya gaya fokus
    sendiri (border/ring pada container). */
 input:focus-visible,
@@ -582,7 +616,8 @@ html.light-theme .sticky-search-container {
    -------------------------------------------------------------------------- */
 .kutub-grid {
   display: grid;
-  grid-template-columns: repeat(auto-fill, minmax(320px, 1fr));
+  /* min() mencegah overflow di layar sempit (<340px) tanpa merusak desktop */
+  grid-template-columns: repeat(auto-fill, minmax(min(320px, 100%), 1fr));
   gap: 16px;
 }
 
@@ -682,6 +717,9 @@ html.light-theme .sticky-search-container {
   font-size: 18px;
   color: var(--studio-accent);
   direction: rtl;
+  word-break: break-word;
+  overflow-wrap: anywhere;
+  min-width: 0;
 }
 
 .kutub-author {
@@ -1312,6 +1350,9 @@ html.light-theme .sticky-search-container {
   unicode-bidi: isolate;
   padding-block: 0.15em;
   line-height: 2.2;
+  word-break: break-word;
+  overflow-wrap: anywhere;
+  min-width: 0;
 }
 
 .sanad-cred-pill {
@@ -1541,7 +1582,8 @@ html.light-theme .sticky-search-container {
    -------------------------------------------------------------------------- */
 .book-grid {
   display: grid;
-  grid-template-columns: repeat(auto-fill, minmax(320px, 1fr));
+  /* min() mencegah overflow di layar sempit (Fase 8 v118) */
+  grid-template-columns: repeat(auto-fill, minmax(min(320px, 100%), 1fr));
   gap: 16px;
   margin-top: 1.5rem;
 }
@@ -1618,6 +1660,9 @@ html.light-theme .sticky-search-container {
   color: var(--studio-accent);
   direction: rtl;
   unicode-bidi: isolate;
+  word-break: break-word;
+  overflow-wrap: anywhere;
+  min-width: 0;
 }
 
 .book-count {
@@ -2070,6 +2115,9 @@ html.light-theme .sticky-search-container {
   direction: rtl;
   text-align: right;
   margin-bottom: 8px;
+  word-break: break-word;
+  overflow-wrap: anywhere;
+  min-width: 0;
 }
 
 .bab-hadith-chips {
@@ -2178,7 +2226,7 @@ html.light-theme .sticky-search-container {
 
 .rawi-grid {
   display: grid;
-  grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+  grid-template-columns: repeat(auto-fill, minmax(min(280px, 100%), 1fr));
   gap: 12px;
 }
 
@@ -2939,6 +2987,22 @@ html.light-theme .sticky-search-container {
     font-size: 13px;
   }
 
+  /* Keyboard Arab: perkecil tombol agar 11 tombol/baris tidak overflow (v118) */
+  .kb-key {
+    min-width: 26px;
+    height: 34px;
+    padding: 0 4px;
+    font-size: 13px;
+  }
+  .kb-key-space {
+    min-width: 64px;
+  }
+  .kb-key-backspace,
+  .kb-key-clear,
+  .kb-key-close {
+    min-width: 44px;
+  }
+
   .tahqiq-hero-well {
     padding: 12px;
   }
@@ -3049,7 +3113,8 @@ html.light-theme .sticky-search-container {
 .kb-row {
   display: flex;
   justify-content: center;
-  gap: 4px;
+  gap: 3px;
+  flex-wrap: wrap;
 }
 
 .kb-key {
@@ -3194,6 +3259,9 @@ html.light-theme .sticky-search-container {
   color: var(--studio-primary);
   unicode-bidi: isolate;
   padding-block: 0.2em;
+  word-break: break-word;
+  overflow-wrap: anywhere;
+  min-width: 0;
 }
 
 .matan-diff-added {
@@ -3335,7 +3403,7 @@ html.light-theme .sticky-search-container {
    -------------------------------------------------------------------------- */
 .method-grid {
   display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+  grid-template-columns: repeat(auto-fit, minmax(min(220px, 100%), 1fr));
   gap: 16px;
   margin-top: 16px;
 }
@@ -3363,7 +3431,7 @@ html.light-theme .sticky-search-container {
 
 .istilah-grid {
   display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+  grid-template-columns: repeat(auto-fit, minmax(min(240px, 100%), 1fr));
   gap: 16px;
   margin-top: 16px;
 }
@@ -3388,6 +3456,9 @@ html.light-theme .sticky-search-container {
 .istilah-ar span {
   font-family: var(--font-arabic);
   font-size: 16px;
+  word-break: break-word;
+  overflow-wrap: anywhere;
+  min-width: 0;
 }
 
 .istilah-desc {
@@ -3679,7 +3750,7 @@ html.light-theme .sticky-search-container {
 /* --- 5 Kaidah Keshahihan (grid) --- */
 .kaidah-khamsah-grid {
   display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+  grid-template-columns: repeat(auto-fit, minmax(min(260px, 100%), 1fr));
   gap: 12px;
 }
 .kaidah-khamsah-item {
@@ -3838,6 +3909,9 @@ html.light-theme .sticky-search-container {
   font-family: var(--font-arabic);
   line-height: 2.2;
   direction: rtl;
+  word-break: break-word;
+  overflow-wrap: anywhere;
+  min-width: 0;
 }
 
 /* --- Breadcrumb separator --- */
@@ -4025,6 +4099,9 @@ html.light-theme .sticky-search-container {
   line-height: 2.2;
   direction: rtl;
   text-align: right;
+  word-break: break-word;
+  overflow-wrap: anywhere;
+  min-width: 0;
 }
 .focus-trans-text {
   font-size: 16px;
@@ -4040,4 +4117,27 @@ html.light-theme .sticky-search-container {
 }
 .clickable-mukhrij:hover {
   color: var(--studio-accent);
+}
+
+
+/* --------------------------------------------------------------------------
+   FASE 8 (v118) — ANTI-OVERFLOW LAYOUT
+   Perbaikan layout yang menyebabkan teks keluar frame, terutama di mobile.
+   -------------------------------------------------------------------------- */
+
+/* Grid perbandingan matan (diff) — 2 kolom desktop, 1 kolom di mobile agar
+   teks Arab/terjemah tidak meluber keluar frame. */
+.matan-diff-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 12px;
+}
+.matan-diff-grid > div {
+  min-width: 0;
+  overflow-wrap: break-word;
+}
+@media (max-width: 640px) {
+  .matan-diff-grid {
+    grid-template-columns: 1fr;
+  }
 }
