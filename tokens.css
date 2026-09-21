@@ -68,6 +68,13 @@
   --studio-accent-hover: #d97706;
   --studio-accent-cta: #d97706;
   --studio-accent-subtle: rgba(245, 158, 11, 0.12);
+  /* --- Dot Grid Background (Fase 7 v117) --- */
+  --grid-dot-color: rgba(245, 158, 11, 0.18);
+  --grid-dot-size: 1.5px;
+  --grid-gap: 32px;
+  --grid-glow-1: rgba(245, 158, 11, 0.10);
+  --grid-glow-2: rgba(120, 90, 255, 0.06);
+  --grid-fade: 0.55;
   --studio-accent-border: rgba(245, 158, 11, 0.28);
   
   --studio-primary: #f8fafc;
@@ -181,6 +188,13 @@ html.light-theme,
   --studio-accent-hover: #92400e;
   --studio-accent-cta: #b45309;
   --studio-accent-subtle: rgba(180, 83, 9, 0.08);
+  /* --- Dot Grid Background (Fase 7 v117) --- */
+  --grid-dot-color: rgba(180, 83, 9, 0.16);
+  --grid-dot-size: 1.5px;
+  --grid-gap: 32px;
+  --grid-glow-1: rgba(245, 158, 11, 0.14);
+  --grid-glow-2: rgba(120, 90, 255, 0.05);
+  --grid-fade: 0.4;
   --studio-accent-border: rgba(180, 83, 9, 0.22);
   
   --studio-primary: #0f172a;

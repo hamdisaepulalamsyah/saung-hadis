@@ -2588,6 +2588,7 @@ function buildCardDetailContent(h, q = "") {
     sanadTreeHtml += `
       <div class="sanad-node-card ${nodeBorderClass}" onclick="event.stopPropagation(); showRawiDetail('${cleanNameTr}', '${cleanNameAr}', '${cleanRole}', '${cleanStatus}')" title="Buka Detail &amp; Profil Perawi">
         <div class="sanad-node-left">
+          <span class="sanad-node-step" aria-label="Tingkat ${i + 1}">${i + 1}</span>
           ${nodeIndicatorHtml}
           <div class="sanad-node-info">
             <div class="sanad-node-name">
@@ -7436,3 +7437,116 @@ try {
 } catch(e) {
   console.warn('initSearchWorker startup error:', e);
 }
+
+// ==========================================================================
+// MICRO-INTERACTIONS (Fase 7 v117)
+// Interaksi halus tambahan: 3D tilt kartu, hemat CPU (event delegation + rAF).
+// Otomatis nonaktif di perangkat sentuh & saat prefers-reduced-motion.
+// ==========================================================================
+(function initMicroInteractions() {
+  var reduceMotion = window.matchMedia &&
+    window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  var finePointer = window.matchMedia &&
+    window.matchMedia('(hover: hover) and (pointer: fine)').matches;
+  if (reduceMotion || !finePointer) return;
+
+  var TILT_MAX = 6; // derajat kemiringan maksimum (halus, tidak ekstrem)
+
+  function handleMove(e) {
+    var card = e.target && e.target.closest ? e.target.closest('.kutub-card') : null;
+    if (!card || card._raf) return;
+    var rect = card.getBoundingClientRect();
+    var px = (e.clientX - rect.left) / rect.width;
+    var py = (e.clientY - rect.top) / rect.height;
+    card._raf = requestAnimationFrame(function() {
+      card._raf = 0;
+      card.style.setProperty('--mx', (px * 100).toFixed(1) + '%');
+      card.style.setProperty('--my', (py * 100).toFixed(1) + '%');
+      card.style.setProperty('--ry', ((px - 0.5) * 2 * TILT_MAX).toFixed(2) + 'deg');
+      card.style.setProperty('--rx', ((0.5 - py) * 2 * TILT_MAX).toFixed(2) + 'deg');
+    });
+  }
+
+  function handleLeave(e) {
+    var card = e.target && e.target.closest ? e.target.closest('.kutub-card') : null;
+    if (!card) return;
+    card.style.removeProperty('--rx');
+    card.style.removeProperty('--ry');
+    card.style.removeProperty('--mx');
+    card.style.removeProperty('--my');
+  }
+
+  document.addEventListener('mousemove', handleMove, { passive: true });
+  document.addEventListener('mouseout', handleLeave, { passive: true });
+
+  // Header "terangkat" saat halaman di-scroll (Fase 7 v117)
+  var header = document.querySelector('.header');
+  if (header) {
+    var ticking = false;
+    function onScroll() {
+      if (ticking) return;
+      ticking = true;
+      requestAnimationFrame(function() {
+        ticking = false;
+        header.classList.toggle('is-scrolled', window.scrollY > 8);
+      });
+    }
+    window.addEventListener('scroll', onScroll, { passive: true });
+    onScroll();
+  }
+})();
+
+// ==========================================================================
+// REVEAL ON-SCROLL (Fase 7 v117)
+// Kartu & blok konten muncul halus saat masuk viewport. Kartu hadis dibuat
+// dinamis, jadi MutationObserver menandai elemen baru agar ikut diamati.
+// Nonaktif saat prefers-reduced-motion (elemen langsung tampil).
+// ==========================================================================
+(function initScrollReveal() {
+  var reduceMotion = window.matchMedia &&
+    window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  if (reduceMotion || !('IntersectionObserver' in window)) return;
+
+  var REVEAL_SELECTOR = '.result-card, .quick-card, .rawi-card, .book-card';
+  var observer = new IntersectionObserver(function(entries) {
+    entries.forEach(function(entry) {
+      if (entry.isIntersecting) {
+        entry.target.classList.add('is-visible');
+        observer.unobserve(entry.target);
+      }
+    });
+  }, { rootMargin: '0px 0px -8% 0px', threshold: 0.05 });
+
+  function observe(el) {
+    if (el.dataset && el.dataset.revealBound) return;
+    if (el.dataset) el.dataset.revealBound = '1';
+    el.classList.add('reveal-on-scroll');
+    observer.observe(el);
+  }
+
+  function scan(root) {
+    if (!root || !root.querySelectorAll) return;
+    var nodes = root.querySelectorAll(REVEAL_SELECTOR);
+    for (var i = 0; i < nodes.length; i++) observe(nodes[i]);
+    if (root.matches && root.matches(REVEAL_SELECTOR)) observe(root);
+  }
+
+  function start() {
+    scan(document.body);
+    var mo = new MutationObserver(function(mutations) {
+      for (var m = 0; m < mutations.length; m++) {
+        var added = mutations[m].addedNodes;
+        for (var n = 0; n < added.length; n++) {
+          if (added[n].nodeType === 1) scan(added[n]);
+        }
+      }
+    });
+    mo.observe(document.body, { childList: true, subtree: true });
+  }
+
+  if (document.readyState === 'loading') {
+    document.addEventListener('DOMContentLoaded', start);
+  } else {
+    start();
+  }
+})();
