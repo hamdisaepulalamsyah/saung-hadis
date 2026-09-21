@@ -52,8 +52,7 @@ h1, h2, h3, h4, h5, h6,
 .book-title,
 .rawi-card-name,
 .section-title,
-.mushannif-card-title,
-.tahqiq-hero-title {
+.mushannif-card-title {
   overflow-wrap: break-word;
   word-break: break-word;
   min-width: 0;
@@ -155,12 +154,15 @@ body {
 .bg-glow::after {
   content: "";
   position: absolute;
-  width: 60vmax;
-  height: 60vmax;
+  width: 48vmax;
+  height: 48vmax;
   border-radius: var(--radius-full);
-  filter: blur(80px);
-  opacity: 0.9;
+  /* Optimasi (v125): blur dikurangi & di-`translateZ` agar di-composite GPU,
+     jauh lebih ringan untuk mobile. */
+  filter: blur(60px);
+  opacity: 0.8;
   will-change: transform;
+  transform: translateZ(0);
 }
 .bg-glow::before {
   top: -20vmax;
@@ -303,7 +305,7 @@ html.light-theme .header.is-scrolled {
   font-size: 13px;
   font-weight: 500;
   color: var(--studio-muted);
-  transition: all 0.15s ease;
+  transition: background-color 0.15s ease, border-color 0.15s ease, color 0.15s ease, box-shadow 0.15s ease, transform 0.15s ease;
 }
 
 .nav a:hover {
@@ -334,7 +336,7 @@ html.light-theme .header.is-scrolled {
   color: var(--studio-muted);
   font-size: 13px;
   cursor: pointer;
-  transition: all 0.15s;
+  transition: background-color 0.15s, border-color 0.15s, color 0.15s, box-shadow 0.15s, transform 0.15s;
 }
 
 .header-quick-search:hover {
@@ -362,7 +364,7 @@ html.light-theme .header.is-scrolled {
   align-items: center;
   justify-content: center;
   cursor: pointer;
-  transition: all 0.15s;
+  transition: background-color 0.15s, border-color 0.15s, color 0.15s, box-shadow 0.15s, transform 0.15s;
 }
 
 .theme-toggle-btn:hover {
@@ -936,7 +938,7 @@ html.light-theme .sticky-search-container {
   align-items: center;
   justify-content: center;
   cursor: pointer;
-  transition: all 0.15s;
+  transition: background-color 0.15s, border-color 0.15s, color 0.15s, box-shadow 0.15s, transform 0.15s;
 }
 
 .bookmark-btn:hover {
@@ -1033,7 +1035,7 @@ html.light-theme .sticky-search-container {
   font-size: 12px;
   font-weight: 600;
   cursor: pointer;
-  transition: all 0.15s;
+  transition: background-color 0.15s, border-color 0.15s, color 0.15s, box-shadow 0.15s, transform 0.15s;
 }
 
 .tahqiq-btn-action:hover {
@@ -1120,7 +1122,7 @@ html.light-theme .sticky-search-container {
   font-weight: 600;
   cursor: pointer;
   white-space: nowrap;
-  transition: all 0.15s;
+  transition: background-color 0.15s, border-color 0.15s, color 0.15s, box-shadow 0.15s, transform 0.15s;
 }
 
 .tab-btn:hover {
@@ -1378,7 +1380,7 @@ html.light-theme .sticky-search-container {
   border-radius: var(--radius-xl);
   padding: 24px;
   cursor: pointer;
-  transition: all 0.2s cubic-bezier(0.16, 1, 0.3, 1);
+  transition: background-color 0.2s cubic-bezier(0.16,1,0.3,1), border-color 0.2s cubic-bezier(0.16,1,0.3,1), transform 0.2s cubic-bezier(0.16,1,0.3,1);
   display: flex;
   flex-direction: column;
   justify-content: space-between;
@@ -1554,7 +1556,7 @@ html.light-theme .sticky-search-container {
   font-size: 13px;
   font-weight: 600;
   cursor: pointer;
-  transition: all 0.15s;
+  transition: background-color 0.15s, border-color 0.15s, color 0.15s, box-shadow 0.15s, transform 0.15s;
 }
 
 .back-btn:hover {
@@ -1704,7 +1706,7 @@ html.light-theme .sticky-search-container {
   font-size: 13px;
   font-weight: 600;
   cursor: pointer;
-  transition: all 0.15s;
+  transition: background-color 0.15s, border-color 0.15s, color 0.15s, box-shadow 0.15s, transform 0.15s;
 }
 
 .book-toggle-btn.active {
@@ -1919,7 +1921,7 @@ html.light-theme .sticky-search-container {
   color: var(--studio-secondary);
   text-decoration: none;
   cursor: pointer;
-  transition: all 0.15s;
+  transition: background-color 0.15s, border-color 0.15s, color 0.15s, box-shadow 0.15s, transform 0.15s;
 }
 
 .bab-hadith-chip:hover {
@@ -1932,21 +1934,6 @@ html.light-theme .sticky-search-container {
   display: grid;
   grid-template-columns: repeat(auto-fill, minmax(80px, 1fr));
   gap: 8px;
-}
-
-.hadith-num-item {
-  background: var(--studio-surface);
-  border: 1px solid var(--studio-border);
-  border-radius: var(--radius-md);
-  padding: 8px;
-  text-align: center;
-  cursor: pointer;
-  transition: all 0.15s;
-}
-
-.hadith-num-item:hover {
-  border-color: var(--studio-accent);
-  background: var(--studio-hover);
 }
 
 /* --------------------------------------------------------------------------
@@ -1995,7 +1982,7 @@ html.light-theme .sticky-search-container {
   font-weight: 600;
   cursor: pointer;
   white-space: nowrap;
-  transition: all 0.15s;
+  transition: background-color 0.15s, border-color 0.15s, color 0.15s, box-shadow 0.15s, transform 0.15s;
 }
 
 .rawi-filter-chip:hover {
@@ -2020,7 +2007,7 @@ html.light-theme .sticky-search-container {
   border-radius: var(--radius-lg);
   padding: 16px;
   cursor: pointer;
-  transition: all 0.15s;
+  transition: background-color 0.15s, border-color 0.15s, color 0.15s, box-shadow 0.15s, transform 0.15s;
   display: flex;
   flex-direction: column;
   justify-content: space-between;
@@ -2429,7 +2416,7 @@ html.light-theme .sticky-search-container {
   padding: 10px 16px;
   border-radius: var(--radius-md);
   cursor: pointer;
-  transition: all 0.12s;
+  transition: background-color 0.12s, border-color 0.12s, color 0.12s, box-shadow 0.12s;
 }
 
 .palette-item:hover, .palette-item.selected {
@@ -2943,7 +2930,7 @@ html.light-theme .sticky-search-container {
   align-items: center;
   justify-content: center;
   cursor: pointer;
-  transition: all 0.12s;
+  transition: background-color 0.12s, border-color 0.12s, color 0.12s, box-shadow 0.12s;
 }
 
 .kb-key.arabic {
@@ -3019,7 +3006,7 @@ html.light-theme .sticky-search-container {
   background: var(--studio-surface);
   color: var(--studio-muted);
   cursor: pointer;
-  transition: all 0.15s;
+  transition: background-color 0.15s, border-color 0.15s, color 0.15s, box-shadow 0.15s, transform 0.15s;
 }
 
 .matan-diff-mobile-nav .diff-nav-btn.active {
@@ -3352,68 +3339,17 @@ html.light-theme .sticky-search-container {
 }
 
 /* --------------------------------------------------------------------------
-   FASE 3 (v113) — UTILITY CLASSES
-   Menggantikan inline style berulang demi konsistensi & maintainability.
-   Semua nilai dari skala modular (font) & token warna (0-hex policy).
+   UTILITY CLASSES (dibersihkan Fase 14 v125)
+   Hanya yang benar-benar dipakai. Yang tak terpakai dihapus agar stylesheet
+   ringan. Nilai dari skala modular (font) & token warna (0-hex policy).
    -------------------------------------------------------------------------- */
 
-/* Font-size utilities (skala modular) */
+/* Font-size utilities (yang dipakai saja) */
 .fs-10 { font-size: 10px; }
-.fs-11 { font-size: 11px; }
 .fs-12 { font-size: 12px; }
-.fs-13 { font-size: 13px; }
-.fs-14 { font-size: 14px; }
 
 /* Warna teks semantik */
-.t-muted   { color: var(--studio-muted); }
-.t-primary { color: var(--studio-primary); }
-.t-secondary { color: var(--studio-secondary); }
 .t-accent  { color: var(--studio-accent); }
-
-/* Pola gabungan yang sering dipakai */
-.meta-muted {
-  color: var(--studio-muted);
-  font-size: 12px;
-  line-height: 1.55;
-}
-.meta-xs {
-  margin-top: 6px;
-  font-size: 11px;
-  color: var(--studio-muted);
-}
-.t-accent-flex {
-  flex-shrink: 0;
-  color: var(--studio-accent);
-}
-.section-flex {
-  margin-bottom: 1.5rem;
-  display: flex;
-}
-.ic-inline {
-  display: inline-block;
-  vertical-align: middle;
-  margin-inline-end: 3px;
-}
-
-/* FASE 6 (v116): utility tambahan untuk pola inline berulang (tanpa side-effect
-   margin). Dipakai untuk menggantikan inline style yang berulang. */
-.meta-11 {
-  font-size: 11px;
-  color: var(--studio-muted);
-}
-.meta-13 {
-  font-size: 13px;
-  color: var(--studio-muted);
-}
-.t-13-primary {
-  font-size: 13px;
-  color: var(--studio-primary);
-}
-.meta-line {
-  font-size: 12px;
-  color: var(--studio-muted);
-  line-height: 1.55;
-}
 
 /* --------------------------------------------------------------------------
    FASE 5 (v115) — STYLING UNTUK "CLASS HANTU"
@@ -4341,4 +4277,21 @@ html.light-theme .sticky-search-container {
 
   /* Bottom sheet action item lebih compact */
   .action-sheet-item { padding: 10px; min-height: 44px; }
+}
+
+
+/* --------------------------------------------------------------------------
+   FASE 14 (v125) — OPTIMALISASI PERFORMA
+   -------------------------------------------------------------------------- */
+
+/* Mobile: matikan glow besar (GPU-friendly) - dot+buku sudah cukup menarik.
+   Efek blur besar adalah penyumbang utama jank di perangkat mobile kelas bawah. */
+@media (max-width: 768px) {
+  .bg-glow { display: none; }
+}
+
+/* Kurangi beban animasi background bila perangkat lemah / low-power */
+@media (prefers-reduced-motion: reduce) {
+  .bg-glow::before,
+  .bg-glow::after { animation: none; }
 }

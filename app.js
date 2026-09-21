@@ -172,23 +172,6 @@ function formatAcademicScholarName(name) {
   return name;
 }
 
-function extractCoreMatan(arabicText) {
-  if (!arabicText) return "";
-  let t = String(arabicText);
-  t = t.replace(/[\u064B-\u0652\u0640]/g, '');
-  t = t.replace(/[إأآٱ]/g, 'ا').replace(/ى/g, 'ي').replace(/ة/g, 'ه');
-  const STOP_PATTERNS = [
-    /\b(حدثنا|حدثني|اخبرنا|اخبرني|انبانَا|انبانا|انباني|سمعت|سمعنا|عن|قال|قالت|قالوا|ان|انه|بلغه|بلغني)\b/g,
-    /\b(صلي|صلى|الله|عليه|وسلم|رضي|عنه|عنها|عنهم|عنهما|عنهن)\b/g,
-    /\b(رسول|النبي|رسولنا|يا رسول الله|نبي الله)\b/g,
-    /\b(يقول|سمع|فقال|قائلا)\b/g
-  ];
-  for (const pat of STOP_PATTERNS) {
-    t = t.replace(pat, ' ');
-  }
-  return t.replace(/\s+/g, ' ').trim();
-}
-
 function isMuttafaqAlayh(h) {
   if (!h) return false;
   const sourcesStr = (h.sources || []).map(s => String(s).toLowerCase()).join(' ');
@@ -1019,15 +1002,6 @@ function buildSourceKey(bookKeyword, number) {
   return normalizedBook + '_' + normalizedNumber;
 }
 
-function inlineHandlerArg(value) {
-  // Encode values passed through legacy inline handlers without breaking quotes.
-  return encodeURIComponent(String(value ?? ''));
-}
-
-function decodeInlineHandlerArg(value) {
-  try { return decodeURIComponent(String(value ?? '')); } catch (_) { return String(value ?? ''); }
-}
-
 function normalizeMukhrijSource(source) {
   if (!source) return null;
   if (typeof source === 'object') {
@@ -1643,103 +1617,6 @@ function setFilter(el, val) {
 
 // ==========================================================================
 // SEARCH LOGIC & SHIMMER LOADING EFFECT
-// ==========================================================================
-// QUICK TAKHRIJ CHECK (ala Dorar) — tempel teks Arab, deteksi derajat & sumber
-// ==========================================================================
-function quickTakhrijCheck() {
-  const input = document.getElementById('quick-takhrij-input');
-  const resultEl = document.getElementById('quick-takhrij-result');
-  if (!input || !resultEl) return;
-  const q = input.value.trim();
-  if (!q) {
-    resultEl.innerHTML = '<div style="font-size:13px; color:var(--studio-muted);">Masukkan potongan teks Arab hadis terlebih dahulu.</div>';
-    return;
-  }
-  if (!isDatabaseLoaded) {
-    resultEl.innerHTML = '<div style="font-size:13px; color:var(--studio-muted);">Database masih dimuat, coba lagi sebentar...</div>';
-    pendingSearchQuery = q;
-    setFilter(document.querySelector('.chip[data-filter="all"]') || document.querySelector('.chip'), 'all');
-    return;
-  }
-  const normQ = normalizeArabic(q);
-  if (!normQ) {
-    resultEl.innerHTML = '<div style="font-size:13px; color:var(--studio-muted);">Tidak dapat memproses teks tersebut.</div>';
-    return;
-  }
-  // Scoring: cari hadits yang _normArabic mengandung potongan teks
-  const terms = normQ.split(/\s+/).filter(t => t.length > 1);
-  if (terms.length === 0) {
-    resultEl.innerHTML = '<div style="font-size:13px; color:var(--studio-muted);">Teks terlalu pendek.</div>';
-    return;
-  }
-  let best = null;
-  let bestScore = 0;
-  let foundList = [];
-  for (let i = 0; i < HADIS_DB.length; i++) {
-    const h = HADIS_DB[i];
-    if (!h._normArabic) continue;
-    const normA = h._normArabic;
-    // Pelengkap teks-penuh: teks Arab versi panjang (bila index FTS sudah termuat)
-    const ftsSa = (HADIS_FTS && HADIS_FTS[String(h.id)]) ? HADIS_FTS[String(h.id)][0] : '';
-    // cepat: harus mengandung seluruh query (di-loose kan: minimal 60% term match)
-    let hit = 0;
-    for (const t of terms) {
-      if (normA.includes(t) || (ftsSa && ftsSa.includes(t))) hit++;
-    }
-    const ratio = hit / terms.length;
-    // ambang 0.75 + minimal 5 kata cocok: dulu 0.6 membuat potongan berisi kata
-    // umum menghasilkan ribuan "hadis mirip" yang menyesatkan
-    if (ratio >= 0.75 && hit >= Math.min(5, terms.length)) {
-      const score = ratio * 100 + ((normA.includes(normQ) || (ftsSa && ftsSa.includes(normQ))) ? 50 : 0);
-      foundList.push({ h, score });
-      if (score > bestScore) {
-        bestScore = score;
-        best = h;
-      }
-    }
-  }
-  foundList.sort((a, b) => b.score - a.score);
-  
-  if (!best) {
-    resultEl.innerHTML = `
-      <div style="padding:12px 14px; border-radius: var(--radius-lg); background:rgba(198,40,40,0.08); border:1px solid rgba(198,40,40,0.25); font-size:13px; color:var(--studio-primary);">
-        <strong style="color:var(--grade-maudu-text);">Tidak ditemukan:</strong> teks ini tidak terindeks di 38.932 hadis Saung Hadis. Coba potongan yang lebih ringkas.
-      </div>`;
-    return;
-  }
-
-  // Tampilkan TOP 3 kandidat terbaik (ala takhrij: semua kemungkinan + skor)
-  const topCandidates = foundList.slice(0, 3);
-  const candHtml = topCandidates.map((c, idx) => {
-    const hh = c.h;
-    const stLabel = getBadgeTranslitLabel(hh.status);
-    const stCls = getBadgeClass(hh.status);
-    const srcList = (hh.sources || []).slice(0, 3).join(' • ');
-    const snipAr = (hh.arabic || '').split(/\s+/).slice(0, 7).join(' ');
-    const exact = c.score >= 150 ? '✔ cocok' : (c.score >= 100 ? '≈ mirip' : '~ agak mirip');
-    const borderColor = idx === 0 ? 'rgba(46,125,50,0.4)' : 'var(--studio-border)';
-    const bgColor = idx === 0 ? 'rgba(46,125,50,0.05)' : 'rgba(0,0,0,0.02)';
-    return `
-      <div style="padding:10px 12px; border-radius: var(--radius-lg); background:${bgColor}; border:1px solid ${borderColor}; font-size:13px; color:var(--studio-primary); margin-bottom:6px;">
-        <div style="display:flex; align-items:center; gap:8px; flex-wrap:wrap; margin-bottom:4px;">
-          <span class="badge ${stCls}" style="font-size:11px; padding:2px 10px;">${stLabel}</span>
-          <span style="font-size:11px; color:var(--studio-muted);">${exact} · skor ${Math.round(c.score)}</span>
-        </div>
-        <div class="arabic" style="font-size:13px; line-height:1.7; margin-bottom:4px; direction:rtl; text-align:right;">${snipAr}…</div>
-        <div style="font-size:11px; color:var(--studio-muted); margin-bottom:6px;">${srcList}</div>
-        <button class="pg-btn" onclick="openHadithFromJelajah('${hh.id}')" style="font-size:11px; padding:6px 12px;">Buka Detail →</button>
-      </div>`;
-  }).join('');
-
-  resultEl.innerHTML = `
-    <div style="padding:12px 14px; border-radius: var(--radius-lg); background:var(--studio-accent-subtle); border:1px solid var(--studio-accent-border); font-size:13px; color:var(--studio-primary);">
-      <div style="display:flex; align-items:center; gap:8px; flex-wrap:wrap; margin-bottom:8px;">
-        <strong class="t-accent">${foundList.length} hadis mirip ditemukan</strong>
-        <span style="font-size:11px; color:var(--studio-muted);">(buka detail untuk verifikasi teks asli & derajat ulama sunnah.com)</span>
-      </div>
-      ${candHtml}
-    </div>`;
-}
 
 // ==========================================================================
 function quickSearch(q, id = null) {
@@ -2012,15 +1889,6 @@ function getBadgeClass(status) {
   if (norm === 'hasan') return 'b-hasan';
   if (norm === 'dhaif') return 'b-dhaif';
   return 'b-maudu';
-}
-
-function getBadgeLabel(status) {
-  const norm = normalizeStatus(status);
-  if (norm === 'hasan_sahih') return 'حسن صحيح Ḥasan Ṣaḥīḥ';
-  if (norm === 'sahih') return 'صحيح Ṣaḥīḥ';
-  if (norm === 'hasan') return 'حسن Ḥasan';
-  if (norm === 'dhaif') return 'ضعيف Ḍa‘īf';
-  return 'موضوع Mawḍū‘';
 }
 
 function getCredNodeClass(cred) {
@@ -3302,15 +3170,29 @@ function shuffleTrivia() {
 
 function startTriviaRotation() {
   resetTriviaTimer();
+  // Optimasi (v125): hentikan rotasi saat tab tidak aktif (hemat CPU/baterai).
+  if (document.hidden) return;
   triviaTimer = setInterval(() => {
+    // Jangan berputar bila halaman bukan beranda / tab tersembunyi.
+    if (document.hidden || activePage !== 'beranda') return;
     currentTriviaIndex = (currentTriviaIndex + 1) % TRIVIA_DB.length;
     displayTrivia(currentTriviaIndex);
-  }, 12000); // Swap facts automatically every 12 seconds
+  }, 12000); // Ganti fakta otomatis tiap 12 detik
+}
+
+// Optimasi (v125): pause/resume rotasi trivia mengikuti visibilitas tab.
+if (typeof document !== 'undefined' && !window.__triviaVisBound) {
+  window.__triviaVisBound = true;
+  document.addEventListener('visibilitychange', () => {
+    if (document.hidden) resetTriviaTimer();
+    else if (activePage === 'beranda') startTriviaRotation();
+  });
 }
 
 function resetTriviaTimer() {
   if (triviaTimer) {
     clearInterval(triviaTimer);
+    triviaTimer = null;
   }
 }
 
@@ -3783,19 +3665,19 @@ let AI_TRANSLATIONS_BY_ID = (typeof window !== 'undefined' && window.AI_TRANSLAT
 let rawiFilter = 'all';
 let rawiSearchQ = '';
 
-// Terjemah AI lazy-load: dipanggil di halaman mana pun, sekali saja
+// Terjemah AI lazy-load (dipanggil saat dibutuhkan; non-blocking)
 let AI_TRANS_LOADING = null;
 function ensureAiTranslationsLoaded() {
   if (AI_TRANSLATIONS_BY_ID) return Promise.resolve();
   if (AI_TRANS_LOADING) return AI_TRANS_LOADING;
   AI_TRANS_LOADING = new Promise((resolve) => {
-    if (typeof AI_TRANSLATIONS_BY_ID !== 'undefined' && AI_TRANSLATIONS_BY_ID) {
-      resolve();
-      return;
-    }
     const s = document.createElement('script');
     s.src = getAppRoot() + 'ai_translations_by_id.js';
-    s.onload = () => { resolve(); };
+    s.onload = () => {
+      AI_TRANSLATIONS_BY_ID = (typeof window !== 'undefined' && window.AI_TRANSLATIONS_BY_ID)
+        ? window.AI_TRANSLATIONS_BY_ID : AI_TRANSLATIONS_BY_ID;
+      resolve();
+    };
     s.onerror = () => { console.warn('Gagal memuat ai_translations_by_id.js'); resolve(); };
     document.head.appendChild(s);
   });
@@ -5478,21 +5360,6 @@ function buildCitation(meta, format) {
       const tgl = new Date().toLocaleDateString('id-ID', { day: 'numeric', month: 'long', year: 'numeric' });
       return `${meta.imamTranslit}, ${meta.kitabTranslit}${bab}, ${no}, dalam "Saung Hadis: Digital Takhrij Encyclopedia", diakses ${tgl}, ${url}.`;
     }
-  }
-}
-
-// Legacy wrapper: tombol lama tetap berfungsi (default = Footnote PTKIN)
-async function copyCitationFootnote(id, event) {
-  if (event) event.stopPropagation();
-  const h = findHadith(id);
-  if (!h) return;
-  const meta = await resolveCitationMeta(h);
-  const citation = buildCitation(meta, 'ptkin');
-  try {
-    await navigator.clipboard.writeText(citation);
-    showToast("Format sitasi ilmiah disalin ke clipboard!");
-  } catch (e) {
-    showToast("Gagal menyalin sitasi.");
   }
 }
 
@@ -7514,8 +7381,6 @@ document.addEventListener('keydown', (e) => {
 });
 
 // ==========================================================================
-
-function isAdminActive() { return false; }
 
 // Initialize Background Search Worker
 try {
