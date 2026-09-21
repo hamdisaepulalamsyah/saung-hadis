@@ -2069,6 +2069,149 @@ function analyzeSanadWeakestLink(sanadArray, hadithStatus) {
 // ==========================================================================
 // CARD BUILDER & VISUAL TREE GENERATOR
 // ==========================================================================
+
+/**
+ * Menentukan metadata visual satu simpul sanad (orb) — AKURAT secara ilmu hadis.
+ * Mengembalikan { name, nameAr, role, status, kind, credClass, level, isWeakest }.
+ * `kind` dipakai untuk memilih bentuk/glyph orb, bukan untuk menghakimi derajat.
+ */
+function resolveSanadNode(chain, i, weakestIndex) {
+  let r = { ...chain[i] };
+  const rNameL = (r.name_translit || '').toLowerCase();
+
+  // Posisi 0: Baginda Rasulullah ﷺ (Muballigh al-Wahy) — proteksi mutlak
+  if (i === 0 || rNameL.includes('rasul') || rNameL.includes('nabi')) {
+    r.name_translit = "al-Rasūl Muḥammad ﷺ";
+    r.name_ar = "الرسول محمد ﷺ";
+    r.role = "Muballigh Al-Wahyu";
+    r.status = "ma'shum";
+  } else if (i === 1) {
+    if ((r.name_translit || '').toLowerCase() === 'malik bin anas' || rNameL === 'malik') {
+      r.name_translit = "Mālik ibn al-Ḥuwayrīts";
+      r.name_ar = "مالك بن الحويرث";
+      r.role = "Sahabat";
+      r.status = "sahabat";
+    } else if (rNameL.includes('mughirah bin syu') || rNameL.includes('abu qatadah')) {
+      r.role = "Sahabat";
+      r.status = "sahabat";
+    } else if (r.role !== 'Sahabat') {
+      r.role = "Sahabat";
+      r.status = "sahabat";
+    }
+  }
+
+  const isWeakest = (i === weakestIndex);
+  let kind = 'rawi';
+  let glyph = '●';
+  let credClass = getCredNodeClass(r.status);
+
+  if (i === 0 || r.status === "ma'shum") {
+    kind = 'nabi'; glyph = 'ﷺ'; credClass = 'rc-mashum';
+  } else if (r.role === 'Sahabat' || r.status === 'sahabat' || i === 1) {
+    kind = 'sahabat'; glyph = '◆'; credClass = 'rc-sahabat';
+  } else if (i === chain.length - 1) {
+    kind = 'mushannif'; glyph = '■'; credClass = 'rc-imam';
+  } else if (isWeakest) {
+    kind = 'weakest'; glyph = '⚠'; credClass = 'rc-dhaif';
+  } else if ((r.status || '').toLowerCase().includes('shaduq') || (r.status || '').toLowerCase().includes('hasan')) {
+    kind = 'shaduq'; glyph = '▲'; credClass = 'rc-shaduq';
+  } else {
+    kind = 'tsiqah'; glyph = '●'; credClass = 'rc-tsiqah';
+  }
+
+  // Istilah tabaqah yang jujur & sesuai kaidah
+  let tabaqah = 'Rāwī';
+  if (kind === 'nabi') tabaqah = 'Muballigh al-Wahy';
+  else if (kind === 'sahabat') tabaqah = 'Ṣaḥābah';
+  else if (kind === 'mushannif') tabaqah = 'Imām Mukhrij';
+  else if (kind === 'shaduq') tabaqah = 'Tābi‘ūn (Ṣadūq)';
+  else tabaqah = 'Tābi‘ūn / Atbā‘';
+
+  return {
+    name: r.name_translit || 'Perawi',
+    nameAr: r.name_ar || '',
+    role: r.role || 'Perawi Hadis',
+    status: r.status || '',
+    kind, glyph, credClass, tabaqah, isWeakest,
+    level: i + 1,
+    isLast: i === chain.length - 1
+  };
+}
+
+/**
+ * Merender rantai sanad sebagai "Orb Chain" (visual mata rantai).
+ * Semua orb ukuran seragam; bentuk glyph & warna menunjukkan kedudukan (tabaqah).
+ * Data sanad TIDAK diubah — hanya cara render. `mode` = 'main' | 'branch'.
+ */
+function buildSanadOrbChain(chain, weakestIndex, mode) {
+  const isMain = mode === 'main';
+  const nodes = chain.map((_, i) => resolveSanadNode(chain, i, weakestIndex));
+
+  let html = `<div class="orb-chain ${isMain ? 'orb-chain-main' : 'orb-chain-branch'}" role="list" aria-label="Rantai sanad ${nodes.length} tingkat">`;
+
+  nodes.forEach((n, i) => {
+    const weakCls = n.isWeakest ? ' orb-weakest' : '';
+    const safeName = escapeHtml(n.name);
+    const safeNameAr = escapeHtml(n.nameAr);
+    const safeTabaqah = escapeHtml(n.tabaqah);
+    const safeCred = escapeHtml(getCredLabel(n.status));
+    const onClickArgs = [
+      (n.name || '').replace(/\\/g, '\\\\').replace(/'/g, "\\'"),
+      (n.nameAr || '').replace(/\\/g, '\\\\').replace(/'/g, "\\'"),
+      (n.role || '').replace(/\\/g, '\\\\').replace(/'/g, "\\'"),
+      (n.status || '').replace(/\\/g, '\\\\').replace(/'/g, "\\'")
+    ];
+    // Label aksesibilitas — di-escape untuk atribut (aman dari kutip ganda)
+    const aria = escapeHtml(
+      `${n.name}${n.nameAr ? ' (' + n.nameAr + ')' : ''}, ${n.role}, ${n.tabaqah}`
+    );
+
+    html += `
+      <div class="orb-row" role="listitem">
+        <div class="orb-node" style="--orb-order:${i};">
+          <span class="orb-level" aria-hidden="true">${n.level}</span>
+          <button type="button" class="orb${weakCls} orb-${n.kind}"
+                  style="--orb-order:${i};"
+                  onclick="event.stopPropagation(); showRawiDetail('${onClickArgs[0]}', '${onClickArgs[1]}', '${onClickArgs[2]}', '${onClickArgs[3]}')"
+                  aria-label="${aria}"
+                  title="${aria}">
+            <span class="orb-glyph" aria-hidden="true">${n.glyph}</span>
+          </button>
+          <div class="orb-info">
+            <span class="orb-name" data-arabic="${safeNameAr}" data-fallback="${safeName}">${safeName}</span>
+            <span class="orb-meta">
+              <span class="orb-role">${safeTabaqah}</span>
+              <span class="orb-cred ${n.credClass}">${safeCred}</span>
+            </span>
+          </div>
+        </div>
+        ${!n.isLast ? '<div class="orb-edge" aria-hidden="true"><span class="orb-edge-flow"></span></div>' : ''}
+      </div>`;
+  });
+
+  html += '</div>';
+  return html;
+}
+
+/**
+ * Legenda orb (keterangan warna/bentuk) — membantu pembacaan graph sanad.
+ */
+function buildOrbLegend() {
+  const items = [
+    ['orb-nabi', 'ﷺ', 'Muballigh al-Wahy'],
+    ['orb-sahabat', '◆', 'Ṣaḥābah'],
+    ['orb-tsiqah', '●', 'Rāwī Thiqah'],
+    ['orb-shaduq', '▲', 'Rāwī Ṣadūq'],
+    ['orb-weakest', '⚠', 'Titik Kritis'],
+    ['orb-mushannif', '■', 'Imām Mukhrij']
+  ];
+  return `<div class="orb-legend" aria-label="Keterangan orb">` +
+    items.map(([cls, g, lbl]) =>
+      `<span class="orb-legend-item"><span class="orb orb-legend-orb ${cls}" aria-hidden="true"><span class="orb-glyph">${g}</span></span>${escapeHtml(lbl)}</span>`
+    ).join('') +
+    `</div>`;
+}
+
 function buildCard(h, q = "") {
   h.terjemah = h.terjemah || '';
   h.arabic = h.arabic || '';
@@ -2528,104 +2671,15 @@ function buildCardDetailContent(h, q = "") {
         <span style="font-size:11px; font-weight:500; color:var(--studio-muted);">Ketuk perawi untuk profil biografi &amp; jarh wa ta'dil</span>
       </div>
 
-      <div class="sanad-timeline-track">
-  `;
-
-  for (let i = 0; i < h.sanad.length; i++) {
-    let r = { ...h.sanad[i] };
-    const rNameL = (r.name_translit || '').toLowerCase();
-
-    // Node 0: Proteksi mutlak Baginda Rasulullah Muḥammad ﷺ
-    if (i === 0 || rNameL.includes('rasul') || rNameL.includes('nabi')) {
-      r.name_translit = "al-Rasūl Muḥammad ﷺ";
-      r.name_ar = "الرسول محمد ﷺ";
-      r.role = "Muballigh Al-Wahyu";
-      r.status = "ma'shum";
-    } else if (i === 1) {
-      if (rNameL === 'malik bin anas' || rNameL === 'malik' || (h.rawi_awal && h.rawi_awal.toLowerCase().includes('malik') && !rNameL.includes('auf') && !rNameL.includes("sha'sha"))) {
-        r.name_translit = "Mālik ibn al-Ḥuwayrīts";
-        r.name_ar = "مالك بن الحويرث";
-        r.role = "Sahabat";
-        r.status = "sahabat";
-      } else if (rNameL.includes('mughirah bin syu') || rNameL.includes('abu qatadah')) {
-        r.role = "Sahabat";
-        r.status = "sahabat";
-      } else if (r.role !== 'Sahabat' && (h.rawi_awal || '').includes('رضي الله عنه')) {
-        r.role = "Sahabat";
-        r.status = "sahabat";
-      }
-    }
-
-    const cleanNameTr = (r.name_translit || "").replace(/'/g, "\\'");
-    const cleanNameAr = (r.name_ar || "").replace(/'/g, "\\'");
-    const cleanRole = (r.role || "").replace(/'/g, "\\'");
-    const cleanStatus = (r.status || "").replace(/'/g, "\\'");
-
-    let nodeIndicatorHtml = "";
-    let nodeBorderClass = "";
-    const isWeakestNode = (i === sanadAnalysis.weakestIndex);
-
-    if (i === 0 || r.status === "ma'shum") {
-      nodeIndicatorHtml = `<span class="sanad-node-indicator node-mashum" title="Muballigh Al-Wahyu (Baginda Rasulullah ﷺ)">ﷺ</span>`;
-      nodeBorderClass = "rc-mashum-border";
-    } else if (r.role === 'Sahabat' || r.status === 'sahabat' || i === 1) {
-      nodeIndicatorHtml = `<span class="sanad-node-indicator node-sahabat" title="Tabaqah Sahabat Nabi">◆</span>`;
-      nodeBorderClass = "rc-sahabat-border";
-    } else if (i === h.sanad.length - 1) {
-      nodeIndicatorHtml = `<span class="sanad-node-indicator node-mushannif" title="Imām Mushannif (Penyusun Kitab)">■</span>`;
-      nodeBorderClass = "rc-imam-border";
-    } else if (isWeakestNode) {
-      nodeIndicatorHtml = `<span class="sanad-node-indicator node-weakest" title="Mata Rantai Terlemah (Titik Kritis Sanad)">⚠</span>`;
-      nodeBorderClass = "weakest-link-node";
-    } else if ((r.status || '').toLowerCase().includes('shaduq') || (r.status || '').toLowerCase().includes('hasan')) {
-      nodeIndicatorHtml = `<span class="sanad-node-indicator node-shaduq" title="Perawi Shaduq (Hasanul Hadits)">▲</span>`;
-      nodeBorderClass = "rc-shaduq-border";
-    } else {
-      nodeIndicatorHtml = `<span class="sanad-node-indicator node-tsiqah" title="Perawi Tsiqah (Terpercaya)">●</span>`;
-      nodeBorderClass = getCredNodeClass(r.status) + "-border";
-    }
-
-    sanadTreeHtml += `
-      <div class="sanad-node-card ${nodeBorderClass}" onclick="event.stopPropagation(); showRawiDetail('${cleanNameTr}', '${cleanNameAr}', '${cleanRole}', '${cleanStatus}')" title="Buka Detail &amp; Profil Perawi">
-        <div class="sanad-node-left">
-          <span class="sanad-node-step" aria-label="Tingkat ${i + 1}">${i + 1}</span>
-          ${nodeIndicatorHtml}
-          <div class="sanad-node-info">
-            <div class="sanad-node-name">
-              <span class="translit-placeholder" data-arabic="${r.name_ar}" data-fallback="${r.name_translit}">${r.name_translit}</span>
-            </div>
-            <div class="sanad-node-role">${r.role || 'Perawi Hadis'}</div>
-            ${isWeakestNode ? `
-              <div class="weakest-link-badge">
-                <svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M10.29 3.86L1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0z"/><line x1="12" y1="9" x2="12" y2="13"/><line x1="12" y1="17" x2="12.01" y2="17"/></svg>
-                <span>Mata Rantai Terlemah (Weakest Link)</span>
-              </div>
-            ` : ''}
-          </div>
-        </div>
-        <div class="sanad-node-right">
-          <div class="sanad-node-arabic">${r.name_ar || ''}</div>
-          <div style="display:flex; align-items:center; gap:6px;">
-            <span class="sanad-cred-pill ${getCredNodeClass(r.status)}">${getCredLabel(r.status)}</span>
-            <span class="sanad-node-click-hint">Detail <svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><line x1="5" y1="12" x2="19" y2="12"></line><polyline points="12 5 19 12 12 19"></polyline></svg></span>
-          </div>
-        </div>
+      <div class="sanad-graph-head">
+        <span class="sanad-graph-title">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="5" cy="6" r="2.5"></circle><circle cx="19" cy="18" r="2.5"></circle><path d="M7 7.5c3 1.5 5 3 8 8"></path></svg>
+          Rantai Sanad (Isnad)
+        </span>
+        ${buildOrbLegend()}
       </div>
-    `;
-
-    if (i < h.sanad.length - 1) {
-      const isWeakestConnector = (i === sanadAnalysis.weakestIndex || i + 1 === sanadAnalysis.weakestIndex);
-      sanadTreeHtml += `
-        <div class="sanad-timeline-connector ${isWeakestConnector ? 'weakest-connector' : ''}">
-          <svg width="18" height="24" viewBox="0 0 18 24">
-            <line x1="9" y1="0" x2="9" y2="24" class="sanad-flow-line" />
-            <polygon points="9,24 5,16 13,16" class="sanad-flow-arrow" />
-          </svg>
-        </div>
-      `;
-    }
-  }
-  sanadTreeHtml += '</div>';
+      ${buildSanadOrbChain(h.sanad, sanadAnalysis.weakestIndex, "main")}
+  `;
 
   if (branchChains.length > 0) {
     sanadTreeHtml += `

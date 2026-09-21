@@ -35,8 +35,8 @@
 }
 
 /* Kontainer flex/grid item tidak boleh memaksa lebar (penyebab #1 overflow) */
-.sanad-node-info,
-.sanad-node-card,
+.orb-node,
+.orb-info,
 .kutub-card-main,
 .card-body,
 .rawi-card,
@@ -1184,249 +1184,8 @@ html.light-theme .sticky-search-container {
   margin-bottom: 16px;
 }
 
-.sanad-timeline-track {
-  display: flex;
-  flex-direction: column;
-  gap: 0;
-  position: relative;
-}
 
-.sanad-node-card {
-  background: var(--studio-surface);
-  border: 1px solid var(--studio-border);
-  border-radius: var(--radius-lg);
-  padding: 12px 16px;
-  min-height: 48px;
-  box-sizing: border-box;
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
-  cursor: pointer;
-  transition: all 0.15s;
-  gap: 12px;
-}
-
-.sanad-node-card:hover {
-  border-color: var(--studio-accent);
-  background: var(--studio-hover);
-}
-
-.sanad-node-left {
-  display: flex;
-  align-items: center;
-  gap: 12px;
-  min-width: 0;
-  flex: 1;
-}
-
-.sanad-node-indicator {
-  width: 32px;
-  height: 32px;
-  border-radius: 50%;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  font-size: 13px;
-  font-weight: 700;
-  flex-shrink: 0;
-}
-
-/* Nomor tingkat (tabaqah) urutan riwayat (Fase 7 v117) */
-.sanad-node-step {
-  min-width: 22px;
-  height: 22px;
-  padding: 0 5px;
-  border-radius: var(--radius-full);
-  background: var(--studio-deck);
-  border: 1px solid var(--studio-border);
-  color: var(--studio-muted);
-  font-size: 11px;
-  font-weight: 700;
-  font-variant-numeric: tabular-nums;
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  flex-shrink: 0;
-}
-
-.node-mashum {
-  background: var(--grade-shahih-bg);
-  color: var(--grade-shahih-text);
-  border: 1px solid var(--grade-shahih-border);
-  font-family: var(--font-arabic);
-  font-size: 15px;
-}
-
-.node-sahabat {
-  background: var(--grade-hasan-bg);
-  color: var(--grade-hasan-text);
-  border: 1px solid var(--grade-hasan-border);
-}
-
-.node-tsiqah {
-  background: var(--grade-shahih-bg);
-  color: var(--grade-shahih-text);
-  border: 1px solid var(--grade-shahih-border);
-}
-
-.node-shaduq {
-  background: var(--grade-hasan-bg);
-  color: var(--grade-hasan-text);
-  border: 1px solid var(--grade-hasan-border);
-}
-
-.node-weakest {
-  background: var(--grade-dhaif-bg);
-  color: var(--grade-dhaif-text);
-  border: 2px solid var(--grade-dhaif-border);
-}
-
-.node-mushannif {
-  background: var(--studio-hover);
-  color: var(--studio-primary);
-  border: 1px solid var(--studio-border);
-}
-
-.sanad-node-card.weakest-link-node {
-  border-color: var(--grade-dhaif-border);
-  background: rgba(216, 168, 87, 0.04);
-}
-
-.sanad-node-card.weakest-link-node:hover {
-  border-color: var(--grade-dhaif-text);
-  background: rgba(216, 168, 87, 0.08);
-}
-
-.weakest-link-badge {
-  display: inline-flex;
-  align-items: center;
-  gap: 4px;
-  padding: 2px 7px;
-  border-radius: var(--radius-xs);
-  font-size: 11px;
-  font-weight: 700;
-  background: var(--grade-dhaif-bg);
-  color: var(--grade-dhaif-text);
-  border: 1px solid var(--grade-dhaif-border);
-  margin-top: 5px;
-}
-
-.status-weakest {
-  color: var(--grade-dhaif-text);
-  font-weight: 700;
-}
-
-.sanad-node-info {
-  min-width: 0;
-}
-
-.sanad-node-name {
-  font-size: 14px;
-  font-weight: 700;
-  color: var(--studio-primary);
-  overflow: hidden;
-  text-overflow: ellipsis;
-  white-space: nowrap;
-}
-
-.sanad-node-role {
-  font-size: 11px;
-  color: var(--studio-muted);
-}
-
-.sanad-node-right {
-  display: flex;
-  flex-direction: column;
-  align-items: flex-end;
-  gap: 4px;
-  flex-shrink: 0;
-}
-
-.sanad-node-arabic {
-  font-family: var(--font-arabic);
-  font-size: 16px;
-  color: var(--studio-secondary);
-  direction: rtl;
-  unicode-bidi: isolate;
-  padding-block: 0.15em;
-  line-height: 2.2;
-  word-break: break-word;
-  overflow-wrap: anywhere;
-  min-width: 0;
-}
-
-.sanad-cred-pill {
-  font-size: 11px;
-  font-weight: 700;
-  padding: 2px 7px;
-  border-radius: var(--radius-xs);
-}
-
-.rc-mashum { background: var(--grade-shahih-bg); color: var(--grade-shahih-text); border: 1px solid var(--grade-shahih-border); }
-.rc-sahabat { background: var(--grade-hasan-bg); color: var(--grade-hasan-text); border: 1px solid var(--grade-hasan-border); }
-.rc-tsiqah { background: var(--grade-shahih-bg); color: var(--grade-shahih-text); border: 1px solid var(--grade-shahih-border); }
-.rc-shaduq { background: var(--grade-hasan-bg); color: var(--grade-hasan-text); border: 1px solid var(--grade-hasan-border); }
-.rc-dhaif { background: var(--grade-dhaif-bg); color: var(--grade-dhaif-text); border: 1px solid var(--grade-dhaif-border); }
-.rc-imam { background: var(--studio-hover); color: var(--studio-primary); border: 1px solid var(--studio-border); }
-
-.sanad-node-click-hint {
-  font-size: 11px;
-  color: var(--studio-accent);
-  display: flex;
-  align-items: center;
-  gap: 2px;
-}
-
-.sanad-timeline-connector {
-  display: flex;
-  justify-content: flex-start;
-  padding-inline-start: 24px;
-  height: 24px;
-  align-items: center;
-}
-
-/* Garis alur transmisi "mengalir" (Fase 7 v117) — menunjukkan arah riwayat
-   dari Muballigh ke Mushannif, selaras dengan makna sanad (mata rantai). */
-.sanad-flow-line {
-  stroke: var(--studio-accent);
-  stroke-width: 2;
-  stroke-dasharray: 5 4;
-  animation: sanadFlow 1.4s linear infinite;
-}
-@keyframes sanadFlow {
-  to { stroke-dashoffset: -18; }
-}
-
-.sanad-flow-arrow {
-  fill: var(--studio-accent);
-}
-
-.sanad-timeline-connector.weakest-connector .sanad-flow-line {
-  stroke: var(--grade-dhaif-border);
-  stroke-dasharray: 4 2;
-  animation-duration: 2.4s;
-}
-
-.sanad-timeline-connector.weakest-connector .sanad-flow-arrow {
-  fill: var(--grade-dhaif-text);
-}
-
-/* Node sanad muncul berurutan (stagger) saat panel dibuka */
-.sanad-timeline-track .sanad-node-card {
-  animation: sanadNodeIn 0.45s cubic-bezier(0.22, 1, 0.36, 1) both;
-}
-.sanad-timeline-track .sanad-timeline-connector {
-  animation: sanadNodeIn 0.45s cubic-bezier(0.22, 1, 0.36, 1) both;
-}
-@keyframes sanadNodeIn {
-  from { opacity: 0; transform: translateY(8px); }
-  to { opacity: 1; transform: translateY(0); }
-}
-
-/* Titik kritis (weakest link): denyut halus agar perhatian tertuju ke sana */
-.sanad-node-card.weakest-link-node .sanad-node-indicator {
-  animation: weakestPulse 2s ease-in-out infinite;
-}
+/* (Fase 9 v119) Blok CSS timeline kartu sanad lama dihapus - kini memakai .orb-chain */
 @keyframes weakestPulse {
   0%, 100% { box-shadow: 0 0 0 0 var(--grade-dhaif-border); }
   50% { box-shadow: 0 0 0 5px transparent; }
@@ -4140,4 +3899,248 @@ html.light-theme .sticky-search-container {
   .matan-diff-grid {
     grid-template-columns: 1fr;
   }
+}
+
+/* --------------------------------------------------------------------------
+   FASE 9 (v119) — ORB CHAIN SANAD (Rantai Sanad sebagai mata rantai/orb)
+   Menggantikan kartu bertumpuk dengan visual graph orb.
+   Semua orb ukuran SERAGAM; bentuk glyph & warna menandakan kedudukan (tabaqah).
+   Prinsip ilmu hadis: alur Muballigh (Nabi ﷺ) -> Mushannif, ittiṣāl ditandai
+   oleh garis penghubung kontinu. Data sanad tidak diubah.
+   -------------------------------------------------------------------------- */
+.sanad-graph-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 12px;
+  margin: 16px 0 12px;
+  padding-bottom: 12px;
+  border-bottom: 1px solid var(--studio-border);
+}
+.sanad-graph-title {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  font-size: 13px;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  color: var(--studio-accent);
+}
+
+/* Legenda orb */
+.orb-legend {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px 14px;
+  font-size: 11px;
+  color: var(--studio-muted);
+}
+.orb-legend-item {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  white-space: nowrap;
+}
+.orb-legend-orb {
+  width: 20px;
+  height: 20px;
+  font-size: 11px;
+  cursor: default;
+}
+
+/* Rantai orb */
+.orb-chain {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: stretch;
+  padding: 8px 0;
+  --orb-order: 0;
+}
+.orb-row {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+/* Satu simpul (orb + label) */
+.orb-node {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  width: 100%;
+  max-width: 560px;
+  padding: 8px 12px;
+  border-radius: var(--radius-lg);
+  transition: background var(--dur-fast) ease;
+  animation: orbEnter 0.5s cubic-bezier(0.22, 1, 0.36, 1) both;
+  animation-delay: calc(var(--orb-order, 0) * 90ms);
+}
+.orb-node:hover {
+  background: var(--studio-hover);
+}
+@keyframes orbEnter {
+  from { opacity: 0; transform: translateY(10px) scale(0.96); }
+  to { opacity: 1; transform: translateY(0) scale(1); }
+}
+
+/* Orb (bulat) — semua ukuran seragam */
+.orb {
+  position: relative;
+  width: 44px;
+  height: 44px;
+  flex: 0 0 44px;
+  border-radius: var(--radius-full);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  border: 2px solid var(--studio-border);
+  background: var(--studio-deck);
+  color: var(--studio-secondary);
+  font-size: 16px;
+  line-height: 1;
+  cursor: pointer;
+  padding: 0;
+  transition: transform var(--dur-fast) cubic-bezier(0.34, 1.56, 0.64, 1),
+    box-shadow var(--dur-fast) ease, border-color var(--dur-fast) ease;
+}
+.orb:hover,
+.orb:focus-visible {
+  transform: scale(1.08);
+  box-shadow: 0 0 0 4px var(--studio-accent-subtle);
+  border-color: var(--studio-accent);
+}
+.orb-glyph {
+  font-size: 16px;
+  font-weight: 700;
+  pointer-events: none;
+}
+
+/* Warna orb sesuai kedudukan (tabaqah) — TIDAK menghakimi derajat */
+.orb-nabi {
+  background: var(--grade-shahih-bg);
+  border-color: var(--grade-shahih-border);
+  color: var(--grade-shahih-text);
+  font-family: var(--font-arabic);
+}
+.orb-nabi .orb-glyph { font-size: 18px; }
+.orb-sahabat {
+  background: var(--grade-hasan-bg);
+  border-color: var(--grade-hasan-border);
+  color: var(--grade-hasan-text);
+}
+.orb-tsiqah {
+  background: var(--studio-surface);
+  border-color: var(--grade-shahih-border);
+  color: var(--grade-shahih-text);
+}
+.orb-shaduq {
+  background: var(--grade-hasan-bg);
+  border-color: var(--grade-hasan-border);
+  color: var(--grade-hasan-text);
+}
+.orb-mushannif {
+  background: var(--studio-deck);
+  border-color: var(--studio-accent);
+  color: var(--studio-accent);
+}
+.orb-weakest {
+  background: var(--grade-dhaif-bg);
+  border-color: var(--grade-dhaif-border);
+  color: var(--grade-dhaif-text);
+  border-width: 2px;
+  animation: weakestPulse 2s ease-in-out infinite;
+}
+
+/* Nomor tingkat/urutan (tabaqah) */
+.orb-level {
+  flex: 0 0 22px;
+  width: 22px;
+  height: 22px;
+  border-radius: var(--radius-full);
+  background: var(--studio-deck);
+  border: 1px solid var(--studio-border);
+  color: var(--studio-muted);
+  font-size: 11px;
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+}
+
+/* Label nama & meta */
+.orb-info {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  min-width: 0;
+  flex: 1;
+}
+.orb-name {
+  font-size: 14px;
+  font-weight: 600;
+  color: var(--studio-primary);
+  line-height: 1.5;
+  overflow-wrap: anywhere;
+  word-break: break-word;
+}
+.orb-meta {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 8px;
+  font-size: 11px;
+  color: var(--studio-muted);
+}
+.orb-role { font-weight: 600; }
+.orb-cred {
+  padding: 1px 7px;
+  border-radius: var(--radius-full);
+  background: var(--studio-hover);
+  font-weight: 600;
+}
+.orb-cred.rc-mashum { color: var(--grade-shahih-text); }
+.orb-cred.rc-tsiqah { color: var(--grade-shahih-text); }
+.orb-cred.rc-shaduq { color: var(--grade-hasan-text); }
+.orb-cred.rc-dhaif { color: var(--grade-dhaif-text); }
+.orb-cred.rc-imam { color: var(--studio-accent); }
+
+/* Garis penghubung antar orb — melambangkan ittiṣāl (ketersambungan) */
+.orb-edge {
+  width: 2px;
+  height: 26px;
+  margin-inline-start: 34px;
+  align-self: flex-start;
+  background: var(--studio-border);
+  position: relative;
+  overflow: hidden;
+  border-radius: var(--radius-full);
+}
+.orb-edge-flow {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(
+    to bottom,
+    transparent,
+    var(--studio-accent),
+    transparent
+  );
+  animation: orbFlow 1.8s linear infinite;
+}
+@keyframes orbFlow {
+  from { transform: translateY(-100%); }
+  to { transform: translateY(100%); }
+}
+
+/* Cabang penguat tetap terpisah (bukan bagian rantai utama) */
+.orb-chain-branch .orb-node { max-width: 100%; }
+
+@media (max-width: 480px) {
+  .orb-node { padding: 6px 8px; gap: 10px; }
+  .orb { width: 40px; height: 40px; flex-basis: 40px; }
+  .orb-edge { margin-inline-start: 30px; height: 22px; }
+  .orb-legend { font-size: 10px; gap: 8px 10px; }
 }
