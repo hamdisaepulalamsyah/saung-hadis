@@ -2027,9 +2027,44 @@ function analyzeSanadWeakestLink(sanadArray, hadithStatus) {
 // ==========================================================================
 
 /**
- * Menentukan metadata visual satu simpul sanad (orb) — AKURAT secara ilmu hadis.
+ * Ikon MANUSIA (SVG) untuk simpul rantai sanad — menggantikan glyph geometris
+ * (●◆■▲) sesuai permintaan Bos. Varian peran dibedakan bentuk/aksennya,
+ * bukan untuk menghakimi derajat.
+ */
+function personGlyph(kind) {
+  const base = 'width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"';
+  switch (kind) {
+    case 'nabi':
+      // Nabi ﷺ: kepala + serban (lengkung atas)
+      return `<svg ${base} class="pg pg-nabi" aria-hidden="true">
+        <path d="M4 8c0-3 3.6-5 8-5s8 2 8 5"/><circle cx="12" cy="13" r="3.2"/><path d="M5.5 21c0-3.6 2.9-6.5 6.5-6.5s6.5 2.9 6.5 6.5"/></svg>`;
+    case 'sahabat':
+      // Sahabat: kepala + tubuh + tanda bintang kecil (kemuliaan sahabat)
+      return `<svg ${base} class="pg pg-sahabat" aria-hidden="true">
+        <circle cx="12" cy="8" r="3.4"/><path d="M4.5 21c0-4.1 3.4-7.5 7.5-7.5s7.5 3.4 7.5 7.5"/><path d="M18.5 4.5l.9 1.8 2 .3-1.4 1.4.3 2-1.8-.9"/></svg>`;
+    case 'mushannif':
+      // Mushannif (imam penyusun): kepala + tubuh + kitab di sisi
+      return `<svg ${base} class="pg pg-mushannif" aria-hidden="true">
+        <circle cx="10" cy="8" r="3.4"/><path d="M2.5 21c0-4.1 3.4-7.5 7.5-7.5 1.2 0 2.3.3 3.3.8"/><path d="M16 13h5v8h-5z"/><path d="M18.5 13v8"/></svg>`;
+    case 'weakest':
+      // Titik kritis: ikon orang + tanda seru
+      return `<svg ${base} class="pg pg-weakest" aria-hidden="true">
+        <circle cx="10" cy="8" r="3.4"/><path d="M2.5 21c0-4.1 3.4-7.5 7.5-7.5"/><path d="M19 6v6"/><path d="M19 16h.01"/></svg>`;
+    case 'shaduq':
+      // Shaduq: kepala + tubuh (varian tanpa aksen)
+      return `<svg ${base} class="pg pg-shaduq" aria-hidden="true">
+        <circle cx="12" cy="8" r="3.4"/><path d="M4.5 21c0-4.1 3.4-7.5 7.5-7.5s7.5 3.4 7.5 7.5"/></svg>`;
+    default:
+      // Rawi tsiqah / umum
+      return `<svg ${base} class="pg pg-tsiqah" aria-hidden="true">
+        <circle cx="12" cy="8" r="3.4"/><path d="M4.5 21c0-4.1 3.4-7.5 7.5-7.5s7.5 3.4 7.5 7.5"/></svg>`;
+  }
+}
+
+/**
+ * Menentukan metadata visual satu simpul sanad — AKURAT secara ilmu hadis.
  * Mengembalikan { name, nameAr, role, status, kind, credClass, level, isWeakest }.
- * `kind` dipakai untuk memilih bentuk/glyph orb, bukan untuk menghakimi derajat.
+ * `kind` dipakai untuk memilih ikon/gaya, bukan untuk menghakimi derajat.
  */
 function resolveSanadNode(chain, i, weakestIndex) {
   let r = { ...chain[i] };
@@ -2058,21 +2093,21 @@ function resolveSanadNode(chain, i, weakestIndex) {
 
   const isWeakest = (i === weakestIndex);
   let kind = 'rawi';
-  let glyph = '●';
+  let glyph = 'person';
   let credClass = getCredNodeClass(r.status);
 
   if (i === 0 || r.status === "ma'shum") {
-    kind = 'nabi'; glyph = 'ﷺ'; credClass = 'rc-mashum';
+    kind = 'nabi'; glyph = 'nabi'; credClass = 'rc-mashum';
   } else if (r.role === 'Sahabat' || r.status === 'sahabat' || i === 1) {
-    kind = 'sahabat'; glyph = '◆'; credClass = 'rc-sahabat';
+    kind = 'sahabat'; glyph = 'sahabat'; credClass = 'rc-sahabat';
   } else if (i === chain.length - 1) {
-    kind = 'mushannif'; glyph = '■'; credClass = 'rc-imam';
+    kind = 'mushannif'; glyph = 'mushannif'; credClass = 'rc-imam';
   } else if (isWeakest) {
-    kind = 'weakest'; glyph = '⚠'; credClass = 'rc-dhaif';
+    kind = 'weakest'; glyph = 'weakest'; credClass = 'rc-dhaif';
   } else if ((r.status || '').toLowerCase().includes('shaduq') || (r.status || '').toLowerCase().includes('hasan')) {
-    kind = 'shaduq'; glyph = '▲'; credClass = 'rc-shaduq';
+    kind = 'shaduq'; glyph = 'shaduq'; credClass = 'rc-shaduq';
   } else {
-    kind = 'tsiqah'; glyph = '●'; credClass = 'rc-tsiqah';
+    kind = 'tsiqah'; glyph = 'tsiqah'; credClass = 'rc-tsiqah';
   }
 
   // Istilah tabaqah yang jujur & sesuai kaidah
@@ -2131,7 +2166,7 @@ function buildSanadOrbChain(chain, weakestIndex, mode) {
                   onclick="event.stopPropagation(); showRawiDetail('${onClickArgs[0]}', '${onClickArgs[1]}', '${onClickArgs[2]}', '${onClickArgs[3]}')"
                   aria-label="${aria}"
                   title="${aria}">
-            <span class="orb-glyph" aria-hidden="true">${n.glyph}</span>
+            <span class="orb-glyph" aria-hidden="true">${personGlyph(n.glyph)}</span>
           </button>
           <div class="orb-info">
             <span class="orb-name" data-arabic="${safeNameAr}" data-fallback="${safeName}">${safeName}</span>
@@ -2154,16 +2189,16 @@ function buildSanadOrbChain(chain, weakestIndex, mode) {
  */
 function buildOrbLegend() {
   const items = [
-    ['orb-nabi', 'ﷺ', 'Muballigh al-Wahy'],
-    ['orb-sahabat', '◆', 'Ṣaḥābah'],
-    ['orb-tsiqah', '●', 'Rāwī Thiqah'],
-    ['orb-shaduq', '▲', 'Rāwī Ṣadūq'],
-    ['orb-weakest', '⚠', 'Titik Kritis'],
-    ['orb-mushannif', '■', 'Imām Mukhrij']
+    ['orb-nabi', 'nabi', 'Muballigh al-Wahy'],
+    ['orb-sahabat', 'sahabat', 'Ṣaḥābah'],
+    ['orb-tsiqah', 'tsiqah', 'Rāwī Thiqah'],
+    ['orb-shaduq', 'shaduq', 'Rāwī Ṣadūq'],
+    ['orb-weakest', 'weakest', 'Titik Kritis'],
+    ['orb-mushannif', 'mushannif', 'Imām Mukhrij']
   ];
-  return `<div class="orb-legend" aria-label="Keterangan orb">` +
-    items.map(([cls, g, lbl]) =>
-      `<span class="orb-legend-item"><span class="orb orb-legend-orb ${cls}" aria-hidden="true"><span class="orb-glyph">${g}</span></span>${escapeHtml(lbl)}</span>`
+  return `<div class="orb-legend" aria-label="Keterangan ikon">` +
+    items.map(([cls, k, lbl]) =>
+      `<span class="orb-legend-item"><span class="orb orb-legend-orb ${cls}" aria-hidden="true"><span class="orb-glyph">${personGlyph(k)}</span></span>${escapeHtml(lbl)}</span>`
     ).join('') +
     `</div>`;
 }
@@ -2509,7 +2544,7 @@ function buildCardDetailContent(h, q = "") {
         <div class="takhrij-row takhrij-dorar">
           <div style="display:flex; justify-content:space-between; gap:8px; align-items:center; flex-wrap:wrap;">
             <strong class="t-accent">${escapeHtml(d.kitab || 'Kitab')}${d.nomor ? ' · No. ' + escapeHtml(d.nomor) : ''}</strong>
-            ${gradeTxt ? `<span style="background:rgba(0,121,107,0.1); color:var(--studio-accent); padding:2px 8px; border-radius: var(--radius-2xl); font-size:10px; font-weight:700;">${escapeHtml(gradeTxt)}</span>` : ''}
+            ${gradeTxt ? `<span style="background:var(--studio-accent-subtle); color:var(--studio-accent); padding:2px 8px; border-radius: var(--radius-2xl); font-size:10px; font-weight:700;">${escapeHtml(gradeTxt)}</span>` : ''}
           </div>
           ${d.muhaddith ? `<div style="margin-top:4px; font-size:11px;">Penilai: <b>${formatAcademicScholarName(d.muhaddith)}</b></div>` : ''}
           <div style="margin-top:6px; font-size:11px; color:var(--studio-muted);">Sumber takhrij: dorar.net${d.url && d.url !== 'https://dorar.net' ? ` · <a href="${escapeHtml(d.url)}" target="_blank" rel="noopener" style="color:var(--studio-accent);">lihat rujukan</a>` : ''}</div>
@@ -2598,42 +2633,11 @@ function buildCardDetailContent(h, q = "") {
     statusSanadBadge = `<span class="spec-val status-ittisal">Ittiṣāl (Bersambung)</span>`;
   }
 
+  // Fase 18 v129: strip info (kedalaman/status/sahabat/mushannif), label arah,
+  // dan legenda DIHAPUS dari awal rantai - sesuai permintaan Bos: cukup lihat
+  // rantai sanad langsung, pembaca paham. Fokus pada visual rantai.
   let sanadTreeHtml = `
     <div class="sanad-container">
-      <div class="sanad-spec-strip">
-        <div class="sanad-spec-item">
-          <span class="spec-label">Kedalaman:</span>
-          <span class="spec-val">${h.sanad.length} Tingkat</span>
-        </div>
-        <span class="spec-separator">·</span>
-        <div class="sanad-spec-item">
-          <span class="spec-label">Status:</span>
-          ${statusSanadBadge}
-        </div>
-        <span class="spec-separator">·</span>
-        <div class="sanad-spec-item">
-          <span class="spec-label">Sahabat:</span>
-          <span class="spec-val" title="${escapeHtml(rawiAwalText)}">${escapeHtml(rawiAwalText)}</span>
-        </div>
-        <span class="spec-separator">·</span>
-        <div class="sanad-spec-item">
-          <span class="spec-label">Mushannif:</span>
-          <span class="spec-val" title="${escapeHtml(mushannifText)}">${escapeHtml(mushannifText)}</span>
-        </div>
-      </div>
-      
-      <div class="direction-label" style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:8px;">
-        <span>Alur Transmisi Hadis (Muballigh ke Mushannif)</span>
-        <span style="font-size:11px; font-weight:500; color:var(--studio-muted);">Ketuk perawi untuk profil biografi &amp; jarh wa ta'dil</span>
-      </div>
-
-      <div class="sanad-graph-head">
-        <span class="sanad-graph-title">
-          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="5" cy="6" r="2.5"></circle><circle cx="19" cy="18" r="2.5"></circle><path d="M7 7.5c3 1.5 5 3 8 8"></path></svg>
-          Rantai Sanad (Isnad)
-        </span>
-        ${buildOrbLegend()}
-      </div>
       ${buildSanadOrbChain(h.sanad, sanadAnalysis.weakestIndex, "main")}
   `;
 
@@ -2726,7 +2730,7 @@ function buildCardDetailContent(h, q = "") {
           </div>
           <div style="text-align: right; font-size: 11px; color: var(--studio-muted); white-space: nowrap;">
             ${s.jilid ? `<span>${escapeHtml(s.jilid)}</span><br>` : ''}
-            <span class="badge" style="background: rgba(0,121,107,0.08); color: var(--studio-accent); border: 1px solid rgba(0,121,107,0.25); font-size: 10px;">Domain Publik</span>
+            <span class="badge" style="background: var(--studio-accent-subtle); color: var(--studio-accent); border: 1px solid var(--studio-accent-border); font-size: 10px;">Domain Publik</span>
           </div>
         </div>
         ${s.bab ? `<div style="font-size: 12px; font-weight: 600; color: var(--studio-muted); margin-bottom: 10px;">${escapeHtml(s.bab)}</div>` : ''}
@@ -3000,21 +3004,28 @@ function buildCardDetailContent(h, q = "") {
       ${faidahHtml}
     </div>
 
-    <!-- TAB PANEL 5: TAKHRĪJ & MUKHRĪJ -->
+    <!-- TAB PANEL 5: TAKHRĪJ & MUKHRĪJ (v129: layout 2 kolom agar tidak panjang ke bawah) -->
     <div class="tab-panel tab-panel-takhrij">
-      <div class="section-label" style="margin-bottom: 0.75rem;">
-        <span>Takhrij &amp; Riwayat Paralel (Mutāba‘āt &amp; Syawāhid)</span>
-      </div>
-      ${parallelRiwayatHtml || `
-          <div class="empty" style="padding: 16px; text-align: center; margin-bottom: 1.25rem; border: 1px dashed var(--studio-border); border-radius: var(--radius-md);">
-          <p style="color: var(--studio-muted); margin: 0; font-size: 13px;">Tidak ditemukan riwayat serupa langsung di kitab lain untuk hadis ini.</p>
+      <div class="takhrij-columns">
+        <div class="takhrij-col">
+          <div class="takhrij-col-title">
+            <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M16 3h5v5"></path><path d="M8 3H3v5"></path><path d="M21 3l-7 7"></path><path d="M3 21l7-7"></path><path d="M3 16v5h5"></path><path d="M16 21h5v-5"></path></svg>
+            Takhrij &amp; Riwayat Paralel
+          </div>
+          ${parallelRiwayatHtml || `
+              <div class="empty" style="padding: 16px; text-align: center; border: 1px dashed var(--studio-border); border-radius: var(--radius-md);">
+              <p style="color: var(--studio-muted); margin: 0; font-size: 13px;">Tidak ditemukan riwayat serupa langsung di kitab lain untuk hadis ini.</p>
+            </div>
+          `}
         </div>
-      `}
-
-      <div class="section-label" style="margin-top: 1.5rem; margin-bottom: 0.75rem;">
-        <span>Katalog Kitab Mukhrij (Pencatat Asli)</span>
+        <div class="takhrij-col">
+          <div class="takhrij-col-title">
+            <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"></path><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"></path></svg>
+            Katalog Kitab Mukhrij
+          </div>
+          <div class="mukhrij-list">${buildMukhrijListHtml(h)}</div>
+        </div>
       </div>
-      <div class="mukhrij-list">${buildMukhrijListHtml(h)}</div>
     </div>
     
     ${notesHtml}
@@ -3898,7 +3909,7 @@ function openRawiProfile(keyEnc) {
   let html = `
     <div class="rawi-profile" style="padding: 0;">
       <div style="display:flex; align-items:flex-start; gap:14px; margin-bottom:1rem;">
-        <div class="rawi-tabaqah-avatar" style="width:38px; height:38px; border-radius: var(--radius-md); background:rgba(0,121,107,0.08); border:1px solid rgba(0,121,107,0.2); display:flex; align-items:center; justify-content:center; font-family:'Amiri', serif; font-size:16px; color:var(--studio-accent); font-weight:700; flex-shrink:0;">
+        <div class="rawi-tabaqah-avatar" style="width:38px; height:38px; border-radius: var(--radius-md); background:var(--studio-accent-subtle); border:1px solid var(--studio-accent-border); display:flex; align-items:center; justify-content:center; font-family:'Amiri', serif; font-size:16px; color:var(--studio-accent); font-weight:700; flex-shrink:0;">
           ${role === 'Nabi' ? 'رسول' : role === 'Sahabat' ? 'صح' : 'رو'}
         </div>
         <div style="flex:1;">
@@ -4373,16 +4384,23 @@ function switchBookView(mode) {
   }
 }
 
+// Optimasi v129: debounce agar filter tidak jalan tiap ketikan (hemat CPU,
+// terutama untuk daftar besar). 160ms cukup responsif namun ringan.
+let _bookSearchTimer = 0;
 function onBookSearchInput(value) {
   bookSearchQuery = value;
   const clearBtn = document.getElementById('book-search-clear-btn');
   if (clearBtn) clearBtn.style.display = value ? 'inline-flex' : 'none';
 
-  if (currentBookViewMode === 'bab') {
-    renderBookBabView(value);
-  } else {
-    filterBookHadiths(value);
-  }
+  if (_bookSearchTimer) clearTimeout(_bookSearchTimer);
+  _bookSearchTimer = setTimeout(() => {
+    _bookSearchTimer = 0;
+    if (currentBookViewMode === 'bab') {
+      renderBookBabView(bookSearchQuery);
+    } else {
+      filterBookHadiths(bookSearchQuery);
+    }
+  }, 160);
 }
 
 function toggleBabCard(headerEl) {

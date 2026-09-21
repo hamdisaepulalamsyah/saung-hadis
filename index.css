@@ -861,6 +861,11 @@ html.light-theme .sticky-search-container {
   margin-bottom: 16px;
   transition: border-color 0.2s, box-shadow 0.2s;
   overflow: hidden;
+  /* Optimasi v129: lewati render kartu yang jauh di luar layar (hemat kerja
+     browser saat daftar panjang). contain-intrinsic-size menjaga tinggi
+     agar scrollbar tidak melompat. */
+  content-visibility: auto;
+  contain-intrinsic-size: auto 220px;
 }
 
 /* Border aksen bergerak saat hover (Fase 7 v117) — garis amber menyapu tepi atas */
@@ -1401,9 +1406,34 @@ html.light-theme .sticky-search-container {
   background: var(--studio-deck);
   border: 1px solid var(--studio-border);
   border-radius: var(--radius-md);
-  padding: 16px 16px;
-  margin-bottom: 10px;
+  padding: 12px 14px;
+  margin-bottom: 8px;
   display: block;
+}
+.takhrij-row:last-child {
+  margin-bottom: 0;
+}
+/* v129: dua kolom di desktop agar tidak memanjang ke bawah;
+   paralel kiri, katalog mukhrij kanan. */
+.takhrij-columns {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 16px 20px;
+  align-items: start;
+}
+@media (max-width: 860px) {
+  .takhrij-columns { grid-template-columns: 1fr; }
+}
+.takhrij-col-title {
+  font-size: 12px;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.03em;
+  color: var(--studio-accent);
+  margin-bottom: 10px;
+  display: flex;
+  align-items: center;
+  gap: 6px;
 }
 
 .mukhrij-item {
@@ -1425,11 +1455,14 @@ html.light-theme .sticky-search-container {
   display: flex;
   justify-content: space-between;
   align-items: center;
-  padding: 10px 16px;
+  gap: 10px;
+  padding: 10px 14px;
   background: var(--studio-deck);
   border: 1px solid var(--studio-border);
   border-radius: var(--radius-sm);
   font-size: 13px;
+  line-height: 1.5;
+  overflow-wrap: anywhere;
 }
 
 /* --------------------------------------------------------------------------
@@ -2080,6 +2113,9 @@ html.light-theme .sticky-search-container {
   display: flex;
   flex-direction: column;
   justify-content: space-between;
+  /* Optimasi v129: lewati render kartu perawi di luar layar */
+  content-visibility: auto;
+  contain-intrinsic-size: auto 180px;
 }
 
 .rawi-card:hover {
@@ -2228,10 +2264,18 @@ html.light-theme .sticky-search-container {
   transition: transform 0.25s cubic-bezier(0.16, 1, 0.3, 1);
   max-height: 80vh;
   overflow-y: auto;
+  /* Bug fix v129: saat tertutup (hanya di-translate), elemen MASIH menangkap
+     sentuhan di area layar -> memblokir klik pada orb rantai sanad (khususnya
+     di mobile). Nonaktifkan pointer saat tertutup, aktifkan saat .open. */
+  visibility: hidden;
+  pointer-events: none;
+  will-change: transform;
 }
 
 .universal-bottom-sheet.open {
   transform: translateY(0);
+  visibility: visible;
+  pointer-events: auto;
 }
 
 .bottom-sheet-handle-wrap {
@@ -3631,10 +3675,16 @@ html.light-theme .sticky-search-container {
 
 /* --- Kartu Faedah (fawaid) --- */
 .fawaid-para {
-  font-size: 14px;
-  line-height: 1.75;
+  font-size: 14.5px;
+  line-height: 1.85;
   color: var(--studio-secondary);
-  margin: 0 0 12px;
+  margin: 0 0 14px;
+  /* v129: batasi lebar baca (baris tidak terlalu panjang) & hindari mepet */
+  max-width: 68ch;
+  overflow-wrap: anywhere;
+}
+.fawaid-para:last-child {
+  margin-bottom: 0;
 }
 .fawaid-para:last-child {
   margin-bottom: 0;
@@ -3644,7 +3694,8 @@ html.light-theme .sticky-search-container {
   flex-direction: column;
 }
 .fawaid-sec-sub {
-  font-size: 12px;
+  font-size: 13px;
+  line-height: 1.6;
   color: var(--studio-muted);
   margin-bottom: 8px;
 }
@@ -4214,7 +4265,23 @@ html.light-theme .sticky-search-container {
   font-size: 16px;
   font-weight: 700;
   pointer-events: none;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  line-height: 0;
 }
+/* Ikon manusia (Fase 18 v129) — ganti glyph geometris ●◆■ dengan SVG orang */
+.orb-glyph .pg {
+  width: 22px;
+  height: 22px;
+  display: block;
+}
+.orb-glyph .pg-nabi { width: 24px; height: 24px; }
+.orb-legend-orb .orb-glyph .pg {
+  width: 14px;
+  height: 14px;
+}
+.orb-legend-orb .orb-glyph .pg-nabi { width: 15px; height: 15px; }
 
 /* Warna orb sesuai kedudukan (tabaqah) — TIDAK menghakimi derajat */
 .orb-nabi {
