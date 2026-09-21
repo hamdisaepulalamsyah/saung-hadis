@@ -474,7 +474,9 @@ html.light-theme .header.is-scrolled {
    -------------------------------------------------------------------------- */
 .hero {
   text-align: center;
-  padding: 64px 20px 32px;
+  /* v128: padding bawah dikurangi (32->16px) agar tidak ada renggang jauh
+     antara search box dan seksi "Koleksi 9 Kitab Induk". */
+  padding: 64px 20px 16px;
   max-width: 800px;
   margin: 0 auto;
 }
@@ -620,7 +622,23 @@ html.light-theme .sticky-search-container {
 }
 
 .section-header-wrap {
-  margin-bottom: 1.5rem;
+  margin-bottom: 20px;
+  position: relative;
+  padding-inline-start: 14px;
+}
+/* v128: aksen emas kecil di kiri judul seksi (menarik & konsisten dgn kartu) */
+.section-header-wrap::before {
+  content: "";
+  position: absolute;
+  inset-block: 4px;
+  inset-inline-start: 0;
+  width: 3px;
+  border-radius: var(--radius-full);
+  background: linear-gradient(
+    to bottom,
+    var(--studio-accent),
+    transparent
+  );
 }
 
 .section-title {
@@ -640,9 +658,16 @@ html.light-theme .sticky-search-container {
    -------------------------------------------------------------------------- */
 .kutub-grid {
   display: grid;
-  /* min() mencegah overflow di layar sempit (<340px) tanpa merusak desktop */
-  grid-template-columns: repeat(auto-fill, minmax(min(320px, 100%), 1fr));
+  /* v128: 3 kolom di desktop (lebih rapi & padat daripada auto-fill acak),
+     2 kolom di tablet, 1 kolom di mobile. */
+  grid-template-columns: repeat(3, minmax(0, 1fr));
   gap: 16px;
+}
+@media (max-width: 900px) {
+  .kutub-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+@media (max-width: 560px) {
+  .kutub-grid { grid-template-columns: 1fr; }
 }
 
 .kutub-card {
@@ -655,7 +680,7 @@ html.light-theme .sticky-search-container {
   background: var(--studio-surface);
   border: 1px solid var(--studio-border);
   border-radius: var(--radius-lg);
-  padding: 20px;
+  padding: 20px 20px 20px 24px;
   cursor: pointer;
   transition: transform var(--dur-base) ease, border-color var(--dur-base),
     box-shadow var(--dur-base);
@@ -665,6 +690,50 @@ html.light-theme .sticky-search-container {
   transform-style: preserve-3d;
   will-change: transform;
   overflow: hidden;
+}
+
+/* v128: "punggung kitab" — aksen emas di tepi kiri, memberi kesan buku
+   fisik; muncul penuh saat hover. */
+.kutub-card::before {
+  content: "";
+  position: absolute;
+  inset-block: 0;
+  inset-inline-start: 0;
+  width: 4px;
+  background: linear-gradient(
+    to bottom,
+    var(--studio-accent),
+    var(--studio-accent-border)
+  );
+  opacity: 0.35;
+  transition: opacity var(--dur-base) ease, width var(--dur-base) ease;
+  pointer-events: none;
+  z-index: 2;
+}
+.kutub-card:hover::before {
+  opacity: 1;
+  width: 5px;
+}
+
+/* v128: nomor kitab besar & samar sebagai latar artistik (kanan bawah). */
+.kutub-card > .kutub-watermark {
+  position: absolute;
+  inset-block-end: -8px;
+  inset-inline-end: 8px;
+  font-family: var(--font-mono);
+  font-size: 72px;
+  font-weight: 800;
+  line-height: 1;
+  color: var(--studio-accent);
+  opacity: 0.06;
+  pointer-events: none;
+  user-select: none;
+  transition: opacity var(--dur-base) ease, transform var(--dur-base) ease;
+  z-index: 0;
+}
+.kutub-card:hover > .kutub-watermark {
+  opacity: 0.11;
+  transform: translateY(-4px) scale(1.04);
 }
 
 /* Sorotan (spotlight) yang mengikuti kursor (Fase 7 v117) */
@@ -2663,10 +2732,6 @@ html.light-theme .sticky-search-container {
     font-size: 1.85rem;
   }
 
-  .kutub-grid {
-    grid-template-columns: 1fr;
-  }
-
   .card-header {
     padding: 16px 16px;
     gap: 12px;
@@ -4274,21 +4339,29 @@ html.light-theme .sticky-search-container {
 .orb-chain-branch .orb-node { max-width: 100%; }
 
 @media (max-width: 480px) {
-  /* Mobile (Fase 16 v127): rantai orb dirapikan agar tidak berdesakan.
-     Sumbu orb = padding-inline(10) + level(20) + gap(8) + orb/2(17) = 55px. */
+  /* Mobile (Fase 17 v128): PERBAIKAN - sebelumnya .orb-row jadi 1 kolom
+     padahal .orb-row > * dipaksa grid-column:2 -> grid membuat kolom implisit
+     ke-2 -> orb (mulai orb ke-2) melenceng ke kiri, tidak di tengah.
+     Solusi: TETAP 3 kolom (hanya kolom tengah yang mengecil) agar struktur
+     konsisten dengan > * { grid-column: 2 } dan orb selalu terpusat. */
   .orb-chain { padding: 4px 0; }
   .orb-row {
-    grid-template-columns: minmax(0, 1fr);
-    justify-items: stretch;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 560px) minmax(0, 1fr);
+    justify-items: center;
   }
   .orb-node {
     grid-template-columns: 20px 34px minmax(0, 1fr);
     column-gap: 8px;
     padding: 7px 10px;
+    width: 100%;
   }
   .orb { width: 34px; height: 34px; }
   /* Sumbu orb = padding(10) + level(20) + gap(8) + orb/2(17) = 55; -1 = 54 */
-  .orb-edge { margin-inline-start: 54px; height: 30px; }
+  .orb-edge {
+    margin-inline-start: 54px;
+    height: 30px;
+    justify-self: start;
+  }
   .orb-level { width: 20px; height: 20px; font-size: 10px; }
   .orb-legend { font-size: 10px; gap: 6px 10px; }
   .orb-name {
