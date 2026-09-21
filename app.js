@@ -1316,8 +1316,8 @@ function openParallelCompare(idA, idB) {
     const overlay = document.getElementById('rawi-profile-overlay');
     const bookA = (a.mukhrij && a.mukhrij[0]) ? `${getIndoBookName(a.mukhrij[0].n_translit, a.mukhrij[0].n_ar)}${a.mukhrij[0].no ? ' No. ' + a.mukhrij[0].no : ''}` : 'Riwayat A';
     const bookB = (b.mukhrij && b.mukhrij[0]) ? `${getIndoBookName(b.mukhrij[0].n_translit, b.mukhrij[0].n_ar)}${b.mukhrij[0].no ? ' No. ' + b.mukhrij[0].no : ''}` : 'Riwayat B';
-    const statusA = a.status ? `<span class="badge ${getBadgeClass(a.status)}" style="font-size:10px;">${escapeHtml(getBadgeTranslitLabel(a.status, true))}</span>` : '';
-    const statusB = b.status ? `<span class="badge ${getBadgeClass(b.status)}" style="font-size:10px;">${escapeHtml(getBadgeTranslitLabel(b.status, true))}</span>` : '';
+    const statusA = a.status ? `<span class="badge ${getBadgeClass(a.status)} fs-10">${escapeHtml(getBadgeTranslitLabel(a.status, true))}</span>` : '';
+    const statusB = b.status ? `<span class="badge ${getBadgeClass(b.status)} fs-10">${escapeHtml(getBadgeTranslitLabel(b.status, true))}</span>` : '';
     const rawiA = a.rawi_awal || (a.sanad && a.sanad[1] ? a.sanad[1].name_translit : '-');
     const rawiB = b.rawi_awal || (b.sanad && b.sanad[1] ? b.sanad[1].name_translit : '-');
     const isSameRawi = rawiSamePerson(normalizeRawiAwal(rawiA), normalizeRawiAwal(rawiB));
@@ -1720,7 +1720,7 @@ function quickTakhrijCheck() {
   resultEl.innerHTML = `
     <div style="padding:12px 14px; border-radius: var(--radius-lg); background:var(--studio-accent-subtle); border:1px solid var(--studio-accent-border); font-size:13px; color:var(--studio-primary);">
       <div style="display:flex; align-items:center; gap:8px; flex-wrap:wrap; margin-bottom:8px;">
-        <strong style="color:var(--studio-accent);">${foundList.length} hadis mirip ditemukan</strong>
+        <strong class="t-accent">${foundList.length} hadis mirip ditemukan</strong>
         <span style="font-size:11px; color:var(--studio-muted);">(buka detail untuk verifikasi teks asli & derajat ulama sunnah.com)</span>
       </div>
       ${candHtml}
@@ -2409,7 +2409,7 @@ function buildCardDetailContent(h, q = "") {
       rowsHtml.push(`
         <div class="takhrij-row takhrij-dorar">
           <div style="display:flex; justify-content:space-between; gap:8px; align-items:center; flex-wrap:wrap;">
-            <strong style="color:var(--studio-accent);">${escapeHtml(d.kitab || 'Kitab')}${d.nomor ? ' · No. ' + escapeHtml(d.nomor) : ''}</strong>
+            <strong class="t-accent">${escapeHtml(d.kitab || 'Kitab')}${d.nomor ? ' · No. ' + escapeHtml(d.nomor) : ''}</strong>
             ${gradeTxt ? `<span style="background:rgba(0,121,107,0.1); color:var(--studio-accent); padding:2px 8px; border-radius: var(--radius-2xl); font-size:10px; font-weight:700;">${escapeHtml(gradeTxt)}</span>` : ''}
           </div>
           ${d.muhaddith ? `<div style="margin-top:4px; font-size:11px;">Penilai: <b>${formatAcademicScholarName(d.muhaddith)}</b></div>` : ''}
@@ -3891,10 +3891,10 @@ function openRawiProfile(keyEnc) {
         ${books.map(b => `<span style="font-size:11px; padding:3px 10px; border-radius: var(--radius-2xl); background:var(--studio-accent-subtle); color:var(--studio-accent); font-weight:600;">${escapeHtml(b)}</span>`).join('')}
       </div>
       <div style="display:flex; gap:16px; margin-bottom:1.25rem;">
-        <div style="font-size:12px;"><span style="color:var(--grade-shahih-text); font-weight:700;">Ṣaḥīḥ ${grades[0]}</span></div>
-        <div style="font-size:12px;"><span style="color:#f9a825; font-weight:700;">Ḥasan ${grades[1]}</span></div>
-        <div style="font-size:12px;"><span style="color:var(--grade-maudu-text); font-weight:700;">Ḍa'īf ${grades[2]}</span></div>
-        <div style="font-size:12px;"><span style="color:var(--studio-muted); font-weight:700;">Lain ${grades[3]}</span></div>
+        <div class="fs-12"><span style="color:var(--grade-shahih-text); font-weight:700;">Ṣaḥīḥ ${grades[0]}</span></div>
+        <div class="fs-12"><span style="color:#f9a825; font-weight:700;">Ḥasan ${grades[1]}</span></div>
+        <div class="fs-12"><span style="color:var(--grade-maudu-text); font-weight:700;">Ḍa'īf ${grades[2]}</span></div>
+        <div class="fs-12"><span style="color:var(--studio-muted); font-weight:700;">Lain ${grades[3]}</span></div>
       </div>
       <div style="font-size:12px; font-weight:600; color:var(--studio-primary); margin-bottom:8px;">Daftar hadis yang diriwayatkan (${ids.length} ditampilkan)</div>
       <div id="rawi-profile-hadith-list" style="display:flex; flex-direction:column; gap:6px;"></div>
@@ -5543,7 +5543,7 @@ function openHadithActionSheet(hadithId) {
       <button class="action-sheet-item" onclick="closeBottomSheet(); reportHadithCorrection('${h.id}');">
         <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="color:var(--studio-accent);"><path d="M10.29 3.86L1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0z"></path><line x1="12" y1="9" x2="12" y2="13"></line><line x1="12" y1="17" x2="12.01" y2="17"></line></svg>
         <div>
-          <div style="color:var(--studio-accent);">Laporkan Koreksi / Typo</div>
+          <div class="t-accent">Laporkan Koreksi / Typo</div>
           <div class="action-sheet-item-desc">Kirim masukan koreksi teks atau cacat riwayat ini</div>
         </div>
       </button>
@@ -5936,8 +5936,8 @@ async function openParallelCompare(mainId, otherId) {
           <span style="color:var(--studio-muted);">(${diff.sameCount} lafaz bersesuaian)</span>
         </div>
         <div style="display:flex; gap:10px; align-items:center; flex-wrap:wrap; font-size:11px; color:var(--studio-muted);">
-          <span><span class="matan-diff-added" style="font-size:10px;">Lafaz Tambahan</span></span>
-          <span><span class="matan-diff-omitted" style="font-size:10px;">Lafaz Omitted</span></span>
+          <span><span class="matan-diff-added fs-10">Lafaz Tambahan</span></span>
+          <span><span class="matan-diff-omitted fs-10">Lafaz Omitted</span></span>
         </div>
       </div>
 
@@ -5955,7 +5955,7 @@ async function openParallelCompare(mainId, otherId) {
               <div style="font-size:11px; font-weight:700; text-transform:uppercase; color:var(--studio-accent);">Riwayat Utama (A)</div>
               <div style="font-size:13px; font-weight:700; color:var(--studio-primary);">${escapeHtml(sourceA)}</div>
             </div>
-            <span class="badge ${getBadgeClass(mainHadith.status)}" style="font-size:10px;">${getBadgeTranslitLabel(mainHadith.status)}</span>
+            <span class="badge ${getBadgeClass(mainHadith.status)} fs-10">${getBadgeTranslitLabel(mainHadith.status)}</span>
           </div>
           <div class="matan-diff-pane-body" id="diff-pane-a-body">
             <div class="matan-diff-arabic-text arabic">${renderedA}</div>
@@ -5976,7 +5976,7 @@ async function openParallelCompare(mainId, otherId) {
               <div style="font-size:11px; font-weight:700; text-transform:uppercase; color:var(--studio-accent);">Riwayat Pembanding (B)</div>
               <div style="font-size:13px; font-weight:700; color:var(--studio-primary);">${escapeHtml(sourceB)}</div>
             </div>
-            <span class="badge ${getBadgeClass(otherHadith.status)}" style="font-size:10px;">${getBadgeTranslitLabel(otherHadith.status)}</span>
+            <span class="badge ${getBadgeClass(otherHadith.status)} fs-10">${getBadgeTranslitLabel(otherHadith.status)}</span>
           </div>
           <div class="matan-diff-pane-body" id="diff-pane-b-body">
             <div class="matan-diff-arabic-text arabic">${renderedB}</div>
