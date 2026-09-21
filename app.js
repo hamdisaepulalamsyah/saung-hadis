@@ -398,6 +398,9 @@ let currentSearchPage = 1;
 // ==========================================================================
 let searchWorker = null;
 let activeSearchId = 0;
+// Bug fix v121: safety net agar pencarian tidak pernah "diam" tanpa hasil.
+let searchFallbackTimer = 0;
+let pendingWorkerQuery = null;
 
 function syncSearchWorkerDb() {
   if (searchWorker && HADIS_DB && HADIS_DB.length > 0) {
@@ -417,7 +420,7 @@ function initSearchWorker() {
   if (typeof Worker === 'undefined') return;
   try {
     if (searchWorker) return;
-    searchWorker = new Worker('searchWorker.js?v=107');
+    searchWorker = new Worker('searchWorker.js?v=121');
     searchWorker.onmessage = function(event) {
       const data = event.data;
       if (!data) return;
@@ -429,6 +432,8 @@ function initSearchWorker() {
 
       if (data.type === 'SEARCH_RESULTS') {
         if (data.searchId !== activeSearchId) return;
+        // Batalkan timeout fallback karena worker sudah merespons
+        if (searchFallbackTimer) { clearTimeout(searchFallbackTimer); searchFallbackTimer = 0; }
         const container = document.getElementById('results-container');
         const loadingView = document.getElementById('loading-view');
 
@@ -457,7 +462,16 @@ function initSearchWorker() {
     };
 
     searchWorker.onerror = function(err) {
-      console.warn('[SearchWorker] Worker error, falling back to main thread:', err);
+      console.warn('[SearchWorker] Worker error, fallback ke main thread:', err);
+      // Bug fix (v121): sebelumnya hanya warning -> pencarian mati total.
+      // Sekarang worker dimatikan dan pencarian dialihkan ke main thread.
+      try { searchWorker.terminate(); } catch (_) {}
+      searchWorker = null;
+      if (pendingWorkerQuery) {
+        const q = pendingWorkerQuery;
+        pendingWorkerQuery = null;
+        runSearchMainThread(q);
+      }
     };
 
     if (isDatabaseLoaded && HADIS_DB && HADIS_DB.length > 0) {
@@ -1346,7 +1360,7 @@ function openParallelCompare(idA, idB) {
               ${statusA}
             </div>
             <div class="arabic" style="font-size:15px; line-height:2.2; direction:rtl; text-align:right; color:var(--studio-primary);">${diffArabicHtml(b.arabic, a.arabic)}</div>
-            <div style="margin-top:10px; padding-top:8px; border-top:1px dashed var(--studio-border); font-size:12px; color:var(--studio-muted); line-height:1.6;">${escapeHtml(a.terjemah || '')}</div>
+            <div style="margin-top:10px; padding-top:8px; border-top:1px dashed var(--studio-border); font-size:12px; color:var(--studio-muted); line-height:1.6; font-style:italic;">${escapeHtml(a.terjemah || '')}</div>
           </div>
           <div style="border:1px solid rgba(25,118,210,.3); border-radius: var(--radius-lg); padding:14px; background:var(--studio-surface);">
             <div style="font-size:12px; font-weight:700; color:#1976d2; margin-bottom:6px; display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:4px;">
@@ -1354,7 +1368,7 @@ function openParallelCompare(idA, idB) {
               ${statusB}
             </div>
             <div class="arabic" style="font-size:15px; line-height:2.2; direction:rtl; text-align:right; color:var(--studio-primary);">${diffArabicHtml(a.arabic, b.arabic)}</div>
-            <div style="margin-top:10px; padding-top:8px; border-top:1px dashed var(--studio-border); font-size:12px; color:var(--studio-muted); line-height:1.6;">${escapeHtml(b.terjemah || '')}</div>
+            <div style="margin-top:10px; padding-top:8px; border-top:1px dashed var(--studio-border); font-size:12px; color:var(--studio-muted); line-height:1.6; font-style:italic;">${escapeHtml(b.terjemah || '')}</div>
           </div>
         </div>
         <div style="margin-top:14px; font-size:11px; color:var(--studio-muted); text-align:center;">Perbedaan lafadz disorot untuk analisis ikhtilāf al-riwāyah (variasi periwayatan).</div>
@@ -1835,7 +1849,8 @@ function runSearch(q) {
   if (searchWorker) {
     activeSearchId++;
     const currentId = activeSearchId;
-    
+    pendingWorkerQuery = q;
+
     container.style.display = 'none';
     if (loadingView) loadingView.style.display = 'block';
 
@@ -1845,10 +1860,31 @@ function runSearch(q) {
       filter: activeFilter,
       searchId: currentId
     });
+
+    // Safety net (v121): jika worker tidak merespons dalam 4 detik
+    // (db belum tersinkron / worker diam), alihkan ke main thread.
+    if (searchFallbackTimer) clearTimeout(searchFallbackTimer);
+    searchFallbackTimer = setTimeout(function() {
+      if (currentId === activeSearchId) {
+        console.warn('[Search] Worker timeout, fallback ke main thread.');
+        searchFallbackTimer = 0;
+        pendingWorkerQuery = null;
+        runSearchMainThread(q);
+      }
+    }, 4000);
     return;
   }
 
   // 2. Fallback sinkronus jika browser tidak mendukung Web Worker
+  runSearchMainThread(q);
+}
+
+// Fallback pencarian di main thread (dipakai bila Worker tak tersedia/gagal).
+function runSearchMainThread(q) {
+  const container = document.getElementById('results-container');
+  const loadingView = document.getElementById('loading-view');
+  if (!container) return;
+
   container.style.display = 'none';
   if (loadingView) loadingView.style.display = 'block';
 
@@ -5119,7 +5155,7 @@ ${ulamaVerdicts}
 ${mukhrijList}${noteSnippet}
 
 -------------------------------------------
-Diunduh dari Saung Hadis. Created by ILHA24.
+Diunduh dari Saung Hadis. Project by hamdipyxis.
 ===========================================`;
 
   navigator.clipboard.writeText(reportText).then(() => {

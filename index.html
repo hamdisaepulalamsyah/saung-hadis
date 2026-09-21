@@ -102,7 +102,7 @@
   <link rel="icon" type="image/png" href="icon_512.png">
   <link rel="shortcut icon" href="icon_512.png">
   <link rel="stylesheet" href="tokens.css?v=109">
-  <link rel="stylesheet" href="index.css?v=121">
+  <link rel="stylesheet" href="index.css?v=122">
   
   <!-- PWA & Apple Web App support -->
   <link rel="manifest" href="manifest.json">
@@ -116,13 +116,35 @@
   <meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate">
   <meta http-equiv="Pragma" content="no-cache">
   <meta http-equiv="Expires" content="0">
-  <meta name="version" content="v121">
+  <meta name="version" content="v122">
   <script src="https://unpkg.com/lucide@latest"></script>
 </head>
 <body>
 
 <!-- Animated Dot Grid Background (dekoratif, aria-hidden) -->
 <div class="bg-grid" aria-hidden="true"></div>
+<div class="bg-book" aria-hidden="true">
+  <svg viewBox="0 0 400 300" fill="none" xmlns="http://www.w3.org/2000/svg" preserveAspectRatio="xMidYMid meet">
+    <defs>
+      <linearGradient id="bookGlow" x1="0" y1="0" x2="0" y2="1">
+        <stop offset="0%" stop-color="var(--studio-accent)" stop-opacity="0.28"/>
+        <stop offset="100%" stop-color="var(--studio-accent)" stop-opacity="0"/>
+      </linearGradient>
+    </defs>
+    <!-- Cahaya buku -->
+    <ellipse class="book-halo" cx="200" cy="150" rx="150" ry="100" fill="url(#bookGlow)"/>
+    <!-- Kover buku kiri -->
+    <path class="book-cover book-cover-left" d="M200 70 C160 55, 110 55, 70 70 L70 220 C110 205, 160 205, 200 220 Z"/>
+    <!-- Kover buku kanan -->
+    <path class="book-cover book-cover-right" d="M200 70 C240 55, 290 55, 330 70 L330 220 C290 205, 240 205, 200 220 Z"/>
+    <!-- Punggung buku -->
+    <path class="book-spine" d="M200 70 L200 220"/>
+    <!-- Garis-garis teks halaman kiri -->
+    <path class="book-line book-line-left" d="M95 105 H175 M95 125 H180 M95 145 H170 M95 165 H178 M95 185 H150"/>
+    <!-- Garis-garis teks halaman kanan -->
+    <path class="book-line book-line-right" d="M225 105 H305 M225 125 H300 M225 145 H310 M225 165 H302 M225 185 H260"/>
+  </svg>
+</div>
 <div class="bg-glow" aria-hidden="true"></div>
 
 <!-- Database Loading Screen Overlay (Modern Corner Widget) -->
@@ -488,6 +510,20 @@
   <div class="main" style="padding-top: 1rem;">
     <!-- Loading Animation Container (Shimmer Screen) -->
     <div class="loading-container" id="loading-view">
+      <!-- Indikator loading bertema Turats (v121) -->
+      <div class="loading-hero">
+        <div class="loading-khat" aria-hidden="true">
+          <svg viewBox="0 0 60 60" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <circle class="khat-ring" cx="30" cy="30" r="25"/>
+            <path class="khat-glyph" d="M18 38 C22 26, 30 24, 34 30 C37 34, 34 40, 29 39 C24 38, 25 30, 32 26 C39 22, 44 26, 42 33"/>
+          </svg>
+        </div>
+        <div class="loading-copy">
+          <div class="loading-title">Menelusuri Sanad…</div>
+          <div class="loading-sub">Menyisir Kutubut Tis‘ah untuk kata kunci Anda</div>
+        </div>
+        <div class="loading-bar" aria-hidden="true"><span></span></div>
+      </div>
       <div class="skeleton-card">
         <div class="shimmer sk-badge"></div>
         <div class="shimmer sk-text-1"></div>
@@ -642,12 +678,12 @@
 <footer class="footer">
   <div class="footer-container">
     <div class="footer-copy">
-      &copy; 2026 Saung Hadis · Ensiklopedia & Verifikasi Hadis Kutubut Tis‘ah. Dibuat oleh <strong>ILHA24</strong>.
+      &copy; 2026 Saung Hadis · Project by <strong>hamdipyxis</strong>.
     </div>
   </div>
 </footer>
 
-<script src="app.js?v=121" defer></script>
+<script src="app.js?v=122" defer></script>
 
 <!-- Mobile Bottom Navigation (Streamlined 5 Core Tabs) -->
 <nav class="mobile-bottom-nav">
@@ -768,10 +804,10 @@
 <!-- RAWI EXPLORER PROFILE OVERLAY -->
 <div id="rawi-profile-overlay" style="display:none; position:fixed; inset:0; z-index:10000;"></div>
 
-<!-- Aggressive SW Cache Synchronizer (v121) -->
+<!-- Aggressive SW Cache Synchronizer (v122) -->
 <script>
 (function() {
-  var EXPECTED_SW = "saung-hadis-cache-v121";
+  var EXPECTED_SW = "saung-hadis-cache-v122";
   var saved = localStorage.getItem("sw_version");
   if (saved !== EXPECTED_SW) {
     localStorage.setItem("sw_version", EXPECTED_SW);
