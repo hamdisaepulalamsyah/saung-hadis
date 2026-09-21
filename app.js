@@ -1293,7 +1293,7 @@ function diffArabicHtml(baseText, compareText) {
     if (/^\s+$/.test(tok) || !tok) return tok;
     const keys = normW(tok);
     if (keys.length && !keys.every(k => base.has(k))) {
-      return `<span style="background:rgba(25,118,210,0.14); border-radius:4px; padding:0 3px;">${tok}</span>`;
+      return `<span style="background:rgba(25,118,210,0.14); border-radius: var(--radius-xs); padding:0 3px;">${tok}</span>`;
     }
     return tok;
   }).join('');
@@ -1326,12 +1326,12 @@ function openParallelCompare(idA, idB) {
 
     overlay.innerHTML = `
       <div class="modal-backdrop" onclick="closeRawiProfile()" style="position:fixed; inset:0; background:rgba(0,0,0,0.55); z-index:9998;"></div>
-      <div style="position:fixed; top:50%; left:50%; transform:translate(-50%,-50%); z-index:9999; width:min(860px,94vw); max-height:86vh; overflow-y:auto; background:var(--studio-surface); border-radius:16px; padding:20px; box-shadow:0 12px 40px rgba(0,0,0,.35); border:1px solid var(--studio-border); opacity:1;">
+      <div style="position:fixed; top:50%; left:50%; transform:translate(-50%,-50%); z-index:9999; width:min(860px,94vw); max-height:86vh; overflow-y:auto; background:var(--studio-surface); border-radius: var(--radius-xl); padding:20px; box-shadow:0 12px 40px rgba(0,0,0,.35); border:1px solid var(--studio-border); opacity:1;">
         <div style="display:flex; align-items:center; justify-content:space-between; margin-bottom:12px;">
           <div style="font-size:16px; font-weight:700; color:var(--studio-primary);" class="scholarly-translit">⇄ Perbandingan Redaksi Matan &amp; Takhrij Silang</div>
           <button onclick="closeRawiProfile()" style="background:none; border:none; font-size:18px; cursor:pointer; color:var(--studio-muted);" title="Tutup">✕</button>
         </div>
-        <div style="margin-bottom:12px; padding:8px 12px; border-radius:8px; background:${rel.color}; border:1px solid ${rel.textColor}33; display:flex; align-items:center; justify-content:space-between; gap:8px; font-size:12px; flex-wrap:wrap;">
+        <div style="margin-bottom:12px; padding:8px 12px; border-radius: var(--radius-md); background:${rel.color}; border:1px solid ${rel.textColor}33; display:flex; align-items:center; justify-content:space-between; gap:8px; font-size:12px; flex-wrap:wrap;">
           <div>
             <strong style="color:${rel.textColor};">${rel.translit} (${rel.ar})</strong>: ${rel.desc}
           </div>
@@ -1340,20 +1340,20 @@ function openParallelCompare(idA, idB) {
           </div>
         </div>
         <div style="display:grid; grid-template-columns:1fr 1fr; gap:12px;">
-          <div style="border:1px solid rgba(184,134,11,.3); border-radius:12px; padding:14px; background:var(--studio-surface);">
+          <div style="border:1px solid rgba(184,134,11,.3); border-radius: var(--radius-lg); padding:14px; background:var(--studio-surface);">
             <div style="font-size:12px; font-weight:700; color:var(--studio-accent); margin-bottom:6px; display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:4px;">
               <span>${escapeHtml(bookA)}</span>
               ${statusA}
             </div>
-            <div class="arabic" style="font-size:15px; line-height:2; direction:rtl; text-align:right; color:var(--studio-primary);">${diffArabicHtml(b.arabic, a.arabic)}</div>
+            <div class="arabic" style="font-size:15px; line-height:2.2; direction:rtl; text-align:right; color:var(--studio-primary);">${diffArabicHtml(b.arabic, a.arabic)}</div>
             <div style="margin-top:10px; padding-top:8px; border-top:1px dashed var(--studio-border); font-size:12px; color:var(--studio-muted); line-height:1.6;">${escapeHtml(a.terjemah || '')}</div>
           </div>
-          <div style="border:1px solid rgba(25,118,210,.3); border-radius:12px; padding:14px; background:var(--studio-surface);">
+          <div style="border:1px solid rgba(25,118,210,.3); border-radius: var(--radius-lg); padding:14px; background:var(--studio-surface);">
             <div style="font-size:12px; font-weight:700; color:#1976d2; margin-bottom:6px; display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:4px;">
               <span>${escapeHtml(bookB)}</span>
               ${statusB}
             </div>
-            <div class="arabic" style="font-size:15px; line-height:2; direction:rtl; text-align:right; color:var(--studio-primary);">${diffArabicHtml(a.arabic, b.arabic)}</div>
+            <div class="arabic" style="font-size:15px; line-height:2.2; direction:rtl; text-align:right; color:var(--studio-primary);">${diffArabicHtml(a.arabic, b.arabic)}</div>
             <div style="margin-top:10px; padding-top:8px; border-top:1px dashed var(--studio-border); font-size:12px; color:var(--studio-muted); line-height:1.6;">${escapeHtml(b.terjemah || '')}</div>
           </div>
         </div>
@@ -1688,7 +1688,7 @@ function quickTakhrijCheck() {
   
   if (!best) {
     resultEl.innerHTML = `
-      <div style="padding:12px 14px; border-radius:10px; background:rgba(198,40,40,0.08); border:1px solid rgba(198,40,40,0.25); font-size:13px; color:var(--studio-primary);">
+      <div style="padding:12px 14px; border-radius: var(--radius-lg); background:rgba(198,40,40,0.08); border:1px solid rgba(198,40,40,0.25); font-size:13px; color:var(--studio-primary);">
         <strong style="color:var(--grade-maudu-text);">Tidak ditemukan:</strong> teks ini tidak terindeks di 38.932 hadis Saung Hadis. Coba potongan yang lebih ringkas.
       </div>`;
     return;
@@ -1706,7 +1706,7 @@ function quickTakhrijCheck() {
     const borderColor = idx === 0 ? 'rgba(46,125,50,0.4)' : 'var(--studio-border)';
     const bgColor = idx === 0 ? 'rgba(46,125,50,0.05)' : 'rgba(0,0,0,0.02)';
     return `
-      <div style="padding:10px 12px; border-radius:10px; background:${bgColor}; border:1px solid ${borderColor}; font-size:13px; color:var(--studio-primary); margin-bottom:6px;">
+      <div style="padding:10px 12px; border-radius: var(--radius-lg); background:${bgColor}; border:1px solid ${borderColor}; font-size:13px; color:var(--studio-primary); margin-bottom:6px;">
         <div style="display:flex; align-items:center; gap:8px; flex-wrap:wrap; margin-bottom:4px;">
           <span class="badge ${stCls}" style="font-size:11px; padding:2px 10px;">${stLabel}</span>
           <span style="font-size:11px; color:var(--studio-muted);">${exact} · skor ${Math.round(c.score)}</span>
@@ -1718,7 +1718,7 @@ function quickTakhrijCheck() {
   }).join('');
 
   resultEl.innerHTML = `
-    <div style="padding:12px 14px; border-radius:10px; background:rgba(184,134,11,0.05); border:1px solid rgba(184,134,11,0.25); font-size:13px; color:var(--studio-primary);">
+    <div style="padding:12px 14px; border-radius: var(--radius-lg); background:rgba(184,134,11,0.05); border:1px solid rgba(184,134,11,0.25); font-size:13px; color:var(--studio-primary);">
       <div style="display:flex; align-items:center; gap:8px; flex-wrap:wrap; margin-bottom:8px;">
         <strong style="color:var(--studio-accent);">${foundList.length} hadis mirip ditemukan</strong>
         <span style="font-size:11px; color:var(--studio-muted);">(buka detail untuk verifikasi teks asli & derajat ulama sunnah.com)</span>
@@ -2083,7 +2083,7 @@ function buildCard(h, q = "") {
 
   // Penyorot Stabilo & Guard Matan
   const highlightedArabic = isArabicEmpty
-    ? `<div class="quarantine-matan-notice" style="font-size: 13px; font-family: var(--font-sans); color: var(--studio-muted); font-style: italic; direction: ltr; text-align: left; padding: 8px 12px; background: var(--studio-deck); border: 1px dashed var(--studio-border); border-radius: 6px;">📖 Naskah teks Arab hadis ini sedang dalam antrian verifikasi &amp; tahqīq manuskrip.</div>`
+    ? `<div class="quarantine-matan-notice" style="font-size: 13px; font-family: var(--font-sans); color: var(--studio-muted); font-style: italic; direction: ltr; text-align: left; padding: 8px 12px; background: var(--studio-deck); border: 1px dashed var(--studio-border); border-radius: var(--radius-sm);">📖 Naskah teks Arab hadis ini sedang dalam antrian verifikasi &amp; tahqīq manuskrip.</div>`
     : (q ? highlightArabic(h.arabic, q) : escapeHtml(h.arabic));
   
   let highlightedShortTerjemah = "";
@@ -2378,7 +2378,7 @@ function buildCardDetailContent(h, q = "") {
         ${moreRows}
       </div>
       <div style="padding: 8px 12px; text-align: center; background: var(--studio-surface); border-top: 1px solid var(--studio-border);">
-        <button class="nuqqad-expand-btn" data-expand-text="Tampilkan ${extraCount} Penilai Lainnya ↓" onclick="toggleNuqqadRows('${h.id}', this)" style="background: transparent; border: 1px solid var(--studio-border); border-radius: 6px; padding: 6px 14px; font-size: 12px; font-weight: 600; color: var(--studio-accent); cursor: pointer;">
+        <button class="nuqqad-expand-btn" data-expand-text="Tampilkan ${extraCount} Penilai Lainnya ↓" onclick="toggleNuqqadRows('${h.id}', this)" style="background: transparent; border: 1px solid var(--studio-border); border-radius: var(--radius-sm); padding: 6px 14px; font-size: 12px; font-weight: 600; color: var(--studio-accent); cursor: pointer;">
           Tampilkan ${extraCount} Penilai Lainnya ↓
         </button>
       </div>
@@ -2410,7 +2410,7 @@ function buildCardDetailContent(h, q = "") {
         <div class="takhrij-row takhrij-dorar">
           <div style="display:flex; justify-content:space-between; gap:8px; align-items:center; flex-wrap:wrap;">
             <strong style="color:var(--studio-accent);">${escapeHtml(d.kitab || 'Kitab')}${d.nomor ? ' · No. ' + escapeHtml(d.nomor) : ''}</strong>
-            ${gradeTxt ? `<span style="background:rgba(0,121,107,0.1); color:var(--studio-accent); padding:2px 8px; border-radius:20px; font-size:10px; font-weight:700;">${escapeHtml(gradeTxt)}</span>` : ''}
+            ${gradeTxt ? `<span style="background:rgba(0,121,107,0.1); color:var(--studio-accent); padding:2px 8px; border-radius: var(--radius-2xl); font-size:10px; font-weight:700;">${escapeHtml(gradeTxt)}</span>` : ''}
           </div>
           ${d.muhaddith ? `<div style="margin-top:4px; font-size:11px;">Penilai: <b>${formatAcademicScholarName(d.muhaddith)}</b></div>` : ''}
           <div style="margin-top:6px; font-size:11px; color:var(--studio-muted);">Sumber takhrij: dorar.net${d.url && d.url !== 'https://dorar.net' ? ` · <a href="${escapeHtml(d.url)}" target="_blank" rel="noopener" style="color:var(--studio-accent);">lihat rujukan</a>` : ''}</div>
@@ -2445,7 +2445,7 @@ function buildCardDetailContent(h, q = "") {
             <strong style="color: var(--studio-accent); font-size: 14px;">${otherBook}${noLabel}</strong>
             <span style="display:flex; gap:8px; align-items:center;">
               ${modeTag}
-              <button onclick="event.stopPropagation(); openParallelCompare('${h.id}', '${ph.id}')" style="background:transparent; border:1px solid var(--studio-border); color:var(--studio-accent); border-radius:6px; padding:4px 10px; font-size:12px; font-weight:600; cursor:pointer;" title="Bandingkan redaksi matan berdampingan">Banding</button>
+              <button onclick="event.stopPropagation(); openParallelCompare('${h.id}', '${ph.id}')" style="background:transparent; border:1px solid var(--studio-border); color:var(--studio-accent); border-radius: var(--radius-sm); padding:4px 10px; font-size:12px; font-weight:600; cursor:pointer;" title="Bandingkan redaksi matan berdampingan">Banding</button>
               <span style="font-size: 12px; font-weight: 600; color: var(--studio-accent); white-space:nowrap;">Lihat →</span>
             </span>
           </div>
@@ -2635,14 +2635,14 @@ function buildCardDetailContent(h, q = "") {
         </div>
     `;
     for (const branch of branchChains) {
-      const modeColor = branch.mode === 'mutabaah' ? '#10b981' : '#0284c7';
+      const modeColor = branch.mode === 'mutabaah' ? '#34b27b' : '#4f8fc4';
       const modeLabel = branch.mode === 'mutabaah' ? "Mutāba'ah (Sahabat Sama)" : 'Syāhid (Sahabat Lain)';
       const simPct = Math.round((branch.sim || 0.5) * 100);
       sanadTreeHtml += `
-        <div class="sanad-branch-chain" style="border-left: 3px solid ${modeColor};">
+        <div class="sanad-branch-chain" style="border-inline-start: 3px solid ${modeColor};">
           <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:6px;">
             <div style="display:flex; align-items:center; gap:6px;">
-              <span style="background:${modeColor}18; color:${modeColor}; border:1px solid ${modeColor}40; padding:2px 8px; border-radius:12px; font-size:11px; font-weight:700;">${modeLabel}</span>
+              <span style="background:${modeColor}18; color:${modeColor}; border:1px solid ${modeColor}40; padding:2px 8px; border-radius: var(--radius-lg); font-size:11px; font-weight:700;">${modeLabel}</span>
               <span style="font-size:12px; font-weight:600; color:var(--studio-primary);">${branch.label}</span>
             </div>
             <span style="font-size:11px; color:var(--studio-muted); font-weight:500;">${simPct}% kemiripan lafaz</span>
@@ -2651,9 +2651,9 @@ function buildCardDetailContent(h, q = "") {
       `;
       for (let i = 0; i < Math.min(branch.chain.length, 8); i++) {
         const r = branch.chain[i];
-        const chipColor = getCredNodeClass(r.status) === 'cred-sahih' ? '#10b981'
-          : getCredNodeClass(r.status) === 'cred-hasan' ? '#f59e0b'
-          : getCredNodeClass(r.status) === 'cred-daif' ? '#ef4444' : '#64748b';
+        const chipColor = getCredNodeClass(r.status) === 'cred-sahih' ? '#34b27b'
+          : getCredNodeClass(r.status) === 'cred-hasan' ? '#d8a857'
+          : getCredNodeClass(r.status) === 'cred-daif' ? '#d98080' : '#8494a8';
         sanadTreeHtml += `<span class="sanad-branch-chip" onclick="event.stopPropagation(); showRawiDetail('${(r.name_translit||'').replace(/'/g,"\\'")}', '${(r.name_ar||'').replace(/'/g,"\\'")}', '${(r.role||'').replace(/'/g,"\\'")}', '${(r.status||'').replace(/'/g,"\\'")}')" style="background:${chipColor}12; color:${chipColor}; border:1px solid ${chipColor}30;">${r.name_translit||''}</span>`;
         if (i < branch.chain.length - 1 && i < 7) {
           sanadTreeHtml += '<span style="color:var(--studio-muted); font-size:10px;">→</span>';
@@ -2707,7 +2707,7 @@ function buildCardDetailContent(h, q = "") {
   let syarahHtml = "";
   if (etaS.length > 0) {
     syarahHtml = etaS.map((s) => `
-      <div class="syarah-item" style="border: 1px solid var(--studio-border); border-radius: 12px; padding: 18px 20px; margin-bottom: 16px; background: var(--studio-surface);">
+      <div class="syarah-item" style="border: 1px solid var(--studio-border); border-radius: var(--radius-lg); padding: 18px 20px; margin-bottom: 16px; background: var(--studio-surface);">
         <div style="display: flex; justify-content: space-between; align-items: flex-start; gap: 12px; margin-bottom: 12px; border-bottom: 1px solid var(--studio-border); padding-bottom: 10px;">
           <div>
             <div style="font-weight: 700; font-size: 15px; color: var(--studio-accent);">${escapeHtml(s.kitab)}</div>
@@ -2719,7 +2719,7 @@ function buildCardDetailContent(h, q = "") {
           </div>
         </div>
         ${s.bab ? `<div style="font-size: 12px; font-weight: 600; color: var(--studio-muted); margin-bottom: 10px;">${escapeHtml(s.bab)}</div>` : ''}
-        ${s.teks_ar ? `<div class="matan-block arabic" style="font-size: 18px; line-height: 2.1; margin: 12px 0; color: var(--studio-primary);">${escapeHtml(s.teks_ar)}</div>` : ''}
+        ${s.teks_ar ? `<div class="matan-block arabic" style="font-size: 18px; line-height: 2.2; margin: 12px 0; color: var(--studio-primary);">${escapeHtml(s.teks_ar)}</div>` : ''}
         ${s.teks_id ? `<div style="font-size: 13px; line-height: 1.7; color: var(--studio-primary); margin-top: 10px; padding-top: 10px; border-top: 1px dashed var(--studio-border);"><div style="font-size: 11px; text-transform: uppercase; font-weight: 700; color: var(--studio-muted); margin-bottom: 4px;">Uraian Makna:</div>${escapeHtml(s.teks_id)}</div>` : ''}
         <div style="font-size: 11px; color: var(--studio-muted); margin-top: 12px; padding-top: 6px;">
           Sumber teks: <strong>${escapeHtml(s.sumber || 'Korpus Terbuka Al-Maktaba Al-Syamilah / OpenITI')}</strong> (Bebas hak cipta / Domain Publik)
@@ -2728,7 +2728,7 @@ function buildCardDetailContent(h, q = "") {
     `).join('');
   } else {
     syarahHtml = `
-      <div style="border: 1px dashed var(--studio-border); border-radius: 12px; padding: 24px; text-align: center; background: var(--studio-surface);">
+      <div style="border: 1px dashed var(--studio-border); border-radius: var(--radius-lg); padding: 24px; text-align: center; background: var(--studio-surface);">
         <div style="font-weight: 700; font-size: 14px; color: var(--studio-primary); margin-bottom: 6px;">Teks Syarah Klasik Belum Diimpor</div>
         <p style="font-size: 13px; color: var(--studio-muted); margin: 0 auto; max-width: 520px; line-height: 1.6;">
           Syarah untuk nomor hadis ini dapat diimpor secara sah dari korpus terbuka domain publik (misalnya <em>Fatḥ al-Bārī</em> atau <em>Syarḥ Ṣaḥīḥ Muslim</em> via Al-Maktaba Al-Syamilah) menggunakan modul <code>pipeline/import_data.py</code> tanpa scraping pihak ketiga.
@@ -2763,7 +2763,7 @@ function buildCardDetailContent(h, q = "") {
   if (hasGenuineFawaid) {
     const formattedFawaid = formatFawaidHTML(rawFawaidData);
     faidahHtml = `
-      <div class="fawaid-card-container" style="border: 1px solid var(--studio-border); border-radius: 12px; overflow: hidden; background: var(--studio-surface); box-shadow: var(--shadow-xs);">
+      <div class="fawaid-card-container" style="border: 1px solid var(--studio-border); border-radius: var(--radius-lg); overflow: hidden; background: var(--studio-surface); box-shadow: var(--shadow-xs);">
         <div class="fawaid-card-header" style="padding: 12px 18px; background: var(--studio-deck); border-bottom: 1px solid var(--studio-border); display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 8px;">
           <span style="font-weight: 700; font-size: 13px; letter-spacing: 0.04em; text-transform: uppercase; color: var(--studio-accent);">Fawā'id &amp; Pelajaran Hadis (${fawaidPointCount} Poin)</span>
           <span style="font-size: 12px; color: var(--studio-muted); font-weight: 500;">Istinbāṭ Ulama Turāts</span>
@@ -2778,7 +2778,7 @@ function buildCardDetailContent(h, q = "") {
     `;
   } else {
     faidahHtml = `
-      <div style="border: 1px dashed var(--studio-border); border-radius: 10px; padding: 26px 20px; text-align: center; background: var(--studio-deck);">
+      <div style="border: 1px dashed var(--studio-border); border-radius: var(--radius-lg); padding: 26px 20px; text-align: center; background: var(--studio-deck);">
         <svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="var(--studio-accent)" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" style="margin: 0 auto 10px; display: block;"><path d="M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2z"></path><path d="M22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z"></path></svg>
         <div style="font-weight: 700; font-size: 14px; color: var(--studio-primary); margin-bottom: 6px;">Fawā'id Sedang Dalam Tahap Riset Turāts</div>
         <p style="color: var(--studio-muted); margin: 0 auto 16px; font-size: 13px; max-width: 500px; line-height: 1.6;">
@@ -2828,7 +2828,7 @@ function buildCardDetailContent(h, q = "") {
         </div>
       </div>
       ${isMatanEmpty ? `
-        <div style="font-size: 13px; font-family: var(--font-sans); color: var(--studio-muted); font-style: italic; direction: ltr; text-align: left; padding: 14px 16px; background: var(--studio-deck); border: 1px dashed var(--studio-border); border-radius: 8px; margin-bottom: 14px;">
+        <div style="font-size: 13px; font-family: var(--font-sans); color: var(--studio-muted); font-style: italic; direction: ltr; text-align: left; padding: 14px 16px; background: var(--studio-deck); border: 1px dashed var(--studio-border); border-radius: var(--radius-md); margin-bottom: 14px;">
           📖 Naskah teks Arab hadis ini sedang dalam antrian verifikasi &amp; tahqīq manuskrip digital. Silakan rujuk nomor hadis ini pada kitab fisik rujukan atau laporkan bila antum memiliki naskah berharakat mu‘tamad.
         </div>
       ` : `
@@ -2840,7 +2840,7 @@ function buildCardDetailContent(h, q = "") {
           ${isUntranslated ? 'Status Terjemahan Naskah' : 'Terjemahan Resmi Bahasa Indonesia'}
         </div>
         ${isUntranslated ? `
-          <div style="background: var(--studio-deck); border: 1px dashed var(--studio-border); border-radius: 8px; padding: 14px 16px; margin-top: 8px;">
+          <div style="background: var(--studio-deck); border: 1px dashed var(--studio-border); border-radius: var(--radius-md); padding: 14px 16px; margin-top: 8px;">
             <div style="font-size: 13px; color: var(--studio-muted); font-style: italic; line-height: 1.6; margin-bottom: 10px;">
               Terjemahan resmi berbahasa Indonesia untuk hadis ini belum tersedia dalam korpus rujukan mu‘tamad. Saung Hadis menolak menggunakan terjemahan sintetis AI demi menjaga amanah ilmiah sabda Nabi ﷺ.
             </div>
@@ -2907,7 +2907,7 @@ function buildCardDetailContent(h, q = "") {
       </div>
 
       <!-- 5 Kaidah Keshahihan Hadis (Al-Qawa'id al-Khamsah) -->
-      <div class="kaidah-khamsah-card" style="margin-top: 1.5rem; background: var(--studio-deck); border: 1px solid var(--studio-border); border-radius: 12px; padding: 18px 22px;">
+      <div class="kaidah-khamsah-card" style="margin-top: 1.5rem; background: var(--studio-deck); border: 1px solid var(--studio-border); border-radius: var(--radius-lg); padding: 18px 22px;">
         <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 12px; flex-wrap: wrap; gap: 8px;">
           <div style="font-size: 13px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.04em; color: var(--studio-accent); display: flex; align-items: center; gap: 7px;">
             <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"></circle><polyline points="9 12 11 14 15 9"></polyline></svg>
@@ -2958,9 +2958,9 @@ function buildCardDetailContent(h, q = "") {
       <div style="font-size: 12px; color: var(--studio-muted); margin-bottom: 0.75rem;">Verifikasi derajat riwayat dari para pakar tahqiq dan kritik hadis:</div>
 
       ${gradingRowsHtml ? `
-        <div style="border: 1px solid var(--studio-border); border-radius: 8px; overflow: hidden;">${gradingRowsHtml}</div>
+        <div style="border: 1px solid var(--studio-border); border-radius: var(--radius-md); overflow: hidden;">${gradingRowsHtml}</div>
       ` : `
-        <div class="grading-row" style="border: 1px solid var(--studio-border); border-radius: 8px;">
+        <div class="grading-row" style="border: 1px solid var(--studio-border); border-radius: var(--radius-md);">
           <div style="flex: 1;">
             <div style="display: flex; justify-content: space-between; align-items: center; gap: 8px;">
               <span style="font-weight: 700; font-size: 13px; color: var(--studio-primary);">${escapeHtml(h.rawi || 'Kutub at-Turāts')}</span>
@@ -2995,7 +2995,7 @@ function buildCardDetailContent(h, q = "") {
         <span>Takhrij &amp; Riwayat Paralel (Mutāba‘āt &amp; Syawāhid)</span>
       </div>
       ${parallelRiwayatHtml || `
-          <div class="empty" style="padding: 16px; text-align: center; margin-bottom: 1.25rem; border: 1px dashed var(--studio-border); border-radius: 8px;">
+          <div class="empty" style="padding: 16px; text-align: center; margin-bottom: 1.25rem; border: 1px dashed var(--studio-border); border-radius: var(--radius-md);">
           <p style="color: var(--studio-muted); margin: 0; font-size: 13px;">Tidak ditemukan riwayat serupa langsung di kitab lain untuk hadis ini.</p>
         </div>
       `}
@@ -3873,7 +3873,7 @@ function openRawiProfile(keyEnc) {
   let html = `
     <div class="rawi-profile" style="padding: 0;">
       <div style="display:flex; align-items:flex-start; gap:14px; margin-bottom:1rem;">
-        <div class="rawi-tabaqah-avatar" style="width:38px; height:38px; border-radius:8px; background:rgba(0,121,107,0.08); border:1px solid rgba(0,121,107,0.2); display:flex; align-items:center; justify-content:center; font-family:'Amiri', serif; font-size:16px; color:var(--studio-accent); font-weight:700; flex-shrink:0;">
+        <div class="rawi-tabaqah-avatar" style="width:38px; height:38px; border-radius: var(--radius-md); background:rgba(0,121,107,0.08); border:1px solid rgba(0,121,107,0.2); display:flex; align-items:center; justify-content:center; font-family:'Amiri', serif; font-size:16px; color:var(--studio-accent); font-weight:700; flex-shrink:0;">
           ${role === 'Nabi' ? 'رسول' : role === 'Sahabat' ? 'صح' : 'رو'}
         </div>
         <div style="flex:1;">
@@ -3888,7 +3888,7 @@ function openRawiProfile(keyEnc) {
       </div>
       <div id="rawi-bio-section" style="margin-bottom:1rem;"></div>
       <div style="display:flex; gap:6px; flex-wrap:wrap; margin-bottom:1.25rem;">
-        ${books.map(b => `<span style="font-size:11px; padding:3px 10px; border-radius:20px; background:rgba(184,134,11,.1); color:var(--studio-accent); font-weight:600;">${escapeHtml(b)}</span>`).join('')}
+        ${books.map(b => `<span style="font-size:11px; padding:3px 10px; border-radius: var(--radius-2xl); background:rgba(184,134,11,.1); color:var(--studio-accent); font-weight:600;">${escapeHtml(b)}</span>`).join('')}
       </div>
       <div style="display:flex; gap:16px; margin-bottom:1.25rem;">
         <div style="font-size:12px;"><span style="color:var(--grade-shahih-text); font-weight:700;">Ṣaḥīḥ ${grades[0]}</span></div>
@@ -3901,7 +3901,7 @@ function openRawiProfile(keyEnc) {
       <div id="rawi-profile-loading" style="text-align:center; color:var(--studio-muted); font-size:13px; padding:1rem;">Memuat…</div>
     </div>`;
   const overlay = document.getElementById('rawi-profile-overlay');
-  overlay.innerHTML = `<div class="modal-backdrop" onclick="closeRawiProfile()" style="position:fixed; inset:0; background:rgba(0,0,0,0.45); z-index:9998;"></div><div class="rawi-profile-modal" style="position:fixed; top:50%; left:50%; transform:translate(-50%,-50%); z-index:9999; width:min(640px,92vw); max-height:82vh; overflow-y:auto; background:var(--studio-surface); border-radius:16px; padding:20px; box-shadow:0 12px 40px rgba(0,0,0,.3); border:1px solid var(--studio-border);">${html}</div>`;
+  overlay.innerHTML = `<div class="modal-backdrop" onclick="closeRawiProfile()" style="position:fixed; inset:0; background:rgba(0,0,0,0.45); z-index:9998;"></div><div class="rawi-profile-modal" style="position:fixed; top:50%; left:50%; transform:translate(-50%,-50%); z-index:9999; width:min(640px,92vw); max-height:82vh; overflow-y:auto; background:var(--studio-surface); border-radius: var(--radius-xl); padding:20px; box-shadow:0 12px 40px rgba(0,0,0,.3); border:1px solid var(--studio-border);">${html}</div>`;
   overlay.style.display = 'block';
   loadRawiProfileHadiths(ids, name);
   renderRawiBio(name);
@@ -4003,14 +4003,14 @@ function renderRawiBio(nama) {
       return;
     }
     if (b.raw) {
-      sec.innerHTML = `<div style="font-size:13px; color:var(--studio-primary); line-height:1.6; background:rgba(184,134,11,.05); border:1px solid rgba(184,134,11,.15); border-radius:10px; padding:10px 12px;">${escapeHtml(String(b.raw))}</div>`;
+      sec.innerHTML = `<div style="font-size:13px; color:var(--studio-primary); line-height:1.6; background:rgba(184,134,11,.05); border:1px solid rgba(184,134,11,.15); border-radius: var(--radius-lg); padding:10px 12px;">${escapeHtml(String(b.raw))}</div>`;
       return;
     }
     if (b.error) {
       sec.innerHTML = '<div style="font-size:11px; color:var(--studio-muted); ">(Biografi gagal dimuat)</div>';
       return;
     }
-    let bioHtml = `<div style="background:rgba(184,134,11,.05); border:1px solid rgba(184,134,11,.15); border-radius:10px; padding:12px 14px;">
+    let bioHtml = `<div style="background:rgba(184,134,11,.05); border:1px solid rgba(184,134,11,.15); border-radius: var(--radius-lg); padding:12px 14px;">
       <div style="font-size:11px; font-weight:700; text-transform:uppercase; letter-spacing:.5px; color:var(--studio-accent); margin-bottom:8px;">Tarājim ar-Rijāl (Biografi Perawi)</div>`;
     if (b.sebutan) bioHtml += `<div style="font-size:13px; color:var(--studio-primary); line-height:1.6; margin-bottom:8px;">${escapeHtml(String(b.sebutan))}</div>`;
     const rows = [
@@ -4060,7 +4060,7 @@ function loadRawiProfileHadiths(ids, rawiName) {
       return;
     }
     listEl.innerHTML = valid.map(it => `
-      <div style="display:flex; align-items:center; gap:10px; padding:8px 10px; border-radius:8px; border:1px solid var(--studio-border); cursor:pointer;" onclick="closeRawiProfile(); openHadithFromJelajah(${it.id}, true);">
+      <div style="display:flex; align-items:center; gap:10px; padding:8px 10px; border-radius: var(--radius-md); border:1px solid var(--studio-border); cursor:pointer;" onclick="closeRawiProfile(); openHadithFromJelajah(${it.id}, true);">
         <div style="font-size:11px; color:var(--studio-muted); font-weight:700; min-width:32px;">No. ${it.no}</div>
         <div style="flex:1; min-width:0;">
           <div style="font-size:11px; color:var(--studio-accent); font-weight:600; margin-bottom:2px;">${escapeHtml(it.book || '')}</div>
@@ -4784,7 +4784,7 @@ async function openHadithFromJelajah(id, skipPush = false) {
   if (!hadis || !hadis.arabic) {
     // Show instant skeleton while loading single chunk
     container.innerHTML = `
-      <div class="result-card-skeleton" style="max-width:800px; margin:1.5rem auto; padding:2.5rem 1.5rem; border-radius:16px; border:1px solid var(--studio-border); background:var(--studio-surface); text-align:center;">
+      <div class="result-card-skeleton" style="max-width:800px; margin:1.5rem auto; padding:2.5rem 1.5rem; border-radius: var(--radius-xl); border:1px solid var(--studio-border); background:var(--studio-surface); text-align:center;">
         <div style="width: 36px; height: 36px; border: 3px solid rgba(184,134,11,0.2); border-top-color: var(--studio-accent, #b8860b); border-radius: 50%; animation: db-spin 0.8s linear infinite; margin: 0 auto 14px;"></div>
         <div style="font-size: 14px; font-weight: 600; color: var(--studio-muted);">Memuat Hadis #${id}...</div>
       </div>`;
@@ -4814,13 +4814,13 @@ async function openHadithFromJelajah(id, skipPush = false) {
   if (!hadis) {
     isOpeningHadithDetail = false;
     container.innerHTML = `
-      <div style="max-width:560px; margin:2.5rem auto; text-align:center; padding:2rem 1.5rem; border-radius:16px; border:1px solid var(--studio-border); background:var(--studio-surface);">
+      <div style="max-width:560px; margin:2.5rem auto; text-align:center; padding:2rem 1.5rem; border-radius: var(--radius-xl); border:1px solid var(--studio-border); background:var(--studio-surface);">
         <div style="margin-bottom:.75rem; display:inline-flex; align-items:center; justify-content:center; width:44px; height:44px; border-radius:50%; background:rgba(0,0,0,0.04); color:var(--studio-muted);">
           <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"></circle><line x1="21" y1="21" x2="16.65" y2="16.65"></line></svg>
         </div>
         <div style="font-size:15px; font-weight:700; color:var(--studio-primary); margin-bottom:.5rem;">Hadis tidak ditemukan</div>
         <div style="font-size:13px; color:var(--studio-muted); line-height:1.5;">Id <b>${id}</b> tidak ada di database atau datanya belum dimuat. Coba muat ulang halaman.</div>
-        <button onclick="location.reload()" style="margin-top:1rem; padding:8px 18px; border-radius:10px; background:var(--studio-accent); color:#fff; border:none; font-weight:700; cursor:pointer;">Muat Ulang</button>
+        <button onclick="location.reload()" style="margin-top:1rem; padding:8px 18px; border-radius: var(--radius-lg); background:var(--studio-accent); color:#fff; border:none; font-weight:700; cursor:pointer;">Muat Ulang</button>
       </div>`;
     return;
   }
@@ -4933,7 +4933,7 @@ async function openHadithFromJelajah(id, skipPush = false) {
           det.innerHTML = `
             <div class="api-notice" style="margin: 1.5rem auto; text-align: center; color: #dc3545;">
               Gagal memuat detail: ${err.message}. Ketuk untuk coba lagi.
-              <button onclick="openHadithFromJelajah('${hadis.id}')" style="margin-top:10px;padding:8px 16px;border-radius:8px;background:var(--studio-accent);color:#fff;border:none;cursor:pointer;font-weight:600;">Coba Lagi</button>
+              <button onclick="openHadithFromJelajah('${hadis.id}')" style="margin-top:10px;padding:8px 16px;border-radius: var(--radius-md);background:var(--studio-accent);color:#fff;border:none;cursor:pointer;font-weight:600;">Coba Lagi</button>
             </div>
           `;
           det.setAttribute('data-loaded', 'false');
@@ -5146,7 +5146,7 @@ function showRawiDetail(nameTr, nameAr, role, status) {
       <div style="font-size: 12px; color: var(--studio-muted); font-weight: 500; text-transform: uppercase; letter-spacing: 0.04em;">${role}</div>
     </div>
     
-    <div style="background: var(--studio-deck); border: 1px solid var(--studio-border); border-radius: 12px; padding: 16px; margin-bottom: 20px;">
+    <div style="background: var(--studio-deck); border: 1px solid var(--studio-border); border-radius: var(--radius-lg); padding: 16px; margin-bottom: 20px;">
       <div style="display: flex; align-items: center; gap: 8px; margin-bottom: 8px;">
         <span class="rawi-cred ${badgeClass}" style="margin: 0; font-size: 11px; padding: 3px 10px; font-weight: 700;">${getCredLabel(status)}</span>
         <span style="font-size: 13px; font-weight: 700; color: var(--studio-primary);">${expl.label}</span>
@@ -5571,7 +5571,7 @@ function reportHadithCorrection(hadithId) {
         Demi menjaga kemurnian sabda Rasulullah ﷺ dan akurasi naskah turats, kami sangat berterima kasih atas setiap koreksi dari para penuntut ilmu.
       </p>
       
-      <div style="background: var(--studio-deck); border: 1px solid var(--studio-border); border-radius: 8px; padding: 10px 14px; margin-bottom: 14px; font-size: 13px;">
+      <div style="background: var(--studio-deck); border: 1px solid var(--studio-border); border-radius: var(--radius-md); padding: 10px 14px; margin-bottom: 14px; font-size: 13px;">
         <strong style="color: var(--studio-primary);">${escapeHtml(bookName)}</strong> <span style="color: var(--studio-muted);">(ID: #${h.id})</span>
       </div>
 
@@ -6866,7 +6866,7 @@ function updateHomeStats() {
         { label: 'Mawḍū‘', n: counts.maudu, color: '#6a1b9a', cls: 'b-maudu' }
       ];
       gradeRow.innerHTML = chips.map(c => `
-        <div class="grade-chip" style="display:inline-flex; align-items:center; gap:7px; padding:6px 13px; border-radius:999px; background:${c.color}14; border:1px solid ${c.color}40; font-size:13px; font-weight:600; color:var(--studio-primary);">
+        <div class="grade-chip" style="display:inline-flex; align-items:center; gap:7px; padding:6px 13px; border-radius: var(--radius-full); background:${c.color}14; border:1px solid ${c.color}40; font-size:13px; font-weight:600; color:var(--studio-primary);">
           <span class="badge ${c.cls}" style="font-size:11px; padding:2px 9px;">${c.label}</span>
           <span style="color:var(--studio-primary);">${c.n.toLocaleString('id-ID')}</span>
           <span style="font-size:11px; color:var(--studio-muted);">(${pct(c.n)}%)</span>

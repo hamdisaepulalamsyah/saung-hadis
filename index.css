@@ -88,7 +88,7 @@ html.light-theme .header {
 .logo-mark {
   width: 34px;
   height: 34px;
-  border-radius: 8px;
+  border-radius: var(--radius-md);
   background: var(--studio-surface);
   border: 1px solid var(--studio-border);
   color: var(--studio-accent);
@@ -116,7 +116,7 @@ html.light-theme .header {
 
 .nav a {
   padding: 7px 16px;
-  border-radius: 8px;
+  border-radius: var(--radius-md);
   text-decoration: none;
   font-size: 13px;
   font-weight: 500;
@@ -148,7 +148,7 @@ html.light-theme .header {
   background: var(--studio-surface);
   border: 1px solid var(--studio-border);
   padding: 6px 12px;
-  border-radius: 8px;
+  border-radius: var(--radius-md);
   color: var(--studio-muted);
   font-size: 13px;
   cursor: pointer;
@@ -164,7 +164,7 @@ html.light-theme .header {
   background: var(--studio-deck);
   border: 1px solid var(--studio-border);
   padding: 1px 6px;
-  border-radius: 4px;
+  border-radius: var(--radius-xs);
   font-size: 11px;
   font-family: var(--font-mono);
 }
@@ -172,7 +172,7 @@ html.light-theme .header {
 .theme-toggle-btn {
   width: 36px;
   height: 36px;
-  border-radius: 8px;
+  border-radius: var(--radius-md);
   border: 1px solid var(--studio-border);
   background: var(--studio-surface);
   color: var(--studio-secondary);
@@ -262,7 +262,7 @@ html.light-theme .header {
 .about-section {
   background: var(--studio-surface);
   border: 1px solid var(--studio-border);
-  border-radius: 12px;
+  border-radius: var(--radius-lg);
   padding: 24px;
   margin-bottom: 24px;
 }
@@ -322,7 +322,7 @@ html.light-theme .header {
   align-items: center;
   background: var(--studio-surface);
   border: 2px solid var(--studio-border);
-  border-radius: 12px;
+  border-radius: var(--radius-lg);
   padding: 5px 6px 5px 16px;
   gap: 8px;
   box-shadow: var(--shadow-sm);
@@ -360,7 +360,7 @@ html.light-theme .header {
   border: none;
   min-height: 44px;
   padding: 10px 16px;
-  border-radius: 8px;
+  border-radius: var(--radius-md);
   font-weight: 600;
   font-size: 14px;
   cursor: pointer;
@@ -384,7 +384,7 @@ html.light-theme .header {
   min-height: 44px;
   padding: 6px;
   cursor: pointer;
-  border-radius: 6px;
+  border-radius: var(--radius-sm);
   display: flex;
   align-items: center;
   justify-content: center;
@@ -439,7 +439,7 @@ html.light-theme .sticky-search-container {
 .kutub-card {
   background: var(--studio-surface);
   border: 1.5px solid var(--studio-border);
-  border-radius: 12px;
+  border-radius: var(--radius-lg);
   padding: 20px;
   cursor: pointer;
   transition: all 0.2s ease;
@@ -468,7 +468,7 @@ html.light-theme .sticky-search-container {
   color: var(--studio-accent);
   background: var(--studio-accent-subtle);
   padding: 2px 8px;
-  border-radius: 4px;
+  border-radius: var(--radius-xs);
 }
 
 .kutub-count {
@@ -539,7 +539,7 @@ html.light-theme .sticky-search-container {
 .result-card {
   background: var(--studio-surface);
   border: 1.5px solid var(--studio-border);
-  border-radius: 12px;
+  border-radius: var(--radius-lg);
   margin-bottom: 16px;
   transition: border-color 0.2s, box-shadow 0.2s;
   overflow: hidden;
@@ -576,34 +576,34 @@ html.light-theme .sticky-search-container {
   display: inline-flex;
   align-items: center;
   gap: 4px;
-  padding: 3px 10px;
-  border-radius: 6px;
+  padding: 4px 10px;
+  border-radius: var(--radius-sm);
   font-size: 11px;
   font-weight: 700;
 }
 
 .b-sahih, .badge-sahih {
-  background: var(--zanjar-green-bg);
-  color: var(--zanjar-green);
-  border: 1px solid var(--zanjar-green-border);
+  background: var(--grade-shahih-bg);
+  color: var(--grade-shahih-text);
+  border: 1px solid var(--grade-shahih-border);
 }
 
 .b-hasan-sahih, .b-hasan {
-  background: var(--hasan-amber-bg);
-  color: var(--hasan-amber);
-  border: 1px solid var(--hasan-amber-border);
+  background: var(--grade-hasan-bg);
+  color: var(--grade-hasan-text);
+  border: 1px solid var(--grade-hasan-border);
 }
 
 .b-dhaif {
-  background: var(--shinjraf-red-bg);
-  color: var(--shinjraf-red);
-  border: 1px solid var(--shinjraf-red-border);
+  background: var(--grade-dhaif-bg);
+  color: var(--grade-dhaif-text);
+  border: 1px solid var(--grade-dhaif-border);
 }
 
 .b-maudu {
-  background: var(--mawdu-purple-bg);
-  color: var(--mawdu-purple);
-  border: 1px solid var(--mawdu-purple-border);
+  background: var(--grade-maudu-bg);
+  color: var(--grade-maudu-text);
+  border: 1px solid var(--grade-maudu-border);
 }
 
 .b-src {
@@ -653,7 +653,7 @@ html.light-theme .sticky-search-container {
   min-height: 44px;
   width: 44px;
   height: 44px;
-  border-radius: 8px;
+  border-radius: var(--radius-md);
   border: 1px solid var(--studio-border);
   background: var(--studio-deck);
   color: var(--studio-muted);
@@ -697,7 +697,7 @@ html.light-theme .sticky-search-container {
 .tahqiq-hero-well {
   background: var(--studio-deck);
   border: 1px solid var(--studio-border);
-  border-radius: 12px;
+  border-radius: var(--radius-lg);
   padding: 20px;
   margin-bottom: 20px;
 }
@@ -729,7 +729,7 @@ html.light-theme .sticky-search-container {
   color: var(--studio-accent);
   background: var(--studio-accent-subtle);
   padding: 4px 10px;
-  border-radius: 6px;
+  border-radius: var(--radius-sm);
   border: 1px solid var(--studio-accent-border);
 }
 
@@ -753,7 +753,7 @@ html.light-theme .sticky-search-container {
   border: 1px solid var(--studio-border);
   color: var(--studio-secondary);
   padding: 6px 10px;
-  border-radius: 6px;
+  border-radius: var(--radius-sm);
   font-size: 12px;
   font-weight: 600;
   cursor: pointer;
@@ -835,7 +835,7 @@ html.light-theme .sticky-search-container {
   gap: 6px;
   padding: 8px 16px;
   min-height: 44px;
-  border-radius: 8px;
+  border-radius: var(--radius-md);
   border: 1px solid transparent;
   background: transparent;
   color: var(--studio-muted);
@@ -860,7 +860,7 @@ html.light-theme .sticky-search-container {
 .tab-count-badge {
   font-size: 11px;
   padding: 1px 6px;
-  border-radius: 10px;
+  border-radius: var(--radius-lg);
   background: var(--studio-surface);
   border: 1px solid var(--studio-border);
   color: var(--studio-secondary);
@@ -894,7 +894,7 @@ html.light-theme .sticky-search-container {
   flex-wrap: wrap;
   background: var(--studio-deck);
   border: 1px solid var(--studio-border);
-  border-radius: 8px;
+  border-radius: var(--radius-md);
   padding: 10px 16px;
   margin-bottom: 16px;
   font-size: 13px;
@@ -917,7 +917,7 @@ html.light-theme .sticky-search-container {
 }
 
 .status-ittisal {
-  color: var(--zanjar-green);
+  color: var(--grade-shahih-text);
 }
 
 .spec-separator {
@@ -942,7 +942,7 @@ html.light-theme .sticky-search-container {
 .sanad-node-card {
   background: var(--studio-surface);
   border: 1.5px solid var(--studio-border);
-  border-radius: 10px;
+  border-radius: var(--radius-lg);
   padding: 12px 16px;
   min-height: 48px;
   box-sizing: border-box;
@@ -1008,8 +1008,7 @@ html.light-theme .sticky-search-container {
 .node-weakest {
   background: var(--grade-dhaif-bg);
   color: var(--grade-dhaif-text);
-  border: 1.5px solid var(--grade-dhaif-border);
-  box-shadow: 0 0 10px rgba(216, 168, 87, 0.25);
+  border: 2px solid var(--grade-dhaif-border);
 }
 
 .node-mushannif {
@@ -1033,7 +1032,7 @@ html.light-theme .sticky-search-container {
   align-items: center;
   gap: 4px;
   padding: 2px 7px;
-  border-radius: 4px;
+  border-radius: var(--radius-xs);
   font-size: 11px;
   font-weight: 700;
   background: var(--grade-dhaif-bg);
@@ -1080,14 +1079,14 @@ html.light-theme .sticky-search-container {
   direction: rtl;
   unicode-bidi: isolate;
   padding-block: 0.15em;
-  line-height: 1.75;
+  line-height: 2.2;
 }
 
 .sanad-cred-pill {
   font-size: 11px;
   font-weight: 700;
   padding: 2px 7px;
-  border-radius: 4px;
+  border-radius: var(--radius-xs);
 }
 
 .rc-mashum { background: var(--grade-shahih-bg); color: var(--grade-shahih-text); border: 1px solid var(--grade-shahih-border); }
@@ -1140,7 +1139,7 @@ html.light-theme .sticky-search-container {
 .sanad-branch-chain {
   background: var(--studio-deck);
   border: 1px solid var(--studio-border);
-  border-radius: 8px;
+  border-radius: var(--radius-md);
   padding: 12px;
   margin-bottom: 10px;
 }
@@ -1156,7 +1155,7 @@ html.light-theme .sticky-search-container {
 .sanad-branch-chip {
   font-size: 11px;
   padding: 2px 8px;
-  border-radius: 4px;
+  border-radius: var(--radius-xs);
   cursor: pointer;
 }
 
@@ -1165,7 +1164,7 @@ html.light-theme .sticky-search-container {
    -------------------------------------------------------------------------- */
 .fawaid-card-container {
   border: 1px solid var(--studio-border);
-  border-radius: 12px;
+  border-radius: var(--radius-lg);
   overflow: hidden;
   background: var(--studio-surface);
   box-shadow: var(--shadow-xs);
@@ -1180,7 +1179,7 @@ html.light-theme .sticky-search-container {
 .fawaid-card-section {
   background: var(--studio-deck);
   border: 1px solid var(--studio-border);
-  border-radius: 8px;
+  border-radius: var(--radius-md);
   padding: 16px;
 }
 
@@ -1244,7 +1243,7 @@ html.light-theme .sticky-search-container {
 .takhrij-row {
   background: var(--studio-deck);
   border: 1px solid var(--studio-border);
-  border-radius: 8px;
+  border-radius: var(--radius-md);
   padding: 16px 16px;
   margin-bottom: 10px;
   display: block;
@@ -1272,7 +1271,7 @@ html.light-theme .sticky-search-container {
   padding: 10px 16px;
   background: var(--studio-deck);
   border: 1px solid var(--studio-border);
-  border-radius: 6px;
+  border-radius: var(--radius-sm);
   font-size: 13px;
 }
 
@@ -1289,7 +1288,7 @@ html.light-theme .sticky-search-container {
 .book-card {
   background: var(--studio-surface);
   border: 1.5px solid var(--studio-border);
-  border-radius: 14px;
+  border-radius: var(--radius-xl);
   padding: 24px;
   cursor: pointer;
   transition: all 0.2s cubic-bezier(0.16, 1, 0.3, 1);
@@ -1317,7 +1316,7 @@ html.light-theme .sticky-search-container {
 .book-icon {
   width: 44px;
   height: 44px;
-  border-radius: 10px;
+  border-radius: var(--radius-lg);
   background: var(--studio-accent-subtle);
   border: 1px solid var(--studio-accent-border);
   color: var(--studio-accent);
@@ -1377,7 +1376,7 @@ html.light-theme .sticky-search-container {
   font-size: 11px;
   font-weight: 600;
   padding: 3px 8px;
-  border-radius: 6px;
+  border-radius: var(--radius-sm);
   letter-spacing: 0.2px;
 }
 
@@ -1461,7 +1460,7 @@ html.light-theme .sticky-search-container {
   border: 1px solid var(--studio-border);
   color: var(--studio-primary);
   padding: 7px 16px;
-  border-radius: 8px;
+  border-radius: var(--radius-md);
   font-size: 13px;
   font-weight: 600;
   cursor: pointer;
@@ -1498,7 +1497,7 @@ html.light-theme .sticky-search-container {
 .book-detail-hero {
   background: var(--studio-surface);
   border: 1.5px solid var(--studio-border);
-  border-radius: 12px;
+  border-radius: var(--radius-lg);
   padding: 24px;
   margin-bottom: 20px;
 }
@@ -1517,7 +1516,7 @@ html.light-theme .sticky-search-container {
   color: var(--studio-accent);
   background: var(--studio-accent-subtle);
   padding: 3px 8px;
-  border-radius: 4px;
+  border-radius: var(--radius-xs);
   border: 1px solid var(--studio-accent-border);
 }
 
@@ -1546,7 +1545,7 @@ html.light-theme .sticky-search-container {
 .mushannif-card {
   background: var(--studio-deck);
   border: 1px solid var(--studio-border);
-  border-radius: 10px;
+  border-radius: var(--radius-lg);
   padding: 16px;
   margin-bottom: 20px;
 }
@@ -1580,7 +1579,7 @@ html.light-theme .sticky-search-container {
   border: 1px solid var(--studio-border);
   color: var(--studio-accent);
   padding: 4px 10px;
-  border-radius: 6px;
+  border-radius: var(--radius-sm);
   font-size: 11px;
   font-weight: 600;
   display: flex;
@@ -1611,7 +1610,7 @@ html.light-theme .sticky-search-container {
   border: 1px solid var(--studio-border);
   color: var(--studio-secondary);
   padding: 8px 16px;
-  border-radius: 8px;
+  border-radius: var(--radius-md);
   font-size: 13px;
   font-weight: 600;
   cursor: pointer;
@@ -1630,7 +1629,7 @@ html.light-theme .sticky-search-container {
   align-items: center;
   background: var(--studio-surface);
   border: 1px solid var(--studio-border);
-  border-radius: 8px;
+  border-radius: var(--radius-md);
   padding: 4px 12px;
   gap: 6px;
   flex: 1;
@@ -1677,7 +1676,7 @@ html.light-theme .sticky-search-container {
   border: 1px solid var(--studio-border);
   color: var(--studio-secondary);
   padding: 5px 12px;
-  border-radius: 6px;
+  border-radius: var(--radius-sm);
   font-size: 12px;
   font-weight: 600;
   cursor: pointer;
@@ -1700,7 +1699,7 @@ html.light-theme .sticky-search-container {
 .bab-kitab-card {
   background: var(--studio-surface);
   border: 1.5px solid var(--studio-border);
-  border-radius: 10px;
+  border-radius: var(--radius-lg);
   overflow: hidden;
   transition: border-color 0.15s;
 }
@@ -1730,7 +1729,7 @@ html.light-theme .sticky-search-container {
 .bab-number-badge {
   width: 34px;
   height: 34px;
-  border-radius: 8px;
+  border-radius: var(--radius-md);
   background: var(--studio-accent-subtle);
   border: 1px solid var(--studio-accent-border);
   color: var(--studio-accent);
@@ -1754,7 +1753,7 @@ html.light-theme .sticky-search-container {
   color: var(--studio-primary);
   direction: rtl;
   text-align: right;
-  line-height: 1.6;
+  line-height: 2.2;
   word-break: break-word;
   overflow-wrap: break-word;
 }
@@ -1771,7 +1770,7 @@ html.light-theme .sticky-search-container {
   color: var(--studio-muted);
   background: var(--studio-deck);
   padding: 4px 10px;
-  border-radius: 6px;
+  border-radius: var(--radius-sm);
   border: 1px solid var(--studio-border);
   display: flex;
   align-items: center;
@@ -1822,7 +1821,7 @@ html.light-theme .sticky-search-container {
   background: var(--studio-surface);
   border: 1px solid var(--studio-border);
   padding: 5px 10px;
-  border-radius: 6px;
+  border-radius: var(--radius-sm);
   font-size: 12px;
   color: var(--studio-secondary);
   text-decoration: none;
@@ -1845,7 +1844,7 @@ html.light-theme .sticky-search-container {
 .hadith-num-item {
   background: var(--studio-surface);
   border: 1px solid var(--studio-border);
-  border-radius: 8px;
+  border-radius: var(--radius-md);
   padding: 8px;
   text-align: center;
   cursor: pointer;
@@ -1868,7 +1867,7 @@ html.light-theme .sticky-search-container {
   width: 100%;
   background: var(--studio-surface);
   border: 1.5px solid var(--studio-border);
-  border-radius: 10px;
+  border-radius: var(--radius-lg);
   padding: 12px 16px;
   color: var(--studio-primary);
   font-size: 14px;
@@ -1895,7 +1894,7 @@ html.light-theme .sticky-search-container {
 
 .rawi-filter-chip {
   padding: 6px 16px;
-  border-radius: 20px;
+  border-radius: var(--radius-2xl);
   background: var(--studio-surface);
   border: 1px solid var(--studio-border);
   color: var(--studio-muted);
@@ -1925,7 +1924,7 @@ html.light-theme .sticky-search-container {
 .rawi-card {
   background: var(--studio-surface);
   border: 1.5px solid var(--studio-border);
-  border-radius: 10px;
+  border-radius: var(--radius-lg);
   padding: 16px;
   cursor: pointer;
   transition: all 0.15s;
@@ -1960,14 +1959,14 @@ html.light-theme .sticky-search-container {
   font-size: 11px;
   font-weight: 600;
   padding: 2px 7px;
-  border-radius: 4px;
+  border-radius: var(--radius-xs);
   background: var(--studio-hover);
   color: var(--studio-secondary);
 }
 
-.rawi-tabaqah-badge.tabaqah-nabi { background: var(--zanjar-green-bg); color: var(--zanjar-green); }
-.rawi-tabaqah-badge.tabaqah-sahabat { background: var(--hasan-amber-bg); color: var(--hasan-amber); }
-.rawi-tabaqah-badge.tabaqah-tabiin, .rawi-tabaqah-badge.tabaqah-tabiuttabiin { background: var(--lazward-blue-bg); color: var(--lazward-blue); }
+.rawi-tabaqah-badge.tabaqah-nabi { background: var(--studio-accent-subtle); color: var(--studio-accent); }
+.rawi-tabaqah-badge.tabaqah-sahabat { background: var(--studio-hover); color: var(--studio-primary); }
+.rawi-tabaqah-badge.tabaqah-tabiin, .rawi-tabaqah-badge.tabaqah-tabiuttabiin { background: var(--studio-deck); color: var(--studio-secondary); }
 
 .rawi-books-wrap {
   display: flex;
@@ -1979,7 +1978,7 @@ html.light-theme .sticky-search-container {
 .rawi-book-tag {
   font-size: 11px;
   padding: 1px 6px;
-  border-radius: 4px;
+  border-radius: var(--radius-xs);
   background: var(--studio-deck);
   border: 1px solid var(--studio-border);
   color: var(--studio-muted);
@@ -1997,12 +1996,12 @@ html.light-theme .sticky-search-container {
   font-size: 11px;
   font-weight: 700;
   padding: 2px 7px;
-  border-radius: 4px;
+  border-radius: var(--radius-xs);
 }
 
-.rawi-grade-pill.sahih { background: var(--zanjar-green-bg); color: var(--zanjar-green); }
-.rawi-grade-pill.hasan { background: var(--hasan-amber-bg); color: var(--hasan-amber); }
-.rawi-grade-pill.dhaif { background: var(--shinjraf-red-bg); color: var(--shinjraf-red); }
+.rawi-grade-pill.sahih { background: var(--grade-shahih-bg); color: var(--grade-shahih-text); }
+.rawi-grade-pill.hasan { background: var(--grade-hasan-bg); color: var(--grade-hasan-text); }
+.rawi-grade-pill.dhaif { background: var(--grade-dhaif-bg); color: var(--grade-dhaif-text); }
 
 /* --------------------------------------------------------------------------
    16. MODALS, BOTTOM SHEET & OVERLAYS
@@ -2030,7 +2029,7 @@ html.light-theme .sticky-search-container {
 .modal-content {
   background: var(--studio-surface);
   border: 1.5px solid var(--studio-border);
-  border-radius: 14px;
+  border-radius: var(--radius-xl);
   max-width: 680px;
   width: 100%;
   max-height: 85vh;
@@ -2049,7 +2048,7 @@ html.light-theme .sticky-search-container {
   font-size: 20px;
   color: var(--studio-muted);
   cursor: pointer;
-  border-radius: 6px;
+  border-radius: var(--radius-sm);
   padding: 4px 8px;
 }
 
@@ -2074,7 +2073,7 @@ html.light-theme .sticky-search-container {
   z-index: 2001;
   background: var(--studio-surface);
   border-top: 1.5px solid var(--studio-border);
-  border-radius: 16px 16px 0 0;
+  border-radius: var(--radius-xl) var(--radius-xl) 0 0;
   padding: 16px 20px calc(24px + env(safe-area-inset-bottom, 0px));
   transform: translateY(100%);
   transition: transform 0.25s cubic-bezier(0.16, 1, 0.3, 1);
@@ -2096,7 +2095,7 @@ html.light-theme .sticky-search-container {
 .bottom-sheet-handle {
   width: 36px;
   height: 4px;
-  border-radius: 2px;
+  border-radius: var(--radius-xs);
   background: var(--studio-border-hover);
 }
 
@@ -2138,7 +2137,7 @@ html.light-theme .sticky-search-container {
   gap: 4px;
   background: var(--studio-deck);
   border: 1px solid var(--studio-border);
-  border-radius: 10px;
+  border-radius: var(--radius-lg);
   padding: 4px;
 }
 
@@ -2151,7 +2150,7 @@ html.light-theme .sticky-search-container {
   color: var(--studio-muted);
   font-size: 12px;
   font-weight: 600;
-  border-radius: 7px;
+  border-radius: var(--radius-sm);
   cursor: pointer;
   transition: background 0.15s, color 0.15s;
   font-family: var(--font-sans);
@@ -2170,8 +2169,8 @@ html.light-theme .sticky-search-container {
 .citation-preview-card {
   background: var(--studio-deck);
   border: 1px solid var(--studio-border);
-  border-left: 3px solid var(--studio-accent);
-  border-radius: 10px;
+  border-inline-start: 3px solid var(--studio-accent);
+  border-radius: var(--radius-md);
   padding: 16px;
 }
 
@@ -2214,7 +2213,7 @@ html.light-theme .sticky-search-container {
   color: var(--studio-muted);
   background: var(--studio-surface);
   border: 1px solid var(--studio-border);
-  border-radius: 999px;
+  border-radius: var(--radius-full);
   padding: 6px 12px;
 }
 
@@ -2289,7 +2288,7 @@ html.light-theme .sticky-search-container {
 .command-palette-card {
   background: var(--studio-surface);
   border: 1.5px solid var(--studio-border);
-  border-radius: 14px;
+  border-radius: var(--radius-xl);
   width: 100%;
   max-width: 600px;
   box-shadow: var(--shadow-lg);
@@ -2319,7 +2318,7 @@ html.light-theme .sticky-search-container {
   background: var(--studio-deck);
   border: 1px solid var(--studio-border);
   padding: 2px 6px;
-  border-radius: 4px;
+  border-radius: var(--radius-xs);
   color: var(--studio-muted);
   cursor: pointer;
 }
@@ -2335,7 +2334,7 @@ html.light-theme .sticky-search-container {
   justify-content: space-between;
   align-items: center;
   padding: 10px 16px;
-  border-radius: 8px;
+  border-radius: var(--radius-md);
   cursor: pointer;
   transition: all 0.12s;
 }
@@ -2381,7 +2380,7 @@ html.light-theme .sticky-search-container {
   background: var(--studio-surface);
   border: 1px solid var(--studio-border);
   padding: 1px 4px;
-  border-radius: 3px;
+  border-radius: var(--radius-xs);
   font-family: var(--font-mono);
 }
 
@@ -2423,7 +2422,7 @@ html.light-theme .sticky-search-container {
   border: 1px solid var(--studio-border);
   color: var(--studio-primary);
   padding: 6px 12px;
-  border-radius: 6px;
+  border-radius: var(--radius-sm);
   font-size: 13px;
   font-weight: 600;
   cursor: pointer;
@@ -2478,7 +2477,7 @@ html.light-theme .sticky-search-container {
   border: 1px solid var(--studio-border);
   color: var(--studio-primary);
   padding: 10px 16px;
-  border-radius: 8px;
+  border-radius: var(--radius-md);
   font-size: 13px;
   font-weight: 500;
   box-shadow: var(--shadow-md);
@@ -2498,7 +2497,7 @@ html.light-theme .sticky-search-container {
   z-index: 950;
   background: var(--studio-surface);
   border: 1.5px solid var(--studio-border);
-  border-radius: 12px;
+  border-radius: var(--radius-lg);
   padding: 12px 16px;
   display: flex;
   align-items: center;
@@ -2755,7 +2754,7 @@ html.light-theme .sticky-search-container {
   min-height: 90px;
   background: var(--studio-deck);
   border: 1px solid var(--studio-border);
-  border-radius: 8px;
+  border-radius: var(--radius-md);
   padding: 12px 16px;
   font-family: var(--font-sans);
   font-size: 13px;
@@ -2776,7 +2775,7 @@ html.light-theme .sticky-search-container {
 .arabic-keyboard-panel {
   background: var(--studio-surface);
   border: 1.5px solid var(--studio-border);
-  border-radius: 12px;
+  border-radius: var(--radius-lg);
   padding: 12px;
   margin-top: 8px;
   box-shadow: var(--shadow-md);
@@ -2798,7 +2797,7 @@ html.light-theme .sticky-search-container {
   padding: 0 6px;
   background: var(--studio-deck);
   border: 1px solid var(--studio-border);
-  border-radius: 6px;
+  border-radius: var(--radius-sm);
   color: var(--studio-primary);
   font-size: 14px;
   font-weight: 600;
@@ -2860,7 +2859,7 @@ html.light-theme .sticky-search-container {
   gap: 8px;
   background: var(--studio-deck);
   border: 1px solid var(--studio-border);
-  border-radius: 8px;
+  border-radius: var(--radius-md);
   padding: 10px 16px;
   margin-bottom: 16px;
   font-size: 13px;
@@ -2877,7 +2876,7 @@ html.light-theme .sticky-search-container {
   min-height: 40px;
   font-size: 12px;
   font-weight: 600;
-  border-radius: 6px;
+  border-radius: var(--radius-sm);
   border: 1px solid var(--studio-border);
   background: var(--studio-surface);
   color: var(--studio-muted);
@@ -2901,7 +2900,7 @@ html.light-theme .sticky-search-container {
 .matan-diff-pane {
   background: var(--studio-surface);
   border: 1.5px solid var(--studio-border);
-  border-radius: 10px;
+  border-radius: var(--radius-lg);
   overflow: hidden;
   display: flex;
   flex-direction: column;
@@ -2941,7 +2940,7 @@ html.light-theme .sticky-search-container {
   color: var(--studio-accent);
   border-bottom: 1.5px solid var(--studio-accent);
   padding: 1px 5px;
-  border-radius: 3px;
+  border-radius: var(--radius-xs);
   font-weight: 700;
 }
 
@@ -2993,7 +2992,7 @@ html.light-theme .sticky-search-container {
   max-height: 82vh;
   overflow-y: auto;
   background: var(--studio-surface);
-  border-radius: 14px;
+  border-radius: var(--radius-xl);
   padding: 20px;
   box-shadow: var(--shadow-lg);
   border: 1.5px solid var(--studio-border);
@@ -3002,7 +3001,7 @@ html.light-theme .sticky-search-container {
 .rawi-tabaqah-avatar {
   width: 38px;
   height: 38px;
-  border-radius: 8px;
+  border-radius: var(--radius-md);
   background: var(--studio-accent-subtle);
   border: 1px solid var(--studio-accent-border);
   display: flex;
@@ -3027,7 +3026,7 @@ html.light-theme .sticky-search-container {
 .skeleton-card {
   background: var(--studio-surface);
   border: 1.5px solid var(--studio-border);
-  border-radius: 12px;
+  border-radius: var(--radius-lg);
   padding: 20px;
   display: flex;
   flex-direction: column;
@@ -3038,7 +3037,7 @@ html.light-theme .sticky-search-container {
   background: linear-gradient(90deg, var(--studio-hover) 25%, var(--studio-border) 50%, var(--studio-hover) 75%);
   background-size: 200% 100%;
   animation: shimmer 1.5s infinite;
-  border-radius: 6px;
+  border-radius: var(--radius-sm);
 }
 
 @keyframes shimmer {
@@ -3065,7 +3064,7 @@ html.light-theme .sticky-search-container {
 .method-card {
   background: var(--studio-deck);
   border: 1px solid var(--studio-border);
-  border-radius: 8px;
+  border-radius: var(--radius-md);
   padding: 16px;
 }
 
@@ -3093,7 +3092,7 @@ html.light-theme .sticky-search-container {
 .istilah-box {
   background: var(--studio-deck);
   border: 1px solid var(--studio-border);
-  border-radius: 8px;
+  border-radius: var(--radius-md);
   padding: 16px;
 }
 
