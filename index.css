@@ -42,6 +42,7 @@
 .rawi-card,
 .book-titles-row {
   min-width: 0;
+  margin-bottom: 8px;
 }
 
 /* Jaring pengaman (Fase 8 v118): semua judul & teks blok boleh membungkus
@@ -323,7 +324,7 @@ html.light-theme .header.is-scrolled {
 .header-search-kbd {
   background: var(--studio-deck);
   border: 1px solid var(--studio-border);
-  padding: 1px 6px;
+  padding: 2px 8px;
   border-radius: var(--radius-xs);
   font-size: 11px;
   font-family: var(--font-mono);
@@ -408,7 +409,7 @@ html.light-theme .header.is-scrolled {
   font-size: 1.85rem;
   font-weight: 800;
   color: var(--studio-primary);
-  margin-bottom: 0.5rem;
+  margin-bottom: 12px;
 }
 
 .about-header p {
@@ -428,7 +429,7 @@ html.light-theme .header.is-scrolled {
 }
 
 .about-section h2 {
-  font-size: 1.25rem;
+  font-size: 1.35rem;
   font-weight: 700;
   color: var(--studio-primary);
   margin-bottom: 16px;
@@ -603,7 +604,7 @@ html.light-theme .sticky-search-container {
   font-size: 1.35rem;
   font-weight: 700;
   color: var(--studio-primary);
-  margin-bottom: 4px;
+  margin-bottom: 8px;
 }
 
 .section-desc {
@@ -703,11 +704,11 @@ html.light-theme .sticky-search-container {
   justify-content: space-between;
   align-items: flex-start;
   gap: 8px;
-  margin-bottom: 6px;
+  margin-bottom: 8px;
 }
 
 .kutub-title {
-  font-size: 16px;
+  font-size: 1.125rem;
   font-weight: 700;
   color: var(--studio-primary);
 }
@@ -1111,7 +1112,7 @@ html.light-theme .sticky-search-container {
 
 .tab-count-badge {
   font-size: 11px;
-  padding: 1px 6px;
+  padding: 2px 8px;
   border-radius: var(--radius-lg);
   background: var(--studio-surface);
   border: 1px solid var(--studio-border);
@@ -1407,7 +1408,7 @@ html.light-theme .sticky-search-container {
 }
 
 .book-title {
-  font-size: 16px;
+  font-size: 1.125rem;
   font-weight: 700;
   color: var(--studio-primary);
   letter-spacing: -0.01em;
@@ -1440,7 +1441,7 @@ html.light-theme .sticky-search-container {
 .book-grade-chip {
   font-size: 11px;
   font-weight: 600;
-  padding: 3px 8px;
+  padding: 4px 10px;
   border-radius: var(--radius-sm);
   letter-spacing: 0.2px;
 }
@@ -1580,7 +1581,7 @@ html.light-theme .sticky-search-container {
   text-transform: uppercase;
   color: var(--studio-accent);
   background: var(--studio-accent-subtle);
-  padding: 3px 8px;
+  padding: 4px 10px;
   border-radius: var(--radius-xs);
   border: 1px solid var(--studio-accent-border);
 }
@@ -1591,10 +1592,10 @@ html.light-theme .sticky-search-container {
 }
 
 .book-hero-title {
-  font-size: 1.75rem;
+  font-size: 1.85rem;
   font-weight: 800;
   color: var(--studio-primary);
-  margin-bottom: 6px;
+  margin-bottom: 8px;
 }
 
 .book-hero-author {
@@ -2026,7 +2027,7 @@ html.light-theme .sticky-search-container {
 .rawi-tabaqah-badge {
   font-size: 11px;
   font-weight: 600;
-  padding: 2px 7px;
+  padding: 2px 8px;
   border-radius: var(--radius-xs);
   background: var(--studio-hover);
   color: var(--studio-secondary);
@@ -2045,7 +2046,7 @@ html.light-theme .sticky-search-container {
 
 .rawi-book-tag {
   font-size: 11px;
-  padding: 1px 6px;
+  padding: 2px 8px;
   border-radius: var(--radius-xs);
   background: var(--studio-deck);
   border: 1px solid var(--studio-border);
@@ -2063,7 +2064,7 @@ html.light-theme .sticky-search-container {
 .rawi-grade-pill {
   font-size: 11px;
   font-weight: 700;
-  padding: 2px 7px;
+  padding: 2px 8px;
   border-radius: var(--radius-xs);
 }
 
@@ -2385,7 +2386,7 @@ html.light-theme .sticky-search-container {
   font-family: var(--font-mono);
   background: var(--studio-deck);
   border: 1px solid var(--studio-border);
-  padding: 2px 6px;
+  padding: 2px 8px;
   border-radius: var(--radius-xs);
   color: var(--studio-muted);
   cursor: pointer;
@@ -2447,7 +2448,7 @@ html.light-theme .sticky-search-container {
 .palette-hints kbd {
   background: var(--studio-surface);
   border: 1px solid var(--studio-border);
-  padding: 1px 4px;
+  padding: 2px 6px;
   border-radius: var(--radius-xs);
   font-family: var(--font-mono);
 }
@@ -2519,7 +2520,7 @@ html.light-theme .sticky-search-container {
   font-size: 1.15rem;
   font-weight: 700;
   color: var(--studio-primary);
-  margin-bottom: 0.5rem;
+  margin-bottom: 8px;
 }
 
 .empty p {
@@ -2716,18 +2717,18 @@ html.light-theme .sticky-search-container {
    -------------------------------------------------------------------------- */
 @media (max-width: 480px) {
   .main, .hero, .about-wrap {
-    padding-inline: 12px;
+    padding-inline: 16px;
     max-width: 100vw;
     box-sizing: border-box;
   }
 
   .card-header {
-    padding: 12px;
+    padding: 16px;
     gap: 8px;
   }
 
   .card-actions {
-    gap: 6px;
+    gap: 8px;
   }
 
   .bookmark-btn {
@@ -2738,8 +2739,8 @@ html.light-theme .sticky-search-container {
   }
 
   .search-box {
-    padding: 4px 6px;
-    gap: 4px;
+    padding: 6px 12px;
+    gap: 8px;
   }
 
   .search-input {
@@ -2763,7 +2764,7 @@ html.light-theme .sticky-search-container {
   }
 
   .tahqiq-hero-well {
-    padding: 12px;
+    padding: 16px;
   }
 
   .tahqiq-hero-header {
@@ -2775,7 +2776,7 @@ html.light-theme .sticky-search-container {
   .tahqiq-hero-actions {
     width: 100%;
     justify-content: flex-end;
-    gap: 6px;
+    gap: 8px;
   }
 
   .hadis-text.arabic {
@@ -2789,7 +2790,7 @@ html.light-theme .sticky-search-container {
   }
 
   .tab-row {
-    gap: 4px;
+    gap: 6px;
   }
 
   .tab-btn {
@@ -2801,8 +2802,8 @@ html.light-theme .sticky-search-container {
   .sanad-spec-strip {
     flex-direction: column;
     align-items: flex-start;
-    gap: 6px;
-    padding: 8px 12px;
+    gap: 8px;
+    padding: 12px 16px;
   }
 
   .spec-separator {
@@ -3178,7 +3179,7 @@ html.light-theme .sticky-search-container {
   font-size: 14px;
   font-weight: 700;
   color: var(--studio-primary);
-  margin-bottom: 6px;
+  margin-bottom: 8px;
 }
 
 .method-card p {
@@ -3551,7 +3552,7 @@ html.light-theme .sticky-search-container {
 }
 .verif-grade {
   font-size: 11px;
-  padding: 3px 8px;
+  padding: 4px 10px;
   border-radius: var(--radius-sm);
   background: var(--studio-hover);
   color: var(--studio-secondary);
@@ -3959,21 +3960,26 @@ html.light-theme .sticky-search-container {
   padding: 8px 0;
   --orb-order: 0;
 }
+
+/* Baris = node + garis. Grid 3 kolom memusatkan node di layar, sehingga
+   rantai tampil TENGAH pada desktop (tidak menempel kiri). */
 .orb-row {
-  display: flex;
-  flex-direction: column;
-  align-items: flex-start;
+  display: grid;
+  grid-template-columns: 1fr minmax(0, 560px) 1fr;
+  align-items: center;
+  justify-items: center;
+}
+.orb-row > * {
+  grid-column: 2;
 }
 
-/* Satu simpul (orb + label). Pakai grid 2 kolom: kolom orb & kolom info,
-   agar garis penghubung bisa tepat sejajar sumbu orb. */
+/* Satu simpul (orb + label). Grid 3 kolom: nomor tingkat, orb, info. */
 .orb-node {
   display: grid;
-  grid-template-columns: 22px 44px 1fr;
+  grid-template-columns: 22px 44px minmax(0, 1fr);
   align-items: center;
   column-gap: 12px;
   width: 100%;
-  max-width: 560px;
   padding: 8px 12px;
   border-radius: var(--radius-lg);
   transition: background var(--dur-fast) ease;
@@ -4098,7 +4104,7 @@ html.light-theme .sticky-search-container {
 }
 .orb-role { font-weight: 600; }
 .orb-cred {
-  padding: 1px 7px;
+  padding: 2px 8px;
   border-radius: var(--radius-full);
   background: var(--studio-hover);
   font-weight: 600;
@@ -4110,13 +4116,13 @@ html.light-theme .sticky-search-container {
 .orb-cred.rc-imam { color: var(--studio-accent); }
 
 /* Garis penghubung antar orb — melambangkan ittiṣāl (ketersambungan).
-   Diposisikan TEPAT di sumbu vertikal orb: padding(12) + level(22) + gap(12)
-   + setengah orb(22) = 68px; lebar garis 2px, jadi offset 67px.
-   Tinggi dinaikkan agar menutupi padding antar node -> garis tampak KONTINU. */
+   Berada di kolom tengah (.orb-row) dan di-geser 67px dari tepi kiri kolom
+   agar tepat di sumbu orb: padding(12) + level(22) + gap(12) + orb/2(22) = 68.
+   Tinggi 42px menutupi padding antar node -> garis tampak KONTINU. */
 .orb-edge {
   width: 2px;
-  /* padding node 8px (bawah) + 8px (atas berikutnya) + sisa ruang = 42px total */
   height: 42px;
+  justify-self: start;
   margin-inline-start: 67px;
   background: var(--studio-border);
   position: relative;
@@ -4143,9 +4149,10 @@ html.light-theme .sticky-search-container {
 .orb-chain-branch .orb-node { max-width: 100%; }
 
 @media (max-width: 480px) {
-  /* Kolom grid diperkecil: level(22) orb(40) info(1fr), gap 10, padding 8 */
+  /* Mobile: rantai memakai lebar penuh (tanpa kolom pemusat) agar tidak sempit */
+  .orb-row { grid-template-columns: 1fr; }
   .orb-node {
-    grid-template-columns: 22px 40px 1fr;
+    grid-template-columns: 22px 40px minmax(0, 1fr);
     column-gap: 10px;
     padding: 6px 8px;
   }

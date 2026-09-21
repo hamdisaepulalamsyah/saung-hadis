@@ -1293,7 +1293,7 @@ function diffArabicHtml(baseText, compareText) {
     if (/^\s+$/.test(tok) || !tok) return tok;
     const keys = normW(tok);
     if (keys.length && !keys.every(k => base.has(k))) {
-      return `<span style="background:rgba(25,118,210,0.14); border-radius: var(--radius-xs); padding:0 3px;">${tok}</span>`;
+      return `<span style="background:rgba(25,118,210,0.14); border-radius: var(--radius-xs); padding:1px 4px;">${tok}</span>`;
     }
     return tok;
   }).join('');
