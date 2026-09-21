@@ -75,6 +75,12 @@
   --grid-glow-1: rgba(245, 158, 11, 0.10);
   --grid-glow-2: rgba(120, 90, 255, 0.06);
   --grid-fade: 0.55;
+  /* --- Buku Partikel Background (Fase 12 v123) --- */
+  --book-particle-idle: 245, 158, 11;    /* RGB titik (mode grid) */
+  --book-particle-form: 245, 158, 11;    /* RGB titik (mode buku) */
+  --book-particle-opacity: 0.30;         /* kehalusan titik */
+  --book-particle-size: 1.6;             /* radius titik (px) */
+  --book-gap: 26;                        /* jarak antar titik grid (px) */
   --studio-accent-border: rgba(245, 158, 11, 0.28);
   
   --studio-primary: #f8fafc;
@@ -195,6 +201,12 @@ html.light-theme,
   --grid-glow-1: rgba(245, 158, 11, 0.14);
   --grid-glow-2: rgba(120, 90, 255, 0.05);
   --grid-fade: 0.4;
+  /* --- Buku Partikel Background (Fase 12 v123) --- */
+  --book-particle-idle: 180, 83, 9;
+  --book-particle-form: 180, 83, 9;
+  --book-particle-opacity: 0.26;
+  --book-particle-size: 1.6;
+  --book-gap: 26;
   --studio-accent-border: rgba(180, 83, 9, 0.22);
   
   --studio-primary: #0f172a;
