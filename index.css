@@ -3962,14 +3962,16 @@ html.light-theme .sticky-search-container {
 .orb-row {
   display: flex;
   flex-direction: column;
-  align-items: center;
+  align-items: flex-start;
 }
 
-/* Satu simpul (orb + label) */
+/* Satu simpul (orb + label). Pakai grid 2 kolom: kolom orb & kolom info,
+   agar garis penghubung bisa tepat sejajar sumbu orb. */
 .orb-node {
-  display: flex;
+  display: grid;
+  grid-template-columns: 22px 44px 1fr;
   align-items: center;
-  gap: 12px;
+  column-gap: 12px;
   width: 100%;
   max-width: 560px;
   padding: 8px 12px;
@@ -3991,7 +3993,7 @@ html.light-theme .sticky-search-container {
   position: relative;
   width: 44px;
   height: 44px;
-  flex: 0 0 44px;
+  justify-self: center;
   border-radius: var(--radius-full);
   display: inline-flex;
   align-items: center;
@@ -4056,9 +4058,9 @@ html.light-theme .sticky-search-container {
 
 /* Nomor tingkat/urutan (tabaqah) */
 .orb-level {
-  flex: 0 0 22px;
   width: 22px;
   height: 22px;
+  justify-self: center;
   border-radius: var(--radius-full);
   background: var(--studio-deck);
   border: 1px solid var(--studio-border);
@@ -4077,7 +4079,6 @@ html.light-theme .sticky-search-container {
   flex-direction: column;
   gap: 2px;
   min-width: 0;
-  flex: 1;
 }
 .orb-name {
   font-size: 14px;
@@ -4108,12 +4109,15 @@ html.light-theme .sticky-search-container {
 .orb-cred.rc-dhaif { color: var(--grade-dhaif-text); }
 .orb-cred.rc-imam { color: var(--studio-accent); }
 
-/* Garis penghubung antar orb — melambangkan ittiṣāl (ketersambungan) */
+/* Garis penghubung antar orb — melambangkan ittiṣāl (ketersambungan).
+   Diposisikan TEPAT di sumbu vertikal orb: padding(12) + level(22) + gap(12)
+   + setengah orb(22) = 68px; lebar garis 2px, jadi offset 67px.
+   Tinggi dinaikkan agar menutupi padding antar node -> garis tampak KONTINU. */
 .orb-edge {
   width: 2px;
-  height: 26px;
-  margin-inline-start: 34px;
-  align-self: flex-start;
+  /* padding node 8px (bawah) + 8px (atas berikutnya) + sisa ruang = 42px total */
+  height: 42px;
+  margin-inline-start: 67px;
   background: var(--studio-border);
   position: relative;
   overflow: hidden;
@@ -4139,8 +4143,15 @@ html.light-theme .sticky-search-container {
 .orb-chain-branch .orb-node { max-width: 100%; }
 
 @media (max-width: 480px) {
-  .orb-node { padding: 6px 8px; gap: 10px; }
-  .orb { width: 40px; height: 40px; flex-basis: 40px; }
-  .orb-edge { margin-inline-start: 30px; height: 22px; }
+  /* Kolom grid diperkecil: level(22) orb(40) info(1fr), gap 10, padding 8 */
+  .orb-node {
+    grid-template-columns: 22px 40px 1fr;
+    column-gap: 10px;
+    padding: 6px 8px;
+  }
+  .orb { width: 40px; height: 40px; }
+  /* Sumbu orb = padding(8) + level(22) + gap(10) + setengah orb(20) = 60; -1 = 59 */
+  .orb-edge { margin-inline-start: 59px; height: 34px; }
   .orb-legend { font-size: 10px; gap: 8px 10px; }
+  .orb-name { font-size: 13px; }
 }
