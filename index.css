@@ -1863,6 +1863,7 @@ html.light-theme .sticky-search-container {
   display: inline-flex;
   align-items: center;
   gap: 6px;
+  min-height: 44px;
   background: var(--studio-surface);
   border: 1px solid var(--studio-border);
   color: var(--studio-secondary);
@@ -2146,6 +2147,7 @@ html.light-theme .sticky-search-container {
 
 .rawi-filter-chip {
   padding: 6px 16px;
+  min-height: 44px;
   border-radius: var(--radius-2xl);
   background: var(--studio-surface);
   border: 1px solid var(--studio-border);
