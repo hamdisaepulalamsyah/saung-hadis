@@ -119,8 +119,20 @@ Diurutkan dari yang **paling sejalan dengan konstitusi**:
    tagline, 6 tautan navigasi (semua menuju halaman yang benar-benar ada),
    pembatas tipis, lalu hak cipta. Memakai token yang ada; **tanpa** warna,
    gradien, atau hex baru. Touch target tautan `min-height: 44px`.
-4. **Pembeda 9 kitab berbasis tipografi** — ⏸️ **BELUM dikerjakan**
-   (menunggu keputusan Bos).
+4. **Pembeda 9 kitab berbasis tipografi** — ❌ **DITUTUP (keputusan Bos:
+   biarkan apa adanya).**
+
+   Hasil penelusuran sebelum diputuskan (dicatat agar tidak diusulkan ulang
+   tanpa alasan baru): data tiap kartu **sudah** punya bahan pembeda yang
+   belum dipakai — kategori kitab (Ṣaḥīḥ 2×, Sunan 4×, Jāmi‘ 1×,
+   Muwaṭṭa’ 1×, Musnad 1×), tahun wafat penulis (179 H–303 H), dan jumlah
+   hadis (1.850–27.647). Tiga opsi sempat disiapkan: (A) label kategori,
+   (B) mikro-label "Tertua"/"Terbesar", (C) hierarki bobot untuk Ṣaḥīḥayn.
+   **Ketiganya tidak dipakai** atas keputusan pemilik proyek.
+
+   Bila di kemudian hari ingin dihidupkan lagi, usulan yang paling sejalan
+   konstitusi adalah **Opsi A (label kategori berbasis teks, tanpa warna
+   baru)** karena menambah pemahaman tanpa efek dekoratif.
 
 ---
 
@@ -229,3 +241,62 @@ sudah dipakai — jadi tidak menambah gaya baru. `focus-within` naik dari 1 → 
    via `.palette-search-box:focus-within`.
 
 Tidak ada usul kenyamanan yang tersisa.
+
+---
+
+## H. AUDIT HALAMAN PERAWI / JELAJAH / KAJIAN (v139)
+
+Perluasan audit ke halaman selain beranda & detail hadis.
+
+### H1. Angka perawi — ✅ BUKAN bug
+- `index.html:480` → chip `Semua (26.351)`; `index.html:473` → teks `26.000+ perawi`.
+- **Diperiksa:** chip "Semua (N)" ternyata **diperbarui dinamis** di runtime
+  (`app.js:3872-3873`: `allChip.textContent = 'Semua (' + entries.length + ')'`).
+  Jadi angka `26.351` di HTML hanyalah nilai awal sebelum JS berjalan —
+  **bukan data basi**. Tidak perlu diperbaiki.
+- Jumlah entri nyata di `rawi_index_compact.js` ≈ **26.349**, cocok dengan
+  rentang yang ditampilkan. Tidak ada kejanggalan.
+
+### H2. Chip interaktif tanpa `min-height` — 🔴 **TEMUAN NYATA (belum diperbaiki)**
+Aturan repo mewajibkan touch target ≥44px. Ditemukan **4 kontrol yang
+benar-benar bisa diklik** tetapi **tidak punya `min-height`**, sehingga
+tingginya hanya berasal dari padding + font-size:
+
+| Elemen | Padding | Font | Perkiraan tinggi | Bukti interaktif |
+|---|---|---|---|---|
+| `.rawi-filter-chip` | `6px 16px` | 12px | **~26px** | 7× `<button onclick=…>` |
+| `.book-toggle-btn` | `8px 16px` | 13px | **~32px** | 4× `<button onclick=…>` |
+| `.bab-hadith-chip` | `5px 10px` | 12px | **~24px** | 2× `<button onclick=…>` |
+| `.mushannif-toggle-btn` | `4px 10px` | 11px | **~21px** | 1× `<button onclick=…>` |
+
+**Catatan penting:** ini **bukan** pengulangan temuan F2. F2 menyorot elemen
+yang sudah punya `min-height` tapi nilainya <44px. H2 berbeda: elemen ini
+**sama sekali tidak punya `min-height`**, jadi tidak akan ikut terperbaiki
+oleh pekerjaan F2. `.rawi-filter-chip` ada di halaman Perawi (filter kategori
+perawi) dan sering dipakai di HP.
+
+**Bukan kandidat** (hanya label, `onclick` = 0): `.grade-chip`, `.verif-grade`,
+`.book-grade-chip`, `.rawi-tabaqah-badge`, `.rawi-book-tag`.
+
+### H3. Tidak ada aturan sentuh global
+Hanya **1** blok `@media (pointer: coarse)` di seluruh `index.css` (`L4749`)
+dan isinya khusus `.arab-preset-*`. Tidak ada aturan umum seperti
+`button { min-height: 44px }` untuk perangkat sentuh. Ini akar kenapa H2 lolos.
+
+### H4. Yang sudah baik di halaman ini
+- `.rawi-grid` pakai `auto-fill minmax(min(280px,100%),1fr)` → responsif benar.
+- `.rawi-filter-row` pakai `overflow-x: auto` + scrollbar disembunyikan →
+  chip bisa digulir horizontal di HP (pola tepat).
+- `.tab-btn` **sudah** `min-height: 44px`; `.nuqqad-expand-btn` juga.
+
+---
+
+## I. USUL DARI AUDIT HALAMAN (belum dieksekusi)
+
+1. **Tambah `min-height: 44px`** ke 4 chip interaktif di H2
+   (`.rawi-filter-chip`, `.book-toggle-btn`, `.bab-hadith-chip`,
+   `.mushannif-toggle-btn`).
+2. **(Opsional) Aturan sentuh global** di `@media (pointer: coarse)` agar
+   masalah serupa tidak terulang pada komponen baru.
+
+Belum dikerjakan; menunggu keputusan Bos.
