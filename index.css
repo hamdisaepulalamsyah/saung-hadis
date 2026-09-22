@@ -1892,6 +1892,13 @@ html.light-theme .sticky-search-container {
   flex: 1;
   max-width: 360px;
 }
+/* Penanda fokus keyboard (v138) — input di dalamnya mematikan outline,
+   jadi container diberi sorot agar posisi Tab tetap terlihat.
+   Pola sama dengan .search-box:focus-within. */
+.book-search-container:focus-within {
+  border-color: var(--studio-accent);
+  box-shadow: 0 0 0 4px var(--studio-accent-subtle);
+}
 
 .book-search-input {
   background: transparent;
@@ -2558,6 +2565,10 @@ html.light-theme .sticky-search-container {
   border-bottom: 1px solid var(--studio-border);
   gap: 12px;
 }
+/* Penanda fokus keyboard (v138) — sama alasannya dengan .book-search-container. */
+.palette-search-box:focus-within {
+  box-shadow: inset 0 -2px 0 var(--studio-accent);
+}
 
 #palette-search-input {
   flex: 1;
@@ -3008,15 +3019,17 @@ html.light-theme .sticky-search-container {
     gap: 6px;
   }
 
-  /* Tombol aksi hadis dibuat compact agar tidak keluar batas di mobile */
+  /* Tombol aksi hadis dibuat compact agar tidak keluar batas di mobile.
+     CATATAN (v138): touch target TETAP >= 44px sesuai docs/AGENTS.md.
+     Yang dikecilkan hanya padding & lebar, BUKAN tinggi area sentuh. */
   .tahqiq-btn-action {
     padding: 6px 10px;
     font-size: 11px;
     gap: 4px;
   }
   .tahqiq-btn-action.font-step-btn {
-    min-width: 36px;
-    min-height: 36px;
+    min-width: 44px;
+    min-height: 44px;
     padding: 6px 0;
     justify-content: center;
   }
@@ -3934,7 +3947,7 @@ html.light-theme .sticky-search-container {
 }
 .history-chip {
   padding: 6px 12px;
-  min-height: 32px;
+  min-height: 44px;
   background: var(--studio-hover);
   border: 1px solid var(--studio-border);
   border-radius: var(--radius-full);
