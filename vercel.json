@@ -64,6 +64,15 @@
       ]
     },
     {
+      "source": "/anim.js",
+      "headers": [
+        {
+          "key": "Cache-Control",
+          "value": "public, max-age=0, must-revalidate"
+        }
+      ]
+    },
+    {
       "source": "/hadis_search_index_slim.js",
       "headers": [
         {

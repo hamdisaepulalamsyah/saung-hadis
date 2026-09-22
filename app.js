@@ -440,7 +440,7 @@ function initSearchWorker() {
   if (typeof Worker === 'undefined') return;
   try {
     if (searchWorker) return;
-    searchWorker = new Worker('searchWorker.js?v=132');
+    searchWorker = new Worker('searchWorker.js?v=133');
     searchWorker.onmessage = function(event) {
       const data = event.data;
       if (!data) return;
@@ -1966,6 +1966,13 @@ function renderResults(container) {
   
   // Resolve CAMeL Lab Romanizations dynamically for page tags
   resolveTransliterationPlaceholders();
+
+  // Fase 21 (v133): kartu hasil muncul berurutan (no-op bila animasi mati).
+  try {
+    if (window.SaungAnim && window.SaungAnim.enabled) {
+      window.SaungAnim.staggerCards(container);
+    }
+  } catch (_) {}
 }
 
 function loadMoreResults() {
@@ -2202,7 +2209,7 @@ function buildSanadOrbChain(chain, weakestIndex, mode) {
 
     html += `
       <div class="orb-row" role="listitem">
-        <div class="orb-node" style="--orb-order:${i};">
+        <div class="orb-node orb-enter-css" style="--orb-order:${i};">
           <span class="orb-level" aria-hidden="true">${n.level}</span>
           <button type="button" class="orb${weakCls} orb-${n.kind}"
                   style="--orb-order:${i};"
@@ -3109,6 +3116,10 @@ async function toggleCard(headerEl) {
           const content = buildCardDetailContent(h, q);
           det.innerHTML = content;
           det.setAttribute('data-loaded', 'true');
+          // Fase 21 (v133): rantai sanad muncul bertahap (no-op bila animasi mati).
+          try {
+            if (window.SaungAnim && window.SaungAnim.enabled) window.SaungAnim.revealOrbChain(det);
+          } catch (_) {}
           // CRITICAL: Force active tab visible via inline style
           const firstPanel = det.querySelector('.tab-panel.active') || det.querySelector('.tab-panel-sanad') || det.querySelector('.tab-panel');
           if (firstPanel) firstPanel.style.display = 'block';
@@ -5012,6 +5023,10 @@ async function openHadithFromJelajah(id, skipPush = false) {
           const content = buildCardDetailContent(hadis, q);
           det.innerHTML = content;
           det.setAttribute('data-loaded', 'true');
+          // Fase 21 (v133): rantai sanad muncul bertahap (no-op bila animasi mati).
+          try {
+            if (window.SaungAnim && window.SaungAnim.enabled) window.SaungAnim.revealOrbChain(det);
+          } catch (_) {}
           // CRITICAL: Force active tab visible via inline style
           const firstPanel2 = det.querySelector('.tab-panel.active') || det.querySelector('.tab-panel-sanad') || det.querySelector('.tab-panel');
           if (firstPanel2) firstPanel2.style.display = 'block';
@@ -5344,6 +5359,11 @@ function openBottomSheet(title, htmlContent) {
   backdrop.classList.add('active');
   sheet.classList.add('active');
   document.body.style.overflow = 'hidden';
+
+  // Fase 21 (v133): transisi lembut saat sheet terbuka (no-op bila animasi mati).
+  try {
+    if (window.SaungAnim && window.SaungAnim.enabled) window.SaungAnim.openTransition(contentEl);
+  } catch (_) {}
 }
 
 function closeBottomSheet() {
@@ -5733,6 +5753,11 @@ function openFocusMode(hadithId) {
   
   overlay.style.display = 'flex';
   document.body.style.overflow = 'hidden';
+
+  // Fase 21 (v133): transisi lembut saat mode baca terbuka (no-op bila animasi mati).
+  try {
+    if (window.SaungAnim && window.SaungAnim.enabled) window.SaungAnim.openTransition(contentEl);
+  } catch (_) {}
 }
 
 function closeFocusMode() {
@@ -7706,3 +7731,33 @@ try {
     }).observe(document.body, { childList: true, subtree: true });
   }
 })();
+
+// ==========================================================================
+// Fase 21 (v133) — ORKESTRASI ANIMASI (anime.js, lazy-load di anim.js)
+// --------------------------------------------------------------------------
+// Semua panggilan dibungkus try/catch dan lewat `window.SaungAnim`.
+// Kalau anim.js belum siap / offline / reduced-motion → otomatis no-op,
+// sehingga konten SELALU tampil (animasi hanya pemanis, bukan syarat).
+// ==========================================================================
+(function initSaungAnim() {
+  function anim() {
+    var a = window.SaungAnim;
+    return (a && a.enabled) ? a : null;
+  }
+
+  function run() {
+    var a = anim();
+    if (!a) return;
+    // Efek 1: angka kitab di beranda naik dari 0.
+    try { a.countUp(); } catch (_) {}
+    // Efek 3: rantai sanad (kalau sudah ter-render lebih dulu).
+    try { a.revealOrbChain(); } catch (_) {}
+  }
+
+  if (document.readyState === 'loading') {
+    document.addEventListener('DOMContentLoaded', run);
+  } else {
+    run();
+  }
+})();
+

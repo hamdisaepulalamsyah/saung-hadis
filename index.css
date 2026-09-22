@@ -4235,8 +4235,16 @@ html.light-theme .sticky-search-container {
   padding: 8px 12px;
   border-radius: var(--radius-lg);
   transition: background var(--dur-fast) ease;
+}
+/* Kemunculan rantai sanad (Fase 21 v133):
+   - Bila anim.js/anime.js aktif  -> JS yang menganimasikan (html.anim-js).
+   - Bila JS gagal / tidak ada    -> CSS ini jadi cadangan agar tetap halus. */
+.orb-node.orb-enter-css {
   animation: orbEnter 0.5s cubic-bezier(0.22, 1, 0.36, 1) both;
   animation-delay: calc(var(--orb-order, 0) * 90ms);
+}
+html.anim-js .orb-node.orb-enter-css {
+  animation: none;
 }
 .orb-node:hover {
   background: var(--studio-hover);
