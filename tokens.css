@@ -65,6 +65,7 @@
   --studio-border-hover: #3b4156;
   
   --studio-accent: #f59e0b;
+  --on-accent: #1a1205;
   --studio-accent-hover: #d97706;
   --studio-accent-cta: #d97706;
   --studio-accent-subtle: rgba(245, 158, 11, 0.12);
@@ -127,6 +128,15 @@
   --grade-unknown-bg: #1a1c1f;
   --grade-unknown-text: #8f8d87;
   --grade-unknown-border: #2c3035;
+
+  /* Solid Accent Grades (teks ikon/chip, bukan badge) */
+  --grade-accent-shahih: #7cc698;
+  --grade-accent-hasan: #79b1e0;
+  --grade-accent-dhaif: #d8a857;
+  --grade-accent-maudu: #e08a84;
+  --grade-accent-muttafaq: #34b27b;
+  --grade-accent-mutabaah: #4f8fc4;
+  --grade-accent-neutral: #8f8d87;
 
   /* Legacy Semantic Support */
   --zanjar-green: #10b981;
@@ -193,6 +203,7 @@ html.light-theme,
   --studio-border-hover: #cbd5e1;
   
   --studio-accent: #b45309;
+  --on-accent: #ffffff;
   --studio-accent-hover: #92400e;
   --studio-accent-cta: #b45309;
   --studio-accent-subtle: rgba(180, 83, 9, 0.08);
@@ -254,6 +265,15 @@ html.light-theme,
   --grade-unknown-bg: #f0eeea;
   --grade-unknown-text: #5c564d;
   --grade-unknown-border: #ddd7cd;
+
+  /* Solid Accent Grades (teks ikon/chip, bukan badge) */
+  --grade-accent-shahih: #1e5c36;
+  --grade-accent-hasan: #1f4e79;
+  --grade-accent-dhaif: #8a5a12;
+  --grade-accent-maudu: #8c2b24;
+  --grade-accent-muttafaq: #059669;
+  --grade-accent-mutabaah: #2563eb;
+  --grade-accent-neutral: #5c564d;
 
   /* Legacy Semantic Support */
   --zanjar-green: #059669;
