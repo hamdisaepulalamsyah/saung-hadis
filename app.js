@@ -440,7 +440,7 @@ function initSearchWorker() {
   if (typeof Worker === 'undefined') return;
   try {
     if (searchWorker) return;
-    searchWorker = new Worker('searchWorker.js?v=131');
+    searchWorker = new Worker('searchWorker.js?v=132');
     searchWorker.onmessage = function(event) {
       const data = event.data;
       if (!data) return;
@@ -566,7 +566,6 @@ let currentBookPage = 1;
 const BOOK_PAGE_SIZE = 150;
 const SEARCH_PAGE_SIZE = 20;
 let currentBookFilteredList = [];
-let currentDailyHadithId = null;
 let selectedBookName = null;
 let bookSearchQuery = "";
 
@@ -2231,22 +2230,6 @@ function buildSanadOrbChain(chain, weakestIndex, mode) {
 /**
  * Legenda orb (keterangan warna/bentuk) — membantu pembacaan graph sanad.
  */
-function buildOrbLegend() {
-  const items = [
-    ['orb-nabi', 'nabi', 'Muballigh al-Wahy'],
-    ['orb-sahabat', 'sahabat', 'Ṣaḥābah'],
-    ['orb-tsiqah', 'tsiqah', 'Rāwī Thiqah'],
-    ['orb-shaduq', 'shaduq', 'Rāwī Ṣadūq'],
-    ['orb-weakest', 'weakest', 'Titik Kritis'],
-    ['orb-mushannif', 'mushannif', 'Imām Mukhrij']
-  ];
-  return `<div class="orb-legend" aria-label="Keterangan ikon">` +
-    items.map(([cls, k, lbl]) =>
-      `<span class="orb-legend-item"><span class="orb orb-legend-orb ${cls}" aria-hidden="true"><span class="orb-glyph">${personGlyph(k)}</span></span>${escapeHtml(lbl)}</span>`
-    ).join('') +
-    `</div>`;
-}
-
 function buildCard(h, q = "") {
   h.terjemah = h.terjemah || '';
   h.arabic = h.arabic || '';
@@ -2866,8 +2849,7 @@ function buildCardDetailContent(h, q = "") {
           <span class="tahqiq-hero-rasm">Matan Nabawi · Rasm Utsmani</span>
         </div>
         <div class="tahqiq-hero-actions">
-          <button class="tahqiq-btn-action font-step-btn" onclick="adjustArabicFontSize('${h.id}', -2)" title="Perkecil Font Arab" aria-label="Perkecil Font Arab">A−</button>
-          <button class="tahqiq-btn-action font-step-btn" onclick="adjustArabicFontSize('${h.id}', 2)" title="Perbesar Font Arab" aria-label="Perbesar Font Arab">A+</button>
+          ${buildArabFontPresetControl()}
           <button class="tahqiq-btn-action quick-copy-btn" onclick="copyHadithText('${h.id}', event)" title="Salin Matan &amp; Terjemah">
             <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="9" width="13" height="13" rx="2" ry="2"></rect><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path></svg>
             <span>Salin</span>
@@ -4768,27 +4750,77 @@ function loadMoreBookHadiths() {
   renderBookHadithsGrid(grid, list.length);
 }
 
-// Mode baca v130: ukuran font Arab disimpan agar tetap sama antar kunjungan.
+// Mode baca v132: ukuran font Arab disimpan agar tetap sama antar kunjungan.
+// Preset 4 tingkat (Kecil/Sedang/Besar/Besar sekali) + penyetelan halus A−/A+.
 const ARAB_FONT_KEY = 'saung_arab_font_px';
+const ARAB_FONT_MIN = 18;
+const ARAB_FONT_MAX = 38;
+const ARAB_FONT_PRESETS = [
+  { id: 'kecil', label: 'Kecil', short: 'K', px: 18 },
+  { id: 'sedang', label: 'Sedang', short: 'S', px: 24 },
+  { id: 'besar', label: 'Besar', short: 'B', px: 30 },
+  { id: 'xl', label: 'Besar sekali', short: 'XL', px: 36 }
+];
+function clampArabFontSize(px) {
+  const n = parseInt(px, 10);
+  if (!Number.isFinite(n)) return 24;
+  return Math.max(ARAB_FONT_MIN, Math.min(ARAB_FONT_MAX, n));
+}
 function getSavedArabFontSize() {
-  const v = parseInt(localStorage.getItem(ARAB_FONT_KEY) || '', 10);
-  return (v >= 18 && v <= 38) ? v : 24; // default 24px
+  return clampArabFontSize(localStorage.getItem(ARAB_FONT_KEY) || 24);
+}
+function getArabFontPresetId() {
+  const size = getSavedArabFontSize();
+  // Preset terdekat — jadi A−/A+ tetap menyorot tingkat yang paling dekat.
+  let best = ARAB_FONT_PRESETS[1];
+  let bestDist = Infinity;
+  for (const p of ARAB_FONT_PRESETS) {
+    const d = Math.abs(p.px - size);
+    if (d < bestDist) { bestDist = d; best = p; }
+  }
+  return best.id;
 }
 function applySavedArabFontSize() {
   const size = getSavedArabFontSize();
   document.querySelectorAll('.hadis-text.arabic, .matan-block, .tahqiq-matan-arabic').forEach(el => {
     el.style.fontSize = size + 'px';
   });
+  // Sinkronkan sorotan preset di semua toolbar yang sedang tampil.
+  const activeId = getArabFontPresetId();
+  document.querySelectorAll('[data-arab-preset]').forEach(btn => {
+    const on = btn.getAttribute('data-arab-preset') === activeId;
+    btn.classList.toggle('active', on);
+    btn.setAttribute('aria-pressed', on ? 'true' : 'false');
+  });
+}
+function setArabFontPreset(presetId) {
+  const preset = ARAB_FONT_PRESETS.find(p => p.id === presetId);
+  if (!preset) return;
+  try { localStorage.setItem(ARAB_FONT_KEY, String(preset.px)); } catch (_) {}
+  applySavedArabFontSize();
+  showToast(`Ukuran teks Arab: ${preset.label} (${preset.px}px)`);
 }
 function adjustArabicFontSize(id, delta) {
-  const el = document.getElementById(`matan-block-${id}`);
-  if (!el) return;
-  const currentSize = parseFloat(window.getComputedStyle(el).fontSize) || getSavedArabFontSize();
-  const newSize = Math.max(18, Math.min(38, currentSize + delta));
+  const el = id ? document.getElementById(`matan-block-${id}`) : null;
+  const currentSize = el
+    ? (parseFloat(window.getComputedStyle(el).fontSize) || getSavedArabFontSize())
+    : getSavedArabFontSize();
+  const newSize = clampArabFontSize(currentSize + delta);
   // Simpan & terapkan ke SEMUA matan (bukan hanya yang ini) agar konsisten.
   try { localStorage.setItem(ARAB_FONT_KEY, String(newSize)); } catch (_) {}
   applySavedArabFontSize();
   showToast(`Ukuran teks Arab: ${newSize}px`);
+}
+
+// Kontrol preset font Arab (§ Mode Baca v132).
+// Segmented control 4 tingkat + tombol A−/A+ untuk penyetelan halus.
+function buildArabFontPresetControl() {
+  const activeId = getArabFontPresetId();
+  const segs = ARAB_FONT_PRESETS.map(p => {
+    const on = p.id === activeId;
+    return `<button type="button" class="arab-preset-seg${on ? ' active' : ''}" data-arab-preset="${p.id}" aria-pressed="${on ? 'true' : 'false'}" onclick="setArabFontPreset('${p.id}')" title="${p.label} (${p.px}px)"><span aria-hidden="true">${p.short}</span><span class="sr-only">${p.label}</span></button>`;
+  }).join('');
+  return `<span class="arab-font-ctl" role="group" aria-label="Ukuran teks Arab">${segs}<span class="arab-font-fine"><button type="button" class="arab-preset-fine" onclick="adjustArabicFontSize(null, -2)" title="Perkecil sedikit" aria-label="Perkecil sedikit">A−</button><button type="button" class="arab-preset-fine" onclick="adjustArabicFontSize(null, 2)" title="Perbesar sedikit" aria-label="Perbesar sedikit">A+</button></span></span>`;
 }
 
 async function copyMatanOnly(id, event) {
@@ -4840,37 +4872,6 @@ saunghadis.web.id`;
     console.error("Gagal menyalin:", err);
     showToast("Gagal menyalin hadis.");
   });
-}
-
-function shuffleDailyHadith() {
-  if (HADIS_DB.length === 0) return;
-  const filtered = HADIS_DB.filter(h => h.status === 'sahih' || h.status === 'hasan');
-  const pool = filtered.length > 0 ? filtered : HADIS_DB;
-  const idx = Math.floor(Math.random() * pool.length);
-  const h = pool[idx];
-  currentDailyHadithId = h.id;
-  
-  const arEl = document.getElementById('daily-hadith-ar');
-  const trEl = document.getElementById('daily-hadith-tr');
-  const refEl = document.getElementById('daily-hadith-ref');
-  
-  const arElM = document.getElementById('daily-hadith-ar-m');
-  const trElM = document.getElementById('daily-hadith-tr-m');
-  const refElM = document.getElementById('daily-hadith-ref-m');
-  
-  if (arEl) arEl.textContent = h.arabic;
-  if (trEl) trEl.textContent = h.terjemah;
-  if (refEl) refEl.textContent = `${h.sources[0]} (${getBadgeTranslitLabel(h.status)})`;
-  
-  if (arElM) arElM.textContent = h.arabic;
-  if (trElM) trElM.textContent = h.terjemah;
-  if (refElM) refElM.textContent = `${h.sources[0]} (${getBadgeTranslitLabel(h.status)})`;
-}
-
-function openDailyHadith() {
-  if (currentDailyHadithId !== null) {
-    openHadithFromJelajah(currentDailyHadithId);
-  }
 }
 
 function intOrZero(val) {
@@ -6660,7 +6661,6 @@ async function loadHadisDatabase() {
     console.log("Database sudah dimuat secara luring. Lewati proses memuat.");
     updateHomeStats();
     renderPopularHadiths();
-    shuffleDailyHadith();
     if (activePage === 'jelajah') {
       renderJelajah();
     }
@@ -6682,7 +6682,6 @@ async function loadHadisDatabase() {
     isDatabaseLoaded = true;
     updateHomeStats();
     renderPopularHadiths();
-    shuffleDailyHadith();
     if (activePage === 'jelajah') renderJelajah();
     if (pendingSearchQuery) { const q = pendingSearchQuery; pendingSearchQuery = null; runSearch(q); }
     setLoadProgress(100, "Siap!");
@@ -6697,7 +6696,6 @@ async function loadHadisDatabase() {
     isDatabaseLoaded = true;
     updateHomeStats();
     renderPopularHadiths();
-    shuffleDailyHadith();
     if (activePage === 'jelajah') renderJelajah();
     if (pendingSearchQuery) { const q = pendingSearchQuery; pendingSearchQuery = null; runSearch(q); }
     setLoadProgress(100, "Siap!");
@@ -6718,7 +6716,6 @@ async function loadHadisDatabase() {
       
       updateHomeStats();
       renderPopularHadiths();
-      shuffleDailyHadith();
       if (activePage === 'jelajah') {
         renderJelajah();
       }
@@ -6790,7 +6787,6 @@ async function loadHadisDatabase() {
         
         updateHomeStats();
         renderPopularHadiths();
-        shuffleDailyHadith();
         if (activePage === 'jelajah') {
           renderJelajah();
         }
@@ -6818,7 +6814,6 @@ async function loadHadisDatabase() {
     isDatabaseLoaded = true;
     updateHomeStats();
     renderPopularHadiths();
-    shuffleDailyHadith();
     if (activePage === 'jelajah') {
       renderJelajah();
     }
@@ -6849,7 +6844,6 @@ async function loadHadisDatabase() {
       saveDatabaseToIndexedDB(DYNAMIC_HADIS_INDEX);
       updateHomeStats();
       renderPopularHadiths();
-      shuffleDailyHadith();
       if (activePage === 'jelajah') {
         renderJelajah();
       }
@@ -7031,146 +7025,7 @@ function renderPopularHadiths() {
 // ==========================================================================
 // INTERACTIVE MUSTHALAH SIMULATOR LOGIC
 // ==========================================================================
-const MUSTHALAH_DATA = {
-  muttasil: {
-    title: "Muttasil (مُتَّصِل): Bersambung",
-    statusClass: "b-sahih",
-    statusText: "Sahih / Hasan",
-    desc: "Rantai transmisi yang bersambung tanpa terputus sama sekali dari awal hingga akhir. Setiap perawi mendengar/menerima langsung dari guru sebelum dirinya. Ini adalah salah satu syarat utama hadis dinilai shahih/hasan.",
-    nodes: {
-      rasul: { active: true },
-      conn1: { active: true },
-      sahabat: { active: true, label: "Sahabat Nabi (الصحابي)", sub: "Mendengar langsung" },
-      conn2: { active: true },
-      tabiin: { active: true, label: "Tabi'in (التابعي)", sub: "Mendengar dari Sahabat" },
-      conn3: { active: true },
-      tabiut: { active: true, label: "Tabi'ut Tabi'in", sub: "Mendengar dari Tabi'in" },
-      conn4: { active: true },
-      imam: { active: true }
-    }
-  },
-  mursal: {
-    title: "Mursal (مُرْسَل): Putus Sahabat",
-    statusClass: "b-dhaif",
-    statusText: "Dha'if (Lemah)",
-    desc: "Hadis yang gugur sanadnya di tingkat Sahabat. Tabi'in langsung meriwayatkan dari Rasulullah ﷺ tanpa menyebutkan Sahabat perantaranya. Karena identitas perantara tidak diketahui, statusnya dihukumi Dha'if.",
-    nodes: {
-      rasul: { active: true },
-      conn1: { active: false },
-      sahabat: { active: false, label: "? Gugur (Mursal)", sub: "Mata rantai hilang" },
-      conn2: { active: false },
-      tabiin: { active: true, label: "Tabi'in (التابعي)", sub: "Mengaku dengar dari Nabi" },
-      conn3: { active: true },
-      tabiut: { active: true, label: "Tabi'ut Tabi'in", sub: "Mendengar dari Tabi'in" },
-      conn4: { active: true },
-      imam: { active: true }
-    }
-  },
-  muallaq: {
-    title: "Mu'allaq (مُعَلَّق): Putus Awal",
-    statusClass: "b-dhaif",
-    statusText: "Dha'if (Lemah)",
-    desc: "Hadis yang digugurkan satu atau lebih perawi dari awal sanad secara berurutan (dari sisi Imam penyusun kitab). Misalnya, Imam langsung menulis 'Sabda Rasulullah ﷺ...', membuang gurunya sendiri dari catatan sanad.",
-    nodes: {
-      rasul: { active: true },
-      conn1: { active: true },
-      sahabat: { active: true, label: "Sahabat Nabi (الصحابي)", sub: "Mendengar langsung" },
-      conn2: { active: false },
-      tabiin: { active: false, label: "? Gugur (Mu'allaq)", sub: "Perawi hilang" },
-      conn3: { active: false },
-      tabiut: { active: false, label: "? Gugur (Mu'allaq)", sub: "Perawi hilang" },
-      conn4: { active: false },
-      imam: { active: true }
-    }
-  },
-  munqati: {
-    title: "Munqati' (مُنْقَطِع): Putus Tengah",
-    statusClass: "b-dhaif",
-    statusText: "Dha'if (Lemah)",
-    desc: "Hadis yang gugur satu perawi di tengah-tengah sanad pada posisi mana pun, atau gugur beberapa perawi namun tidak berturut-turut. Gugurnya perawi di tengah sanad menyebabkan ketiadaan jaminan kesinambungan transmisi.",
-    nodes: {
-      rasul: { active: true },
-      conn1: { active: true },
-      sahabat: { active: true, label: "Sahabat Nabi (الصحابي)", sub: "Mendengar langsung" },
-      conn2: { active: true },
-      tabiin: { active: false, label: "? Gugur (Munqati')", sub: "Mata rantai terputus" },
-      conn3: { active: false },
-      tabiut: { active: true, label: "Tabi'ut Tabi'in", sub: "Meriwayatkan dari (?)" },
-      conn4: { active: true },
-      imam: { active: true }
-    }
-  },
-  mudhal: {
-    title: "Mu'dhal (مُعْضَل): Putus Beruntun",
-    statusClass: "b-dhaif",
-    statusText: "Dha'if (Sangat Lemah)",
-    desc: "Hadis yang gugur dua atau lebih perawinya dalam rantai sanad secara berturut-turut di bagian mana pun. Kehilangan lebih dari satu perawi secara beruntun membuatnya sangat lemah karena beratnya keraguan atas integritas transmisi.",
-    nodes: {
-      rasul: { active: true },
-      conn1: { active: true },
-      sahabat: { active: true, label: "Sahabat Nabi (الصحابي)", sub: "Mendengar langsung" },
-      conn2: { active: false },
-      tabiin: { active: false, label: "? Gugur (Mu'dhal)", sub: "Gugur Berurutan 1" },
-      conn3: { active: false },
-      tabiut: { active: false, label: "? Gugur (Mu'dhal)", sub: "Gugur Berurutan 2" },
-      conn4: { active: false },
-      imam: { active: true }
-    }
-  }
-};
-
-function selectMusthalahTerm(term, btn) {
-  const data = MUSTHALAH_DATA[term];
-  if (!data) return;
-  
-  // Highlight active button
-  document.querySelectorAll('.musthalah-btn').forEach(b => b.classList.remove('active'));
-  if (btn) btn.classList.add('active');
-  
-  // Update info panel
-  document.getElementById('musthalah-title').textContent = data.title;
-  const badge = document.getElementById('musthalah-status-badge');
-  badge.textContent = data.statusText;
-  badge.className = 'badge ' + (data.statusClass);
-  document.getElementById('musthalah-desc').textContent = data.desc;
-  
-  // Update nodes visually
-  const updateNode = (id, state) => {
-    const el = document.getElementById('sim-node-' + id);
-    if (!el) return;
-    if (state.active) {
-      el.className = 'sim-node sim-node-connected';
-    } else {
-      el.className = 'sim-node sim-node-disconnected';
-    }
-    
-    // Update labels if applicable
-    const lbl = document.getElementById('sim-lbl-' + id);
-    const sub = document.getElementById('sim-sub-' + id);
-    if (lbl && state.label) lbl.textContent = state.label;
-    if (sub && state.sub) sub.textContent = state.sub;
-  };
-  
-  const updateConn = (id, state) => {
-    const el = document.getElementById('sim-conn-' + id);
-    if (!el) return;
-    if (state.active) {
-      el.className = 'sim-conn sim-conn-connected';
-    } else {
-      el.className = 'sim-conn sim-conn-disconnected';
-    }
-  };
-  
-  updateNode('rasul', data.nodes.rasul);
-  updateConn('1', data.nodes.conn1);
-  updateNode('sahabat', data.nodes.sahabat);
-  updateConn('2', data.nodes.conn2);
-  updateNode('tabiin', data.nodes.tabiin);
-  updateConn('3', data.nodes.conn3);
-  updateNode('tabiut', data.nodes.tabiut);
-  updateConn('4', data.nodes.conn4);
-  updateNode('imam', data.nodes.imam);
-}
+;
 
 // ==========================================================================
 // INPUT CONTROLLERS & KEYBOARD EVENTS
@@ -7241,7 +7096,6 @@ function initializeApp() {
   // Render initial homepage components immediately with fallback data (frame 1)
   updateHomeStats();
   renderPopularHadiths();
-  shuffleDailyHadith();
   
   // Database loading is triggered on-demand by user interaction, navigation, or deep-link
   let dbLoadScheduled = false;
