@@ -447,7 +447,7 @@ html.light-theme .header.is-scrolled {
   background: var(--studio-surface);
   border: 1px solid var(--studio-border);
   border-radius: var(--radius-lg);
-  padding: 24px;
+  padding: var(--space-6);
   margin-bottom: 24px;
 }
 
@@ -680,7 +680,8 @@ html.light-theme .sticky-search-container {
   background: var(--studio-surface);
   border: 1px solid var(--studio-border);
   border-radius: var(--radius-lg);
-  padding: 20px 20px 20px 24px;
+  padding: var(--space-5);
+  padding-inline-start: var(--space-6);
   cursor: pointer;
   transition: transform var(--dur-base) ease, border-color var(--dur-base),
     box-shadow var(--dur-base);
@@ -900,7 +901,7 @@ html.light-theme .sticky-search-container {
 }
 
 .card-header {
-  padding: 16px 20px;
+  padding: var(--space-4) var(--space-5);
   cursor: pointer;
   display: flex;
   gap: 16px;
@@ -1042,14 +1043,14 @@ html.light-theme .sticky-search-container {
 .card-detail {
   border-top: 1px solid var(--studio-border);
   background: var(--studio-surface);
-  padding: 20px;
+  padding: var(--space-5);
 }
 
 .tahqiq-hero-well {
   background: var(--studio-deck);
   border: 1px solid var(--studio-border);
   border-radius: var(--radius-lg);
-  padding: 20px;
+  padding: var(--space-5);
   margin-bottom: 20px;
 }
 
@@ -1342,7 +1343,7 @@ html.light-theme .sticky-search-container {
   background: var(--studio-deck);
   border: 1px solid var(--studio-border);
   border-radius: var(--radius-md);
-  padding: 16px;
+  padding: var(--space-4);
 }
 
 .fawaid-sec-header {
@@ -1480,7 +1481,7 @@ html.light-theme .sticky-search-container {
   background: var(--studio-surface);
   border: 1px solid var(--studio-border);
   border-radius: var(--radius-xl);
-  padding: 24px;
+  padding: var(--space-6);
   cursor: pointer;
   transition: background-color 0.2s cubic-bezier(0.16,1,0.3,1), border-color 0.2s cubic-bezier(0.16,1,0.3,1), transform 0.2s cubic-bezier(0.16,1,0.3,1);
   display: flex;
@@ -1692,7 +1693,7 @@ html.light-theme .sticky-search-container {
   background: var(--studio-surface);
   border: 1px solid var(--studio-border);
   border-radius: var(--radius-lg);
-  padding: 24px;
+  padding: var(--space-6);
   margin-bottom: 20px;
 }
 
@@ -1740,7 +1741,7 @@ html.light-theme .sticky-search-container {
   background: var(--studio-deck);
   border: 1px solid var(--studio-border);
   border-radius: var(--radius-lg);
-  padding: 16px;
+  padding: var(--space-4);
   margin-bottom: 20px;
 }
 
@@ -1903,7 +1904,7 @@ html.light-theme .sticky-search-container {
 }
 
 .bab-kitab-header {
-  padding: 16px 16px;
+  padding: var(--space-4) var(--space-5);
   display: flex;
   justify-content: space-between;
   align-items: center;
@@ -1984,7 +1985,7 @@ html.light-theme .sticky-search-container {
 
 .bab-kitab-body {
   border-top: 1px solid var(--studio-border);
-  padding: 16px 16px;
+  padding: var(--space-4) var(--space-5);
   background: var(--studio-deck);
 }
 
@@ -2050,7 +2051,7 @@ html.light-theme .sticky-search-container {
   background: var(--studio-surface);
   border: 1px solid var(--studio-border);
   border-radius: var(--radius-lg);
-  padding: 12px 16px;
+  padding: var(--space-3) var(--space-4);
   color: var(--studio-primary);
   font-size: 14px;
   outline: none;
@@ -2107,7 +2108,7 @@ html.light-theme .sticky-search-container {
   background: var(--studio-surface);
   border: 1px solid var(--studio-border);
   border-radius: var(--radius-lg);
-  padding: 16px;
+  padding: var(--space-4);
   cursor: pointer;
   transition: background-color 0.15s, border-color 0.15s, color 0.15s, box-shadow 0.15s, transform 0.15s;
   display: flex;
@@ -2219,7 +2220,7 @@ html.light-theme .sticky-search-container {
   width: 100%;
   max-height: 85vh;
   overflow-y: auto;
-  padding: 24px;
+  padding: var(--space-6);
   position: relative;
   box-shadow: var(--shadow-lg);
 }
@@ -2364,7 +2365,7 @@ html.light-theme .sticky-search-container {
   border: 1px solid var(--studio-border);
   border-inline-start: 3px solid var(--studio-accent);
   border-radius: var(--radius-md);
-  padding: 16px;
+  padding: var(--space-4);
 }
 
 .citation-preview-label {
@@ -2491,7 +2492,7 @@ html.light-theme .sticky-search-container {
 .palette-search-box {
   display: flex;
   align-items: center;
-  padding: 16px;
+  padding: var(--space-4);
   border-bottom: 1px solid var(--studio-border);
   gap: 12px;
 }
@@ -2557,7 +2558,7 @@ html.light-theme .sticky-search-container {
   display: flex;
   justify-content: space-between;
   align-items: center;
-  padding: 12px 16px;
+  padding: var(--space-3) var(--space-4);
   border-top: 1px solid var(--studio-border);
   background: var(--studio-deck);
   font-size: 11px;
@@ -2585,7 +2586,7 @@ html.light-theme .sticky-search-container {
   inset: 0;
   z-index: 2200;
   background: var(--studio-bg);
-  padding: 24px;
+  padding: var(--space-6);
   overflow-y: auto;
 }
 
@@ -2726,7 +2727,7 @@ html.light-theme .sticky-search-container {
   background: var(--studio-surface);
   border: 1px solid var(--studio-border);
   border-radius: var(--radius-lg);
-  padding: 12px 16px;
+  padding: var(--space-3) var(--space-4);
   display: flex;
   align-items: center;
   gap: 12px;
@@ -2807,7 +2808,7 @@ html.light-theme .sticky-search-container {
   }
 
   .card-header {
-    padding: 16px 16px;
+    padding: var(--space-4) var(--space-5);
     gap: 12px;
   }
 
@@ -2824,7 +2825,7 @@ html.light-theme .sticky-search-container {
   }
 
   .tahqiq-hero-well {
-    padding: 16px 16px;
+    padding: var(--space-4) var(--space-5);
   }
 
   .tahqiq-matan-arabic.arabic {
@@ -2859,7 +2860,7 @@ html.light-theme .sticky-search-container {
   }
 
   .bab-kitab-header {
-    padding: 12px 16px;
+    padding: var(--space-3) var(--space-4);
   }
 
   .bab-kitab-title-ar {
@@ -2878,7 +2879,7 @@ html.light-theme .sticky-search-container {
   }
 
   .card-header {
-    padding: 16px;
+    padding: var(--space-4);
     gap: 8px;
   }
 
@@ -2929,7 +2930,7 @@ html.light-theme .sticky-search-container {
   }
 
   .tahqiq-hero-well {
-    padding: 16px;
+    padding: var(--space-4);
   }
 
   .tahqiq-hero-header {
@@ -2986,7 +2987,7 @@ html.light-theme .sticky-search-container {
     flex-direction: column;
     align-items: flex-start;
     gap: 8px;
-    padding: 12px 16px;
+    padding: var(--space-3) var(--space-4);
   }
 
   .spec-separator {
@@ -2994,7 +2995,7 @@ html.light-theme .sticky-search-container {
   }
 
   .fawaid-card-body {
-    padding: 10px 12px;
+    padding: var(--space-3) var(--space-4);
   }
 
   .fawaid-point-row {
@@ -3023,7 +3024,7 @@ html.light-theme .sticky-search-container {
   background: var(--studio-deck);
   border: 1px solid var(--studio-border);
   border-radius: var(--radius-md);
-  padding: 12px 16px;
+  padding: var(--space-3) var(--space-4);
   font-family: var(--font-sans);
   font-size: 13px;
   color: var(--studio-primary);
@@ -3187,7 +3188,7 @@ html.light-theme .sticky-search-container {
 }
 
 .matan-diff-pane-body {
-  padding: 16px;
+  padding: var(--space-4);
   flex: 1;
   max-height: 380px;
   overflow-y: auto;
@@ -3224,7 +3225,7 @@ html.light-theme .sticky-search-container {
 }
 
 .matan-diff-meta-box {
-  padding: 12px 16px;
+  padding: var(--space-3) var(--space-4);
   background: var(--studio-deck);
   border-top: 1px solid var(--studio-border);
   font-size: 12px;
@@ -3265,7 +3266,7 @@ html.light-theme .sticky-search-container {
   overflow-y: auto;
   background: var(--studio-surface);
   border-radius: var(--radius-xl);
-  padding: 20px;
+  padding: var(--space-5);
   box-shadow: var(--shadow-lg);
   border: 1px solid var(--studio-border);
 }
@@ -3371,7 +3372,7 @@ html.light-theme .sticky-search-container {
   background: var(--studio-surface);
   border: 1px solid var(--studio-border);
   border-radius: var(--radius-lg);
-  padding: 20px;
+  padding: var(--space-5);
   display: flex;
   flex-direction: column;
   gap: 12px;
@@ -3427,7 +3428,7 @@ html.light-theme .sticky-search-container {
   background: var(--studio-deck);
   border: 1px solid var(--studio-border);
   border-radius: var(--radius-md);
-  padding: 16px;
+  padding: var(--space-4);
 }
 
 .method-card h4 {
@@ -3455,7 +3456,7 @@ html.light-theme .sticky-search-container {
   background: var(--studio-deck);
   border: 1px solid var(--studio-border);
   border-radius: var(--radius-md);
-  padding: 16px;
+  padding: var(--space-4);
 }
 
 .istilah-ar {
@@ -3582,7 +3583,7 @@ html.light-theme .sticky-search-container {
   .toast {
     max-width: 100%;
     font-size: 12.5px;
-    padding: 10px 12px;
+    padding: var(--space-3) var(--space-4);
   }
 }
 
@@ -3698,7 +3699,7 @@ html.light-theme .sticky-search-container {
   .mushannif-bio-row {
     grid-template-columns: 1fr;
     gap: 2px;
-    padding: 10px 12px;
+    padding: var(--space-3) var(--space-4);
   }
   .mushannif-lbl { padding-top: 0; }
 }
@@ -3730,7 +3731,7 @@ html.light-theme .sticky-search-container {
   margin-bottom: 8px;
 }
 .fawaid-card-footer {
-  padding: 12px 16px;
+  padding: var(--space-3) var(--space-4);
   border-top: 1px solid var(--studio-border);
 }
 
@@ -3739,7 +3740,7 @@ html.light-theme .sticky-search-container {
   background: var(--studio-surface);
   border: 1px solid var(--studio-border);
   border-radius: var(--radius-lg);
-  padding: 20px;
+  padding: var(--space-5);
 }
 .hukum-auth-title {
   display: flex;
@@ -3904,7 +3905,7 @@ html.light-theme .sticky-search-container {
 .quick-card {
   display: flex;
   flex-direction: column;
-  padding: 16px;
+  padding: var(--space-4);
   background: var(--studio-surface);
   border: 1px solid var(--studio-border);
   border-radius: var(--radius-lg);
@@ -3974,14 +3975,14 @@ html.light-theme .sticky-search-container {
   border-bottom: none;
 }
 .fawaid-card-header {
-  padding: 12px 16px;
+  padding: var(--space-3) var(--space-4);
   border-bottom: 1px solid var(--studio-border);
 }
 .kaidah-khamsah-card {
   background: var(--studio-deck);
   border: 1px solid var(--studio-border);
   border-radius: var(--radius-lg);
-  padding: 18px 22px;
+  padding: var(--space-5);
 }
 
 /* --- Tombol-tombol ikon kecil --- */
@@ -4062,7 +4063,7 @@ html.light-theme .sticky-search-container {
   flex-shrink: 0;
 }
 .api-notice {
-  padding: 12px 16px;
+  padding: var(--space-3) var(--space-4);
   background: var(--studio-deck);
   border: 1px dashed var(--studio-border);
   border-radius: var(--radius-md);
@@ -4471,7 +4472,7 @@ html.anim-js .orb-node.orb-enter-css {
   .nav a { padding: 6px 8px; font-size: 13px; }
 
   /* Kartu kutub: kurangi padding agar konten lebih luas */
-  .kutub-card { padding: 16px; }
+  .kutub-card { padding: var(--space-4); padding-inline-start: var(--space-5); }
   .kutub-card-top { margin-bottom: 8px; }
   .kutub-titles { margin-bottom: 6px; }
 
