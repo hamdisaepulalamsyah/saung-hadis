@@ -129,8 +129,8 @@
     .hadis-text.arabic, .arabic { font-family: 'Amiri', 'Scheherazade New', serif; }
   </style>
 
-  <link rel="stylesheet" href="tokens.css?v=136">
-  <link rel="stylesheet" href="index.css?v=136">
+  <link rel="stylesheet" href="tokens.css?v=137">
+  <link rel="stylesheet" href="index.css?v=137">
   
   <!-- PWA & Apple Web App support -->
   <link rel="manifest" href="manifest.json">
@@ -140,7 +140,7 @@
   <meta name="apple-mobile-web-app-title" content="Saung Hadis">
   <link rel="apple-touch-icon" href="icon_512.png">
   <meta name="theme-color" content="#0e1015">
-  <meta name="version" content="v136">
+  <meta name="version" content="v137">
   <!-- Optimasi (v126): lucide DIHAPUS (0 pemakaian, tadinya blocking dari CDN).
        Pragma/Expires cache-buster juga dihapus - Vercel sudah atur via header. -->
 </head>
@@ -691,14 +691,30 @@
 
 <footer class="footer">
   <div class="footer-container">
+    <div class="footer-brand">
+      <span class="footer-brand-name">saung<span class="logo-accent">hadis</span></span>
+      <p class="footer-tagline">Ensiklopedia &amp; verifikasi sanad hadis nabawi berdasarkan Kutubut Tis‘ah.</p>
+    </div>
+
+    <nav class="footer-links" aria-label="Tautan kaki halaman">
+      <a href="#" onclick="showPage('beranda'); return false;">Beranda</a>
+      <a href="#" onclick="showPage('cari'); return false;">Pencarian</a>
+      <a href="#" onclick="showPage('jelajah'); return false;">Jelajah Bab</a>
+      <a href="#" onclick="showPage('perawi'); return false;">Perawi</a>
+      <a href="#" onclick="showPage('favorit'); return false;">Kajian</a>
+      <a href="#" onclick="showPage('tentang'); return false;">Metodologi</a>
+    </nav>
+
+    <div class="footer-divider" role="presentation"></div>
+
     <div class="footer-copy">
       &copy; 2026 Saung Hadis · Project by <strong>hamdipyxis</strong>.
     </div>
   </div>
 </footer>
 
-<script src="anim.js?v=136" defer></script>
-<script src="app.js?v=136" defer></script>
+<script src="anim.js?v=137" defer></script>
+<script src="app.js?v=137" defer></script>
 
 <!-- Mobile Bottom Navigation (Streamlined 5 Core Tabs) -->
 <nav class="mobile-bottom-nav">
@@ -819,10 +835,10 @@
 <!-- RAWI EXPLORER PROFILE OVERLAY -->
 <div id="rawi-profile-overlay" style="display:none; position:fixed; inset:0; z-index:10000;"></div>
 
-<!-- Aggressive SW Cache Synchronizer (v136) -->
+<!-- Aggressive SW Cache Synchronizer (v137) -->
 <script>
 (function() {
-  var EXPECTED_SW = "saung-hadis-cache-v136";
+  var EXPECTED_SW = "saung-hadis-cache-v137";
   var saved = localStorage.getItem("sw_version");
   if (saved !== EXPECTED_SW) {
     localStorage.setItem("sw_version", EXPECTED_SW);

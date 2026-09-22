@@ -440,7 +440,7 @@ function initSearchWorker() {
   if (typeof Worker === 'undefined') return;
   try {
     if (searchWorker) return;
-    searchWorker = new Worker('searchWorker.js?v=136');
+    searchWorker = new Worker('searchWorker.js?v=137');
     searchWorker.onmessage = function(event) {
       const data = event.data;
       if (!data) return;
@@ -2251,7 +2251,7 @@ function buildCard(h, q = "") {
 
   // Penyorot Stabilo & Guard Matan
   const highlightedArabic = isArabicEmpty
-    ? `<div class="quarantine-matan-notice" style="font-size: 13px; font-family: var(--font-sans); color: var(--studio-muted); font-style: italic; direction: ltr; text-align: left; padding: 8px 12px; background: var(--studio-deck); border: 1px dashed var(--studio-border); border-radius: var(--radius-sm);">📖 Naskah teks Arab hadis ini sedang dalam antrian verifikasi &amp; tahqīq manuskrip.</div>`
+    ? `<div class="quarantine-matan-notice" style="display: flex; align-items: flex-start; gap: 8px; font-size: 13px; font-family: var(--font-sans); color: var(--studio-muted); font-style: italic; direction: ltr; text-align: left; padding: 8px 12px; background: var(--studio-deck); border: 1px dashed var(--studio-border); border-radius: var(--radius-sm);"><svg class="quarantine-icon" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"></path><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"></path></svg><span>Naskah teks Arab hadis ini sedang dalam antrian verifikasi &amp; tahqīq manuskrip.</span></div>`
     : (q ? highlightArabic(h.arabic, q) : escapeHtml(h.arabic));
   
   let highlightedShortTerjemah = "";
@@ -2876,8 +2876,9 @@ function buildCardDetailContent(h, q = "") {
         </div>
       </div>
       ${isMatanEmpty ? `
-        <div style="font-size: 13px; font-family: var(--font-sans); color: var(--studio-muted); font-style: italic; direction: ltr; text-align: left; padding: 14px 16px; background: var(--studio-deck); border: 1px dashed var(--studio-border); border-radius: var(--radius-md); margin-bottom: 14px;">
-          📖 Naskah teks Arab hadis ini sedang dalam antrian verifikasi &amp; tahqīq manuskrip digital. Silakan rujuk nomor hadis ini pada kitab fisik rujukan atau laporkan bila antum memiliki naskah berharakat mu‘tamad.
+        <div style="display: flex; align-items: flex-start; gap: 8px; font-size: 13px; font-family: var(--font-sans); color: var(--studio-muted); font-style: italic; direction: ltr; text-align: left; padding: 14px 16px; background: var(--studio-deck); border: 1px dashed var(--studio-border); border-radius: var(--radius-md); margin-bottom: 14px;">
+          <svg class="quarantine-icon" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"></path><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"></path></svg>
+          <span>Naskah teks Arab hadis ini sedang dalam antrian verifikasi &amp; tahqīq manuskrip digital. Silakan rujuk nomor hadis ini pada kitab fisik rujukan atau laporkan bila antum memiliki naskah berharakat mu‘tamad.</span>
         </div>
       ` : `
         <div class="tahqiq-matan-arabic arabic" id="matan-block-${h.id}">${highlightedArabic}</div>

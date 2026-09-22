@@ -27,14 +27,21 @@ Gradient backgrounds · Glassmorphism · Neon glows · Floating blobs ·
 Decorative 3D objects · Excessive blur · Excessive drop shadows ·
 Emoji as UI icons · Animation on every component.
 
-### A1. "Floating blobs" — `.bg-glow` (RISIKO SEDANG)
+### A1. "Floating blobs" — `.bg-glow` — **PENGECUALIAN RESMI (disetujui)**
 - `index.html:153` → `<div class="bg-glow" aria-hidden="true"></div>`
 - `index.css:146-176` → dua elemen `::before`/`::after` berukuran `48vmax`
   dengan `radial-gradient(circle, ...)`, dianimasikan mengambang.
-- Ini persis deskripsi **"Floating blobs" + "Gradient backgrounds"**, dua
-  butir yang dilarang.
-- Catatan: sudah dimatikan di mobile (`index.css:4521`) dan saat
-  `prefers-reduced-motion` (`index.css:76`), tetapi **aktif di desktop**.
+- Secara harfiah ini menyentuh dua butir larangan **"Floating blobs" +
+  "Gradient backgrounds"**.
+- Catatan teknis: sudah dimatikan di mobile (`index.css:4521`) dan saat
+  `prefers-reduced-motion` (`index.css:76`); aktif hanya di desktop.
+- **KEPUTUSAN PEMILIK PROYEK: DIPERTAHANKAN sebagai pengecualian resmi.**
+  Alasan: dianggap bagian identitas visual desktop dan sudah dimatikan pada
+  mobile serta mode *reduced-motion*, sehingga dampak biaya render kecil.
+  Pengecualian ini **dibatasi pada `.bg-glow` saja** dan tidak membuka jalan
+  untuk menambah blob/gradien dekoratif lain (mis. blok konten, kartu, tombol).
+  Bila di kemudian hari `.bg-glow` ditambah/diperluas, pengecualian ini batal
+  dan harus ditinjau ulang.
 
 ### A2. Lantai bergradien (RISIKO RENDAH — fungsional)
 - `backdrop-filter` ada 14× (header, bottom-nav, overlay modal).

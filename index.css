@@ -376,7 +376,7 @@ html.light-theme .header.is-scrolled {
 .footer {
   border-top: 1px solid var(--studio-border);
   background: var(--studio-surface);
-  padding: 2rem 1.25rem;
+  padding: var(--space-8) var(--space-5) var(--space-6);
   margin-top: auto;
   text-align: center;
 }
@@ -384,6 +384,68 @@ html.light-theme .header.is-scrolled {
 .footer-container {
   max-width: 1200px;
   margin: 0 auto;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: var(--space-5);
+}
+
+/* Identitas singkat (v137) — hierarki tipografi, tanpa warna/gradien baru. */
+.footer-brand {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: var(--space-2);
+  max-width: 480px;
+}
+
+.footer-brand-name {
+  font-family: var(--font-heading);
+  font-size: 15px;
+  font-weight: 700;
+  letter-spacing: -0.01em;
+  color: var(--studio-primary);
+}
+
+.footer-tagline {
+  font-size: 13px;
+  line-height: 1.6;
+  color: var(--studio-muted);
+  margin: 0;
+}
+
+/* Navigasi kaki halaman (v137) — pakai properti logis & touch target >=44px. */
+.footer-links {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: var(--space-1) var(--space-4);
+}
+
+.footer-links a {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  padding: 0 var(--space-2);
+  font-size: 13px;
+  font-weight: 500;
+  color: var(--studio-secondary);
+  text-decoration: none;
+  border-radius: var(--radius-sm);
+  transition: color var(--dur-fast) ease;
+}
+
+.footer-links a:hover,
+.footer-links a:focus-visible {
+  color: var(--studio-accent);
+}
+
+/* Pembatas tipis — sesuai anjuran konstitusi ("use dividers"). */
+.footer-divider {
+  width: 100%;
+  max-width: 520px;
+  height: 1px;
+  background: var(--studio-border);
 }
 
 .footer-copy {
@@ -4052,6 +4114,13 @@ html.light-theme .sticky-search-container {
   color: var(--grade-dhaif-text);
   font-size: 12px;
   line-height: 1.6;
+}
+/* Ikon penanda naskah dalam antrian (v137) — ganti emoji agar ikon konsisten.
+   Sejajarkan ke baris pertama teks, bukan ke tengah blok. */
+.quarantine-icon {
+  flex-shrink: 0;
+  margin-block-start: 2px;
+  opacity: 0.85;
 }
 .book-detail-hero-content {
   display: flex;
