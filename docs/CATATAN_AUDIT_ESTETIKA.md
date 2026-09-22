@@ -150,3 +150,76 @@ diketahui:
    pekerjaan sudah jauh melewatinya.
 
 Ketiganya **tidak diubah** — hanya dilaporkan (aturan #1 & #4).
+
+---
+
+## F. AUDIT KENYAMANAN (comfort) — v137
+
+Bagian "kenyamanan" dari tujuan audit. Diukur dari sisi aksesibilitas &
+ergonomi baca, bukan selera.
+
+### F1. Kontras warna — ✅ SANGAT BAIK
+Dihitung 18 kombinasi (2 tema × 3 latar × 3 tingkat teks):
+
+| Tema | Kombinasi terendah | Ambang AA | Hasil |
+|---|---|---|---|
+| Dark | `muted` di `surface` = **6.90:1** | 4.5:1 | ✅ lulus |
+| Light | `muted` di `bg`/`deck` = **4.55:1** | 4.5:1 | ✅ lulus (tipis) |
+
+**Semua 18 kombinasi lulus WCAG AA.** Titik paling tipis: teks `--studio-muted`
+di light mode = 4.55:1 (margin hanya 0.05 di atas ambang). **Tidak diubah**
+karena sudah lulus; dicatat agar tidak ada perubahan nilai `--studio-muted`
+light yang menurunkannya di bawah 4.5:1.
+
+### F2. Touch target < 44px — 🔴 **DEFECT NYATA (belum diperbaiki)**
+`docs/AGENTS.md` mewajibkan: *"Touch target minimal 44×44px untuk semua elemen
+yang bisa diklik/tap."* Namun ditemukan 8 elemen interaktif di bawah ambang:
+
+| Baris | Elemen | min-height | Konteks |
+|---|---|---|---|
+| `index.css:2724` | `.empty-action` | 40px | tombol empty state |
+| `index.css:3017-3019` | `.tahqiq-btn-action.font-step-btn` | **36px** | tombol A−/A+ di mobile |
+| `index.css:3208` | `.matan-diff-mobile-nav .diff-nav-btn` | 40px | navigasi diff |
+| `index.css:3937` | `.history-chip` | **32px** | chip riwayat pencarian |
+| `index.css:4061` | `.nuqqad-expand-btn` | **36px** | tombol "tampilkan penilai lain" |
+| `index.css:4671` | `.arab-preset-seg` | 34px | preset font Arab |
+| `index.css:4712` | `.arab-preset-fine` | 34px | A−/A+ penyetel halus |
+
+Catatan: `.arab-preset-seg`/`.arab-preset-fine` punya *override*
+`@media (pointer: coarse) { min-height: 40px }` (`index.css:4736-4740`) →
+**40px di layar sentuh, masih di bawah 44px**.
+
+Yang **paling parah**: `.history-chip` (32px) dan tombol A−/A+ matan (36px) —
+keduanya sering dipakai di HP.
+
+### F3. Fokus keyboard (`outline: none`) — 🟡 **2 dari 5 tanpa pengganti**
+Lima elemen mematikan outline. Status penggantinya:
+
+| Elemen | `outline:none` | Pengganti fokus | Verdict |
+|---|---|---|---|
+| `.search-input` | L619 | `.search-box:focus-within` (L604) | ✅ aman |
+| `.rawi-search-input` | L2119 | `:focus { border-color: accent }` | ✅ aman |
+| `.notes-textarea` | L3093 | `.notes-textarea:focus` (L3099) | ✅ aman |
+| **`.book-search-input`** | L1899 | — (parent `.book-search-container` **tanpa** `:focus-within`) | 🔴 **hilang** |
+| **`#palette-search-input`** | L2566 | parent `.palette-search-box` **tanpa** `:focus-within` | 🔴 **hilang** |
+
+`focus-within` hanya dipakai **1×** di seluruh `index.css` (L604).
+Akibatnya pengguna keyboard bisa kehilangan jejak posisi di 2 kolom pencarian.
+
+### F4. Kenyamanan baca — ✅ cukup
+- `max-width: 68ch` dipakai di `.fawaid-para` (L3776) — sudah ideal untuk baca.
+  Hanya **1×** dipakai; elemen baca panjang lain belum dibatasi lebar, tetapi
+  belum terbukti mengganggu (perlu uji visual).
+- `-webkit-text-size-adjust: 100%` ada (L82) → mencegah Safari memperbesar
+  teks otomatis di mode lanskap.
+
+---
+
+## G. USUL BARU DARI AUDIT KENYAMANAN (belum dieksekusi)
+
+1. **Naikkan 8 touch target ke 44px** (F2) — melanggar aturan repo sendiri.
+   Prioritas tertinggi dari audit kenyamanan.
+2. **Tambah `:focus-within`** untuk `.book-search-container` (F3).
+3. **Tambah `:focus-visible`** untuk `#palette-search-input` / parent-nya (F3).
+
+Semua belum dikerjakan; menunggu keputusan Bos.
