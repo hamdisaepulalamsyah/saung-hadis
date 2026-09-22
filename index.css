@@ -2646,6 +2646,36 @@ html.light-theme .sticky-search-container {
   color: var(--studio-primary);
   margin-bottom: 8px;
 }
+/* Tombol aksi pada empty state (v130) — beri jalan keluar ke pengunjung */
+.empty-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  justify-content: center;
+  margin-top: 18px;
+}
+.empty-action {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 40px;
+  padding: 8px 16px;
+  border-radius: var(--radius-md);
+  border: 1px solid var(--studio-border);
+  background: var(--studio-surface);
+  color: var(--studio-secondary);
+  font-family: var(--font-sans);
+  font-size: 13px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background-color var(--dur-fast), border-color var(--dur-fast), color var(--dur-fast);
+}
+.empty-action:hover,
+.empty-action:focus-visible {
+  background: var(--studio-accent-subtle);
+  border-color: var(--studio-accent-border);
+  color: var(--studio-accent);
+}
 
 .empty p {
   font-size: 13px;
@@ -4534,4 +4564,24 @@ html.light-theme .sticky-search-container {
 .empty-search-icon svg {
   width: 1.4em;
   height: 1.4em;
+}
+
+/* --------------------------------------------------------------------------
+   FASE 19 (v130) — KONSISTENSI IKON
+   Menyeragamkan tampilan ikon SVG tanpa mengubah tiap HTML:
+   - semua ikon inline tidak boleh "melar" (menjaga rasio)
+   - ketebalan garis & sudut seragam secara visual
+   -------------------------------------------------------------------------- */
+svg:not([width]):not([height]) {
+  width: 1em;
+  height: 1em;
+}
+/* Ikon di dalam tombol/aksi: ketebalan seragam */
+.btn svg,
+button svg,
+.action-sheet-item svg,
+.tahqiq-btn-action svg,
+.empty-action svg {
+  stroke-width: 2;
+  flex-shrink: 0;
 }

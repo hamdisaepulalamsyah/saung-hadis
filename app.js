@@ -1730,8 +1730,7 @@ function getCredLabel(status) {
   return status.charAt(0).toUpperCase() + status.slice(1);
 }
 
-function doSearch() {
-  const q = document.getElementById('q-home').value.trim();
+function doSearch() {  const q = document.getElementById('q-home').value.trim();
   document.getElementById('q-search').value = q;
   showPage('cari');
   runSearch(q);
@@ -1892,14 +1891,59 @@ function runSearchMainThread(q) {
 // ==========================================================================
 // RESULT CARDS RENDERING (Dynamic HTML constructor)
 // ==========================================================================
+
+/**
+ * Skeleton kartu hasil (v130) — dipakai seragam saat menunggu data.
+ * Menggantikan spinner generik agar tampilan loading konsisten.
+ */
+function buildCardSkeletons(count) {
+  const n = count || 3;
+  let out = '';
+  for (let i = 0; i < n; i++) {
+    out += `
+      <div class="skeleton-card" style="animation-delay:${i * 60}ms">
+        <div class="shimmer sk-badge"></div>
+        <div class="shimmer sk-text-1"></div>
+        <div class="shimmer sk-text-2"></div>
+        <div class="shimmer sk-trans-1"></div>
+        <div class="shimmer sk-trans-2"></div>
+      </div>`;
+  }
+  return out;
+}
+
+/**
+ * Empty state seragam dengan tombol aksi (v130) — pengunjung tahu langkah
+ * berikutnya, bukan sekadar pesan kosong.
+ */
+function buildEmptyState(opts) {
+  const o = opts || {};
+  const icon = o.icon || `<circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/>`;
+  const title = escapeHtml(o.title || 'Tidak ada hasil');
+  const desc = o.desc || '';
+  const actions = (o.actions || []).map(a =>
+    `<button type="button" class="empty-action" onclick="${a.onclick}">${escapeHtml(a.label)}</button>`
+  ).join('');
+  return `
+    <div class="empty">
+      <div class="empty-icon"><svg width="38" height="38" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">${icon}</svg></div>
+      <h3>${title}</h3>
+      ${desc ? `<p>${desc}</p>` : ''}
+      ${actions ? `<div class="empty-actions">${actions}</div>` : ''}
+    </div>`;
+}
+
 function renderResults(container) {
   if (!currentSearchResults.length) {
-    container.innerHTML = `
-      <div class="empty">
-        <div class="empty-icon"><svg width="38" height="38" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/><line x1="8" y1="11" x2="14" y2="11"/></svg></div>
-        <h3>Tidak Ditemukan Hasil</h3>
-        <p>Tidak ada hadis yang cocok dengan kata kunci "<span style="font-weight:600; color:var(--studio-primary);">${currentSearchQuery}</span>".<br>Coba hapus harakat, periksa ejaan Arab, atau ubah filter derajat hadis.</p>
-      </div>`;
+    container.innerHTML = buildEmptyState({
+      icon: `<circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/><line x1="8" y1="11" x2="14" y2="11"/>`,
+      title: 'Tidak Ditemukan Hasil',
+      desc: `Tidak ada hadis yang cocok dengan kata kunci "<span style="font-weight:600; color:var(--studio-primary);">${escapeHtml(currentSearchQuery)}</span>".<br>Coba hapus harakat, periksa ejaan Arab, atau ubah filter derajat hadis.`,
+      actions: [
+        { label: 'Hapus Filter Derajat', onclick: "setFilter(document.querySelector('.chip[data-filter=\\'all\\']')||document.querySelector('.chip'), 'all')" },
+        { label: 'Jelajah Bab', onclick: "showPage('jelajah')" }
+      ]
+    });
     return;
   }
 
@@ -4714,12 +4758,26 @@ function loadMoreBookHadiths() {
   renderBookHadithsGrid(grid, list.length);
 }
 
+// Mode baca v130: ukuran font Arab disimpan agar tetap sama antar kunjungan.
+const ARAB_FONT_KEY = 'saung_arab_font_px';
+function getSavedArabFontSize() {
+  const v = parseInt(localStorage.getItem(ARAB_FONT_KEY) || '', 10);
+  return (v >= 18 && v <= 38) ? v : 24; // default 24px
+}
+function applySavedArabFontSize() {
+  const size = getSavedArabFontSize();
+  document.querySelectorAll('.hadis-text.arabic, .matan-block, .tahqiq-matan-arabic').forEach(el => {
+    el.style.fontSize = size + 'px';
+  });
+}
 function adjustArabicFontSize(id, delta) {
   const el = document.getElementById(`matan-block-${id}`);
   if (!el) return;
-  const currentSize = parseFloat(window.getComputedStyle(el).fontSize) || 24;
+  const currentSize = parseFloat(window.getComputedStyle(el).fontSize) || getSavedArabFontSize();
   const newSize = Math.max(18, Math.min(38, currentSize + delta));
-  el.style.fontSize = `${newSize}px`;
+  // Simpan & terapkan ke SEMUA matan (bukan hanya yang ini) agar konsisten.
+  try { localStorage.setItem(ARAB_FONT_KEY, String(newSize)); } catch (_) {}
+  applySavedArabFontSize();
   showToast(`Ukuran teks Arab: ${newSize}px`);
 }
 
@@ -7757,5 +7815,30 @@ try {
     document.addEventListener('DOMContentLoaded', start);
   } else {
     start();
+  }
+})();
+
+// ==========================================================================
+// MODE BACA (v130) — terapkan ukuran font Arab yang tersimpan + pantau
+// elemen matan baru yang dirender dinamis (detail hadis, dsb).
+// ==========================================================================
+(function initReadingPreferences() {
+  function apply() {
+    try { applySavedArabFontSize(); } catch (_) {}
+  }
+  if (document.readyState === 'loading') {
+    document.addEventListener('DOMContentLoaded', apply);
+  } else {
+    apply();
+  }
+  if ('MutationObserver' in window) {
+    var pending = 0;
+    new MutationObserver(function () {
+      if (pending) return;
+      pending = requestAnimationFrame(function () {
+        pending = 0;
+        apply();
+      });
+    }).observe(document.body, { childList: true, subtree: true });
   }
 })();
