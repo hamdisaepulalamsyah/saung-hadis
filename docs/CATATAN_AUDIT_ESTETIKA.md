@@ -171,28 +171,30 @@ di light mode = 4.55:1 (margin hanya 0.05 di atas ambang). **Tidak diubah**
 karena sudah lulus; dicatat agar tidak ada perubahan nilai `--studio-muted`
 light yang menurunkannya di bawah 4.5:1.
 
-### F2. Touch target < 44px — 🟡 **SEBAGIAN DIPERBAIKI (v138)**
+### F2. Touch target < 44px — ✅ **SELESAI SEMUA (v138 + v139)**
 `docs/AGENTS.md` mewajibkan: *"Touch target minimal 44×44px untuk semua elemen
 yang bisa diklik/tap."* Ditemukan 8 elemen interaktif di bawah ambang.
 
-**Sudah diperbaiki (v138) — 2 yang paling parah:**
+**Diperbaiki v138 — 2 terparah:**
 | Elemen | Sebelum | Sesudah |
 |---|---|---|
 | `.history-chip` (`index.css:3935`) | **32px** | **44px** ✅ |
 | `.tahqiq-btn-action.font-step-btn` override mobile (`index.css:3017`) | **36px** | **44px** ✅ |
 
-Catatan: `.font-step-btn` versi desktop memang sudah 44px; yang salah adalah
-override di media query mobile yang mengecilkannya jadi 36px. Kini disamakan.
-
-**Belum diperbaiki (menunggu keputusan lanjutan) — 6 elemen:**
-| Baris | Elemen | min-height |
+**Diperbaiki v139 — 6 sisanya:**
+| Elemen | Sebelum | Sesudah |
 |---|---|---|
-| `index.css:2735` | `.empty-action` | 40px |
-| `index.css:3221` | `.matan-diff-mobile-nav .diff-nav-btn` | 40px |
-| `index.css:4074` | `.nuqqad-expand-btn` | 36px |
-| `index.css:4684` | `.arab-preset-seg` | 34px |
-| `index.css:4725` | `.arab-preset-fine` | 34px |
-| `index.css:4752` | `.arab-preset-*` (`pointer: coarse`) | 40px |
+| `.empty-action` | 40px | **44px** ✅ |
+| `.matan-diff-mobile-nav .diff-nav-btn` | 40px | **44px** ✅ |
+| `.trivia-btn` / `.quick-copy-btn` / `.nuqqad-expand-btn` (aturan bersama) | 36px | **44px** ✅ |
+| `.arab-preset-seg` | 30×34px | **44×44px** ✅ |
+| `.arab-preset-fine` | 30×34px | **44×44px** ✅ |
+| `@media (pointer: coarse) .arab-preset-*` | 40px | **44px** ✅ |
+
+**Hasil akhir: `min-height` di bawah 44px = 0.** Seluruh elemen interaktif
+kini memenuhi aturan repo. Catatan desain: `.arab-preset-seg` melebar ke 44px
+→ total kontrol preset ±188px di mobile; aman karena `.tahqiq-hero-actions`
+memakai `flex-wrap: wrap` (diverifikasi di `index.css:1156`).
 
 ### F3. Fokus keyboard (`outline: none`) — ✅ **SUDAH DIPERBAIKI (v138)**
 Lima elemen mematikan outline. Status penggantinya:
@@ -218,11 +220,12 @@ sudah dipakai — jadi tidak menambah gaya baru. `focus-within` naik dari 1 → 
 
 ---
 
-## G. USUL DARI AUDIT KENYAMANAN — STATUS (v138)
+## G. USUL DARI AUDIT KENYAMANAN — STATUS (v139)
 
-1. **Naikkan touch target ke 44px** (F2) — 🟡 **SEBAGIAN SELESAI.**
-   2 terparah (`.history-chip` 32px, `.font-step-btn` 36px) sudah 44px.
-   Sisa 6 elemen (40px/36px/34px) **belum** — menunggu keputusan lanjutan Bos.
+1. **Naikkan touch target ke 44px** (F2) — ✅ **SELESAI PENUH (v138 + v139).**
+   Delapan elemen diperbaiki; `min-height` di bawah 44px kini **0**.
 2. **`:focus-within` untuk `.book-search-container`** (F3) — ✅ **SELESAI (v138).**
 3. **Penanda fokus untuk `#palette-search-input`** (F3) — ✅ **SELESAI (v138)**
    via `.palette-search-box:focus-within`.
+
+Tidak ada usul kenyamanan yang tersisa.
