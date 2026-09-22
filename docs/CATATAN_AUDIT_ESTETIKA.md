@@ -105,22 +105,32 @@ Hasil hitung emoji di `app.js`: **10 total**, rincian →
 
 ---
 
-## D. USUL (menunggu persetujuan — TIDAK dieksekusi)
+## D. USUL & STATUS EKSEKUSI
 
 Diurutkan dari yang **paling sejalan dengan konstitusi**:
 
-1. **Uji/hapus `.bg-glow`** — karena menyentuh 2 butir larangan
-   ("Floating blobs" + "Gradient backgrounds"). Keputusan ada di pemilik
-   proyek; kalau tetap dipertahankan, sebaiknya diberi alasan eksplisit
-   dalam dokumen ini.
-2. **Ganti emoji 📖 pada penanda matan** dengan ikon SVG agar konsisten
-   dan patuh "consistent iconography".
-3. **Perkaya footer** memakai divider + hierarki teks (sesuai anjuran
-   konstitusi), tanpa menambah warna/gradien baru.
-4. **Pembeda 9 kitab berbasis tipografi** (mis. bobot/ukuran/garis aksen
-   tunggal), **bukan** warna-warni.
+1. **`.bg-glow`** — ✅ **SELESAI (keputusan: dipertahankan).** Dicatat sebagai
+   pengecualian resmi, lihat bagian A1.
+2. **Ganti emoji 📖 pada penanda matan** — ✅ **SELESAI (v137).** Dua tempat
+   (`app.js` quarantine notice) kini memakai ikon SVG buku, ditata dengan
+   `display:flex` agar sejajar baris pertama teks. CSS baru:
+   `.quarantine-icon`. Emoji `📖` di `app.js` sekarang **0**.
+3. **Perkaya footer** — ✅ **SELESAI (v137).** Footer kini punya nama brand,
+   tagline, 6 tautan navigasi (semua menuju halaman yang benar-benar ada),
+   pembatas tipis, lalu hak cipta. Memakai token yang ada; **tanpa** warna,
+   gradien, atau hex baru. Touch target tautan `min-height: 44px`.
+4. **Pembeda 9 kitab berbasis tipografi** — ⏸️ **BELUM dikerjakan**
+   (menunggu keputusan Bos).
 
-Setiap butir di atas **belum dikerjakan** dan menunggu keputusan Bos.
+---
+
+## D2. PRINSIP YANG DIPAKAI SAAT EKSEKUSI v137
+
+- Tidak menambah warna/gradien/hex baru (patuh aturan #4 & konstitusi).
+- Tidak memakai properti fisik `left/right` (patuh aturan #6).
+- Tidak menambah gambar/ornamen dekoratif (patuh konstitusi anti-slop).
+- Semua tautan footer diuji menunjuk halaman yang ada.
+- Tidak menyentuh data hadis apa pun (patuh aturan #1–#3).
 
 ---
 
