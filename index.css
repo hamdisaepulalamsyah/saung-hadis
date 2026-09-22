@@ -403,7 +403,7 @@ html.light-theme .header.is-scrolled {
   width: 100%;
   min-height: calc(100vh - 60px);
   opacity: 0;
-  transition: opacity 0.2s ease-in-out;
+  transition: opacity var(--dur-base) ease-in-out;
 }
 
 .page.active {
@@ -490,7 +490,7 @@ html.light-theme .header.is-scrolled {
 }
 .hero-title { animation-delay: 0.05s; }
 .hero-subtext { animation-delay: 0.18s; }
-.hero .search-wrap { animation-delay: 0.32s; }
+.hero .search-wrap { animation-delay: var(--dur-slow); }
 
 @keyframes heroReveal {
   from {
@@ -536,7 +536,7 @@ html.light-theme .header.is-scrolled {
   padding: 5px 6px 5px 16px;
   gap: 8px;
   box-shadow: var(--shadow-sm);
-  transition: border-color 0.2s, box-shadow 0.2s;
+  transition: border-color var(--dur-base), box-shadow var(--dur-base);
 }
 
 .search-box:focus-within {
@@ -860,7 +860,7 @@ html.light-theme .sticky-search-container {
   border: 1px solid var(--studio-border);
   border-radius: var(--radius-lg);
   margin-bottom: 16px;
-  transition: border-color 0.2s, box-shadow 0.2s;
+  transition: border-color var(--dur-base), box-shadow var(--dur-base);
   overflow: hidden;
   /* Optimasi v129: lewati render kartu yang jauh di luar layar (hemat kerja
      browser saat daftar panjang). contain-intrinsic-size menjaga tinggi
@@ -1029,7 +1029,7 @@ html.light-theme .sticky-search-container {
 
 .card-toggle {
   color: var(--studio-muted);
-  transition: transform 0.2s ease;
+  transition: transform var(--dur-base) ease;
 }
 
 .card-toggle.open {
@@ -1483,7 +1483,7 @@ html.light-theme .sticky-search-container {
   border-radius: var(--radius-xl);
   padding: var(--space-6);
   cursor: pointer;
-  transition: background-color 0.2s cubic-bezier(0.16,1,0.3,1), border-color 0.2s cubic-bezier(0.16,1,0.3,1), transform 0.2s cubic-bezier(0.16,1,0.3,1);
+  transition: background-color var(--dur-base) cubic-bezier(0.16,1,0.3,1), border-color var(--dur-base) cubic-bezier(0.16,1,0.3,1), transform var(--dur-base) cubic-bezier(0.16,1,0.3,1);
   display: flex;
   flex-direction: column;
   justify-content: space-between;
@@ -1980,7 +1980,7 @@ html.light-theme .sticky-search-container {
 }
 
 .bab-chevron {
-  transition: transform 0.2s ease;
+  transition: transform var(--dur-base) ease;
 }
 
 .bab-kitab-body {
@@ -2055,7 +2055,7 @@ html.light-theme .sticky-search-container {
   color: var(--studio-primary);
   font-size: 14px;
   outline: none;
-  transition: border-color 0.2s;
+  transition: border-color var(--dur-base);
 }
 
 .rawi-search-input:focus {
@@ -2530,7 +2530,7 @@ html.light-theme .sticky-search-container {
   padding: 10px 16px;
   border-radius: var(--radius-md);
   cursor: pointer;
-  transition: background-color 0.12s, border-color 0.12s, color 0.12s, box-shadow 0.12s;
+  transition: background-color var(--dur-fast), border-color var(--dur-fast), color var(--dur-fast), box-shadow var(--dur-fast);
 }
 
 .palette-item:hover, .palette-item.selected {
@@ -2710,7 +2710,7 @@ html.light-theme .sticky-search-container {
   font-weight: 500;
   line-height: 1.5;
   box-shadow: var(--shadow-md);
-  animation: slideToast 0.2s ease;
+  animation: slideToast var(--dur-base) ease;
   pointer-events: auto;
 }
 
@@ -3075,7 +3075,7 @@ html.light-theme .sticky-search-container {
   align-items: center;
   justify-content: center;
   cursor: pointer;
-  transition: background-color 0.12s, border-color 0.12s, color 0.12s, box-shadow 0.12s;
+  transition: background-color var(--dur-fast), border-color var(--dur-fast), color var(--dur-fast), box-shadow var(--dur-fast);
 }
 
 .kb-key.arabic {
@@ -3380,7 +3380,7 @@ html.light-theme .sticky-search-container {
 }
 /* Skeleton muncul berurutan agar terasa hidup (Fase 7 v117) */
 .skeleton-card:nth-child(2) { animation-delay: 0.06s; }
-.skeleton-card:nth-child(3) { animation-delay: 0.12s; }
+.skeleton-card:nth-child(3) { animation-delay: var(--dur-fast); }
 .skeleton-card:nth-child(4) { animation-delay: 0.18s; }
 
 @keyframes skeletonIn {
