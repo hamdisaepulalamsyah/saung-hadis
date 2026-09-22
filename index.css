@@ -2829,7 +2829,7 @@ html.light-theme .sticky-search-container {
   }
 
   .tahqiq-matan-arabic.arabic {
-    font-size: 21px;
+    font-size: 20px;
     line-height: 2.25;
     padding-block: 0.25em;
     letter-spacing: 0;
@@ -2964,7 +2964,7 @@ html.light-theme .sticky-search-container {
   }
 
   .hadis-text.arabic {
-    font-size: 19px;
+    font-size: 20px;
     line-height: 2.25;
   }
 
@@ -3196,7 +3196,7 @@ html.light-theme .sticky-search-container {
 
 .matan-diff-arabic-text {
   font-family: var(--font-arabic);
-  font-size: 21px;
+  font-size: 24px;
   line-height: 2.25;
   direction: rtl;
   text-align: right;
@@ -3582,7 +3582,7 @@ html.light-theme .sticky-search-container {
   }
   .toast {
     max-width: 100%;
-    font-size: 12.5px;
+    font-size: 13px;
     padding: var(--space-3) var(--space-4);
   }
 }
@@ -3678,7 +3678,7 @@ html.light-theme .sticky-search-container {
   padding-top: 2px;
 }
 .mushannif-val {
-  font-size: 13.5px;
+  font-size: 14px;
   font-weight: 500;
   color: var(--studio-primary);
   line-height: 1.7;
@@ -3706,7 +3706,7 @@ html.light-theme .sticky-search-container {
 
 /* --- Kartu Faedah (fawaid) --- */
 .fawaid-para {
-  font-size: 14.5px;
+  font-size: 15px;
   line-height: 1.85;
   color: var(--studio-secondary);
   margin: 0 0 14px;
@@ -4446,7 +4446,7 @@ html.anim-js .orb-node.orb-enter-css {
   }
   .orb-level { width: 20px; height: 20px; font-size: 11px; }
   .orb-name {
-    font-size: 12.5px;
+    font-size: 13px;
     line-height: 1.45;
     /* Nama panjang dibatasi 2 baris agar rantai tetap rapi */
     display: -webkit-box;
