@@ -171,28 +171,30 @@ di light mode = 4.55:1 (margin hanya 0.05 di atas ambang). **Tidak diubah**
 karena sudah lulus; dicatat agar tidak ada perubahan nilai `--studio-muted`
 light yang menurunkannya di bawah 4.5:1.
 
-### F2. Touch target < 44px — 🔴 **DEFECT NYATA (belum diperbaiki)**
+### F2. Touch target < 44px — 🟡 **SEBAGIAN DIPERBAIKI (v138)**
 `docs/AGENTS.md` mewajibkan: *"Touch target minimal 44×44px untuk semua elemen
-yang bisa diklik/tap."* Namun ditemukan 8 elemen interaktif di bawah ambang:
+yang bisa diklik/tap."* Ditemukan 8 elemen interaktif di bawah ambang.
 
-| Baris | Elemen | min-height | Konteks |
-|---|---|---|---|
-| `index.css:2724` | `.empty-action` | 40px | tombol empty state |
-| `index.css:3017-3019` | `.tahqiq-btn-action.font-step-btn` | **36px** | tombol A−/A+ di mobile |
-| `index.css:3208` | `.matan-diff-mobile-nav .diff-nav-btn` | 40px | navigasi diff |
-| `index.css:3937` | `.history-chip` | **32px** | chip riwayat pencarian |
-| `index.css:4061` | `.nuqqad-expand-btn` | **36px** | tombol "tampilkan penilai lain" |
-| `index.css:4671` | `.arab-preset-seg` | 34px | preset font Arab |
-| `index.css:4712` | `.arab-preset-fine` | 34px | A−/A+ penyetel halus |
+**Sudah diperbaiki (v138) — 2 yang paling parah:**
+| Elemen | Sebelum | Sesudah |
+|---|---|---|
+| `.history-chip` (`index.css:3935`) | **32px** | **44px** ✅ |
+| `.tahqiq-btn-action.font-step-btn` override mobile (`index.css:3017`) | **36px** | **44px** ✅ |
 
-Catatan: `.arab-preset-seg`/`.arab-preset-fine` punya *override*
-`@media (pointer: coarse) { min-height: 40px }` (`index.css:4736-4740`) →
-**40px di layar sentuh, masih di bawah 44px**.
+Catatan: `.font-step-btn` versi desktop memang sudah 44px; yang salah adalah
+override di media query mobile yang mengecilkannya jadi 36px. Kini disamakan.
 
-Yang **paling parah**: `.history-chip` (32px) dan tombol A−/A+ matan (36px) —
-keduanya sering dipakai di HP.
+**Belum diperbaiki (menunggu keputusan lanjutan) — 6 elemen:**
+| Baris | Elemen | min-height |
+|---|---|---|
+| `index.css:2735` | `.empty-action` | 40px |
+| `index.css:3221` | `.matan-diff-mobile-nav .diff-nav-btn` | 40px |
+| `index.css:4074` | `.nuqqad-expand-btn` | 36px |
+| `index.css:4684` | `.arab-preset-seg` | 34px |
+| `index.css:4725` | `.arab-preset-fine` | 34px |
+| `index.css:4752` | `.arab-preset-*` (`pointer: coarse`) | 40px |
 
-### F3. Fokus keyboard (`outline: none`) — 🟡 **2 dari 5 tanpa pengganti**
+### F3. Fokus keyboard (`outline: none`) — ✅ **SUDAH DIPERBAIKI (v138)**
 Lima elemen mematikan outline. Status penggantinya:
 
 | Elemen | `outline:none` | Pengganti fokus | Verdict |
@@ -200,11 +202,12 @@ Lima elemen mematikan outline. Status penggantinya:
 | `.search-input` | L619 | `.search-box:focus-within` (L604) | ✅ aman |
 | `.rawi-search-input` | L2119 | `:focus { border-color: accent }` | ✅ aman |
 | `.notes-textarea` | L3093 | `.notes-textarea:focus` (L3099) | ✅ aman |
-| **`.book-search-input`** | L1899 | — (parent `.book-search-container` **tanpa** `:focus-within`) | 🔴 **hilang** |
-| **`#palette-search-input`** | L2566 | parent `.palette-search-box` **tanpa** `:focus-within` | 🔴 **hilang** |
+| `.book-search-input` | L1899 | **`.book-search-container:focus-within`** (baru, v138) | ✅ diperbaiki |
+| `#palette-search-input` | L2566 | **`.palette-search-box:focus-within`** (baru, v138) | ✅ diperbaiki |
 
-`focus-within` hanya dipakai **1×** di seluruh `index.css` (L604).
-Akibatnya pengguna keyboard bisa kehilangan jejak posisi di 2 kolom pencarian.
+Kedua perbaikan memakai token yang sudah ada (`--studio-accent`,
+`--studio-accent-subtle`) dan mengikuti pola `.search-box:focus-within` yang
+sudah dipakai — jadi tidak menambah gaya baru. `focus-within` naik dari 1 → 3.
 
 ### F4. Kenyamanan baca — ✅ cukup
 - `max-width: 68ch` dipakai di `.fawaid-para` (L3776) — sudah ideal untuk baca.
@@ -215,11 +218,11 @@ Akibatnya pengguna keyboard bisa kehilangan jejak posisi di 2 kolom pencarian.
 
 ---
 
-## G. USUL BARU DARI AUDIT KENYAMANAN (belum dieksekusi)
+## G. USUL DARI AUDIT KENYAMANAN — STATUS (v138)
 
-1. **Naikkan 8 touch target ke 44px** (F2) — melanggar aturan repo sendiri.
-   Prioritas tertinggi dari audit kenyamanan.
-2. **Tambah `:focus-within`** untuk `.book-search-container` (F3).
-3. **Tambah `:focus-visible`** untuk `#palette-search-input` / parent-nya (F3).
-
-Semua belum dikerjakan; menunggu keputusan Bos.
+1. **Naikkan touch target ke 44px** (F2) — 🟡 **SEBAGIAN SELESAI.**
+   2 terparah (`.history-chip` 32px, `.font-step-btn` 36px) sudah 44px.
+   Sisa 6 elemen (40px/36px/34px) **belum** — menunggu keputusan lanjutan Bos.
+2. **`:focus-within` untuk `.book-search-container`** (F3) — ✅ **SELESAI (v138).**
+3. **Penanda fokus untuk `#palette-search-input`** (F3) — ✅ **SELESAI (v138)**
+   via `.palette-search-box:focus-within`.
