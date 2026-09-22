@@ -291,12 +291,17 @@ dan isinya khusus `.arab-preset-*`. Tidak ada aturan umum seperti
 
 ---
 
-## I. USUL DARI AUDIT HALAMAN (belum dieksekusi)
+## I. USUL DARI AUDIT HALAMAN — STATUS (v140)
 
-1. **Tambah `min-height: 44px`** ke 4 chip interaktif di H2
-   (`.rawi-filter-chip`, `.book-toggle-btn`, `.bab-hadith-chip`,
-   `.mushannif-toggle-btn`).
-2. **(Opsional) Aturan sentuh global** di `@media (pointer: coarse)` agar
-   masalah serupa tidak terulang pada komponen baru.
-
-Belum dikerjakan; menunggu keputusan Bos.
+1. **Tambah `min-height: 44px`** ke 4 chip interaktif di H2 —
+   🟡 **SEBAGIAN SELESAI (v140).** Sesuai keputusan Bos
+   ("hanya yang paling sering dipakai dulu"):
+   | Elemen | Sebelum | Sesudah |
+   |---|---|---|
+   | `.rawi-filter-chip` (9× dipakai) | ~26px | **44px** ✅ |
+   | `.book-toggle-btn` (4× dipakai) | ~32px | **44px** ✅ |
+   | `.bab-hadith-chip` (3× dipakai) | ~24px | belum |
+   | `.mushannif-toggle-btn` (1× dipakai) | ~21px | belum |
+2. **(Opsional) Aturan sentuh global** — ❌ **TIDAK diambil** (keputusan Bos:
+   perbaiki per-elemen saja). Akar masalah H3 karena itu **masih ada** dan
+   bisa terulang pada komponen baru; dicatat sebagai risiko yang diketahui.
