@@ -438,7 +438,7 @@ function initSearchWorker() {
   if (typeof Worker === 'undefined') return;
   try {
     if (searchWorker) return;
-    searchWorker = new Worker('searchWorker.js?v=146');
+    searchWorker = new Worker('searchWorker.js?v=147');
     searchWorker.onmessage = function(event) {
       const data = event.data;
       if (!data) return;
@@ -3601,9 +3601,6 @@ function renderBookmarks() {
   if (bookmarks.length === 0) {
     container.innerHTML = `
       <div class="empty">
-        <div class="empty-icon" style="margin-bottom:0.75rem;">
-          <svg width="40" height="40" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" style="color:var(--studio-muted);"><path d="M19 21l-7-5-7 5V5a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2z"></path></svg>
-        </div>
         <h3>Daftar Kajian Kosong</h3>
         <p>Anda belum menyimpan hadis ke dalam daftar kajian. Cari hadis dan klik ikon bookmark di pojok kartu hasil pencarian.</p>
         <button class="ui-btn-quiet" style="margin-top: 1.5rem;" onclick="showPage('cari')">Cari Hadis Sekarang</button>
@@ -7069,7 +7066,6 @@ function renderSearchHistory() {
   if (history.length === 0) {
     container.innerHTML = `
       <div class="empty">
-        <div class="empty-icon"><svg width="38" height="38" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg></div>
         <h3>Mulai Pencarian Hadis</h3>
         <p>Ketik kata kunci potongan hadis atau nama sahabat dalam bahasa Arab maupun terjemahan Indonesia di kolom atas.</p>
       </div>
@@ -7083,7 +7079,6 @@ function renderSearchHistory() {
 
   container.innerHTML = `
       <div class="empty" style="padding-top: 2.5rem;">
-        <div class="empty-icon"><svg width="38" height="38" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg></div>
         <h3>Saung Hadis</h3>
       <p style="margin-bottom: 2rem;">Ketik kata kunci potongan hadis dalam bahasa Arab maupun Indonesia di kolom atas.</p>
       
