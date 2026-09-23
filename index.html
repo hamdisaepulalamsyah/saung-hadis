@@ -102,7 +102,8 @@
     })();
   </script>
   
-  <link rel="icon" type="image/png" href="icon_512.png">
+  <!-- v146: berkas ini sebenarnya JPEG (1024x1024), bukan PNG — type diselaraskan. -->
+  <link rel="icon" type="image/jpeg" href="icon_512.png">
   <link rel="shortcut icon" href="icon_512.png">
 
   <!-- KRITIKAL CSS (v130): gaya minimum agar layar awal (latar + header)
@@ -129,8 +130,8 @@
     .hadis-text.arabic, .arabic { font-family: 'Amiri', 'Scheherazade New', serif; }
   </style>
 
-  <link rel="stylesheet" href="tokens.css?v=145">
-  <link rel="stylesheet" href="index.css?v=145">
+  <link rel="stylesheet" href="tokens.css?v=146">
+  <link rel="stylesheet" href="index.css?v=146">
   
   <!-- PWA & Apple Web App support -->
   <link rel="manifest" href="manifest.json">
@@ -140,7 +141,7 @@
   <meta name="apple-mobile-web-app-title" content="Saung Hadis">
   <link rel="apple-touch-icon" href="icon_512.png">
   <meta name="theme-color" content="#0e1015">
-  <meta name="version" content="v145">
+  <meta name="version" content="v146">
   <!-- Optimasi (v126): lucide DIHAPUS (0 pemakaian, tadinya blocking dari CDN).
        Pragma/Expires cache-buster juga dihapus - Vercel sudah atur via header. -->
 </head>
@@ -698,8 +699,8 @@
   </div>
 </footer>
 
-<script src="anim.js?v=145" defer></script>
-<script src="app.js?v=145" defer></script>
+<script src="anim.js?v=146" defer></script>
+<script src="app.js?v=146" defer></script>
 
 <!-- Mobile Bottom Navigation (Streamlined 5 Core Tabs) -->
 <nav class="mobile-bottom-nav">
@@ -820,10 +821,10 @@
 <!-- RAWI EXPLORER PROFILE OVERLAY -->
 <div id="rawi-profile-overlay" style="display:none; position:fixed; inset:0; z-index:10000;"></div>
 
-<!-- Aggressive SW Cache Synchronizer (v145) -->
+<!-- Aggressive SW Cache Synchronizer (v146) -->
 <script>
 (function() {
-  var EXPECTED_SW = "saung-hadis-cache-v145";
+  var EXPECTED_SW = "saung-hadis-cache-v146";
   var saved = localStorage.getItem("sw_version");
   if (saved !== EXPECTED_SW) {
     localStorage.setItem("sw_version", EXPECTED_SW);
