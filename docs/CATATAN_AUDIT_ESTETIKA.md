@@ -543,3 +543,52 @@ Diperiksa agar penghapusan ~10,5 KB di v142 tidak meninggalkan referensi rusak:
 
 **Usul yang masih terbuka: hanya 1** — aturan sentuh global di
 `@media (pointer: coarse)` (ditolak pemilik; dicatat sebagai risiko diketahui).
+---
+
+## Q. AUDIT LANJUTAN — TEMA TERANG & STRUKTUR HEADING (v143)
+
+### Q1. Tema terang (light mode) — ✅ SANGAT BAIK
+Diperiksa karena seluruh pekerjaan sebelumnya divalidasi terutama pada tema gelap.
+
+- **Paritas token: 97/97.** Setiap token yang ada di `[data-theme="dark"]`
+  juga di-override di `html.light-theme, [data-theme="light"]` — **tidak ada
+  token yang tertinggal** (0 selisih). Ini hasil yang kuat.
+- **rgba hardcoded: 12**, semuanya **pasangan tema yang benar**:
+  | Nilai | Pasangan |
+  |---|---|
+  | `rgba(14, 16, 21, …)` (gelap) | `rgba(248, 250, 252, …)` (terang) |
+  | `rgba(0, 0, 0, 0.65/0.75)` (backdrop modal) | sengaja sama di kedua tema |
+
+  Dipakai pada `.header`, `.header.is-scrolled`, `.sticky-search-container`,
+  `.mobile-bottom-nav` — semuanya punya varian `html.light-theme` masing-masing.
+- **Mekanisme tema konsisten:** `tokens.css:194-195` memakai
+  `html.light-theme, [data-theme="light"]` (dua-duanya), dan JS
+  (`app.js:6353-6354`) menetapkan **kelas sekaligus atribut** — jadi tahan
+  terhadap salah satu jalur gagal. `:root` menangani tema gelap sebagai default.
+
+**Kesimpulan Q1:** tidak ada temuan. Tema terang sehat.
+
+### Q2. Struktur heading — 🟡 ADA 3 MASALAH (belum diperbaiki)
+Diperiksa hierarki `<h1>`–`<h6>` untuk navigasi pembaca layar & SEO.
+
+**Distribusi:** `h1` 5× · `h2` 5× · `h3` 12× · `h4` 8×.
+
+| # | Masalah | Detail |
+|---|---|---|
+| 1 | **5 buah `<h1>`** | `pg-beranda`, `pg-jelajah`, `pg-perawi`, `pg-favorit`, `pg-tentang` masing-masing punya `h1`. Idealnya **satu `h1` per dokumen** (SPA satu dokumen). Saat ini wajar untuk pola SPA multi-halaman, tetapi setiap `h1` ada di dalam `.page` yang disembunyikan (`display:none`) — sehingga pada praktiknya hanya satu yang aktif. **Risiko rendah.** |
+| 2 | **`pg-cari` tidak punya `h1`** | Halaman dimulai dari `h3` ("Mulai Pencarian Hadis") — melompat dari level dokumen langsung ke `h3`. Sebelumnya (`index.html:559`) elemen ini `h3` di dalam `.empty`. **Perlu diperbaiki** (mis. jadikan `h2`) atau beri `h1` untuk halaman. |
+| 3 | **Lompatan `h2` → `h4`** | Di `pg-tentang`: `h2` ("Metodologi Verifikasi Digital") langsung diikuti `h4` ("Normalisasi Harakat…") **tanpa `h3`**. Terjadi 2× (juga pada blok "Zero-Generation AI"). **Perlu diperbaiki** (ubah `h4` → `h3`). |
+
+**Catatan:** `h4` di `index.html:168` ("Saung Hadis" pada overlay pemuatan)
+berada **di luar** `.page` mana pun, jadi tidak mengganggu hierarki halaman.
+
+---
+
+## R. USUL DARI AUDIT LANJUTAN (belum dieksekusi)
+
+1. **Perbaiki `pg-cari`** agar tidak mulai dari `h3` (ubah ke `h2`, atau
+   tambah `h1` halaman).
+2. **Ratakan lompatan `h2`→`h4`** di `pg-tentang` (ubah `h4` → `h3`).
+
+Keduanya **perubahan tag heading saja** — tidak menyentuh teks, warna, atau
+tata letak. Menunggu keputusan Bos.
