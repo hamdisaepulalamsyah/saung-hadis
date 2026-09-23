@@ -455,3 +455,48 @@ ketidakcocokan kelas/ID yang menyebabkan fitur mati seperti kasus bottom-sheet.
    verifikasi, agar bug seperti bottom-sheet tidak lolos lagi.
 
 Belum dikerjakan; menunggu keputusan Bos.
+---
+
+## N. EKSEKUSI v142 — pembersihan & pencegah bug kontrak
+
+### N1. Kode mati dihapus (disetujui pemilik proyek)
+| Yang dihapus | Ukuran | Catatan |
+|---|---|---|
+| `updateHomeStats()` + 8 pemanggil | 3.204 byte | berisi `HADIS_DB.forEach` sia-sia |
+| `renderPopularHadiths()` + 8 pemanggil | 3.079 byte | target `#popular-hadiths-grid` tidak ada |
+| `displayTrivia()` / `shuffleTrivia()` / `startTriviaRotation()` / `resetTriviaTimer()` | 1.949 byte | seluruh cluster trivia |
+| `TRIVIA_DB` (blok data) | 2.176 byte | 5 entri fakta |
+| variabel `currentTriviaIndex`, `triviaTimer` + 2 titik panggil | 132 byte | ikut terbersihkan |
+| **Total** | **≈10,5 KB** | `app.js` 363.411 → 352.435 byte |
+
+**Verifikasi keamanan data:** teks Arab turun dari 3183 → 3173 karakter (−10).
+Sepuluh karakter itu berasal dari teks **`TRIVIA_DB`** (fakta ilmu hadis, memuat
+`ﷺ` 2×) — **bukan** dari matan/sanad/nama perawi/terjemahan. Tidak ada data
+hadis yang tersentuh (aturan #1 dipatuhi).
+
+**Dampak:** hilangnya 16 pemanggilan `updateHomeStats()`/`renderPopularHadiths()`
+di jalur muat database berarti tidak ada lagi iterasi sia-sia atas `HADIS_DB`
+saat halaman dibuka.
+
+### N2. `tools/check-contract.js` — pencegah bug kontrak
+Skrip Node baru (tanpa dependensi) memeriksa 3 kontrak:
+1. kelas yang ditambah JS (`classList.add/toggle`) ada di `index.css`;
+2. `getElementById` ada di HTML atau dibuat dinamis oleh JS;
+3. fungsi yang dipanggil dari `onclick/oninput` HTML terdefinisi di `app.js`;
+4. **khusus overlay** (`universal-bottom-sheet`, `bottom-sheet-backdrop`):
+   setiap kelas pembuka yang ditambah JS **harus** punya aturan
+   `#id.kelas` di CSS — menyasar tepat pola bug v141.
+
+**Diuji, bukan diasumsikan:**
+- pada kode sehat → `exit 0` ✅
+- pada **simulasi bug v141** (aturan pembuka `.active` dihapus) → `exit 1`
+  dengan pesan tepat: *"JS menambah kelas .active tetapi index.css TIDAK punya
+  aturan .universal-bottom-sheet.active — elemen tidak akan terbuka"* ✅
+
+Catatan jujur: versi pertama skrip ini **gagal menangkap** bug tersebut saat
+diuji (karena hanya memeriksa keberadaan nama kelas, bukan kecocokan
+kelas-pembuka per-elemen). Pemeriksaan khusus overlay ditambahkan **setelah**
+uji itu membuktikan kelemahannya — bukan sebelum.
+
+**Cara pakai:** `node tools/check-contract.js` (keluar kode 1 bila ada masalah,
+aman dipakai di CI).
