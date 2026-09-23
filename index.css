@@ -2686,6 +2686,7 @@ html.light-theme .sticky-search-container {
   color: var(--studio-muted);
 }
 
+.empty h2,
 .empty h3 {
   font-size: 1.15rem;
   font-weight: 700;
@@ -3478,6 +3479,7 @@ html.light-theme .sticky-search-container {
   padding: var(--space-4);
 }
 
+.method-card h3,
 .method-card h4 {
   font-size: 14px;
   font-weight: 700;
