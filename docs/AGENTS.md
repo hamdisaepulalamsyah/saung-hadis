@@ -63,6 +63,38 @@ Peta bagiannya:
 - **Satu file = satu tanggung jawab.** Jangan gabungkan logic search,
   render, dan storage dalam satu file besar.
 
+## 📐 Skala Spasi — dan Pengecualian yang Disengaja
+
+> Ditambahkan setelah audit v151/v152. **Baca ini sebelum "merapikan" angka
+> padding/margin apa pun.**
+
+Aturan dasarnya: spacing **layout** memakai kelipatan 4px
+(`--space-1` … `--space-24` di `tokens.css`). Ini berlaku untuk padding
+container, gap antar-section, dan margin antar-blok.
+
+**Namun tidak semua angka ganjil itu kelalaian.** Audit menemukan 142 nilai
+di luar kelipatan 4px di `index.css`, dan **0 di antaranya aman diubah** —
+semuanya punya alasan. Yang **sengaja dipertahankan**:
+
+| Nilai | Dipakai untuk | Kenapa jangan "dibulatkan" ke 4px |
+| --- | --- | --- |
+| `2px` | padding vertikal badge/pill (`2px 8px`) | Badge jadi 17px → 21px (+23%), terlihat gemuk & berat di sebelah teks 11px |
+| `5px` | padding vertikal input kecil | Menyeimbangkan `border: 2px` — mengubahnya membuat kontrol terlihat tidak simetris |
+| `6px` | gap ikon ↔ teks (47 tempat) | 6→8px melebarkan hampir semua baris UI; UI terasa longgar/"bloated" |
+| `7px` | padding vertikal `.nav a` | Dipilih agar tinggi nav tepat 44px dengan font 14px |
+| `10px` | padding horizontal kontrol | 10→12px melebarkan tombol secara seragam |
+| `14px` | padding horizontal tombol | 14→16px melebarkan tombol secara seragam |
+| `1px` | hairline & offset negatif (`margin: -1px`) | Mengubahnya menggeser garis/tepi 1px |
+
+**Aturan praktisnya:** kalau angka ganjil itu muncul karena **ada bilangan
+ganjil lain di persamaan** (mis. `border: 2px`, tinggi target `44px`) atau
+karena **proporsi optis** (badge ramping, gap rapat), maka **itu benar** —
+jangan diubah. Normalisasi buta ke 4px justru **merusak** keseimbangan yang
+sudah dipikirkan.
+
+Kalau memang menemukan spacing yang salah, ubah **hanya yang itu**, jelaskan
+alasannya, jangan sekalian menyapu seluruh file.
+
 ## 📁 Struktur yang Dipakai
 
 ```
