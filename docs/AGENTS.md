@@ -88,6 +88,47 @@ saung-hadis/
    saya dulu**, jangan diam-diam dilanggar atau diam-diam diubah supaya
    "terlihat sesuai".
 
+## ✂️ Perubahan Bedah (Surgical Changes)
+
+> Diadaptasi dari prinsip *andrej-karpathy-skills* (MIT) — disesuaikan dengan
+> aturan Saung Hadis.
+
+**Sentuh hanya yang perlu. Bersihkan hanya kekacauanmu sendiri.**
+
+- **Uji setiap baris:** setiap baris yang diubah harus bisa dilacak langsung
+  ke permintaan saya. Kalau tidak bisa — jangan diubah.
+- **Jangan "memperbaiki" kode sebelahnya.** Jangan rapikan kode, komentar,
+  atau format di sekitar perubahan hanya karena sekilas "kurang bagus".
+- **Jangan refaktor yang tidak rusak.** Ikuti gaya yang sudah ada, walaupun
+  kamu akan menulisnya berbeda.
+- **Kalau menemukan kode mati/kode aneh yang tidak berhubungan → sebutkan,
+  jangan hapus.** (Sudah sejalan dengan aturan #7: ide/temuan ditulis, tidak
+  langsung dikerjakan.)
+- **Kalau perubahanmu MEMBUAT kode jadi yatim** (variabel/fungsi/kelas yang
+  jadi tidak terpakai gara-gara editmu) → **hapus milikmu itu**, itu tanggung
+  jawabmu. Tapi **jangan** hapus kode mati yang sudah ada sebelumnya kecuali
+  saya minta.
+
+## ✅ Kriteria Sukses & Verifikasi
+
+> Diadaptasi dari prinsip "Goal-Driven Execution" — melengkapi aturan #3
+> (sebutkan file yang diubah).
+
+Sebelum menyatakan pekerjaan selesai, sertakan **cara membuktikannya**:
+
+- **Untuk tugas dengan langkah:** tulis ringkas `langkah → cara verifikasi`,
+  lalu jalankan verifikasinya, jangan hanya diklaim.
+- **Untuk perbaikan bug:** sebutkan cara memastikan bug-nya benar-benar pergi
+  (mis. skenario yang tadi gagal, sekarang berhasil).
+- **Untuk perubahan tampilan/CSS:** jalankan pemeriksaan yang tersedia di repo
+  ini (`node tools/check-contract.js`, `node --check`, cek brace seimbang,
+  hitung teks Arab agar tidak hilang).
+- **Jangan mengklaim "sudah beres" tanpa bukti.** Kalau tidak bisa
+  memverifikasi sendiri (mis. butuh mata manusia / browser), **katakan terus
+  terang** apa yang belum terverifikasi dan apa yang harus saya cek.
+- **Kalau verifikasi gagal → laporkan apa adanya**, jangan dibulatkan jadi
+  "berhasil sebagian".
+
 ## 📌 Fase Saat Ini
 
 > Update baris ini setiap kali pindah fase.
