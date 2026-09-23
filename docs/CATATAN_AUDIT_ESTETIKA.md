@@ -305,3 +305,66 @@ dan isinya khusus `.arab-preset-*`. Tidak ada aturan umum seperti
 2. **(Opsional) Aturan sentuh global** — ❌ **TIDAK diambil** (keputusan Bos:
    perbaiki per-elemen saja). Akar masalah H3 karena itu **masih ada** dan
    bisa terulang pada komponen baru; dicatat sebagai risiko yang diketahui.
+
+---
+
+## J. BUG FUNGSIONAL — Profil Perawi tidak muncul di mobile (v141)
+
+Dilaporkan pemilik proyek: "di mobile tidak bisa melihat profil perawi di
+silsilah sanad".
+
+### Penyebab (terbukti dari kode)
+Ketidakcocokan nama kelas antara JS dan CSS — bukan masalah data/desain.
+
+| Berkas | Isi | Kelas |
+|---|---|---|
+| `app.js` `openBottomSheet()` (lama) | `sheet.classList.add('active')` | `.active` |
+| `index.css:2347` (lama) | `.universal-bottom-sheet.open { visibility: visible }` | `.open` |
+| `index.css` aturan `.universal-bottom-sheet.active` | **tidak ada (0)** | — |
+
+Karena tidak ada aturan `.active`, sheet **tetap** pada keadaan dasar:
+`transform: translateY(100%)` + `visibility: hidden`. Jadi di mobile
+(`window.innerWidth <= 768`) `showRawiDetail()` memanggil `openBottomSheet()`,
+tetapi panelnya **tidak pernah terlihat**. **Backdrop juga kena:** JS menambah
+`.active`, sedangkan CSS hanya punya `display: none` tanpa aturan pembuka.
+
+Catatan: bug ini kemungkinan **muncul sebagai efek samping perbaikan v129**
+(yang menambahkan `visibility: hidden` + `pointer-events: none` untuk mencegah
+sheet menangkap sentuhan). Saat itu kelas pembuka tidak diuji ulang.
+
+### Perbaikan (v141)
+- `app.js`: `openBottomSheet()`/`closeBottomSheet()` kini memakai **`.open`**
+  (sesuai kontrak CSS) **dan tetap menambah/menghapus `.active`** sebagai
+  jaring pengaman.
+- `index.css`: aturan pembuka sheet diperluas menjadi
+  `.universal-bottom-sheet.open, .universal-bottom-sheet.active`.
+- `index.css`: ditambah `.bottom-sheet-backdrop.open,
+  .bottom-sheet-backdrop.active { display: block }` — aturan ini sebelumnya
+  **tidak ada sama sekali**.
+
+### Verifikasi
+- `app.js` & `index.css` brace seimbang; `node --check app.js` lulus.
+- Siklus buka/tutup diuji: `open` menambah `.open`+`.active`, `close`
+  menghapus keduanya; CSS mendukung kedua kelas.
+
+---
+
+## K. PERUBAHAN FOOTER (v141, permintaan pemilik proyek)
+
+Keluhan: "footer terasa ramai". Permintaan: hilangkan keramaian, tetapi
+**wordmark "saunghadis" tetap ada** dan dibuat **lebih kecil** sebagai penanda
+ikonik.
+
+**Dibuang:** `.footer-tagline` (kalimat deskripsi), `.footer-links`
+(6 tautan navigasi), `.footer-divider` (garis pembatas).
+
+**Dipertahankan & diperkecil:**
+| Elemen | Sebelum | Sesudah |
+|---|---|---|
+| `.footer-brand-name` (wordmark) | 15px, `--studio-primary` | **12px**, `--studio-muted`, opacity 0.75 |
+| `.footer-copy` | 13px | **11px**, opacity 0.8 |
+| Padding footer | `space-8 space-5 space-6` | **`space-6 space-5`** |
+
+Wordmark tetap memakai `.logo-accent` sehingga "hadis" tetap berwarna aksen —
+menjaga identitas tanpa menambah keramaian. Catatan: aturan `.footer-copy strong`
+sempat **terduplikasi** setelah penyuntingan dan sudah dibersihkan.
