@@ -445,7 +445,7 @@ ketidakcocokan kelas/ID yang menyebabkan fitur mati seperti kasus bottom-sheet.
 
 ---
 
-## M. USUL DARI AUDIT KONTRAK (belum dieksekusi)
+## M. USUL DARI AUDIT KONTRAK — ✅ DIEKSEKUSI (lihat bagian N, v142)
 
 1. **Bersihkan 3 fungsi mati** (`updateHomeStats`, `renderPopularHadiths`,
    `displayTrivia`) beserta pemanggilnya (8× + 8× + 2×) dan `TRIVIA_DB`.
@@ -454,7 +454,7 @@ ketidakcocokan kelas/ID yang menyebabkan fitur mati seperti kasus bottom-sheet.
 2. Pertimbangkan menambah **pemeriksaan kontrak** JS↔HTML ke rutinitas
    verifikasi, agar bug seperti bottom-sheet tidak lolos lagi.
 
-Belum dikerjakan; menunggu keputusan Bos.
+✅ Sudah dikerjakan — lihat bagian N (v142).
 ---
 
 ## N. EKSEKUSI v142 — pembersihan & pencegah bug kontrak
@@ -584,14 +584,14 @@ berada **di luar** `.page` mana pun, jadi tidak mengganggu hierarki halaman.
 
 ---
 
-## R. USUL DARI AUDIT LANJUTAN (belum dieksekusi)
+## R. USUL DARI AUDIT LANJUTAN — ✅ DIEKSEKUSI (lihat bagian S, v144)
 
 1. **Perbaiki `pg-cari`** agar tidak mulai dari `h3` (ubah ke `h2`, atau
    tambah `h1` halaman).
 2. **Ratakan lompatan `h2`→`h4`** di `pg-tentang` (ubah `h4` → `h3`).
 
 Keduanya **perubahan tag heading saja** — tidak menyentuh teks, warna, atau
-tata letak. Menunggu keputusan Bos.
+tata letak. ✅ Sudah dikerjakan — lihat bagian S (v144).
 ---
 
 ## S. EKSEKUSI v144 & TEMUAN LANJUTAN
@@ -647,7 +647,7 @@ saat pemeliharaan nanti. Bukan bug.
 
 ---
 
-## T. USUL LANJUTAN (belum dieksekusi)
+## T. USUL LANJUTAN — ⏹️ DITUTUP (lihat bagian U, keputusan pemilik)
 
 1. **Ubah 9 `<h3>` empty-state di `app.js` → `h2`** agar konsisten dengan
    `pg-cari`. **Perlu perhatian**: `buildEmptyState` (L1897) dipakai banyak
@@ -655,7 +655,7 @@ saat pemeliharaan nanti. Bukan bug.
 2. **(Opsional) Ganti nama kelas `.trivia-btn`** → mis. `.ui-btn-quiet` agar
    tidak menyesatkan. Butuh ubah HTML + app.js + CSS sekaligus.
 
-Menunggu keputusan Bos.
+⏹️ Ditutup — keputusan pemilik: dibiarkan (lihat bagian U).
 ---
 
 ## U. HASIL KEPUTUSAN LANJUTAN (v145)
@@ -740,7 +740,7 @@ membacanya sama sekali.
 
 ---
 
-## W. USUL DARI AUDIT ASET (belum dieksekusi)
+## W. USUL DARI AUDIT ASET — ✅ DIEKSEKUSI (lihat bagian X, v146)
 
 1. **Perbaiki metadata ikon** — minimal ubah `"type"` di `manifest.json`
    menjadi `image/jpeg` agar cocok dengan berkas aslinya, dan selaraskan
@@ -753,7 +753,7 @@ membacanya sama sekali.
    ±1,09 MB) — tetapi penghapusan berkas biner perlu konfirmasi Bos, dan perlu
    dicek dulu apakah berkas ini disiapkan untuk fitur mendatang.
 
-Menunggu keputusan Bos.
+✅ Sudah dikerjakan — lihat bagian X (v146).
 ---
 
 ## X. EKSEKUSI v146 — metadata ikon & aset yatim
