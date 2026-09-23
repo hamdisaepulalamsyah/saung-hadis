@@ -2570,6 +2570,15 @@ html.light-theme .sticky-search-container {
   border-radius: var(--radius-xs);
   color: var(--studio-muted);
   cursor: pointer;
+  /* Aksesibilitas keyboard (v151): elemen ini <button>, jadi perlu reset gaya
+     bawaan browser agar tampilannya tetap persis seperti lencana semula. */
+  line-height: inherit;
+  -webkit-appearance: none;
+  appearance: none;
+}
+.palette-esc-badge:hover {
+  border-color: var(--studio-accent);
+  color: var(--studio-primary);
 }
 
 .palette-results-box {
