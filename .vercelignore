@@ -20,3 +20,16 @@ shamela_chapters.json
 DESIGN.md
 *.bat
 admin/
+
+# --- v150: perkecil permukaan deploy (audit SEO/keamanan) ---
+# File dev/alat/docs tidak perlu diakses publik.
+dev/
+tools/
+docs/
+scratch/
+pipeline/
+data/
+.ngodingpakeai/
+.ngodingpakeai_models.json
+force_reset.html
+*.md

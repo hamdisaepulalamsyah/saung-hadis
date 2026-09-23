@@ -152,7 +152,7 @@
         {
           "type": "header",
           "key": "user-agent",
-          "value": ".*(bot|crawler|spider|facebookexternalhit|whatsapp|twitterbot|slackbot|telegrambot).*"
+          "value": ".*(bot|crawler|spider|chatgpt|openai|oai-|anthropic|claude|perplexity|cohere|meta-externalagent|bytespider|applebot|amazonbot|youbot|diffbot|google-extended|commoncrawl|facebookexternalhit|whatsapp|twitterbot|slackbot|telegrambot|linkedinbot|discordbot|bingbot|googlebot|duckduckbot|yandex|baiduspider|ia_archiver|semrush|ahrefs).*"
         }
       ],
       "destination": "/api/seo?jenis=hadis&id=:id"
@@ -167,7 +167,7 @@
         {
           "type": "header",
           "key": "user-agent",
-          "value": ".*(bot|crawler|spider|facebookexternalhit|whatsapp|twitterbot|slackbot|telegrambot).*"
+          "value": ".*(bot|crawler|spider|chatgpt|openai|oai-|anthropic|claude|perplexity|cohere|meta-externalagent|bytespider|applebot|amazonbot|youbot|diffbot|google-extended|commoncrawl|facebookexternalhit|whatsapp|twitterbot|slackbot|telegrambot|linkedinbot|discordbot|bingbot|googlebot|duckduckbot|yandex|baiduspider|ia_archiver|semrush|ahrefs).*"
         }
       ],
       "destination": "/api/seo?jenis=kitab&k=:kode"
@@ -182,7 +182,7 @@
         {
           "type": "header",
           "key": "user-agent",
-          "value": ".*(bot|crawler|spider|facebookexternalhit|whatsapp|twitterbot|slackbot|telegrambot).*"
+          "value": ".*(bot|crawler|spider|chatgpt|openai|oai-|anthropic|claude|perplexity|cohere|meta-externalagent|bytespider|applebot|amazonbot|youbot|diffbot|google-extended|commoncrawl|facebookexternalhit|whatsapp|twitterbot|slackbot|telegrambot|linkedinbot|discordbot|bingbot|googlebot|duckduckbot|yandex|baiduspider|ia_archiver|semrush|ahrefs).*"
         }
       ],
       "destination": "/api/seo?jenis=perawi&k=:kunci"

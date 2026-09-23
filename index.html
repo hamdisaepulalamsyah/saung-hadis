@@ -68,6 +68,25 @@
   <title>Saung Hadis · Ensiklopedia & Verifikasi Hadis</title>
   <meta name="description" content="Pencarian, verifikasi, dan visualisasi silsilah sanad hadis dari sumber terpercaya.">
   <base href="/">
+
+  <!-- SEO & Social metadata (v150) — ditambahkan untuk crawler & pratinjau tautan.
+       api/seo.js akan menimpa canonical/og:title/og:description/og:url per-halaman
+       untuk /hadis/:id, /kitab/:kode, dan /perawi/:kunci. -->
+  <link rel="canonical" href="https://saunghadis.web.id/">
+  <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1">
+
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="Saung Hadis">
+  <meta property="og:title" content="Saung Hadis · Ensiklopedia & Verifikasi Hadis">
+  <meta property="og:description" content="Pencarian, verifikasi, dan visualisasi silsilah sanad hadis dari Kutubut Tis‘ah — matan, terjemahan, sanad, dan takhrij.">
+  <meta property="og:url" content="https://saunghadis.web.id/">
+  <meta property="og:image" content="https://saunghadis.web.id/icon_512.png">
+  <meta property="og:locale" content="id_ID">
+
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Saung Hadis · Ensiklopedia & Verifikasi Hadis">
+  <meta name="twitter:description" content="Pencarian, verifikasi, dan visualisasi silsilah sanad hadis dari Kutubut Tis‘ah.">
+  <meta name="twitter:image" content="https://saunghadis.web.id/icon_512.png">
   
   <!-- Google Fonts Preconnect and Resource Hints -->
   <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -130,8 +149,8 @@
     .hadis-text.arabic, .arabic { font-family: 'Amiri', 'Scheherazade New', serif; }
   </style>
 
-  <link rel="stylesheet" href="tokens.css?v=149">
-  <link rel="stylesheet" href="index.css?v=149">
+  <link rel="stylesheet" href="tokens.css?v=150">
+  <link rel="stylesheet" href="index.css?v=150">
   
   <!-- PWA & Apple Web App support -->
   <link rel="manifest" href="manifest.json">
@@ -141,7 +160,7 @@
   <meta name="apple-mobile-web-app-title" content="Saung Hadis">
   <link rel="apple-touch-icon" href="icon_512.png">
   <meta name="theme-color" content="#0e1015">
-  <meta name="version" content="v149">
+  <meta name="version" content="v150">
   <!-- Optimasi (v126): lucide DIHAPUS (0 pemakaian, tadinya blocking dari CDN).
        Pragma/Expires cache-buster juga dihapus - Vercel sudah atur via header. -->
 </head>
@@ -698,9 +717,9 @@
   </div>
 </footer>
 
-<script src="anim.js?v=149" defer></script>
-<script src="saranEjaan.js?v=149" defer></script>
-<script src="app.js?v=149" defer></script>
+<script src="anim.js?v=150" defer></script>
+<script src="saranEjaan.js?v=150" defer></script>
+<script src="app.js?v=150" defer></script>
 
 <!-- Mobile Bottom Navigation (Streamlined 5 Core Tabs) -->
 <nav class="mobile-bottom-nav">
@@ -829,10 +848,10 @@
 <!-- RAWI EXPLORER PROFILE OVERLAY -->
 <div id="rawi-profile-overlay" style="display:none; position:fixed; inset:0; z-index:10000;"></div>
 
-<!-- Aggressive SW Cache Synchronizer (v149) -->
+<!-- Aggressive SW Cache Synchronizer (v150) -->
 <script>
 (function() {
-  var EXPECTED_SW = "saung-hadis-cache-v149";
+  var EXPECTED_SW = "saung-hadis-cache-v150";
   var saved = localStorage.getItem("sw_version");
   if (saved !== EXPECTED_SW) {
     localStorage.setItem("sw_version", EXPECTED_SW);

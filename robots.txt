@@ -1,3 +1,117 @@
+# ==========================================================================
+# robots.txt — Saung Hadis (https://saunghadis.web.id/)
+# ==========================================================================
+# Kebijakan (disetujui pemilik proyek):
+#   - Mesin pencari & crawler AI: DIIZINKAN untuk halaman PUBLIK (read-only).
+#   - Path PRIVAT/teknis: DIBLOKIR untuk SEMUA crawler.
+# Konten publik sudah tersedia sebagai HTML (lihat laporan audit SEO).
+# ==========================================================================
+
+# --- Aturan umum ----------------------------------------------------------
 User-agent: *
 Allow: /
+# Blokir path privat/teknis — bukan konten publik.
+Disallow: /admin/
+Disallow: /api/
+Disallow: /data/
+Disallow: /pipeline/
+Disallow: /scratch/
+Disallow: /dev/
+Disallow: /tools/
+Disallow: /docs/
+Disallow: /force_reset.html
+
+# --- Mesin pencari (diizinkan penuh, read-only) ---------------------------
+User-agent: Googlebot
+Allow: /
+
+User-agent: Googlebot-Image
+Allow: /
+
+User-agent: Bingbot
+Allow: /
+
+User-agent: DuckDuckBot
+Allow: /
+
+User-agent: Applebot
+Allow: /
+
+# --- Crawler AI: read-only untuk konten publik ----------------------------
+# Path privat tetap diblokir eksplisit agar tidak bergantung pada aturan "*".
+User-agent: GPTBot
+Allow: /
+Disallow: /admin/
+Disallow: /api/
+Disallow: /data/
+Disallow: /pipeline/
+Disallow: /dev/
+Disallow: /tools/
+Disallow: /force_reset.html
+
+User-agent: OAI-SearchBot
+Allow: /
+Disallow: /admin/
+Disallow: /api/
+Disallow: /data/
+Disallow: /pipeline/
+Disallow: /force_reset.html
+
+User-agent: ChatGPT-User
+Allow: /
+Disallow: /admin/
+Disallow: /api/
+Disallow: /data/
+Disallow: /pipeline/
+Disallow: /force_reset.html
+
+User-agent: ClaudeBot
+Allow: /
+Disallow: /admin/
+Disallow: /api/
+Disallow: /data/
+Disallow: /pipeline/
+Disallow: /force_reset.html
+
+User-agent: Claude-Web
+Allow: /
+Disallow: /admin/
+Disallow: /api/
+Disallow: /data/
+Disallow: /pipeline/
+Disallow: /force_reset.html
+
+User-agent: anthropic-ai
+Allow: /
+Disallow: /admin/
+Disallow: /api/
+Disallow: /data/
+Disallow: /pipeline/
+Disallow: /force_reset.html
+
+User-agent: PerplexityBot
+Allow: /
+Disallow: /admin/
+Disallow: /api/
+Disallow: /data/
+Disallow: /pipeline/
+Disallow: /force_reset.html
+
+User-agent: meta-externalagent
+Allow: /
+Disallow: /admin/
+Disallow: /api/
+Disallow: /data/
+Disallow: /pipeline/
+Disallow: /force_reset.html
+
+User-agent: cohere-ai
+Allow: /
+Disallow: /admin/
+Disallow: /api/
+Disallow: /data/
+Disallow: /pipeline/
+Disallow: /force_reset.html
+
+# --- Sitemap --------------------------------------------------------------
 Sitemap: https://saunghadis.web.id/sitemap.xml
