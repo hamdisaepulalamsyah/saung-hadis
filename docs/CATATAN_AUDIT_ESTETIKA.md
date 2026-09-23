@@ -368,3 +368,27 @@ ikonik.
 Wordmark tetap memakai `.logo-accent` sehingga "hadis" tetap berwarna aksen —
 menjaga identitas tanpa menambah keramaian. Catatan: aturan `.footer-copy strong`
 sempat **terduplikasi** setelah penyuntingan dan sudah dibersihkan.
+### J1. Dampak perbaikan ternyata LEBIH LUAS dari yang dilaporkan
+`openBottomSheet()` dipanggil **4 fitur**, jadi bug `.active` vs `.open` membuat
+**keempatnya** tidak pernah tampil di mobile (≤768px) — bukan hanya profil perawi:
+
+| Fitur | Lokasi pemanggil | Status sebelum v141 |
+|---|---|---|
+| Profil Perawi (silsilah sanad) | `app.js:5300` | ❌ tidak muncul |
+| Ekspor Sitasi Ilmiah | `app.js:5608` | ❌ tidak muncul |
+| Opsi Hadis (menu berbagi/salin) | `app.js:5677` | ❌ tidak muncul |
+| Koreksi Hadis (form laporan) | `app.js:5715` | ❌ tidak muncul |
+
+Perbaikan v141 memulihkan **keempatnya** sekaligus.
+
+### J2. Audit kelas menyeluruh — tidak ada mismatch lain
+Diperiksa **semua** `classList.add('…')` di `app.js` terhadap `index.css`
+untuk menemukan ketidakcocokan serupa. Hasil: **tidak ada lagi** yang bermasalah.
+Empat kandidat awal ternyata **positif palsu** (regex tidak mengenali selector
+majemuk):
+- `.light-theme` → ada sebagai `html.light-theme …` (L199, L224, L641, L2818)
+- `.view-a` / `.view-b` → ada sebagai `.matan-diff-grid.view-a …` (L3291, L3295)
+- `.show` pada toast → CSS tidak memakainya, tetapi **bukan bug**: kemunculan
+  toast dianimasikan oleh `@keyframes slideToast` pada `.toast` langsung
+  (`index.css:2756`). `showToast()` dipanggil **27×** dan berfungsi. `.show`
+  hanya sisa yang tidak berbahaya (dapat dibersihkan kapan saja, prioritas rendah).
