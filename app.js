@@ -369,8 +369,6 @@ async function ensureBabDbLoaded() {
   }
   return BAB_DB;
 }
-let currentTriviaIndex = -1;
-let triviaTimer = null;
 let activePage = 'beranda';
 let activeFilter = 'all';
 let currentSearchResults = [];
@@ -440,7 +438,7 @@ function initSearchWorker() {
   if (typeof Worker === 'undefined') return;
   try {
     if (searchWorker) return;
-    searchWorker = new Worker('searchWorker.js?v=141');
+    searchWorker = new Worker('searchWorker.js?v=142');
     searchWorker.onmessage = function(event) {
       const data = event.data;
       if (!data) return;
@@ -533,32 +531,7 @@ if (typeof DYNAMIC_HADIS_INDEX !== 'undefined' && Array.isArray(DYNAMIC_HADIS_IN
 // ==========================================================================
 // POJOK ILMU DATABASE (Verified Hadith trivia facts)
 // ==========================================================================
-const TRIVIA_DB = [
-  {
-    text: "Kodifikasi (pembukuan) hadis secara resmi dan massal pertama kali diprakarsai oleh Khalifah Umar bin Abdul Aziz (wafat 101 H). Beliau memerintahkan ulama besar Ibnu Syihab az-Zuhri dan Abu Bakar bin Hazm untuk menghimpun catatan-catatan hadis yang tersebar agar tidak hilang.",
-    source: "Rujukan: Fatḥ al-Bārī (Ibnu Ḥajar al-‘Asqalānī)"
-  },
-  {
-    text: "Perbedaan mendasar antara Hadis Nabawi dan Hadis Qudsi terletak pada sumber redaksinya. Pada Hadis Qudsi, makna dan kandungannya berasal dari Allah SWT sedangkan redaksinya disusun oleh Nabi Muhammad ﷺ. Sementara Hadis Nabawi, baik makna maupun redaksinya berasal dari Nabi ﷺ sendiri.",
-    source: "Rujukan: Muqaddimah ‘Ulūm al-Ḥadīth (Ibn al-Ṣalāḥ)"
-  },
-  {
-    text: "Tingkatan kesahihan hadis paling tinggi dinamakan 'Muttafaq 'Alaih' (Disepakati Bersama). Istilah ini disematkan khusus untuk hadis yang diriwayatkan oleh Imam al-Bukhari dalam Shahih-nya dan Imam Muslim dalam Shahih-nya dari sahabat yang sama serta lafaz atau maknanya sama.",
-    source: "Rujukan: Tadrīb ar-Rāwī (Imām al-Suyūṭī)"
-  },
-  {
-    text: "Sahabat Nabi yang paling banyak meriwayatkan hadis (disebut Muksirun) adalah Abu Hurairah رضي الله عنه, dengan riwayat sebanyak 5.374 hadis. Beliau sangat kuat ingatannya berkat doa khusus dari Nabi Muhammad ﷺ agar diberikan hafalan yang tidak pernah lupa.",
-    source: "Rujukan: Jawāmi‘ as-Sīrah (Ibn Ḥazm)"
-  },
-  {
-    text: "Dalam kajian sanad, dikenal istilah Sanad 'Ali (Tinggi) dan Sanad Nazil (Rendah). Sanad 'Ali adalah rantai transmisi yang memiliki jumlah perawi paling sedikit hingga sampai ke Nabi ﷺ. Sanad ini sangat diutamakan para ulama karena tingkat kesalahan perawi menjadi sangat minim.",
-    source: "Rujukan: Nuzhat al-Naẓar (Ibnu Ḥajar al-‘Asqalānī)"
-  },
-  {
-    text: "Hadis Mu'allaq adalah hadis yang gugur atau dibuang perawinya dari awal sanad (baik satu perawi atau lebih) secara berurutan. Sebaliknya, hadis Mursal adalah hadis yang gugur perawi di akhir sanadnya setelah Tabi'in (yaitu sahabat nabi tidak disebutkan).",
-    source: "Rujukan: Taysīr Muṣṭalaḥ al-Ḥadīth (Dr. Maḥmūd al-Ṭaḥḥān)"
-  }
-];
+
 
 // ==========================================================================
 let currentSearchQuery = "";
@@ -3238,64 +3211,6 @@ function switchTab(tab, btn) {
   }
 }
 
-// ==========================================================================
-// POJOK ILMU ROTATION SYSTEM (Fade-out, swap content, fade-in)
-// ==========================================================================
-function displayTrivia(index) {
-  const wrap = document.getElementById('trivia-content-wrap');
-  if (!wrap) return;
-  
-  // Transition Fade-out
-  wrap.style.opacity = '0';
-  
-  setTimeout(() => {
-    document.getElementById('trivia-text').textContent = TRIVIA_DB[index].text;
-    document.getElementById('trivia-source').textContent = TRIVIA_DB[index].source;
-    
-    // Transition Fade-in
-    wrap.style.opacity = '1';
-  }, 250);
-}
-
-function shuffleTrivia() {
-  resetTriviaTimer();
-  
-  let newIndex;
-  do {
-    newIndex = Math.floor(Math.random() * TRIVIA_DB.length);
-  } while (newIndex === currentTriviaIndex && TRIVIA_DB.length > 1);
-  
-  currentTriviaIndex = newIndex;
-  displayTrivia(currentTriviaIndex);
-}
-
-function startTriviaRotation() {
-  resetTriviaTimer();
-  // Optimasi (v125): hentikan rotasi saat tab tidak aktif (hemat CPU/baterai).
-  if (document.hidden) return;
-  triviaTimer = setInterval(() => {
-    // Jangan berputar bila halaman bukan beranda / tab tersembunyi.
-    if (document.hidden || activePage !== 'beranda') return;
-    currentTriviaIndex = (currentTriviaIndex + 1) % TRIVIA_DB.length;
-    displayTrivia(currentTriviaIndex);
-  }, 12000); // Ganti fakta otomatis tiap 12 detik
-}
-
-// Optimasi (v125): pause/resume rotasi trivia mengikuti visibilitas tab.
-if (typeof document !== 'undefined' && !window.__triviaVisBound) {
-  window.__triviaVisBound = true;
-  document.addEventListener('visibilitychange', () => {
-    if (document.hidden) resetTriviaTimer();
-    else if (activePage === 'beranda') startTriviaRotation();
-  });
-}
-
-function resetTriviaTimer() {
-  if (triviaTimer) {
-    clearInterval(triviaTimer);
-    triviaTimer = null;
-  }
-}
 
 // ==========================================================================
 // SEARCH DYNAMIC HIGHLIGHTER (Stabilo) & VIRTUAL ARABIC KEYBOARD HANDLERS
@@ -6691,8 +6606,6 @@ async function loadHadisDatabase() {
   
   if (isDatabaseLoaded) {
     console.log("Database sudah dimuat secara luring. Lewati proses memuat.");
-    updateHomeStats();
-    renderPopularHadiths();
     if (activePage === 'jelajah') {
       renderJelajah();
     }
@@ -6712,8 +6625,6 @@ async function loadHadisDatabase() {
     processSearchIndex(DYNAMIC_HADIS_INDEX);
     groupHadithsByBook();
     isDatabaseLoaded = true;
-    updateHomeStats();
-    renderPopularHadiths();
     if (activePage === 'jelajah') renderJelajah();
     if (pendingSearchQuery) { const q = pendingSearchQuery; pendingSearchQuery = null; runSearch(q); }
     setLoadProgress(100, "Siap!");
@@ -6726,8 +6637,6 @@ async function loadHadisDatabase() {
     processSearchIndex(DYNAMIC_HADIS_DB);
     groupHadithsByBook();
     isDatabaseLoaded = true;
-    updateHomeStats();
-    renderPopularHadiths();
     if (activePage === 'jelajah') renderJelajah();
     if (pendingSearchQuery) { const q = pendingSearchQuery; pendingSearchQuery = null; runSearch(q); }
     setLoadProgress(100, "Siap!");
@@ -6746,8 +6655,6 @@ async function loadHadisDatabase() {
       isDatabaseLoaded = true;
       console.log("Database index berhasil dimuat dari IndexedDB (Akses Offline Instan). Jumlah:", HADIS_DB.length);
       
-      updateHomeStats();
-      renderPopularHadiths();
       if (activePage === 'jelajah') {
         renderJelajah();
       }
@@ -6817,8 +6724,6 @@ async function loadHadisDatabase() {
           console.log("Database index berhasil dicache ke IndexedDB.");
         });
         
-        updateHomeStats();
-        renderPopularHadiths();
         if (activePage === 'jelajah') {
           renderJelajah();
         }
@@ -6844,8 +6749,6 @@ async function loadHadisDatabase() {
     processSearchIndex(DYNAMIC_HADIS_INDEX);
     groupHadithsByBook();
     isDatabaseLoaded = true;
-    updateHomeStats();
-    renderPopularHadiths();
     if (activePage === 'jelajah') {
       renderJelajah();
     }
@@ -6874,8 +6777,6 @@ async function loadHadisDatabase() {
       console.log("Database index dimuat sukses dari JS dinamis. Jumlah:", HADIS_DB.length);
       
       saveDatabaseToIndexedDB(DYNAMIC_HADIS_INDEX);
-      updateHomeStats();
-      renderPopularHadiths();
       if (activePage === 'jelajah') {
         renderJelajah();
       }
@@ -6926,132 +6827,6 @@ function hideLoadingOverlay(overlay) {
       overlay.remove();
     }, 500);
   }
-}
-
-function updateHomeStats() {
-  const hadisCountEl = document.getElementById('stat-hadis-count');
-  const kitabCountEl = document.getElementById('stat-kitab-count');
-  const ulamaCountEl = document.getElementById('stat-ulama-count');
-
-  if (hadisCountEl && HADIS_DB.length > 0) {
-    hadisCountEl.textContent = HADIS_DB.length.toLocaleString('id-ID');
-  }
-
-  // Hitung jumlah kitab dari GROUPED_BOOKS
-  if (kitabCountEl) {
-    const bookNamesCount = Object.keys(GROUPED_BOOKS).length;
-    if (bookNamesCount > 0) {
-      kitabCountEl.textContent = bookNamesCount.toLocaleString('id-ID');
-    }
-  }
-
-  // Hanya update stat ulama JIKA ada field ulama di database (bukan slim index)
-  // Jika tidak ada, biarkan hardcoded value di HTML (63.379)
-  let hasUlamaData = false;
-  let totalUlamaVerdicts = 0;
-  for (let i = 0; i < Math.min(HADIS_DB.length, 100); i++) {
-    if (HADIS_DB[i].ulama && Array.isArray(HADIS_DB[i].ulama) && HADIS_DB[i].ulama.length > 0) {
-      hasUlamaData = true;
-      break;
-    }
-  }
-  if (hasUlamaData) {
-    HADIS_DB.forEach(h => {
-      if (h.ulama && Array.isArray(h.ulama)) {
-        totalUlamaVerdicts += h.ulama.length;
-      }
-    });
-    if (ulamaCountEl) {
-      ulamaCountEl.textContent = totalUlamaVerdicts.toLocaleString('id-ID');
-    }
-  }
-  // Jika tidak ada ulama data (slim index), biarkan hardcoded value di HTML
-
-  // ============ DISTRIBUSI DERAJAT (ala Dorar) ============
-  const gradeRow = document.getElementById('grade-dist-row');
-  if (gradeRow) {
-    const counts = { sahih: 0, hasan: 0, dhaif: 0, maudu: 0 };
-    HADIS_DB.forEach(h => {
-      const ns = normalizeStatus(h.status);
-      if (ns === 'sahih' || ns === 'hasan_sahih') counts.sahih++;
-      else if (ns === 'hasan') counts.hasan++;
-      else if (ns === 'dhaif' || ns === 'dhaif_jiddan' || ns === 'munkar') counts.dhaif++;
-      else if (ns === 'maudu') counts.maudu++;
-    });
-    const total = counts.sahih + counts.hasan + counts.dhaif + counts.maudu;
-    if (total > 0) {
-      const pct = n => Math.round((n / total) * 100);
-      const chips = [
-        { label: 'Ṣaḥīḥ', n: counts.sahih, color: 'var(--grade-accent-shahih)', cls: 'b-sahih' },
-        { label: 'Ḥasan', n: counts.hasan, color: 'var(--grade-accent-dhaif)', cls: 'b-hasan' },
-        { label: 'Ḍa‘īf', n: counts.dhaif, color: 'var(--grade-accent-maudu)', cls: 'b-dhaif' },
-        { label: 'Mawḍū‘', n: counts.maudu, color: 'var(--grade-accent-maudu)', cls: 'b-maudu' }
-      ];
-      gradeRow.innerHTML = chips.map(c => `
-        <div class="grade-chip" style="display:inline-flex; align-items:center; gap:7px; padding:6px 13px; border-radius: var(--radius-full); background:${c.color}14; border:1px solid ${c.color}40; font-size:13px; font-weight:600; color:var(--studio-primary);">
-          <span class="badge ${c.cls}" style="font-size:11px; padding:2px 9px;">${c.label}</span>
-          <span style="color:var(--studio-primary);">${c.n.toLocaleString('id-ID')}</span>
-          <span style="font-size:11px; color:var(--studio-muted);">(${pct(c.n)}%)</span>
-        </div>
-      `).join('');
-      gradeRow.style.display = 'flex';
-    }
-  }
-}
-
-function renderPopularHadiths() {
-  const grid = document.getElementById('popular-hadiths-grid');
-  if (!grid) return;
-  
-  if (HADIS_DB.length === 0) {
-    grid.innerHTML = '<div style="grid-column: 1/-1; text-align: center; color: var(--studio-muted);">Belum ada data hadis terindeks.</div>';
-    return;
-  }
-  
-  // Take up to 4 hadiths from the active database to populate popular search cards
-  const populars = HADIS_DB.slice(0, 4);
-  
-  grid.innerHTML = populars.map((h, index) => {
-    let title = "Hadis Pilihan";
-    if (h.mukhrij && h.mukhrij.length > 0) {
-      const m = h.mukhrij[0];
-      const b_clean = m.b_translit ? m.b_translit.replace(/\s*\([^)]*\)/g, "").trim() : "";
-      title = "Tema: " + (b_clean || "Hadis");
-    } else if (h.sources && h.sources.length > 0) {
-      title = h.sources[0];
-    }
-    
-    // Get brief translation snippet
-    let transSnippet = h.terjemah || "";
-    if (transSnippet.length > 65) {
-      transSnippet = transSnippet.substring(0, 62) + '...';
-    }
-    
-    // Get brief Arabic snippet (first 5 words)
-    let arWords = h.arabic.trim().split(/\s+/);
-    let arSnippet = arWords.slice(0, 5).join(' ');
-    if (arWords.length > 5) arSnippet += '...';
-    
-    const icons = [
-      '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20M4 19.5A2.5 2.5 0 0 0 6.5 22H20M4 19.5V3.5A2.5 2.5 0 0 1 6.5 1H20v21H6.5a2.5 2.5 0 0 1-2.5-2.5z"/></svg>',
-      '<svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2l2.4 5.8L20 9l-5.6 1.6L12 16l-2.4-5.4L4 9l5.6-1.2z"/></svg>',
-      '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l2.2 5.2 5.8.6-4.4 4 1.3 5.8L12 15.9 7.1 18.6 8.4 12.8 4 8.8l5.8-.6z"/></svg>',
-      '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M14 3H6a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h11a2 2 0 0 0 2-2V8l-7-5z"/><path d="M14 3v5h5"/></svg>'
-    ];
-    const icon = icons[index % icons.length];
-    
-    const searchVal = h.sources && h.sources.length > 0 ? h.sources[0] : h.arabic.split(' ').slice(0, 3).join(' ');
-    const escapedSearchVal = escapeJsString(searchVal);
-    
-    return `
-      <div class="quick-card" onclick="quickSearch('${escapedSearchVal}', '${escapeJsString(String(h.id))}')">
-        <div class="qc-icon">${icon}</div>
-        <div class="qc-title">${escapeHtml(title)}</div>
-        <div class="qc-desc" style="font-size: 11px; color: var(--studio-muted); margin-top: 4px; line-height: 1.45; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden;">${escapeHtml(transSnippet)}</div>
-        <div class="qc-arabic" style="margin-top: auto; padding-top: 8px; font-size: 13px; font-weight: 500; opacity: 0.8; letter-spacing: -0.01em;">${escapeHtml(arSnippet)}</div>
-      </div>
-    `;
-  }).join('');
 }
 
 // ==========================================================================
@@ -7121,13 +6896,8 @@ function initializeApp() {
     }
   });
   
-  // Initialize Trivia System
-  shuffleTrivia();
-  startTriviaRotation();
   
   // Render initial homepage components immediately with fallback data (frame 1)
-  updateHomeStats();
-  renderPopularHadiths();
   
   // Database loading is triggered on-demand by user interaction, navigation, or deep-link
   let dbLoadScheduled = false;

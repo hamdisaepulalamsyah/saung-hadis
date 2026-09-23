@@ -129,8 +129,8 @@
     .hadis-text.arabic, .arabic { font-family: 'Amiri', 'Scheherazade New', serif; }
   </style>
 
-  <link rel="stylesheet" href="tokens.css?v=141">
-  <link rel="stylesheet" href="index.css?v=141">
+  <link rel="stylesheet" href="tokens.css?v=142">
+  <link rel="stylesheet" href="index.css?v=142">
   
   <!-- PWA & Apple Web App support -->
   <link rel="manifest" href="manifest.json">
@@ -140,7 +140,7 @@
   <meta name="apple-mobile-web-app-title" content="Saung Hadis">
   <link rel="apple-touch-icon" href="icon_512.png">
   <meta name="theme-color" content="#0e1015">
-  <meta name="version" content="v141">
+  <meta name="version" content="v142">
   <!-- Optimasi (v126): lucide DIHAPUS (0 pemakaian, tadinya blocking dari CDN).
        Pragma/Expires cache-buster juga dihapus - Vercel sudah atur via header. -->
 </head>
@@ -698,8 +698,8 @@
   </div>
 </footer>
 
-<script src="anim.js?v=141" defer></script>
-<script src="app.js?v=141" defer></script>
+<script src="anim.js?v=142" defer></script>
+<script src="app.js?v=142" defer></script>
 
 <!-- Mobile Bottom Navigation (Streamlined 5 Core Tabs) -->
 <nav class="mobile-bottom-nav">
@@ -820,10 +820,10 @@
 <!-- RAWI EXPLORER PROFILE OVERLAY -->
 <div id="rawi-profile-overlay" style="display:none; position:fixed; inset:0; z-index:10000;"></div>
 
-<!-- Aggressive SW Cache Synchronizer (v141) -->
+<!-- Aggressive SW Cache Synchronizer (v142) -->
 <script>
 (function() {
-  var EXPECTED_SW = "saung-hadis-cache-v141";
+  var EXPECTED_SW = "saung-hadis-cache-v142";
   var saved = localStorage.getItem("sw_version");
   if (saved !== EXPECTED_SW) {
     localStorage.setItem("sw_version", EXPECTED_SW);
