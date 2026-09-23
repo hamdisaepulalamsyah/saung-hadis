@@ -373,10 +373,13 @@ html.light-theme .header.is-scrolled {
   border-color: var(--studio-accent);
 }
 
+/* Footer (v141) — disederhanakan atas permintaan pemilik proyek:
+   tagline, navigasi, dan pembatas dibuang karena terasa ramai.
+   Tersisa: wordmark kecil sebagai penanda ikonik + satu baris hak cipta. */
 .footer {
   border-top: 1px solid var(--studio-border);
   background: var(--studio-surface);
-  padding: var(--space-8) var(--space-5) var(--space-6);
+  padding: var(--space-6) var(--space-5);
   margin-top: auto;
   text-align: center;
 }
@@ -387,74 +390,30 @@ html.light-theme .header.is-scrolled {
   display: flex;
   flex-direction: column;
   align-items: center;
-  gap: var(--space-5);
-}
-
-/* Identitas singkat (v137) — hierarki tipografi, tanpa warna/gradien baru. */
-.footer-brand {
-  display: flex;
-  flex-direction: column;
-  align-items: center;
   gap: var(--space-2);
-  max-width: 480px;
 }
 
+/* Wordmark kecil & redup — tetap ada sebagai tanda ikonik, tidak menonjol. */
 .footer-brand-name {
   font-family: var(--font-heading);
-  font-size: 15px;
+  font-size: 12px;
   font-weight: 700;
-  letter-spacing: -0.01em;
-  color: var(--studio-primary);
-}
-
-.footer-tagline {
-  font-size: 13px;
-  line-height: 1.6;
+  letter-spacing: 0.02em;
   color: var(--studio-muted);
-  margin: 0;
-}
-
-/* Navigasi kaki halaman (v137) — pakai properti logis & touch target >=44px. */
-.footer-links {
-  display: flex;
-  flex-wrap: wrap;
-  justify-content: center;
-  gap: var(--space-1) var(--space-4);
-}
-
-.footer-links a {
-  display: inline-flex;
-  align-items: center;
-  min-height: 44px;
-  padding: 0 var(--space-2);
-  font-size: 13px;
-  font-weight: 500;
-  color: var(--studio-secondary);
-  text-decoration: none;
-  border-radius: var(--radius-sm);
-  transition: color var(--dur-fast) ease;
-}
-
-.footer-links a:hover,
-.footer-links a:focus-visible {
-  color: var(--studio-accent);
-}
-
-/* Pembatas tipis — sesuai anjuran konstitusi ("use dividers"). */
-.footer-divider {
-  width: 100%;
-  max-width: 520px;
-  height: 1px;
-  background: var(--studio-border);
+  opacity: 0.75;
+  user-select: none;
 }
 
 .footer-copy {
-  font-size: 13px;
+  font-size: 11px;
   color: var(--studio-muted);
+  opacity: 0.8;
+  margin: 0;
 }
 
 .footer-copy strong {
-  color: var(--studio-primary);
+  color: var(--studio-secondary);
+  font-weight: 600;
 }
 
 /* --------------------------------------------------------------------------
@@ -2323,6 +2282,13 @@ html.light-theme .sticky-search-container {
   display: none;
 }
 
+/* Bug fix v141: aturan `.open` sebelumnya TIDAK ADA, padahal openBottomSheet()
+   memberi kelas `.open`/`.active`. Akibatnya backdrop tak pernah muncul. */
+.bottom-sheet-backdrop.open,
+.bottom-sheet-backdrop.active {
+  display: block;
+}
+
 .universal-bottom-sheet {
   position: fixed;
   bottom: 0;
@@ -2344,7 +2310,9 @@ html.light-theme .sticky-search-container {
   will-change: transform;
 }
 
-.universal-bottom-sheet.open {
+/* Bug fix v141: `.active` ikut didukung karena JS lama memakai kelas itu. */
+.universal-bottom-sheet.open,
+.universal-bottom-sheet.active {
   transform: translateY(0);
   visibility: visible;
   pointer-events: auto;

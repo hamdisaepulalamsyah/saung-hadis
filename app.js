@@ -440,7 +440,7 @@ function initSearchWorker() {
   if (typeof Worker === 'undefined') return;
   try {
     if (searchWorker) return;
-    searchWorker = new Worker('searchWorker.js?v=140');
+    searchWorker = new Worker('searchWorker.js?v=141');
     searchWorker.onmessage = function(event) {
       const data = event.data;
       if (!data) return;
@@ -5357,7 +5357,13 @@ function openBottomSheet(title, htmlContent) {
   if (titleEl) titleEl.textContent = title || "Detail";
   contentEl.innerHTML = htmlContent;
   
+  // Bug fix v141: CSS memakai selector `.open` (lihat index.css:2347) tetapi JS
+  // sebelumnya menambah `.active` -> tidak ada aturan yang cocok, sehingga sheet
+  // TIDAK PERNAH muncul di mobile (tetap visibility:hidden). Kini memakai `.open`,
+  // dan `.active` tetap ditambahkan sebagai jaring pengaman bila ada CSS lain.
+  backdrop.classList.add('open');
   backdrop.classList.add('active');
+  sheet.classList.add('open');
   sheet.classList.add('active');
   document.body.style.overflow = 'hidden';
 
@@ -5370,8 +5376,8 @@ function openBottomSheet(title, htmlContent) {
 function closeBottomSheet() {
   const sheet = document.getElementById('universal-bottom-sheet');
   const backdrop = document.getElementById('bottom-sheet-backdrop');
-  if (sheet) sheet.classList.remove('active');
-  if (backdrop) backdrop.classList.remove('active');
+  if (sheet) { sheet.classList.remove('open'); sheet.classList.remove('active'); }
+  if (backdrop) { backdrop.classList.remove('open'); backdrop.classList.remove('active'); }
   document.body.style.overflow = '';
 }
 
