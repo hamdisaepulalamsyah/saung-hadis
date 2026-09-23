@@ -592,3 +592,67 @@ berada **di luar** `.page` mana pun, jadi tidak mengganggu hierarki halaman.
 
 Keduanya **perubahan tag heading saja** — tidak menyentuh teks, warna, atau
 tata letak. Menunggu keputusan Bos.
+---
+
+## S. EKSEKUSI v144 & TEMUAN LANJUTAN
+
+### S1. Perbaikan heading (disetujui) — ✅ SELESAI
+| Perubahan | Jumlah |
+|---|---|
+| `pg-cari`: `h3` → `h2` | 1 |
+| `pg-tentang` `.method-card`: `h4` → `h3` | 4 |
+| `pg-tentang` blok Zero-Generation: `h4` → `h3` | 3 |
+
+CSS ikut disesuaikan agar **tampilan tidak berubah**: `.empty h2, .empty h3`
+dan `.method-card h3, .method-card h4` sama-sama distyling (tag lama tetap
+didukung).
+
+**Hasil verifikasi:** tidak ada lagi lompatan level heading.
+- `pg-cari`: `h2` (tidak lagi mulai dari h3)
+- `pg-tentang`: `h1 h2 h2 h3 h3 h3 h3 h2 h3 h3 h3 h2 h3` — **0 lompatan**
+
+### S2. TEMUAN: 9 `<h3>` di *empty state* yang dibuat JavaScript
+Saat mengaudit halaman Kajian, ditemukan **9 heading `<h3>`** yang dirender
+JS di dalam container `.empty` — semuanya adalah **judul pertama** yang dilihat
+pengguna pada keadaan itu, sehingga semestinya `h2` (konsisten dengan `pg-cari`
+yang baru diperbaiki):
+
+| Baris (`app.js`) | Judul |
+|---|---|
+| `1734` | Memuat Database Hadis… |
+| `1848` | Terjadi Kesalahan |
+| `1897` | `${title}` (helper `buildEmptyState`) |
+| `3607` | Daftar Kajian Kosong |
+| `4068` | Database Hadis Kosong |
+| `4843` | Memuat Detail Hadis… |
+| `6338` | Hadis Belum Tersedia Offline |
+| `7073` | Mulai Pencarian Hadis |
+| `7087` | Saung Hadis |
+
+**Kenapa penting:** ada satu di `index.html` (`pg-cari`) yang **sudah** diubah
+ke `h2`, tetapi **9 pasangannya di JS masih `h3`** — jadi keadaan awal halaman
+(kosong/memuat) dan keadaan berisi kini **tidak konsisten** level headingnya.
+CATATAN: `buildEmptyState` (`L1897`) adalah helper yang dipakai banyak tempat,
+jadi satu perubahan di sana berdampak luas (perlu diperiksa khusus).
+
+### S3. TEMUAN: kelas `.trivia-btn` namanya menyesatkan
+Setelah fitur trivia dihapus (v142), kelas `.trivia-btn` **masih dipakai 2
+tombol yang tidak berhubungan**:
+- `index.html:590` → tombol "Pasang Aplikasi" (PWA install)
+- `app.js:3609` → tombol "Cari Hadis Sekarang" pada empty state Kajian
+
+Kelas masih berfungsi (didefinisikan di `index.css:4041`), tetapi **namanya
+keliru** — menyebut fitur yang sudah tidak ada. Berpotensi membingungkan
+saat pemeliharaan nanti. Bukan bug.
+
+---
+
+## T. USUL LANJUTAN (belum dieksekusi)
+
+1. **Ubah 9 `<h3>` empty-state di `app.js` → `h2`** agar konsisten dengan
+   `pg-cari`. **Perlu perhatian**: `buildEmptyState` (L1897) dipakai banyak
+   tempat — periksa dulu semua pemakainya.
+2. **(Opsional) Ganti nama kelas `.trivia-btn`** → mis. `.ui-btn-quiet` agar
+   tidak menyesatkan. Butuh ubah HTML + app.js + CSS sekaligus.
+
+Menunggu keputusan Bos.
