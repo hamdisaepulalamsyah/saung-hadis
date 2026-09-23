@@ -656,3 +656,32 @@ saat pemeliharaan nanti. Bukan bug.
    tidak menyesatkan. Butuh ubah HTML + app.js + CSS sekaligus.
 
 Menunggu keputusan Bos.
+---
+
+## U. HASIL KEPUTUSAN LANJUTAN (v145)
+
+### U1. 9 empty-state `<h3>` di JS — ❌ **DIBIARKAN (keputusan pemilik)**
+Pemilik proyek memilih **mempertahankan `h3`** untuk judul empty state di
+`app.js` (bagian S2). Konsekuensinya dicatat apa adanya:
+- `pg-cari` (`index.html`) sudah `h2`, sedangkan 9 empty-state di `app.js`
+  tetap `h3` → **levelnya tidak seragam**.
+- Tampilan **tidak** terpengaruh (CSS `.empty h2, .empty h3` sama).
+- **Tidak diubah lagi** kecuali ada keputusan baru.
+
+### U2. Kelas `.trivia-btn` → `.ui-btn-quiet` — ✅ **SELESAI (v145)**
+Diganti di **3 berkas** (total 4 penggantian):
+
+| Berkas | Lokasi |
+|---|---|
+| `index.css:4041, 4063` | definisi + `:hover` |
+| `index.html:590` | tombol "Pasang Aplikasi" (PWA) |
+| `app.js:3609` | tombol "Cari Hadis Sekarang" (empty state Kajian) |
+
+**Verifikasi:** sisa `.trivia-btn` = **0**; `.ui-btn-quiet` = 4 (konsisten
+dengan definisi CSS-nya). `app.js` lulus `node --check`; brace seimbang;
+`tools/check-contract.js` → 0 pelanggaran.
+
+**Alasan nama:** konvensi proyek memakai pola `<tujuan>-btn`. Karena tombol ini
+tombol "diam" serbaguna (dipakai bersama `.export-btn`, `.pg-btn`,
+`.quick-copy-btn`), nama `.ui-btn-quiet` dipilih agar netral dan tidak lagi
+merujuk fitur trivia yang sudah dihapus.
