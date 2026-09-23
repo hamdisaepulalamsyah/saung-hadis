@@ -438,7 +438,7 @@ function initSearchWorker() {
   if (typeof Worker === 'undefined') return;
   try {
     if (searchWorker) return;
-    searchWorker = new Worker('searchWorker.js?v=148');
+    searchWorker = new Worker('searchWorker.js?v=149');
     searchWorker.onmessage = function(event) {
       const data = event.data;
       if (!data) return;

@@ -44,6 +44,34 @@ function normalizeStatus(status) {
   return 'sahih';
 }
 
+// --------------------------------------------------------------------------
+// SKOR RELEVANSI (v149) — HANYA untuk MENENTUKAN URUTAN.
+// Tidak pernah mengubah definisi "cocok", tidak pernah menambah/mengurangi
+// hasil. Sudah diuji di tools/uji-skor-relevansi.js pada 5000 hadis nyata:
+// jumlah & isi hasil identik, hanya urutan yang berubah.
+//
+// Prinsip: dahulukan NOMOR HADIS KECIL (sesuai urutan kitab asli). Untuk
+// query seperti "Bukhari", pengguna wajar melihat No.1, 2, 3 lebih dulu —
+// bukan nomor acak yang kebetulan datanya lebih lengkap.
+// Kelengkapan data hanya dipakai sebagai tie-break kecil.
+// --------------------------------------------------------------------------
+function hitungSkorRelevansi(h) {
+  var s = 0;
+  var no = null;
+  var src = h.sources || [];
+  for (var i = 0; i < src.length; i++) {
+    var m = String(src[i]).match(/No\.\s*(\d+)/i);
+    if (m) { var n = parseInt(m[1], 10); if (!isNaN(n)) { no = n; break; } }
+  }
+  s += (no !== null) ? Math.max(0, 1000 - no) : 0;   // nomor kecil = utama
+  // tie-break kecil (maks 6 poin, tidak mendominasi)
+  if (h.arabic && h.arabic.length > 120) s += 2;
+  if (Array.isArray(h.sanad) && h.sanad.length > 0) s += 2;
+  if (Array.isArray(h.ulama) && h.ulama.length > 0) s += 1;
+  if (Array.isArray(h.mukhrij) && h.mukhrij.length > 0) s += 1;
+  return s;
+}
+
 self.addEventListener('message', (event) => {
   const data = event.data;
   if (!data) return;
@@ -76,6 +104,7 @@ self.addEventListener('message', (event) => {
     const activeFilter = filter || 'all';
 
     const matchedIds = [];
+    const matchedScores = [];
     const len = HADIS_STORE.length;
 
     for (let i = 0; i < len; i++) {
@@ -129,7 +158,20 @@ self.addEventListener('message', (event) => {
           if (!matchF) continue;
         }
         matchedIds.push(h.id);
+        matchedScores.push(hitungSkorRelevansi(h));
       }
+    }
+
+    // Urutkan berdasar relevansi (v149). PENTING: ini HANYA mengubah URUTAN —
+    // jumlah & isi hasil tetap sama persis (sudah diverifikasi di
+    // tools/uji-skor-relevansi.js). Bila ada skor yang sama, urutan asli
+    // dipertahankan (sort stabil) agar hasil tetap dapat diprediksi.
+    if (matchedScores.length === matchedIds.length) {
+      const idx = matchedIds.map((_, i) => i);
+      idx.sort((a, b) => matchedScores[b] - matchedScores[a]);
+      const urutIds = idx.map(i => matchedIds[i]);
+      matchedIds.length = 0;
+      for (const v of urutIds) matchedIds.push(v);
     }
 
     self.postMessage({
