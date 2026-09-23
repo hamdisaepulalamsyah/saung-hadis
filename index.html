@@ -149,8 +149,8 @@
     .hadis-text.arabic, .arabic { font-family: 'Amiri', 'Scheherazade New', serif; }
   </style>
 
-  <link rel="stylesheet" href="tokens.css?v=150">
-  <link rel="stylesheet" href="index.css?v=150">
+  <link rel="stylesheet" href="tokens.css?v=151">
+  <link rel="stylesheet" href="index.css?v=151">
   
   <!-- PWA & Apple Web App support -->
   <link rel="manifest" href="manifest.json">
@@ -160,7 +160,7 @@
   <meta name="apple-mobile-web-app-title" content="Saung Hadis">
   <link rel="apple-touch-icon" href="icon_512.png">
   <meta name="theme-color" content="#0e1015">
-  <meta name="version" content="v150">
+  <meta name="version" content="v151">
   <!-- Optimasi (v126): lucide DIHAPUS (0 pemakaian, tadinya blocking dari CDN).
        Pragma/Expires cache-buster juga dihapus - Vercel sudah atur via header. -->
 </head>
@@ -287,7 +287,7 @@
     </div>
     <div class="kutub-grid">
       <!-- 01. Sahih Al-Bukhari -->
-      <div class="kutub-card" onclick="selectBook('Ṣaḥīḥ al-Bukhārī'); showPage('jelajah', true);">
+      <div class="kutub-card" role="button" tabindex="0" aria-label="Buka kitab Ṣaḥīḥ al-Bukhārī" onclick="selectBook('Ṣaḥīḥ al-Bukhārī'); showPage('jelajah', true);" onkeydown="kutubCardKeydown(event, 'Ṣaḥīḥ al-Bukhārī')">
         <div class="kutub-card-top">
           <span class="kutub-num">01</span>
           <span class="kutub-count">7.563 Hadis</span>
@@ -307,7 +307,7 @@
       </div>
 
       <!-- 02. Sahih Muslim -->
-      <div class="kutub-card" onclick="selectBook('Ṣaḥīḥ Muslim'); showPage('jelajah', true);">
+      <div class="kutub-card" role="button" tabindex="0" aria-label="Buka kitab Ṣaḥīḥ Muslim" onclick="selectBook('Ṣaḥīḥ Muslim'); showPage('jelajah', true);" onkeydown="kutubCardKeydown(event, 'Ṣaḥīḥ Muslim')">
         <div class="kutub-card-top">
           <span class="kutub-num">02</span>
           <span class="kutub-count">7.500 Hadis</span>
@@ -327,7 +327,7 @@
       </div>
 
       <!-- 03. Jami' at-Tirmidhi -->
-      <div class="kutub-card" onclick="selectBook('Jāmi‘ at-Tirmidhī'); showPage('jelajah', true);">
+      <div class="kutub-card" role="button" tabindex="0" aria-label="Buka kitab Jāmi‘ at-Tirmidhī" onclick="selectBook('Jāmi‘ at-Tirmidhī'); showPage('jelajah', true);" onkeydown="kutubCardKeydown(event, 'Jāmi‘ at-Tirmidhī')">
         <div class="kutub-card-top">
           <span class="kutub-num">03</span>
           <span class="kutub-count">3.956 Hadis</span>
@@ -347,7 +347,7 @@
       </div>
 
       <!-- 04. Sunan Abi Dawud -->
-      <div class="kutub-card" onclick="selectBook('Sunan Abī Dāwud'); showPage('jelajah', true);">
+      <div class="kutub-card" role="button" tabindex="0" aria-label="Buka kitab Sunan Abī Dāwud" onclick="selectBook('Sunan Abī Dāwud'); showPage('jelajah', true);" onkeydown="kutubCardKeydown(event, 'Sunan Abī Dāwud')">
         <div class="kutub-card-top">
           <span class="kutub-num">04</span>
           <span class="kutub-count">5.274 Hadis</span>
@@ -367,7 +367,7 @@
       </div>
 
       <!-- 05. Sunan an-Nasā'ī -->
-      <div class="kutub-card" onclick="selectBook('Sunan an-Nasā’ī'); showPage('jelajah', true);">
+      <div class="kutub-card" role="button" tabindex="0" aria-label="Buka kitab Sunan an-Nasā’ī" onclick="selectBook('Sunan an-Nasā’ī'); showPage('jelajah', true);" onkeydown="kutubCardKeydown(event, 'Sunan an-Nasā’ī')">
         <div class="kutub-card-top">
           <span class="kutub-num">05</span>
           <span class="kutub-count">5.758 Hadis</span>
@@ -387,7 +387,7 @@
       </div>
 
       <!-- 06. Sunan Ibn Mājah -->
-      <div class="kutub-card" onclick="selectBook('Sunan Ibn Mājah'); showPage('jelajah', true);">
+      <div class="kutub-card" role="button" tabindex="0" aria-label="Buka kitab Sunan Ibn Mājah" onclick="selectBook('Sunan Ibn Mājah'); showPage('jelajah', true);" onkeydown="kutubCardKeydown(event, 'Sunan Ibn Mājah')">
         <div class="kutub-card-top">
           <span class="kutub-num">06</span>
           <span class="kutub-count">4.341 Hadis</span>
@@ -407,7 +407,7 @@
       </div>
 
       <!-- 07. Muwaṭṭa’ Mālik -->
-      <div class="kutub-card" onclick="selectBook('Muwaṭṭa’ Mālik'); showPage('jelajah', true);">
+      <div class="kutub-card" role="button" tabindex="0" aria-label="Buka kitab Muwaṭṭa’ Mālik" onclick="selectBook('Muwaṭṭa’ Mālik'); showPage('jelajah', true);" onkeydown="kutubCardKeydown(event, 'Muwaṭṭa’ Mālik')">
         <div class="kutub-card-top">
           <span class="kutub-num">07</span>
           <span class="kutub-count">1.850 Hadis</span>
@@ -427,7 +427,7 @@
       </div>
 
       <!-- 08. Musnad Ahmad -->
-      <div class="kutub-card" onclick="selectBook('Musnad Aḥmad'); showPage('jelajah', true);">
+      <div class="kutub-card" role="button" tabindex="0" aria-label="Buka kitab Musnad Aḥmad" onclick="selectBook('Musnad Aḥmad'); showPage('jelajah', true);" onkeydown="kutubCardKeydown(event, 'Musnad Aḥmad')">
         <div class="kutub-card-top">
           <span class="kutub-num">08</span>
           <span class="kutub-count">27.647 Hadis</span>
@@ -447,7 +447,7 @@
       </div>
 
       <!-- 09. Sunan ad-Darimi -->
-      <div class="kutub-card" onclick="selectBook('Sunan ad-Dārimī'); showPage('jelajah', true);">
+      <div class="kutub-card" role="button" tabindex="0" aria-label="Buka kitab Sunan ad-Dārimī" onclick="selectBook('Sunan ad-Dārimī'); showPage('jelajah', true);" onkeydown="kutubCardKeydown(event, 'Sunan ad-Dārimī')">
         <div class="kutub-card-top">
           <span class="kutub-num">09</span>
           <span class="kutub-count">3.500 Hadis</span>
@@ -717,9 +717,9 @@
   </div>
 </footer>
 
-<script src="anim.js?v=150" defer></script>
-<script src="saranEjaan.js?v=150" defer></script>
-<script src="app.js?v=150" defer></script>
+<script src="anim.js?v=151" defer></script>
+<script src="saranEjaan.js?v=151" defer></script>
+<script src="app.js?v=151" defer></script>
 
 <!-- Mobile Bottom Navigation (Streamlined 5 Core Tabs) -->
 <nav class="mobile-bottom-nav">
@@ -851,7 +851,7 @@
 <!-- Aggressive SW Cache Synchronizer (v150) -->
 <script>
 (function() {
-  var EXPECTED_SW = "saung-hadis-cache-v150";
+  var EXPECTED_SW = "saung-hadis-cache-v151";
   var saved = localStorage.getItem("sw_version");
   if (saved !== EXPECTED_SW) {
     localStorage.setItem("sw_version", EXPECTED_SW);

@@ -438,7 +438,7 @@ function initSearchWorker() {
   if (typeof Worker === 'undefined') return;
   try {
     if (searchWorker) return;
-    searchWorker = new Worker('searchWorker.js?v=150');
+    searchWorker = new Worker('searchWorker.js?v=151');
     searchWorker.onmessage = function(event) {
       const data = event.data;
       if (!data) return;
@@ -4334,6 +4334,17 @@ function selectBook(bookName) {
   renderJelajah();
   const kode = kitabKodeDari(bookName);
   if (kode) pushRoute('/kitab/' + kode);
+}
+
+// Aksesibilitas keyboard (WCAG 2.1.1): kartu kitab memakai role="button" sehingga
+// wajib bisa diaktifkan dengan Enter maupun Space. Space di-`preventDefault()`
+// agar halaman tidak ikut ter-scroll. Dipanggil dari atribut onkeydown kartu.
+function kutubCardKeydown(event, bookName) {
+  if (!event) return;
+  if (event.key !== 'Enter' && event.key !== ' ' && event.key !== 'Spacebar') return;
+  event.preventDefault();
+  selectBook(bookName);
+  showPage('jelajah', true);
 }
 
 function backToBookGrid() {
