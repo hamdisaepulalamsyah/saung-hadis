@@ -438,7 +438,7 @@ function initSearchWorker() {
   if (typeof Worker === 'undefined') return;
   try {
     if (searchWorker) return;
-    searchWorker = new Worker('searchWorker.js?v=147');
+    searchWorker = new Worker('searchWorker.js?v=148');
     searchWorker.onmessage = function(event) {
       const data = event.data;
       if (!data) return;
@@ -1891,13 +1891,40 @@ function buildEmptyState(opts) {
   const actions = (o.actions || []).map(a =>
     `<button type="button" class="empty-action" onclick="${a.onclick}">${escapeHtml(a.label)}</button>`
   ).join('');
+
+  // Saran perbaikan ejaan nama kitab (modul saranEjaan.js).
+  // HANYA informatif — tidak mengubah hasil pencarian. Aman bila modul absen.
+  let saranHtml = '';
+  try {
+    const q = String(o.suggestFor || '').trim();
+    if (q && window.SaungSaranEjaan && typeof window.SaungSaranEjaan.saranKitab === 'function') {
+      const saran = window.SaungSaranEjaan.saranKitab(q);
+      if (saran) {
+        saranHtml = `<p class="empty-suggest">Mungkin maksud Anda: <button type="button" class="empty-suggest-btn" onclick="doSearchFromSuggestion('${escapeJsString(saran)}')">${escapeHtml(saran)}</button>?</p>`;
+      }
+    }
+  } catch (_) {}
+
   return `
     <div class="empty">
       <div class="empty-icon"><svg width="38" height="38" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">${icon}</svg></div>
       <h3>${title}</h3>
       ${desc ? `<p>${desc}</p>` : ''}
+      ${saranHtml}
       ${actions ? `<div class="empty-actions">${actions}</div>` : ''}
     </div>`;
+}
+
+// Jalankan pencarian ulang dari tombol "Mungkin maksud Anda: ...".
+// Aman: hanya mengisi kolom pencarian & memicu pencarian biasa (tidak ada
+// logika khusus yang bisa mencampur hasil).
+function doSearchFromSuggestion(teks) {
+  try {
+    const input = document.getElementById('q-search') || document.getElementById('q-home');
+    if (input) input.value = teks;
+    if (typeof showPage === 'function') showPage('cari');
+    if (typeof doSearchPage === 'function') doSearchPage();
+  } catch (e) { /* diamkan */ }
 }
 
 function renderResults(container) {
@@ -1906,6 +1933,7 @@ function renderResults(container) {
       icon: `<circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/><line x1="8" y1="11" x2="14" y2="11"/>`,
       title: 'Tidak Ditemukan Hasil',
       desc: `Tidak ada hadis yang cocok dengan kata kunci "<span style="font-weight:600; color:var(--studio-primary);">${escapeHtml(currentSearchQuery)}</span>".<br>Coba hapus harakat, periksa ejaan Arab, atau ubah filter derajat hadis.`,
+      suggestFor: currentSearchQuery,
       actions: [
         { label: 'Hapus Filter Derajat', onclick: "setFilter(document.querySelector('.chip[data-filter=\\'all\\']')||document.querySelector('.chip'), 'all')" },
         { label: 'Jelajah Bab', onclick: "showPage('jelajah')" }

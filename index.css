@@ -2731,6 +2731,38 @@ html.light-theme .sticky-search-container {
   line-height: 1.6;
 }
 
+/* Saran perbaikan ejaan (v148) — muncul saat hasil pencarian kosong.
+   Informatif saja; memakai token yang ada, tanpa warna baru. */
+.empty-suggest {
+  margin-top: 14px !important;
+  font-size: 13px;
+  color: var(--studio-muted);
+}
+
+.empty-suggest-btn {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  padding: 0 var(--space-3);
+  margin-inline: 2px;
+  background: var(--studio-accent-subtle);
+  border: 1px solid var(--studio-accent-border);
+  border-radius: var(--radius-md);
+  color: var(--studio-accent);
+  font-family: var(--font-sans);
+  font-size: 13px;
+  font-weight: 700;
+  cursor: pointer;
+  transition: background var(--dur-fast) ease, border-color var(--dur-fast) ease;
+}
+
+.empty-suggest-btn:hover,
+.empty-suggest-btn:focus-visible {
+  background: var(--studio-accent);
+  border-color: var(--studio-accent);
+  color: var(--on-accent);
+}
+
 #toast-container {
   position: fixed;
   bottom: 24px;
