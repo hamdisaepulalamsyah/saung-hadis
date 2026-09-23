@@ -500,3 +500,46 @@ uji itu membuktikan kelemahannya — bukan sebelum.
 
 **Cara pakai:** `node tools/check-contract.js` (keluar kode 1 bila ada masalah,
 aman dipakai di CI).
+---
+
+## O. PENUTUPAN v143 — semua item audit tuntas
+
+### O1. 2 chip terakhir (menutup temuan H2)
+| Elemen | Sebelum | Sesudah |
+|---|---|---|
+| `.bab-hadith-chip` | ~24px | **44px** ✅ |
+| `.mushannif-toggle-btn` | ~21px | **44px** ✅ |
+
+**Status akhir: `min-height` di bawah 44px = 0.** Tidak ada lagi elemen
+interaktif yang melanggar aturan touch target di seluruh `index.css`.
+
+### O2. Komentar yatim dibersihkan
+Sisa penghapusan v142 menyisakan header komentar kosong
+`// POJOK ILMU DATABASE (Verified Hadith trivia facts)` tanpa isi — sudah
+dibuang. Ditemukan lewat pemeriksaan manual atas area yang tersentuh
+penghapusan (bukan otomatis), dicatat apa adanya.
+
+### O3. Verifikasi pasca-penghapusan (anti-regresi)
+Diperiksa agar penghapusan ~10,5 KB di v142 tidak meninggalkan referensi rusak:
+- **17 nama** yang dihapus (`updateHomeStats`, `renderPopularHadiths`,
+  seluruh cluster trivia, `TRIVIA_DB`, 2 variabel, 8 ID elemen)
+  → **semuanya 0 referensi tersisa** ✅
+- Jalur muat database tetap utuh: `groupHadithsByBook()`,
+  `processSearchIndex()`, `isDatabaseLoaded`, `renderJelajah()` — semua ada.
+- `tools/check-contract.js` → **0 pelanggaran kontrak** ✅
+
+---
+
+## P. RINGKASAN STATUS AUDIT
+
+| Dimensi tujuan | Status |
+|---|---|
+| **Kerapian** | ✅ selesai (Fase 22: padding 9→3 tingkat, font 16→11 nilai, transisi ke token) |
+| **Kenyamanan** | ✅ selesai (Fase 24–25, 28: touch target 0 pelanggaran, fokus keyboard lengkap, kontras AA 18/18 lulus) |
+| **Estetika** | ✅ selesai (Fase 23: emoji→SVG, footer disederhanakan sesuai permintaan) |
+| **Kreativitas** | ✅ ditutup atas keputusan pemilik (pembeda 9 kitab: tidak diubah) |
+| **Bug fungsional** | ✅ 1 bug besar ditemukan & diperbaiki (bottom-sheet: 4 fitur mobile) |
+| **Pencegahan** | ✅ `tools/check-contract.js` terpasang & teruji |
+
+**Usul yang masih terbuka: hanya 1** — aturan sentuh global di
+`@media (pointer: coarse)` (ditolak pemilik; dicatat sebagai risiko diketahui).
