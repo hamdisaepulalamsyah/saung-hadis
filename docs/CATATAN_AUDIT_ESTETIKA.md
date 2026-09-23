@@ -754,3 +754,39 @@ membacanya sama sekali.
    dicek dulu apakah berkas ini disiapkan untuk fitur mendatang.
 
 Menunggu keputusan Bos.
+---
+
+## X. EKSEKUSI v146 — metadata ikon & aset yatim
+
+### X1. Metadata ikon dibetulkan — ✅ SELESAI (disetujui pemilik)
+| Berkas | Sebelum | Sesudah |
+|---|---|---|
+| `manifest.json` (2 entri) | `"type": "image/png"`, `sizes: 192x192` & `512x512` | **`"type": "image/jpeg"`**, **`sizes: 1024x1024`** |
+| `index.html:106` (`rel="icon"`) | `type="image/png"` | **`type="image/jpeg"`** |
+
+**Berkas gambar TIDAK diubah** — hanya metadata, jadi **0 risiko visual**.
+Tujuan: agar peramban tidak salah menafsirkan tipe berkas (yang bisa membuat
+ikon PWA gagal tampil). `manifest.json` diverifikasi masih **JSON valid**.
+
+### X2. 2 berkas gambar yatim dihapus — ✅ SELESAI (disetujui pemilik)
+| Berkas | Ukuran | Referensi | Status |
+|---|---|---|---|
+| `hadith_library_bg.png` | 916,4 KB | 0 | **dihapus** |
+| `hadith_library_bg.webp` | 169,9 KB | 0 | **dihapus** |
+| **Total dibebaskan** | **≈1,09 MB** | | |
+
+**Prosedur kehati-hatian sebelum menghapus:**
+1. Dicari di **seluruh** berkas teks repo (`.html`, `.css`, `.js`, `.json`,
+   `.md`, `.py`, `.webmanifest`) → hanya **dokumen audit ini sendiri** yang
+   menyebut; **tidak ada kode** yang memakainya.
+2. Dikonfirmasi kedua berkas **dilacak git** (`git ls-files`) → penghapusan
+   tercatat & **dapat dipulihkan** bila ternyata dibutuhkan.
+3. Dihapus lewat `git rm` sehingga riwayat tetap utuh.
+
+### X3. Catatan yang masih terbuka
+- **Ikon masih 669 KB & JPEG 1024×1024.** Metadata kini benar, tetapi berkasnya
+  tetap berat untuk ikon PWA (ideal < 50 KB) dan berformat JPEG (PNG lebih
+  tepat untuk ikon bertepi tajam). **Mengganti berkas biner butuh keputusan &
+  berkas baru dari pemilik** — belum dikerjakan.
+- `manifest.json` masih menunjuk **satu berkas** untuk dua entri ikon. Bila
+  ingin mengikuti anjuran PWA, perlu berkas terpisah per ukuran.
