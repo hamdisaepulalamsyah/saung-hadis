@@ -4038,7 +4038,7 @@ html.light-theme .sticky-search-container {
 .export-btn,
 .hadith-num-btn,
 .pg-btn,
-.trivia-btn,
+.ui-btn-quiet,
 .quick-copy-btn,
 .nuqqad-expand-btn {
   display: inline-flex;
@@ -4060,7 +4060,7 @@ html.light-theme .sticky-search-container {
 .export-btn:hover,
 .hadith-num-btn:hover,
 .pg-btn:hover,
-.trivia-btn:hover,
+.ui-btn-quiet:hover,
 .quick-copy-btn:hover,
 .nuqqad-expand-btn:hover {
   background: var(--studio-accent-subtle);

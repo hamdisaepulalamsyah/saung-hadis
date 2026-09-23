@@ -438,7 +438,7 @@ function initSearchWorker() {
   if (typeof Worker === 'undefined') return;
   try {
     if (searchWorker) return;
-    searchWorker = new Worker('searchWorker.js?v=144');
+    searchWorker = new Worker('searchWorker.js?v=145');
     searchWorker.onmessage = function(event) {
       const data = event.data;
       if (!data) return;
@@ -3606,7 +3606,7 @@ function renderBookmarks() {
         </div>
         <h3>Daftar Kajian Kosong</h3>
         <p>Anda belum menyimpan hadis ke dalam daftar kajian. Cari hadis dan klik ikon bookmark di pojok kartu hasil pencarian.</p>
-        <button class="trivia-btn" style="margin-top: 1.5rem;" onclick="showPage('cari')">Cari Hadis Sekarang</button>
+        <button class="ui-btn-quiet" style="margin-top: 1.5rem;" onclick="showPage('cari')">Cari Hadis Sekarang</button>
       </div>`;
     return;
   }
