@@ -392,3 +392,66 @@ majemuk):
   toast dianimasikan oleh `@keyframes slideToast` pada `.toast` langsung
   (`index.css:2756`). `showToast()` dipanggil **27×** dan berfungsi. `.show`
   hanya sisa yang tidak berbahaya (dapat dibersihkan kapan saja, prioritas rendah).
+---
+
+## L. AUDIT KONTRAK JS ↔ HTML ↔ CSS (v141)
+
+Dilakukan setelah bug bottom-sheet (bagian J) terbukti lahir dari
+**ketidakcocokan kontrak** antara JS dan CSS — dan tidak ada satu pun
+pemeriksaan yang menangkapnya. Audit ini mencari pola serupa secara sistematis.
+
+### L1. `getElementById` vs `id` di index.html — tidak ada crash
+Ditemukan **32 ID** dipakai JS namun tidak ada di `index.html`. Diklasifikasikan:
+- **20 ID dibuat dinamis** oleh template JS (`id="…"` di dalam `innerHTML`) → aman.
+- **2 ID** dibuat via `element.id = '…'` → aman.
+- **10 ID benar-benar tidak ada di mana pun** → semuanya **di-guard** oleh
+  `if (el)` / `if (!el) return`, jadi **no-op tanpa error**, bukan crash:
+
+| ID | Cara pakai |
+|---|---|
+| `trivia-content-wrap` | `if (!wrap) return` |
+| `stat-hadis-count` / `stat-kitab-count` / `stat-ulama-count` | `if (el && …)` |
+| `grade-dist-row` | `if (gradeRow)` |
+| `popular-hadiths-grid` | `if (!grid) return` |
+| `search-count-bar` | `if (countBar)` |
+| `seo-content` | `if (sc)` |
+| `trivia-text` / `trivia-source` | tanpa guard sendiri, **tetapi** hanya dieksekusi di dalam `setTimeout` **setelah** guard `wrap` lolos — karena `wrap` tidak ada, sudah `return` lebih dulu → tetap aman |
+
+### L2. TEMUAN: pekerjaan sia-sia di jalur pemuatan database
+Tiga fungsi menargetkan elemen yang **sudah tidak ada**, tetapi masih
+**dipanggil berulang** di jalur muat data:
+
+| Fungsi | Lokasi | Ukuran | Dipanggil | Target | Masalah |
+|---|---|---|---|---|---|
+| `updateHomeStats()` | `app.js:6931` | **70 baris / 3.200 byte** | **8×** | 3 ID + `grade-dist-row` (tidak ada) | iterasi `HADIS_DB` tanpa hasil |
+| `renderPopularHadiths()` | `app.js:7002` | **54 baris / 3.075 byte** | **8×** | `popular-hadiths-grid` (tidak ada) | langsung `return`, tapi sia-sia dipanggil |
+| `displayTrivia()` | `app.js:3244` | 15 baris / 447 byte | 2× | `trivia-content-wrap` (tidak ada) | langsung `return` |
+
+**Yang paling berat: `updateHomeStats()`.** Isinya:
+- `HADIS_DB.forEach(h => …)` untuk distribusi derajat — **iterasi seluruh
+  (puluhan ribu) hadis**, padahal `grade-dist-row` tidak ada sehingga hasilnya
+  dibuang (blok di dalam `if (gradeRow)` tidak pernah jalan).
+- Loop `Math.min(HADIS_DB.length, 100)` untuk deteksi data ulama — juga sia-sia.
+
+Karena dipanggil **8×** di jalur muat DB, ini pekerjaan yang terbuang berulang
+saat halaman dibuka — berdampak pada **kecepatan**, bukan pada tampilan.
+
+**Catatan:** sama seperti `selectMusthalahTerm` (Fase 20 v132), ini pola
+"fitur dihapus dari HTML, kode JS tertinggal".
+
+### L3. Tidak ada bug kelas lain
+Selain 20 ID dinamis & 10 ID guarded di atas, **tidak ditemukan** lagi
+ketidakcocokan kelas/ID yang menyebabkan fitur mati seperti kasus bottom-sheet.
+
+---
+
+## M. USUL DARI AUDIT KONTRAK (belum dieksekusi)
+
+1. **Bersihkan 3 fungsi mati** (`updateHomeStats`, `renderPopularHadiths`,
+   `displayTrivia`) beserta pemanggilnya (8× + 8× + 2×) dan `TRIVIA_DB`.
+   Estimasi hemat: **~7 KB** + hilangkan iterasi sia-sia di jalur muat DB.
+   **Perlu keputusan Bos** karena menyangkut penghapusan kode (aturan #2).
+2. Pertimbangkan menambah **pemeriksaan kontrak** JS↔HTML ke rutinitas
+   verifikasi, agar bug seperti bottom-sheet tidak lolos lagi.
+
+Belum dikerjakan; menunggu keputusan Bos.
