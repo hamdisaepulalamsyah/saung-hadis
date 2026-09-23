@@ -685,3 +685,72 @@ dengan definisi CSS-nya). `app.js` lulus `node --check`; brace seimbang;
 tombol "diam" serbaguna (dipakai bersama `.export-btn`, `.pg-btn`,
 `.quick-copy-btn`), nama `.ui-btn-quiet` dipilih agar netral dan tidak lagi
 merujuk fitur trivia yang sudah dihapus.
+---
+
+## V. AUDIT ASET & PERFORMA (v145)
+
+Dimensi baru: berat halaman & kebenaran metadata aset.
+
+### V1. Lazy-loading — ✅ SUDAH BENAR
+Aset data besar **tidak** dimuat di jalur kritis. Diperiksa dan dikonfirmasi
+dimuat malas (lazy) lewat `app.js`:
+- `hadis_search_index_slim.js` (14 MB) — dimuat setelah perlu
+- `rawi_index_compact.js` (3,2 MB) — saat halaman Perawi dibuka
+- `parallel_index.js` (1,4 MB) — saat perbandingan riwayat dipakai
+- `hadis_search_fts.js` (41 MB) — dengan penanganan gagal yang rapi
+- `verification_<kitab>.js` — per kitab, saat verifikasi diminta
+
+Jalur kritis hanya: `tokens.css`, `index.css`, `anim.js`, `app.js`
+(±8 KB + ±108 KB + ±352 KB). **Tidak ada temuan** di sini.
+
+### V2. 🔴 `icon_512.png` — format MIME salah & terlalu besar
+| Fakta | Nilai |
+|---|---|
+| Nama berkas | `icon_512.png` |
+| **Format sebenarnya** | 🔴 **JPEG** (magic bytes `ff d8 ff e0 … JF`) |
+| Dimensi sebenarnya | **1024×1024** |
+| Ukuran | **669 KB** |
+| Dideklarasikan di `manifest.json` | `"type": "image/png"`, `sizes: "192x192"` **dan** `"512x512"` |
+
+**Masalah:**
+1. **MIME salah** — berkas JPEG dideklarasikan `image/png`. Beberapa peramban
+   bisa gagal menampilkan ikon PWA karena ketidakcocokan ini.
+2. **Dimensi tidak sesuai deklarasi** — berkas 1024×1024 dideklarasikan
+   sebagai 192×192 dan 512×512. Satu berkas dipakai untuk dua ukuran.
+3. **669 KB terlalu berat** untuk ikon PWA — idealnya < 50 KB.
+4. Dipakai juga sebagai favicon & `apple-touch-icon` di `index.html:105-106, 141`.
+
+### V3. 🔴 2 berkas gambar tidak dirujuk siapa pun (yatim)
+| Berkas | Ukuran | Referensi |
+|---|---|---|
+| `hadith_library_bg.png` | **916 KB** (JPEG) | **0** — tidak dipakai |
+| `hadith_library_bg.webp` | **170 KB** | **0** — tidak dipakai |
+
+Dicari di `index.html`, `index.css`, `app.js`, `manifest.json`, `api/seo.js`
+→ **nol referensi**. Total **±1,09 MB** aset mati di repo.
+
+**Catatan:** berbeda dengan `chunks/` atau `*.json` yang memang input pipeline
+(lihat aturan proyek), berkas ini **bukan** input pipeline — tidak ada yang
+membacanya sama sekali.
+
+### V4. Temuan kecil lain
+- `manifest.json` mendeklarasikan ikon `192x192` dan `512x512` menunjuk ke
+  **berkas yang sama** — spesifikasi PWA menyarankan berkas terpisah per ukuran
+  agar peramban tidak perlu menurunkan skala sendiri.
+
+---
+
+## W. USUL DARI AUDIT ASET (belum dieksekusi)
+
+1. **Perbaiki metadata ikon** — minimal ubah `"type"` di `manifest.json`
+   menjadi `image/jpeg` agar cocok dengan berkas aslinya, dan selaraskan
+   `sizes` dengan dimensi nyata (1024×1024) — **tanpa mengubah berkas
+   gambarnya** (0 risiko visual).
+2. **(Perlu keputusan) Optimalkan ikon** — buat ulang `icon_512.png` sebagai
+   PNG asli 512×512 (atau WebP) yang jauh lebih kecil. Ini **mengubah aset
+   biner**, jadi butuh persetujuan eksplisit dan sebaiknya dikerjakan pemilik.
+3. **(Perlu keputusan) Hapus 2 berkas yatim** (`hadith_library_bg.png/.webp`,
+   ±1,09 MB) — tetapi penghapusan berkas biner perlu konfirmasi Bos, dan perlu
+   dicek dulu apakah berkas ini disiapkan untuk fitur mendatang.
+
+Menunggu keputusan Bos.
