@@ -438,7 +438,7 @@ function initSearchWorker() {
   if (typeof Worker === 'undefined') return;
   try {
     if (searchWorker) return;
-    searchWorker = new Worker('searchWorker.js?v=142');
+    searchWorker = new Worker('searchWorker.js?v=143');
     searchWorker.onmessage = function(event) {
       const data = event.data;
       if (!data) return;
@@ -527,11 +527,6 @@ if (typeof DYNAMIC_HADIS_INDEX !== 'undefined' && Array.isArray(DYNAMIC_HADIS_IN
   isDatabaseLoaded = true;
   console.log("Database hadis berhasil dimuat secara luring via hadis_db.js. Jumlah:", HADIS_DB.length);
 }
-
-// ==========================================================================
-// POJOK ILMU DATABASE (Verified Hadith trivia facts)
-// ==========================================================================
-
 
 // ==========================================================================
 let currentSearchQuery = "";
