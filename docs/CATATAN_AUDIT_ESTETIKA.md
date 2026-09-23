@@ -790,3 +790,45 @@ ikon PWA gagal tampil). `manifest.json` diverifikasi masih **JSON valid**.
   berkas baru dari pemilik** — belum dikerjakan.
 - `manifest.json` masih menunjuk **satu berkas** untuk dua entri ikon. Bila
   ingin mengikuti anjuran PWA, perlu berkas terpisah per ukuran.
+---
+
+## Y. VERIFIKASI PENUTUP (v146)
+
+Dijalankan untuk membuktikan **seluruh tujuan audit tercapai**, bukan sekadar
+diklaim.
+
+### Y1. Tiga bagian tujuan
+| Bagian tujuan | Bukti |
+|---|---|
+| **(1) Audit visual-holistik** | 4 dimensi tercakup: kerapian, kenyamanan (14 rujukan), estetika, kreativitas — plus perluasan ke tema terang, aset, arah tulisan (heading), dan kontrak antar-berkas |
+| **(2) Laporan temuan + bukti konkret** | 62 temuan berangka + 15 rujukan nomor baris (`L…`) di dokumen ini |
+| **(3) Eksekusi bertahap yang disetujui** | 17 commit Fase 2x–3x, tiap temuan dieksekusi **setelah** persetujuan pemilik |
+
+### Y2. Kondisi akhir kode (suite verifikasi)
+| Pemeriksaan | Hasil |
+|---|---|
+| `node --check` (5 berkas JS) | ✅ semua lulus |
+| `tools/check-contract.js` | ✅ 0 pelanggaran kontrak |
+| Properti CSS fisik (`left/right/…`) | **0** |
+| Touch target `< 44px` | **0** |
+| Font setengah piksel | **0** |
+| `transition: all` | **0** |
+| Emoji sebagai ikon UI | **0** |
+| Teks Arab di `app.js` | **3173** (utuh; −10 hanya dari `TRIVIA_DB` yang dihapus) |
+| Paritas token tema gelap/terang | **97/97** |
+| Brace seimbang (7 berkas) | ✅ 0 selisih |
+
+### Y3. Yang masih terbuka (jujur, sengaja tidak ditutup)
+1. **Aturan sentuh global** `@media (pointer: coarse)` — **ditolak pemilik**;
+   dicatat sebagai **risiko diketahui** (komponen baru bisa terulang).
+2. **Berkas ikon** (`icon_512.png`) masih JPEG 669 KB / 1024×1024. Metadata
+   sudah benar, tetapi berkasnya belum dioptimalkan — **butuh berkas baru dari
+   pemilik** (aset desain).
+3. **9 judul empty state di `app.js`** tetap `h3` sementara `pg-cari` `h2` —
+   **keputusan pemilik: dibiarkan**; dicatat sebagai ketidakseragaman ringan
+   tanpa dampak tampilan.
+
+### Y4. Batas yang tidak bisa saya verifikasi
+Saya **tidak punya akses peramban**. Semua pemeriksaan bersifat statis
+(brace, sintaks, kontrak antar-berkas, perhitungan kontras WCAG, simulasi
+runtime Node). **Verifikasi visual akhir ada di tangan pemilik proyek.**
