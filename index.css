@@ -1445,11 +1445,11 @@ html.light-theme .sticky-search-container {
 
 .tasyjir-svg {
   display: block;
-  /* Kunci utama supaya tulisan TIDAK mengecil: SVG dibiarkan pada ukuran
-     aslinya (viewBox), tidak dipaksa menyusut mengikuti lebar layar.
-     Bila ruang tidak cukup, .tasyjir-wrap yang menggulir mendatar.
-     Sebelumnya `width:100%` + `max-height` membuat isi pohon ikut menyusut
-     sampai nama perawi nyaris tak terbaca. */
+  /* SVG pohon sudah punya atribut width/height sendiri (lihat app.js), jadi ia
+     TIDAK terkena aturan ikon `svg:not([width]):not([height])` yang memaksa 1em.
+     Di sini hanya diatur supaya tidak melebihi ruang: bila layar lebih sempit
+     dari gambar, .tasyjir-wrap yang menggulir mendatar — gambar TIDAK diperkecil,
+     sebab memperkecil ikut mengecilkan tulisan nama perawi sampai tak terbaca. */
   width: auto;
   max-width: none;
   height: auto;

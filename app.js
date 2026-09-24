@@ -438,7 +438,7 @@ function initSearchWorker() {
   if (typeof Worker === 'undefined') return;
   try {
     if (searchWorker) return;
-    searchWorker = new Worker('searchWorker.js?v=161');
+    searchWorker = new Worker('searchWorker.js?v=162');
     searchWorker.onmessage = function(event) {
       const data = event.data;
       if (!data) return;
@@ -1470,9 +1470,17 @@ function gambarPohonTasyjir(pohon) {
     ? `<div class="tasyjir-catatan">Ditampilkan maksimum ${MAX_SIMPUL_TINGKAT} perawi per tingkat agar tetap terbaca.</div>`
     : '';
 
+  // PENTING: atribut width & height wajib ditulis.
+  // index.css punya aturan global `svg:not([width]):not([height]) { width:1em;
+  // height:1em }` yang ditujukan untuk ikon agar seragam. Pohon ini TIDAK punya
+  // atribut itu, sehingga selama ini ia ikut dipaksa menjadi 1em (~14px) — inilah
+  // sebab sebenarnya pohon tampak kecil sekali, meski skala gambar sudah
+  // diperbesar. Dengan menuliskan width/height, pohon keluar dari aturan ikon
+  // tersebut dan tampil pada ukuran sebenarnya.
   return `
     <div class="tasyjir-wrap">
-      <svg class="tasyjir-svg" viewBox="0 0 ${W} ${H}" preserveAspectRatio="xMidYMin meet" role="img"
+      <svg class="tasyjir-svg" width="${W}" height="${H}" viewBox="0 0 ${W} ${H}"
+           preserveAspectRatio="xMidYMin meet" role="img"
            aria-label="Pohon jalur riwayat (tasyjir turuq) berisi ${pohon.jumlahJalur} jalur dalam ${pohon.jumlahTingkat} tingkat">
         ${garis}
         ${simpul}
