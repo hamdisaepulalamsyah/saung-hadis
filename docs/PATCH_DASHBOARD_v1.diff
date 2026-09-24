@@ -1,0 +1,144 @@
+--- a/admin/server.py
++++ b/admin/server.py
+@@ -74,6 +74,31 @@
+ def is_audit_batch_running():
+     return is_primary_audit_running() or is_resolver_audit_running() or is_retry_audit_running()
+ 
++def _baca_ekor_log(path, n=35, max_bytes=65536):
++    """Baca hanya n baris terakhir dari sebuah file log.
++
++    Mengapa tidak memakai readlines(): cara itu memuat SELURUH file ke memori
++    lebih dulu, padahal kita cuma butuh beberapa baris terakhir. Fungsi ini
++    dipanggil tiap 2 detik oleh dashboard, jadi biayanya harus tetap - tidak
++    ikut membesar seiring bertambahnya ukuran file log.
++    """
++    if not os.path.exists(path):
++        return ""
++    try:
++        with open(path, 'rb') as f:
++            f.seek(0, os.SEEK_END)
++            ukuran = f.tell()
++            f.seek(max(0, ukuran - max_bytes), os.SEEK_SET)
++            potongan = f.read()
++        # Baris pertama bisa terpotong di tengah -> buang agar tidak tampil rusak.
++        baris = potongan.decode('utf-8', errors='replace').splitlines(keepends=True)
++        if ukuran > max_bytes and baris:
++            baris = baris[1:]
++        return "".join(baris[-n:])
++    except Exception as e:
++        return f"Error membaca log: {e}"
++
++
+ def get_audit_batch_status_data():
+     p_run = is_primary_audit_running()
+     p_pid = AUDIT_PROCESS.pid if p_run and AUDIT_PROCESS else None
+@@ -87,8 +112,7 @@
+     p_logs = ""
+     if os.path.exists(AUDIT_LOG_FILE):
+         try:
+-            with open(AUDIT_LOG_FILE, 'r', encoding='utf-8', errors='replace') as f:
+-                p_logs = "".join(f.readlines()[-35:])
++            p_logs = _baca_ekor_log(AUDIT_LOG_FILE, 35)
+         except Exception as e:
+             p_logs = f"Error membaca log primary: {e}"
+ 
+@@ -104,8 +128,7 @@
+     r_logs = ""
+     if os.path.exists(AUDIT_RESOLVER_LOG_FILE):
+         try:
+-            with open(AUDIT_RESOLVER_LOG_FILE, 'r', encoding='utf-8', errors='replace') as f:
+-                r_logs = "".join(f.readlines()[-35:])
++            r_logs = _baca_ekor_log(AUDIT_RESOLVER_LOG_FILE, 35)
+         except Exception as e:
+             r_logs = f"Error membaca log resolver: {e}"
+ 
+@@ -3733,7 +3756,7 @@
+   if(!dlg) return;
+ 
+   const wCfg = (aiWorkersConfig && aiWorkersConfig[wid]) ? aiWorkersConfig[wid] : { title: wid };
+-  document.getElementById('modal-log-title').innerHTML = `Log Uji: ${wCfg.title || wid}`;
++  document.getElementById('modal-log-title').innerHTML = `Log Uji: ${esc(wCfg.title || wid)}`;
+ 
+   if(!log){
+     document.getElementById('modal-log-subtitle').textContent = 'Pekerja ini belum diuji sejak halaman dibuka.';
+@@ -6061,13 +6084,13 @@
+       const autoScrollPrim = document.getElementById('autoscroll-log-primary')?.checked ?? true;
+       const autoScrollResv = document.getElementById('autoscroll-log-resolver')?.checked ?? true;
+ 
+-      if(boxPrim && DUAL_LOGS.primary){
++      if(boxPrim && DUAL_LOGS.primary && boxPrim.textContent !== DUAL_LOGS.primary){
+         boxPrim.textContent = DUAL_LOGS.primary;
+         if(autoScrollPrim){
+           boxPrim.scrollTop = boxPrim.scrollHeight;
+         }
+       }
+-      if(boxResv && DUAL_LOGS.resolver){
++      if(boxResv && DUAL_LOGS.resolver && boxResv.textContent !== DUAL_LOGS.resolver){
+         boxResv.textContent = DUAL_LOGS.resolver;
+         if(autoScrollResv){
+           boxResv.scrollTop = boxResv.scrollHeight;
+@@ -6155,7 +6178,7 @@
+     .then(r => r.json())
+     .then(d => {
+       if(!d.ok){
+-        if(container) container.innerHTML = `<div style="color:#ef4444; padding:20px;">Gagal memuat: ${d.error}</div>`;
++        if(container) container.innerHTML = `<div style="color:#ef4444; padding:20px;">Gagal memuat: ${esc(d.error)}</div>`;
+         return;
+       }
+ 
+@@ -6232,7 +6255,7 @@
+       if(container) container.innerHTML = tHtml;
+     })
+     .catch(err => {
+-      if(container) container.innerHTML = `<div style="color:#ef4444; padding:20px;">Kesalahan jaringan: ${err.message}</div>`;
++      if(container) container.innerHTML = `<div style="color:#ef4444; padding:20px;">Kesalahan jaringan: ${esc(err.message)}</div>`;
+     });
+ }
+ 
+@@ -6332,7 +6355,7 @@
+     .then(r => r.json())
+     .then(d => {
+       if(!d.ok){
+-        body.innerHTML = `<div style="color:#ef4444; padding:20px;">Gagal memuat: ${d.error || 'Kesalahan server'}</div>`;
++        body.innerHTML = `<div style="color:#ef4444; padding:20px;">Gagal memuat: ${esc(d.error || 'Kesalahan server')}</div>`;
+         return;
+       }
+       const items = d.items || [];
+@@ -6402,7 +6425,7 @@
+       body.innerHTML = h;
+     })
+     .catch(err => {
+-      body.innerHTML = `<div style="color:#ef4444; padding:20px;">Gagal memuat: ${err.message}</div>`;
++      body.innerHTML = `<div style="color:#ef4444; padding:20px;">Gagal memuat: ${esc(err.message)}</div>`;
+     });
+ }
+ 
+@@ -6420,7 +6443,7 @@
+     .then(r => r.json())
+     .then(d => {
+       if(!d.ok){
+-        body.innerHTML = `<div style="color:#ef4444; padding:20px;">Gagal: ${d.error || 'Data tidak ditemukan'}</div>`;
++        body.innerHTML = `<div style="color:#ef4444; padding:20px;">Gagal: ${esc(d.error || 'Data tidak ditemukan')}</div>`;
+         return;
+       }
+       const h = d.hadis || {};
+@@ -6479,7 +6502,7 @@
+       body.innerHTML = out;
+     })
+     .catch(err => {
+-      body.innerHTML = `<div style="color:#ef4444; padding:20px;">Gagal: ${err.message}</div>`;
++      body.innerHTML = `<div style="color:#ef4444; padding:20px;">Gagal: ${esc(err.message)}</div>`;
+     });
+ }
+ 
+@@ -7863,4 +7886,9 @@
+ 
+ if __name__ == '__main__':
+     print(f'Panel tinjau data & Live Batch Studio: http://127.0.0.1:{PORT}  (Ctrl+C untuk berhenti)')
+-    ThreadingHTTPServer(('0.0.0.0', PORT), Handler).serve_forever()
++    # Keamanan: bind ke loopback saja. Sebelumnya '0.0.0.0' membuka panel ini
++    # ke seluruh jaringan TANPA autentikasi - siapa pun dapat menjalankan worker
++    # (membakar kuota LLM), mengubah database, dan membaca data.
++    # Akses dari komputer sendiri lewat SSH tunnel:
++    #   ssh -L 8777:localhost:8777 user@vps
++    ThreadingHTTPServer(('127.0.0.1', PORT), Handler).serve_forever()
