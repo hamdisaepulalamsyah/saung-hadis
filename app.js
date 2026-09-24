@@ -438,7 +438,7 @@ function initSearchWorker() {
   if (typeof Worker === 'undefined') return;
   try {
     if (searchWorker) return;
-    searchWorker = new Worker('searchWorker.js?v=167');
+    searchWorker = new Worker('searchWorker.js?v=168');
     searchWorker.onmessage = function(event) {
       const data = event.data;
       if (!data) return;
@@ -1505,25 +1505,53 @@ function gambarPohonTasyjir(pohon) {
     });
   });
 
-  const warnaBusur = {
-    utama: 'var(--studio-accent)',
-    mutabaah: 'var(--grade-accent-muttafaq)',
-    syahid: 'var(--grade-accent-mutabaah)'
-  };
+  // ---- warna per CABANG ----
+  // Sebelumnya warna garis mengikuti STATUS perawi (utama/mutabaah/syahid),
+  // sehingga satu tingkat bisa berisi banyak warna sekaligus dan terlihat
+  // ramai. Sekarang warna mengikuti NOMOR JALUR: semua garis milik satu jalur
+  // berwarna sama, sehingga mata bisa melacak satu jalur dari atas ke bawah.
+  // Palet diambil dari token tema (bukan warna keras) agar ikut mode gelap/terang.
+  const PALET_JALUR = [
+    'var(--studio-accent)',
+    'var(--grade-accent-muttafaq)',
+    'var(--grade-accent-mutabaah)',
+    'var(--grade-accent-dhaif)',
+    'var(--grade-accent-neutral)',
+    'var(--studio-secondary)'
+  ];
+  const warnaJalur = (idx) => PALET_JALUR[idx % PALET_JALUR.length];
 
-  // ---- garis (busur) ----
+  // ---- garis (siku / ortogonal) ----
+  // Digambar sebagai siku "└─┘" seperti bagan silsilah, bukan kurva S.
+  // Alasan: pada pohon bercabang banyak, garis siku lebih mudah dilacak mata
+  // daripada kurva — setiap belokan menunjukkan dengan jelas cabang mana yang
+  // dituju. Ini juga sesuai bentuk bagan yang dipakai platform rujukan.
   let garis = '';
   pohon.busur.forEach(b => {
     const p1 = posisi.get(b.dari.tingkat + '|' + b.dari.kunci);
     const p2 = posisi.get(b.ke.tingkat + '|' + b.ke.kunci);
     if (!p1 || !p2) return;
-    const w = b.mode === 'utama' ? 2 : 1.4;
-    const op = b.mode === 'utama' ? 0.85 : 0.55;
-    // Kurva halus: kendali vertikal di tengah agar terlihat sebagai cabang,
-    // bukan garis patah.
-    const d = `M${p1.x.toFixed(1)},${(p1.y + RP).toFixed(1)} C${p1.x.toFixed(1)},${(p1.y + RP + GAP_Y * 0.45).toFixed(1)} ${p2.x.toFixed(1)},${(p2.y - RP - GAP_Y * 0.45).toFixed(1)} ${p2.x.toFixed(1)},${(p2.y - RP).toFixed(1)}`;
-    garis += `<path d="${d}" fill="none" stroke="${warnaBusur[b.mode] || warnaBusur.syahid}" stroke-width="${w}" stroke-opacity="${op}" stroke-linecap="round"/>`;
+    const y1 = p1.y + (jmlTemu(b.dari.kunci) >= 2 ? RP_TEMU : RP);   // bawah simpul atas
+    const y2 = p2.y - (jmlTemu(b.ke.kunci) >= 2 ? RP_TEMU : RP);     // atas simpul bawah
+    const yTengah = (y1 + y2) / 2;                                    // titik belok
+    const w = b.mode === 'utama' ? 2.2 : 1.6;
+    const op = b.mode === 'utama' ? 0.9 : 0.65;
+    const wrn = warnaJalur(b.jalur);
+    // Bila x sama (lurus), cukup satu garis tegak. Bila berbeda, gambar siku.
+    const d = Math.abs(p1.x - p2.x) < 0.5
+      ? `M${p1.x.toFixed(1)},${y1.toFixed(1)} L${p2.x.toFixed(1)},${y2.toFixed(1)}`
+      : `M${p1.x.toFixed(1)},${y1.toFixed(1)} L${p1.x.toFixed(1)},${yTengah.toFixed(1)} L${p2.x.toFixed(1)},${yTengah.toFixed(1)} L${p2.x.toFixed(1)},${y2.toFixed(1)}`;
+    garis += `<path d="${d}" fill="none" stroke="${wrn}" stroke-width="${w}" stroke-opacity="${op}" stroke-linecap="round" stroke-linejoin="round"/>`;
   });
+
+  // Banyaknya jalur yang melalui sebuah simpul — dipakai untuk menentukan
+  // radius pada perhitungan garis di atas.
+  function jmlTemu(kunci) {
+    for (const b of pohon.tingkat) {
+      for (const s of b) if (s.kunci === kunci) return s.jalur.size;
+    }
+    return 0;
+  }
 
   // ---- simpul ----
   let simpul = '';
@@ -1542,15 +1570,28 @@ function gambarPohonTasyjir(pohon) {
       const utama = jml >= 3;
       const isImam = !!s.imam;
       const r = jml >= 2 ? RP_TEMU : RP;
+      // Warna simpul mengikuti JALUR PERTAMA yang melaluinya, sama seperti
+      // warna garisnya — supaya satu jalur terbaca sebagai satu warna dari
+      // atas ke bawah. Titik temu memakai warna aksen agar tetap menonjol.
       let isi, tepi;
       if (isImam) {
-        // Simpul imam penyusun kitab diberi penekanan berbeda (emas/aksen gelap)
-        // agar jelas ini bukan perawi dalam sanad, melainkan kitab sumbernya.
         isi = 'var(--studio-accent)'; tepi = 'var(--studio-accent)';
+      } else if (jml >= 2) {
+        isi = 'var(--studio-deck)';
+        tepi = warnaJalur(s.jalur.values().next().value || 0);
       } else {
-        isi = utama ? 'var(--studio-accent)' : (jml >= 2 ? 'var(--studio-deck)' : 'var(--studio-surface)');
-        tepi = jml >= 2 ? 'var(--studio-accent)' : 'var(--studio-border)';
+        isi = 'var(--studio-surface)';
+        tepi = warnaJalur(s.jalur.values().next().value || 0);
       }
+      // Simpul digambar sebagai KOTAK MEMBULAT (bukan lingkaran) dan memuat
+      // IKON MANUSIA SVG — sesuai permintaan pemilik: ikon manusia, bukan emoji,
+      // bukan lambang geometris. Bentuk kotak dipilih agar sejalan dengan bagan
+      // silsilah pada umumnya dan memberi ruang ikon di dalamnya.
+      const sisi = r * 2;
+      const x0k = p.x - r, y0k = p.y - r;
+      const isiIkon = (jml >= 2 || isImam) ? 'var(--studio-bg)' : tepi;
+      const jenisIkon = isImam ? 'mushannif'
+        : (t === 0 ? 'nabi' : (s.status === 'sahabat' ? 'sahabat' : 'rawi'));
       const namaPendek = potongNama(s.nama);
       const ket = isImam ? 'Penyusun kitab (mushannif)' : (jml + ' jalur');
       const judul = escapeHtml(s.nama + ' — ' + ket + (s.peran ? ' · ' + s.peran : ''));
@@ -1558,8 +1599,9 @@ function gambarPohonTasyjir(pohon) {
       const yLabel = diAtas ? (p.y - r - 7) : (p.y + r + 15);
       simpul += `<g class="tasyjir-node" data-temu="${jml >= 2 ? '1' : '0'}"${isImam ? ' data-imam="1"' : ''}>` +
         `<title>${judul}</title>` +
-        `<circle cx="${p.x.toFixed(1)}" cy="${p.y.toFixed(1)}" r="${r}" fill="${isi}" stroke="${tepi}" stroke-width="${jml >= 2 || isImam ? 2.2 : 1.2}"/>` +
-        (jml >= 2 ? `<text x="${p.x.toFixed(1)}" y="${(p.y + 5).toFixed(1)}" text-anchor="middle" font-size="${FS_ANGKA}" font-weight="800" fill="${(utama || isImam) ? 'var(--studio-bg)' : 'var(--studio-accent)'}">${jml}</text>` : '') +
+        `<rect x="${x0k.toFixed(1)}" y="${y0k.toFixed(1)}" width="${sisi}" height="${sisi}" rx="${(r * 0.42).toFixed(1)}" fill="${isi}" stroke="${tepi}" stroke-width="${jml >= 2 || isImam ? 2.2 : 1.6}"/>` +
+        `<g transform="translate(${p.x.toFixed(1)},${p.y.toFixed(1)}) scale(${(sisi / 24 * 0.62).toFixed(3)}) translate(-12,-12)" color="${isiIkon}">${IKON_SIMPUL[jenisIkon] || IKON_SIMPUL.rawi}</g>` +
+        (jml >= 2 ? `<text x="${(p.x + r - 1).toFixed(1)}" y="${(p.y - r + 4).toFixed(1)}" text-anchor="middle" font-size="10" font-weight="800" fill="${tepi}">${jml}</text>` : '') +
         `<text x="${p.x.toFixed(1)}" y="${yLabel.toFixed(1)}" text-anchor="middle" font-size="${FS_LABEL}" fill="${isImam ? 'var(--studio-accent)' : 'var(--studio-muted)'}"${isImam ? ' font-weight="700"' : ''}>${escapeHtml(namaPendek)}</text>` +
         `</g>`;
     });
@@ -1634,6 +1676,26 @@ function zoomTasyjir(arah, btn) {
   const label = (wrap && wrap.querySelector('.tasyjir-zoom-val')) || document.getElementById('tasyjir-zoom-val');
   if (label) label.textContent = Math.round(now * 100) + '%';
 }
+
+// ==========================================================================
+// IKON SIMPUL POHON SANAD — gambar MANUSIA (SVG), bukan emoji
+// --------------------------------------------------------------------------
+// Borang yang diminta pemilik: ikon manusia, bukan emoji dan bukan lambang
+// geometris. Digambar sederhana agar tetap terbaca pada ukuran ~20px:
+// kepala (lingkaran) + bahu (lengkung). Pembeda antar peran:
+//   nabi      : kepala + serban
+//   sahabat   : kepala + bahu + tanda bintang kecil (kemuliaan sahabat)
+//   mushannif : kepala + bahu + kitab di samping
+//   rawi      : kepala + bahu saja
+// Semua memakai stroke "currentColor" sehingga warnanya mengikuti induknya.
+// viewBox 24x24 agar seragam dengan ikon lain di aplikasi.
+// ==========================================================================
+const IKON_SIMPUL = {
+  nabi: '<path d="M4 8c0-3 3.6-5 8-5s8 2 8 5"/><circle cx="12" cy="13.5" r="3.2"/><path d="M5.5 21c0-3.6 2.9-6.5 6.5-6.5s6.5 2.9 6.5 6.5"/>',
+  sahabat: '<circle cx="11" cy="8" r="3.4"/><path d="M3.5 21c0-4.1 3.4-7.5 7.5-7.5s7.5 3.4 7.5 7.5"/><path d="M19 3.5l.8 1.6 1.8.3-1.3 1.2.3 1.8-1.6-.8"/>',
+  mushannif: '<circle cx="10" cy="8" r="3.4"/><path d="M2.5 21c0-4.1 3.4-7.5 7.5-7.5 1.1 0 2.2.3 3.1.7"/><rect x="16" y="13" width="5" height="8" rx="0.6"/><path d="M18.5 13v8"/>',
+  rawi: '<circle cx="12" cy="8" r="3.4"/><path d="M4.5 21c0-4.1 3.4-7.5 7.5-7.5s7.5 3.4 7.5 7.5"/>'
+};
 
 function normalizeRawiAwal(s) {
   if (!s) return '';
