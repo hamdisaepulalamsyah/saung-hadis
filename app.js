@@ -438,7 +438,7 @@ function initSearchWorker() {
   if (typeof Worker === 'undefined') return;
   try {
     if (searchWorker) return;
-    searchWorker = new Worker('searchWorker.js?v=162');
+    searchWorker = new Worker('searchWorker.js?v=163');
     searchWorker.onmessage = function(event) {
       const data = event.data;
       if (!data) return;
@@ -1277,7 +1277,7 @@ function hitungTitikTemu(chainUtama, cabangList) {
 // Ia tidak menilai keabsahan titik temu, tidak menentukan derajat, dan tidak
 // menyimpulkan apa pun tentang hadis. Penilaian tetap milik ulama tercatat.
 // ==========================================================================
-function bangunPohonTasyjir(chainUtama, cabangList) {
+function bangunPohonTasyjir(chainUtama, cabangList, mukhrijList) {
   const jalur = [];
   if (Array.isArray(chainUtama) && chainUtama.length) {
     jalur.push({ idx: 0, chain: chainUtama, label: 'Jalur utama', mode: 'utama', sim: 1 });
@@ -1296,6 +1296,39 @@ function bangunPohonTasyjir(chainUtama, cabangList) {
   });
   if (jalur.length < 2) return null;   // satu jalur tidak membentuk cabang
 
+  // ---- 0. Tambahkan simpul MUSHANNIF di ujung bawah ------------------------
+  // Catatan penting soal DATA: pada korpus kita, sanad hampir selalu berhenti di
+  // "Guru Mushannif" (15.024 hadis), bahkan sebagian berhenti di Sahabat
+  // (12.297 hadis). Hanya 35 hadis yang sanadnya benar-benar berakhir di Imam
+  // penyusun. Jadi nama imam TIDAK diambil dari sanad, melainkan dari data kitab
+  // (`mukhrij`) — itulah sumber yang jujur: hadis ini memang tercatat di kitab
+  // tersebut. Simpul imam ditandai tersendiri agar tidak disangka hasil sanad.
+  const mukhrijPertama = (Array.isArray(mukhrijList) && mukhrijList.length)
+    ? mukhrijList[0] : null;
+  if (mukhrijPertama) {
+    // __imam__ = penanda simpul imam; satu jalur agar tidak dianggap rawi biasa.
+    // Imam harus berada di TINGKAT PALING BAWAH, seragam untuk semua jalur.
+    // Bila dibiarkan mengikuti ujung masing-masing sanad, panjang jalur yang
+    // berbeda-beda membuat imam jatuh di tingkat berbeda (pernah terjadi: imam
+    // muncul di tiga tingkat sekaligus) — jelas keliru secara tata letak.
+    // Caranya: samakan dulu panjang seluruh jalur, baru imam ditambahkan.
+    const panjangMaks = jalur.reduce((m, j) => Math.max(m, (j.chain || []).length), 0);
+    jalur.forEach(j => {
+      if (!Array.isArray(j.chain)) j.chain = [];
+      while (j.chain.length < panjangMaks) {
+        // Tingkat kosong diisi penanda agar tidak menggeser perawi yang sudah ada.
+        j.chain.push({ name_translit: '', name_ar: '', role: '', status: '', __kosong__: true });
+      }
+      j.chain.push({
+        name_translit: mukhrijPertama.nama || 'Mushannif',
+        name_ar: '',
+        role: 'Penyusun kitab',
+        status: '',
+        __imam__: true
+      });
+    });
+  }
+
   const kunciOf = (r) => normalizeRawiAwal(r && r.name_translit) ||
     String((r && r.name_translit) || '').toLowerCase();
 
@@ -1310,7 +1343,7 @@ function bangunPohonTasyjir(chainUtama, cabangList) {
     // perawi yang muncul dua kali dalam satu jalur tidak dihitung dobel.
     const posisiDiJalur = new Map();
     j.chain.forEach((r, t) => {
-      if (!r) return;
+      if (!r || r.__kosong__) return;   // penanda tingkat kosong: dilewati
       const k = kunciOf(r);
       if (!k) return;
       if (posisiDiJalur.has(k)) return;
@@ -1325,6 +1358,7 @@ function bangunPohonTasyjir(chainUtama, cabangList) {
           namaAr: r.name_ar || '',
           status: r.status || '',
           peran: r.role || '',
+          imam: !!r.__imam__,
           tingkat: t,
           jalur: new Set()
         });
@@ -1350,7 +1384,7 @@ function bangunPohonTasyjir(chainUtama, cabangList) {
   jalur.forEach(j => {
     let sebelumnya = null;   // { tingkat, kunci }
     j.chain.forEach((r, t) => {
-      if (!r) return;
+      if (!r || r.__kosong__) return;   // penanda tingkat kosong: dilewati
       const k = kunciOf(r);
       if (!k) return;
       if (sebelumnya && t === sebelumnya.tingkat + 1) {
@@ -1445,21 +1479,39 @@ function gambarPohonTasyjir(pohon) {
   // ---- simpul ----
   let simpul = '';
   pohon.tingkat.forEach((baris, t) => {
-    baris.slice(0, MAX_SIMPUL_TINGKAT).forEach(s => {
+    const tampil = baris.slice(0, MAX_SIMPUL_TINGKAT);
+    // Label ditulis BERSELANG-SELING di atas dan di bawah simpul. Sebelumnya
+    // semua label ditulis di bawah, sehingga pada tingkat yang padat label satu
+    // perawi menimpa label perawi sebelahnya. Selang-seling memberi setiap label
+    // ruang sendiri tanpa harus memperlebar gambar.
+    const sebaris = tampil.length;
+    const berselang = sebaris > 3;   // hanya perlu bila memang padat
+    tampil.forEach((s, i) => {
       const p = posisi.get(t + '|' + s.kunci);
       if (!p) return;
       const jml = s.jalur.size;
       const utama = jml >= 3;
+      const isImam = !!s.imam;
       const r = jml >= 2 ? RP_TEMU : RP;
-      const isi = utama ? 'var(--studio-accent)' : (jml >= 2 ? 'var(--studio-deck)' : 'var(--studio-surface)');
-      const tepi = jml >= 2 ? 'var(--studio-accent)' : 'var(--studio-border)';
-      const namaPendek = String(s.nama || '').length > 18 ? String(s.nama).slice(0, 17) + '…' : String(s.nama || '');
-      const judul = escapeHtml(s.nama + ' — ' + jml + ' jalur' + (s.peran ? ' · ' + s.peran : ''));
-      simpul += `<g class="tasyjir-node" data-temu="${jml >= 2 ? '1' : '0'}">` +
+      let isi, tepi;
+      if (isImam) {
+        // Simpul imam penyusun kitab diberi penekanan berbeda (emas/aksen gelap)
+        // agar jelas ini bukan perawi dalam sanad, melainkan kitab sumbernya.
+        isi = 'var(--studio-accent)'; tepi = 'var(--studio-accent)';
+      } else {
+        isi = utama ? 'var(--studio-accent)' : (jml >= 2 ? 'var(--studio-deck)' : 'var(--studio-surface)');
+        tepi = jml >= 2 ? 'var(--studio-accent)' : 'var(--studio-border)';
+      }
+      const namaPendek = String(s.nama || '').length > 20 ? String(s.nama).slice(0, 19) + '…' : String(s.nama || '');
+      const ket = isImam ? 'Penyusun kitab (mushannif)' : (jml + ' jalur');
+      const judul = escapeHtml(s.nama + ' — ' + ket + (s.peran ? ' · ' + s.peran : ''));
+      const diAtas = berselang && (i % 2 === 1);
+      const yLabel = diAtas ? (p.y - r - 7) : (p.y + r + 15);
+      simpul += `<g class="tasyjir-node" data-temu="${jml >= 2 ? '1' : '0'}"${isImam ? ' data-imam="1"' : ''}>` +
         `<title>${judul}</title>` +
-        `<circle cx="${p.x.toFixed(1)}" cy="${p.y.toFixed(1)}" r="${r}" fill="${isi}" stroke="${tepi}" stroke-width="${jml >= 2 ? 2.2 : 1.2}"/>` +
-        (jml >= 2 ? `<text x="${p.x.toFixed(1)}" y="${(p.y + 5).toFixed(1)}" text-anchor="middle" font-size="14" font-weight="800" fill="${utama ? 'var(--studio-bg)' : 'var(--studio-accent)'}">${jml}</text>` : '') +
-        `<text x="${p.x.toFixed(1)}" y="${(p.y + r + 15).toFixed(1)}" text-anchor="middle" font-size="12.5" fill="var(--studio-muted)">${escapeHtml(namaPendek)}</text>` +
+        `<circle cx="${p.x.toFixed(1)}" cy="${p.y.toFixed(1)}" r="${r}" fill="${isi}" stroke="${tepi}" stroke-width="${jml >= 2 || isImam ? 2.2 : 1.2}"/>` +
+        (jml >= 2 ? `<text x="${p.x.toFixed(1)}" y="${(p.y + 5).toFixed(1)}" text-anchor="middle" font-size="14" font-weight="800" fill="${(utama || isImam) ? 'var(--studio-bg)' : 'var(--studio-accent)'}">${jml}</text>` : '') +
+        `<text x="${p.x.toFixed(1)}" y="${yLabel.toFixed(1)}" text-anchor="middle" font-size="12.5" fill="${isImam ? 'var(--studio-accent)' : 'var(--studio-muted)'}"${isImam ? ' font-weight="700"' : ''}>${escapeHtml(namaPendek)}</text>` +
         `</g>`;
     });
     // penanda tingkat di sisi kiri
@@ -2899,14 +2951,25 @@ function buildCardDetailContent(h, q = "") {
   let blokTasyjir = "";
   try {
     if (branchChains.length) {
-      const pohon = bangunPohonTasyjir(h.sanad, branchChains);
+      // Nama imam diambil dari 'mukhrij' (kitab tempat hadis tercatat), lalu
+      // dirapikan memakai TRANSLIT_REGISTRY bila kitabnya termasuk Kutubut Tis'ah.
+      const daftarMukhrij = (Array.isArray(h.mukhrij) ? h.mukhrij : []).map(m => {
+        const bk = classifyMukhrijBook(m.n_translit);
+        const reg = bk && TRANSLIT_REGISTRY.books[bk];
+        return {
+          nama: reg ? reg.imam : (m.n_translit || ''),
+          kitab: reg ? reg.translit : (m.n_translit || ''),
+          no: m.no || ''
+        };
+      });
+      const pohon = bangunPohonTasyjir(h.sanad, branchChains, daftarMukhrij);
       const svgPohon = pohon ? gambarPohonTasyjir(pohon) : '';
       if (svgPohon) {
         blokTasyjir = `
           <div class="tasyjir-blok">
             <div class="tasyjir-judul">
               Pohon Jalur Riwayat
-              <span class="tasyjir-sub">Tasyjīr al-Ṭuruq &middot; ${pohon.jumlahJalur} jalur</span>
+              <span class="tasyjir-sub">Tasyjīr al-Ṭuruq &middot; ${pohon.jumlahJalur} jalur &middot; atas &#8594; bawah: Rasulullah ﷺ menuju penyusun kitab</span>
             </div>
             ${svgPohon}
             <div class="tasyjir-legenda">
