@@ -1484,17 +1484,23 @@ html.light-theme .sticky-search-container {
 .takhrij-row:last-child {
   margin-bottom: 0;
 }
-/* v129: dua kolom di desktop agar tidak memanjang ke bawah;
-   paralel kiri, katalog mukhrij kanan. */
-.takhrij-columns {
-  display: grid;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: 16px 20px;
-  align-items: start;
+/* v158: layout diubah dari dua kolom berdampingan menjadi SATU kolom berurutan.
+   Alasannya: dua kolom itu isinya tidak sejenis (jalur riwayat di kiri, katalog
+   kitab di kanan) sehingga sulit dipahami. Kini isinya tersusun bertahap:
+   ringkasan -> titik temu -> daftar jalur -> katalog kitab. */
+.takhrij-blok {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
 }
-@media (max-width: 860px) {
-  .takhrij-columns { grid-template-columns: 1fr; }
+
+/* Katalog kitab pemuat hadis — pemisah jelas dari blok jalur di atasnya. */
+.takhrij-katalog {
+  margin-top: 20px;
+  padding-top: 16px;
+  border-top: 1px solid var(--studio-border);
 }
+
 .takhrij-col-title {
   font-size: 12px;
   font-weight: 700;

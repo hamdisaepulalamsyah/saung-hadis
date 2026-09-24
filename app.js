@@ -438,7 +438,7 @@ function initSearchWorker() {
   if (typeof Worker === 'undefined') return;
   try {
     if (searchWorker) return;
-    searchWorker = new Worker('searchWorker.js?v=157');
+    searchWorker = new Worker('searchWorker.js?v=158');
     searchWorker.onmessage = function(event) {
       const data = event.data;
       if (!data) return;
@@ -1166,8 +1166,38 @@ function findParallelRiwayat(h) {
   return results;
 }
 
+// Muat detail (termasuk sanad) untuk hadis-hadis pembanding.
+// Hadis paralel diambil dari indeks ringkas yang HANYA memuat teks & sumber —
+// `.sanad` belum ada. Tanpa memuat detail lebih dulu, jalur percabangan dan
+// titik temu tidak bisa dihitung sama sekali (inilah sebab blok tersebut dulu
+// tidak pernah muncul).
+//
+// Dibatasi jumlahnya agar tetap ringan: cukup untuk menghitung titik temu,
+// tidak perlu seluruh 40+ jalur. Kegagalan satu hadis tidak menggagalkan
+// yang lain.
+async function muatDetailJalurParalel(h, batas) {
+  const max = batas || 8;
+  if (!h) return [];
+  let daftar = [];
+  try {
+    daftar = findParallelRiwayat(h).slice(0, max);
+  } catch (e) {
+    console.warn('Gagal mengambil jalur paralel:', e);
+    return [];
+  }
+  await Promise.all(daftar.map(p => {
+    if (!p || !p.hadith || typeof p.hadith.id === 'undefined') return null;
+    return ensureHadithDetails(p.hadith).catch(() => null);
+  }));
+  return daftar;
+}
+
 // ==========================================================================
 // TITIK TEMU SANAD (Common Link) — Isnād Bundle
+// --------------------------------------------------------------------------
+// Ketika beberapa jalur (turuq) sebuah hadis dihamparkan bersamaan, sebagian
+// perawi muncul di LEBIH DARI SATU jalur. Perawi itulah "titik temu" — dan
+// itulah yang membuat hubungan antar-jalur terlihat, bukan sekadar daftar.
 // --------------------------------------------------------------------------
 // Ketika beberapa jalur (turuq) sebuah hadis dihamparkan bersamaan, sebagian
 // perawi muncul di LEBIH DARI SATU jalur. Perawi itulah "titik temu" — dan
@@ -2615,6 +2645,51 @@ function buildCardDetailContent(h, q = "") {
   
   // BOOK COMPILERS / MUKHRIJ — dirender via buildMukhrijListHtml(h) (dgn verifikasi sunnah.com)
 
+  // ============ JALUR PERCABANGAN + TITIK TEMU (Isnād Bundle) ============
+  // Dihitung DI SINI (sebelum blok takhrij) karena hasilnya dipakai di dalam
+  // panel Takhrij. Detail tiap hadis pembanding sudah dimuat oleh pemanggil
+  // (muatDetailJalurParalel di toggleCard), sebab fungsi ini sinkron.
+  // Hadis tanpa sanad dilewati — bukan menggagalkan seluruh daftar.
+  let branchChains = [];
+  try {
+    const parallels = findParallelRiwayat(h);
+    for (const p of parallels) {
+      if (p && p.hadith && Array.isArray(p.hadith.sanad) && p.hadith.sanad.length >= 2) {
+        const src = p.source;
+        const label = src ? `${getIndoBookName(src.n_translit, src.n_ar)} No. ${src.no}` : `Hadis #${p.hadith.id}`;
+        branchChains.push({ chain: p.hadith.sanad, label, mode: p.chain || 'syahid', sim: p.sim });
+        if (branchChains.length >= 5) break; // maks 5 cabang agar tetap terbaca
+      }
+    }
+  } catch(_) {}
+
+  // Blok "Titik Temu" — perawi yang muncul di lebih dari satu jalur. Hanya
+  // menghitung perulangan, bukan menilai keabsahan. Lihat hitungTitikTemu().
+  let blokTitikTemu = "";
+  try {
+    const titikTemu = branchChains.length ? hitungTitikTemu(h.sanad, branchChains) : [];
+    if (titikTemu.length) {
+      const pita = titikTemu.slice(0, 4).map(t => {
+        const warna = t.jenis === 'utama' ? 'var(--studio-accent)' : 'var(--studio-muted)';
+        const label = t.jenis === 'utama' ? 'Titik Temu' : 'Titik Temu Cabang';
+        const jalurTxt = t.jalur.map(x => x === 0 ? 'utama' : ('cabang ' + x)).join(', ');
+        return `<span class="titik-temu-item" style="display:inline-flex; align-items:baseline; gap:6px; padding:4px 10px; border-radius:var(--radius-lg); background:${warna}12; border:1px solid ${warna}33; color:${warna}; font-size:11.5px;" title="${escapeHtml(label + ' — bertemu di jalur: ' + jalurTxt)}"><span style="font-weight:800;">${escapeHtml(t.nama)}</span><span style="font-size:10px; opacity:0.85;">${t.jumlahJalur} jalur</span></span>`;
+      }).join('');
+      blokTitikTemu = `
+        <div style="margin-bottom:14px; padding:12px; border:1px dashed var(--studio-border); border-radius:var(--radius-md); background:var(--studio-deck);">
+          <div style="font-size:11.5px; font-weight:700; color:var(--studio-primary); margin-bottom:7px;">Titik Temu Antar-Jalur</div>
+          <div style="display:flex; flex-wrap:wrap; gap:6px;">${pita}</div>
+          <div style="font-size:10.5px; color:var(--studio-muted); margin-top:7px; line-height:1.55;">
+            Perawi yang muncul di lebih dari satu jalur &mdash; inilah yang menghubungkan
+            jalur-jalur di bawah. Penanda keterhubungan, bukan penilaian derajat.
+          </div>
+        </div>
+      `;
+    }
+  } catch (e) {
+    console.warn('Gagal menghitung titik temu:', e);
+  }
+
   // ============ RIWAYAT PARALEL / TAKHRIJ SILANG ============
   // Sumber utama: data etalase (buku besar) — hanya pasangan layak tampil
   // (sesumber kitab+nomor, atau kemiripan matan >= 70%) + takhrij resmi Dorar.
@@ -2700,18 +2775,20 @@ function buildCardDetailContent(h, q = "") {
       if (etaD.length) sumParts.push(`<strong>${etaD.length}</strong> dari takhrij resmi dorar.net`);
 
       parallelRiwayatHtml = `
-        <div style="margin-top: 2.5rem; padding-top: 1.5rem; border-top: 1px solid var(--studio-border);">
-          <div class="section-label" style="margin-bottom: 1.25rem;">
+        <div class="takhrij-blok">
+          <div class="section-label" style="margin-bottom: 1rem;">
             <span style="font-size: 15px; font-weight: 700; color: var(--studio-primary);">Takhrij &amp; Turuq al-Ḥadīth</span>
             <span style="font-size: 12px; color: var(--studio-muted); font-weight: 500; display: block; margin-top: 4px; line-height: 1.6;">
               ${sumParts.join(' &middot; ')}
             </span>
             <span style="font-size: 11px; color: var(--studio-muted); display: block; margin-top: 6px; line-height: 1.6; opacity: 0.85;">
-              Tampil dari korpus yang telah dianalisis, bukan klaim bahwa hanya ini jalurnya.
-              Korpus analisis terus dilengkapi.
+              Tampil dari korpus yang telah dianalisis &mdash; bukan klaim bahwa hanya ini jalurnya.
             </span>
           </div>
-          <div style="display:flex; flex-direction:column; gap:12px;">
+
+          ${blokTitikTemu}
+
+          <div style="display:flex; flex-direction:column; gap:10px;">
             ${rowsHtml.join('')}
           </div>
         </div>
@@ -2721,19 +2798,6 @@ function buildCardDetailContent(h, q = "") {
     console.warn("Gagal render riwayat paralel:", e);
     parallelRiwayatHtml = "";
   }
-
-  // ============ GENERATE INTERACTIVE SANAD TREE — TIMELINE GRAPH ============
-  let branchChains = [];
-  try {
-    const parallels = findParallelRiwayat(h);
-    for (const p of parallels.slice(0, 5)) { // max 5 cabang
-      if (p.hadith && p.hadith.sanad && p.hadith.sanad.length >= 3) {
-        const src = p.source;
-        const label = src ? `${getIndoBookName(src.n_translit, src.n_ar)} No. ${src.no}` : `Hadis #${p.hadith.id}`;
-        branchChains.push({ chain: p.hadith.sanad, label, mode: p.chain || 'syahid', sim: p.sim });
-      }
-    }
-  } catch(_) {}
 
   const sanadAnalysis = analyzeSanadWeakestLink(h.sanad, h.status);
   const rawiAwalText = h.rawi_awal || (h.sanad.length > 1 ? h.sanad[1].name_translit : 'Sahabat Nabi ﷺ');
@@ -2758,74 +2822,23 @@ function buildCardDetailContent(h, q = "") {
   `;
 
   if (branchChains.length > 0) {
+    // Jalur percabangan & titik temu TIDAK lagi digambar di sini.
+    // Dulu blok ini ada di tab Silsilah Sanad SEKALIGUS di tab Takhrij,
+    // sehingga pengguna bingung membedakan keduanya. Sekarang seluruh isi
+    // jalur (turuq) berada di satu tempat saja: tab Takhrij & Turuq.
+    // Di sini hanya penunjuk singkat, supaya tab Sanad tetap fokus pada
+    // rantai utama dan terasa ringkas.
     sanadTreeHtml += `
-      <div class="sanad-branches">
-        <div style="font-size:12px; font-weight:700; color:var(--studio-primary); margin-bottom:8px; display:flex; align-items:center; gap:6px;">
-          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="6" y1="3" x2="6" y2="15"></line><circle cx="18" cy="6" r="3"></circle><circle cx="6" cy="18" r="3"></circle><path d="M18 9a9 9 0 0 1-9 9"></path></svg>
-          Jalur Percabangan Penguat (Mutāba‘āt &amp; Syawāhid)
-        </div>
+      <div style="margin-top:14px; padding:10px 12px; border:1px dashed var(--studio-border); border-radius:var(--radius-md); display:flex; align-items:center; justify-content:space-between; gap:10px; flex-wrap:wrap;">
+        <span style="font-size:11.5px; color:var(--studio-muted); line-height:1.55;">
+          Ada <strong style="color:var(--studio-primary);">${branchChains.length} jalur penguat</strong> (mutāba'āt / syawāhid) untuk riwayat ini.
+        </span>
+        <button type="button" onclick="event.stopPropagation(); const t=this.closest('.card-detail').querySelector('.tab-btn[data-tab=\\'takhrij\\']'); if(t) t.click();"
+          style="background:transparent; border:1px solid var(--studio-border); color:var(--studio-accent); border-radius:var(--radius-sm); padding:4px 10px; font-size:11.5px; font-weight:600; cursor:pointer; white-space:nowrap;">
+          Lihat di tab Takhrij →
+        </button>
+      </div>
     `;
-
-    // ---- Titik Temu (Common Link) ----------------------------------------
-    // Menampilkan perawi yang muncul di lebih dari satu jalur. Inilah yang
-    // membuat hubungan antar-jalur terlihat. Hanya perhitungan perulangan —
-    // bukan penilaian keabsahan. Lihat hitungTitikTemu() untuk penjelasan.
-    const titikTemu = hitungTitikTemu(h.sanad, branchChains);
-    if (titikTemu.length) {
-      const kartuTemu = titikTemu.slice(0, 4).map(t => {
-        const warna = t.jenis === 'utama' ? 'var(--studio-accent)' : 'var(--studio-muted)';
-        const label = t.jenis === 'utama' ? 'Titik Temu' : 'Titik Temu Cabang';
-        const jalurTxt = t.jalur.map(x => x === 0 ? 'utama' : ('cabang ' + x)).join(', ');
-        return `
-          <span class="titik-temu-item" style="display:inline-flex; align-items:baseline; gap:6px; padding:4px 10px; border-radius:var(--radius-lg); background:${warna}12; border:1px solid ${warna}33; color:${warna}; font-size:11.5px;" title="${escapeHtml(label + ' — bertemu di jalur: ' + jalurTxt)}">
-            <span style="font-weight:800;">${escapeHtml(t.nama)}</span>
-            <span style="font-size:10px; opacity:0.85; white-space:nowrap;">${t.jumlahJalur} jalur</span>
-          </span>`;
-      }).join('');
-      sanadTreeHtml += `
-        <div style="margin-bottom:10px; padding:10px 12px; border:1px dashed var(--studio-border); border-radius:var(--radius-md); background:var(--studio-deck);">
-          <div style="font-size:11px; font-weight:700; color:var(--studio-primary); margin-bottom:6px; display:flex; align-items:center; gap:6px;">
-            <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3"></circle><circle cx="5" cy="6" r="2"></circle><circle cx="19" cy="6" r="2"></circle><circle cx="5" cy="18" r="2"></circle><circle cx="19" cy="18" r="2"></circle><line x1="7" y1="7" x2="10" y2="10"></line><line x1="17" y1="7" x2="14" y2="10"></line><line x1="7" y1="17" x2="10" y2="14"></line><line x1="17" y1="17" x2="14" y2="14"></line></svg>
-            Titik Temu Antar-Jalur
-          </div>
-          <div style="display:flex; flex-wrap:wrap; gap:6px;">${kartuTemu}</div>
-          <div style="font-size:10.5px; color:var(--studio-muted); margin-top:6px; line-height:1.55;">
-            Perawi yang muncul di lebih dari satu jalur — inilah yang menghubungkan
-            jalur-jalur di atas. Ini penanda keterhubungan, bukan penilaian derajat.
-          </div>
-        </div>
-      `;
-    }
-
-    for (const branch of branchChains) {
-      const modeColor = branch.mode === 'mutabaah' ? 'var(--grade-accent-muttafaq)' : 'var(--grade-accent-mutabaah)';
-      const modeLabel = branch.mode === 'mutabaah' ? "Mutāba'ah (Sahabat Sama)" : 'Syāhid (Sahabat Lain)';
-      const simPct = Math.round((branch.sim || 0.5) * 100);
-      sanadTreeHtml += `
-        <div class="sanad-branch-chain" style="border-inline-start: 3px solid ${modeColor};">
-          <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:6px;">
-            <div style="display:flex; align-items:center; gap:6px;">
-              <span style="background:${modeColor}18; color:${modeColor}; border:1px solid ${modeColor}40; padding:2px 8px; border-radius: var(--radius-lg); font-size:11px; font-weight:700;">${modeLabel}</span>
-              <span style="font-size:12px; font-weight:600; color:var(--studio-primary);">${branch.label}</span>
-            </div>
-            <span style="font-size:11px; color:var(--studio-muted); font-weight:500;">${simPct}% kemiripan lafaz</span>
-          </div>
-          <div class="sanad-branch-nodes">
-      `;
-      for (let i = 0; i < Math.min(branch.chain.length, 8); i++) {
-        const r = branch.chain[i];
-        const chipColor = getCredNodeClass(r.status) === 'cred-sahih' ? 'var(--grade-accent-muttafaq)'
-          : getCredNodeClass(r.status) === 'cred-hasan' ? 'var(--grade-accent-dhaif)'
-          : getCredNodeClass(r.status) === 'cred-daif' ? 'var(--grade-accent-maudu)' : 'var(--grade-accent-neutral)';
-        sanadTreeHtml += `<span class="sanad-branch-chip" onclick="event.stopPropagation(); showRawiDetail('${escapeJsString(r.name_translit||'')}', '${escapeJsString(r.name_ar||'')}', '${escapeJsString(r.role||'')}', '${escapeJsString(r.status||'')}')" style="background:${chipColor}12; color:${chipColor}; border:1px solid ${chipColor}30;">${escapeHtml(r.name_translit||'')}</span>`;
-        if (i < branch.chain.length - 1 && i < 7) {
-          sanadTreeHtml += '<span style="color:var(--studio-muted); font-size:10px;">→</span>';
-        }
-      }
-      if (branch.chain.length > 8) sanadTreeHtml += '<span style="font-size:10px; color:var(--studio-muted);">…</span>';
-      sanadTreeHtml += '</div></div>';
-    }
-    sanadTreeHtml += '</div>';
   }
 
   sanadTreeHtml += '</div>';
@@ -3152,31 +3165,28 @@ function buildCardDetailContent(h, q = "") {
       ${faidahHtml}
     </div>
 
-    <!-- TAB PANEL 5: TAKHRĪJ & MUKHRĪJ (v129: layout 2 kolom agar tidak panjang ke bawah) -->
+    <!-- TAB PANEL 5: TAKHRĪJ & TURUQ (satu kolom, berurutan) -->
+    <!-- Dirapikan (v158): dulu dua kolom berdampingan tanpa penjelasan
+         hubungannya, dan isi jalur percabangan juga muncul di tab Sanad
+         sehingga membingungkan. Kini seluruh isi jalur ada di sini saja,
+         disusun berurutan: ringkasan -> titik temu -> daftar jalur -> katalog. -->
     <div class="tab-panel tab-panel-takhrij">
-      <div class="takhrij-columns">
-        <div class="takhrij-col">
-          <div class="takhrij-col-title">
-            <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M16 3h5v5"></path><path d="M8 3H3v5"></path><path d="M21 3l-7 7"></path><path d="M3 21l7-7"></path><path d="M3 16v5h5"></path><path d="M16 21h5v-5"></path></svg>
-            Takhrij &amp; Turuq al-Hadīth
-          </div>
-          ${parallelRiwayatHtml || `
-              <div class="empty" style="padding: 16px; text-align: center; border: 1px dashed var(--studio-border); border-radius: var(--radius-md);">
-              <p style="color: var(--studio-muted); margin: 0 0 6px 0; font-size: 13px;">Belum ditemukan jalur paralel (turuq) untuk hadis ini.</p>
-              <p style="color: var(--studio-muted); margin: 0; font-size: 11px; line-height: 1.6; opacity: 0.85;">
-                Ini berarti <strong>belum terdata</strong> dalam korpus yang telah dianalisis &mdash;
-                bukan berarti jalur lain tidak ada. Korpus analisis terus dilengkapi.
-              </p>
-            </div>
-          `}
+      ${parallelRiwayatHtml || `
+        <div class="empty" style="padding: 20px 16px; text-align: center; border: 1px dashed var(--studio-border); border-radius: var(--radius-md);">
+          <p style="color: var(--studio-primary); margin: 0 0 6px 0; font-size: 13.5px; font-weight: 600;">Belum terdata jalur lain (turuq) untuk hadis ini.</p>
+          <p style="color: var(--studio-muted); margin: 0; font-size: 11.5px; line-height: 1.6;">
+            Artinya korpus yang telah dianalisis belum memuatnya &mdash; <strong>bukan</strong> berarti
+            jalur tersebut tidak ada. Analisis korpus terus dilengkapi.
+          </p>
         </div>
-        <div class="takhrij-col">
-          <div class="takhrij-col-title">
-            <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"></path><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"></path></svg>
-            Katalog Kitab Mukhrij
-          </div>
-          <div class="mukhrij-list">${buildMukhrijListHtml(h)}</div>
+      `}
+
+      <div class="takhrij-katalog">
+        <div class="takhrij-col-title">
+          <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"></path><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"></path></svg>
+          Kitab yang Meriwayatkan Hadis Ini (Mukhrij)
         </div>
+        <div class="mukhrij-list">${buildMukhrijListHtml(h)}</div>
       </div>
     </div>
     
@@ -3219,6 +3229,9 @@ async function toggleCard(headerEl) {
       if (h) {
         try {
           await ensureHadithDetails(h);
+          // Muat detail hadis pembanding agar sanad-nya tersedia. Tanpa ini,
+          // jalur percabangan & titik temu tidak akan pernah muncul.
+          await muatDetailJalurParalel(h, 8);
           
           // Re-render detail content with full data (hukum_detail, mukhrij, sanad, etc.)
           const q = typeof currentSearchQuery !== 'undefined' ? currentSearchQuery : "";
@@ -5076,6 +5089,8 @@ async function openHadithFromJelajah(id, skipPush = false) {
       if (!hasDetails) {
         try {
           await ensureHadithDetails(hadis);
+          // Muat detail pembanding agar jalur sanad & titik temu bisa dihitung.
+          await muatDetailJalurParalel(hadis, 8);
           
           // Update the card header preview texts with the full texts
           const q = typeof currentSearchQuery !== 'undefined' ? currentSearchQuery : "";
