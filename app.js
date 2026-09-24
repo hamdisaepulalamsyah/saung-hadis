@@ -438,7 +438,7 @@ function initSearchWorker() {
   if (typeof Worker === 'undefined') return;
   try {
     if (searchWorker) return;
-    searchWorker = new Worker('searchWorker.js?v=166');
+    searchWorker = new Worker('searchWorker.js?v=167');
     searchWorker.onmessage = function(event) {
       const data = event.data;
       if (!data) return;
@@ -1329,8 +1329,26 @@ function bangunPohonTasyjir(chainUtama, cabangList, mukhrijList) {
     });
   }
 
-  const kunciOf = (r) => normalizeRawiAwal(r && r.name_translit) ||
-    String((r && r.name_translit) || '').toLowerCase();
+  // Kunci penggabung simpul.
+  // PENTING - Rasulullah ﷺ diperlakukan KHUSUS. Namanya muncul dalam berbagai
+  // bentuk antar jalur ("al-Rasūl Muḥammad ﷺ" dari data Arab, "al-Rasul Muhammad"
+  // dari transliterasi, "Rasulullah ﷺ", dst). normalizeRawiAwal tidak membuang
+  // tanda diakritik Latin, sehingga bentuk-bentuk itu menghasilkan kunci BERBEDA
+  // dan beliau tergambar DUA KALI di pohon. Karena itu semua bentuk yang jelas
+  // merujuk kepada beliau dipetakan ke SATU kunci tetap, "nabi".
+  const KUNCI_NABI = 'nabi';
+  const adalahNabi = (r) => {
+    if (!r) return false;
+    if (r.status === "ma'sum") return true;
+    const s = String(r.name_translit || '') + ' ' + String(r.name_ar || '');
+    return /ras[uū]l|nab[iī]|الرسول|النبي|صلى الله عليه وسلم/i.test(s);
+  };
+  const kunciOf = (r) => {
+    if (!r) return '';
+    if (adalahNabi(r)) return KUNCI_NABI;   // semua bentuk nama Nabi -> satu simpul
+    return normalizeRawiAwal(r.name_translit) ||
+      String(r.name_translit || '').toLowerCase();
+  };
 
   // ---- 1. Simpul per tingkat ------------------------------------------------
   // Setiap tingkat = satu posisi dalam sanad. Simpul dengan kunci sama pada
@@ -1352,9 +1370,14 @@ function bangunPohonTasyjir(chainUtama, cabangList, mukhrijList) {
       if (!tingkatMap.has(t)) tingkatMap.set(t, new Map());
       const diTingkat = tingkatMap.get(t);
       if (!diTingkat.has(k)) {
+        // Nama tampilan Nabi diseragamkan supaya tidak berganti-ganti bentuk
+        // antar jalur (satu jalur menulis transliterasi, jalur lain Arab).
+        const namaTampil = (k === KUNCI_NABI)
+          ? 'al-Rasūl Muḥammad ﷺ'
+          : (r.name_translit || '');
         diTingkat.set(k, {
           kunci: k,
-          nama: r.name_translit || '',
+          nama: namaTampil,
           namaAr: r.name_ar || '',
           status: r.status || '',
           peran: r.role || '',
@@ -1555,16 +1578,61 @@ function gambarPohonTasyjir(pohon) {
   // sebab sebenarnya pohon tampak kecil sekali, meski skala gambar sudah
   // diperbesar. Dengan menuliskan width/height, pohon keluar dari aturan ikon
   // tersebut dan tampil pada ukuran sebenarnya.
+  // Kontrol zoom. Pohon bisa menjadi lebar (mis. 897px) sementara layar HP
+  // hanya 360px, sehingga kadang perlu dikecilkan agar seluruh bentuk terlihat,
+  // dan kadang perlu diperbesar untuk membaca nama perawi.
+  // Skala diterapkan lewat transform pada SVG; lebar wadah disesuaikan agar
+  // gulir mendatar tetap bekerja dengan benar (tanpa ini, isi bisa terpotong).
   return `
     <div class="tasyjir-wrap">
-      <svg class="tasyjir-svg" width="${W}" height="${H}" viewBox="0 0 ${W} ${H}"
-           preserveAspectRatio="xMidYMin meet" role="img"
-           aria-label="Pohon jalur riwayat (tasyjir turuq) berisi ${pohon.jumlahJalur} jalur dalam ${pohon.jumlahTingkat} tingkat">
-        ${garis}
-        ${simpul}
-      </svg>
+      <div class="tasyjir-zoom">
+        <button type="button" class="tasyjir-zoom-btn" onclick="zoomTasyjir(-1,this)" title="Perkecil" aria-label="Perkecil pohon">&#8722;</button>
+        <span class="tasyjir-zoom-val" id="tasyjir-zoom-val">100%</span>
+        <button type="button" class="tasyjir-zoom-btn" onclick="zoomTasyjir(1,this)" title="Perbesar" aria-label="Perbesar pohon">+</button>
+        <button type="button" class="tasyjir-zoom-btn tasyjir-zoom-reset" onclick="zoomTasyjir(0,this)" title="Kembalikan ukuran" aria-label="Kembalikan ukuran pohon">&#8635;</button>
+      </div>
+      <div class="tasyjir-scroll">
+        <div class="tasyjir-scale" id="tasyjir-scale" data-w="${W}" data-h="${H}" style="width:${W}px; height:${H}px;">
+          <svg class="tasyjir-svg" width="${W}" height="${H}" viewBox="0 0 ${W} ${H}"
+               preserveAspectRatio="xMidYMin meet" role="img"
+               aria-label="Pohon jalur riwayat (tasyjir turuq) berisi ${pohon.jumlahJalur} jalur dalam ${pohon.jumlahTingkat} tingkat">
+            ${garis}
+            ${simpul}
+          </svg>
+        </div>
+      </div>
       ${lebih}
     </div>`;
+}
+
+// Ubah skala pohon. arah: -1 kecil, +1 besar, 0 kembali ke ukuran asal.
+// Batas 40%..200% supaya tulisan tidak menjadi tak terbaca dan pohon tidak
+// melebar tak terbatas.
+const TASYJIR_ZOOM_MIN = 0.4;
+const TASYJIR_ZOOM_MAX = 2.0;
+const TASYJIR_ZOOM_STEP = 0.15;
+function zoomTasyjir(arah, btn) {
+  const wrap = btn && btn.closest ? btn.closest('.tasyjir-wrap') : null;
+  const skala = (wrap && wrap.querySelector('.tasyjir-scale')) || document.getElementById('tasyjir-scale');
+  if (!skala) return;
+  const w = parseFloat(skala.getAttribute('data-w')) || 0;
+  const h = parseFloat(skala.getAttribute('data-h')) || 0;
+  let now = parseFloat(skala.getAttribute('data-z')) || 1;
+  if (arah === 0) now = 1;
+  else now = Math.max(TASYJIR_ZOOM_MIN, Math.min(TASYJIR_ZOOM_MAX, now + arah * TASYJIR_ZOOM_STEP));
+  skala.setAttribute('data-z', String(now));
+  const svg = skala.querySelector('svg');
+  if (svg) {
+    // transform-origin di kiri-atas agar gulir mendatar terasa wajar.
+    svg.style.transformOrigin = 'top left';
+    svg.style.transform = now === 1 ? '' : `scale(${now})`;
+  }
+  // Ruang yang ditempati ikut diskalakan; tanpa ini isi pohon bisa terpotong
+  // atau menyisakan ruang kosong besar saat diperkecil.
+  skala.style.width = (w * now) + 'px';
+  skala.style.height = (h * now) + 'px';
+  const label = (wrap && wrap.querySelector('.tasyjir-zoom-val')) || document.getElementById('tasyjir-zoom-val');
+  if (label) label.textContent = Math.round(now * 100) + '%';
 }
 
 function normalizeRawiAwal(s) {
