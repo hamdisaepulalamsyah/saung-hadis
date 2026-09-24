@@ -443,6 +443,15 @@ html.light-theme .header.is-scrolled {
   padding: 32px 20px 80px;
 }
 
+/* Beranda: rapatkan jarak Hero -> judul "Koleksi 9 Kitab Induk".
+   Padding atas .main di sini murni pemisah dari Hero, sementara padding
+   samping/bawah tetap dari aturan .main di atas. Halaman lain tidak terpengaruh
+   karena masing-masing memakai inline padding sendiri (jelajah/perawi/favorit:
+   padding: 0; cari: padding-top: 1rem). */
+#pg-beranda .main {
+  padding-top: var(--space-4, 16px);
+}
+
 .about-wrap {
   max-width: 960px;
   margin: 0 auto;
@@ -500,9 +509,10 @@ html.light-theme .header.is-scrolled {
    -------------------------------------------------------------------------- */
 .hero {
   text-align: center;
-  /* v128: padding bawah dikurangi (32->16px) agar tidak ada renggang jauh
-     antara search box dan seksi "Koleksi 9 Kitab Induk". */
-  padding: 64px 20px 16px;
+  /* Jarak hero -> judul seksi dijaga rapat & sengaja dipegang di sini saja.
+     Nilai ini bekerja bersama #pg-beranda .main (16px) agar total jarak dari
+     tombol "Cari Hadis" ke judul sekitar 28px di desktop / 24px di mobile. */
+  padding: 64px 20px 12px;
   max-width: 800px;
   margin: 0 auto;
 }
@@ -549,8 +559,13 @@ html.light-theme .header.is-scrolled {
 .search-wrap {
   width: 100%;
   max-width: 720px;
-  margin: 0 auto 2rem;
+  margin: 0 auto;
 }
+
+/* Jarak ke judul seksi diatur oleh .hero (padding bawah) + #pg-beranda .main.
+   Sebelumnya .search-wrap menambah 2rem (32px) sendiri, sehingga menumpuk
+   dengan dua sumber lain (total ~88px di mobile). Sekarang beban jarak
+   dipegang satu tempat saja agar mudah diatur. */
 
 .search-box {
   position: relative;
@@ -2902,7 +2917,14 @@ html.light-theme .sticky-search-container {
   }
 
   .hero {
-    padding: 2.25rem 1rem 1.5rem;
+    padding: 2rem 1rem 0.5rem;
+  }
+
+  /* Beranda mobile: kunci padding atas tetap 16px. Aturan ini ditulis eksplisit
+     (bukan mengandalkan aturan dasar) supaya jarak Hero -> judul tidak melebar
+     oleh perubahan padding lain di media query ini. */
+  #pg-beranda .main {
+    padding-top: var(--space-4, 16px);
   }
 
   .hero-title {
