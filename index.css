@@ -1373,6 +1373,38 @@ html.light-theme .sticky-search-container {
   cursor: pointer;
 }
 
+/* Penunjuk ringkas di tab Silsilah Sanad: memberi tahu ada jalur penguat,
+   lalu mengarahkan ke tab Takhrij & Tasyjir. Sengaja satu baris saja supaya
+   tab Sanad tetap terasa bersih. */
+.sanad-jalur-penunjuk {
+  margin-top: 14px;
+  padding: 10px 12px;
+  border: 1px dashed var(--studio-border);
+  border-radius: var(--radius-md);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  flex-wrap: wrap;
+  font-size: 11.5px;
+  color: var(--studio-muted);
+  line-height: 1.55;
+}
+.sanad-jalur-penunjuk strong { color: var(--studio-primary); }
+.sanad-jalur-penunjuk button {
+  background: transparent;
+  border: 1px solid var(--studio-border);
+  color: var(--studio-accent);
+  border-radius: var(--radius-sm);
+  padding: 6px 12px;
+  min-height: 32px;
+  font-size: 11.5px;
+  font-weight: 600;
+  cursor: pointer;
+  white-space: nowrap;
+}
+.sanad-jalur-penunjuk button:hover { border-color: var(--studio-accent); }
+
 /* --------------------------------------------------------------------------
    TASYJĪR AL-ṬURUQ — pohon jalur riwayat (تَشْجِير الطُّرُق)
    Menggambar percabangan jalur sehingga titik temunya terlihat, bukan

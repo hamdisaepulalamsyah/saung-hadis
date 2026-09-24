@@ -438,7 +438,7 @@ function initSearchWorker() {
   if (typeof Worker === 'undefined') return;
   try {
     if (searchWorker) return;
-    searchWorker = new Worker('searchWorker.js?v=159');
+    searchWorker = new Worker('searchWorker.js?v=160');
     searchWorker.onmessage = function(event) {
       const data = event.data;
       if (!data) return;
@@ -2891,26 +2891,18 @@ function buildCardDetailContent(h, q = "") {
       const pohon = bangunPohonTasyjir(h.sanad, branchChains);
       const svgPohon = pohon ? gambarPohonTasyjir(pohon) : '';
       if (svgPohon) {
-        const ringkasTemu = pohon.titikTemu.slice(0, 3)
-          .map(t => `<strong>${escapeHtml(t.nama)}</strong> (${t.jumlahJalur})`)
-          .join(' &middot; ');
         blokTasyjir = `
           <div class="tasyjir-blok">
             <div class="tasyjir-judul">
-              <span>Tasyjīr al-Ṭuruq &mdash; Pohon Jalur Riwayat</span>
-              <span class="tasyjir-sub">${pohon.jumlahJalur} jalur &middot; ${pohon.jumlahTingkat} tingkat generasi</span>
+              Pohon Jalur Riwayat
+              <span class="tasyjir-sub">Tasyjīr al-Ṭuruq &middot; ${pohon.jumlahJalur} jalur</span>
             </div>
             ${svgPohon}
-            ${ringkasTemu ? `<div class="tasyjir-legenda">
-              <span class="tasyjir-legenda-item"><span class="tasyjir-dot tasyjir-dot-utama"></span>Titik temu (3+ jalur)</span>
-              <span class="tasyjir-legenda-item"><span class="tasyjir-dot tasyjir-dot-cabang"></span>Titik temu cabang (2 jalur)</span>
-              <span class="tasyjir-legenda-item"><span class="tasyjir-dot tasyjir-dot-biasa"></span>Perawi jalur tunggal</span>
+            <div class="tasyjir-legenda">
+              <span class="tasyjir-legenda-item"><span class="tasyjir-dot tasyjir-dot-utama"></span>Titik temu</span>
+              <span class="tasyjir-legenda-item"><span class="tasyjir-dot tasyjir-dot-cabang"></span>Titik temu cabang</span>
+              <span class="tasyjir-legenda-item"><span class="tasyjir-dot tasyjir-dot-biasa"></span>Jalur tunggal</span>
             </div>
-            <div class="tasyjir-catatan">
-              Perawi bercabang terbanyak: ${ringkasTemu}. Angka di dalam simpul
-              menunjukkan berapa jalur yang melaluinya &mdash; inilah yang menghubungkan
-              jalur-jalur tersebut. Penanda keterhubungan, bukan penilaian derajat.
-            </div>` : ''}
           </div>`;
       }
     }
@@ -3050,21 +3042,15 @@ function buildCardDetailContent(h, q = "") {
   `;
 
   if (branchChains.length > 0) {
-    // Jalur percabangan & titik temu TIDAK lagi digambar di sini.
-    // Dulu blok ini ada di tab Silsilah Sanad SEKALIGUS di tab Takhrij,
-    // sehingga pengguna bingung membedakan keduanya. Sekarang seluruh isi
-    // jalur (turuq) berada di satu tempat saja: tab Takhrij & Turuq.
-    // Di sini hanya penunjuk singkat, supaya tab Sanad tetap fokus pada
-    // rantai utama dan terasa ringkas.
+    // Jalur percabangan tidak digambar di sini — semuanya di tab Takhrij & Tasyjir.
+    // Tab Sanad tetap fokus pada rantai utama, jadi di sini hanya penunjuk ringkas.
+    // Catatan: tombol ini dulu mencari `.tab-btn[data-tab=...]` padahal atribut itu
+    // tidak pernah ada, sehingga tombolnya tidak berfungsi. Kini mencari lewat teks
+    // tombolnya, dengan pengaman bila tidak ditemukan.
     sanadTreeHtml += `
-      <div style="margin-top:14px; padding:10px 12px; border:1px dashed var(--studio-border); border-radius:var(--radius-md); display:flex; align-items:center; justify-content:space-between; gap:10px; flex-wrap:wrap;">
-        <span style="font-size:11.5px; color:var(--studio-muted); line-height:1.55;">
-          Ada <strong style="color:var(--studio-primary);">${branchChains.length} jalur penguat</strong> (mutāba'āt / syawāhid) untuk riwayat ini.
-        </span>
-        <button type="button" onclick="event.stopPropagation(); const t=this.closest('.card-detail').querySelector('.tab-btn[data-tab=\\'takhrij\\']'); if(t) t.click();"
-          style="background:transparent; border:1px solid var(--studio-border); color:var(--studio-accent); border-radius:var(--radius-sm); padding:4px 10px; font-size:11.5px; font-weight:600; cursor:pointer; white-space:nowrap;">
-          Lihat di tab Takhrij →
-        </button>
+      <div class="sanad-jalur-penunjuk">
+        <span>Ada <strong>${branchChains.length} jalur penguat</strong> untuk riwayat ini.</span>
+        <button type="button" onclick="event.stopPropagation(); bukaTabTakhrij(this);">Lihat pohon jalur &rarr;</button>
       </div>
     `;
   }
@@ -3271,7 +3257,7 @@ function buildCardDetailContent(h, q = "") {
         </button>
         <button class="tab-btn" role="tab" onclick="switchTab('takhrij', this)">
           <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polygon points="12 2 2 7 12 12 22 7 12 2"></polygon><polyline points="2 17 12 22 22 17"></polyline><polyline points="2 12 12 17 22 12"></polyline></svg>
-          Takhrīj &amp; Mukhrīj
+          Takhrīj &amp; Tasyjīr
         </button>
         ${(etaS && etaS.length > 0) ? `
           <button class="tab-btn" role="tab" onclick="switchTab('syarah', this)">
@@ -3422,8 +3408,28 @@ function buildCardDetailContent(h, q = "") {
   `;
 }
 
-function toggleNuqqadRows(id, btn) {
-  const moreBox = document.getElementById('nuqqad-more-' + id);
+// Buka tab "Takhrij & Tasyjir" dari tombol penunjuk di tab Sanad.
+// Dipisah menjadi fungsi sendiri (bukan inline) agar bisa diberi pengaman:
+// dulu tombolnya mencari atribut data-tab yang tidak pernah ada di HTML,
+// sehingga tidak berfungsi sama sekali.
+function bukaTabTakhrij(btn) {
+  try {
+    const detail = btn && btn.closest ? btn.closest('.card-detail') : null;
+    if (!detail) return;
+    // Tab dicari lewat teksnya karena tombol tab tidak menyimpan penanda khusus.
+    const semua = Array.from(detail.querySelectorAll('.tab-btn'));
+    const target = semua.find(b => /tasyj[iī]r|takhr[iī]j/i.test(b.textContent || ''));
+    if (target) {
+      target.click();
+    } else if (typeof showToast === 'function') {
+      showToast('Tab Takhrij belum tersedia untuk hadis ini.');
+    }
+  } catch (e) {
+    console.warn('Gagal membuka tab Takhrij:', e);
+  }
+}
+
+function toggleNuqqadRows(id, btn) {  const moreBox = document.getElementById('nuqqad-more-' + id);
   if (!moreBox) return;
   const isHidden = moreBox.style.display === 'none';
   moreBox.style.display = isHidden ? 'block' : 'none';
@@ -3457,8 +3463,12 @@ async function toggleCard(headerEl) {
       if (h) {
         try {
           await ensureHadithDetails(h);
-          // Muat detail hadis pembanding agar sanad-nya tersedia. Tanpa ini,
-          // jalur percabangan & titik temu tidak akan pernah muncul.
+          // PENTING - urutan: PARALLEL_INDEX harus dimuat LEBIH DULU.
+          // Sebelumnya pemuatan index dilakukan SETELAH baris ini, sehingga
+          // findParallelRiwayat() selalu mengembalikan daftar kosong dan pohon
+          // jalur (tasyjir) tidak pernah tergambar di desktop maupun mobile.
+          await ensureParallelIndexLoaded().catch(() => null);
+          // Muat detail hadis pembanding agar sanad-nya tersedia.
           await muatDetailJalurParalel(h, 8);
           
           // Re-render detail content with full data (hukum_detail, mukhrij, sanad, etc.)
@@ -5317,7 +5327,9 @@ async function openHadithFromJelajah(id, skipPush = false) {
       if (!hasDetails) {
         try {
           await ensureHadithDetails(hadis);
-          // Muat detail pembanding agar jalur sanad & titik temu bisa dihitung.
+          // Urutan penting: muat PARALLEL_INDEX lebih dulu, baru cari pembanding.
+          await ensureParallelIndexLoaded().catch(() => null);
+          // Muat detail pembanding agar jalur sanad & pohon tasyjir bisa dihitung.
           await muatDetailJalurParalel(hadis, 8);
           
           // Update the card header preview texts with the full texts
