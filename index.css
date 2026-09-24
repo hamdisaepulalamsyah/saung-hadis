@@ -1436,15 +1436,24 @@ html.light-theme .sticky-search-container {
 
 .tasyjir-wrap {
   width: 100%;
+  /* Bila pohon lebih lebar dari ruang yang ada, biarkan bisa digeser —
+     JANGAN dikecilkan agar teksnya tetap terbaca. */
   overflow-x: auto;
   -webkit-overflow-scrolling: touch;
+  overscroll-behavior-x: contain;
 }
 
 .tasyjir-svg {
   display: block;
-  width: 100%;
+  /* Kunci utama supaya tulisan TIDAK mengecil: SVG dibiarkan pada ukuran
+     aslinya (viewBox), tidak dipaksa menyusut mengikuti lebar layar.
+     Bila ruang tidak cukup, .tasyjir-wrap yang menggulir mendatar.
+     Sebelumnya `width:100%` + `max-height` membuat isi pohon ikut menyusut
+     sampai nama perawi nyaris tak terbaca. */
+  width: auto;
+  max-width: none;
   height: auto;
-  max-height: 68vh;
+  flex: 0 0 auto;
 }
 
 /* Simpul: saat disentuh/di-hover, seluruh kelompoknya ditebalkan supaya

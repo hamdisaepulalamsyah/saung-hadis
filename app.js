@@ -438,7 +438,7 @@ function initSearchWorker() {
   if (typeof Worker === 'undefined') return;
   try {
     if (searchWorker) return;
-    searchWorker = new Worker('searchWorker.js?v=160');
+    searchWorker = new Worker('searchWorker.js?v=161');
     searchWorker.onmessage = function(event) {
       const data = event.data;
       if (!data) return;
@@ -1393,18 +1393,21 @@ function bangunPohonTasyjir(chainUtama, cabangList) {
 function gambarPohonTasyjir(pohon) {
   if (!pohon || !pohon.tingkat || pohon.tingkat.length < 2) return '';
 
-  const RP = 9;                      // radius simpul biasa
-  const RP_TEMU = 12;                // radius simpul titik temu
-  const GAP_X = 34;                  // jarak antar simpul dalam satu tingkat
-  const GAP_Y = 62;                  // jarak antar tingkat
-  const PAD = 26;
-  const MAX_SIMPUL_TINGKAT = 7;      // batasi agar tidak melebar tak terbatas
+  // Ukuran skala dinaikkan (v161) karena pohon terasa terlalu kecil.
+  // Teks di dalam SVG ikut diskalakan, jadi memperbesar angka-angka di sini
+  // berarti nama perawi juga jadi lebih terbaca.
+  const RP = 13;                     // radius simpul biasa
+  const RP_TEMU = 17;                // radius simpul titik temu
+  const GAP_X = 52;                  // jarak antar simpul dalam satu tingkat
+  const GAP_Y = 86;                  // jarak antar tingkat
+  const PAD = 34;
+  const MAX_SIMPUL_TINGKAT = 6;      // batasi agar tidak melebar & tetap terbaca
 
   // Tentukan lebar berdasarkan tingkat terpadat.
   let kolomMaks = 1;
   pohon.tingkat.forEach(b => { if (b.length > kolomMaks) kolomMaks = b.length; });
   const kolomTampil = Math.min(kolomMaks, MAX_SIMPUL_TINGKAT);
-  const W = Math.max(320, PAD * 2 + kolomTampil * (RP * 2 + GAP_X));
+  const W = Math.max(520, PAD * 2 + kolomTampil * (RP * 2 + GAP_X));
   const H = PAD * 2 + (pohon.tingkat.length - 1) * GAP_Y + RP_TEMU * 2;
 
   // Posisi tiap simpul: {x, y} per (tingkat, kunci)
@@ -1455,12 +1458,12 @@ function gambarPohonTasyjir(pohon) {
       simpul += `<g class="tasyjir-node" data-temu="${jml >= 2 ? '1' : '0'}">` +
         `<title>${judul}</title>` +
         `<circle cx="${p.x.toFixed(1)}" cy="${p.y.toFixed(1)}" r="${r}" fill="${isi}" stroke="${tepi}" stroke-width="${jml >= 2 ? 2.2 : 1.2}"/>` +
-        (jml >= 2 ? `<text x="${p.x.toFixed(1)}" y="${(p.y + 3.6).toFixed(1)}" text-anchor="middle" font-size="10" font-weight="800" fill="${utama ? 'var(--studio-bg)' : 'var(--studio-accent)'}">${jml}</text>` : '') +
-        `<text x="${p.x.toFixed(1)}" y="${(p.y + r + 12).toFixed(1)}" text-anchor="middle" font-size="9.5" fill="var(--studio-muted)">${escapeHtml(namaPendek)}</text>` +
+        (jml >= 2 ? `<text x="${p.x.toFixed(1)}" y="${(p.y + 5).toFixed(1)}" text-anchor="middle" font-size="14" font-weight="800" fill="${utama ? 'var(--studio-bg)' : 'var(--studio-accent)'}">${jml}</text>` : '') +
+        `<text x="${p.x.toFixed(1)}" y="${(p.y + r + 15).toFixed(1)}" text-anchor="middle" font-size="12.5" fill="var(--studio-muted)">${escapeHtml(namaPendek)}</text>` +
         `</g>`;
     });
     // penanda tingkat di sisi kiri
-    simpul += `<text x="6" y="${(PAD + t * GAP_Y + RP_TEMU + 3).toFixed(1)}" font-size="8.5" fill="var(--studio-muted)" opacity="0.7">T${t}</text>`;
+    simpul += `<text x="8" y="${(PAD + t * GAP_Y + RP_TEMU + 4).toFixed(1)}" font-size="11.5" fill="var(--studio-muted)" opacity="0.75">T${t}</text>`;
   });
 
   const lebih = kolomMaks > MAX_SIMPUL_TINGKAT
