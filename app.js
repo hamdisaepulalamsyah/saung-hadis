@@ -438,7 +438,7 @@ function initSearchWorker() {
   if (typeof Worker === 'undefined') return;
   try {
     if (searchWorker) return;
-    searchWorker = new Worker('searchWorker.js?v=165');
+    searchWorker = new Worker('searchWorker.js?v=166');
     searchWorker.onmessage = function(event) {
       const data = event.data;
       if (!data) return;
@@ -1427,21 +1427,47 @@ function bangunPohonTasyjir(chainUtama, cabangList, mukhrijList) {
 function gambarPohonTasyjir(pohon) {
   if (!pohon || !pohon.tingkat || pohon.tingkat.length < 2) return '';
 
-  // Ukuran skala dinaikkan (v161) karena pohon terasa terlalu kecil.
-  // Teks di dalam SVG ikut diskalakan, jadi memperbesar angka-angka di sini
-  // berarti nama perawi juga jadi lebih terbaca.
+  // Ukuran dasar (v161). GAP_X di sini hanya BATAS MINIMUM; lebar sebenarnya
+  // dihitung dari panjang nama perawi supaya label tidak saling menimpa —
+  // lihat catatan di bawah.
   const RP = 13;                     // radius simpul biasa
   const RP_TEMU = 17;                // radius simpul titik temu
-  const GAP_X = 52;                  // jarak antar simpul dalam satu tingkat
+  const GAP_X_MIN = 52;              // jarak minimum antar simpul
   const GAP_Y = 86;                  // jarak antar tingkat
   const PAD = 34;
   const MAX_SIMPUL_TINGKAT = 6;      // batasi agar tidak melebar & tetap terbaca
+  const FS_LABEL = 12.5;             // ukuran font label (dipakai utk hitung lebar)
+  const FS_ANGKA = 14;
 
-  // Tentukan lebar berdasarkan tingkat terpadat.
+  // Lebar perkiraan sebuah teks pada ukuran font tertentu.
+  // Diperlukan karena label digambar di dalam SVG: bila lebar label melebihi
+  // jarak antar simpul, label PASTI saling menimpa. Perkiraan ini memakai
+  // faktor 0,58 x font-size per huruf (rata-rata untuk huruf Latin kecil).
+  const lebarTeks = (t, fs) => String(t || '').length * fs * 0.58;
+  const potongNama = (nama) => {
+    const s = String(nama || '');
+    return s.length > 20 ? s.slice(0, 19) + '…' : s;
+  };
+
+  // Tentukan lebar berdasarkan tingkat terpadat, DENGAN memperhitungkan
+  // lebar label terpanjang di tingkat itu. Jadi kalau namanya panjang,
+  // pohonnya melebar — bukan menimpa.
   let kolomMaks = 1;
   pohon.tingkat.forEach(b => { if (b.length > kolomMaks) kolomMaks = b.length; });
   const kolomTampil = Math.min(kolomMaks, MAX_SIMPUL_TINGKAT);
-  const W = Math.max(520, PAD * 2 + kolomTampil * (RP * 2 + GAP_X));
+
+  // Jarak horizontal yang dibutuhkan = label terpanjang (dalam tingkat mana pun)
+  // ditambah sedikit sela, minimal GAP_X_MIN.
+  let butuhPerSimpul = RP * 2 + GAP_X_MIN;
+  pohon.tingkat.forEach(b => {
+    b.slice(0, MAX_SIMPUL_TINGKAT).forEach(s => {
+      const w = lebarTeks(potongNama(s.nama), FS_LABEL) + 14;  // + sela antar label
+      if (w > butuhPerSimpul) butuhPerSimpul = w;
+    });
+  });
+  const LANGKAH_X = butuhPerSimpul;   // jarak pusat-ke-pusat antar simpul
+
+  const W = Math.max(520, PAD * 2 + Math.max(1, kolomTampil - 1) * LANGKAH_X + RP_TEMU * 2);
   const H = PAD * 2 + (pohon.tingkat.length - 1) * GAP_Y + RP_TEMU * 2;
 
   // Posisi tiap simpul: {x, y} per (tingkat, kunci)
@@ -1449,10 +1475,10 @@ function gambarPohonTasyjir(pohon) {
   pohon.tingkat.forEach((baris, t) => {
     const tampil = baris.slice(0, MAX_SIMPUL_TINGKAT);
     const n = tampil.length || 1;
-    const lebarPakai = (n - 1) * (RP * 2 + GAP_X);
+    const lebarPakai = (n - 1) * LANGKAH_X;
     const x0 = (W - lebarPakai) / 2;
     tampil.forEach((s, i) => {
-      posisi.set(t + '|' + s.kunci, { x: x0 + i * (RP * 2 + GAP_X), y: PAD + t * GAP_Y + RP_TEMU });
+      posisi.set(t + '|' + s.kunci, { x: x0 + i * LANGKAH_X, y: PAD + t * GAP_Y + RP_TEMU });
     });
   });
 
@@ -1502,7 +1528,7 @@ function gambarPohonTasyjir(pohon) {
         isi = utama ? 'var(--studio-accent)' : (jml >= 2 ? 'var(--studio-deck)' : 'var(--studio-surface)');
         tepi = jml >= 2 ? 'var(--studio-accent)' : 'var(--studio-border)';
       }
-      const namaPendek = String(s.nama || '').length > 20 ? String(s.nama).slice(0, 19) + '…' : String(s.nama || '');
+      const namaPendek = potongNama(s.nama);
       const ket = isImam ? 'Penyusun kitab (mushannif)' : (jml + ' jalur');
       const judul = escapeHtml(s.nama + ' — ' + ket + (s.peran ? ' · ' + s.peran : ''));
       const diAtas = berselang && (i % 2 === 1);
@@ -1510,8 +1536,8 @@ function gambarPohonTasyjir(pohon) {
       simpul += `<g class="tasyjir-node" data-temu="${jml >= 2 ? '1' : '0'}"${isImam ? ' data-imam="1"' : ''}>` +
         `<title>${judul}</title>` +
         `<circle cx="${p.x.toFixed(1)}" cy="${p.y.toFixed(1)}" r="${r}" fill="${isi}" stroke="${tepi}" stroke-width="${jml >= 2 || isImam ? 2.2 : 1.2}"/>` +
-        (jml >= 2 ? `<text x="${p.x.toFixed(1)}" y="${(p.y + 5).toFixed(1)}" text-anchor="middle" font-size="14" font-weight="800" fill="${(utama || isImam) ? 'var(--studio-bg)' : 'var(--studio-accent)'}">${jml}</text>` : '') +
-        `<text x="${p.x.toFixed(1)}" y="${yLabel.toFixed(1)}" text-anchor="middle" font-size="12.5" fill="${isImam ? 'var(--studio-accent)' : 'var(--studio-muted)'}"${isImam ? ' font-weight="700"' : ''}>${escapeHtml(namaPendek)}</text>` +
+        (jml >= 2 ? `<text x="${p.x.toFixed(1)}" y="${(p.y + 5).toFixed(1)}" text-anchor="middle" font-size="${FS_ANGKA}" font-weight="800" fill="${(utama || isImam) ? 'var(--studio-bg)' : 'var(--studio-accent)'}">${jml}</text>` : '') +
+        `<text x="${p.x.toFixed(1)}" y="${yLabel.toFixed(1)}" text-anchor="middle" font-size="${FS_LABEL}" fill="${isImam ? 'var(--studio-accent)' : 'var(--studio-muted)'}"${isImam ? ' font-weight="700"' : ''}>${escapeHtml(namaPendek)}</text>` +
         `</g>`;
     });
     // penanda tingkat di sisi kiri
@@ -5237,12 +5263,32 @@ function terapkanHarakat(teks) {
 }
 function setHarakat(on) {
   try { localStorage.setItem(HARAKAT_KEY, on ? '1' : '0'); } catch (_) {}
-  // Terapkan ulang ke seluruh teks Arab yang sedang tampil, tanpa memuat ulang
-  // data: cukup saring ulang dari teks aslinya, lalu tulis kembali.
+  // Terapkan ulang ke SEMUA teks Arab yang sedang tampil.
+  // Cara 1: elemen yang sudah menyimpan teks aslinya (kartu hasil pencarian
+  //         sudah menyimpannya lewat perbaikiHarakatKartuTerlihat).
+  // Cara 2: elemen matan lain (panel detail, focus mode) yang belum punya
+  //         cadangan. Teks aslinya diambil dari data lewat id-nya, supaya
+  //         sakelar tetap bekerja walau kartu itu belum pernah diperbaiki.
+  // Sebelumnya HANYA cara 1 yang ada, sehingga ketika pembaca sedang membuka
+  // matan di panel detail, tombol harakat tampak tidak berefek sama sekali.
   document.querySelectorAll('[data-arabik-asli]').forEach(el => {
     const asli = el.getAttribute('data-arabik-asli');
     if (asli != null) el.textContent = on ? asli : terapkanHarakat(asli);
   });
+  document.querySelectorAll('.hadis-text.arabic, .matan-block, .tahqiq-matan-arabic, .focus-matan-arabic')
+    .forEach(el => {
+      if (el.hasAttribute('data-arabik-asli')) return;   // sudah ditangani di atas
+      const kartu = el.closest ? el.closest('.result-card[data-id]') : null;
+      let id = kartu ? kartu.getAttribute('data-id') : null;
+      if (id == null && el.id && el.id.startsWith('matan-block-')) {
+        id = el.id.replace('matan-block-', '');
+      }
+      const h = id != null ? findHadith(id) : null;
+      if (h && h.arabic) {
+        el.setAttribute('data-arabik-asli', h.arabic);
+        el.textContent = on ? h.arabic : terapkanHarakat(h.arabic);
+      }
+    });
   if (typeof showToast === 'function') {
     showToast(on ? 'Harakat ditampilkan' : 'Harakat disembunyikan');
   }

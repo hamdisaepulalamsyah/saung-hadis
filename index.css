@@ -3086,14 +3086,18 @@ html.light-theme .sticky-search-container {
   }
 
   .card-header {
-    padding: var(--space-4) var(--space-5);
-    gap: 12px;
+    /* Di layar sempit, padding samping dikecilkan agar matan Arab mendapat
+       garis (lebar baris) yang lebih panjang — inilah yang membuat teks terasa
+       "sesak" sebelumnya: 40px dari 360px habis untuk padding. Padding atas-bawah
+       justru ditambah supaya ada ruang napas vertikal. */
+    padding: var(--space-4) var(--space-3);
+    gap: 8px;
   }
 
   .hadis-text.arabic {
-    font-size: 20px;
-    line-height: 2.25;
-    padding-block: 0.25em;
+    font-size: 21px;
+    line-height: 2.35;
+    padding-block: 0.4em;
     letter-spacing: 0;
     word-spacing: 0.05em;
     font-feature-settings: "liga" 1, "calt" 1, "kern" 1;
@@ -3250,13 +3254,15 @@ html.light-theme .sticky-search-container {
   }
 
   .hadis-text.arabic {
-    font-size: 20px;
-    line-height: 2.25;
+    font-size: 21px;
+    line-height: 2.35;
+    padding-block: 0.4em;
   }
 
   .tahqiq-matan-arabic.arabic {
-    font-size: 20px;
-    line-height: 2.25;
+    font-size: 21px;
+    line-height: 2.35;
+    padding-block: 0.4em;
   }
 
   .tab-row {
