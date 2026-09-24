@@ -1526,6 +1526,49 @@ html.light-theme .sticky-search-container {
 .tasyjir-node:hover { opacity: 0.75; }
 .tasyjir-node[data-temu="1"] { cursor: pointer; }
 
+/* Nama perawi di dalam simpul tidak boleh ikut "diwarisi" atribut apa pun dari
+   ikon lain di aplikasi — ia teks biasa, jadi dikunci tanpa seleksi agar tidak
+   ter-highlight saat pengguna menggeser pohon. */
+.tasyjir-node text {
+  user-select: none;
+  -webkit-user-select: none;
+}
+
+/* ------------------------------------------------
+   Cahaya emas lembut pada simpul Rasulullah ﷺ.
+   Dipakai untuk menandai satu simpul yang paling mulia dalam pohon. Sengaja
+   PELAN (4,2 detik) dan tipis — cahaya yang berdenyut cepat akan mengalihkan
+   mata dari pohonnya sendiri. Hanya simpul Rasulullah yang memakai kelas ini.
+   ------------------------------------------------ */
+@keyframes tasyjirGlowEmas {
+  0%, 100% {
+    filter: drop-shadow(0 0 2px var(--studio-gold-glow));
+  }
+  50% {
+    filter: drop-shadow(0 0 11px var(--studio-gold-glow));
+  }
+}
+.tasyjir-glow {
+  animation: tasyjirGlowEmas 4.2s ease-in-out infinite;
+}
+
+/* Penghormatan pada pengguna yang mematikan animasi di sistemnya.
+   Ini bukan pelengkap — aksesibilitas wajib: animasi denyut dapat memicu
+   ketidaknyamanan/kelelahan bagi sebagian orang. Bila dimatikan, simpul tetap
+   terlihat normal, hanya tanpa denyut. */
+@media (prefers-reduced-motion: reduce) {
+  .tasyjir-glow {
+    animation: none;
+    filter: drop-shadow(0 0 6px var(--studio-gold-glow));
+  }
+}
+
+/* Simpul yang sedang ditunjuk kursor diberi cahaya emas juga, sebagai umpan
+   balik bahwa ia bisa ditekan (hanya simpul titik temu yang punya aksi). */
+.tasyjir-node[data-temu="1"]:hover .tasyjir-shape {
+  filter: drop-shadow(0 0 6px var(--studio-gold-glow));
+}
+
 .tasyjir-legenda {
   display: flex;
   flex-wrap: wrap;

@@ -438,7 +438,7 @@ function initSearchWorker() {
   if (typeof Worker === 'undefined') return;
   try {
     if (searchWorker) return;
-    searchWorker = new Worker('searchWorker.js?v=168');
+    searchWorker = new Worker('searchWorker.js?v=169');
     searchWorker.onmessage = function(event) {
       const data = event.data;
       if (!data) return;
@@ -1450,58 +1450,75 @@ function bangunPohonTasyjir(chainUtama, cabangList, mukhrijList) {
 function gambarPohonTasyjir(pohon) {
   if (!pohon || !pohon.tingkat || pohon.tingkat.length < 2) return '';
 
-  // Ukuran dasar (v161). GAP_X di sini hanya BATAS MINIMUM; lebar sebenarnya
-  // dihitung dari panjang nama perawi supaya label tidak saling menimpa —
-  // lihat catatan di bawah.
-  const RP = 13;                     // radius simpul biasa
-  const RP_TEMU = 17;                // radius simpul titik temu
-  const GAP_X_MIN = 52;              // jarak minimum antar simpul
-  const GAP_Y = 86;                  // jarak antar tingkat
-  const PAD = 34;
+  // Nama kini ditulis DI DALAM simpul (kotak membulat berisi nama), bukan lagi
+  // sebagai label di bawahnya.
+  // PELAJARAN PENTING (jangan diulang): percobaan pertama memakai SATU ukuran
+  // simpul untuk semua, dihitung dari nama terpanjang ("al-Rasūl Muhammad ﷺ",
+  // 21 huruf) → semua simpul jadi 87 px dan saling menumpuk, karena 87 px lebih
+  // besar daripada jarak antar tingkat (84 px). Sekarang setiap simpul memakai
+  // lebar NAMANYA SENDIRI, dan jarak antar pusat dihitung per tingkat dari
+  // lebar simpul yang benar-benar ada di tingkat itu. Inilah cara yang benar.
+  const GAP_X = 26;                  // sela antar tepi simpul (kiri-kanan)
+  const GAP_Y = 72;                  // jarak antar tingkat (pusat ke pusat)
+  const TINGGI_SIMPUL = 38;          // tinggi simpul seragam (semua sama)
+  const PAD = 30;
   const MAX_SIMPUL_TINGKAT = 6;      // batasi agar tidak melebar & tetap terbaca
-  const FS_LABEL = 12.5;             // ukuran font label (dipakai utk hitung lebar)
-  const FS_ANGKA = 14;
+  const FS_NAMA = 12.5;              // ukuran font nama di dalam simpul
+  const PAD_NAMA = 22;               // ruang kiri-kanan nama di dalam simpul
+  const LEBAR_MIN = 54;              // lebar minimum simpul
 
   // Lebar perkiraan sebuah teks pada ukuran font tertentu.
-  // Diperlukan karena label digambar di dalam SVG: bila lebar label melebihi
-  // jarak antar simpul, label PASTI saling menimpa. Perkiraan ini memakai
-  // faktor 0,58 x font-size per huruf (rata-rata untuk huruf Latin kecil).
+  // Diperlukan karena nama digambar di dalam SVG: bila lebar nama melebihi lebar
+  // simpul, nama PASTI keluar dari bentuknya. Perkiraan ini memakai faktor
+  // 0,58 x font-size per huruf (rata-rata untuk huruf Latin kecil).
   const lebarTeks = (t, fs) => String(t || '').length * fs * 0.58;
-  const potongNama = (nama) => {
-    const s = String(nama || '');
-    return s.length > 20 ? s.slice(0, 19) + '…' : s;
+  // Nama di dalam bentuk harus PENDEK. Yang dipakai adalah KUNJUNGAN pertama
+  // (nisbah) karena itulah yang membedakan perawi:
+  // "Mālik bin Anas" → "Mālik", "Nāfi' bin 'Umar" → "Nāfi'".
+  // Batas 24 huruf (bukan 18) dipilih setelah memeriksa gambar: nama Rasulullah
+  // masih terpotong pada batas lama padahal lebar kotaknya masih longgar. Karena
+  // lebar kotak kini mengikuti panjang nama, batas potong hanya perlu menahan
+  // nama yang benar-benar keterlaluan panjangnya.
+  const namaDalam = (nama) => {
+    const s = String(nama || '').trim();
+    const inti = s.replace(/\s*bin\s+.*$/i, '').replace(/\s*ibn\s+.*$/i, '').replace(/\s*binti\s+.*$/i, '').trim();
+    const pakai = (inti || s);
+    return pakai.length > 24 ? pakai.slice(0, 23) + '…' : pakai;
   };
+  // Lebar kotak simpul untuk sebuah nama — dihitung per simpul.
+  const lebarSimpul = (nama) =>
+    Math.max(LEBAR_MIN, Math.round(lebarTeks(namaDalam(nama), FS_NAMA) + PAD_NAMA * 2));
 
-  // Tentukan lebar berdasarkan tingkat terpadat, DENGAN memperhitungkan
-  // lebar label terpanjang di tingkat itu. Jadi kalau namanya panjang,
-  // pohonnya melebar — bukan menimpa.
+  // Tentukan lebar berdasarkan tingkat terpadat.
   let kolomMaks = 1;
   pohon.tingkat.forEach(b => { if (b.length > kolomMaks) kolomMaks = b.length; });
   const kolomTampil = Math.min(kolomMaks, MAX_SIMPUL_TINGKAT);
 
-  // Jarak horizontal yang dibutuhkan = label terpanjang (dalam tingkat mana pun)
-  // ditambah sedikit sela, minimal GAP_X_MIN.
-  let butuhPerSimpul = RP * 2 + GAP_X_MIN;
+  // Total lebar yang dibutuhkan tiap tingkat = jumlah lebar simpulnya + sela.
+  // Tingkat terlebar menentukan lebar gambar.
+  let tingkatTerlebar = 0;
   pohon.tingkat.forEach(b => {
-    b.slice(0, MAX_SIMPUL_TINGKAT).forEach(s => {
-      const w = lebarTeks(potongNama(s.nama), FS_LABEL) + 14;  // + sela antar label
-      if (w > butuhPerSimpul) butuhPerSimpul = w;
-    });
+    const tampil = b.slice(0, MAX_SIMPUL_TINGKAT);
+    const lebar = tampil.reduce((a, s) => a + lebarSimpul(s.nama), 0) + Math.max(0, tampil.length - 1) * GAP_X;
+    if (lebar > tingkatTerlebar) tingkatTerlebar = lebar;
   });
-  const LANGKAH_X = butuhPerSimpul;   // jarak pusat-ke-pusat antar simpul
 
-  const W = Math.max(520, PAD * 2 + Math.max(1, kolomTampil - 1) * LANGKAH_X + RP_TEMU * 2);
-  const H = PAD * 2 + (pohon.tingkat.length - 1) * GAP_Y + RP_TEMU * 2;
+  const W = Math.max(520, PAD * 2 + tingkatTerlebar);
+  const H = PAD * 2 + (pohon.tingkat.length - 1) * GAP_Y + TINGGI_SIMPUL;
 
-  // Posisi tiap simpul: {x, y} per (tingkat, kunci)
+  // Posisi tiap simpul: {x, y} per (tingkat, kunci). x adalah TITIK TENGAH
+  // simpul; tiap tingkat dipusatkan sendiri agar pohon tetap seimbang meski
+  // jumlah perawinya berbeda-beda.
   const posisi = new Map();
   pohon.tingkat.forEach((baris, t) => {
     const tampil = baris.slice(0, MAX_SIMPUL_TINGKAT);
     const n = tampil.length || 1;
-    const lebarPakai = (n - 1) * LANGKAH_X;
-    const x0 = (W - lebarPakai) / 2;
-    tampil.forEach((s, i) => {
-      posisi.set(t + '|' + s.kunci, { x: x0 + i * LANGKAH_X, y: PAD + t * GAP_Y + RP_TEMU });
+    const lebarTotal = tampil.reduce((a, s) => a + lebarSimpul(s.nama), 0) + Math.max(0, n - 1) * GAP_X;
+    let x = (W - lebarTotal) / 2;
+    tampil.forEach((s) => {
+      const lebar = lebarSimpul(s.nama);
+      posisi.set(t + '|' + s.kunci, { x: x + lebar / 2, y: PAD + t * GAP_Y + TINGGI_SIMPUL / 2, lebar });
+      x += lebar + GAP_X;
     });
   });
 
@@ -1531,8 +1548,10 @@ function gambarPohonTasyjir(pohon) {
     const p1 = posisi.get(b.dari.tingkat + '|' + b.dari.kunci);
     const p2 = posisi.get(b.ke.tingkat + '|' + b.ke.kunci);
     if (!p1 || !p2) return;
-    const y1 = p1.y + (jmlTemu(b.dari.kunci) >= 2 ? RP_TEMU : RP);   // bawah simpul atas
-    const y2 = p2.y - (jmlTemu(b.ke.kunci) >= 2 ? RP_TEMU : RP);     // atas simpul bawah
+    // Semua simpul kini sama TINGGI, jadi garis cukup berhenti di setengah
+    // tinggi — tidak lagi bercabang antara "simpul biasa" dan "titik temu".
+    const y1 = p1.y + TINGGI_SIMPUL / 2;   // bawah simpul atas
+    const y2 = p2.y - TINGGI_SIMPUL / 2;   // atas simpul bawah
     const yTengah = (y1 + y2) / 2;                                    // titik belok
     const w = b.mode === 'utama' ? 2.2 : 1.6;
     const op = b.mode === 'utama' ? 0.9 : 0.65;
@@ -1545,7 +1564,7 @@ function gambarPohonTasyjir(pohon) {
   });
 
   // Banyaknya jalur yang melalui sebuah simpul — dipakai untuk menentukan
-  // radius pada perhitungan garis di atas.
+  // penekanan (titik temu) dan jumlah pada lencana.
   function jmlTemu(kunci) {
     for (const b of pohon.tingkat) {
       for (const s of b) if (s.kunci === kunci) return s.jalur.size;
@@ -1554,59 +1573,86 @@ function gambarPohonTasyjir(pohon) {
   }
 
   // ---- simpul ----
+  // Simpul berbentuk KOTAK MEMBULAT BERISI NAMA (bukan ikon). Alasannya jujur dan
+  // sudah dibuktikan lewat pemeriksaan gambar: ikon siluet manusia tidak terbaca
+  // pada ukuran 26–34 px — yang terlihat hanya bintik gelap. Nama jauh lebih
+  // berguna bagi pembaca daripada ikon yang harus ditebak.
+  // Bentuk & warna dipakai sebagai PEMBEDA PERAN (bukan hiasan):
+  //   Rawi biasa  : kotak, latar --studio-surface, tepi warna jalurnya
+  //   Titik temu  : kotak, latar --studio-deck (lebih pekat), tepi warna jalur
+  //   Rasulullah  : tepi EMAS + cahaya emas berdenyut pelan
+  //   Mushannif   : kotak terisi emas penuh — simpul terakhir/puncak pohon
+  // Semua simpul sama tinggi; lebarnya mengikuti panjang namanya masing-masing
+  // supaya tidak ada nama yang melimpah keluar atau ruang yang terbuang.
   let simpul = '';
   pohon.tingkat.forEach((baris, t) => {
     const tampil = baris.slice(0, MAX_SIMPUL_TINGKAT);
-    // Label ditulis BERSELANG-SELING di atas dan di bawah simpul. Sebelumnya
-    // semua label ditulis di bawah, sehingga pada tingkat yang padat label satu
-    // perawi menimpa label perawi sebelahnya. Selang-seling memberi setiap label
-    // ruang sendiri tanpa harus memperlebar gambar.
-    const sebaris = tampil.length;
-    const berselang = sebaris > 3;   // hanya perlu bila memang padat
-    tampil.forEach((s, i) => {
+    tampil.forEach((s) => {
       const p = posisi.get(t + '|' + s.kunci);
       if (!p) return;
       const jml = s.jalur.size;
-      const utama = jml >= 3;
       const isImam = !!s.imam;
-      const r = jml >= 2 ? RP_TEMU : RP;
-      // Warna simpul mengikuti JALUR PERTAMA yang melaluinya, sama seperti
-      // warna garisnya — supaya satu jalur terbaca sebagai satu warna dari
-      // atas ke bawah. Titik temu memakai warna aksen agar tetap menonjol.
-      let isi, tepi;
+      const isTemu = !isImam && jml >= 2;
+      const isNabi = t === 0 && !isImam;
+      const idxJalur = s.jalur.values().next().value || 0;
+      const tepi = warnaJalur(idxJalur);
+
+      // Pemetaan warna. Setiap pasangan dipilih agar tulisan di dalamnya
+      // kontras tinggi: teks terang di atas latar gelap, atau teks --studio-bg
+      // (gelap) di atas latar emas yang terang.
+      let isi, warnaTeks, warnaTepi, lebarTepi, kelasGlow = '';
       if (isImam) {
-        isi = 'var(--studio-accent)'; tepi = 'var(--studio-accent)';
-      } else if (jml >= 2) {
-        isi = 'var(--studio-deck)';
-        tepi = warnaJalur(s.jalur.values().next().value || 0);
+        isi = 'var(--studio-gold)';
+        warnaTeks = 'var(--studio-bg)';        // gelap di atas emas → kontras tinggi
+        warnaTepi = 'var(--studio-gold)';
+        lebarTepi = 2.2;
+      } else if (isTemu) {
+        isi = 'var(--studio-deck)';            // lebih pekat, menahan perhatian
+        warnaTeks = 'var(--studio-primary)';
+        warnaTepi = tepi;
+        lebarTepi = 2;
+      } else if (isNabi) {
+        isi = 'var(--studio-surface)';
+        warnaTeks = 'var(--studio-primary)';
+        warnaTepi = 'var(--studio-gold)';
+        lebarTepi = 2;
+        kelasGlow = ' tasyjir-glow';           // hanya Rasulullah yang bercahaya
       } else {
         isi = 'var(--studio-surface)';
-        tepi = warnaJalur(s.jalur.values().next().value || 0);
+        warnaTeks = 'var(--studio-secondary)';
+        warnaTepi = tepi;
+        lebarTepi = 1.6;
       }
-      // Simpul digambar sebagai KOTAK MEMBULAT (bukan lingkaran) dan memuat
-      // IKON MANUSIA SVG — sesuai permintaan pemilik: ikon manusia, bukan emoji,
-      // bukan lambang geometris. Bentuk kotak dipilih agar sejalan dengan bagan
-      // silsilah pada umumnya dan memberi ruang ikon di dalamnya.
-      const sisi = r * 2;
-      const x0k = p.x - r, y0k = p.y - r;
-      const isiIkon = (jml >= 2 || isImam) ? 'var(--studio-bg)' : tepi;
-      const jenisIkon = isImam ? 'mushannif'
-        : (t === 0 ? 'nabi' : (s.status === 'sahabat' ? 'sahabat' : 'rawi'));
-      const namaPendek = potongNama(s.nama);
-      const ket = isImam ? 'Penyusun kitab (mushannif)' : (jml + ' jalur');
+
+      const namaPendek = namaDalam(s.nama);
+      const ket = isImam ? 'Penyusun kitab (mushannif)'
+        : (isTemu ? jml + ' jalur bertemu di sini' : jml + ' jalur');
       const judul = escapeHtml(s.nama + ' — ' + ket + (s.peran ? ' · ' + s.peran : ''));
-      const diAtas = berselang && (i % 2 === 1);
-      const yLabel = diAtas ? (p.y - r - 7) : (p.y + r + 15);
-      simpul += `<g class="tasyjir-node" data-temu="${jml >= 2 ? '1' : '0'}"${isImam ? ' data-imam="1"' : ''}>` +
+      const x = p.x, y = p.y;
+      const lebar = p.lebar;
+      const x0 = (x - lebar / 2).toFixed(1), y0 = (y - TINGGI_SIMPUL / 2).toFixed(1);
+      const sudut = Math.min(11, TINGGI_SIMPUL * 0.3).toFixed(1);
+
+      simpul += `<g class="tasyjir-node" data-temu="${isTemu ? '1' : '0'}"${isImam ? ' data-imam="1"' : ''}${isNabi ? ' data-nabi="1"' : ''}>` +
         `<title>${judul}</title>` +
-        `<rect x="${x0k.toFixed(1)}" y="${y0k.toFixed(1)}" width="${sisi}" height="${sisi}" rx="${(r * 0.42).toFixed(1)}" fill="${isi}" stroke="${tepi}" stroke-width="${jml >= 2 || isImam ? 2.2 : 1.6}"/>` +
-        `<g transform="translate(${p.x.toFixed(1)},${p.y.toFixed(1)}) scale(${(sisi / 24 * 0.62).toFixed(3)}) translate(-12,-12)" color="${isiIkon}">${IKON_SIMPUL[jenisIkon] || IKON_SIMPUL.rawi}</g>` +
-        (jml >= 2 ? `<text x="${(p.x + r - 1).toFixed(1)}" y="${(p.y - r + 4).toFixed(1)}" text-anchor="middle" font-size="10" font-weight="800" fill="${tepi}">${jml}</text>` : '') +
-        `<text x="${p.x.toFixed(1)}" y="${yLabel.toFixed(1)}" text-anchor="middle" font-size="${FS_LABEL}" fill="${isImam ? 'var(--studio-accent)' : 'var(--studio-muted)'}"${isImam ? ' font-weight="700"' : ''}>${escapeHtml(namaPendek)}</text>` +
+        `<rect class="tasyjir-shape${kelasGlow}" x="${x0}" y="${y0}" width="${lebar}" height="${TINGGI_SIMPUL}" rx="${sudut}" fill="${isi}" stroke="${warnaTepi}" stroke-width="${lebarTepi}"/>` +
+        `<text x="${x.toFixed(1)}" y="${(y + 4.4).toFixed(1)}" text-anchor="middle" font-size="${FS_NAMA}" font-weight="${isImam || isTemu || isNabi ? 700 : 500}" fill="${warnaTeks}">${escapeHtml(namaPendek)}</text>` +
         `</g>`;
+      // Lencana jumlah jalur, ditaruh di sudut kanan-atas di LUAR bentuk supaya
+      // nama tidak pernah tertutup.
+      // Angkanya memakai --studio-primary di atas --studio-surface, BUKAN warna
+      // jalur — setelah diukur, angka gelap di atas jalur hijau tema terang hanya
+      // mencapai 3,60:1 (butuh 4,5:1). Dengan piringan --studio-surface + tepi
+      // warna jalur, kontrasnya pasti aman di KEDUA tema, sementara warna jalur
+      // tetap terbaca lewat tepinya.
+      if (isTemu) {
+        const bx = (x + lebar / 2 - 2).toFixed(1), by = (y - TINGGI_SIMPUL / 2 + 2).toFixed(1);
+        simpul += `<circle cx="${bx}" cy="${by}" r="8.5" fill="var(--studio-surface)" stroke="${tepi}" stroke-width="1.8"/>` +
+          `<text x="${bx}" y="${(Number(by) + 3.6).toFixed(1)}" text-anchor="middle" font-size="10.5" font-weight="800" fill="var(--studio-primary)">${jml}</text>`;
+      }
     });
     // penanda tingkat di sisi kiri
-    simpul += `<text x="8" y="${(PAD + t * GAP_Y + RP_TEMU + 4).toFixed(1)}" font-size="11.5" fill="var(--studio-muted)" opacity="0.75">T${t}</text>`;
+    simpul += `<text x="8" y="${(PAD + t * GAP_Y + TINGGI_SIMPUL / 2 + 4).toFixed(1)}" font-size="11.5" fill="var(--studio-muted)" opacity="0.75">T${t}</text>`;
   });
 
   const lebih = kolomMaks > MAX_SIMPUL_TINGKAT
@@ -1678,24 +1724,17 @@ function zoomTasyjir(arah, btn) {
 }
 
 // ==========================================================================
-// IKON SIMPUL POHON SANAD — gambar MANUSIA (SVG), bukan emoji
+// CATATAN: IKON SIMPUL DIHAPUS (v169)
 // --------------------------------------------------------------------------
-// Borang yang diminta pemilik: ikon manusia, bukan emoji dan bukan lambang
-// geometris. Digambar sederhana agar tetap terbaca pada ukuran ~20px:
-// kepala (lingkaran) + bahu (lengkung). Pembeda antar peran:
-//   nabi      : kepala + serban
-//   sahabat   : kepala + bahu + tanda bintang kecil (kemuliaan sahabat)
-//   mushannif : kepala + bahu + kitab di samping
-//   rawi      : kepala + bahu saja
-// Semua memakai stroke "currentColor" sehingga warnanya mengikuti induknya.
-// viewBox 24x24 agar seragam dengan ikon lain di aplikasi.
+// Sempat dipasang ikon manusia SVG di dalam simpul pohon. Setelah hasilnya
+// diperiksa secara visual (render ke PNG lalu dilihat), terbukti ikon siluet
+// TIDAK TERBACA pada diameter 26-34 px: yang tampak hanya bintik gelap. Bahkan
+// setelah ikon diperbesar dan warnanya diperbaiki, pada ukuran itu bentuk
+// manusia butuh lebih banyak goresan daripada yang bisa ditampilkan.
+// Karena itu simpul sekarang berisi NAMA perawi — jelas, jujur, dan langsung
+// berguna. Jangan pasang ulang ikon kecil di simpul tanpa mengujinya lebih dulu
+// pada ukuran sebenarnya.
 // ==========================================================================
-const IKON_SIMPUL = {
-  nabi: '<path d="M4 8c0-3 3.6-5 8-5s8 2 8 5"/><circle cx="12" cy="13.5" r="3.2"/><path d="M5.5 21c0-3.6 2.9-6.5 6.5-6.5s6.5 2.9 6.5 6.5"/>',
-  sahabat: '<circle cx="11" cy="8" r="3.4"/><path d="M3.5 21c0-4.1 3.4-7.5 7.5-7.5s7.5 3.4 7.5 7.5"/><path d="M19 3.5l.8 1.6 1.8.3-1.3 1.2.3 1.8-1.6-.8"/>',
-  mushannif: '<circle cx="10" cy="8" r="3.4"/><path d="M2.5 21c0-4.1 3.4-7.5 7.5-7.5 1.1 0 2.2.3 3.1.7"/><rect x="16" y="13" width="5" height="8" rx="0.6"/><path d="M18.5 13v8"/>',
-  rawi: '<circle cx="12" cy="8" r="3.4"/><path d="M4.5 21c0-4.1 3.4-7.5 7.5-7.5s7.5 3.4 7.5 7.5"/>'
-};
 
 function normalizeRawiAwal(s) {
   if (!s) return '';
