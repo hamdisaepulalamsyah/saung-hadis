@@ -23,6 +23,19 @@ Peta bagiannya:
    boleh masuk lewat pipeline Python di `pipeline/`, bukan ditulis langsung
    oleh agent. Kalau ada data yang kurang/kosong di database atau JSON,
    biarkan `NULL` atau tulis `"belum tersedia"` — jangan mengarang isinya.
+1b. **Jangan menyalin isi situs orang.** `dorar.net` (robots.txt 403),
+   `shamela.ws` (404), dan `alminasa.ai` (karya berbayar) **tidak memberi izin
+   terbuka** — menyalinnya melanggar hak cipta dan merusak nama proyek.
+   Sumber yang **boleh** dipakai: `fawazahmed0/hadith-api`, `OpenITI`, dan
+   `api.sunnah.com` (butuh kunci resmi). Lihat `docs/ASAL_USUL_DATA.md` §8.
+1c. **Jangan menimpa atau menghapus kolom `raw_json` di tabel `hadis`.**
+   Kolom itu **satu-satunya salinan teks asli** yang tersimpan (100% terisi)
+   dan satu-satunya alasan seluruh korpus masih bisa dipulihkan. Setiap
+   perubahan yang tidak bisa dibatalkan adalah kerusakan permanen.
+1d. **Setiap data baru WAJIB dicatat asal-usulnya di tabel `log`** — nama
+   sumber, url, tanggal unduh, versi, dan lisensi. Tanpa ini, pertanyaan
+   "data ini dari mana?" tidak akan bisa dijawab lima tahun lagi. Lihat
+   `docs/ASAL_USUL_DATA.md` §8 untuk bentuk catatannya.
 2. **Jangan pernah menampilkan derajat hadis (shahih/hasan/dhaif) tanpa
    nama penilai (`graded_by`).** Kalau `graded_by` kosong, tampilkan
    "Derajat belum tersedia", bukan menebak derajat.
