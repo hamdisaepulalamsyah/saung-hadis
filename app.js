@@ -438,7 +438,7 @@ function initSearchWorker() {
   if (typeof Worker === 'undefined') return;
   try {
     if (searchWorker) return;
-    searchWorker = new Worker('searchWorker.js?v=163');
+    searchWorker = new Worker('searchWorker.js?v=164');
     searchWorker.onmessage = function(event) {
       const data = event.data;
       if (!data) return;
@@ -2623,7 +2623,7 @@ function buildCard(h, q = "") {
   // Penyorot Stabilo & Guard Matan
   const highlightedArabic = isArabicEmpty
     ? `<div class="quarantine-matan-notice" style="display: flex; align-items: flex-start; gap: 8px; font-size: 13px; font-family: var(--font-sans); color: var(--studio-muted); font-style: italic; direction: ltr; text-align: left; padding: 8px 12px; background: var(--studio-deck); border: 1px dashed var(--studio-border); border-radius: var(--radius-sm);"><svg class="quarantine-icon" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"></path><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"></path></svg><span>Naskah teks Arab hadis ini sedang dalam antrian verifikasi &amp; tahqīq manuskrip.</span></div>`
-    : (q ? highlightArabic(h.arabic, q) : escapeHtml(h.arabic));
+    : (q ? highlightArabic(h.arabic, q) : escapeHtml(terapkanHarakat(h.arabic)));
   
   let highlightedShortTerjemah = "";
   if (isUntranslated) {
@@ -2853,7 +2853,7 @@ function buildCardDetailContent(h, q = "") {
   const bookmarked = isBookmarked(h.id);
   
   // Penyorot Stabilo & Parsing Markdown
-  const highlightedArabic = q ? highlightArabic(h.arabic, q) : escapeHtml(h.arabic);
+  const highlightedArabic = q ? highlightArabic(h.arabic, q) : escapeHtml(terapkanHarakat(h.arabic));
   const rawTerjemah = q ? highlightIndonesian(h.terjemah, q) : escapeHtml(h.terjemah);
   const highlightedTerjemah = parseInlineMarkdown(rawTerjemah);
 
@@ -5155,6 +5155,46 @@ function loadMoreBookHadiths() {
   renderBookHadithsGrid(grid, list.length);
 }
 
+// ==========================================================================
+// TAMPILAN HARAKAT (SYAKAL) — bisa dinyalakan/dimatikan pembaca
+// --------------------------------------------------------------------------
+// Sebagian penuntut ilmu lebih nyaman membaca matan TANPA harakat (seperti
+// naskah cetak biasa), sebagian justru butuh harakat. Pilihan ini disimpan
+// agar tetap sama antar kunjungan.
+//
+// CATATAN PENTING: yang dilepas HANYA tampilannya. Teks asli berharakat tetap
+// utuh di data, tidak pernah diubah atau dihapus. Fungsi ini sekadar menyaring
+// saat menampilkan.
+// ==========================================================================
+const HARAKAT_KEY = 'saung_harakat_on';
+function harakatAktif() {
+  try {
+    // Default: harakat DITAMPILKAN (sesuai harapan umum pembaca hadis).
+    const v = localStorage.getItem(HARAKAT_KEY);
+    return v === null ? true : v === '1';
+  } catch (_) { return true; }
+}
+function terapkanHarakat(teks) {
+  const s = String(teks == null ? '' : teks);
+  if (harakatAktif()) return s;
+  // Buang tanda baca Arab (harakat, sukun, tasydid, tatweel) untuk tampilan.
+  // Rentang yang dipakai sama dengan yang sudah dipakai di tempat lain
+  // (stripHarakatForDiff) supaya perilakunya seragam.
+  return s.replace(/[\u064B-\u065F\u0670\u0640]/g, '');
+}
+function setHarakat(on) {
+  try { localStorage.setItem(HARAKAT_KEY, on ? '1' : '0'); } catch (_) {}
+  // Terapkan ulang ke seluruh teks Arab yang sedang tampil, tanpa memuat ulang
+  // data: cukup saring ulang dari teks aslinya, lalu tulis kembali.
+  document.querySelectorAll('[data-arabik-asli]').forEach(el => {
+    const asli = el.getAttribute('data-arabik-asli');
+    if (asli != null) el.textContent = on ? asli : terapkanHarakat(asli);
+  });
+  if (typeof showToast === 'function') {
+    showToast(on ? 'Harakat ditampilkan' : 'Harakat disembunyikan');
+  }
+}
+
 // Mode baca v132: ukuran font Arab disimpan agar tetap sama antar kunjungan.
 // Preset 4 tingkat (Kecil/Sedang/Besar/Besar sekali) + penyetelan halus A−/A+.
 const ARAB_FONT_KEY = 'saung_arab_font_px';
@@ -5218,14 +5258,29 @@ function adjustArabicFontSize(id, delta) {
 }
 
 // Kontrol preset font Arab (§ Mode Baca v132).
-// Segmented control 4 tingkat + tombol A−/A+ untuk penyetelan halus.
+// Segmented control 4 tingkat + tombol A−/A+ untuk penyetelan halus,
+// ditambah tombol harakat (nyala/mati) — permintaan pemilik.
 function buildArabFontPresetControl() {
   const activeId = getArabFontPresetId();
   const segs = ARAB_FONT_PRESETS.map(p => {
     const on = p.id === activeId;
     return `<button type="button" class="arab-preset-seg${on ? ' active' : ''}" data-arab-preset="${p.id}" aria-pressed="${on ? 'true' : 'false'}" onclick="setArabFontPreset('${p.id}')" title="${p.label} (${p.px}px)"><span aria-hidden="true">${p.short}</span><span class="sr-only">${p.label}</span></button>`;
   }).join('');
-  return `<span class="arab-font-ctl" role="group" aria-label="Ukuran teks Arab">${segs}<span class="arab-font-fine"><button type="button" class="arab-preset-fine" onclick="adjustArabicFontSize(null, -2)" title="Perkecil sedikit" aria-label="Perkecil sedikit">A−</button><button type="button" class="arab-preset-fine" onclick="adjustArabicFontSize(null, 2)" title="Perbesar sedikit" aria-label="Perbesar sedikit">A+</button></span></span>`;
+  const onH = harakatAktif();
+  const btnHarakat = `<button type="button" class="arab-preset-harakat${onH ? ' active' : ''}" id="btn-harakat-toggle" aria-pressed="${onH ? 'true' : 'false'}" onclick="toggleHarakat()" title="${onH ? 'Sembunyikan harakat' : 'Tampilkan harakat'}"><span aria-hidden="true">َ◌</span><span class="sr-only">Harakat</span></button>`;
+  return `<span class="arab-font-ctl" role="group" aria-label="Ukuran dan harakat teks Arab">${segs}<span class="arab-font-fine"><button type="button" class="arab-preset-fine" onclick="adjustArabicFontSize(null, -2)" title="Perkecil sedikit" aria-label="Perkecil sedikit">A−</button><button type="button" class="arab-preset-fine" onclick="adjustArabicFontSize(null, 2)" title="Perbesar sedikit" aria-label="Perbesar sedikit">A+</button></span>${btnHarakat}</span>`;
+}
+
+// Nyalakan/matikan tampilan harakat, lalu perbarui keadaan tombolnya.
+function toggleHarakat() {
+  const baru = !harakatAktif();
+  setHarakat(baru);
+  const btn = document.getElementById('btn-harakat-toggle');
+  if (btn) {
+    btn.classList.toggle('active', baru);
+    btn.setAttribute('aria-pressed', baru ? 'true' : 'false');
+    btn.setAttribute('title', baru ? 'Sembunyikan harakat' : 'Tampilkan harakat');
+  }
 }
 
 async function copyMatanOnly(id, event) {

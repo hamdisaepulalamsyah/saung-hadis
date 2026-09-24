@@ -955,7 +955,7 @@ html.light-theme .sticky-search-container {
   padding: var(--space-4) var(--space-5);
   cursor: pointer;
   display: flex;
-  gap: 16px;
+  gap: 10px;
   justify-content: space-between;
   align-items: flex-start;
   user-select: none;
@@ -1046,25 +1046,41 @@ html.light-theme .sticky-search-container {
   display: flex;
   flex-direction: column;
   align-items: center;
-  gap: 8px;
+  gap: 4px;
   flex-shrink: 0;
   padding-top: 2px;
 }
 
 .bookmark-btn {
+  /* Tombol ikon di kartu diperkecil tampilannya supaya matan Arab mendapat
+     ruang lebih lega — ini permintaan pemilik. Namun AREA SENTUH tetap
+     44x44px sesuai WCAG 2.1 AA (ukuran minimum target sentuh), jadi yang
+     dikurangi hanya bentuk visualnya, bukan kemudahan menekannya.
+     Caranya: wadah 44x44, isi visual 32x32 di tengahnya. */
   min-width: 44px;
   min-height: 44px;
   width: 44px;
   height: 44px;
+  padding: 0;
   border-radius: var(--radius-md);
-  border: 1px solid var(--studio-border);
-  background: var(--studio-deck);
+  border: 1px solid transparent;
+  background: transparent;
   color: var(--studio-muted);
   display: flex;
   align-items: center;
   justify-content: center;
   cursor: pointer;
   transition: background-color 0.15s, border-color 0.15s, color 0.15s, box-shadow 0.15s, transform 0.15s;
+}
+/* Bentuk visual tombol: kotak 32x32 dengan latar & tepi. */
+.bookmark-btn > svg {
+  width: 30px;
+  height: 30px;
+  padding: 6px;
+  border-radius: var(--radius-sm);
+  border: 1px solid var(--studio-border);
+  background: var(--studio-deck);
+  box-sizing: border-box;
 }
 
 .bookmark-btn:hover {
@@ -3146,7 +3162,7 @@ html.light-theme .sticky-search-container {
   }
 
   .card-actions {
-    gap: 8px;
+    gap: 4px;
   }
 
   .bookmark-btn {
@@ -4947,6 +4963,38 @@ button svg,
 }
 
 .arab-preset-fine:focus-visible {
+  outline: 2px solid var(--studio-accent);
+  outline-offset: 1px;
+}
+
+/* Tombol harakat (tampilkan/sembunyikan syakal).
+   Mengikuti pola .arab-preset-fine: area sentuh tetap 44x44px (WCAG AA),
+   hanya tampilannya yang ramping. Keadaan aktif jelas terlihat. */
+.arab-preset-harakat {
+  min-width: 44px;
+  min-height: 44px;
+  padding: 0 6px;
+  border: 1px solid var(--studio-border);
+  border-radius: var(--radius-sm);
+  background: transparent;
+  color: var(--studio-muted);
+  font-family: var(--font-arabic);
+  font-size: 15px;
+  font-weight: 700;
+  line-height: 1;
+  cursor: pointer;
+  transition: background 0.15s ease, color 0.15s ease, border-color 0.15s ease;
+}
+.arab-preset-harakat:hover {
+  background: var(--studio-hover);
+  color: var(--studio-primary);
+}
+.arab-preset-harakat.active {
+  background: var(--studio-accent-subtle);
+  border-color: var(--studio-accent);
+  color: var(--studio-accent);
+}
+.arab-preset-harakat:focus-visible {
   outline: 2px solid var(--studio-accent);
   outline-offset: 1px;
 }
