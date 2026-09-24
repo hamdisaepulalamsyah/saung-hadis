@@ -438,7 +438,7 @@ function initSearchWorker() {
   if (typeof Worker === 'undefined') return;
   try {
     if (searchWorker) return;
-    searchWorker = new Worker('searchWorker.js?v=158');
+    searchWorker = new Worker('searchWorker.js?v=159');
     searchWorker.onmessage = function(event) {
       const data = event.data;
       if (!data) return;
@@ -1258,6 +1258,224 @@ function hitungTitikTemu(chainUtama, cabangList) {
   // perawi yang lebih dikenal) ditampilkan dulu agar stabil & mudah dibaca.
   hasil.sort((a, b) => b.jumlahJalur - a.jumlahJalur || a.nama.length - b.nama.length);
   return hasil;
+}
+
+// ==========================================================================
+// TASYJĪR AL-ṬURUQ — Pohon Jalur Riwayat
+// --------------------------------------------------------------------------
+// Istilah dari khazanah ilmu hadis: تَشْجِير (dari شجرة = pohon), yaitu
+// MENGGAMBAR percabangan jalur-jalur sebuah hadis sehingga titik temunya
+// terlihat, bukan sekadar dibaca sebagai daftar.
+//
+// Ide dasarnya sederhana: setiap sanad adalah daftar BERURUTAN
+// (indeks 0 = Rasulullah ﷺ, indeks terakhir = mushannif). Jadi indeks itu
+// sendiri sudah menjadi TINGKAT generasi. Bila beberapa jalur dihamparkan
+// bersamaan, perawi yang sama akan jatuh pada tingkat yang sama — itulah
+// yang membuat percabangan & titik temu terlihat tanpa perlu tata letak acak.
+//
+// PRINSIP YANG DIJAGA: fungsi ini hanya menyusun data untuk digambar.
+// Ia tidak menilai keabsahan titik temu, tidak menentukan derajat, dan tidak
+// menyimpulkan apa pun tentang hadis. Penilaian tetap milik ulama tercatat.
+// ==========================================================================
+function bangunPohonTasyjir(chainUtama, cabangList) {
+  const jalur = [];
+  if (Array.isArray(chainUtama) && chainUtama.length) {
+    jalur.push({ idx: 0, chain: chainUtama, label: 'Jalur utama', mode: 'utama', sim: 1 });
+  }
+  (cabangList || []).forEach((b, i) => {
+    const ch = b && b.chain;
+    if (Array.isArray(ch) && ch.length) {
+      jalur.push({
+        idx: i + 1,
+        chain: ch,
+        label: b.label || ('Jalur ' + (i + 1)),
+        mode: b.mode || 'syahid',
+        sim: b.sim || 0
+      });
+    }
+  });
+  if (jalur.length < 2) return null;   // satu jalur tidak membentuk cabang
+
+  const kunciOf = (r) => normalizeRawiAwal(r && r.name_translit) ||
+    String((r && r.name_translit) || '').toLowerCase();
+
+  // ---- 1. Simpul per tingkat ------------------------------------------------
+  // Setiap tingkat = satu posisi dalam sanad. Simpul dengan kunci sama pada
+  // tingkat sama DIGABUNG, sehingga itulah tempat beberapa jalur bertemu.
+  const tingkatMap = new Map();      // tingkat -> Map(kunci -> simpul)
+  let tingkatMaks = 0;
+
+  jalur.forEach(j => {
+    // Untuk tiap jalur, catat posisi pertama kemunculan tiap rawi agar
+    // perawi yang muncul dua kali dalam satu jalur tidak dihitung dobel.
+    const posisiDiJalur = new Map();
+    j.chain.forEach((r, t) => {
+      if (!r) return;
+      const k = kunciOf(r);
+      if (!k) return;
+      if (posisiDiJalur.has(k)) return;
+      posisiDiJalur.set(k, t);
+      if (t > tingkatMaks) tingkatMaks = t;
+      if (!tingkatMap.has(t)) tingkatMap.set(t, new Map());
+      const diTingkat = tingkatMap.get(t);
+      if (!diTingkat.has(k)) {
+        diTingkat.set(k, {
+          kunci: k,
+          nama: r.name_translit || '',
+          namaAr: r.name_ar || '',
+          status: r.status || '',
+          peran: r.role || '',
+          tingkat: t,
+          jalur: new Set()
+        });
+      }
+      diTingkat.get(k).jalur.add(j.idx);
+    });
+  });
+
+  // ---- 2. Susun tingkat menjadi baris --------------------------------------
+  const tingkat = [];
+  for (let t = 0; t <= tingkatMaks; t++) {
+    const m = tingkatMap.get(t);
+    if (!m) { tingkat.push([]); continue; }
+    const simpul = Array.from(m.values());
+    // Simpul yang dipakai banyak jalur diletakkan lebih dulu supaya posisinya
+    // stabil dan cenderung berada di tengah -> mengurangi garis bersilangan.
+    simpul.sort((a, b) => b.jalur.size - a.jalur.size || a.nama.length - b.nama.length);
+    tingkat.push(simpul);
+  }
+
+  // ---- 3. Busur antar-tingkat (inilah "cabang" yang digambar) --------------
+  const busur = [];
+  jalur.forEach(j => {
+    let sebelumnya = null;   // { tingkat, kunci }
+    j.chain.forEach((r, t) => {
+      if (!r) return;
+      const k = kunciOf(r);
+      if (!k) return;
+      if (sebelumnya && t === sebelumnya.tingkat + 1) {
+        busur.push({ dari: sebelumnya, ke: { tingkat: t, kunci: k }, jalur: j.idx, mode: j.mode });
+      }
+      // Bila ada lompatan tingkat (data bolong), rantai disambung ke kemunculan
+      // berikutnya yang berurutan; ini menjaga garis tetap menggambarkan jalur.
+      if (!sebelumnya || t > sebelumnya.tingkat) sebelumnya = { tingkat: t, kunci: k };
+    });
+  });
+
+  // ---- 4. Ringkas -----------------------------------------------------------
+  const titikTemu = [];
+  tingkat.forEach(baris => baris.forEach(s => {
+    if (s.jalur.size >= 2 && !/ras[uū]l|nabi/i.test(s.nama) && s.status !== "ma'sum") {
+      titikTemu.push({
+        nama: s.nama, tingkat: s.tingkat, jumlahJalur: s.jalur.size,
+        jenis: s.jalur.size >= 3 ? 'utama' : 'cabang'
+      });
+    }
+  }));
+  titikTemu.sort((a, b) => b.jumlahJalur - a.jumlahJalur || a.tingkat - b.tingkat);
+
+  return {
+    jalur: jalur.map(j => ({ idx: j.idx, label: j.label, mode: j.mode, sim: j.sim, panjang: j.chain.length })),
+    tingkat: tingkat,
+    busur: busur,
+    titikTemu: titikTemu,
+    jumlahJalur: jalur.length,
+    jumlahTingkat: tingkatMaks + 1
+  };
+}
+
+// Gambar pohon tasyjīr menjadi SVG bertingkat.
+// Aturan tata letak dijaga SEDERHANA dan dapat diprediksi (bukan acak):
+//   - sumbu tegak  = tingkat generasi (Rasulullah ﷺ di atas, mushannif di bawah)
+//   - sumbu datar  = urutan dalam satu tingkat, dibagi rata
+//   - simpul yang dipakai banyak jalur diberi penekanan (itulah titik temu)
+// Hanya memakai warna dari token (lewat variabel CSS) supaya ikut tema gelap/terang.
+function gambarPohonTasyjir(pohon) {
+  if (!pohon || !pohon.tingkat || pohon.tingkat.length < 2) return '';
+
+  const RP = 9;                      // radius simpul biasa
+  const RP_TEMU = 12;                // radius simpul titik temu
+  const GAP_X = 34;                  // jarak antar simpul dalam satu tingkat
+  const GAP_Y = 62;                  // jarak antar tingkat
+  const PAD = 26;
+  const MAX_SIMPUL_TINGKAT = 7;      // batasi agar tidak melebar tak terbatas
+
+  // Tentukan lebar berdasarkan tingkat terpadat.
+  let kolomMaks = 1;
+  pohon.tingkat.forEach(b => { if (b.length > kolomMaks) kolomMaks = b.length; });
+  const kolomTampil = Math.min(kolomMaks, MAX_SIMPUL_TINGKAT);
+  const W = Math.max(320, PAD * 2 + kolomTampil * (RP * 2 + GAP_X));
+  const H = PAD * 2 + (pohon.tingkat.length - 1) * GAP_Y + RP_TEMU * 2;
+
+  // Posisi tiap simpul: {x, y} per (tingkat, kunci)
+  const posisi = new Map();
+  pohon.tingkat.forEach((baris, t) => {
+    const tampil = baris.slice(0, MAX_SIMPUL_TINGKAT);
+    const n = tampil.length || 1;
+    const lebarPakai = (n - 1) * (RP * 2 + GAP_X);
+    const x0 = (W - lebarPakai) / 2;
+    tampil.forEach((s, i) => {
+      posisi.set(t + '|' + s.kunci, { x: x0 + i * (RP * 2 + GAP_X), y: PAD + t * GAP_Y + RP_TEMU });
+    });
+  });
+
+  const warnaBusur = {
+    utama: 'var(--studio-accent)',
+    mutabaah: 'var(--grade-accent-muttafaq)',
+    syahid: 'var(--grade-accent-mutabaah)'
+  };
+
+  // ---- garis (busur) ----
+  let garis = '';
+  pohon.busur.forEach(b => {
+    const p1 = posisi.get(b.dari.tingkat + '|' + b.dari.kunci);
+    const p2 = posisi.get(b.ke.tingkat + '|' + b.ke.kunci);
+    if (!p1 || !p2) return;
+    const w = b.mode === 'utama' ? 2 : 1.4;
+    const op = b.mode === 'utama' ? 0.85 : 0.55;
+    // Kurva halus: kendali vertikal di tengah agar terlihat sebagai cabang,
+    // bukan garis patah.
+    const d = `M${p1.x.toFixed(1)},${(p1.y + RP).toFixed(1)} C${p1.x.toFixed(1)},${(p1.y + RP + GAP_Y * 0.45).toFixed(1)} ${p2.x.toFixed(1)},${(p2.y - RP - GAP_Y * 0.45).toFixed(1)} ${p2.x.toFixed(1)},${(p2.y - RP).toFixed(1)}`;
+    garis += `<path d="${d}" fill="none" stroke="${warnaBusur[b.mode] || warnaBusur.syahid}" stroke-width="${w}" stroke-opacity="${op}" stroke-linecap="round"/>`;
+  });
+
+  // ---- simpul ----
+  let simpul = '';
+  pohon.tingkat.forEach((baris, t) => {
+    baris.slice(0, MAX_SIMPUL_TINGKAT).forEach(s => {
+      const p = posisi.get(t + '|' + s.kunci);
+      if (!p) return;
+      const jml = s.jalur.size;
+      const utama = jml >= 3;
+      const r = jml >= 2 ? RP_TEMU : RP;
+      const isi = utama ? 'var(--studio-accent)' : (jml >= 2 ? 'var(--studio-deck)' : 'var(--studio-surface)');
+      const tepi = jml >= 2 ? 'var(--studio-accent)' : 'var(--studio-border)';
+      const namaPendek = String(s.nama || '').length > 18 ? String(s.nama).slice(0, 17) + '…' : String(s.nama || '');
+      const judul = escapeHtml(s.nama + ' — ' + jml + ' jalur' + (s.peran ? ' · ' + s.peran : ''));
+      simpul += `<g class="tasyjir-node" data-temu="${jml >= 2 ? '1' : '0'}">` +
+        `<title>${judul}</title>` +
+        `<circle cx="${p.x.toFixed(1)}" cy="${p.y.toFixed(1)}" r="${r}" fill="${isi}" stroke="${tepi}" stroke-width="${jml >= 2 ? 2.2 : 1.2}"/>` +
+        (jml >= 2 ? `<text x="${p.x.toFixed(1)}" y="${(p.y + 3.6).toFixed(1)}" text-anchor="middle" font-size="10" font-weight="800" fill="${utama ? 'var(--studio-bg)' : 'var(--studio-accent)'}">${jml}</text>` : '') +
+        `<text x="${p.x.toFixed(1)}" y="${(p.y + r + 12).toFixed(1)}" text-anchor="middle" font-size="9.5" fill="var(--studio-muted)">${escapeHtml(namaPendek)}</text>` +
+        `</g>`;
+    });
+    // penanda tingkat di sisi kiri
+    simpul += `<text x="6" y="${(PAD + t * GAP_Y + RP_TEMU + 3).toFixed(1)}" font-size="8.5" fill="var(--studio-muted)" opacity="0.7">T${t}</text>`;
+  });
+
+  const lebih = kolomMaks > MAX_SIMPUL_TINGKAT
+    ? `<div class="tasyjir-catatan">Ditampilkan maksimum ${MAX_SIMPUL_TINGKAT} perawi per tingkat agar tetap terbaca.</div>`
+    : '';
+
+  return `
+    <div class="tasyjir-wrap">
+      <svg class="tasyjir-svg" viewBox="0 0 ${W} ${H}" preserveAspectRatio="xMidYMin meet" role="img"
+           aria-label="Pohon jalur riwayat (tasyjir turuq) berisi ${pohon.jumlahJalur} jalur dalam ${pohon.jumlahTingkat} tingkat">
+        ${garis}
+        ${simpul}
+      </svg>
+      ${lebih}
+    </div>`;
 }
 
 function normalizeRawiAwal(s) {
@@ -2663,31 +2881,41 @@ function buildCardDetailContent(h, q = "") {
     }
   } catch(_) {}
 
-  // Blok "Titik Temu" — perawi yang muncul di lebih dari satu jalur. Hanya
-  // menghitung perulangan, bukan menilai keabsahan. Lihat hitungTitikTemu().
-  let blokTitikTemu = "";
+  // ============ TASYJĪR AL-ṬURUQ — pohon jalur (bukan daftar) ============
+  // Dulu titik temu hanya ditulis sebagai daftar teks. Sekarang seluruh jalur
+  // DIGAMBAR sebagai pohon bertingkat sehingga percabangan dan titik temunya
+  // terlihat langsung. Lihat bangunPohonTasyjir() untuk aturan tata letaknya.
+  let blokTasyjir = "";
   try {
-    const titikTemu = branchChains.length ? hitungTitikTemu(h.sanad, branchChains) : [];
-    if (titikTemu.length) {
-      const pita = titikTemu.slice(0, 4).map(t => {
-        const warna = t.jenis === 'utama' ? 'var(--studio-accent)' : 'var(--studio-muted)';
-        const label = t.jenis === 'utama' ? 'Titik Temu' : 'Titik Temu Cabang';
-        const jalurTxt = t.jalur.map(x => x === 0 ? 'utama' : ('cabang ' + x)).join(', ');
-        return `<span class="titik-temu-item" style="display:inline-flex; align-items:baseline; gap:6px; padding:4px 10px; border-radius:var(--radius-lg); background:${warna}12; border:1px solid ${warna}33; color:${warna}; font-size:11.5px;" title="${escapeHtml(label + ' — bertemu di jalur: ' + jalurTxt)}"><span style="font-weight:800;">${escapeHtml(t.nama)}</span><span style="font-size:10px; opacity:0.85;">${t.jumlahJalur} jalur</span></span>`;
-      }).join('');
-      blokTitikTemu = `
-        <div style="margin-bottom:14px; padding:12px; border:1px dashed var(--studio-border); border-radius:var(--radius-md); background:var(--studio-deck);">
-          <div style="font-size:11.5px; font-weight:700; color:var(--studio-primary); margin-bottom:7px;">Titik Temu Antar-Jalur</div>
-          <div style="display:flex; flex-wrap:wrap; gap:6px;">${pita}</div>
-          <div style="font-size:10.5px; color:var(--studio-muted); margin-top:7px; line-height:1.55;">
-            Perawi yang muncul di lebih dari satu jalur &mdash; inilah yang menghubungkan
-            jalur-jalur di bawah. Penanda keterhubungan, bukan penilaian derajat.
-          </div>
-        </div>
-      `;
+    if (branchChains.length) {
+      const pohon = bangunPohonTasyjir(h.sanad, branchChains);
+      const svgPohon = pohon ? gambarPohonTasyjir(pohon) : '';
+      if (svgPohon) {
+        const ringkasTemu = pohon.titikTemu.slice(0, 3)
+          .map(t => `<strong>${escapeHtml(t.nama)}</strong> (${t.jumlahJalur})`)
+          .join(' &middot; ');
+        blokTasyjir = `
+          <div class="tasyjir-blok">
+            <div class="tasyjir-judul">
+              <span>Tasyjīr al-Ṭuruq &mdash; Pohon Jalur Riwayat</span>
+              <span class="tasyjir-sub">${pohon.jumlahJalur} jalur &middot; ${pohon.jumlahTingkat} tingkat generasi</span>
+            </div>
+            ${svgPohon}
+            ${ringkasTemu ? `<div class="tasyjir-legenda">
+              <span class="tasyjir-legenda-item"><span class="tasyjir-dot tasyjir-dot-utama"></span>Titik temu (3+ jalur)</span>
+              <span class="tasyjir-legenda-item"><span class="tasyjir-dot tasyjir-dot-cabang"></span>Titik temu cabang (2 jalur)</span>
+              <span class="tasyjir-legenda-item"><span class="tasyjir-dot tasyjir-dot-biasa"></span>Perawi jalur tunggal</span>
+            </div>
+            <div class="tasyjir-catatan">
+              Perawi bercabang terbanyak: ${ringkasTemu}. Angka di dalam simpul
+              menunjukkan berapa jalur yang melaluinya &mdash; inilah yang menghubungkan
+              jalur-jalur tersebut. Penanda keterhubungan, bukan penilaian derajat.
+            </div>` : ''}
+          </div>`;
+      }
     }
   } catch (e) {
-    console.warn('Gagal menghitung titik temu:', e);
+    console.warn('Gagal menggambar pohon tasyjir:', e);
   }
 
   // ============ RIWAYAT PARALEL / TAKHRIJ SILANG ============
@@ -2786,7 +3014,7 @@ function buildCardDetailContent(h, q = "") {
             </span>
           </div>
 
-          ${blokTitikTemu}
+          ${blokTasyjir}
 
           <div style="display:flex; flex-direction:column; gap:10px;">
             ${rowsHtml.join('')}

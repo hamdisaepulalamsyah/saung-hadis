@@ -1373,23 +1373,95 @@ html.light-theme .sticky-search-container {
   cursor: pointer;
 }
 
-/* Titik Temu Antar-Jalur (Common Link) — Isnād Bundle.
-   Pita berisi nama perawi yang muncul di lebih dari satu jalur. Warnanya
-   diatur inline dari JS (aksen untuk titik temu utama, muted untuk cabang),
-   sementara aturan di sini hanya menangani tata letak & perilaku sentuh. */
-.titik-temu-item {
-  white-space: nowrap;
-  min-height: 28px;
-  align-items: center !important;
+/* --------------------------------------------------------------------------
+   TASYJĪR AL-ṬURUQ — pohon jalur riwayat (تَشْجِير الطُّرُق)
+   Menggambar percabangan jalur sehingga titik temunya terlihat, bukan
+   sekadar dibaca sebagai daftar. Warna seluruhnya memakai token agar ikut
+   tema gelap/terang. Tidak memakai pustaka graf apa pun — SVG ditulis
+   langsung dari app.js.
+   -------------------------------------------------------------------------- */
+.tasyjir-blok {
+  margin-bottom: 18px;
+  padding: 14px 12px 12px;
+  border: 1px solid var(--studio-border);
+  border-radius: var(--radius-md);
+  background: var(--studio-deck);
 }
 
-/* Di layar sempit, nama perawi panjang akan memaksa pita melebar. Biarkan
-   membungkus agar tidak menimbulkan gulir mendatar. */
-@media (max-width: 480px) {
-  .titik-temu-item {
-    white-space: normal;
-    max-width: 100%;
-  }
+.tasyjir-judul {
+  font-size: 12.5px;
+  font-weight: 700;
+  color: var(--studio-primary);
+  margin-bottom: 10px;
+}
+.tasyjir-judul .tasyjir-sub {
+  display: block;
+  font-weight: 500;
+  font-size: 11px;
+  color: var(--studio-muted);
+  margin-top: 2px;
+}
+
+.tasyjir-wrap {
+  width: 100%;
+  overflow-x: auto;
+  -webkit-overflow-scrolling: touch;
+}
+
+.tasyjir-svg {
+  display: block;
+  width: 100%;
+  height: auto;
+  max-height: 68vh;
+}
+
+/* Simpul: saat disentuh/di-hover, seluruh kelompoknya ditebalkan supaya
+   perawi yang sedang diperhatikan mudah dilacak. */
+.tasyjir-node {
+  transition: opacity var(--dur-fast) ease;
+}
+.tasyjir-node:hover { opacity: 0.75; }
+.tasyjir-node[data-temu="1"] { cursor: pointer; }
+
+.tasyjir-legenda {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px 14px;
+  margin-top: 10px;
+  padding-top: 10px;
+  border-top: 1px dashed var(--studio-border);
+}
+.tasyjir-legenda-item {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 10.5px;
+  color: var(--studio-muted);
+}
+.tasyjir-dot {
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  flex-shrink: 0;
+}
+.tasyjir-dot-utama {
+  background: var(--studio-accent);
+  border: 2px solid var(--studio-accent);
+}
+.tasyjir-dot-cabang {
+  background: var(--studio-deck);
+  border: 2px solid var(--studio-accent);
+}
+.tasyjir-dot-biasa {
+  background: var(--studio-surface);
+  border: 1px solid var(--studio-border);
+}
+
+.tasyjir-catatan {
+  font-size: 10.5px;
+  color: var(--studio-muted);
+  line-height: 1.55;
+  margin-top: 8px;
 }
 
 /* --------------------------------------------------------------------------
