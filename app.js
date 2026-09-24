@@ -438,7 +438,7 @@ function initSearchWorker() {
   if (typeof Worker === 'undefined') return;
   try {
     if (searchWorker) return;
-    searchWorker = new Worker('searchWorker.js?v=155');
+    searchWorker = new Worker('searchWorker.js?v=156');
     searchWorker.onmessage = function(event) {
       const data = event.data;
       if (!data) return;
@@ -2598,10 +2598,10 @@ function buildCardDetailContent(h, q = "") {
       </span>`;
 
       const relSubtext = chainKey === 'mutabaah'
-        ? `Jalur penguat (Mutāba‘ah) via sahabat yang sama`
+        ? `Turuq penguat (Mutāba‘ah) — melalui sahabat yang sama`
         : (chainKey === 'syahid'
-          ? `Saksi penguat (Syāhid) dari sahabat lain`
-          : `Jalur paralel sesumber kitab`);
+          ? `Turuq penguat (Syāhid) — dari sahabat yang berbeda`
+          : `Turuq sesumber kitab`);
 
       rowsHtml.push(`
         <div class="mukhrij-item clickable-mukhrij takhrij-row" onclick="event.stopPropagation(); openHadithFromJelajah('${ph.id}', false)">
@@ -2619,11 +2619,33 @@ function buildCardDetailContent(h, q = "") {
         </div>`);
     });
     if (rowsHtml.length) {
+      // Ringkasan jalur: hitung tipe penguat supaya pengguna langsung paham
+      // komposisi jalur tanpa harus membaca satu per satu.
+      let nMutabaah = 0, nSyahid = 0, nSesumber = 0;
+      parallel.forEach(p => {
+        const ck = p.chain || (p.tipe === 'sesumber' ? 'sesumber' : 'mutabaah');
+        if (ck === 'sesumber') nSesumber++;
+        else if (ck === 'syahid') nSyahid++;
+        else nMutabaah++;
+      });
+      const sumParts = [];
+      sumParts.push(`<strong>${rowsHtml.length}</strong> jalur terdata`);
+      if (nMutabaah) sumParts.push(`<strong>${nMutabaah}</strong> Mutāba‘ah`);
+      if (nSyahid) sumParts.push(`<strong>${nSyahid}</strong> Syāhid`);
+      if (nSesumber) sumParts.push(`<strong>${nSesumber}</strong> sesumber kitab`);
+      if (etaD.length) sumParts.push(`<strong>${etaD.length}</strong> dari takhrij resmi dorar.net`);
+
       parallelRiwayatHtml = `
         <div style="margin-top: 2.5rem; padding-top: 1.5rem; border-top: 1px solid var(--studio-border);">
           <div class="section-label" style="margin-bottom: 1.25rem;">
-            <span style="font-size: 15px; font-weight: 700; color: var(--studio-primary);">Takhrij Silang: Riwayat di Kitab Lain</span>
-            <span style="font-size: 12px; color: var(--studio-muted); font-weight: 500; display: block; margin-top: 4px;">${rowsHtml.length} riwayat${etaD.length ? ` · ${etaD.length} dari takhrij resmi dorar.net` : ''}</span>
+            <span style="font-size: 15px; font-weight: 700; color: var(--studio-primary);">Takhrij &amp; Turuq al-Ḥadīth</span>
+            <span style="font-size: 12px; color: var(--studio-muted); font-weight: 500; display: block; margin-top: 4px; line-height: 1.6;">
+              ${sumParts.join(' &middot; ')}
+            </span>
+            <span style="font-size: 11px; color: var(--studio-muted); display: block; margin-top: 6px; line-height: 1.6; opacity: 0.85;">
+              Tampil dari korpus yang telah dianalisis, bukan klaim bahwa hanya ini jalurnya.
+              Korpus analisis terus dilengkapi.
+            </span>
           </div>
           <div style="display:flex; flex-direction:column; gap:12px;">
             ${rowsHtml.join('')}
@@ -3040,11 +3062,15 @@ function buildCardDetailContent(h, q = "") {
         <div class="takhrij-col">
           <div class="takhrij-col-title">
             <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M16 3h5v5"></path><path d="M8 3H3v5"></path><path d="M21 3l-7 7"></path><path d="M3 21l7-7"></path><path d="M3 16v5h5"></path><path d="M16 21h5v-5"></path></svg>
-            Takhrij &amp; Riwayat Paralel
+            Takhrij &amp; Turuq al-Hadīth
           </div>
           ${parallelRiwayatHtml || `
               <div class="empty" style="padding: 16px; text-align: center; border: 1px dashed var(--studio-border); border-radius: var(--radius-md);">
-              <p style="color: var(--studio-muted); margin: 0; font-size: 13px;">Tidak ditemukan riwayat serupa langsung di kitab lain untuk hadis ini.</p>
+              <p style="color: var(--studio-muted); margin: 0 0 6px 0; font-size: 13px;">Belum ditemukan jalur paralel (turuq) untuk hadis ini.</p>
+              <p style="color: var(--studio-muted); margin: 0; font-size: 11px; line-height: 1.6; opacity: 0.85;">
+                Ini berarti <strong>belum terdata</strong> dalam korpus yang telah dianalisis &mdash;
+                bukan berarti jalur lain tidak ada. Korpus analisis terus dilengkapi.
+              </p>
             </div>
           `}
         </div>
@@ -6101,7 +6127,7 @@ function openRiwayatComparison(mainId) {
   if (parallels && parallels.length > 0 && parallels[0].ph) {
     openParallelCompare(mainId, parallels[0].ph.id);
   } else {
-    showToast("Belum ditemukan riwayat paralel yang cocok untuk hadis ini.");
+    showToast("Belum ditemukan jalur paralel (turuq) yang cocok untuk hadis ini.");
   }
 }
 
