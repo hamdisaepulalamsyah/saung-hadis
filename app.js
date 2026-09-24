@@ -438,7 +438,7 @@ function initSearchWorker() {
   if (typeof Worker === 'undefined') return;
   try {
     if (searchWorker) return;
-    searchWorker = new Worker('searchWorker.js?v=152');
+    searchWorker = new Worker('searchWorker.js?v=153');
     searchWorker.onmessage = function(event) {
       const data = event.data;
       if (!data) return;
@@ -1846,7 +1846,7 @@ function runSearchMainThread(q) {
         <div class="empty">
           <div class="empty-icon"><svg width="38" height="38" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M10.29 3.86L1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0z"/><line x1="12" y1="9" x2="12" y2="13"/><line x1="12" y1="17" x2="12.01" y2="17"/></svg></div>
           <h3>Terjadi Kesalahan</h3>
-          <p>Gagal memproses pencarian: ${err.message}</p>
+          <p>Gagal memproses pencarian: ${escapeHtml(String(err && err.message ? err.message : err))}</p>
         </div>`;
     } finally {
       if (loadingView) loadingView.style.display = 'none';
@@ -5055,7 +5055,7 @@ function showToast(message) {
   toast.className = 'toast';
   toast.innerHTML = `
     <span class="toast-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6L9 17l-5-5"/></svg></span>
-    <span class="toast-text">${message}</span>
+    <span class="toast-text">${escapeHtml(String(message == null ? '' : message))}</span>
   `;
   
   container.appendChild(toast);
@@ -6372,7 +6372,7 @@ function openHadithDynamic(bookKey, number, bookName, skipPush = false) {
           <div class="empty">
           <div class="empty-icon"><svg width="38" height="38" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M10.29 3.86L1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0z"/><line x1="12" y1="9" x2="12" y2="13"/><line x1="12" y1="17" x2="12.01" y2="17"/></svg></div>
             <h3>Hadis Belum Tersedia Offline</h3>
-            <p>Hadis nomor ${number} dari ${bookName} belum tersedia secara luring. Buka kembali Saung Hadis saat terhubung ke internet.</p>
+            <p>Hadis nomor ${escapeHtml(String(number))} dari ${escapeHtml(String(bookName))} belum tersedia secara luring. Buka kembali Saung Hadis saat terhubung ke internet.</p>
             <button class="back-btn" style="margin-top:1.5rem;" onclick="popNavigationStack()">Kembali</button>
           </div>`;
       }
