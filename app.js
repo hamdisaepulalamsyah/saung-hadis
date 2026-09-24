@@ -438,7 +438,7 @@ function initSearchWorker() {
   if (typeof Worker === 'undefined') return;
   try {
     if (searchWorker) return;
-    searchWorker = new Worker('searchWorker.js?v=169');
+    searchWorker = new Worker('searchWorker.js?v=170');
     searchWorker.onmessage = function(event) {
       const data = event.data;
       if (!data) return;
@@ -704,6 +704,69 @@ function verifBadgeHtml(v, bookKey) {
     </div>`;
 }
 
+// ==========================================================================
+// KELAYAKAN TAUTAN SUMBER LUAR — kenapa tombol "Buka Sumber" dimatikan
+// --------------------------------------------------------------------------
+// TANGGAL: v170. Latar belakang temuan (lihat docs/ASAL_USUL_DATA.md §2.3):
+//
+// Kolom `url` di tabel mukhrij berisi 22.755 tautan, dan 19.105 di antaranya
+// mengarah ke `shamela.ws/search?q=...` — itu BUKAN tautan ke hadisnya,
+// melainkan KOTAK PENCARIAN yang isinya potongan sanad permulaan hadis:
+//
+//     Hadis 78 -> Sunan an-Nasa'i no. 1
+//     url      : https://shamela.ws/search?q=أخبرنا قتيبة سعيد قال
+//                                      ( "telah mengabarkan kepada kami
+//                                        Qutaibah, Sa'id berkata..." )
+//
+// Jadi pengguna yang menekan "Buka Sumber" TIDAK dibawa ke hadis nomor 1 —
+// ia dibawa ke hasil pencarian yang bisa berisi apa saja. Menampilkan tombol
+// seperti itu berarti menuntun pengguna ke tempat yang salah sambil terlihat
+// meyakinkan.
+//
+// KEPUTUSAN PEMILIK PROYEK: sembunyikan semua tombol sumber dulu, sampai ada
+// tautan yang benar-benar menunjuk ke hadisnya.
+//
+// Rincian kitab dan nomor hadis TETAP DITAMPILKAN sebagai teks — itu tetap
+// benar dan berguna. Yang dihilangkan hanya tombol yang menyesatkan.
+// ==========================================================================
+
+// Pola tautan yang benar-benar menunjuk ke SATU hadis tertentu.
+// Daftar ini sengaja KETAT: kalau ragu, anggap tidak layak.
+const POLA_URL_HADIS = [
+  /^https?:\/\/(www\.)?sunnah\.com\/[a-z]+:\d+/i,          // sunnah.com/bukhari:1
+  /^https?:\/\/(www\.)?sunnah\.com\/[a-z]+\/\d+\/\d+/i,    // sunnah.com/bukhari/97/1
+  /^https?:\/\/(www\.)?dorar\.net\/h\/[0-9a-f]{16,}/i,      // dorar.net/h/<hash hadis>
+];
+
+// Pola tautan yang DIKETAHUI menyesatkan (kotak pencarian, bukan hadis).
+// Kalau ketemu pola ini -> tolak, sekalipun nanti ada pola lain yang cocok.
+const POLA_URL_MENYESATKAN = [
+  /shamela\.ws\/search/i,     // kotak pencarian berisi potongan sanad
+  /[?&]q=/i,                  // URL berkueri teks bebas -> hasil bisa apa saja
+  /\/search\b/i,
+];
+
+/**
+ * Menilai apakah `url` layak ditampilkan sebagai tombol "Buka Sumber".
+ * Mengembalikan { layak: boolean, alasan: string }.
+ *
+ * Prinsip: KALAU RAGU -> TIDAK LAYAK. Lebih baik pengguna tidak punya tombol
+ * daripada punya tombol yang membawanya ke tempat salah.
+ */
+function nilaiKelayakanUrlSumber(url) {
+  const u = String(url || '').trim();
+  if (!u) return { layak: false, alasan: 'tidak ada url' };
+  if (!/^https?:\/\//i.test(u)) return { layak: false, alasan: 'bukan tautan http' };
+
+  for (const pola of POLA_URL_MENYESATKAN) {
+    if (pola.test(u)) return { layak: false, alasan: 'menunjuk ke kotak pencarian, bukan ke hadis' };
+  }
+  for (const pola of POLA_URL_HADIS) {
+    if (pola.test(u)) return { layak: true, alasan: 'menunjuk ke satu hadis tertentu' };
+  }
+  return { layak: false, alasan: 'bentuk tautan belum dikenal' };
+}
+
 function buildMukhrijListHtml(h) {
   const rawSources = Array.isArray(h.mukhrij) && h.mukhrij.length
     ? h.mukhrij
@@ -749,15 +812,31 @@ function buildMukhrijListHtml(h) {
     const vMatch = getVerificationSync(m);
     const vHtml = verifBadgeHtml(vMatch, bKey);
 
-    const clickAttr = matchedHadith
-      ? `onclick="event.stopPropagation(); openHadithFromJelajah('${matchedHadith.id}')"`
-      : `onclick="event.stopPropagation(); window.open('${escapeJsString(m.url || 'https://dorar.net')}', '_blank')"`;
+    // Tautan luar hanya dipasang bila TERSEDIA hadis di web kita sendiri,
+    // atau bila tautannya benar-benar menunjuk ke satu hadis tertentu.
+    // Selain itu barisnya tetap tampil — hanya tanpa tombol yang menyesatkan.
+    const nilaiUrl = nilaiKelayakanUrlSumber(m.url);
+    const bisaDiklik = !!matchedHadith || nilaiUrl.layak;
+    const clickAttr = !bisaDiklik
+      ? ''
+      : (matchedHadith
+        ? `onclick="event.stopPropagation(); openHadithFromJelajah('${matchedHadith.id}')"`
+        : `onclick="event.stopPropagation(); window.open('${escapeJsString(m.url)}', '_blank')"`);
+    const kelasKlik = bisaDiklik ? ' clickable-mukhrij' : '';
+
+    // Keterangan pengganti tombol. Sengaja menjelaskan APA ADANYA, tanpa
+    // menyalahkan sumber dan tanpa berpura-pura tautannya ada.
+    const petunjuk = matchedHadith
+      ? '<span style="font-size: 11px; color: var(--studio-accent); margin-inline-start: 6px; font-weight: 600;">(Lihat Hadis &rarr;)</span>'
+      : (nilaiUrl.layak
+        ? '<span style="font-size: 11px; color: var(--studio-accent); margin-inline-start: 6px; font-weight: 600;">(Sumber &rarr;)</span>'
+        : '<span style="font-size: 11px; color: var(--studio-muted); margin-inline-start: 6px;">tautan sumber belum dapat dipastikan</span>');
 
     return `
-      <div class="mukhrij-item clickable-mukhrij mukhrij-row" ${clickAttr}>
-        <span style="color: var(--studio-accent); margin-inline-end: 8px;">•</span>
+      <div class="mukhrij-item${kelasKlik} mukhrij-row" ${clickAttr}>
+        <span style="color: var(--studio-accent); margin-inline-end: 8px;">&bull;</span>
         <span>
-          <strong>${escapeHtml(bookName)}</strong>, bab <span class="translit-placeholder" data-arabic="${escapeHtml(babAr || kitabAr)}" data-fallback="${escapeHtml(babFallback || kitabFallback)}">${escapeHtml(babFallback || kitabFallback)}</span>, no. ${escapeHtml(String(m.no ?? ''))} <span style="font-size: 11px; color: var(--studio-accent); margin-inline-start: 6px; font-weight: 600;">${matchedHadith ? '(Lihat Hadis →)' : '(Sumber →)'}</span>
+          <strong>${escapeHtml(bookName)}</strong>, bab <span class="translit-placeholder" data-arabic="${escapeHtml(babAr || kitabAr)}" data-fallback="${escapeHtml(babFallback || kitabFallback)}">${escapeHtml(babFallback || kitabFallback)}</span>, no. ${escapeHtml(String(m.no ?? ''))}${petunjuk}
         </span>
         ${vHtml}
       </div>
@@ -3248,9 +3327,17 @@ function buildCardDetailContent(h, q = "") {
       skor: p.sim || 1, status: p.mode === 'source-sama' ? 'terverifikasi' : 'perlu_verifikasi'
     }));
     const rowsHtml = [];
-    // Takhrīj resmi Dorar.net — dengan kredit sumber eksplisit
+    // Takhrīj — dengan kredit sumber eksplisit.
+    // Catatan v170: tautan "lihat rujukan" hanya dipasang bila tautannya benar
+    // menunjuk ke satu hadis (lihat nilaiKelayakanUrlSumber). Sebelumnya setiap
+    // url ditautkan apa adanya, padahal 19.105 di antaranya hanya kotak
+    // pencarian. Rincian kitab dan nomor tetap ditampilkan sebagai teks.
     etaD.forEach(d => {
       const gradeTxt = d.grade ? String(d.grade).replace(/^\[|\]$/g, '') : '';
+      const nilaiUrl = nilaiKelayakanUrlSumber(d.url);
+      const rujukanHtml = nilaiUrl.layak
+        ? ` · <a href="${escapeHtml(d.url)}" target="_blank" rel="noopener" style="color:var(--studio-accent);">lihat rujukan</a>`
+        : '';
       rowsHtml.push(`
         <div class="takhrij-row takhrij-dorar">
           <div style="display:flex; justify-content:space-between; gap:8px; align-items:center; flex-wrap:wrap;">
@@ -3258,7 +3345,7 @@ function buildCardDetailContent(h, q = "") {
             ${gradeTxt ? `<span style="background:var(--studio-accent-subtle); color:var(--studio-accent); padding:2px 8px; border-radius: var(--radius-2xl); font-size:10px; font-weight:700;">${escapeHtml(gradeTxt)}</span>` : ''}
           </div>
           ${d.muhaddith ? `<div style="margin-top:4px; font-size:11px;">Penilai: <b>${formatAcademicScholarName(d.muhaddith)}</b></div>` : ''}
-          <div style="margin-top:6px; font-size:11px; color:var(--studio-muted);">Sumber takhrij: dorar.net${d.url && d.url !== 'https://dorar.net' ? ` · <a href="${escapeHtml(d.url)}" target="_blank" rel="noopener" style="color:var(--studio-accent);">lihat rujukan</a>` : ''}</div>
+          <div style="margin-top:6px; font-size:11px; color:var(--studio-muted);">Sumber takhrij: dorar.net${rujukanHtml}</div>
         </div>`);
     });
     parallel.forEach(p => {
