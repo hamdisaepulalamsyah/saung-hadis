@@ -149,8 +149,8 @@
     .hadis-text.arabic, .arabic { font-family: 'Amiri', 'Scheherazade New', serif; }
   </style>
 
-  <link rel="stylesheet" href="tokens.css?v=153">
-  <link rel="stylesheet" href="index.css?v=153">
+  <link rel="stylesheet" href="tokens.css?v=154">
+  <link rel="stylesheet" href="index.css?v=154">
   
   <!-- PWA & Apple Web App support -->
   <link rel="manifest" href="manifest.json">
@@ -160,7 +160,7 @@
   <meta name="apple-mobile-web-app-title" content="Saung Hadis">
   <link rel="apple-touch-icon" href="icon_512.png">
   <meta name="theme-color" content="#0e1015">
-  <meta name="version" content="v153">
+  <meta name="version" content="v154">
   <!-- Optimasi (v126): lucide DIHAPUS (0 pemakaian, tadinya blocking dari CDN).
        Pragma/Expires cache-buster juga dihapus - Vercel sudah atur via header. -->
 </head>
@@ -717,9 +717,9 @@
   </div>
 </footer>
 
-<script src="anim.js?v=153" defer></script>
-<script src="saranEjaan.js?v=153" defer></script>
-<script src="app.js?v=153" defer></script>
+<script src="anim.js?v=154" defer></script>
+<script src="saranEjaan.js?v=154" defer></script>
+<script src="app.js?v=154" defer></script>
 
 <!-- Mobile Bottom Navigation (Streamlined 5 Core Tabs) -->
 <nav class="mobile-bottom-nav">
@@ -758,14 +758,6 @@
       <path d="M19 21l-7-5-7 5V5a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2z"></path>
     </svg>
     <span>Kajian</span>
-  </a>
-  <a href="#" data-page="tentang" onclick="showPage('tentang'); return false;">
-    <svg width="20" height="20" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
-      <circle cx="12" cy="12" r="10"></circle>
-      <line x1="12" y1="16" x2="12" y2="12"></line>
-      <line x1="12" y1="8" x2="12.01" y2="8"></line>
-    </svg>
-    <span>Tentang</span>
   </a>
 </nav>
 
@@ -851,7 +843,7 @@
 <!-- Aggressive SW Cache Synchronizer (v150) -->
 <script>
 (function() {
-  var EXPECTED_SW = "saung-hadis-cache-v153";
+  var EXPECTED_SW = "saung-hadis-cache-v154";
   var saved = localStorage.getItem("sw_version");
   if (saved !== EXPECTED_SW) {
     localStorage.setItem("sw_version", EXPECTED_SW);

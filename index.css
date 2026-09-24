@@ -354,8 +354,13 @@ html.light-theme .header.is-scrolled {
 }
 
 .theme-toggle-btn {
-  width: 36px;
-  height: 36px;
+  /* Aksesibilitas (WCAG 2.1 AA): touch target minimal 44x44px.
+     Sebelumnya 36x36px. Ikon SVG di dalam tetap 18px sehingga tampilan
+     header tidak membesar secara berlebihan. */
+  min-width: 44px;
+  min-height: 44px;
+  width: 44px;
+  height: 44px;
   border-radius: var(--radius-md);
   border: 1px solid var(--studio-border);
   background: var(--studio-surface);
@@ -3007,23 +3012,29 @@ html.light-theme .sticky-search-container {
     gap: 4px;
     border-radius: var(--radius-md);
   }
+  /* Aksesibilitas (WCAG 2.1 AA): touch target minimal 44x44px. Sebelumnya
+     dikecilkan jadi 24x30px di layar <=480px — justru di perangkat sentuh,
+     tempat ukuran kecil paling berisiko salah pencet. Tombol keyboard Arab
+     berdekatan, jadi ini koreksi penting. .kb-row memakai flex-wrap, sehingga
+     baris yang tidak muat akan turun, bukan terpotong. */
   .kb-key {
-    min-width: 24px;
-    height: 30px;
-    padding: 0 3px;
-    font-size: 12px;
-    border-radius: var(--radius-xs);
+    min-width: 44px;
+    min-height: 44px;
+    height: 44px;
+    padding: 0 6px;
+    font-size: 15px;
+    border-radius: var(--radius-sm);
   }
   .kb-key-space {
-    min-width: 56px;
+    min-width: 72px;
   }
   .kb-key-backspace,
   .kb-key-clear,
   .kb-key-close {
-    min-width: 40px;
+    min-width: 56px;
   }
   .kb-row {
-    gap: 2px;
+    gap: 4px;
   }
 
   .tahqiq-hero-well {
@@ -3161,9 +3172,14 @@ html.light-theme .sticky-search-container {
 }
 
 .kb-key {
-  min-width: 32px;
-  height: 38px;
-  padding: 0 6px;
+  /* Aksesibilitas (WCAG 2.1 AA): touch target minimal 44x44px. Tombol keyboard
+     Arab ini berdekatan, jadi ukuran yang terlalu kecil rawan salah pencet.
+     Sebelumnya 32x38px. min-width dipakai (bukan width) agar tombol lebar
+     seperti "Spasi"/"Clear" tetap bisa melebar sesuai isinya. */
+  min-width: 44px;
+  min-height: 44px;
+  height: 44px;
+  padding: 0 8px;
   background: var(--studio-deck);
   border: 1px solid var(--studio-border);
   border-radius: var(--radius-sm);
@@ -4219,8 +4235,13 @@ html.light-theme .sticky-search-container {
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  width: 36px;
-  height: 36px;
+  /* Aksesibilitas (WCAG 2.1 AA): touch target minimal 44x44px. Sebelumnya
+     36x36px, di bawah standar sehingga rawan salah pencet di layar sentuh.
+     Ikon di dalamnya tetap 20px, jadi tampilan visual tidak membesar. */
+  min-width: 44px;
+  min-height: 44px;
+  width: 44px;
+  height: 44px;
   background: transparent;
   border: 1px solid transparent;
   border-radius: var(--radius-md);
