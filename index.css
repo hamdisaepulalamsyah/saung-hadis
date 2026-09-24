@@ -1373,6 +1373,25 @@ html.light-theme .sticky-search-container {
   cursor: pointer;
 }
 
+/* Titik Temu Antar-Jalur (Common Link) — Isnād Bundle.
+   Pita berisi nama perawi yang muncul di lebih dari satu jalur. Warnanya
+   diatur inline dari JS (aksen untuk titik temu utama, muted untuk cabang),
+   sementara aturan di sini hanya menangani tata letak & perilaku sentuh. */
+.titik-temu-item {
+  white-space: nowrap;
+  min-height: 28px;
+  align-items: center !important;
+}
+
+/* Di layar sempit, nama perawi panjang akan memaksa pita melebar. Biarkan
+   membungkus agar tidak menimbulkan gulir mendatar. */
+@media (max-width: 480px) {
+  .titik-temu-item {
+    white-space: normal;
+    max-width: 100%;
+  }
+}
+
 /* --------------------------------------------------------------------------
    12. FAWAID HADIS
    -------------------------------------------------------------------------- */

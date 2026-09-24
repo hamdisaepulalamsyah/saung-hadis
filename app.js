@@ -438,7 +438,7 @@ function initSearchWorker() {
   if (typeof Worker === 'undefined') return;
   try {
     if (searchWorker) return;
-    searchWorker = new Worker('searchWorker.js?v=156');
+    searchWorker = new Worker('searchWorker.js?v=157');
     searchWorker.onmessage = function(event) {
       const data = event.data;
       if (!data) return;
@@ -1164,6 +1164,70 @@ function findParallelRiwayat(h) {
     }
   }
   return results;
+}
+
+// ==========================================================================
+// TITIK TEMU SANAD (Common Link) — Isnād Bundle
+// --------------------------------------------------------------------------
+// Ketika beberapa jalur (turuq) sebuah hadis dihamparkan bersamaan, sebagian
+// perawi muncul di LEBIH DARI SATU jalur. Perawi itulah "titik temu" — dan
+// itulah yang membuat hubungan antar-jalur terlihat, bukan sekadar daftar.
+//
+// Istilah mengikuti literatur studi hadis (Juynboll; distandarkan Little 2022):
+//   Common Link        -> titik temu        : perawi tempat >=3 jalur bertemu
+//   Partial Common Link-> titik temu cabang : perawi tempat 2 jalur bertemu
+//
+// PRINSIP YANG DIJAGA: fungsi ini hanya MENGHITUNG PERULANGAN.
+// Ia tidak menilai apakah titik temu itu asli, tidak menentukan derajat, dan
+// tidak menyimpulkan apa pun tentang keabsahan hadis. Penilaian tetap milik
+// ulama yang tercatat (lihat daftar penilai pada panel derajat).
+// ==========================================================================
+function hitungTitikTemu(chainUtama, cabangList) {
+  // Kumpulkan seluruh jalur: jalur utama di indeks 0, lalu setiap cabang.
+  const jalur = [];
+  if (Array.isArray(chainUtama) && chainUtama.length) jalur.push({ idx: 0, chain: chainUtama });
+  (cabangList || []).forEach((b, i) => {
+    const ch = b && b.chain;
+    if (Array.isArray(ch) && ch.length) jalur.push({ idx: i + 1, chain: ch });
+  });
+  if (jalur.length < 2) return [];   // satu jalur tidak membentuk titik temu
+
+  // Peta: nama perawi (dinormalkan) -> daftar jalur tempat ia muncul.
+  const peta = new Map();
+  jalur.forEach(j => {
+    const sudahDihitung = new Set();   // satu rawi dihitung sekali per jalur
+    j.chain.forEach(r => {
+      if (!r) return;
+      const nama = (r.name_translit || '').trim();
+      if (!nama) return;
+      const kunci = normalizeRawiAwal(nama) || nama.toLowerCase();
+      if (!kunci || sudahDihitung.has(kunci)) return;
+      sudahDihitung.add(kunci);
+      if (!peta.has(kunci)) peta.set(kunci, { nama: nama, jalur: new Set(), node: r });
+      peta.get(kunci).jalur.add(j.idx);
+    });
+  });
+
+  const hasil = [];
+  for (const [, v] of peta) {
+    if (v.jalur.size < 2) continue;
+    // Rasulullah ﷺ selalu ada di setiap jalur. Menandai beliau sebagai
+    // "titik temu" tidak memberi informasi apa pun, dan bisa disalahpahami
+    // seolah beliau dianggap perantara buatan. Jadi dikecualikan.
+    if (v.node && (v.node.status === 'ma\'sum' || /ras[uū]l|nabi/i.test(v.nama))) continue;
+    hasil.push({
+      nama: v.nama,
+      jumlahJalur: v.jalur.size,
+      jalur: Array.from(v.jalur).sort((a, b) => a - b),
+      jenis: v.jalur.size >= 3 ? 'utama' : 'cabang',
+      status: v.node ? (v.node.status || '') : '',
+      peran: v.node ? (v.node.role || '') : ''
+    });
+  }
+  // Titik temu terkuat lebih dulu; bila sama, nama lebih pendek (biasanya
+  // perawi yang lebih dikenal) ditampilkan dulu agar stabil & mudah dibaca.
+  hasil.sort((a, b) => b.jumlahJalur - a.jumlahJalur || a.nama.length - b.nama.length);
+  return hasil;
 }
 
 function normalizeRawiAwal(s) {
@@ -2701,6 +2765,38 @@ function buildCardDetailContent(h, q = "") {
           Jalur Percabangan Penguat (Mutāba‘āt &amp; Syawāhid)
         </div>
     `;
+
+    // ---- Titik Temu (Common Link) ----------------------------------------
+    // Menampilkan perawi yang muncul di lebih dari satu jalur. Inilah yang
+    // membuat hubungan antar-jalur terlihat. Hanya perhitungan perulangan —
+    // bukan penilaian keabsahan. Lihat hitungTitikTemu() untuk penjelasan.
+    const titikTemu = hitungTitikTemu(h.sanad, branchChains);
+    if (titikTemu.length) {
+      const kartuTemu = titikTemu.slice(0, 4).map(t => {
+        const warna = t.jenis === 'utama' ? 'var(--studio-accent)' : 'var(--studio-muted)';
+        const label = t.jenis === 'utama' ? 'Titik Temu' : 'Titik Temu Cabang';
+        const jalurTxt = t.jalur.map(x => x === 0 ? 'utama' : ('cabang ' + x)).join(', ');
+        return `
+          <span class="titik-temu-item" style="display:inline-flex; align-items:baseline; gap:6px; padding:4px 10px; border-radius:var(--radius-lg); background:${warna}12; border:1px solid ${warna}33; color:${warna}; font-size:11.5px;" title="${escapeHtml(label + ' — bertemu di jalur: ' + jalurTxt)}">
+            <span style="font-weight:800;">${escapeHtml(t.nama)}</span>
+            <span style="font-size:10px; opacity:0.85; white-space:nowrap;">${t.jumlahJalur} jalur</span>
+          </span>`;
+      }).join('');
+      sanadTreeHtml += `
+        <div style="margin-bottom:10px; padding:10px 12px; border:1px dashed var(--studio-border); border-radius:var(--radius-md); background:var(--studio-deck);">
+          <div style="font-size:11px; font-weight:700; color:var(--studio-primary); margin-bottom:6px; display:flex; align-items:center; gap:6px;">
+            <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3"></circle><circle cx="5" cy="6" r="2"></circle><circle cx="19" cy="6" r="2"></circle><circle cx="5" cy="18" r="2"></circle><circle cx="19" cy="18" r="2"></circle><line x1="7" y1="7" x2="10" y2="10"></line><line x1="17" y1="7" x2="14" y2="10"></line><line x1="7" y1="17" x2="10" y2="14"></line><line x1="17" y1="17" x2="14" y2="14"></line></svg>
+            Titik Temu Antar-Jalur
+          </div>
+          <div style="display:flex; flex-wrap:wrap; gap:6px;">${kartuTemu}</div>
+          <div style="font-size:10.5px; color:var(--studio-muted); margin-top:6px; line-height:1.55;">
+            Perawi yang muncul di lebih dari satu jalur — inilah yang menghubungkan
+            jalur-jalur di atas. Ini penanda keterhubungan, bukan penilaian derajat.
+          </div>
+        </div>
+      `;
+    }
+
     for (const branch of branchChains) {
       const modeColor = branch.mode === 'mutabaah' ? 'var(--grade-accent-muttafaq)' : 'var(--grade-accent-mutabaah)';
       const modeLabel = branch.mode === 'mutabaah' ? "Mutāba'ah (Sahabat Sama)" : 'Syāhid (Sahabat Lain)';
