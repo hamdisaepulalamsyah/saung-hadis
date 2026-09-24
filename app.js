@@ -438,7 +438,7 @@ function initSearchWorker() {
   if (typeof Worker === 'undefined') return;
   try {
     if (searchWorker) return;
-    searchWorker = new Worker('searchWorker.js?v=164');
+    searchWorker = new Worker('searchWorker.js?v=165');
     searchWorker.onmessage = function(event) {
       const data = event.data;
       if (!data) return;
@@ -2338,12 +2338,65 @@ function renderResults(container) {
   // Resolve CAMeL Lab Romanizations dynamically for page tags
   resolveTransliterationPlaceholders();
 
+  // Perbaiki HARAKAT pada matan kartu hasil.
+  // Sebab: indeks pencarian (hadis_search_index_slim) sengaja menyimpan teks
+  // Arab TANPA harakat agar pencocokan kata tetap bekerja, dan teks itulah yang
+  // dipakai di kartu — sehingga hasil pencarian tampak tanpa syakal, baru muncul
+  // setelah kartu dibuka (karena saat itu dibaca dari chunks/).
+  // Solusinya hemat: hanya kartu yang BENAR-BENAR TERLIHAT yang diperbaiki,
+  // supaya tidak mengunduh chunk besar untuk hasil yang tak pernah dibaca.
+  perbaikiHarakatKartuTerlihat(container);
+
   // Fase 21 (v133): kartu hasil muncul berurutan (no-op bila animasi mati).
   try {
     if (window.SaungAnim && window.SaungAnim.enabled) {
       window.SaungAnim.staggerCards(container);
     }
   } catch (_) {}
+}
+
+// Ganti teks Arab di kartu hasil dengan versi berharakat dari data lengkap.
+// Dijalankan hanya untuk kartu yang masuk layar (lazy), memakai IntersectionObserver
+// bila tersedia; bila tidak, perbaiki seadanya tanpa menggagalkan render.
+function perbaikiHarakatKartuTerlihat(container) {
+  if (!container) return;
+  const kartu = Array.from(container.querySelectorAll('.result-card[data-id]'));
+  if (!kartu.length) return;
+
+  const perbaikiSatu = async (card) => {
+    if (card.getAttribute('data-harakat-ok') === '1') return;
+    const el = card.querySelector('.hadis-text.arabic');
+    if (!el) return;
+    const id = card.getAttribute('data-id');
+    const h = findHadith(id);
+    if (!h) return;
+    card.setAttribute('data-harakat-ok', '1');   // tandai agar tidak diulang
+    try {
+      await ensureHadithDetails(h);              // memakai cache bila sudah ada
+      if (!h.arabic) return;
+      if (!card.isConnected) return;
+      // Simpan teks asli pada atribut agar sakelar harakat bisa bekerja
+      // tanpa memuat ulang data.
+      el.setAttribute('data-arabik-asli', h.arabic);
+      el.textContent = terapkanHarakat(h.arabic);
+    } catch (_) {
+      card.removeAttribute('data-harakat-ok');   // biarkan dicoba lagi nanti
+    }
+  };
+
+  if (!('IntersectionObserver' in window)) {
+    kartu.slice(0, 6).forEach(perbaikiSatu);     // tanpa observer: batasi saja
+    return;
+  }
+  const io = new IntersectionObserver((entries, obs) => {
+    entries.forEach(en => {
+      if (en.isIntersecting) {
+        obs.unobserve(en.target);
+        perbaikiSatu(en.target);
+      }
+    });
+  }, { rootMargin: '200px 0px' });               // sedikit di luar layar agar mulus
+  kartu.forEach(c => io.observe(c));
 }
 
 function loadMoreResults() {
