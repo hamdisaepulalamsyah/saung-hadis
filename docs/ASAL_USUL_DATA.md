@@ -295,7 +295,35 @@ Ini daftar lubang yang **harus dibiarkan kosong** sampai ada buktinya:
 4. **Riwayat takhrij** — dari skrip mana, versi berapa.
 5. **`terjemah` mana yang AI mana yang bukan** — per baris tidak jelas, hanya
    diketahui dari catatan aksi global.
-6. **Angka 19 vs 25** untuk bio perawi vs jumlah ulama.
+6. **Angka 19 vs 25 vs 33** untuk bio perawi.
+
+### 7.1 Lubang yang SUDAH ADA JALAN KELUARNYA (2026-09-24)
+
+Sejak `docs/RANCANGAN_SUMBER_FAWAZ.md`, hal berikut sudah punya jalan keluar —
+**tetapi belum dikerjakan**, masih sebatas rancangan:
+
+- **Pembanding luar untuk matan** — `fawazahmed0/hadith-api` menyediakan
+  naskah Arab dengan **sanad lengkap**. Bukti pada Bukhari no. 1:
+  API **367** huruf · `raw_json` kita **351** huruf · `matan_ar` yang
+  ditampilkan web **115** huruf.
+
+  Artinya: **`raw_json` kita memang benar**, dan **`matan_ar` kehilangan
+  sanad** akibat `audit_remediation_applied`. Kita sekarang punya pihak
+  kedua untuk mencocokkan, jadi tidak perlu percaya `raw_json` buta-buta.
+
+- **Derajat hadis dengan nama penilai** — API menyediakan **21.185 derajat**
+  berbentuk pasangan `name` + `grade`, cocok untuk melengkapi tabel `grading`.
+- **Terjemahan Indonesia** — tersedia (`ind-bukhari`, `ind-muslim`, dst).
+
+**Yang BELUM terjawab walau ada rancangannya:**
+
+- Apakah isi tabel `bab` (klaim dari Maktabah Syamilah) benar?
+  **Belum diperiksa.**
+- Dari mana asal 38.932 hadis mula-mula? **Masih tidak diketahui.**
+- Apakah terjemahan API lebih baik dari yang kita punya? **Belum dibandingkan.**
+- Apakah 21.185 derajat itu bisa menyelesaikan masalah
+  `al-Muḥaddithūn` (31.516 baris)? **Belum diperiksa.**
+
 
 ---
 
