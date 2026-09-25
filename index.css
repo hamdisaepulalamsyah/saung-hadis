@@ -1569,6 +1569,22 @@ html.light-theme .sticky-search-container {
   filter: drop-shadow(0 0 6px var(--studio-gold-glow));
 }
 
+/* Keterangan jujur di bawah rantai sanad (v174). Menyatakan bahwa rantai ini
+   adalah jalur sanad yang tersedia di korpus, BUKAN klaim "sanad Bukhari"
+   atau "sanad Muslim" tertentu — karena dataset belum memetakan sanad per
+   kitab. Tanpa keterangan ini, pembaca bisa menyangka rantai tunggal itu
+   mewakili seluruh jalur periwayatan hadis. */
+.sanad-catatan-jujur {
+  font-size: 11px;
+  color: var(--studio-muted);
+  line-height: 1.65;
+  margin-top: 14px;
+  padding: 9px 11px;
+  border: 1px dashed var(--studio-border);
+  border-radius: var(--radius-sm);
+  background: var(--studio-deck);
+}
+
 .tasyjir-legenda {
   display: flex;
   flex-wrap: wrap;
@@ -1576,6 +1592,19 @@ html.light-theme .sticky-search-container {
   margin-top: 10px;
   padding-top: 10px;
   border-top: 1px dashed var(--studio-border);
+}
+/* Keterangan jujur di bawah pohon tasyjir: menyatakan bahwa pohon ini digambar
+   dari jalur sanad yang tersedia di korpus, BUKAN seluruh jalur periwayatan
+   hadis di semua kitab. Ditambahkan v174. */
+.tasyjir-catatan-jujur {
+  font-size: 11px;
+  color: var(--studio-muted);
+  line-height: 1.65;
+  margin-top: 12px;
+  padding: 9px 11px;
+  border: 1px dashed var(--studio-border);
+  border-radius: var(--radius-sm);
+  background: var(--studio-deck);
 }
 .tasyjir-legenda-item {
   display: inline-flex;
