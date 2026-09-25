@@ -463,7 +463,7 @@ function initSearchWorker() {
   if (typeof Worker === 'undefined') return;
   try {
     if (searchWorker) return;
-    searchWorker = new Worker('searchWorker.js?v=172');
+    searchWorker = new Worker('searchWorker.js?v=173');
     searchWorker.onmessage = function(event) {
       const data = event.data;
       if (!data) return;
@@ -1153,20 +1153,10 @@ function buildKartuSumberHtml(h) {
     `disebutkan dataset tidak dikira-kira.</div>`;
 }
 
-/**
- * Ringkasan takhrij (التخريج) — HANYA kitab yang benar-benar ada di korpus.
- * Tidak menambahkan kitab karena "AI tahu" hadis itu ada di sana.
- */
-function buildRingkasTakhrijHtml(h) {
-  const daftar = susunDaftarSumber(h);
-  if (!daftar.length) return '';
-  const baris = daftar.map(s =>
-    `<li><strong>${escapeHtml(s.kitabNama)}</strong> — ${s.nomor ? 'no. ' + escapeHtml(s.nomor) : 'nomor belum tersedia'}` +
-    (s.babTeks ? ` <span class="takhrij-bab">· ${escapeHtml(s.babTeks)}</span>` : '') + `</li>`
-  ).join('');
-  return `<ul class="takhrij-ringkas">${baris}</ul>` +
-    `<div class="takhrij-catatan">Diriwayatkan dalam ${daftar.length} kitab yang tercatat di korpus ini.</div>`;
-}
+// CATATAN (v173): fungsi buildRingkasTakhrijHtml() DIHAPUS.
+// Alasannya: isinya sama dengan buildKartuSumberHtml() — sama-sama daftar kitab
+// tempat hadis tercatat. Menampilkan hal yang sama dua kali dengan judul berbeda
+// itulah yang membuat tab Takhrij membingungkan. Sekarang cukup satu daftar.
 
 function buildMukhrijListHtml(h) {
 
@@ -3807,14 +3797,8 @@ function buildCardDetailContent(h, q = "") {
 
       parallelRiwayatHtml = `
         <div class="takhrij-blok">
-          <div class="section-label" style="margin-bottom: 1rem;">
-            <span style="font-size: 15px; font-weight: 700; color: var(--studio-primary);">Takhrij &amp; Turuq al-Ḥadīth</span>
-            <span style="font-size: 12px; color: var(--studio-muted); font-weight: 500; display: block; margin-top: 4px; line-height: 1.6;">
-              ${sumParts.join(' &middot; ')}
-            </span>
-            <span style="font-size: 11px; color: var(--studio-muted); display: block; margin-top: 6px; line-height: 1.6; opacity: 0.85;">
-              Tampil dari korpus yang telah dianalisis &mdash; bukan klaim bahwa hanya ini jalurnya.
-            </span>
+          <div style="font-size: 12px; color: var(--studio-muted); margin-bottom: 12px; line-height: 1.6;">
+            ${sumParts.join(' &middot; ')}
           </div>
 
           ${blokTasyjir}
@@ -4190,46 +4174,44 @@ function buildCardDetailContent(h, q = "") {
       ${faidahHtml}
     </div>
 
-    <!-- TAB PANEL 5: TAKHRĪJ & TURUQ (satu kolom, berurutan) -->
-    <!-- Dirapikan (v158): dulu dua kolom berdampingan tanpa penjelasan
-         hubungannya, dan isi jalur percabangan juga muncul di tab Sanad
-         sehingga membingungkan. Kini seluruh isi jalur ada di sini saja,
-         disusun berurutan: ringkasan -> titik temu -> daftar jalur -> katalog. -->
+    <!-- TAB PANEL 5: TAKHRĪJ & TURUQ -->
+    <!-- DIRAPIKAN (v173). Sebelumnya isi tab ini membingungkan karena daftar
+         kitab tempat hadis tercatat DITAMPILKAN TIGA KALI dengan tiga judul:
+           1. "أصول الحديث — Sumber Asli"      (kartu)
+           2. "التخريج — Ringkasan Takhrij"    (daftar yang sama)
+           3. "Daftar lengkap sumber ..."      (daftar yang sama lagi, dilipat)
+         Sekarang hanya DUA blok, dan masing-masing punya tugas yang berbeda:
+           A. Sumber  -> kitab tempat hadis ini tercatat (kitab/bab/nomor)
+           B. Jalur    -> isnad/jalur riwayat (tangkaian, pohon, riwayat paralel)
+         Itu dua pertanyaan berbeda, jadi tidak tumpang tindih. -->
     <div class="tab-panel tab-panel-takhrij">
-      ${parallelRiwayatHtml || `
-        <div class="empty" style="padding: 20px 16px; text-align: center; border: 1px dashed var(--studio-border); border-radius: var(--radius-md);">
-          <p style="color: var(--studio-primary); margin: 0 0 6px 0; font-size: 13.5px; font-weight: 600;">Belum terdata jalur lain (turuq) untuk hadis ini.</p>
-          <p style="color: var(--studio-muted); margin: 0; font-size: 11.5px; line-height: 1.6;">
-            Artinya korpus yang telah dianalisis belum memuatnya &mdash; <strong>bukan</strong> berarti
-            jalur tersebut tidak ada. Analisis korpus terus dilengkapi.
-          </p>
-        </div>
-      `}
 
+      <!-- BLOK A: SUMBER -->
       <div class="takhrij-katalog">
         <div class="takhrij-col-title">
           <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"></path><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"></path></svg>
-          أصول الحديث &mdash; Sumber Asli
+          Sumber — kitab tempat hadis ini tercatat
           ${provenanceBadgeHtml('kitab_bab')}
         </div>
         ${buildKartuSumberHtml(h)}
       </div>
 
-      <div class="takhrij-katalog">
+      <!-- BLOK B: JALUR -->
+      <div class="takhrij-katalog" style="margin-top: 20px;">
         <div class="takhrij-col-title">
           <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polygon points="12 2 2 7 12 12 22 7 12 2"></polygon><polyline points="2 17 12 22 22 17"></polyline></svg>
-          التخريج &mdash; Ringkasan Takhrij
+          Jalur riwayat — sanad &amp; riwayat lain
         </div>
-        ${buildRingkasTakhrijHtml(h)}
+        ${parallelRiwayatHtml || `
+          <div class="empty" style="padding: 16px; border: 1px dashed var(--studio-border); border-radius: var(--radius-md);">
+            <p style="color: var(--studio-primary); margin: 0 0 6px 0; font-size: 13px; font-weight: 600;">Belum ada jalur lain yang terdata.</p>
+            <p style="color: var(--studio-muted); margin: 0; font-size: 11.5px; line-height: 1.6;">
+              Yang ditampilkan hanya yang <strong>sudah</strong> ada di data kami &mdash;
+              bukan berarti jalur lain tidak ada.
+            </p>
+          </div>
+        `}
       </div>
-
-      <details class="takhrij-katalog takhrij-detail">
-        <summary class="takhrij-col-title" style="cursor:pointer;">
-          <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"></path><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"></path></svg>
-          Daftar lengkap sumber &amp; riwayat paralel
-        </summary>
-        <div class="mukhrij-list">${buildMukhrijListHtml(h)}</div>
-      </details>
     </div>
     
     ${notesHtml}
