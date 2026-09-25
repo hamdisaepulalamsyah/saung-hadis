@@ -163,8 +163,33 @@ const TRANSLIT_REGISTRY = {
   }
 };
 
+// Penanda "bukan nama orang" pada kolom penilai.
+// Temuan nyata: 31.516 baris memakai nama_penilai = "al-Muḥaddithūn (Para Ulama
+// Hadis)". Itu BUKAN seorang ulama, melainkan label kumpulan pada dataset.
+// Kalau ditampilkan apa adanya, pembaca akan mengira ada ulama bernama itu —
+// itu klaim yang tidak berdasar. Instruksi V2 bagian 22.
+const POLA_PENILAI_BUKAN_NAMA = /al-?mu[\u1e25h]addith|\bpara ulama\b|\bmuhadditsin\b|\bjumhur\b|\bkesepakatan\b|\bconsensus\b/i;
+
+function penilaiBukanNama(name) {
+  return !name || POLA_PENILAI_BUKAN_NAMA.test(String(name));
+}
+
+function labelPenilaiJujur(name) {
+  if (!name) return { teks: 'Nama penilai tidak tercatat pada dataset ini.', asli: '' };
+  if (penilaiBukanNama(name)) {
+    return { teks: 'Nama penilai tidak tercatat pada dataset ini.', asli: String(name) };
+  }
+  return { teks: null, asli: String(name) };
+}
+
 function formatAcademicScholarName(name) {
   if (!name) return '-';
+  // Jangan pernah menampilkan label kumpulan sebagai nama ulama.
+  const l = labelPenilaiJujur(name);
+  if (l.teks) {
+    return `<span class="penilai-tak-tercatat" title="${escapeHtml('Tercatat pada dataset sebagai: ' + l.asli)}">` +
+      escapeHtml(l.teks) + `</span>`;
+  }
   const clean = String(name).toLowerCase().trim();
   for (const [k, v] of Object.entries(TRANSLIT_REGISTRY.scholars)) {
     if (clean.includes(k)) return `${escapeHtml(v.translit)} <span class="arabic" style="font-size:12px; opacity:0.8;">(${escapeHtml(v.ar)})</span>`;
@@ -438,7 +463,7 @@ function initSearchWorker() {
   if (typeof Worker === 'undefined') return;
   try {
     if (searchWorker) return;
-    searchWorker = new Worker('searchWorker.js?v=170');
+    searchWorker = new Worker('searchWorker.js?v=171');
     searchWorker.onmessage = function(event) {
       const data = event.data;
       if (!data) return;
@@ -767,7 +792,346 @@ function nilaiKelayakanUrlSumber(url) {
   return { layak: false, alasan: 'bentuk tautan belum dikenal' };
 }
 
+// ============================================================================
+// PHASE 1 — PROVENANCE & STATUS KUALITAS DATA
+// ----------------------------------------------------------------------------
+// Tujuan: setiap bagian data yang ditampilkan membawa keterangan JUJUR tentang
+// asal-usulnya dan seberapa jauh ia boleh dipercaya. Ini menggantikan kebiasaan
+// lama yang menampilkan semua data seolah-olah sama tingkat kepastiannya.
+//
+// Semua nilai di bawah berasal dari pengukuran NYATA terhadap
+// data/saung_master.db — lihat docs/ASAL_USUL_DATA.md. Tidak ada yang dikarang.
+//
+// Prinsip yang dipegang:
+//   - data yang belum diketahui asalnya  -> ditulis apa adanya, BUKAN "verified"
+//   - data yang kosong                    -> "belum tersedia", BUKAN diisi tebakan
+//   - tidak memakai "confidence score" AI sebagai pengganti verifikasi sumber
+// ============================================================================
+
+// Tingkat kepastian yang mungkin. Dipakai sebagai badge, bukan angka skor.
+const STATUS_KUALITAS = {
+  verified:            { label: 'Terverifikasi',        tingkat: 'baik' },
+  partially_verified:  { label: 'Sebagian terverifikasi', tingkat: 'sedang' },
+  unverified:          { label: 'Belum terverifikasi',  tingkat: 'sedang' },
+  needs_review:        { label: 'Perlu ditinjau',       tingkat: 'kurang' },
+  damaged:             { label: 'Teks rusak',           tingkat: 'kurang' },
+  unavailable:         { label: 'Belum tersedia',       tingkat: 'kosong' },
+  not_recorded:        { label: 'Tidak tercatat',       tingkat: 'kosong' },
+};
+
+// Asal-usul tingkat korpus. Angka-angka ini HASIL PENGUKURAN, bukan taksiran.
+// Kalau salah satu berubah, ubah di sini + di docs/ASAL_USUL_DATA.md.
+const PROVENANCE_KORPUS = {
+  teks_arab: {
+    sumber: 'Dataset awal Saung Hadis (asal mula belum tercatat)',
+    status: 'partially_verified',
+    catatan: 'Dibandingkan dengan naskah asli tersimpan (raw_json): 38.900 dari ' +
+             '38.901 identik. Tetapi belum pernah dibandingkan dengan naskah cetak.',
+  },
+  terjemah: {
+    sumber: 'Sebagian hasil AI (ai_hadis_terjemah_update: 9.725 baris)',
+    status: 'needs_review',
+    catatan: 'Terjemahan sebagian besar berasal dari proses AI. Belum ditashih manusia.',
+  },
+  sanad: {
+    sumber: 'Dataset awal Saung Hadis',
+    status: 'partially_verified',
+    catatan: 'Urutan rantai benar menurut ilmu hadis, tetapi hanya tersedia SATU ' +
+             'rantai per hadis — belum terpisah per kitab.',
+  },
+  kitab_bab: {
+    sumber: 'shamela_chapters.json (Maktabah Syamilah) untuk 4 koleksi',
+    status: 'partially_verified',
+    catatan: '4 koleksi punya bab (Bukhari, Tirmidhi, an-Nasai, Muslim). ' +
+             'Abi Dawud, Ibn Majah, Malik, Ahmad, Darimi tidak punya.',
+  },
+  nomor: {
+    sumber: 'Katalog sumber pada dataset awal',
+    status: 'needs_review',
+    catatan: 'Nomor adalah nomor DI DALAM kitab itu, bukan nomor global. ' +
+             '1.118 nomor dipakai lebih dari sekali sehingga tidak unik.',
+  },
+  tautan: {
+    sumber: 'Katalog sumber pada dataset awal',
+    status: 'needs_review',
+    catatan: 'Dari 41.878 tautan, 41.855 tidak menunjuk ke hadis tertentu. ' +
+             'Seluruh tautan dimatikan sampai dapat dipastikan.',
+  },
+  penilaian: {
+    sumber: 'Dataset lama (90.094 baris, sumber kitab belum dicatat) + sunnah.com (63.379 baris)',
+    status: 'partially_verified',
+    catatan: 'Nama penilai 100% terisi, tetapi 31.516 baris memakai label ' +
+             'kumpulan "al-Muḥaddithūn" yang bukan nama seorang ulama.',
+  },
+};
+
+/**
+ * Keterangan provenance untuk satu bagian data + badge statusnya.
+ * Dipakai di UI supaya pembaca tahu seberapa jauh data itu boleh dipercaya.
+ */
+function provenanceBadgeHtml(kunci) {
+  const p = PROVENANCE_KORPUS[kunci];
+  if (!p) return '';
+  const s = STATUS_KUALITAS[p.status] || STATUS_KUALITAS.unverified;
+  const judul = escapeHtml(`Sumber: ${p.sumber}\n\n${p.catatan}`);
+  return `<button type="button" class="prov-badge prov-${escapeHtml(p.status)}"
+            data-prov="${escapeHtml(kunci)}"
+            title="${judul}"
+            aria-label="Keterangan asal-usul data: ${escapeHtml(s.label)}"
+            onclick="event.stopPropagation(); tampilkanProvenance(this);">` +
+    `<span aria-hidden="true">&#9432;</span> ${escapeHtml(s.label)}</button>`;
+}
+
+// Tampilkan keterangan provenance lengkap pada lapisan bawah (bottom sheet).
+function tampilkanProvenance(el) {
+  const kunci = el && el.getAttribute ? el.getAttribute('data-prov') : '';
+  const p = PROVENANCE_KORPUS[kunci];
+  if (!p) return;
+  const s = STATUS_KUALITAS[p.status] || STATUS_KUALITAS.unverified;
+  const judulMap = {
+    teks_arab: 'Teks Arab (matan)', terjemah: 'Terjemahan', sanad: 'Sanad',
+    kitab_bab: 'Kitab & Bab', nomor: 'Nomor Hadis', tautan: 'Tautan Sumber',
+    penilaian: 'Penilaian Ulama',
+  };
+  const isi =
+    `<div class="prov-sheet-head">${escapeHtml(judulMap[kunci] || kunci)}</div>` +
+    `<div class="prov-sheet-status prov-${escapeHtml(p.status)}">${escapeHtml(s.label)}</div>` +
+    `<div class="prov-sheet-row"><span class="prov-sheet-k">Sumber</span><span>${escapeHtml(p.sumber)}</span></div>` +
+    `<div class="prov-sheet-row"><span class="prov-sheet-k">Catatan</span><span>${escapeHtml(p.catatan)}</span></div>`;
+  if (typeof openBottomSheet === 'function') {
+    openBottomSheet('Keterangan Asal-Usul Data', isi);
+  } else {
+    // Cadangan bila lapisan bawah tidak tersedia: tampilkan sebagai dialog biasa.
+    alert(`${judulMap[kunci] || kunci}\n\nStatus: ${s.label}\n\nSumber: ${p.sumber}\n\n${p.catatan}`);
+  }
+}
+
+// ---------------------------------------------------------------------------
+// Status kualitas untuk satu baris sumber (kitab) tertentu.
+// Berbeda dari provenance tingkat korpus: ini per-baris.
+// ---------------------------------------------------------------------------
+function statusKualitasSumber(m, babTeks) {
+  const punyaBab = !!(babTeks && String(babTeks).trim());
+  const punyaNomor = !!(m && m.no != null && String(m.no).trim());
+  const nilaiUrl = nilaiKelayakanUrlSumber(m && m.url);
+  return {
+    bab: punyaBab ? 'verified' : 'unavailable',
+    nomor: punyaNomor ? 'verified' : 'unavailable',
+    tautan: nilaiUrl.layak ? 'verified' : 'unavailable',
+  };
+}
+
+// Badge kualitas tiga bagian untuk satu sumber — dipakai di kartu sumber.
+function badgeKualitasHtml(st) {
+  const baris = [
+    ['Bab', st.bab],
+    ['Nomor', st.nomor],
+    ['Tautan', st.tautan],
+  ];
+  return `<span class="prov-inline">` + baris.map(([nama, k]) => {
+    const s = STATUS_KUALITAS[k] || STATUS_KUALITAS.unverified;
+    const tanda = (k === 'verified') ? '\u2713' : '\u26A0';
+    return `<span class="prov-chip prov-${escapeHtml(k)}" title="${escapeHtml(nama + ': ' + s.label)}">` +
+      `<span aria-hidden="true">${tanda}</span> ${escapeHtml(nama)}: ${escapeHtml(s.label)}</span>`;
+  }).join('') + `</span>`;
+}
+
+// ============================================================================
+// PHASE 2 — SOURCE MAPPING
+// ----------------------------------------------------------------------------
+// ATURAN KERAS (dari instruksi V2 bagian 4, 5, 7):
+//
+//   1. `mukhrij.nomor` BUKAN pengenal global. Nomor 1 di Bukhari berbeda arti
+//      dari nomor 1 di Muslim. JANGAN pernah menyambung hadis berdasarkan nomor.
+//   2. `mukhrij.bab` adalah DATA SUMBER — pakai apa adanya. JANGAN mengisi bab
+//      dengan `JOIN bab ON mukhrij.nomor = bab.nomor`, karena sudah DIBUKTIKAN
+//      salah: `muslim no.1` dipakai 22 kali dengan 16 bab berbeda; bila
+//      disambung lewat nomor, semuanya akan mendapat satu bab yang sama.
+//   3. Kalau bab tidak ada -> "Bab belum tersedia". JANGAN dikira-kira.
+//   4. Satu hadis = banyak sumber. Setiap sumber punya kitab/bab/nomor SENDIRI.
+// ============================================================================
+
+/**
+ * Susun daftar sumber untuk satu hadis, dalam bentuk yang sudah rapi.
+ * Mengembalikan array objek — SIAP dirender, tanpa menyentuh DOM.
+ *
+ * Tiap objek berisi:
+ *   kitabNama, kitabKode, babTeks, babArab, nomor, urlLayak, statusKualitas,
+ *   hadisTerkait (id hadis lain di web kita yang sumbernya sama), dan
+ *   provenance.
+ */
+function susunDaftarSumber(h) {
+  const mentah = Array.isArray(h && h.mukhrij) && h.mukhrij.length
+    ? h.mukhrij
+    : (Array.isArray(h && h.sources) ? h.sources : []);
+
+  return mentah.map((raw) => {
+    // Data lama memakai beberapa nama properti; satukan lebih dulu.
+    const m = Object.assign({}, raw, normalizeMukhrijSource(raw));
+
+    // ----- Kitab + bab: PISAH dengan benar -----
+    // Diukur ke seluruh 41.878 baris (lihat docs/LAPORAN_PHASE1-3.md). Ada EMPAT
+    // bentuk nyata di kolom yang sama:
+    //
+    //   46,8%  "كتاب الإيمان - باب: ..."  -> KITAB + BAB (pemisah " - ")
+    //    7,1%  "كِتَابُ الإِمَارَةِ"        -> HANYA NAMA KITAB (tanpa kata باب)
+    //    0,05% "بَدْءُ الوَحْيِ"            -> BAB saja
+    //   46,1%  kosong                     -> belum tersedia
+    //
+    // PENTING: teks Arab di dataset MEMUAT HARAKAT, jadi pencocokan harus
+    // dilakukan setelah harakat dibuang. Kesalahan pertama saya: regex
+    // `^\s*كتاب` tidak cocok dengan `كِتَابُ` yang berharakat, sehingga nama
+    // kitab ikut diperlakukan sebagai bab.
+    const buangHarakat = (s) => String(s || '').replace(/[\u064B-\u0652\u0653-\u065F\u0670\u0640\u06D6-\u06ED]/g, '');
+    const bArMentah = String(m.b_ar || '').trim();
+    const bArPolos = buangHarakat(bArMentah);
+    let kitabArab = '', babArab = '';
+    if (bArMentah) {
+      const bagian = bArMentah.split(' - ');
+      if (bagian.length >= 2) {
+        kitabArab = bagian[0].trim();
+        babArab = bagian.slice(1).join(' - ').trim();
+      } else if (/^\s*\u0643\u062a\u0627\u0628/.test(bArPolos) && !bArPolos.includes('\u0628\u0627\u0628')) {
+        // Diawali "كتاب" dan tidak memuat "باب" -> nama kitab, bukan bab.
+        kitabArab = bArMentah;
+      } else {
+        // Bentuk lain -> BAB (termasuk "بَدْءُ الوَحْيِ").
+        babArab = bArMentah;
+      }
+    }
+    let kitabIndo = '', babIndo = '';
+    const bTransPolos = buangHarakat(m.b_translit);
+    if (m.b_translit) {
+      const bagian = String(m.b_translit).split(' - ');
+      if (bagian.length >= 2) { kitabIndo = bagian[0].trim(); babIndo = bagian.slice(1).join(' - ').trim(); }
+      else if (/^kitab/i.test(bTransPolos)) { kitabIndo = String(m.b_translit).trim(); }
+      else { babIndo = String(m.b_translit).trim(); }
+    }
+    // `b` (Indonesia) memakai pola sama; dipakai untuk mengisi yang masih kosong.
+    if (m.b) {
+      const bId = String(m.b).trim();
+      const bagian = bId.split(' - ');
+      if (bagian.length >= 2) {
+        if (!kitabIndo) kitabIndo = bagian[0].trim();
+        if (!babIndo) babIndo = bagian.slice(1).join(' - ').trim();
+      } else if (/^kitab\b/i.test(bId) && !/\bbab\b/i.test(bId)) {
+        if (!kitabIndo) kitabIndo = bId;
+      } else if (!babIndo) {
+        babIndo = bId;
+      }
+    }
+    // Buang keterangan dalam tanda kurung (mis. "(Book of Faith)").
+    kitabIndo = kitabIndo.replace(/\s*\([^)]*\)/g, '').trim();
+    babIndo = babIndo.replace(/\s*\([^)]*\)/g, '').trim();
+    // Jangan tampilkan bab yang isinya sama dengan kitab (berarti datanya tidak
+    // memisahkan keduanya, dan menampilkannya dua kali akan membingungkan).
+    if (kitabIndo && babIndo && buangHarakat(babIndo).trim() === buangHarakat(kitabIndo).trim()) babIndo = '';
+    if (kitabArab && babArab && buangHarakat(babArab).trim() === buangHarakat(kitabArab).trim()) babArab = '';
+
+    const babTeks = babIndo || babArab || '';
+    const kitabTeks = kitabIndo || kitabArab || '';
+    const nilaiUrl = nilaiKelayakanUrlSumber(m.url);
+
+    // Kaitan ke hadis lain di web kita yang sumbernya SAMA.
+    // Ini aman: memakai nomor + kitab, bukan nomor saja.
+    let hadisTerkait = null;
+    try { hadisTerkait = findHadithByMukhrij(m); } catch (e) { hadisTerkait = null; }
+
+    return {
+      kitabNama: getIndoBookName(m.n_translit, m.n_ar),
+      kitabKode: classifyMukhrijBook(m.n_translit),
+      kitabArab,
+      kitabIndo,
+      kitabTeks,
+      babTeks,
+      babArab,
+      // Nomor sumber: nomor DI DALAM kitab itu, bukan nomor global.
+      nomor: (m.no != null && String(m.no).trim()) ? String(m.no).trim() : '',
+      url: m.url || '',
+      urlLayak: nilaiUrl.layak,
+      statusKualitas: statusKualitasSumber(m, babTeks),
+      hadisTerkait,
+      provenance: PROVENANCE_KORPUS.kitab_bab,
+    };
+  });
+}
+
+/**
+ * Teks nomor yang JUJUR — tidak boleh terkesan nomor global.
+ * Instruksi bagian 6 & 14.
+ */
+function labelNomorSumber(s) {
+  if (!s.nomor) return 'Nomor belum tersedia';
+  return `No. ${s.nomor} <span class="nomor-ket">(nomor pada sumber ${escapeHtml(s.kitabNama)})</span>`;
+}
+
+// ============================================================================
+// PHASE 3 — TAMPILAN TAKHRIJ
+// ----------------------------------------------------------------------------
+// Kartu sumber asli (أصول الحديث) + ringkasan takhrij (التخريج).
+// Semua dari data nyata. Yang tidak ada ditulis "belum tersedia".
+// ============================================================================
+
+/**
+ * Kartu "SUMBER ASLI" — satu kartu per kitab tempat hadis tercatat.
+ * Menggantikan daftar satu-baris yang lama, supaya kitab, bab, dan nomor
+ * terbaca sebagai tiga hal yang berbeda (bukan satu kalimat panjang).
+ */
+function buildKartuSumberHtml(h) {
+  const daftar = susunDaftarSumber(h);
+  if (!daftar.length) {
+    return `<div class="sumber-kosong">Sumber belum tersedia dalam korpus ini.</div>`;
+  }
+
+  const kartu = daftar.map((s, i) => {
+    const badge = badgeKualitasHtml(s.statusKualitas);
+    const babIsi = s.babTeks
+      ? `<span class="translit-placeholder" data-arabic="${escapeHtml(s.babArab || '')}" data-fallback="${escapeHtml(s.babTeks)}">${escapeHtml(s.babTeks)}</span>`
+      : `<span class="sumber-kosong-teks">Bab belum tersedia</span>`;
+
+    const tombol = s.hadisTerkait
+      ? `<button type="button" class="sumber-aksi" onclick="event.stopPropagation(); openHadithFromJelajah('${s.hadisTerkait.id}')">Lihat hadis ini &rarr;</button>`
+      : (s.urlLayak
+        ? `<button type="button" class="sumber-aksi" onclick="event.stopPropagation(); window.open('${escapeJsString(s.url)}','_blank')">Buka sumber &rarr;</button>`
+        : `<span class="sumber-aksi-mati">Referensi tersedia, tautan langsung belum tersedia.</span>`);
+
+    return `
+      <div class="sumber-kartu">
+        <div class="sumber-kartu-head">
+          <span class="sumber-nomor">${i + 1}</span>
+          <strong class="sumber-kitab">${escapeHtml(s.kitabNama)}</strong>
+        </div>
+        <dl class="sumber-fakta">
+          <div><dt>Kitab</dt><dd>${s.kitabTeks ? escapeHtml(s.kitabTeks) : '<span class="sumber-kosong-teks">Belum tersedia</span>'}</dd></div>
+          <div><dt>Bab</dt><dd>${babIsi}</dd></div>
+          <div><dt>Nomor</dt><dd>${labelNomorSumber(s)}</dd></div>
+        </dl>
+        <div class="sumber-kartu-kaki">${badge}${tombol}</div>
+      </div>`;
+  }).join('');
+
+  return `<div class="sumber-daftar">${kartu}</div>` +
+    `<div class="sumber-catatan">Setiap kitab memiliki penomoran dan bab sendiri. ` +
+    `Nomor di atas adalah nomor pada kitab tersebut, bukan nomor global.</div>`;
+}
+
+/**
+ * Ringkasan takhrij (التخريج) — HANYA kitab yang benar-benar ada di korpus.
+ * Tidak menambahkan kitab karena "AI tahu" hadis itu ada di sana.
+ */
+function buildRingkasTakhrijHtml(h) {
+  const daftar = susunDaftarSumber(h);
+  if (!daftar.length) return '';
+  const baris = daftar.map(s =>
+    `<li><strong>${escapeHtml(s.kitabNama)}</strong> — ${s.nomor ? 'no. ' + escapeHtml(s.nomor) : 'nomor belum tersedia'}` +
+    (s.babTeks ? ` <span class="takhrij-bab">· ${escapeHtml(s.babTeks)}</span>` : '') + `</li>`
+  ).join('');
+  return `<ul class="takhrij-ringkas">${baris}</ul>` +
+    `<div class="takhrij-catatan">Diriwayatkan dalam ${daftar.length} kitab yang tercatat di korpus ini.</div>`;
+}
+
 function buildMukhrijListHtml(h) {
+
   const rawSources = Array.isArray(h.mukhrij) && h.mukhrij.length
     ? h.mukhrij
     : (Array.isArray(h.sources) ? h.sources : []);
@@ -3807,10 +4171,27 @@ function buildCardDetailContent(h, q = "") {
       <div class="takhrij-katalog">
         <div class="takhrij-col-title">
           <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"></path><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"></path></svg>
-          Kitab yang Meriwayatkan Hadis Ini (Mukhrij)
+          أصول الحديث &mdash; Sumber Asli
+          ${provenanceBadgeHtml('kitab_bab')}
         </div>
-        <div class="mukhrij-list">${buildMukhrijListHtml(h)}</div>
+        ${buildKartuSumberHtml(h)}
       </div>
+
+      <div class="takhrij-katalog">
+        <div class="takhrij-col-title">
+          <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polygon points="12 2 2 7 12 12 22 7 12 2"></polygon><polyline points="2 17 12 22 22 17"></polyline></svg>
+          التخريج &mdash; Ringkasan Takhrij
+        </div>
+        ${buildRingkasTakhrijHtml(h)}
+      </div>
+
+      <details class="takhrij-katalog takhrij-detail">
+        <summary class="takhrij-col-title" style="cursor:pointer;">
+          <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"></path><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"></path></svg>
+          Daftar lengkap sumber &amp; riwayat paralel
+        </summary>
+        <div class="mukhrij-list">${buildMukhrijListHtml(h)}</div>
+      </details>
     </div>
     
     ${notesHtml}

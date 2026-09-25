@@ -1731,6 +1731,244 @@ html.light-theme .sticky-search-container {
   gap: 6px;
 }
 
+/* ==========================================================================
+   PHASE 1-3 (v171) — SUMBER ASLI, TAKHRIJ, DAN KETERANGAN ASAL-USUL
+   --------------------------------------------------------------------------
+   Semua warna dari token tema (larangan #4 repo), tidak ada nilai keras.
+   Semua properti arah memakai bentuk logis (larangan #6) supaya benar untuk
+   teks Arab (RTL) maupun Latin (LTR).
+   ========================================================================== */
+
+/* --- Kartu sumber asli (أصول الحديث) --- */
+.sumber-daftar {
+  display: grid;
+  gap: 10px;
+  grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
+}
+.sumber-kartu {
+  border: 1px solid var(--studio-border);
+  border-radius: var(--radius-md);
+  background: var(--studio-surface);
+  padding: 12px 14px;
+  display: flex;
+  flex-direction: column;
+  gap: 9px;
+}
+.sumber-kartu-head {
+  display: flex;
+  align-items: baseline;
+  gap: 8px;
+  padding-bottom: 8px;
+  border-bottom: 1px dashed var(--studio-border);
+}
+.sumber-nomor {
+  flex: 0 0 auto;
+  width: 20px;
+  height: 20px;
+  border-radius: 50%;
+  background: var(--studio-accent-subtle);
+  color: var(--studio-accent);
+  font-size: 11px;
+  font-weight: 700;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+}
+.sumber-kitab {
+  font-size: 14px;
+  color: var(--studio-primary);
+  line-height: 1.4;
+}
+.sumber-fakta {
+  margin: 0;
+  display: grid;
+  gap: 6px;
+}
+.sumber-fakta > div {
+  display: grid;
+  grid-template-columns: 52px 1fr;
+  gap: 8px;
+  align-items: baseline;
+}
+.sumber-fakta dt {
+  font-size: 11px;
+  color: var(--studio-muted);
+  text-transform: uppercase;
+  letter-spacing: 0.02em;
+}
+.sumber-fakta dd {
+  margin: 0;
+  font-size: 13px;
+  color: var(--studio-secondary);
+  line-height: 1.5;
+  word-break: break-word;
+}
+.sumber-kosong-teks {
+  color: var(--studio-muted);
+  font-style: italic;
+}
+.nomor-ket {
+  font-size: 11px;
+  color: var(--studio-muted);
+}
+.sumber-kartu-kaki {
+  margin-top: auto;
+  padding-top: 8px;
+  border-top: 1px dashed var(--studio-border);
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  align-items: center;
+  justify-content: space-between;
+}
+.sumber-aksi {
+  font-size: 11.5px;
+  font-weight: 600;
+  color: var(--studio-accent);
+  background: none;
+  border: none;
+  padding: 6px 2px;
+  cursor: pointer;
+  min-height: 44px;
+  display: inline-flex;
+  align-items: center;
+}
+.sumber-aksi:hover { text-decoration: underline; }
+.sumber-aksi:focus-visible {
+  outline: 2px solid var(--studio-accent);
+  outline-offset: 2px;
+  border-radius: var(--radius-sm);
+}
+.sumber-aksi-mati {
+  font-size: 11px;
+  color: var(--studio-muted);
+  line-height: 1.5;
+}
+.sumber-kosong {
+  font-size: 12.5px;
+  color: var(--studio-muted);
+  font-style: italic;
+}
+.sumber-catatan {
+  font-size: 11px;
+  color: var(--studio-muted);
+  line-height: 1.6;
+  margin-top: 10px;
+  padding-top: 8px;
+  border-top: 1px dashed var(--studio-border);
+}
+
+/* --- Ringkasan takhrij (التخريج) --- */
+.takhrij-ringkas {
+  margin: 0;
+  padding-inline-start: 20px;
+  display: grid;
+  gap: 5px;
+}
+.takhrij-ringkas li {
+  font-size: 13px;
+  color: var(--studio-secondary);
+  line-height: 1.6;
+}
+.takhrij-bab {
+  font-size: 11.5px;
+  color: var(--studio-muted);
+}
+.takhrij-catatan {
+  font-size: 11px;
+  color: var(--studio-muted);
+  margin-top: 8px;
+}
+
+/* --- Lencana asal-usul & status kualitas --- */
+.prov-badge {
+  font-size: 10px;
+  font-weight: 600;
+  text-transform: none;
+  letter-spacing: 0;
+  padding: 3px 9px;
+  border-radius: var(--radius-2xl);
+  border: 1px solid var(--studio-border);
+  background: var(--studio-deck);
+  color: var(--studio-muted);
+  cursor: pointer;
+  margin-inline-start: auto;
+  min-height: 32px;
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+}
+.prov-badge:hover { border-color: var(--studio-accent); color: var(--studio-accent); }
+.prov-badge:focus-visible {
+  outline: 2px solid var(--studio-accent);
+  outline-offset: 2px;
+}
+.prov-inline {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 5px;
+}
+.prov-chip {
+  font-size: 9.5px;
+  font-weight: 600;
+  padding: 2px 7px;
+  border-radius: var(--radius-2xl);
+  border: 1px solid var(--studio-border);
+  color: var(--studio-muted);
+  white-space: nowrap;
+}
+.prov-verified { color: var(--grade-shahih-text); border-color: currentColor; }
+.prov-unavailable, .prov-not_recorded { color: var(--studio-muted); }
+.prov-needs_review, .prov-damaged { color: var(--grade-dhaif-text); border-color: currentColor; }
+.prov-partially_verified, .prov-unverified { color: var(--studio-accent); border-color: currentColor; }
+
+/* --- Lembar keterangan asal-usul --- */
+.prov-sheet-head {
+  font-size: 15px;
+  font-weight: 700;
+  color: var(--studio-primary);
+  margin-bottom: 8px;
+}
+.prov-sheet-status {
+  font-size: 12px;
+  font-weight: 700;
+  margin-bottom: 12px;
+}
+.prov-sheet-row {
+  display: grid;
+  grid-template-columns: 78px 1fr;
+  gap: 10px;
+  padding: 8px 0;
+  border-top: 1px solid var(--studio-border);
+  font-size: 12.5px;
+  color: var(--studio-secondary);
+  line-height: 1.65;
+}
+.prov-sheet-k {
+  color: var(--studio-muted);
+  font-size: 11px;
+  text-transform: uppercase;
+  letter-spacing: 0.02em;
+}
+
+/* --- Penilai yang tidak tercatat --- */
+.penilai-tak-tercatat {
+  color: var(--studio-muted);
+  font-style: italic;
+  font-weight: 500;
+}
+
+/* --- Daftar sumber lengkap (dilipat) --- */
+.takhrij-detail[open] > summary { margin-bottom: 10px; }
+.takhrij-detail > summary { list-style: none; }
+.takhrij-detail > summary::-webkit-details-marker { display: none; }
+.takhrij-detail > summary::after {
+  content: '\25BE';
+  margin-inline-start: 6px;
+  color: var(--studio-muted);
+}
+.takhrij-detail[open] > summary::after { content: '\25B4'; }
+
 .mukhrij-item {
   cursor: pointer;
   transition: border-color 0.15s;
