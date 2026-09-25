@@ -1807,6 +1807,25 @@ html.light-theme .sticky-search-container {
   color: var(--studio-muted);
   font-style: italic;
 }
+/* Nama bab ditampilkan dalam tulisan Arab sebagai utama (korpus turats),
+   dengan transliterasi Latin sebagai pendamping. line-height lega mengikuti
+   aturan teks Arab repo (minimal 2.2). */
+.bab-arab {
+  display: block;
+  font-family: var(--font-arabic, 'Amiri', serif);
+  font-size: 15px;
+  line-height: 2.2;
+  letter-spacing: 0;
+  color: var(--studio-primary);
+  unicode-bidi: isolate;
+}
+.bab-latin {
+  display: block;
+  font-size: 11px;
+  color: var(--studio-muted);
+  line-height: 1.5;
+  margin-top: 2px;
+}
 .nomor-ket {
   font-size: 11px;
   color: var(--studio-muted);

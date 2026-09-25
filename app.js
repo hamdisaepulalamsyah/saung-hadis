@@ -463,7 +463,7 @@ function initSearchWorker() {
   if (typeof Worker === 'undefined') return;
   try {
     if (searchWorker) return;
-    searchWorker = new Worker('searchWorker.js?v=171');
+    searchWorker = new Worker('searchWorker.js?v=172');
     searchWorker.onmessage = function(event) {
       const data = event.data;
       if (!data) return;
@@ -1074,8 +1074,19 @@ function labelNomorSumber(s) {
 
 /**
  * Kartu "SUMBER ASLI" — satu kartu per kitab tempat hadis tercatat.
- * Menggantikan daftar satu-baris yang lama, supaya kitab, bab, dan nomor
- * terbaca sebagai tiga hal yang berbeda (bukan satu kalimat panjang).
+ *
+ * CATATAN PENTING (hasil pemeriksaan GAMBAR di peramban Chromium):
+ * Dataset kita TIDAK selalu menyebut kitab DAN bab sekaligus. Kolom
+ * `b_ar`/`b` bisa memuat salah satu saja:
+ *
+ *   "بَدْءُ الوَحْيِ"       -> hanya BAB
+ *   "كِتَابُ الإِمَارَةِ"   -> hanya KITAB
+ *   "كتاب الإيمان - باب .." -> kitab + bab
+ *
+ * Versi pertama kartu ini menampilkan "Kitab: Belum tersedia" di sebelah bab
+ * yang ADA — dan setelah dilihat gambarnya, itu MEMBINGUNGKAN: seolah ada dua
+ * informasi hilang, padahal dataset hanya menyebut tingkat yang satu. Karena
+ * itu baris "Kitab" hanya ditampilkan bila datanya memang menyebut kitab.
  */
 function buildKartuSumberHtml(h) {
   const daftar = susunDaftarSumber(h);
@@ -1085,9 +1096,33 @@ function buildKartuSumberHtml(h) {
 
   const kartu = daftar.map((s, i) => {
     const badge = badgeKualitasHtml(s.statusKualitas);
-    const babIsi = s.babTeks
-      ? `<span class="translit-placeholder" data-arabic="${escapeHtml(s.babArab || '')}" data-fallback="${escapeHtml(s.babTeks)}">${escapeHtml(s.babTeks)}</span>`
-      : `<span class="sumber-kosong-teks">Bab belum tersedia</span>`;
+
+    const barisKitab = s.kitabTeks
+      ? `<div><dt>Kitab</dt><dd>${escapeHtml(s.kitabTeks)}</dd></div>`
+      : '';
+    // Bab: tampilkan ARAB sebagai utama (ini korpus turats), Latin sebagai
+    // pendamping.
+    //
+    // CATATAN (dari pemeriksaan gambar): dataset tidak selalu konsisten
+    // menyebut tingkatnya. Contoh nyata "مُسْنَدُ عَبْدِ اللهِ بْن عُمَرَ" pada
+    // Musnad Ahmad itu sebenarnya JUDUL KITAB di dalamnya, tetapi tersimpan di
+    // kolom yang sama dengan bab. Karena itu labelnya netral "Kitab / Bab".
+    //
+    // Label HANYA dipasang bila barisnya benar-benar berisi teks. Versi
+    // sebelumnya mencetak label walau isinya kosong (terjadi pada Ṣaḥīḥ Muslim:
+    // ada Kitab, bab kosong) sehingga muncul label menggantung tanpa isi.
+    const adaKitab = !!s.kitabTeks;
+    const adaBab = !!s.babTeks;
+    const labelTingkat = adaKitab ? 'Bab' : 'Kitab / Bab';
+    const barisBab = adaBab
+      ? `<div><dt>${labelTingkat}</dt><dd><span class="bab-arab" dir="rtl" lang="ar">${escapeHtml(s.babArab || '')}</span>` +
+        (s.babArab && s.babTeks !== s.babArab ? `<span class="bab-latin">${escapeHtml(s.babTeks)}</span>` : '') +
+        `</dd></div>`
+      : '';
+    // Bila KEDUANYA kosong, katakan sekali saja — jangan dua baris kosong.
+    const barisKosong = (!adaKitab && !adaBab)
+      ? `<div><dt>Kitab / Bab</dt><dd><span class="sumber-kosong-teks">Belum tersedia</span></dd></div>`
+      : '';
 
     const tombol = s.hadisTerkait
       ? `<button type="button" class="sumber-aksi" onclick="event.stopPropagation(); openHadithFromJelajah('${s.hadisTerkait.id}')">Lihat hadis ini &rarr;</button>`
@@ -1102,8 +1137,9 @@ function buildKartuSumberHtml(h) {
           <strong class="sumber-kitab">${escapeHtml(s.kitabNama)}</strong>
         </div>
         <dl class="sumber-fakta">
-          <div><dt>Kitab</dt><dd>${s.kitabTeks ? escapeHtml(s.kitabTeks) : '<span class="sumber-kosong-teks">Belum tersedia</span>'}</dd></div>
-          <div><dt>Bab</dt><dd>${babIsi}</dd></div>
+          ${barisKitab}
+          ${barisBab}
+          ${barisKosong}
           <div><dt>Nomor</dt><dd>${labelNomorSumber(s)}</dd></div>
         </dl>
         <div class="sumber-kartu-kaki">${badge}${tombol}</div>
@@ -1112,7 +1148,9 @@ function buildKartuSumberHtml(h) {
 
   return `<div class="sumber-daftar">${kartu}</div>` +
     `<div class="sumber-catatan">Setiap kitab memiliki penomoran dan bab sendiri. ` +
-    `Nomor di atas adalah nomor pada kitab tersebut, bukan nomor global.</div>`;
+    `Nomor di atas adalah nomor pada kitab tersebut, bukan nomor global. ` +
+    `Sebagian sumber hanya mencantumkan kitab atau babnya saja — yang tidak ` +
+    `disebutkan dataset tidak dikira-kira.</div>`;
 }
 
 /**
