@@ -12,6 +12,7 @@ test_load.js
 .env*
 hadis_search_fts.json
 data/*.db*
+data/*.gz
 data/*.db-shm
 data/*.db-wal
 data/models_cache.json

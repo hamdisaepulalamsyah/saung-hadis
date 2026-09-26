@@ -260,7 +260,7 @@ def list_models_cli(cfg):
             print(f"  • {mid}{is_free}{is_active}")
         print()
 
-def call_ai(cfg, model, messages, max_tokens=3000):
+def call_ai(cfg, model, messages, max_tokens=16384, json_mode=False):
     """Mengirim prompt ke 9router API menggunakan streaming SSE anti-hang dan live dynamic failover."""
     url = f"{cfg['endpoint'].rstrip('/')}/chat/completions"
     
@@ -278,28 +278,31 @@ def call_ai(cfg, model, messages, max_tokens=3000):
     }
 
     last_err = None
-    socket.setdefaulttimeout(30.0)
+    socket.setdefaulttimeout(60.0)
 
     for m in models_to_try:
         t0 = time.time()
         try:
-            payload = json.dumps({
+            body_dict = {
                 "model": m,
                 "messages": messages,
                 "temperature": cfg.get('temperature', 0.2),
                 "max_tokens": max_tokens,
                 "max_completion_tokens": max_tokens,
                 "stream": True
-            }).encode('utf-8')
+            }
+            if json_mode:
+                body_dict["response_format"] = {"type": "json_object"}
+            payload = json.dumps(body_dict).encode('utf-8')
 
             req = urllib.request.Request(url, data=payload, headers=headers)
             full_text = []
             reasoning_text = []
 
-            with urllib.request.urlopen(req, timeout=25.0) as resp:
+            with urllib.request.urlopen(req, timeout=50.0) as resp:
                 if hasattr(resp, 'fp') and hasattr(resp.fp, 'raw') and hasattr(resp.fp.raw, '_sock'):
                     try:
-                        resp.fp.raw._sock.settimeout(15.0)
+                        resp.fp.raw._sock.settimeout(35.0)
                     except Exception:
                         pass
 
@@ -340,6 +343,17 @@ def call_ai(cfg, model, messages, max_tokens=3000):
             if res:
                 import re
                 res = re.sub(r'<think>.*?</think>', '', res, flags=re.DOTALL).strip()
+
+            # Deteksi kritis error kuota/billing provider yang dikemas dalam stream 200 OK
+            if res:
+                res_lower = res.lower()
+                if any(err_sig in res_lower for err_sig in [
+                    '[qoder error', 'billing daily count exceeded', 'quota exceeded',
+                    'rate limit exceeded', 'insufficient balance', 'resource exhausted'
+                ]):
+                    diag = f"Penyedia model '{m}' melaporkan limit kuota/billing: {res[:140]}"
+                    print(f"[AI-QuotaExhausted] {diag}", file=sys.stderr)
+                    raise QuotaExhaustedError(diag, status_code=403, model=m, raw_response=res)
 
             if res and len(res) >= 1:
                 return res

@@ -1537,10 +1537,23 @@ html.light-theme .sticky-search-container {
 /* Simpul: saat disentuh/di-hover, seluruh kelompoknya ditebalkan supaya
    perawi yang sedang diperhatikan mudah dilacak. */
 .tasyjir-node {
+  cursor: pointer;
+  outline: none;
   transition: opacity var(--dur-fast) ease;
 }
-.tasyjir-node:hover { opacity: 0.75; }
-.tasyjir-node[data-temu="1"] { cursor: pointer; }
+.tasyjir-node:hover {
+  opacity: 0.95;
+}
+.tasyjir-node:hover .tasyjir-shape,
+.tasyjir-node:focus-visible .tasyjir-shape {
+  filter: drop-shadow(0 2px 8px rgba(0, 0, 0, 0.4)) drop-shadow(0 0 6px var(--studio-gold-glow));
+  stroke-width: 2.6px;
+}
+.tasyjir-node:hover text,
+.tasyjir-node:focus-visible text {
+  font-weight: 700 !important;
+}
+
 
 /* Nama perawi di dalam simpul tidak boleh ikut "diwarisi" atribut apa pun dari
    ikon lain di aplikasi — ia teks biasa, jadi dikunci tanpa seleksi agar tidak

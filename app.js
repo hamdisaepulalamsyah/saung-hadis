@@ -2165,11 +2165,18 @@ function gambarPohonTasyjir(pohon) {
       const x0 = (x - lebar / 2).toFixed(1), y0 = (y - TINGGI_SIMPUL / 2).toFixed(1);
       const sudut = Math.min(11, TINGGI_SIMPUL * 0.3).toFixed(1);
 
-      simpul += `<g class="tasyjir-node" data-temu="${isTemu ? '1' : '0'}"${isImam ? ' data-imam="1"' : ''}${isNabi ? ' data-nabi="1"' : ''}>` +
-        `<title>${judul}</title>` +
+      const safeNama = escapeJsString(s.nama);
+      const safeNamaAr = escapeJsString(s.namaAr || '');
+      const safePeran = escapeJsString(s.peran || (isImam ? 'Penyusun Kitab' : (isNabi ? 'Nabi' : 'Perawi')));
+      const safeStatus = escapeJsString(s.status || (isImam ? 'imam' : (isNabi ? 'mashum' : '')));
+      const clickAttr = `onclick="event.stopPropagation(); showRawiDetail('${safeNama}', '${safeNamaAr}', '${safePeran}', '${safeStatus}')" style="cursor: pointer;" role="button" tabindex="0" aria-label="${escapeHtml(judul)}"`;
+
+      simpul += `<g class="tasyjir-node" data-temu="${isTemu ? '1' : '0'}"${isImam ? ' data-imam="1"' : ''}${isNabi ? ' data-nabi="1"' : ''} ${clickAttr}>` +
+        `<title>${judul} (Ketuk untuk melihat biografi & Jarh wa Ta'dil)</title>` +
         `<rect class="tasyjir-shape${kelasGlow}" x="${x0}" y="${y0}" width="${lebar}" height="${TINGGI_SIMPUL}" rx="${sudut}" fill="${isi}" stroke="${warnaTepi}" stroke-width="${lebarTepi}"/>` +
         `<text x="${x.toFixed(1)}" y="${(y + 4.4).toFixed(1)}" text-anchor="middle" font-size="${FS_NAMA}" font-weight="${isImam || isTemu || isNabi ? 700 : 500}" fill="${warnaTeks}">${escapeHtml(namaPendek)}</text>` +
         `</g>`;
+
       // Lencana jumlah jalur, ditaruh di sudut kanan-atas di LUAR bentuk supaya
       // nama tidak pernah tertutup.
       // Angkanya memakai --studio-primary di atas --studio-surface, BUKAN warna

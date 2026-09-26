@@ -23,6 +23,17 @@ BATCH_LOG_FILE = os.path.join(ROOT, 'pipeline', 'batch_worker.log')
 CHECKPOINT_FILE = os.path.join(ROOT, 'pipeline', 'batch_checkpoint.json')
 BATCH_PROCESS = None
 
+AUDIT_LOG_FILE = os.path.join(ROOT, 'pipeline', 'audit_worker.log')
+AUDIT_CHECKPOINT_FILE = os.path.join(ROOT, 'pipeline', 'audit_checkpoint.json')
+AUDIT_PROCESS = None  # Primary worker (Korpus Utama)
+
+AUDIT_RESOLVER_LOG_FILE = os.path.join(ROOT, 'pipeline', 'audit_resolver.log')
+AUDIT_RESOLVER_CHECKPOINT_FILE = os.path.join(ROOT, 'pipeline', 'audit_resolver_checkpoint.json')
+AUDIT_RESOLVER_PROCESS = None  # Secondary worker (Tahqiq Hadis Kuning via Qwen)
+
+AUDIT_RETRY_LOG_FILE = os.path.join(ROOT, 'pipeline', 'audit_retry.log')
+AUDIT_RETRY_PROCESS = None  # Dedicated worker untuk Retry Hadis Gagal (Independen)
+
 # Sisipkan ROOT ke sys.path agar pipeline modules bisa diimport
 if ROOT not in sys.path:
     sys.path.insert(0, ROOT)
@@ -30,6 +41,9 @@ if ROOT not in sys.path:
 from pipeline.research_suite import (
     get_workers_config, save_workers_config, test_single_model,
     run_research_pipeline, WORKER_DEFINITIONS
+)
+from pipeline.audit_engine import (
+    audit_single_hadis, apply_remediation, get_audit_summary_stats, get_hadis_audit_queue
 )
 # State Progres Riset Multi-Agent Real-time
 CURRENT_RESEARCH_PROGRESS = {
@@ -44,6 +58,86 @@ from pipeline.ai_studio import (
     translate_and_extract_faedah, save_to_database, call_ai
 )
 from pipeline.purify_corpus import sanitize_terjemah, sanitize_fawaid
+
+def is_primary_audit_running():
+    global AUDIT_PROCESS
+    return AUDIT_PROCESS is not None and AUDIT_PROCESS.poll() is None
+
+def is_resolver_audit_running():
+    global AUDIT_RESOLVER_PROCESS
+    return AUDIT_RESOLVER_PROCESS is not None and AUDIT_RESOLVER_PROCESS.poll() is None
+
+def is_retry_audit_running():
+    global AUDIT_RETRY_PROCESS
+    return AUDIT_RETRY_PROCESS is not None and AUDIT_RETRY_PROCESS.poll() is None
+
+def is_audit_batch_running():
+    return is_primary_audit_running() or is_resolver_audit_running() or is_retry_audit_running()
+
+def get_audit_batch_status_data():
+    p_run = is_primary_audit_running()
+    p_pid = AUDIT_PROCESS.pid if p_run and AUDIT_PROCESS else None
+    p_cp = {"last_id": 0, "audited_count": 0, "remediated_count": 0, "errors_count": 0, "last_updated": ""}
+    if os.path.exists(AUDIT_CHECKPOINT_FILE):
+        try:
+            with open(AUDIT_CHECKPOINT_FILE, 'r', encoding='utf-8') as f:
+                p_cp = json.load(f)
+        except Exception:
+            pass
+    p_logs = ""
+    if os.path.exists(AUDIT_LOG_FILE):
+        try:
+            with open(AUDIT_LOG_FILE, 'r', encoding='utf-8', errors='replace') as f:
+                p_logs = "".join(f.readlines()[-35:])
+        except Exception as e:
+            p_logs = f"Error membaca log primary: {e}"
+
+    r_run = is_resolver_audit_running()
+    r_pid = AUDIT_RESOLVER_PROCESS.pid if r_run and AUDIT_RESOLVER_PROCESS else None
+    r_cp = {"last_id": 0, "audited_count": 0, "remediated_count": 0, "errors_count": 0, "last_updated": ""}
+    if os.path.exists(AUDIT_RESOLVER_CHECKPOINT_FILE):
+        try:
+            with open(AUDIT_RESOLVER_CHECKPOINT_FILE, 'r', encoding='utf-8') as f:
+                r_cp = json.load(f)
+        except Exception:
+            pass
+    r_logs = ""
+    if os.path.exists(AUDIT_RESOLVER_LOG_FILE):
+        try:
+            with open(AUDIT_RESOLVER_LOG_FILE, 'r', encoding='utf-8', errors='replace') as f:
+                r_logs = "".join(f.readlines()[-35:])
+        except Exception as e:
+            r_logs = f"Error membaca log resolver: {e}"
+
+    ret_run = is_retry_audit_running()
+    ret_pid = AUDIT_RETRY_PROCESS.pid if ret_run and AUDIT_RETRY_PROCESS else None
+
+    stats = get_audit_summary_stats()
+    return {
+        'ok': True,
+        'running': p_run or r_run or ret_run,
+        'primary': {
+            'running': p_run,
+            'pid': p_pid,
+            'checkpoint': p_cp,
+            'logs': p_logs
+        },
+        'resolver': {
+            'running': r_run,
+            'pid': r_pid,
+            'checkpoint': r_cp,
+            'logs': r_logs
+        },
+        'retry': {
+            'running': ret_run,
+            'pid': ret_pid
+        },
+        # Kompatibilitas dengan pembaca lama
+        'pid': p_pid or r_pid or ret_pid,
+        'checkpoint': p_cp if p_run else (r_cp if r_run else p_cp),
+        'logs': p_logs if (p_run or not r_run) else r_logs,
+        'stats': stats
+    }
 
 def is_batch_running():
     global BATCH_PROCESS
@@ -133,6 +227,18 @@ PAGE = r'''<!DOCTYPE html>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Amiri:ital,wght@0,400;0,700;1,400&family=Scheherazade+New:wght@400;700&display=swap" rel="stylesheet">
+<script>
+  (function(){
+    try {
+      var t = localStorage.getItem('saung_theme');
+      if (t === 'dark' || (!t && window.matchMedia('(prefers-color-scheme: dark)').matches)) {
+        document.documentElement.classList.add('dark');
+      } else {
+        document.documentElement.classList.remove('dark');
+      }
+    } catch(e){}
+  })();
+</script>
 <style>
   :root {
     --bg: #f8fafc;
@@ -154,6 +260,96 @@ PAGE = r'''<!DOCTYPE html>
     --ok-light: #dcfce7;
     --err: #dc2626;
     --err-light: #fee2e2;
+  }
+  html.dark {
+    --bg: #090d16;
+    --surface: #0f172a;
+    --surface-subtle: #1e293b;
+    --border: #263345;
+    --border-hover: #3b4d66;
+    --ink: #f8fafc;
+    --ink-secondary: #cbd5e1;
+    --mute: #94a3b8;
+    --accent: #38bdf8;
+    --accent-light: #082f49;
+    --accent-dark: #0284c7;
+    --emerald: #10b981;
+    --emerald-light: #064e3b;
+    --gold: #f59e0b;
+    --gold-light: #451a03;
+    --ok: #22c55e;
+    --ok-light: #052e16;
+    --err: #ef4444;
+    --err-light: #450a0a;
+  }
+  html.dark body {
+    background: var(--bg);
+    color: var(--ink);
+  }
+  html.dark header {
+    background: rgba(15, 23, 42, 0.94);
+    border-bottom: 1px solid var(--border);
+  }
+  html.dark nav.main-nav {
+    background: #0f172a;
+    border-bottom: 1px solid var(--border);
+  }
+  html.dark .card {
+    background: var(--surface);
+    border-color: var(--border) !important;
+    color: var(--ink);
+    box-shadow: 0 4px 20px -2px rgba(0, 0, 0, 0.5);
+  }
+  html.dark select, html.dark input, html.dark textarea {
+    background: #1e293b !important;
+    color: #f8fafc !important;
+    border-color: #334155 !important;
+  }
+  html.dark select:focus, html.dark input:focus {
+    border-color: #38bdf8 !important;
+  }
+  html.dark .quick-pill {
+    background: #1e293b;
+    color: #cbd5e1;
+    border-color: #334155;
+  }
+  html.dark .quick-pill:hover {
+    background: #273549;
+    color: #f8fafc;
+    border-color: #475569;
+  }
+  html.dark .quick-pill.active {
+    background: #38bdf8;
+    color: #090d16;
+    border-color: #38bdf8;
+    box-shadow: 0 2px 8px rgba(56, 189, 248, 0.3);
+  }
+  html.dark .nav-btn.active {
+    color: #38bdf8;
+    border-bottom-color: #38bdf8;
+  }
+  html.dark .nav-btn {
+    color: #94a3b8;
+  }
+  html.dark .audit-subnav {
+    border-bottom-color: var(--border);
+  }
+  html.dark .audit-subnav-btn {
+    color: #94a3b8;
+  }
+  html.dark .audit-subnav-btn.active {
+    color: #38bdf8;
+    border-bottom-color: #38bdf8;
+  }
+  html.dark .stat-box {
+    background: #1e293b !important;
+    border-color: #334155 !important;
+    color: #f8fafc !important;
+  }
+  html.dark .arabic-box {
+    background: #1e293b !important;
+    color: #f8fafc !important;
+    border-color: #334155 !important;
   }
   *, *::before, *::after {
     box-sizing: border-box;
@@ -1332,6 +1528,274 @@ PAGE = r'''<!DOCTYPE html>
     box-shadow: 0 12px 30px rgba(0,0,0,0.12);
   }
   dialog::backdrop { background: rgba(15, 23, 42, 0.4); }
+  /* ========================================================
+     AUDIT KRITIS (AL-MUHAQQIQ) STYLES
+     ======================================================== */
+  .audit-hero {
+    background: linear-gradient(135deg, #091e17 0%, #0f172a 60%, #1e1b4b 100%);
+    color: #ffffff;
+    border-radius: 14px;
+    padding: 24px;
+    margin-bottom: 20px;
+    box-shadow: 0 10px 25px -5px rgba(15, 23, 42, 0.4);
+    border: 1px solid rgba(255, 255, 255, 0.1);
+  }
+  .audit-stat-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+    gap: 14px;
+    margin-top: 18px;
+  }
+  .audit-stat-card {
+    background: rgba(255, 255, 255, 0.06);
+    backdrop-filter: blur(8px);
+    border: 1px solid rgba(255, 255, 255, 0.12);
+    border-radius: 10px;
+    padding: 14px 16px;
+    transition: transform 0.15s ease;
+  }
+  .audit-stat-card:hover {
+    transform: translateY(-2px);
+    background: rgba(255, 255, 255, 0.09);
+  }
+  .audit-stat-label {
+    font-size: 11.5px;
+    font-weight: 600;
+    color: #94a3b8;
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+  }
+  .audit-stat-val {
+    font-size: 24px;
+    font-weight: 800;
+    color: #f8fafc;
+    margin-top: 4px;
+    display: flex;
+    align-items: baseline;
+    gap: 6px;
+  }
+  .audit-model-bar {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    padding: 16px 20px;
+    margin-bottom: 20px;
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 14px;
+  }
+  .audit-subnav {
+    display: flex;
+    gap: 8px;
+    border-bottom: 1px solid var(--border);
+    margin-bottom: 20px;
+    padding-bottom: 10px;
+    overflow-x: auto;
+  }
+  .audit-subnav-btn {
+    font: inherit;
+    font-size: 13px;
+    font-weight: 600;
+    padding: 8px 16px;
+    border-radius: 8px;
+    border: 1px solid var(--border);
+    background: var(--surface);
+    color: var(--ink-secondary);
+    cursor: pointer;
+    display: inline-flex;
+    align-items: center;
+    gap: 7px;
+    transition: all 0.15s ease;
+    white-space: nowrap;
+  }
+  .audit-subnav-btn:hover {
+    background: var(--surface-subtle);
+    color: var(--ink);
+  }
+  .audit-subnav-btn.active {
+    background: #0f172a;
+    color: #ffffff;
+    border-color: #0f172a;
+  }
+  .audit-score-badge-lg {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-direction: column;
+    width: 110px;
+    height: 110px;
+    border-radius: 50%;
+    border: 4px solid;
+    font-size: 32px;
+    font-weight: 800;
+    box-shadow: 0 4px 14px rgba(0, 0, 0, 0.08);
+  }
+  .score-pass {
+    border-color: #10b981;
+    color: #059669;
+    background: #ecfdf5;
+  }
+  .score-warn {
+    border-color: #f59e0b;
+    color: #d97706;
+    background: #fffbeb;
+  }
+  .score-fail {
+    border-color: #ef4444;
+    color: #dc2626;
+    background: #fef2f2;
+  }
+  .pillar-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+    gap: 10px;
+    margin-top: 14px;
+  }
+  .pillar-card {
+    background: var(--surface-subtle);
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    padding: 10px 12px;
+  }
+  .pillar-card-title {
+    font-size: 11px;
+    font-weight: 700;
+    color: var(--ink-secondary);
+    display: flex;
+    justify-content: space-between;
+    margin-bottom: 6px;
+  }
+  .pillar-bar-bg {
+    width: 100%;
+    height: 6px;
+    background: #e2e8f0;
+    border-radius: 999px;
+    overflow: hidden;
+  }
+  .pillar-bar-fill {
+    height: 100%;
+    border-radius: 999px;
+    transition: width 0.3s ease;
+  }
+  .side-by-side {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 16px;
+    margin-top: 16px;
+  }
+  @media (max-width: 860px) {
+    .side-by-side {
+      grid-template-columns: 1fr;
+    }
+  }
+  .comparison-pane {
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    padding: 16px;
+    background: var(--surface);
+  }
+  .comparison-pane.proposed {
+    border-color: #3b82f6;
+    background: #f8fafc;
+    box-shadow: 0 4px 12px rgba(59, 130, 246, 0.08);
+  }
+  .pane-header {
+    font-size: 12px;
+    font-weight: 800;
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+    margin-bottom: 12px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+  }
+  .arabic-box {
+    font-family: 'Amiri', 'Scheherazade New', serif;
+    font-size: 19px;
+    line-height: 1.85;
+    direction: rtl;
+    text-align: right;
+    color: #0f172a;
+    padding: 12px 14px;
+    background: #ffffff;
+    border-radius: 8px;
+    border: 1px solid var(--border);
+    margin-bottom: 12px;
+  }
+  .finding-item {
+    padding: 10px 14px;
+    border-radius: 8px;
+    margin-bottom: 8px;
+    border-left: 4px solid;
+    font-size: 12.5px;
+    line-height: 1.5;
+  }
+  .finding-error {
+    background: #fef2f2;
+    border-color: #ef4444;
+    color: #991b1b;
+  }
+  .finding-warning {
+    background: #fffbeb;
+    border-color: #f59e0b;
+    color: #92400e;
+  }
+  .finding-info {
+    background: #f0f9ff;
+    border-color: #0284c7;
+    color: #075985;
+  }
+  
+  /* Quick Pill Satset Presets */
+  .quick-pill-group {
+    display: flex;
+    gap: 6px;
+    flex-wrap: wrap;
+    align-items: center;
+  }
+  .quick-pill {
+    padding: 8px 14px;
+    min-height: 38px;
+    border-radius: 8px;
+    border: 1.5px solid var(--border);
+    background: #ffffff;
+    font-size: 12.5px;
+    font-weight: 600;
+    color: var(--ink-secondary);
+    cursor: pointer;
+    transition: all 0.15s ease;
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+  }
+  .quick-pill:hover {
+    background: var(--surface-subtle);
+    border-color: #94a3b8;
+    color: var(--ink);
+    transform: translateY(-1px);
+  }
+  .quick-pill.active {
+    background: #0f172a;
+    color: #ffffff;
+    border-color: #0f172a;
+    box-shadow: 0 2px 6px rgba(15, 23, 42, 0.2);
+  }
+  .pulse-live {
+    animation: pulse-glow 2s infinite;
+  }
+  @keyframes pulse-glow {
+    0%, 100% { box-shadow: 0 0 0 0 rgba(16, 185, 129, 0.4); }
+    50% { box-shadow: 0 0 0 6px rgba(16, 185, 129, 0); }
+  }
+  .pulse-retry {
+    animation: pulse-retry-glow 1.5s infinite;
+  }
+  @keyframes pulse-retry-glow {
+    0%, 100% { box-shadow: 0 0 0 0 rgba(239, 68, 68, 0.5); }
+    50% { box-shadow: 0 0 0 6px rgba(239, 68, 68, 0); }
+  }
 </style>
 </head>
 <body>
@@ -1343,55 +1807,580 @@ PAGE = r'''<!DOCTYPE html>
       <svg class="svg-icon svg-icon-md" viewBox="0 0 24 24" style="stroke:#34d399;"><path d="M4 19.5v-15A2.5 2.5 0 0 1 6.5 2H20v20H6.5a2.5 2.5 0 0 1-2.5-2.5Z"/><path d="M6 6h10"/><path d="M6 10h10"/></svg>
     </div>
     <div class="brand-text">
-      <h1>Saung Hadis — AI Research Suite &amp; Studio</h1>
-      <p>Standar Thurath Ahlus Sunnah wal Jama'ah · Transliterasi CAMeL Lab ALA-LC</p>
+      <h1>Saung Hadis Studio</h1>
+      <p>Tahqiq &amp; Audit Kritis Korpus 38.932 Hadis</p>
     </div>
   </div>
   <div class="header-actions">
-    <button id="btn-sync-9router" class="btn btn-sm" onclick="lakukanSync9router(true)" style="background:#fff; border:1px solid var(--border); font-size:12px; font-weight:700; display:flex; align-items:center; gap:5px; cursor:pointer;" title="Sinkronisasi live dengan 9router untuk mendeteksi penambahan atau penghapusan model">
+    <!-- Toggle Dark Mode -->
+    <button id="btn-theme-toggle" class="btn btn-sm" onclick="toggleTheme()" style="background:var(--surface); border:1px solid var(--border); color:var(--ink); font-size:12px; font-weight:700; display:flex; align-items:center; gap:6px; cursor:pointer;" title="Ganti Tema Dark / Light">
+      <svg id="icon-theme-sun" class="svg-icon svg-icon-sm" viewBox="0 0 24 24" style="display:none; color:#f59e0b;"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"/></svg>
+      <svg id="icon-theme-moon" class="svg-icon svg-icon-sm" viewBox="0 0 24 24" style="color:#38bdf8;"><path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"/></svg>
+      <span id="label-theme">Dark Mode</span>
+    </button>
+    <button id="btn-sync-9router" class="btn btn-sm" onclick="lakukanSync9router(true)" style="background:var(--surface); border:1px solid var(--border); color:var(--ink); font-size:12px; font-weight:700; display:flex; align-items:center; gap:5px; cursor:pointer;" title="Sinkronisasi live model 9Router">
       <svg class="svg-icon svg-icon-sm" viewBox="0 0 24 24"><path d="M21 12a9 9 0 0 0-9-9 9.75 9.75 0 0 0-6.74 2.74L3 8"/><path d="M3 3v5h5"/><path d="M3 12a9 9 0 0 0 9 9 9.75 9.75 0 0 0 6.74-2.74L21 16"/><path d="M16 16h5v5"/></svg>
       <span>Sync 9Router</span>
     </button>
     <span class="badge-status" id="header-conn-status">
       <span class="status-dot"></span> 9router Siap
     </span>
-    <span class="badge-status" style="background:#ecfdf5; color:#047857; border-color:#a7f3d0; font-weight:700;">
-      <svg class="svg-icon svg-icon-sm" viewBox="0 0 24 24"><path d="M20 13c0 5-3.5 7.5-7.66 8.95a1 1 0 0 1-.67-.01C7.5 20.5 4 18 4 13V6a1 1 0 0 1 1-1c2 0 4.5-1.2 6.24-2.72a1.17 1.17 0 0 1 1.52 0C14.51 3.81 17 5 19 5a1 1 0 0 1 1 1z"/><path d="m9 12 2 2 4-4"/></svg>
-      <span>Sunni Mu'tabar</span>
-    </span>
-    <span class="badge-status" style="background:#fef3c7; color:#b45309; border-color:#fde68a; font-weight:700;">
-      <svg class="svg-icon svg-icon-sm" viewBox="0 0 24 24"><ellipse cx="12" cy="5" rx="9" ry="3"/><path d="M21 12c0 1.66-4 3-9 3s-9-1.34-9-3"/><path d="M3 5v14c0 1.66 4 3 9 3s9-1.34 9-3V5"/></svg>
-      <span>RAG Sanad SQLite</span>
-    </span>
     <a href="https://saunghadis.web.id" target="_blank" class="link-website">
       <svg class="svg-icon svg-icon-sm" viewBox="0 0 24 24"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" x2="21" y1="14" y2="3"/></svg>
-      <span>Buka saunghadis.web.id</span>
+      <span>Web Publik</span>
     </a>
   </div>
 </header>
 
-<!-- Unified AI Research Suite Navigation -->
+<!-- Unified AI Research & Audit Navigation (Clean) -->
 <nav class="main-nav">
-  <button class="nav-btn special-ai active" id="tabbtn-ai" onclick="pindahNav('ai')">
-    <svg class="svg-icon" viewBox="0 0 24 24"><rect width="16" height="16" x="4" y="4" rx="2"/><rect width="6" height="6" x="9" y="9" rx="1"/><path d="M15 2v2"/><path d="M15 20v2"/><path d="M2 15h2"/><path d="M2 9h2"/><path d="M20 15h2"/><path d="M20 9h2"/><path d="M9 2v2"/><path d="M9 20v2"/></svg>
-    <span>1. Multi-Agent Lab</span>
+  <button class="nav-btn special-ai active" id="tabbtn-audit" onclick="pindahNav('audit')">
+    <svg class="svg-icon" viewBox="0 0 24 24"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/><path d="m9 12 2 2 4-4"/></svg>
+    <span>Pusat Audit &amp; Tahqiq</span>
   </button>
-  <button class="nav-btn" id="tabbtn-batch" onclick="pindahNav('batch')">
-    <svg class="svg-icon" viewBox="0 0 24 24"><polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"/></svg>
-    <span>2. Batch Execution &amp; Monitor</span>
+  <button class="nav-btn" id="tabbtn-ai" onclick="pindahNav('ai')">
+    <svg class="svg-icon" viewBox="0 0 24 24"><rect width="16" height="16" x="4" y="4" rx="2"/><rect width="6" height="6" x="9" y="9" rx="1"/><path d="M15 2v2"/><path d="M15 20v2"/><path d="M2 15h2"/><path d="M2 9h2"/><path d="M20 15h2"/><path d="M20 9h2"/><path d="M9 2v2"/><path d="M9 20v2"/></svg>
+    <span>Multi-Agent Lab</span>
   </button>
   <button class="nav-btn" id="tabbtn-verif" onclick="pindahNav('verif')">
     <svg class="svg-icon" viewBox="0 0 24 24"><path d="m9 11 3 3L22 4"/><path d="M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11"/></svg>
-    <span>3. Antrean Verifikasi (QA)</span>
+    <span>Antrean Verifikasi (QA)</span>
   </button>
 </nav>
 
 <main>
 
   <!-- ========================================================
+       0. PUSAT AUDIT KRITIS HADIS (AL-MUHAQQIQ)
+       ======================================================== -->
+  <div id="panel-audit">
+
+    <!-- Sub Navigation Tabs (Clean & Estetik) -->
+    <div class="audit-subnav">
+      <button class="audit-subnav-btn active" id="subbtn-audit-batch" onclick="pindahSubAudit('batch')">
+        <svg class="svg-icon svg-icon-sm" viewBox="0 0 24 24"><polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"/></svg>
+        <span>Autonomous Batch Auditor</span>
+      </button>
+      <button class="audit-subnav-btn" id="subbtn-audit-single" onclick="pindahSubAudit('single')">
+        <svg class="svg-icon svg-icon-sm" viewBox="0 0 24 24"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+        <span>Audit Satuan Interaktif</span>
+      </button>
+      <button class="audit-subnav-btn" id="subbtn-audit-queue" onclick="pindahSubAudit('queue')">
+        <svg class="svg-icon svg-icon-sm" viewBox="0 0 24 24"><line x1="8" y1="6" x2="21" y2="6"/><line x1="8" y1="12" x2="21" y2="12"/><line x1="8" y1="18" x2="21" y2="18"/><line x1="3" y1="6" x2="3.01" y2="6"/><line x1="3" y1="12" x2="3.01" y2="12"/><line x1="3" y1="18" x2="3.01" y2="18"/></svg>
+        <span>Antrean Korpus &amp; Penjelajah</span>
+      </button>
+    </div>
+
+    <!-- SUB-TAB 1: AUTONOMOUS BATCH AUDITOR (FITUR UTAMA PALING MENCOLOK) -->
+    <div id="subpanel-audit-batch" style="display:block;">
+      <div class="card" style="border: 1px solid var(--border); box-shadow: 0 4px 20px -2px rgba(15, 23, 42, 0.06); padding: 20px;">
+        
+        <!-- Header Ringkas & Live Indicator -->
+        <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:12px; margin-bottom:14px;">
+          <div style="display:flex; align-items:center; gap:10px;">
+            <div style="width:36px; height:36px; border-radius:8px; background:var(--surface-subtle); border:1px solid var(--border); display:flex; align-items:center; justify-content:center; color:var(--accent);">
+              <svg class="svg-icon" viewBox="0 0 24 24"><polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"/></svg>
+            </div>
+            <div>
+              <h2 style="font-size:16px; font-weight:800; color:var(--ink); margin:0;">Dual-Engine Batch Auditor</h2>
+              <div style="font-size:12px; color:var(--mute); margin-top:1px;">Inspeksi 5 pilar &amp; remediasi ilmiah korpus hadis secara live</div>
+            </div>
+          </div>
+          <div style="display:flex; align-items:center; gap:8px; flex-wrap:wrap;">
+            <button class="btn btn-sm" onclick="muatAuditStats()" style="font-size:11.5px; padding:5px 10px; background:var(--surface); border:1px solid var(--border); color:var(--ink);">
+              <svg class="svg-icon svg-icon-sm" viewBox="0 0 24 24"><path d="M21.5 2v6h-6M2.5 22v-6h6M2 11.5a10 10 0 0 1 18.8-4.3M22 12.5a10 10 0 0 1-18.8 4.2"/></svg>
+              <span>Refresh</span>
+            </button>
+            <span id="batch-audit-badge-status" class="badge-status" style="font-size:11.5px; padding:4px 12px;">
+              <span class="status-dot"></span> Memeriksa...
+            </span>
+          </div>
+        </div>
+
+        <!-- Realtime Korpus Progress Bar -->
+        <div style="background:var(--surface-subtle); border:1px solid var(--border); border-radius:10px; padding:12px 16px; margin-bottom:16px;">
+          <div style="display:flex; justify-content:space-between; align-items:center; font-size:12.5px; font-weight:700; color:var(--ink); margin-bottom:6px; flex-wrap:wrap; gap:8px;">
+            <span style="display:inline-flex; align-items:center; gap:6px;">
+              <svg class="svg-icon svg-icon-sm" viewBox="0 0 24 24" style="color:var(--emerald);"><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"/><polyline points="22 4 12 14.01 9 11.01"/></svg>
+              <span>Progres Audit Korpus: <b id="bar-audit-text" style="color:var(--emerald);">0 / 38.932 Hadis (0%)</b></span>
+            </span>
+            <span id="bar-audit-speed" style="font-size:11.5px; color:var(--mute); font-weight:600;">Memuat checkpoint...</span>
+          </div>
+          <div style="background:var(--border); border-radius:999px; height:8px; overflow:hidden;">
+            <div id="bar-audit-fill" style="width:0%; height:100%; background:linear-gradient(90deg, #10b981 0%, #059669 100%); transition:width 0.4s ease; border-radius:999px;"></div>
+          </div>
+        </div>
+
+        <!-- 4 KARTU METRIK CLEAN (SVG ICONS - ZERO EMOJI) -->
+        <div style="display:grid; grid-template-columns:repeat(auto-fit, minmax(200px, 1fr)); gap:10px; margin-bottom:16px;">
+          <div style="background:var(--surface); border:1px solid var(--border); border-left:3px solid #10b981; border-radius:8px; padding:14px;">
+            <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:4px;">
+              <span style="font-size:11px; font-weight:700; color:var(--mute); text-transform:uppercase; letter-spacing:0.04em;">Lulus Audit</span>
+              <svg class="svg-icon svg-icon-sm" viewBox="0 0 24 24" style="color:#10b981;"><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"/><polyline points="22 4 12 14.01 9 11.01"/></svg>
+            </div>
+            <div id="stat-verified-count" style="font-size:24px; font-weight:800; color:var(--ink); line-height:1.2;">-</div>
+            <div id="stat-verified-sub" style="font-size:11px; color:#10b981; margin-top:3px; font-weight:600;">verified_audit</div>
+          </div>
+          <div style="background:var(--surface); border:1px solid var(--border); border-left:3px solid #f59e0b; border-radius:8px; padding:14px;">
+            <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:4px;">
+              <span style="font-size:11px; font-weight:700; color:var(--mute); text-transform:uppercase; letter-spacing:0.04em;">Perlu Ditinjau</span>
+              <svg class="svg-icon svg-icon-sm" viewBox="0 0 24 24" style="color:#f59e0b;"><circle cx="12" cy="12" r="10"/><line x1="12" y1="8" x2="12" y2="12"/><line x1="12" y1="16" x2="12.01" y2="16"/></svg>
+            </div>
+            <div id="stat-reviewed-count" style="font-size:24px; font-weight:800; color:var(--ink); line-height:1.2;">-</div>
+            <div id="stat-reviewed-sub" style="font-size:11px; color:#f59e0b; margin-top:3px; font-weight:600;">Skor &lt; 75 (antrean kuning)</div>
+          </div>
+          <div style="background:var(--surface); border:1px solid var(--border); border-left:3px solid #ef4444; border-radius:8px; padding:14px;">
+            <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:4px;">
+              <span style="font-size:11px; font-weight:700; color:var(--mute); text-transform:uppercase; letter-spacing:0.04em;">Gagal Audit</span>
+              <button class="btn btn-sm" onclick="bukaModalHadisGagal(1)" style="font-size:10px; padding:2px 6px; border:1px solid var(--border); color:var(--err); background:transparent; font-weight:700; cursor:pointer;">Detail</button>
+            </div>
+            <div id="stat-failed-count" style="font-size:24px; font-weight:800; color:var(--ink); line-height:1.2;">-</div>
+            <div id="stat-failed-sub" style="font-size:11px; color:#ef4444; margin-top:3px; font-weight:600;">Koneksi putus / retry</div>
+          </div>
+          <div style="background:var(--surface); border:1px solid var(--border); border-left:3px solid #94a3b8; border-radius:8px; padding:14px;">
+            <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:4px;">
+              <span style="font-size:11px; font-weight:700; color:var(--mute); text-transform:uppercase; letter-spacing:0.04em;">Belum Diaudit</span>
+              <svg class="svg-icon svg-icon-sm" viewBox="0 0 24 24" style="color:var(--mute);"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>
+            </div>
+            <div id="stat-pending-count" style="font-size:24px; font-weight:800; color:var(--ink); line-height:1.2;">-</div>
+            <div id="stat-pending-sub" style="font-size:11px; color:var(--mute); margin-top:3px; font-weight:600;">Sisa antrean korpus</div>
+          </div>
+        </div>
+
+        <!-- FAST CONFIG TOOLBAR -->
+        <div style="background:var(--surface); border:1px solid var(--border); border-radius:10px; padding:14px 16px; margin-bottom:16px;">
+          <!-- Presets Limit & Concurrency -->
+          <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:12px; margin-bottom:12px;">
+            <div style="display:flex; align-items:center; gap:8px; flex-wrap:wrap;">
+              <span style="font-size:11.5px; font-weight:700; color:var(--mute); text-transform:uppercase;">Target:</span>
+              <div class="quick-pill-group" id="pill-limit-group">
+                <button type="button" class="quick-pill" onclick="pilihPresetLimit(50, this)">50</button>
+                <button type="button" class="quick-pill" onclick="pilihPresetLimit(250, this)">250</button>
+                <button type="button" class="quick-pill" onclick="pilihPresetLimit(500, this)">500</button>
+                <button type="button" class="quick-pill active" onclick="pilihPresetLimit(1000, this)">1.000</button>
+                <button type="button" class="quick-pill" onclick="pilihPresetLimit(5000, this)">5.000</button>
+                <button type="button" class="quick-pill" onclick="pilihPresetLimit(38932, this)">Semua Sisa</button>
+              </div>
+              <select id="batch-audit-limit" style="display:none;"><option value="50">50</option><option value="250">250</option><option value="500">500</option><option value="1000" selected>1000</option><option value="5000">5000</option><option value="38932">38932</option></select>
+            </div>
+
+            <div style="display:flex; align-items:center; gap:8px;">
+              <select id="batch-audit-minscore" style="font-size:12px; font-weight:700; padding:5px 8px; border-radius:6px; border:1px solid var(--border);">
+                <option value="50">Min Skor ≥ 50</option>
+                <option value="60">Min Skor ≥ 60</option>
+                <option value="75" selected>Min Skor ≥ 75 (Ketat)</option>
+              </select>
+              <label style="display:flex; align-items:center; gap:5px; cursor:pointer; font-size:11.5px; font-weight:700; color:var(--ink); margin:0;">
+                <input type="checkbox" id="batch-audit-autoapply" checked style="width:15px; height:15px;">
+                <span>Auto-Apply</span>
+              </label>
+            </div>
+          </div>
+
+          <!-- DUAL-ENGINE PARALLEL CARDS (KEDUA MESIN PUNYA MODEL SELECTOR) -->
+          <div style="display:grid; grid-template-columns:repeat(auto-fit, minmax(320px, 1fr)); gap:12px; margin-bottom:12px; padding-top:12px; border-top:1px solid var(--border);">
+            
+            <!-- KARTU MESIN 1: KORPUS UTAMA -->
+            <div style="background:var(--surface-subtle); border:1px solid var(--border); border-radius:8px; padding:12px; display:flex; flex-direction:column; justify-content:space-between;">
+              <div>
+                <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:8px;">
+                  <div style="display:flex; align-items:center; gap:6px;">
+                    <svg class="svg-icon svg-icon-sm" viewBox="0 0 24 24" style="color:var(--accent);"><polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"/></svg>
+                    <span style="font-size:13px; font-weight:800; color:var(--ink);">Mesin 1: Korpus Utama</span>
+                  </div>
+                  <span id="badge-engine-primary" class="badge-status" style="font-size:11px; padding:2px 8px;">
+                    <span class="status-dot"></span> Siap
+                  </span>
+                </div>
+                <div style="margin-bottom:8px;">
+                  <label style="font-size:11px; font-weight:600; color:var(--mute); margin-bottom:3px; display:block;">Pilihan Model AI:</label>
+                  <select id="audit-model-select" onchange="simpanPilihanModelAudit()" style="width:100%; font-size:12px; font-weight:600; padding:6px 8px; border-radius:6px; border:1px solid var(--border);">
+                    <option value="cbai/deepseek-v4.1-flash" selected>DeepSeek V4.1 Flash (0.9s · Cepat &amp; Akurat)</option>
+                    <option value="XKiro/qwen/qwen3.8-max:free">Qwen 3.8 Max (XKiro Free · High Accuracy)</option>
+                    <option value="qd/qfmodel">Qwen 3.8 Flash (Qoder Free)</option>
+                    <option value="Th/qwen3.8-flash:free">Qwen 3.8 Flash (Th Free)</option>
+                    <option value="ag/claude-sonnet-4-6">Claude Sonnet 4.6 (Pakar Syarah Klasik)</option>
+                    <option value="ag/gemini-3.8-flash-high">Gemini 3.8 Flash High (Deep Reasoning)</option>
+                  </select>
+                </div>
+                <div style="margin-bottom:10px;">
+                  <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:4px;">
+                    <label style="font-size:11px; font-weight:600; color:var(--mute); margin:0;">Worker Paralel:</label>
+                    <span style="font-size:10.5px; color:var(--mute);">3 Worker (Cepat &amp; Stabil)</span>
+                  </div>
+                  <div class="quick-pill-group" id="pill-worker-group">
+                    <button type="button" class="quick-pill" data-val="1" onclick="pilihPresetWorker(1, this)">1 Worker</button>
+                    <button type="button" class="quick-pill active" data-val="3" onclick="pilihPresetWorker(3, this)">3 Worker</button>
+                    <button type="button" class="quick-pill" data-val="5" onclick="pilihPresetWorker(5, this)">5 Worker</button>
+                  </div>
+                  <select id="batch-audit-concurrency" style="display:none;"><option value="1">1</option><option value="3" selected>3</option><option value="5">5</option></select>
+                </div>
+              </div>
+              <div style="display:flex; gap:6px;">
+                <button class="btn btn-primary" id="btn-start-primary" onclick="mulaiBatchAuditOtonom()" style="flex:1; padding:7px 10px; font-size:11.5px; font-weight:700; display:flex; align-items:center; justify-content:center; gap:5px;">
+                  <svg class="svg-icon svg-icon-sm" viewBox="0 0 24 24"><polygon points="5 3 19 12 5 21 5 3"/></svg>
+                  <span>Mulai Mesin 1</span>
+                </button>
+                <button class="btn" id="btn-stop-primary" onclick="hentikanMesin('primary')" style="padding:7px 10px; font-size:11.5px; font-weight:700; color:var(--err); border:1px solid var(--border); background:var(--surface); display:flex; align-items:gap; gap:4px;" disabled>
+                  <svg class="svg-icon svg-icon-sm" viewBox="0 0 24 24"><rect x="4" y="4" width="16" height="16" rx="2"/></svg>
+                  <span>Stop</span>
+                </button>
+              </div>
+            </div>
+
+            <!-- KARTU MESIN 2: TAHQIQ HADIS KUNING (DENGAN PEMILIHAN MODEL 9ROUTER) -->
+            <div style="background:var(--surface-subtle); border:1px solid var(--border); border-radius:8px; padding:12px; display:flex; flex-direction:column; justify-content:space-between;">
+              <div>
+                <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:8px;">
+                  <div style="display:flex; align-items:center; gap:6px;">
+                    <svg class="svg-icon svg-icon-sm" viewBox="0 0 24 24" style="color:var(--gold);"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
+                    <span style="font-size:13px; font-weight:800; color:var(--ink);">Mesin 2: Hadis Kuning (Tahqiq)</span>
+                  </div>
+                  <span id="badge-engine-resolver" class="badge-status" style="font-size:11px; padding:2px 8px; background:var(--gold-light); color:var(--gold); border:1px solid #fde68a;">
+                    <span class="status-dot" style="background:#eab308;"></span> Siap
+                  </span>
+                </div>
+                <div style="margin-bottom:8px;">
+                  <label style="font-size:11px; font-weight:600; color:var(--mute); margin-bottom:3px; display:block;">Pilihan Model AI:</label>
+                  <select id="resolver-model-select" onchange="simpanPilihanModelResolver()" style="width:100%; font-size:12px; font-weight:600; padding:6px 8px; border-radius:6px; border:1px solid var(--border);">
+                    <option value="XKiro/qwen/qwen3.8-max:free" selected>Qwen 3.8 Max (XKiro Free · Direkomendasikan)</option>
+                    <option value="qd/qfmodel">Qwen 3.8 Flash (Qoder Free)</option>
+                    <option value="Th/qwen3.8-flash:free">Qwen 3.8 Flash (Th Free)</option>
+                    <option value="cbai/deepseek-v4.1-flash">DeepSeek V4.1 Flash (Ultra Cepat)</option>
+                    <option value="ag/claude-sonnet-4-6">Claude Sonnet 4.6 (Pakar Syarah Klasik)</option>
+                    <option value="ag/gemini-3.8-flash-high">Gemini 3.8 Flash High (Deep Reasoning)</option>
+                  </select>
+                </div>
+                <div style="margin-bottom:10px;">
+                  <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:4px;">
+                    <label style="font-size:11px; font-weight:600; color:var(--mute); margin:0;">Worker Paralel:</label>
+                    <span style="font-size:10.5px; color:var(--mute);" id="label-worker-resolver-info">1 (Free) / 3-5 (DeepSeek)</span>
+                  </div>
+                  <div class="quick-pill-group" id="pill-worker-resolver-group">
+                    <button type="button" class="quick-pill active" data-val="1" onclick="pilihPresetWorkerResolver(1, this)">1 Worker</button>
+                    <button type="button" class="quick-pill" data-val="3" onclick="pilihPresetWorkerResolver(3, this)">3 Worker</button>
+                    <button type="button" class="quick-pill" data-val="5" onclick="pilihPresetWorkerResolver(5, this)">5 Worker</button>
+                  </div>
+                  <select id="batch-audit-resolver-concurrency" style="display:none;"><option value="1" selected>1</option><option value="3">3</option><option value="5">5</option></select>
+                </div>
+                <div style="margin-bottom:10px;">
+                  <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:4px;">
+                    <label style="font-size:11px; font-weight:600; color:var(--mute); margin:0;">Target Hadis Kuning:</label>
+                    <span style="font-size:10.5px; color:var(--mute);" id="label-target-resolver-info">1.000 Hadis</span>
+                  </div>
+                  <div class="quick-pill-group" id="pill-limit-resolver-group">
+                    <button type="button" class="quick-pill" data-val="50" onclick="pilihPresetLimitResolver(50, this)">50</button>
+                    <button type="button" class="quick-pill" data-val="250" onclick="pilihPresetLimitResolver(250, this)">250</button>
+                    <button type="button" class="quick-pill" data-val="500" onclick="pilihPresetLimitResolver(500, this)">500</button>
+                    <button type="button" class="quick-pill active" data-val="1000" onclick="pilihPresetLimitResolver(1000, this)">1.000</button>
+                    <button type="button" class="quick-pill" data-val="5000" onclick="pilihPresetLimitResolver(5000, this)">5.000</button>
+                    <button type="button" class="quick-pill" data-val="38932" onclick="pilihPresetLimitResolver(38932, this)">Semua Sisa</button>
+                  </div>
+                  <select id="batch-audit-resolver-limit" style="display:none;"><option value="50">50</option><option value="250">250</option><option value="500">500</option><option value="1000" selected>1000</option><option value="5000">5000</option><option value="38932">38932</option></select>
+                </div>
+              </div>
+              <div style="display:flex; gap:6px;">
+                <button class="btn btn-primary" id="btn-start-resolver" onclick="mulaiTahqiqHadisKuning()" style="flex:1; padding:7px 10px; font-size:11.5px; font-weight:700; background:var(--gold); border-color:var(--gold); color:#fff; display:flex; align-items:center; justify-content:center; gap:5px;">
+                  <svg class="svg-icon svg-icon-sm" viewBox="0 0 24 24"><polygon points="5 3 19 12 5 21 5 3"/></svg>
+                  <span>Mulai Mesin 2</span>
+                </button>
+                <button class="btn" id="btn-stop-resolver" onclick="hentikanMesin('resolver')" style="padding:7px 10px; font-size:11.5px; font-weight:700; color:var(--err); border:1px solid var(--border); background:var(--surface); display:flex; align-items:center; gap:4px;" disabled>
+                  <svg class="svg-icon svg-icon-sm" viewBox="0 0 24 24"><rect x="4" y="4" width="16" height="16" rx="2"/></svg>
+                  <span>Stop</span>
+                </button>
+              </div>
+            </div>
+          </div>
+
+          <!-- ACTION BAR MASTER: SIMULTAN & RETRY GAGAL INDEPENDEN -->
+          <div style="background:var(--surface-subtle); border:1px solid var(--border); border-radius:8px; padding:10px 14px; display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:10px;">
+            <div style="display:flex; align-items:center; gap:8px;">
+              <span style="font-size:12px; font-weight:700; color:var(--ink);">Aksi Cepat:</span>
+              <button class="btn" id="btn-turbo-both" onclick="jalankanKeduaMesinSimultan()" style="padding:6px 12px; font-size:11.5px; font-weight:700; background:#059669; color:#fff; border:none; border-radius:6px; display:inline-flex; align-items:center; gap:5px; cursor:pointer;">
+                <svg class="svg-icon svg-icon-sm" viewBox="0 0 24 24"><polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"/></svg>
+                <span>Start 2 Mesin Sekaligus</span>
+              </button>
+              <button class="btn" id="btn-retry-failed-audit" onclick="mulaiAuditUlangHadisGagal()" style="padding:6px 12px; font-size:11.5px; font-weight:700; background:#ef4444; color:#fff; border:none; border-radius:6px; display:inline-flex; align-items:center; gap:5px; cursor:pointer;">
+                <svg class="svg-icon svg-icon-sm" viewBox="0 0 24 24"><path d="M21.5 2v6h-6M2.5 22v-6h6M2 11.5a10 10 0 0 1 18.8-4.3M22 12.5a10 10 0 0 1-18.8 4.2"/></svg>
+                <span>Retry Gagal (<span id="count-retry-badge">0</span>)</span>
+              </button>
+            </div>
+            <div>
+              <button class="btn" id="btn-stop-all" onclick="hentikanMesin('all')" style="padding:6px 12px; font-size:11.5px; font-weight:700; background:var(--surface); color:var(--mute); border:1px solid var(--border); border-radius:6px; display:inline-flex; align-items:center; gap:4px;" disabled>
+                <svg class="svg-icon svg-icon-sm" viewBox="0 0 24 24"><rect x="4" y="4" width="16" height="16" rx="2"/></svg>
+                <span>Stop Semua</span>
+              </button>
+            </div>
+          </div>
+        </div>
+
+        <!-- Header Kontrol Terminal Pintar & Toggle Collapse -->
+        <div style="display:flex; justify-content:space-between; align-items:center; margin-top:10px; margin-bottom:6px;">
+          <span style="font-size:11.5px; font-weight:700; color:var(--mute); text-transform:uppercase; letter-spacing:0.04em;">Konsol Stream Realtime</span>
+          <button type="button" id="btn-toggle-consoles" class="btn btn-sm" onclick="toggleConsolesVisibility()" style="font-size:11px; padding:3px 10px; background:var(--surface); border:1px solid var(--border); color:var(--ink);">
+            <svg class="svg-icon svg-icon-sm" viewBox="0 0 24 24"><polyline points="6 9 12 15 18 9"/></svg>
+            <span id="label-toggle-consoles">Ciutkan Konsol</span>
+          </button>
+        </div>
+
+        <!-- Terminal Konsol Berdampingan (Side-by-Side Dual Live Console Kompak) -->
+        <div id="dual-consoles-wrapper" style="display:grid; grid-template-columns:repeat(auto-fit, minmax(360px, 1fr)); gap:12px; transition:all 0.25s ease;">
+          
+          <!-- KONSOL MESIN 1 (KORPUS UTAMA) -->
+          <div style="background:#090d16; border-radius:8px; padding:10px 12px; border:1px solid #1e293b; box-shadow:inset 0 2px 6px rgba(0,0,0,0.5); display:flex; flex-direction:column; overflow:hidden;">
+            <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:6px; padding-bottom:6px; border-bottom:1px solid #1e293b; flex-wrap:wrap; gap:6px;">
+              <div style="display:flex; align-items:center; gap:6px;">
+                <svg class="svg-icon svg-icon-sm" viewBox="0 0 24 24" style="color:#38bdf8;"><polyline points="4 17 10 11 4 5"/><line x1="12" y1="19" x2="20" y2="19"/></svg>
+                <span style="font-size:11.5px; font-weight:800; color:#f1f5f9;">Konsol Mesin 1: Korpus</span>
+                <span id="badge-stream-status-primary" style="display:inline-flex; align-items:center; gap:3px; font-size:10px; padding:1px 5px; border-radius:4px; background:#1e293b; color:#94a3b8;">
+                  <span class="status-dot" style="background:#64748b; width:5px; height:5px;"></span> Siap
+                </span>
+              </div>
+              <div style="display:flex; align-items:center; gap:5px;">
+                <label style="font-size:10px; color:#94a3b8; display:inline-flex; align-items:center; gap:3px; cursor:pointer; margin:0;">
+                  <input type="checkbox" id="autoscroll-log-primary" checked style="width:11px; height:11px;"> Auto-Scroll
+                </label>
+                <button type="button" class="btn btn-sm" onclick="salinLogMesin('primary')" title="Salin Log Mesin 1" style="background:#1e293b; color:#cbd5e1; border:1px solid #334155; font-size:10px; padding:2px 6px; border-radius:4px; cursor:pointer;">
+                  Copy
+                </button>
+                <button type="button" class="btn btn-sm" onclick="bersihkanLogMesin('primary')" title="Bersihkan Tampilan Log" style="background:#1e293b; color:#94a3b8; border:1px solid #334155; font-size:10px; padding:2px 6px; border-radius:4px; cursor:pointer;">
+                  Clear
+                </button>
+              </div>
+            </div>
+            <pre id="batch-audit-log-box-primary" style="background:transparent; color:#e2e8f0; font-family:'JetBrains Mono', Consolas, Monaco, monospace; font-size:11px; line-height:1.45; white-space:pre-wrap; word-break:break-all; height:160px; max-height:160px; min-height:160px; overflow-y:auto; margin:0; padding:0; border:none; box-sizing:border-box;">(Menunggu aktivitas Mesin 1...)</pre>
+          </div>
+
+          <!-- KONSOL MESIN 2 (HADIS KUNING - TAHQIQ) -->
+          <div style="background:#090d16; border-radius:8px; padding:10px 12px; border:1px solid #1e293b; box-shadow:inset 0 2px 6px rgba(0,0,0,0.5); display:flex; flex-direction:column; overflow:hidden;">
+            <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:6px; padding-bottom:6px; border-bottom:1px solid #1e293b; flex-wrap:wrap; gap:6px;">
+              <div style="display:flex; align-items:center; gap:6px;">
+                <svg class="svg-icon svg-icon-sm" viewBox="0 0 24 24" style="color:#fbbf24;"><polyline points="4 17 10 11 4 5"/><line x1="12" y1="19" x2="20" y2="19"/></svg>
+                <span style="font-size:11.5px; font-weight:800; color:#f1f5f9;">Konsol Mesin 2: Hadis Kuning</span>
+                <span id="badge-stream-status-resolver" style="display:inline-flex; align-items:center; gap:3px; font-size:10px; padding:1px 5px; border-radius:4px; background:#1e293b; color:#94a3b8;">
+                  <span class="status-dot" style="background:#64748b; width:5px; height:5px;"></span> Siap
+                </span>
+              </div>
+              <div style="display:flex; align-items:center; gap:5px;">
+                <label style="font-size:10px; color:#94a3b8; display:inline-flex; align-items:center; gap:3px; cursor:pointer; margin:0;">
+                  <input type="checkbox" id="autoscroll-log-resolver" checked style="width:11px; height:11px;"> Auto-Scroll
+                </label>
+                <button type="button" class="btn btn-sm" onclick="salinLogMesin('resolver')" title="Salin Log Mesin 2" style="background:#1e293b; color:#cbd5e1; border:1px solid #334155; font-size:10px; padding:2px 6px; border-radius:4px; cursor:pointer;">
+                  Copy
+                </button>
+                <button type="button" class="btn btn-sm" onclick="bersihkanLogMesin('resolver')" title="Bersihkan Tampilan Log" style="background:#1e293b; color:#94a3b8; border:1px solid #334155; font-size:10px; padding:2px 6px; border-radius:4px; cursor:pointer;">
+                  Clear
+                </button>
+              </div>
+            </div>
+            <pre id="batch-audit-log-box-resolver" style="background:transparent; color:#e2e8f0; font-family:'JetBrains Mono', Consolas, Monaco, monospace; font-size:11px; line-height:1.45; white-space:pre-wrap; word-break:break-all; height:160px; max-height:160px; min-height:160px; overflow-y:auto; margin:0; padding:0; border:none; box-sizing:border-box;">(Menunggu aktivitas Mesin 2...)</pre>
+          </div>
+
+        </div>
+      </div>
+    </div>
+
+    <!-- SUB-TAB 2: SINGLE DEEP AUDIT (OPSI SEKUNDER) -->
+    <div id="subpanel-audit-single" style="display:none;">
+      <div class="card">
+        <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:12px; margin-bottom:16px;">
+          <div style="display:flex; align-items:center; gap:10px; flex-wrap:wrap; flex:1;">
+            <label style="font-weight:700; font-size:13px; margin:0;">Nomor Hadis ID:</label>
+            <input type="number" id="input-audit-id" value="1" min="1" max="38932" style="width:110px; font-weight:700; font-size:14px; text-align:center;">
+            <button class="btn btn-primary" onclick="jalankanSingleAudit()" id="btn-run-audit">
+              <svg class="svg-icon svg-icon-sm" viewBox="0 0 24 24"><path d="m9 12 2 2 4-4"/><circle cx="12" cy="12" r="10"/></svg>
+              <span>Mulai Audit Kritis 5-Pilar</span>
+            </button>
+            <button class="btn btn-sm" onclick="navigasiHadisAudit(-1)" title="Hadis Sebelumnya">‹ ID Sebelumnya</button>
+            <button class="btn btn-sm" onclick="navigasiHadisAudit(1)" title="Hadis Berikutnya">ID Berikutnya ›</button>
+            <button class="btn btn-sm" onclick="ambilHadisAcakAudit()" title="Ambil ID Acak">🎲 Acak</button>
+          </div>
+          <div id="audit-loading-indicator" style="display:none; align-items:center; gap:8px; font-size:12.5px; color:#0369a1; font-weight:700;">
+            <div class="spinner-mini"></div>
+            <span>Al-Muhaqqiq sedang menganalisis 5 pilar hadis...</span>
+          </div>
+        </div>
+
+        <!-- Box Kosong Awal -->
+        <div id="audit-placeholder" style="text-align:center; padding:48px 20px; background:#f8fafc; border-radius:10px; border:2px dashed #cbd5e1;">
+          <div style="font-size:36px; margin-bottom:8px;">🛡️</div>
+          <h3 style="font-size:16px; font-weight:700; color:var(--ink); margin-bottom:4px;">Pilih Hadis &amp; Jalankan Audit Kritis</h3>
+          <p style="font-size:12.5px; color:#64748b; max-width:550px; margin:0 auto;">
+            Masukkan nomor ID hadis di atas (mis. 1 sampai 38.932) lalu klik <strong>"Mulai Audit Kritis 5-Pilar"</strong>. AI 9Router akan membedah matan Arab, transliterasi, sanad, derajat hukum, dan kandungan faedah secara komprehensif.
+          </p>
+        </div>
+
+        <!-- Box Hasil Audit Kritis -->
+        <div id="audit-result-container" style="display:none;">
+          <!-- Top Row: Skor & Verdict -->
+          <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:16px; background:#f8fafc; border:1px solid var(--border); border-radius:10px; padding:16px 20px; margin-bottom:18px;">
+            <div style="display:flex; align-items:center; gap:16px;">
+              <div id="audit-score-badge" class="audit-score-badge-lg score-pass">
+                <span id="audit-score-number" style="line-height:1;">88</span>
+                <span style="font-size:11px; font-weight:700; text-transform:uppercase; margin-top:2px;">/ 100</span>
+              </div>
+              <div>
+                <div style="display:flex; align-items:center; gap:8px;">
+                  <span id="audit-verdict-badge" style="font-size:12px; font-weight:800; padding:4px 10px; border-radius:6px; letter-spacing:0.04em;">LULUS_SEMPURNA</span>
+                  <span id="audit-elapsed-badge" style="font-size:11.5px; color:#64748b; font-weight:600;">Waktu: 12.4s</span>
+                </div>
+                <h3 id="audit-hadis-title" style="font-size:16px; font-weight:800; color:var(--ink); margin:6px 0 2px 0;">Hadis #1 — Shahih Bukhari</h3>
+                <p id="audit-model-used" style="font-size:11.5px; color:#0369a1; font-weight:600; margin:0;">Model: ag/gemini-3.8-flash-high</p>
+              </div>
+            </div>
+            <div style="display:flex; gap:8px;">
+              <button class="btn btn-primary" id="btn-apply-remediation" onclick="terapkanRemediasiAktif()" style="background:#059669; border-color:#059669; color:#fff; font-weight:700; padding:9px 16px;">
+                <svg class="svg-icon svg-icon-sm" viewBox="0 0 24 24"><path d="M19 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11l5 5v11a2 2 0 0 1-2 2z"/><polyline points="17 21 17 13 7 13 7 21"/><polyline points="7 3 7 8 15 8"/></svg>
+                <span>Terapkan Perbaikan ke DB</span>
+              </button>
+            </div>
+          </div>
+
+          <!-- 5 Pillars Radar / Metric Grid -->
+          <div style="margin-bottom:18px;">
+            <div style="font-size:12px; font-weight:800; text-transform:uppercase; letter-spacing:0.04em; color:var(--ink-secondary); margin-bottom:8px;">
+              Penilaian Kritis 5 Pilar Ulumul Hadits:
+            </div>
+            <div class="pillar-grid">
+              <div class="pillar-card">
+                <div class="pillar-card-title">
+                  <span>1. Matan Arab</span>
+                  <span id="score-pilar-matan" style="font-weight:800;">90%</span>
+                </div>
+                <div class="pillar-bar-bg"><div class="pillar-bar-fill" id="bar-pilar-matan" style="width:90%; background:#10b981;"></div></div>
+              </div>
+              <div class="pillar-card">
+                <div class="pillar-card-title">
+                  <span>2. Terjemahan</span>
+                  <span id="score-pilar-terjemah" style="font-weight:800;">85%</span>
+                </div>
+                <div class="pillar-bar-bg"><div class="pillar-bar-fill" id="bar-pilar-terjemah" style="width:85%; background:#3b82f6;"></div></div>
+              </div>
+              <div class="pillar-card">
+                <div class="pillar-card-title">
+                  <span>3. Sanad &amp; Rijal</span>
+                  <span id="score-pilar-sanad" style="font-weight:800;">80%</span>
+                </div>
+                <div class="pillar-bar-bg"><div class="pillar-bar-fill" id="bar-pilar-sanad" style="width:80%; background:#8b5cf6;"></div></div>
+              </div>
+              <div class="pillar-card">
+                <div class="pillar-card-title">
+                  <span>4. Derajat Hukum</span>
+                  <span id="score-pilar-derajat" style="font-weight:800;">100%</span>
+                </div>
+                <div class="pillar-bar-bg"><div class="pillar-bar-fill" id="bar-pilar-derajat" style="width:100%; background:#059669;"></div></div>
+              </div>
+              <div class="pillar-card">
+                <div class="pillar-card-title">
+                  <span>5. Fawā'id Syariat</span>
+                  <span id="score-pilar-fawaid" style="font-weight:800;">70%</span>
+                </div>
+                <div class="pillar-bar-bg"><div class="pillar-bar-fill" id="bar-pilar-fawaid" style="width:70%; background:#f59e0b;"></div></div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Ringkasan Tahqiq -->
+          <div style="background:#eff6ff; border:1px solid #bfdbfe; border-radius:8px; padding:14px 16px; margin-bottom:18px;">
+            <div style="font-size:12px; font-weight:800; color:#1e40af; text-transform:uppercase; letter-spacing:0.04em; margin-bottom:4px; display:flex; align-items:center; gap:6px;">
+              <svg class="svg-icon svg-icon-sm" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><line x1="12" y1="16" x2="12" y2="12"/><line x1="12" y1="8" x2="12.01" y2="8"/></svg>
+              <span>Ringkasan Tahqiq Al-Muhaqqiq:</span>
+            </div>
+            <p id="audit-summary-text" style="font-size:13px; color:#1e3a8a; line-height:1.6; margin:0;"></p>
+          </div>
+
+          <!-- Daftar Temuan Kritis (Findings) -->
+          <div style="margin-bottom:20px;">
+            <div style="font-size:12px; font-weight:800; text-transform:uppercase; letter-spacing:0.04em; color:var(--ink-secondary); margin-bottom:8px;">
+              Daftar Catatan &amp; Temuan Kritis (<span id="audit-findings-count">0</span>):
+            </div>
+            <div id="audit-findings-list"></div>
+          </div>
+
+          <!-- Komparasi Side-by-Side: Data Lama vs Usulan Perbaikan -->
+          <div style="margin-top:24px;">
+            <div style="font-size:13px; font-weight:800; text-transform:uppercase; letter-spacing:0.04em; color:var(--ink); margin-bottom:6px;">
+              ⚖️ Komparasi Teks Hadis (Sebelum vs Sesudah Audit)
+            </div>
+            <div class="side-by-side">
+              <!-- Kolom Kiri: Data Saat Ini -->
+              <div class="comparison-pane">
+                <div class="pane-header">
+                  <span style="color:#64748b;">Data Tersimpan Saat Ini (Sebelum Audit)</span>
+                  <span class="badge-status" id="pane-old-status">terjemah_ai</span>
+                </div>
+                <div style="margin-bottom:12px;">
+                  <label>Matan Arab:</label>
+                  <div class="arabic-box" id="pane-old-matan"></div>
+                </div>
+                <div style="margin-bottom:12px;">
+                  <label>Terjemahan Indonesia:</label>
+                  <div style="font-size:13px; color:#334155; line-height:1.6; background:#f8fafc; padding:10px 12px; border-radius:6px; border:1px solid #e2e8f0;" id="pane-old-terjemah"></div>
+                </div>
+                <div>
+                  <label>Fawā'id Syariat:</label>
+                  <div style="font-size:12.5px; color:#475569; line-height:1.5; background:#f8fafc; padding:10px 12px; border-radius:6px; border:1px solid #e2e8f0; white-space:pre-wrap;" id="pane-old-fawaid"></div>
+                </div>
+              </div>
+
+              <!-- Kolom Kanan: Usulan Perbaikan -->
+              <div class="comparison-pane proposed">
+                <div class="pane-header">
+                  <span style="color:#0369a1;">Usulan Perbaikan Al-Muhaqqiq (Hasil Audit)</span>
+                  <span class="badge-status" style="background:#dbeafe; color:#1e40af; border-color:#93c5fd;" id="pane-new-status">verified_audit</span>
+                </div>
+                <div style="margin-bottom:12px;">
+                  <label style="color:#0369a1;">Matan Arab yang Disempurnakan:</label>
+                  <div class="arabic-box" id="pane-new-matan" style="border-color:#93c5fd; background:#ffffff;"></div>
+                </div>
+                <div style="margin-bottom:12px;">
+                  <label style="color:#0369a1;">Terjemahan Berstandar ALA-LC &amp; Bebas AI-Slop:</label>
+                  <div style="font-size:13px; color:var(--ink); line-height:1.6; background:#ffffff; padding:10px 12px; border-radius:6px; border:1px solid #93c5fd;" id="pane-new-terjemah"></div>
+                </div>
+                <div>
+                  <label style="color:#0369a1;">Fawā'id Tematik Terstruktur:</label>
+                  <div style="font-size:12.5px; color:var(--ink); line-height:1.6; background:#ffffff; padding:10px 12px; border-radius:6px; border:1px solid #93c5fd; white-space:pre-wrap;" id="pane-new-fawaid"></div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- SUB-TAB 3: ANTREAN KORPUS & PENJELAJAH -->
+    <div id="subpanel-audit-queue" style="display:none;">
+      <div class="card">
+        <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:12px; margin-bottom:16px;">
+          <div style="display:flex; gap:8px; flex-wrap:wrap; align-items:center; flex:1;">
+            <select id="queue-filter-status" onchange="muatAntreanAudit(1)" style="font-size:13px; padding:7px 10px;">
+              <option value="terjemah_ai">Hasil Riset Belum Diaudit (terjemah_ai)</option>
+              <option value="verified_audit">Sudah Lulus Audit (verified_audit)</option>
+              <option value="all_ready">Semua Hadis Hasil Riset</option>
+            </select>
+            <input type="text" id="queue-search" placeholder="Cari ID, sumber, atau perawi..." style="min-width:220px;" onkeydown="if(event.key==='Enter') muatAntreanAudit(1)">
+            <button class="btn btn-primary btn-sm" onclick="muatAntreanAudit(1)">Cari</button>
+          </div>
+          <div id="queue-page-info" style="font-size:12.5px; color:#64748b; font-weight:600;">Halaman 1</div>
+        </div>
+
+        <div id="queue-table-container">
+          <div style="text-align:center; padding:30px; color:#64748b;">Memuat antrean hadis...</div>
+        </div>
+
+        <div style="display:flex; justify-content:space-between; align-items:center; margin-top:16px;">
+          <button class="btn btn-sm" id="btn-queue-prev" onclick="gantiHalamanQueue(-1)">‹ Sebelumnya</button>
+          <span id="queue-pagination-text" style="font-size:12px; color:#64748b; font-weight:600;">1 / 1</span>
+          <button class="btn btn-sm" id="btn-queue-next" onclick="gantiHalamanQueue(1)">Berikutnya ›</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ========================================================
        1. PANEL AI RESEARCH SUITE
        ======================================================== -->
-  <div id="panel-ai">
+  <div id="panel-ai" style="display:none;">
     <!-- Banner Standar Sunni Thurath & CAMeL Lab ALA-LC -->
     <div class="card" style="background: linear-gradient(135deg, #064e3b 0%, #0f172a 100%); color:#ffffff; border:none; padding:18px 22px; margin-bottom:18px; box-shadow: 0 10px 25px -5px rgba(6, 78, 59, 0.25);">
       <div style="display:flex; justify-content:space-between; align-items:flex-start; flex-wrap:wrap; gap:16px;">
@@ -1439,7 +2428,7 @@ PAGE = r'''<!DOCTYPE html>
             <svg class="svg-icon svg-icon-sm" viewBox="0 0 24 24"><rect width="14" height="14" x="8" y="8" rx="2" ry="2"/><path d="M4 16c-1.1 0-2-.9-2-2V4c0-1.1.9-2 2-2h10c1.1 0 2 .9 2 2"/></svg>
             <span>Samakan ke Pekerja 1</span>
           </button>
-          <button class="btn btn-sm" onclick="tesSemuaPekerja()" style="background:#0f172a; color:#fff; border-color:#0f172a; font-weight:600;" title="Uji koneksi seluruh 6 pekerja sekaligus ke 9Router">
+          <button class="btn btn-sm" onclick="tesSemuaPekerja()" style="background:#0f172a; color:#fff; border-color:var(--ink); font-weight:600;" title="Uji koneksi seluruh 6 pekerja sekaligus ke 9Router">
             <svg class="svg-icon svg-icon-sm" viewBox="0 0 24 24"><path d="M10 2v7.31L4.69 18.5a2 2 0 0 0 1.73 3h15.16a2 2 0 0 0 1.73-3L18 9.31V2"/><line x1="8.5" x2="15.5" y1="2" y2="2"/><line x1="7" x2="17" y1="14" y2="14"/></svg>
             <span>Uji Semua Pekerja</span>
           </button>
@@ -2027,7 +3016,7 @@ PAGE = r'''<!DOCTYPE html>
       <div style="font-size:12px; font-weight:700; color:#334155; margin-bottom:4px; display:flex; align-items:center; gap:6px;">
         <span style="display:flex; align-items:center; gap:5px;"><svg class="svg-icon svg-icon-sm" viewBox="0 0 24 24" style="color:var(--gold);"><line x1="12" y1="1" x2="12" y2="3"/><line x1="12" y1="21" x2="12" y2="23"/><line x1="4.22" y1="4.22" x2="5.64" y2="5.64"/><line x1="18.36" y1="18.36" x2="19.78" y2="19.78"/><line x1="1" y1="12" x2="3" y2="12"/><line x1="21" y1="12" x2="23" y2="12"/><line x1="4.22" y1="19.78" x2="5.64" y2="18.36"/><line x1="18.36" y1="5.64" x2="19.78" y2="4.22"/><circle cx="12" cy="12" r="5"/></svg><span>Analisis &amp; Solusi Pintar:</span></span>
       </div>
-      <div id="modal-log-diagnosis" style="font-size:13px; color:#1e293b; line-height:1.5; font-weight:500;">-</div>
+      <div id="modal-log-diagnosis" style="font-size:13px; color:var(--ink); line-height:1.5; font-weight:500;">-</div>
       <div id="modal-log-suggestion" style="font-size:12px; color:#0369a1; margin-top:6px; font-weight:600;">-</div>
     </div>
 
@@ -2151,6 +3140,38 @@ PAGE = r'''<!DOCTYPE html>
 </dialog>
 
 <script>
+
+// THEME MANAGER (DARK / LIGHT MODE)
+function updateThemeUI(isDark){
+  const sunIcon = document.getElementById('icon-theme-sun');
+  const moonIcon = document.getElementById('icon-theme-moon');
+  const label = document.getElementById('label-theme');
+  if(sunIcon && moonIcon && label){
+    if(isDark){
+      sunIcon.style.display = 'inline-block';
+      moonIcon.style.display = 'none';
+      label.textContent = 'Light Mode';
+    } else {
+      sunIcon.style.display = 'none';
+      moonIcon.style.display = 'inline-block';
+      label.textContent = 'Dark Mode';
+    }
+  }
+}
+
+function initTheme(){
+  const isDark = document.documentElement.classList.contains('dark');
+  updateThemeUI(isDark);
+}
+
+function toggleTheme(){
+  const isDark = document.documentElement.classList.toggle('dark');
+  try {
+    localStorage.setItem('saung_theme', isDark ? 'dark' : 'light');
+  } catch(e){}
+  updateThemeUI(isDark);
+}
+
 function esc(s){
   if(s === null || s === undefined) return '';
   return String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;');
@@ -2262,18 +3283,35 @@ let currentResultTab = 'all';
 function pindahNav(tab){
   MAIN_TAB = tab;
   document.querySelectorAll('.main-nav .nav-btn').forEach(b => b.classList.remove('active'));
-  document.getElementById('tabbtn-' + tab).classList.add('active');
+  const activeBtn = document.getElementById('tabbtn-' + tab);
+  if(activeBtn) activeBtn.classList.add('active');
 
-  document.getElementById('panel-ai').style.display = (tab === 'ai') ? 'block' : 'none';
-  document.getElementById('panel-batch').style.display = (tab === 'batch') ? 'block' : 'none';
-  document.getElementById('panel-verif').style.display = (tab === 'verif') ? 'block' : 'none';
+  const pAudit = document.getElementById('panel-audit');
+  const pAi = document.getElementById('panel-ai');
+  const pBatch = document.getElementById('panel-batch');
+  const pVerif = document.getElementById('panel-verif');
 
-  if(tab === 'ai'){
-    muatAIStudio();
-  } else if(tab === 'batch'){
-    muatBatchMonitor();
-  } else if(tab === 'verif'){
-    muat(1);
+  if(pAudit) pAudit.style.display = (tab === 'audit') ? 'block' : 'none';
+  if(pAi) pAi.style.display = (tab === 'ai') ? 'block' : 'none';
+  if(pBatch) pBatch.style.display = (tab === 'batch') ? 'block' : 'none';
+  if(pVerif) pVerif.style.display = (tab === 'verif') ? 'block' : 'none';
+
+  if(tab === 'audit'){
+    pindahSubAudit('batch');
+    muatAuditStats();
+    muatModelAuditList();
+  } else {
+    if(typeof AUDIT_BATCH_INTERVAL !== 'undefined' && AUDIT_BATCH_INTERVAL){
+      clearInterval(AUDIT_BATCH_INTERVAL);
+      AUDIT_BATCH_INTERVAL = null;
+    }
+    if(tab === 'ai'){
+      muatAIStudio();
+    } else if(tab === 'batch'){
+      muatBatchMonitor();
+    } else if(tab === 'verif'){
+      muat(1);
+    }
   }
 }
 
@@ -4299,17 +5337,1244 @@ function bukaHadisDiEditor(hadisId){
   showToast(`Hadis #${hadisId} dimuat ke AI Studio.`, 'ok', 3000);
 }
 
+/* ========================================================
+   LOGIKA JAVASCRIPT PUSAT AUDIT KRITIS (AL-MUHAQQIQ)
+   ======================================================== */
+let CURRENT_AUDIT_DATA = null;
+let AUDIT_QUEUE_PAGE = 1;
+let AUDIT_QUEUE_TOTAL_PAGES = 1;
+let AUDIT_BATCH_INTERVAL = null;
+let IS_AUDIT_RUNNING = false;
+
+function pindahSubAudit(sub){
+  document.querySelectorAll('.audit-subnav-btn').forEach(b => b.classList.remove('active'));
+  const btn = document.getElementById('subbtn-audit-' + sub);
+  if(btn) btn.classList.add('active');
+
+  const pSingle = document.getElementById('subpanel-audit-single');
+  const pBatch = document.getElementById('subpanel-audit-batch');
+  const pQueue = document.getElementById('subpanel-audit-queue');
+
+  if(pSingle) pSingle.style.display = (sub === 'single') ? 'block' : 'none';
+  if(pBatch) pBatch.style.display = (sub === 'batch') ? 'block' : 'none';
+  if(pQueue) pQueue.style.display = (sub === 'queue') ? 'block' : 'none';
+
+  if(sub === 'batch'){
+    pollBatchAuditStatus();
+    if(!AUDIT_BATCH_INTERVAL){
+      AUDIT_BATCH_INTERVAL = setInterval(pollBatchAuditStatus, 2000);
+    }
+  } else {
+    if(AUDIT_BATCH_INTERVAL){
+      clearInterval(AUDIT_BATCH_INTERVAL);
+      AUDIT_BATCH_INTERVAL = null;
+    }
+  }
+
+  if(sub === 'queue'){
+    muatAntreanAudit(AUDIT_QUEUE_PAGE);
+  }
+}
+
+// Preset Satset Controls
+function pilihPresetLimit(val, btn){
+  const sel = document.getElementById('batch-audit-limit');
+  if(sel) sel.value = val;
+  const grp = document.getElementById('pill-limit-group');
+  if(grp){
+    grp.querySelectorAll('.quick-pill').forEach(b => b.classList.remove('active'));
+  }
+  if(btn) btn.classList.add('active');
+
+  // Sinkronkan ke preset limit Mesin 2 agar serasi
+  const selRes = document.getElementById('batch-audit-resolver-limit');
+  if(selRes) selRes.value = val;
+  const grpRes = document.getElementById('pill-limit-resolver-group');
+  if(grpRes){
+    grpRes.querySelectorAll('.quick-pill').forEach(b => {
+      if(parseInt(b.getAttribute('data-val')) === val) b.classList.add('active');
+      else b.classList.remove('active');
+    });
+  }
+  const lblRes = document.getElementById('label-target-resolver-info');
+  if(lblRes){
+    lblRes.textContent = val >= 38932 ? 'Semua Sisa Hadis Kuning' : Number(val).toLocaleString('id-ID') + ' Hadis';
+  }
+}
+
+function pilihPresetLimitResolver(val, btn){
+  const sel = document.getElementById('batch-audit-resolver-limit');
+  if(sel) sel.value = val;
+  const grp = document.getElementById('pill-limit-resolver-group');
+  if(grp){
+    grp.querySelectorAll('.quick-pill').forEach(b => b.classList.remove('active'));
+  }
+  if(btn) btn.classList.add('active');
+  const lbl = document.getElementById('label-target-resolver-info');
+  if(lbl){
+    lbl.textContent = val >= 38932 ? 'Semua Sisa Hadis Kuning' : Number(val).toLocaleString('id-ID') + ' Hadis';
+  }
+}
+
+
+function pilihPresetWorkerResolver(val, btn){
+  const sel = document.getElementById('batch-audit-resolver-concurrency');
+  if(sel) sel.value = val;
+  const grp = document.getElementById('pill-worker-resolver-group');
+  if(grp){
+    grp.querySelectorAll('.quick-pill').forEach(b => b.classList.remove('active'));
+  }
+  if(btn) btn.classList.add('active');
+  try {
+    localStorage.setItem('saung_resolver_concurrency', val);
+  } catch(e){}
+}
+
+function initResolverWorker(){
+  const saved = parseInt(localStorage.getItem('saung_resolver_concurrency')) || 1;
+  const sel = document.getElementById('batch-audit-resolver-concurrency');
+  if(sel) sel.value = saved;
+  const grp = document.getElementById('pill-worker-resolver-group');
+  if(grp){
+    grp.querySelectorAll('.quick-pill').forEach(b => {
+      const bVal = parseInt(b.getAttribute('data-val') || b.textContent);
+      if(bVal === saved){
+        b.classList.add('active');
+      } else {
+        b.classList.remove('active');
+      }
+    });
+  }
+}
+
+function pilihPresetWorker(val, btn){
+  const sel = document.getElementById('batch-audit-concurrency');
+  if(sel) sel.value = val;
+  const grp = document.getElementById('pill-worker-group');
+  if(grp){
+    grp.querySelectorAll('.quick-pill').forEach(b => b.classList.remove('active'));
+  }
+  if(btn) btn.classList.add('active');
+}
+
+function updateAuditStatCards(st, cp){
+  if(!st) return;
+  const elTotal = document.getElementById('stat-audit-total');
+  const elReady = document.getElementById('stat-audit-ready');
+  const elVerif = document.getElementById('stat-audit-verified');
+  const elFixed = document.getElementById('stat-audit-fixed');
+
+  if(elTotal) elTotal.textContent = Number(st.total_hadis || 38932).toLocaleString('id-ID');
+  if(elReady) elReady.textContent = Number(st.total_with_translation || 38932).toLocaleString('id-ID');
+  if(elVerif) elVerif.textContent = Number(st.total_audited || 0).toLocaleString('id-ID');
+  if(elFixed) elFixed.textContent = Number(st.total_remediated_logs || 0).toLocaleString('id-ID');
+
+  // Update 4 Kartu Analitik Transparansi
+  const elVCount = document.getElementById('stat-verified-count');
+  const elVSub = document.getElementById('stat-verified-sub');
+  const elRCount = document.getElementById('stat-reviewed-count');
+  const elFCount = document.getElementById('stat-failed-count');
+  const elPCount = document.getElementById('stat-pending-count');
+  const elRetryBadge = document.getElementById('count-retry-badge');
+  const btnRetry = document.getElementById('btn-retry-failed-audit');
+
+  const vCount = st.verified_count || 0;
+  const rCount = st.reviewed_count || 0;
+  const fCount = st.failed_count || 0;
+  const pCount = st.pending_count || Math.max(0, 38932 - (vCount + rCount + fCount));
+  const totalAll = st.total_hadis || 38932;
+  const passPct = totalAll > 0 ? ((vCount / totalAll) * 100).toFixed(1) : '0';
+
+  if(elVCount) elVCount.textContent = Number(vCount).toLocaleString('id-ID');
+  if(elVSub) elVSub.textContent = `${passPct}% kelulusan dari total korpus`;
+  if(elRCount) elRCount.textContent = Number(rCount).toLocaleString('id-ID');
+  if(elFCount) elFCount.textContent = Number(fCount).toLocaleString('id-ID');
+  if(elPCount) elPCount.textContent = Number(pCount).toLocaleString('id-ID');
+  if(elRetryBadge) elRetryBadge.textContent = Number(fCount).toLocaleString('id-ID');
+
+  const elReviewedBadge = document.getElementById('count-reviewed-badge');
+  if(elReviewedBadge) elReviewedBadge.textContent = Number(rCount).toLocaleString('id-ID');
+  const btnResolveReviewed = document.getElementById('btn-resolve-reviewed-audit');
+  if(btnResolveReviewed){
+    if(rCount === 0){
+      btnResolveReviewed.disabled = true;
+      btnResolveReviewed.style.opacity = '0.45';
+      btnResolveReviewed.style.cursor = 'not-allowed';
+    } else {
+      btnResolveReviewed.disabled = false;
+      btnResolveReviewed.style.opacity = '1';
+      btnResolveReviewed.style.cursor = 'pointer';
+    }
+  }
+
+  if(btnRetry){
+    if(fCount === 0){
+      btnRetry.disabled = true;
+      btnRetry.style.opacity = '0.45';
+      btnRetry.style.cursor = 'not-allowed';
+      btnRetry.classList.remove('pulse-retry');
+    } else {
+      btnRetry.disabled = false;
+      btnRetry.style.opacity = '1';
+      btnRetry.style.cursor = 'pointer';
+      btnRetry.classList.add('pulse-retry');
+    }
+  }
+
+  // Progress Bar Korpus
+  const totalDone = vCount + rCount + fCount;
+  const pctDone = totalAll > 0 ? ((totalDone / totalAll) * 100).toFixed(1) : '0';
+  const barText = document.getElementById('bar-audit-text');
+  const barFill = document.getElementById('bar-audit-fill');
+  const barSpeed = document.getElementById('bar-audit-speed');
+
+  if(barText) barText.textContent = `${Number(totalDone).toLocaleString('id-ID')} / ${Number(totalAll).toLocaleString('id-ID')} Hadis (${pctDone}%)`;
+  if(barFill) barFill.style.width = `${pctDone}%`;
+
+  if(barSpeed && cp){
+    if(cp.status === 'running' || cp.running){
+      barSpeed.innerHTML = `<span style="color:#0284c7; font-weight:700;">⚡ Memproses Hadis #${cp.current_hadis_id || cp.last_id || '...'}</span> (${Number(cp.audited_count || 0).toLocaleString('id-ID')} batch tuntas)`;
+    } else if(cp.status === 'completed'){
+      barSpeed.innerHTML = `<span style="color:#059669; font-weight:700;">✔ Selesai Diproses (${Number(cp.audited_count || 0).toLocaleString('id-ID')} hadis)</span>`;
+    } else if(cp.status === 'quota_exhausted'){
+      barSpeed.innerHTML = `<span style="color:#dc2626; font-weight:700;">⚠️ Token Habis: #${cp.last_id || 0}</span>`;
+    } else if(cp.last_id){
+      barSpeed.textContent = `Posisi terakhir: Hadis #${cp.last_id}`;
+    }
+  }
+}
+
+function muatAuditStats(){
+  fetch('/api/audit/critical_stats')
+    .then(r => r.json())
+    .then(d => {
+      if(!d.ok) return;
+      updateAuditStatCards(d.stats || {}, {});
+    })
+    .catch(e => console.error('Error muatAuditStats:', e));
+}
+
+function muatModelAuditList(){
+  const savedModelPrimary = localStorage.getItem('saung_audit_model') || 'cbai/deepseek-v4.1-flash';
+  const savedModelResolver = localStorage.getItem('saung_resolver_model') || 'XKiro/qwen/qwen3.8-max:free';
+
+  fetch('/api/ai_models')
+    .then(r => r.json())
+    .then(d => {
+      const selPrim = document.getElementById('audit-model-select');
+      const selResv = document.getElementById('resolver-model-select');
+      if(!selPrim && !selResv) return;
+
+      const activeIds = d.active_ids || [];
+      const groups = d.groups || {};
+
+      function buildModelOptions(savedVal, defaultVal){
+        const targetVal = savedVal || defaultVal;
+        let html = '';
+
+        // Group 1: Model Rekomendasi Pilihan
+        html += '<optgroup label="Model Rekomendasi (Deep Reasoning & Free)">';
+        const recs = [
+          {id: 'XKiro/qwen/qwen3.8-max:free', name: 'Qwen 3.8 Max (XKiro Free · High Accuracy)'},
+          {id: 'cbai/deepseek-v4.1-flash', name: 'DeepSeek V4.1 Flash (0.9s · Ultra Cepat Sanad & Rijal)'},
+          {id: 'qd/qfmodel', name: 'Qwen 3.8 Flash (Qoder Free)'},
+          {id: 'Th/qwen3.8-flash:free', name: 'Qwen 3.8 Flash (Th Free)'},
+          {id: 'ag/gemini-3.8-flash-high', name: 'Gemini 3.8 Flash High (Antigravity · Deep Turats)'},
+          {id: 'ag/claude-sonnet-4-6', name: 'Claude Sonnet 4.6 (Antigravity · Pakar Syarah)'}
+        ];
+        recs.forEach(r => {
+          const isSel = (r.id === targetVal) ? ' selected' : '';
+          html += `<option value="${r.id}"${isSel}>${r.name}</option>`;
+        });
+        html += '</optgroup>';
+
+        // Label khusus dan urutan prioritas provider
+        const provMeta = {
+          'ag': { title: 'Provider: Antigravity (Semua 20 Model Lengkap)', order: 1 },
+          'XKiro': { title: 'Provider: XKiro (Qwen 3.8 Max Free)', order: 2 },
+          'qd': { title: 'Provider: Qoder (Qwen 3.8 Flash Free)', order: 3 },
+          'Th': { title: 'Provider: Th Provider (Free)', order: 4 },
+          'cbai': { title: 'Provider: CBAI (DeepSeek V4.1 Flash)', order: 5 },
+          'Zm': { title: 'Provider: ZM (Claude, GPT, MiMo)', order: 6 },
+          'combo': { title: 'Provider: Combo Routing', order: 7 }
+        };
+
+        const sortedProvs = Object.keys(groups).sort((a, b) => {
+          const ordA = provMeta[a]?.order ?? 99;
+          const ordB = provMeta[b]?.order ?? 99;
+          return ordA - ordB;
+        });
+
+        sortedProvs.forEach(prov => {
+          const items = groups[prov] || [];
+          const labelTitle = provMeta[prov]?.title || `Provider: ${prov.toUpperCase()} (${items.length} Model)`;
+          html += `<optgroup label="${labelTitle}">`;
+          items.forEach(item => {
+            const mid = item.id || '';
+            const isSel = (mid === targetVal) ? ' selected' : '';
+            // Tampilkan SEMUA model di grupnya masing-masing tanpa filter
+            let descName = mid;
+            if(mid.startsWith('ag/')){
+              descName = mid + ' (Antigravity)';
+            }
+            html += `<option value="${mid}"${isSel}>${descName}</option>`;
+          });
+          html += '</optgroup>';
+        });
+
+        return html;
+      }
+
+      if(selPrim){
+        selPrim.innerHTML = buildModelOptions(savedModelPrimary, 'cbai/deepseek-v4.1-flash');
+        simpanPilihanModelAudit();
+      }
+      if(selResv){
+        selResv.innerHTML = buildModelOptions(savedModelResolver, 'XKiro/qwen/qwen3.8-max:free');
+        simpanPilihanModelResolver();
+      }
+    })
+    .catch(e => console.error('Error muatModelAuditList:', e));
+}
+
+function simpanPilihanModelResolver(){
+  const sel = document.getElementById('resolver-model-select');
+  if(!sel) return;
+  const val = sel.value;
+  localStorage.setItem('saung_resolver_model', val);
+}
+
+
+let CONSOLES_COLLAPSED = false;
+function toggleConsolesVisibility(){
+  CONSOLES_COLLAPSED = !CONSOLES_COLLAPSED;
+  const wrap = document.getElementById('dual-consoles-wrapper');
+  const label = document.getElementById('label-toggle-consoles');
+  if(wrap){
+    wrap.style.display = CONSOLES_COLLAPSED ? 'none' : 'grid';
+  }
+  if(label){
+    label.textContent = CONSOLES_COLLAPSED ? 'Tampilkan Konsol' : 'Ciutkan Konsol';
+  }
+}
+
+function salinLogMesin(mesin){
+  const text = (mesin === 'primary') ? (DUAL_LOGS.primary || '') : (DUAL_LOGS.resolver || '');
+  if(!text || text.trim() === ''){
+    showToast(`Log ${mesin === 'primary' ? 'Mesin 1' : 'Mesin 2'} masih kosong.`, 'info', 2000);
+    return;
+  }
+  navigator.clipboard.writeText(text).then(() => {
+    showToast(`Log ${mesin === 'primary' ? 'Mesin 1' : 'Mesin 2'} berhasil disalin ke clipboard!`, 'ok', 2500);
+  }).catch(() => {
+    showToast('Gagal menyalin log.', 'err', 2000);
+  });
+}
+
+function bersihkanLogMesin(mesin){
+  if(mesin === 'primary'){
+    DUAL_LOGS.primary = '';
+    const box = document.getElementById('batch-audit-log-box-primary');
+    if(box) box.textContent = '(Log dibersihkan secara lokal)';
+  } else {
+    DUAL_LOGS.resolver = '';
+    const box = document.getElementById('batch-audit-log-box-resolver');
+    if(box) box.textContent = '(Log dibersihkan secara lokal)';
+  }
+}
+
+function simpanPilihanModelAudit(){
+  const sel = document.getElementById('audit-model-select');
+  if(!sel) return;
+  const val = sel.value;
+  localStorage.setItem('saung_audit_model', val);
+
+  const badge = document.getElementById('audit-model-badge');
+  if(badge){
+    if(val.includes('high') || val.includes('thinking') || val.includes('sonnet') || val.includes('opus')){
+      badge.textContent = 'Mode: Deep Critical Audit (Penalaran Mendalam)';
+      badge.style.background = '#e0f2fe';
+      badge.style.color = '#0369a1';
+    } else {
+      badge.textContent = 'Mode: Standard Fast Audit';
+      badge.style.background = '#f1f5f9';
+      badge.style.color = '#475569';
+    }
+  }
+}
+
+function jalankanSingleAudit(){
+  if(IS_AUDIT_RUNNING){
+    showToast('Audit sedang berjalan, harap tunggu sebentar...', 'warn', 2500);
+    return;
+  }
+
+  const inputEl = document.getElementById('input-audit-id');
+  const hid = parseInt(inputEl.value) || 1;
+  const selModel = document.getElementById('audit-model-select');
+  const model = selModel ? selModel.value : 'ag/gemini-3.8-flash-high';
+
+  IS_AUDIT_RUNNING = true;
+  const btnRun = document.getElementById('btn-run-audit');
+  if(btnRun) btnRun.disabled = true;
+
+  document.getElementById('audit-placeholder').style.display = 'none';
+  document.getElementById('audit-result-container').style.display = 'none';
+  document.getElementById('audit-loading-indicator').style.display = 'inline-flex';
+
+  fetch('/api/audit/single_eval', {
+    method: 'POST',
+    headers: {'Content-Type': 'application/json'},
+    body: JSON.stringify({hadis_id: hid, model: model})
+  })
+    .then(r => r.json())
+    .then(data => {
+      IS_AUDIT_RUNNING = false;
+      if(btnRun) btnRun.disabled = false;
+      document.getElementById('audit-loading-indicator').style.display = 'none';
+
+      if(!data.ok){
+        showToast('Gagal menjalankan audit: ' + (data.error || 'Terjadi kesalahan.'), 'err', 5000);
+        document.getElementById('audit-placeholder').style.display = 'block';
+        return;
+      }
+
+      CURRENT_AUDIT_DATA = data;
+      renderAuditResult(data);
+      showToast(`Audit Hadis #${hid} selesai dalam ${data.elapsed_seconds}s!`, 'ok', 3000);
+    })
+    .catch(err => {
+      IS_AUDIT_RUNNING = false;
+      if(btnRun) btnRun.disabled = false;
+      document.getElementById('audit-loading-indicator').style.display = 'none';
+      document.getElementById('audit-placeholder').style.display = 'block';
+      showToast('Koneksi terputus saat audit: ' + err.message, 'err', 5000);
+    });
+}
+
+function renderAuditResult(data){
+  const res = data.audit_result || {};
+  const rec = data.original_record || {};
+  const hid = data.hadis_id || rec.id;
+
+  const score = parseInt(res.audit_score) || 0;
+  const verdict = res.verdict || 'PERLU_REVISI';
+  const pillars = res.pillar_scores || {};
+  const findings = res.findings || [];
+  const rem = res.remediation || {};
+
+  // Badge Skor & Verdict
+  const scoreBadge = document.getElementById('audit-score-badge');
+  const scoreNum = document.getElementById('audit-score-number');
+  const verdictBadge = document.getElementById('audit-verdict-badge');
+  const elapsedBadge = document.getElementById('audit-elapsed-badge');
+  const titleEl = document.getElementById('audit-hadis-title');
+  const modelEl = document.getElementById('audit-model-used');
+
+  if(scoreNum) scoreNum.textContent = score;
+  if(scoreBadge){
+    scoreBadge.className = 'audit-score-badge-lg ' + (score >= 80 ? 'score-pass' : (score >= 60 ? 'score-warn' : 'score-fail'));
+  }
+
+  if(verdictBadge){
+    verdictBadge.textContent = verdict.replace('_', ' ');
+    if(verdict === 'LULUS_SEMPURNA'){
+      verdictBadge.style.background = '#dcfce7';
+      verdictBadge.style.color = '#15803d';
+    } else if(verdict === 'PERLU_REVISI'){
+      verdictBadge.style.background = '#fef3c7';
+      verdictBadge.style.color = '#b45309';
+    } else {
+      verdictBadge.style.background = '#fee2e2';
+      verdictBadge.style.color = '#b91c1c';
+    }
+  }
+
+  if(elapsedBadge) elapsedBadge.textContent = `Waktu: ${data.elapsed_seconds || '-'}s`;
+  if(titleEl) titleEl.textContent = `Hadis #${hid} — ${rec.sumber || 'Kutubus Sittah'} (${rec.status_lama || 'Shahih'})`;
+  if(modelEl) modelEl.textContent = `Auditor Model: ${data.model_used || '-'}`;
+
+  // Meteran 5 Pilar
+  const pilarMap = [
+    {key: 'matan_ar', id: 'matan', defColor: '#10b981'},
+    {key: 'terjemah', id: 'terjemah', defColor: '#3b82f6'},
+    {key: 'sanad', id: 'sanad', defColor: '#8b5cf6'},
+    {key: 'derajat', id: 'derajat', defColor: '#059669'},
+    {key: 'fawaid', id: 'fawaid', defColor: '#f59e0b'}
+  ];
+
+  pilarMap.forEach(p => {
+    const val = pillars[p.key] !== undefined ? parseInt(pillars[p.key]) : 70;
+    const txtEl = document.getElementById(`score-pilar-${p.id}`);
+    const barEl = document.getElementById(`bar-pilar-${p.id}`);
+    if(txtEl) txtEl.textContent = val + '%';
+    if(barEl){
+      barEl.style.width = Math.max(5, Math.min(100, val)) + '%';
+      barEl.style.background = val >= 80 ? '#10b981' : (val >= 60 ? '#f59e0b' : '#ef4444');
+    }
+  });
+
+  // Ringkasan Tahqiq
+  const summaryEl = document.getElementById('audit-summary-text');
+  if(summaryEl) summaryEl.textContent = res.summary_tahqiq || 'Tidak ada ringkasan catatan dari auditor.';
+
+  // Findings List
+  const findingsCountEl = document.getElementById('audit-findings-count');
+  const findingsListEl = document.getElementById('audit-findings-list');
+  if(findingsCountEl) findingsCountEl.textContent = findings.length;
+
+  if(findingsListEl){
+    if(findings.length === 0){
+      findingsListEl.innerHTML = '<div style="font-size:12.5px; color:#059669; padding:10px; background:#ecfdf5; border-radius:6px;">✔ Tidak ditemukan kejanggalan atau kekeliruan kritis pada hadis ini.</div>';
+    } else {
+      let fHtml = '';
+      findings.forEach(f => {
+        const lvl = (f.level || 'warning').toLowerCase();
+        const fClass = lvl === 'error' ? 'finding-error' : (lvl === 'info' ? 'finding-info' : 'finding-warning');
+        const badgeColor = lvl === 'error' ? '#ef4444' : (lvl === 'info' ? '#0284c7' : '#f59e0b');
+        fHtml += `
+          <div class="finding-item ${fClass}">
+            <div style="font-weight:700; display:flex; justify-content:space-between; margin-bottom:2px;">
+              <span>[${(f.pillar || 'pilar').toUpperCase()}] ${escapeHtml(f.issue || '-')}</span>
+              <span style="font-size:11px; text-transform:uppercase; color:${badgeColor}; font-weight:800;">${lvl}</span>
+            </div>
+            <div style="color:var(--ink-secondary); font-size:12px;">Solusi: ${escapeHtml(f.recommendation || '-')}</div>
+          </div>
+        `;
+      });
+      findingsListEl.innerHTML = fHtml;
+    }
+  }
+
+  // Komparasi Side-by-Side
+  // Kolom Kiri (Lama)
+  const pOldStatus = document.getElementById('pane-old-status');
+  const pOldMatan = document.getElementById('pane-old-matan');
+  const pOldTerjemah = document.getElementById('pane-old-terjemah');
+  const pOldFawaid = document.getElementById('pane-old-fawaid');
+
+  if(pOldStatus) pOldStatus.textContent = rec.data_status || 'terjemah_ai';
+  if(pOldMatan) pOldMatan.textContent = rec.matan_ar || '(Kosong)';
+  if(pOldTerjemah) pOldTerjemah.textContent = rec.terjemah || '(Belum ada terjemahan)';
+  if(pOldFawaid) pOldFawaid.textContent = formatFawaidDisplay(rec.fawaid);
+
+  // Kolom Kanan (Usulan Baru)
+  const pNewStatus = document.getElementById('pane-new-status');
+  const pNewMatan = document.getElementById('pane-new-matan');
+  const pNewTerjemah = document.getElementById('pane-new-terjemah');
+  const pNewFawaid = document.getElementById('pane-new-fawaid');
+
+  if(pNewStatus) pNewStatus.textContent = rem.status_suggested || rec.status_lama || 'verified_audit';
+  if(pNewMatan) pNewMatan.textContent = rem.matan_ar_clean || rec.matan_ar || '-';
+  if(pNewTerjemah) pNewTerjemah.textContent = rem.terjemah_clean || rec.terjemah || '-';
+  if(pNewFawaid) pNewFawaid.textContent = formatFawaidDisplay(rem.fawaid_clean || rec.fawaid);
+
+  document.getElementById('audit-result-container').style.display = 'block';
+  document.getElementById('audit-result-container').scrollIntoView({behavior: 'smooth'});
+}
+
+function formatFawaidDisplay(fw){
+  if(!fw) return '(Belum ada fawa\'id)';
+  if(typeof fw === 'string' && fw.startsWith('[')){
+    try {
+      const arr = JSON.parse(fw);
+      return arr.map((item, idx) => `${idx + 1}. ${item}`).join('\n\n');
+    } catch(e){
+      return fw;
+    }
+  }
+  return fw;
+}
+
+function terapkanRemediasiAktif(){
+  if(!CURRENT_AUDIT_DATA || !CURRENT_AUDIT_DATA.audit_result){
+    showToast('Belum ada hasil audit aktif untuk diterapkan.', 'err', 3000);
+    return;
+  }
+
+  const hid = CURRENT_AUDIT_DATA.hadis_id;
+  const rem = CURRENT_AUDIT_DATA.audit_result.remediation;
+  const model = CURRENT_AUDIT_DATA.model_used || 'system';
+
+  if(!rem){
+    showToast('Data usulan perbaikan kosong.', 'err', 3000);
+    return;
+  }
+
+  const btn = document.getElementById('btn-apply-remediation');
+  if(btn) btn.disabled = true;
+
+  fetch('/api/audit/apply_fix', {
+    method: 'POST',
+    headers: {'Content-Type': 'application/json'},
+    body: JSON.stringify({
+      hadis_id: hid,
+      remediation: rem,
+      model: model
+    })
+  })
+    .then(r => r.json())
+    .then(d => {
+      if(btn) btn.disabled = false;
+      if(d.ok){
+        showToast(`✔ Berhasil! Hadis #${hid} telah diremediasi dan berstatus verified_audit.`, 'ok', 4000);
+        const pOldStatus = document.getElementById('pane-old-status');
+        if(pOldStatus){
+          pOldStatus.textContent = 'verified_audit';
+          pOldStatus.style.background = '#dcfce7';
+          pOldStatus.style.color = '#15803d';
+        }
+        muatAuditStats();
+      } else {
+        showToast('Gagal menerapkan remediasi: ' + (d.error || 'Terjadi kesalahan.'), 'err', 4000);
+      }
+    })
+    .catch(e => {
+      if(btn) btn.disabled = false;
+      showToast('Koneksi gagal: ' + e.message, 'err', 4000);
+    });
+}
+
+function navigasiHadisAudit(offset){
+  const inp = document.getElementById('input-audit-id');
+  let val = parseInt(inp.value) || 1;
+  val = Math.max(1, Math.min(38932, val + offset));
+  inp.value = val;
+  jalankanSingleAudit();
+}
+
+function ambilHadisAcakAudit(){
+  const inp = document.getElementById('input-audit-id');
+  const rnd = Math.floor(Math.random() * 38932) + 1;
+  inp.value = rnd;
+  jalankanSingleAudit();
+}
+
+function pilihHadisDariQueue(hadisId){
+  pindahSubAudit('single');
+  const inp = document.getElementById('input-audit-id');
+  if(inp) inp.value = hadisId;
+  jalankanSingleAudit();
+}
+
+// BATCH AUDIT CONTROLS (DUAL-ENGINE ARCHITECTURE)
+let LAST_NOTIFIED_AUDIT_STATUS = null;
+let CURRENT_LOG_TAB = 'primary';
+let DUAL_LOGS = { primary: '', resolver: '' };
+
+function pindahTabLog(tab){
+  CURRENT_LOG_TAB = tab;
+  const bP = document.getElementById('tab-log-primary');
+  const bR = document.getElementById('tab-log-resolver');
+  const box = document.getElementById('batch-audit-log-box');
+  if(tab === 'primary'){
+    if(bP){ bP.style.background = '#0284c7'; bP.style.color = '#fff'; bP.style.borderColor = '#0284c7'; }
+    if(bR){ bR.style.background = '#1e293b'; bR.style.color = '#cbd5e1'; bR.style.borderColor = '#334155'; }
+    if(box) box.textContent = DUAL_LOGS.primary || '(Belum ada log Mesin 1: Korpus Utama)';
+  } else {
+    if(bR){ bR.style.background = '#d97706'; bR.style.color = '#fff'; bR.style.borderColor = '#d97706'; }
+    if(bP){ bP.style.background = '#1e293b'; bP.style.color = '#cbd5e1'; bP.style.borderColor = '#334155'; }
+    if(box) box.textContent = DUAL_LOGS.resolver || '(Belum ada log Mesin 2: Hadis Kuning Qwen)';
+  }
+  if(box) box.scrollTop = box.scrollHeight;
+}
+
+function hentikanMesin(target){
+  fetch('/api/audit/critical_batch_stop', {
+    method: 'POST',
+    headers: {'Content-Type': 'application/json'},
+    body: JSON.stringify({ target: target })
+  })
+    .then(r => r.json())
+    .then(d => {
+      showToast(d.message || 'Worker dihentikan.', 'ok', 3000);
+      pollBatchAuditStatus();
+      muatAuditStats();
+    })
+    .catch(e => showToast('Gagal menghentikan: ' + e.message, 'err', 3000));
+}
+
+function jalankanKeduaMesinSimultan(){
+  if(!confirm('Jalankan Mesin 1 (Korpus Utama) DAN Mesin 2 (Hadis Kuning via Qwen Free) secara simultan bersamaan?')){
+    return;
+  }
+  mulaiBatchAuditOtonom();
+  setTimeout(() => {
+    mulaiTahqiqHadisKuning(true);
+  }, 1200);
+}
+
+function pollBatchAuditStatus(){
+  fetch('/api/audit/critical_batch_status')
+    .then(r => r.json())
+    .then(d => {
+      if(!d.ok) return;
+      const running = d.running;
+      const pid = d.pid;
+      const cp = d.checkpoint || {};
+      const prim = d.primary || {};
+      const resv = d.resolver || {};
+      const pRun = prim.running;
+      const rRun = resv.running;
+
+      DUAL_LOGS.primary = prim.logs || d.logs || '';
+      DUAL_LOGS.resolver = resv.logs || '';
+
+      // Update Live Realtime Stat Cards & Progress Bar Korpus
+      if(d.stats){
+        updateAuditStatCards(d.stats, cp);
+        const boxR = document.getElementById('box-count-reviewed');
+        if(boxR) boxR.textContent = Number(d.stats.reviewed_count || 0).toLocaleString('id-ID');
+      }
+
+      // 1. Update Mesin 1 (Primary)
+      const bPrim = document.getElementById('badge-engine-primary');
+      const btnStartPrim = document.getElementById('btn-start-primary');
+      const btnStopPrim = document.getElementById('btn-stop-primary');
+      if(bPrim){
+        if(pRun){
+          bPrim.style.background = '#ecfdf5';
+          bPrim.style.color = '#047857';
+          bPrim.style.border = '1px solid #a7f3d0';
+          bPrim.innerHTML = `<span class="status-dot"></span> Aktif (PID ${prim.pid}) · ID #${prim.checkpoint?.last_id || 0}`;
+        } else {
+          bPrim.style.background = '#f1f5f9';
+          bPrim.style.color = '#475569';
+          bPrim.style.border = '1px solid #cbd5e1';
+          bPrim.innerHTML = `<span class="status-dot" style="background:#94a3b8;"></span> Siap`;
+        }
+      }
+      if(btnStartPrim) btnStartPrim.disabled = pRun;
+      if(btnStopPrim) btnStopPrim.disabled = !pRun;
+
+      // 2. Update Mesin 2 (Resolver Hadis Kuning)
+      const bResv = document.getElementById('badge-engine-resolver');
+      const btnStartResv = document.getElementById('btn-start-resolver');
+      const btnStopResv = document.getElementById('btn-stop-resolver');
+      if(bResv){
+        if(rRun){
+          bResv.style.background = '#fefce8';
+          bResv.style.color = '#a16207';
+          bResv.style.border = '1px solid #fef08a';
+          bResv.innerHTML = `<span class="status-dot" style="background:#eab308;"></span> Aktif (PID ${resv.pid}) · ${resv.checkpoint?.audited_count || 0} Tuntas`;
+        } else {
+          bResv.style.background = '#fffbeb';
+          bResv.style.color = '#78350f';
+          bResv.style.border = '1px solid #fef3c7';
+          bResv.innerHTML = `<span class="status-dot" style="background:#d97706;"></span> Siap`;
+        }
+      }
+      if(btnStartResv) btnStartResv.disabled = rRun;
+      if(btnStopResv) btnStopResv.disabled = !rRun;
+
+      // 3. Update Master Turbo Controls
+      const btnTurboBoth = document.getElementById('btn-turbo-both');
+      const btnStopAll = document.getElementById('btn-stop-all');
+      if(btnTurboBoth) btnTurboBoth.disabled = (pRun && rRun);
+      if(btnStopAll) btnStopAll.disabled = (!pRun && !rRun);
+
+      // 4. Update Header Badge Utama
+      const badgeMain = document.getElementById('batch-audit-badge-status');
+      if(badgeMain){
+        if(pRun && rRun){
+          badgeMain.style.background = 'var(--emerald-light)';
+          badgeMain.style.color = 'var(--emerald)';
+          badgeMain.style.border = '1px solid var(--border)';
+          badgeMain.innerHTML = `<span class="status-dot"></span> Dual-Engine Aktif (Mesin 1 &amp; 2 Berjalan)`;
+        } else if(pRun){
+          badgeMain.style.background = 'var(--accent-light)';
+          badgeMain.style.color = 'var(--accent)';
+          badgeMain.style.border = '1px solid var(--border)';
+          badgeMain.innerHTML = `<span class="status-dot"></span> Mesin 1 Berjalan (PID ${prim.pid})`;
+        } else if(rRun){
+          badgeMain.style.background = 'var(--gold-light)';
+          badgeMain.style.color = 'var(--gold)';
+          badgeMain.style.border = '1px solid var(--border)';
+          badgeMain.innerHTML = `<span class="status-dot" style="background:var(--gold);"></span> Mesin 2 Berjalan (PID ${resv.pid})`;
+        } else {
+          badgeMain.style.background = 'var(--surface-subtle)';
+          badgeMain.style.color = 'var(--mute)';
+          badgeMain.style.border = '1px solid var(--border)';
+          badgeMain.innerHTML = `<span class="status-dot" style="background:var(--mute);"></span> Mesin Siap Dijalankan`;
+        }
+      }
+
+      // 5. Update Side-by-Side Dual Live Terminals
+      const boxPrim = document.getElementById('batch-audit-log-box-primary');
+      const boxResv = document.getElementById('batch-audit-log-box-resolver');
+      const autoScrollPrim = document.getElementById('autoscroll-log-primary')?.checked ?? true;
+      const autoScrollResv = document.getElementById('autoscroll-log-resolver')?.checked ?? true;
+
+      if(boxPrim && DUAL_LOGS.primary){
+        boxPrim.textContent = DUAL_LOGS.primary;
+        if(autoScrollPrim){
+          boxPrim.scrollTop = boxPrim.scrollHeight;
+        }
+      }
+      if(boxResv && DUAL_LOGS.resolver){
+        boxResv.textContent = DUAL_LOGS.resolver;
+        if(autoScrollResv){
+          boxResv.scrollTop = boxResv.scrollHeight;
+        }
+      }
+
+      // Stream Status Badges
+      const bStreamPrim = document.getElementById('badge-stream-status-primary');
+      if(bStreamPrim){
+        if(pRun){
+          bStreamPrim.style.background = '#064e3b';
+          bStreamPrim.style.color = '#34d399';
+          bStreamPrim.innerHTML = `<span class="status-dot" style="background:#10b981;"></span> Live PID ${prim.pid}`;
+        } else {
+          bStreamPrim.style.background = '#1e293b';
+          bStreamPrim.style.color = '#94a3b8';
+          bStreamPrim.innerHTML = `<span class="status-dot" style="background:#64748b;"></span> Siap`;
+        }
+      }
+
+      const bStreamResv = document.getElementById('badge-stream-status-resolver');
+      if(bStreamResv){
+        if(rRun){
+          bStreamResv.style.background = '#78350f';
+          bStreamResv.style.color = '#fde68a';
+          bStreamResv.innerHTML = `<span class="status-dot" style="background:#f59e0b;"></span> Live PID ${resv.pid}`;
+        } else {
+          bStreamResv.style.background = '#1e293b';
+          bStreamResv.style.color = '#94a3b8';
+          bStreamResv.innerHTML = `<span class="status-dot" style="background:#64748b;"></span> Siap`;
+        }
+      }
+    })
+    .catch(e => console.error('Error pollBatchAuditStatus:', e));
+}
+
+function mulaiBatchAuditOtonom(){
+  const limit = parseInt(document.getElementById('batch-audit-limit').value) || 50;
+  const selConc = document.getElementById('batch-audit-resolver-concurrency');
+  const concurrency = parseInt(selConc ? selConc.value : (document.getElementById('batch-audit-concurrency')?.value || 1)) || 1;
+  const minScore = parseInt(document.getElementById('batch-audit-minscore').value) || 60;
+  const autoApply = document.getElementById('batch-audit-autoapply').checked;
+  const selModel = document.getElementById('audit-model-select');
+  const model = selModel ? selModel.value : 'cbai/deepseek-v4.1-flash';
+
+  fetch('/api/audit/critical_batch_start', {
+    method: 'POST',
+    headers: {'Content-Type': 'application/json'},
+    body: JSON.stringify({
+      limit: limit,
+      concurrency: concurrency,
+      min_score: minScore,
+      auto_apply: autoApply,
+      model: model
+    })
+  })
+    .then(r => r.json())
+    .then(d => {
+      if(d.ok){
+        showToast(`✔ Mesin 1: Batch Korpus Utama berhasil diluncurkan (PID ${d.pid})!`, 'ok', 3500);
+        pollBatchAuditStatus();
+      } else {
+        showToast('Gagal memulai Mesin 1: ' + (d.error || 'Terjadi kesalahan.'), 'err', 4500);
+      }
+    })
+    .catch(e => showToast('Koneksi gagal: ' + e.message, 'err', 4000));
+}
+
+function hentikanBatchAuditOtonom(){
+  hentikanMesin('all');
+}
+
+// ANTREAN KORPUS & PENJELAJAH
+function muatAntreanAudit(page){
+  if(page < 1) page = 1;
+  AUDIT_QUEUE_PAGE = page;
+
+  const fStatus = document.getElementById('queue-filter-status').value;
+  const search = document.getElementById('queue-search').value.trim();
+  const container = document.getElementById('queue-table-container');
+
+  if(container) container.innerHTML = '<div style="text-align:center; padding:24px; color:#64748b;">Memuat antrean hadis...</div>';
+
+  fetch(`/api/audit/hadis_queue?page=${page}&limit=15&filter_status=${encodeURIComponent(fStatus)}&search=${encodeURIComponent(search)}`)
+    .then(r => r.json())
+    .then(d => {
+      if(!d.ok){
+        if(container) container.innerHTML = `<div style="color:#ef4444; padding:20px;">Gagal memuat: ${d.error}</div>`;
+        return;
+      }
+
+      AUDIT_QUEUE_TOTAL_PAGES = d.total_pages || 1;
+      const pageInfo = document.getElementById('queue-page-info');
+      const paginText = document.getElementById('queue-pagination-text');
+      if(pageInfo) pageInfo.textContent = `Total: ${Number(d.total_items || 0).toLocaleString('id-ID')} hadis (Halaman ${d.page} / ${d.total_pages})`;
+      if(paginText) paginText.textContent = `${d.page} / ${d.total_pages}`;
+
+      const btnPrev = document.getElementById('btn-queue-prev');
+      const btnNext = document.getElementById('btn-queue-next');
+      if(btnPrev) btnPrev.disabled = (d.page <= 1);
+      if(btnNext) btnNext.disabled = (d.page >= d.total_pages);
+
+      const items = d.items || [];
+      if(items.length === 0){
+        if(container) container.innerHTML = '<div style="text-align:center; padding:30px; color:#64748b;">Tidak ada data hadis yang cocok dengan filter.</div>';
+        return;
+      }
+
+      let tHtml = `
+        <table style="width:100%; border-collapse:collapse; font-size:12.5px;">
+          <thead>
+            <tr style="border-bottom:2px solid var(--border); text-align:left; background:var(--surface-subtle); color:var(--ink);">
+              <th style="padding:10px 12px; width:70px;">ID</th>
+              <th style="padding:10px 12px; width:130px;">Sumber & Derajat</th>
+              <th style="padding:10px 12px;">Preview Matan & Terjemahan</th>
+              <th style="padding:10px 12px; width:110px;">Status</th>
+              <th style="padding:10px 12px; width:110px; text-align:center;">Aksi</th>
+            </tr>
+          </thead>
+          <tbody>
+      `;
+
+      items.forEach(it => {
+        let statusBadge = '';
+        if(it.data_status === 'verified_audit'){
+          statusBadge = '<span class="badge-status" style="background:var(--emerald-light); color:var(--emerald); font-weight:700;"><span class="status-dot" style="background:#10b981;"></span> Lulus Audit</span>';
+        } else if(it.data_status === 'audit_reviewed'){
+          statusBadge = '<span class="badge-status" style="background:var(--gold-light); color:var(--gold); font-weight:700;"><span class="status-dot" style="background:#eab308;"></span> Perlu Ditinjau</span>';
+        } else if(it.data_status === 'audit_failed'){
+          statusBadge = '<span class="badge-status" style="background:var(--err-light); color:var(--err); font-weight:700;"><span class="status-dot" style="background:#ef4444;"></span> Gagal Audit</span>';
+        } else {
+          statusBadge = '<span class="badge-status" style="background:var(--surface-subtle); color:var(--mute); font-weight:700;"><span class="status-dot" style="background:#94a3b8;"></span> Hasil Riset</span>';
+        }
+
+        tHtml += `
+          <tr style="border-bottom:1px solid var(--border); transition:background 0.15s;" onmouseover="this.style.background='#f8fafc'" onmouseout="this.style.background='transparent'">
+            <td style="padding:10px 12px; font-weight:800; color:var(--ink);">#${it.id}</td>
+            <td style="padding:10px 12px;">
+              <div style="font-weight:700; color:var(--ink);">${escapeHtml(it.sumber || '-')}</div>
+              <div style="font-size:11px; color:#64748b;">${escapeHtml(it.status_lama || 'Shahih')} · ${escapeHtml(it.rawi_awal || '-')}</div>
+            </td>
+            <td style="padding:10px 12px;">
+              <div style="font-family:'Amiri',serif; font-size:15px; direction:rtl; text-align:right; margin-bottom:4px; color:var(--ink);">${escapeHtml(it.matan_preview || '')}...</div>
+              <div style="font-size:11.5px; color:#475569; line-height:1.4;">${escapeHtml(it.terjemah_preview || '')}...</div>
+            </td>
+            <td style="padding:10px 12px;">${statusBadge}</td>
+            <td style="padding:10px 12px; text-align:center; white-space:nowrap;">
+              <button class="btn btn-sm btn-primary" onclick="pilihHadisDariQueue(${it.id})" style="font-size:11px; padding:4px 8px; display:inline-flex; align-items:center; gap:4px;">
+                <svg class="svg-icon svg-icon-sm" viewBox="0 0 24 24"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+                <span>Audit</span>
+              </button>
+              <button class="btn btn-sm" onclick="bukaDetailAuditHadis(${it.id})" style="font-size:11px; padding:4px 8px; margin-left:4px; display:inline-flex; align-items:center; gap:4px; background:var(--surface); border:1px solid var(--border); color:var(--ink);">
+                <svg class="svg-icon svg-icon-sm" viewBox="0 0 24 24"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="16" y1="13" x2="8" y2="13"/><line x1="16" y1="17" x2="8" y2="17"/></svg>
+                <span>Detail</span>
+              </button>
+            </td>
+          </tr>
+        `;
+      });
+
+      tHtml += `</tbody></table>`;
+      if(container) container.innerHTML = tHtml;
+    })
+    .catch(err => {
+      if(container) container.innerHTML = `<div style="color:#ef4444; padding:20px;">Kesalahan jaringan: ${err.message}</div>`;
+    });
+}
+
+function gantiHalamanQueue(delta){
+  muatAntreanAudit(AUDIT_QUEUE_PAGE + delta);
+}
+
+function mulaiAuditUlangHadisGagal(){
+  const selModel = document.getElementById('audit-model-select');
+  const model = selModel ? selModel.value : 'cbai/deepseek-v4.1-flash';
+  const selConc = document.getElementById('batch-audit-resolver-concurrency');
+  const concurrency = parseInt(selConc ? selConc.value : (document.getElementById('batch-audit-concurrency')?.value || 1)) || 1;
+  const minScore = parseInt(document.getElementById('batch-audit-minscore').value) || 60;
+  const autoApply = document.getElementById('batch-audit-autoapply').checked;
+
+  if(!confirm('Mulai audit ulang untuk seluruh hadis yang berstatus gagal audit (audit_failed)?')){
+    return;
+  }
+
+  fetch('/api/audit/critical_batch_start', {
+    method: 'POST',
+    headers: {'Content-Type': 'application/json'},
+    body: JSON.stringify({
+      retry_failed: true,
+      limit: 1000,
+      concurrency: concurrency,
+      min_score: minScore,
+      auto_apply: autoApply,
+      model: model
+    })
+  })
+    .then(r => r.json())
+    .then(d => {
+      if(d.ok){
+        showToast(`✔ Worker Audit Ulang Hadis Gagal berhasil diluncurkan dengan PID ${d.pid}!`, 'ok', 4000);
+        pollBatchAuditStatus();
+        muatAuditStats();
+      } else {
+        showToast('Gagal memulai audit ulang: ' + (d.error || 'Terjadi kesalahan.'), 'err', 4500);
+      }
+    })
+    .catch(e => showToast('Koneksi gagal: ' + e.message, 'err', 4000));
+}
+
+function mulaiTahqiqHadisKuning(isSilent = false){
+  const selConc = document.getElementById('batch-audit-resolver-concurrency');
+  const concurrency = parseInt(selConc ? selConc.value : (document.getElementById('batch-audit-concurrency')?.value || 1)) || 1;
+  const minScore = parseInt(document.getElementById('batch-audit-minscore').value) || 75;
+  const autoApply = document.getElementById('batch-audit-autoapply').checked;
+  const selModel = document.getElementById('resolver-model-select');
+  const model = selModel ? selModel.value : 'XKiro/qwen/qwen3.8-max:free';
+
+  const selLimit = document.getElementById('batch-audit-resolver-limit');
+  const limit = parseInt(selLimit ? selLimit.value : (document.getElementById('batch-audit-limit')?.value || 1000)) || 1000;
+  const limitText = limit >= 38932 ? 'seluruh sisa hadis kuning' : `${Number(limit).toLocaleString('id-ID')} hadis kuning`;
+
+  if(!isSilent && !confirm(`Mulai Tahqiq Kritis untuk ${limitText} (audit_reviewed) menggunakan model ${model} dengan standar CAMeL Lab Romanization?`)){
+    return;
+  }
+
+  fetch('/api/audit/critical_batch_start', {
+    method: 'POST',
+    headers: {'Content-Type': 'application/json'},
+    body: JSON.stringify({
+      resolve_reviewed: true,
+      limit: limit,
+      concurrency: concurrency,
+      min_score: minScore,
+      auto_apply: autoApply,
+      model: model
+    })
+  })
+    .then(r => r.json())
+    .then(d => {
+      if(d.ok){
+        showToast(`Worker Mesin 2 via ${model} aktif (PID ${d.pid})!`, 'ok', 4000);
+        pollBatchAuditStatus();
+        muatAuditStats();
+      } else {
+        showToast('Gagal memulai Mesin 2: ' + (d.error || 'Terjadi kesalahan.'), 'err', 4500);
+      }
+    })
+    .catch(e => showToast('Koneksi gagal: ' + e.message, 'err', 4000));
+}
+
+let CURRENT_FAILED_PAGE = 1;
+function bukaModalHadisGagal(page){
+  if(page < 1) page = 1;
+  CURRENT_FAILED_PAGE = page;
+
+  const overlay = document.getElementById('saung-audit-modal-overlay');
+  const title = document.getElementById('saung-modal-title');
+  const body = document.getElementById('saung-modal-body');
+  if(!overlay || !body) return;
+
+  overlay.style.display = 'flex';
+  if(title) title.innerHTML = 'Daftar Hadis Gagal Audit (Perlu Diulang)';
+  body.innerHTML = '<div style="text-align:center; padding:30px; color:#64748b;">Memuat daftar hadis gagal...</div>';
+
+  fetch(`/api/audit/failed_list?page=${page}&limit=15`)
+    .then(r => r.json())
+    .then(d => {
+      if(!d.ok){
+        body.innerHTML = `<div style="color:#ef4444; padding:20px;">Gagal memuat: ${d.error || 'Kesalahan server'}</div>`;
+        return;
+      }
+      const items = d.items || [];
+      if(items.length === 0){
+        body.innerHTML = `
+          <div style="text-align:center; padding:40px 20px;">
+            <div style="font-size:36px; margin-bottom:12px;">🎉</div>
+            <div style="font-size:16px; font-weight:700; color:var(--ink);">Tidak Ada Hadis Gagal!</div>
+            <div style="font-size:13px; color:#64748b; margin-top:4px;">Semua hadis yang telah diaudit berstatus sukses atau belum diaudit.</div>
+          </div>
+        `;
+        return;
+      }
+
+      let h = `
+        <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:12px;">
+          <div style="font-size:13px; color:#64748b;">Total: <b>${d.total} hadis</b> berstatus audit_failed.</div>
+          <button class="btn btn-sm btn-primary" onclick="tutupAuditModal(); mulaiAuditUlangHadisGagal();" style="background:#ef4444; border-color:#dc2626; font-weight:700;">
+            Audit Ulang Semua (${d.total})
+          </button>
+        </div>
+        <table style="width:100%; border-collapse:collapse; font-size:12px;">
+          <thead>
+            <tr style="background:#f1f5f9; text-align:left; border-bottom:2px solid #cbd5e1;">
+              <th style="padding:8px 10px; width:65px;">ID</th>
+              <th style="padding:8px 10px; width:130px;">Sumber</th>
+              <th style="padding:8px 10px;">Ringkasan Teks & Alasan Error</th>
+              <th style="padding:8px 10px; width:90px; text-align:center;">Aksi</th>
+            </tr>
+          </thead>
+          <tbody>
+      `;
+
+      items.forEach(it => {
+        h += `
+          <tr style="border-bottom:1px solid #e2e8f0;">
+            <td style="padding:8px 10px; font-weight:800; color:var(--ink);">#${it.id}</td>
+            <td style="padding:8px 10px;">
+              <div style="font-weight:700; color:var(--ink);">${escapeHtml(it.sumber || '-')}</div>
+              <div style="font-size:10.5px; color:#64748b;">${escapeHtml(it.status_lama || 'Shahih')}</div>
+            </td>
+            <td style="padding:8px 10px;">
+              <div style="font-family:'Amiri',serif; font-size:13px; direction:rtl; text-align:right; margin-bottom:3px; color:#334155;">${escapeHtml(it.matan_preview || '')}...</div>
+              <div style="background:#fef2f2; border:1px solid #fecaca; border-radius:6px; padding:4px 8px; color:#991b1b; font-size:11px; margin-top:4px;">
+                <b>Error:</b> ${escapeHtml(it.last_error || 'Gagal format JSON / koneksi terputus')}
+              </div>
+            </td>
+            <td style="padding:8px 10px; text-align:center;">
+              <button class="btn btn-sm" onclick="tutupAuditModal(); pilihHadisDariQueue(${it.id})" style="font-size:11px; padding:4px 8px;">
+                Cek
+              </button>
+            </td>
+          </tr>
+        `;
+      });
+
+      h += `</tbody></table>`;
+      if(d.pages > 1){
+        h += `
+          <div style="display:flex; justify-content:space-between; align-items:center; margin-top:14px; padding-top:10px; border-top:1px solid #e2e8f0;">
+            <button class="btn btn-sm" onclick="bukaModalHadisGagal(${page-1})" ${page <= 1 ? 'disabled' : ''}>‹ Sebelumnya</button>
+            <span style="font-size:12px; color:#64748b; font-weight:600;">Halaman ${page} / ${d.pages}</span>
+            <button class="btn btn-sm" onclick="bukaModalHadisGagal(${page+1})" ${page >= d.pages ? 'disabled' : ''}>Berikutnya ›</button>
+          </div>
+        `;
+      }
+      body.innerHTML = h;
+    })
+    .catch(err => {
+      body.innerHTML = `<div style="color:#ef4444; padding:20px;">Gagal memuat: ${err.message}</div>`;
+    });
+}
+
+function bukaDetailAuditHadis(hid){
+  const overlay = document.getElementById('saung-audit-modal-overlay');
+  const title = document.getElementById('saung-modal-title');
+  const body = document.getElementById('saung-modal-body');
+  if(!overlay || !body) return;
+
+  overlay.style.display = 'flex';
+  if(title) title.innerHTML = `Detail Laporan Tahqiq Hadis #${hid}`;
+  body.innerHTML = '<div style="text-align:center; padding:30px; color:#64748b;">Memuat data audit hadis...</div>';
+
+  fetch(`/api/audit/detail?id=${hid}`)
+    .then(r => r.json())
+    .then(d => {
+      if(!d.ok){
+        body.innerHTML = `<div style="color:#ef4444; padding:20px;">Gagal: ${d.error || 'Data tidak ditemukan'}</div>`;
+        return;
+      }
+      const h = d.hadis || {};
+      const hist = (d.histories || [])[0] || {};
+      let pillars = {};
+      try { pillars = JSON.parse(hist.pillar_scores_json || '{}'); } catch(e){}
+
+      let badgeColor = '#047857';
+      let badgeBg = '#ecfdf5';
+      if(hist.verdict === 'KRITIS_SALAH'){ badgeColor = '#b91c1c'; badgeBg = '#fef2f2'; }
+      else if(hist.verdict === 'PERLU_REVISI'){ badgeColor = '#a16207'; badgeBg = '#fefce8'; }
+
+      let out = `
+        <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:14px; background:#f8fafc; padding:12px; border-radius:8px; border:1px solid #e2e8f0; flex-wrap:wrap; gap:8px;">
+          <div>
+            <div style="font-size:16px; font-weight:800; color:var(--ink);">Hadis #${h.id} — ${escapeHtml(h.sumber || '-')}</div>
+            <div style="font-size:12px; color:#64748b;">Rawi: ${escapeHtml(h.rawi_awal || '-')} · Status DB: <b>${escapeHtml(h.data_status || '-')}</b></div>
+          </div>
+          <div style="text-align:right;">
+            <span class="badge-status" style="background:${badgeBg}; color:${badgeColor}; font-weight:800; font-size:13px;">
+              Skor: ${hist.audit_score || '-'}/100 (${hist.verdict || 'TIDAK_DIKETAHUI'})
+            </span>
+            <div style="font-size:11px; color:#64748b; margin-top:3px;">Model: ${escapeHtml(hist.model_used || 'system')} · ${escapeHtml(hist.waktu || '')}</div>
+          </div>
+        </div>
+
+        <div style="display:grid; grid-template-columns:repeat(auto-fit, minmax(80px, 1fr)); gap:8px; margin-bottom:16px; text-align:center;">
+          <div style="background:#f1f5f9; padding:8px; border-radius:6px;"><div style="font-size:10.5px; color:#64748b;">Matan</div><div style="font-size:16px; font-weight:800; color:var(--ink);">${pillars.matan_ar || '-'}</div></div>
+          <div style="background:#f1f5f9; padding:8px; border-radius:6px;"><div style="font-size:10.5px; color:#64748b;">Terjemah</div><div style="font-size:16px; font-weight:800; color:var(--ink);">${pillars.terjemah || '-'}</div></div>
+          <div style="background:#f1f5f9; padding:8px; border-radius:6px;"><div style="font-size:10.5px; color:#64748b;">Sanad</div><div style="font-size:16px; font-weight:800; color:var(--ink);">${pillars.sanad || '-'}</div></div>
+          <div style="background:#f1f5f9; padding:8px; border-radius:6px;"><div style="font-size:10.5px; color:#64748b;">Derajat</div><div style="font-size:16px; font-weight:800; color:var(--ink);">${pillars.derajat || '-'}</div></div>
+          <div style="background:#f1f5f9; padding:8px; border-radius:6px;"><div style="font-size:10.5px; color:#64748b;">Fawaid</div><div style="font-size:16px; font-weight:800; color:var(--ink);">${pillars.fawaid || '-'}</div></div>
+        </div>
+
+        <div style="margin-bottom:14px;">
+          <label style="font-weight:700; font-size:12.5px; color:var(--ink);">Ringkasan Analisis Tahqiq:</label>
+          <div style="background:#f8fafc; border:1px solid #e2e8f0; border-radius:8px; padding:10px 14px; font-size:12.5px; color:#334155; line-height:1.5;">
+            ${escapeHtml(hist.summary_tahqiq || 'Tidak ada catatan kesimpulan.')}
+          </div>
+        </div>
+
+        <div style="margin-bottom:14px;">
+          <label style="font-weight:700; font-size:12.5px; color:var(--ink);">Lafaz Matan Arab:</label>
+          <div style="font-family:'Amiri',serif; font-size:16px; direction:rtl; text-align:right; background:#fffbeb; border:1px solid #fef3c7; border-radius:8px; padding:12px 14px; color:var(--ink); line-height:1.8;">
+            ${escapeHtml(h.matan_ar || '')}
+          </div>
+        </div>
+
+        <div style="margin-bottom:14px;">
+          <label style="font-weight:700; font-size:12.5px; color:var(--ink);">Terjemahan Indonesia Terkini:</label>
+          <div style="background:#f8fafc; border:1px solid #e2e8f0; border-radius:8px; padding:10px 14px; font-size:12.5px; color:var(--ink); line-height:1.6;">
+            ${escapeHtml(h.terjemah || '')}
+          </div>
+        </div>
+      `;
+      body.innerHTML = out;
+    })
+    .catch(err => {
+      body.innerHTML = `<div style="color:#ef4444; padding:20px;">Gagal: ${err.message}</div>`;
+    });
+}
+
+function tutupAuditModal(){
+  const overlay = document.getElementById('saung-audit-modal-overlay');
+  if(overlay) overlay.style.display = 'none';
+}
+
+function escapeHtml(str){
+  return String(str || '')
+    .replace(/&/g, '&amp;')
+    .replace(/</g, '&lt;')
+    .replace(/>/g, '&gt;')
+    .replace(/"/g, '&quot;');
+}
+
 // Inisialisasi awal saat halaman dibuka
 window.addEventListener('DOMContentLoaded', () => {
-  pindahNav('ai');
+  initTheme();
+  initResolverWorker();
+  pindahNav('audit');
   muatTemplateCount();
 });
 </script>
+
+<!-- MODAL OVERLAY GLOBAL UNTUK AUDIT -->
+<div id="saung-audit-modal-overlay" style="display:none; position:fixed; top:0; left:0; right:0; bottom:0; background:rgba(0,0,0,0.65); z-index:9999; align-items:center; justify-content:center; backdrop-filter:blur(4px);">
+  <div style="background:var(--surface); border-radius:12px; width:92%; max-width:850px; max-height:85vh; display:flex; flex-direction:column; box-shadow:0 20px 25px -5px rgba(0,0,0,0.4); border:1px solid var(--border); overflow:hidden;">
+    <div style="display:flex; justify-content:space-between; align-items:center; padding:14px 20px; border-bottom:1px solid var(--border); background:var(--surface-subtle);">
+      <h3 id="saung-modal-title" style="margin:0; font-size:15px; font-weight:800; color:var(--ink);">Detail Audit</h3>
+      <button onclick="tutupAuditModal()" style="background:transparent; border:none; font-size:22px; cursor:pointer; color:var(--mute); line-height:1;">&times;</button>
+    </div>
+    <div id="saung-modal-body" style="padding:20px; overflow-y:auto; flex:1; background:var(--surface); color:var(--ink);">
+      Memuat...
+    </div>
+  </div>
+</div>
 </body>
 </html>'''
 
 def db():
     con = sqlite3.connect(DB, timeout=60.0)
+    return con
+
+def get_db():
+    con = sqlite3.connect(DB, timeout=60.0)
+    con.row_factory = sqlite3.Row
     return con
 
 def esc(s):
@@ -4406,6 +6671,93 @@ class Handler(BaseHTTPRequestHandler):
             return
 
         q = parse_qs(u.query)
+
+        # Endpoint Critical Audit Stats
+        if u.path == '/api/audit/critical_stats':
+            stats = get_audit_summary_stats()
+            batch_status = get_audit_batch_status_data()
+            self._json({
+                'ok': True,
+                'stats': stats,
+                'batch_worker': batch_status
+            })
+            return
+
+        # Endpoint Hadis Audit Queue
+        if u.path == '/api/audit/hadis_queue':
+            p = max(1, int((q.get('page') or ['1'])[0]))
+            lim = min(50, max(5, int((q.get('limit') or ['15'])[0])))
+            f_status = (q.get('filter_status') or ['terjemah_ai'])[0]
+            srch = (q.get('search') or [''])[0].strip()
+            res = get_hadis_audit_queue(page=p, limit=lim, filter_status=f_status, search=srch)
+            self._json(res)
+            return
+
+        # Endpoint Critical Batch Status
+        if u.path == '/api/audit/critical_batch_status':
+            self._json(get_audit_batch_status_data())
+            return
+
+        # Endpoint Daftar Hadis Gagal Audit
+        if u.path == '/api/audit/failed_list':
+            p = max(1, int((q.get('page') or ['1'])[0]))
+            lim = min(100, max(5, int((q.get('limit') or ['20'])[0])))
+            conn = get_db()
+            try:
+                cur = conn.cursor()
+                offset = (p - 1) * lim
+                cur.execute("SELECT count(*) FROM hadis WHERE data_status = 'audit_failed'")
+                total_failed = cur.fetchone()[0]
+                cur.execute("""
+                    SELECT h.id, h.sumber, h.rawi_awal, h.status_lama,
+                           substr(h.matan_ar, 1, 140) as matan_preview,
+                           substr(h.terjemah, 1, 140) as terjemah_preview,
+                           (SELECT error_message FROM audit_history WHERE hadis_id = h.id AND status = 'failed' ORDER BY id DESC LIMIT 1) as last_error,
+                           (SELECT model_used FROM audit_history WHERE hadis_id = h.id AND status = 'failed' ORDER BY id DESC LIMIT 1) as last_model,
+                           (SELECT waktu FROM audit_history WHERE hadis_id = h.id AND status = 'failed' ORDER BY id DESC LIMIT 1) as failed_time
+                    FROM hadis h
+                    WHERE h.data_status = 'audit_failed'
+                    ORDER BY h.id ASC
+                    LIMIT ? OFFSET ?
+                """, (lim, offset))
+                rows = [dict(r) for r in cur.fetchall()]
+                self._json({
+                    'ok': True,
+                    'total': total_failed,
+                    'page': p,
+                    'limit': lim,
+                    'pages': max(1, (total_failed + lim - 1) // lim),
+                    'items': rows
+                })
+            finally:
+                conn.close()
+            return
+
+        # Endpoint Detail Inspeksi Audit Hadis
+        if u.path == '/api/audit/detail':
+            hid = int((q.get('id') or ['0'])[0])
+            conn = get_db()
+            try:
+                cur = conn.cursor()
+                cur.execute("SELECT * FROM hadis WHERE id = ?", (hid,))
+                h_row = cur.fetchone()
+                if not h_row:
+                    self._json({'ok': False, 'error': f'Hadis ID {hid} tidak ditemukan'}, 404)
+                    return
+                cur.execute("""
+                    SELECT * FROM audit_history 
+                    WHERE hadis_id = ? 
+                    ORDER BY id DESC LIMIT 5
+                """, (hid,))
+                histories = [dict(r) for r in cur.fetchall()]
+                self._json({
+                    'ok': True,
+                    'hadis': dict(h_row),
+                    'histories': histories
+                })
+            finally:
+                conn.close()
+            return
 
         # Endpoint Live Batch Status
         if u.path == '/api/batch/status':
@@ -4819,11 +7171,183 @@ class Handler(BaseHTTPRequestHandler):
         self._json({'error': 'path tidak dikenal'}, 404); con.close()
 
     def do_POST(self):
-        global BATCH_PROCESS
+        global BATCH_PROCESS, AUDIT_PROCESS
         n = int(self.headers.get('Content-Length', 0))
         body = json.loads(self.rfile.read(n) or b'{}')
         u = urlparse(self.path)
         con = db()
+
+        # Endpoint Single Hadis Critical Audit Evaluation
+        if u.path == '/api/audit/single_eval':
+            hid = body.get('hadis_id')
+            model = body.get('model')
+            if not hid:
+                self._json({'ok': False, 'error': 'ID Hadis wajib disertakan.'}, 400)
+                con.close()
+                return
+            try:
+                res = audit_single_hadis(int(hid), model=model)
+                self._json(res)
+            except Exception as e:
+                self._json({'ok': False, 'error': str(e)}, 500)
+            finally:
+                con.close()
+            return
+
+        # Endpoint Apply Remediation from Audit
+        if u.path == '/api/audit/apply_fix':
+            hid = body.get('hadis_id')
+            remediation = body.get('remediation')
+            model = body.get('model', 'system')
+            if not hid or not remediation:
+                self._json({'ok': False, 'error': 'ID Hadis dan data remediasi wajib diisi.'}, 400)
+                con.close()
+                return
+            try:
+                res = apply_remediation(int(hid), remediation, auditor_model=model)
+                self._json(res)
+            except Exception as e:
+                self._json({'ok': False, 'error': str(e)}, 500)
+            finally:
+                con.close()
+            return
+
+        # Endpoint Critical Batch Start
+        if u.path == '/api/audit/critical_batch_start':
+            global AUDIT_PROCESS, AUDIT_RESOLVER_PROCESS, AUDIT_RETRY_PROCESS
+            retry_failed = bool(body.get('retry_failed', False))
+            resolve_reviewed = bool(body.get('resolve_reviewed', False))
+            
+            if retry_failed:
+                target_engine = 'retry'
+            elif resolve_reviewed:
+                target_engine = 'resolver'
+            else:
+                target_engine = 'primary'
+
+            if target_engine == 'retry':
+                if is_retry_audit_running():
+                    self._json({'ok': False, 'error': f'Worker Retry Gagal sudah aktif dengan PID {AUDIT_RETRY_PROCESS.pid}'}, 400)
+                    con.close()
+                    return
+            elif target_engine == 'resolver':
+                if is_resolver_audit_running():
+                    self._json({'ok': False, 'error': f'Tahqiq Hadis Kuning sudah aktif dengan PID {AUDIT_RESOLVER_PROCESS.pid}'}, 400)
+                    con.close()
+                    return
+            else:
+                if is_primary_audit_running():
+                    self._json({'ok': False, 'error': f'Batch Auditor Korpus Utama sudah aktif dengan PID {AUDIT_PROCESS.pid}'}, 400)
+                    con.close()
+                    return
+
+            limit = int(body.get('limit', 50))
+            concurrency = int(body.get('concurrency', 3))
+            model = (body.get('model') or '').strip()
+            auto_apply = bool(body.get('auto_apply', True))
+            min_score = int(body.get('min_score', 60))
+            start_id = body.get('start_id')
+
+            cmd = [
+                sys.executable, 
+                os.path.join(ROOT, 'pipeline', 'critical_batch_auditor.py'), 
+                '--limit', str(limit), 
+                '--min-score', str(min_score),
+                '--concurrency', str(concurrency)
+            ]
+            if target_engine == 'retry':
+                cmd.append('--retry-failed')
+                chosen_log_file = AUDIT_RETRY_LOG_FILE
+                header_title = "RETRY FAILED HADITH"
+                if not model:
+                    model = 'cbai/deepseek-v4.1-flash'
+            elif target_engine == 'resolver':
+                cmd.append('--resolve-reviewed')
+                chosen_log_file = AUDIT_RESOLVER_LOG_FILE
+                header_title = "TAHQIQ HADIS KUNING (RESOLVER)"
+                if not model:
+                    model = 'qd/qfmodel'
+            else:
+                chosen_log_file = AUDIT_LOG_FILE
+                header_title = "PRIMARY BATCH AUDIT"
+
+            if not auto_apply:
+                cmd.append('--no-apply')
+            if model:
+                cmd.extend(['--model', model])
+            if start_id is not None:
+                cmd.extend(['--start-id', str(start_id)])
+
+            try:
+                log_fp = open(chosen_log_file, 'a', encoding='utf-8')
+                log_fp.write(f"\n--- [START {header_title} at {time.strftime('%Y-%m-%d %H:%M:%S')}] limit={limit} model={model} auto_apply={auto_apply} ---\n")
+                log_fp.flush()
+                proc = subprocess.Popen(
+                    cmd,
+                    cwd=ROOT,
+                    stdout=log_fp,
+                    stderr=subprocess.STDOUT
+                )
+                if target_engine == 'retry':
+                    AUDIT_RETRY_PROCESS = proc
+                elif target_engine == 'resolver':
+                    AUDIT_RESOLVER_PROCESS = proc
+                else:
+                    AUDIT_PROCESS = proc
+                self._json({'ok': True, 'pid': proc.pid, 'engine': target_engine})
+            except Exception as e:
+                self._json({'ok': False, 'error': str(e)}, 500)
+            finally:
+                con.close()
+            return
+
+        # Endpoint Critical Batch Stop
+        if u.path == '/api/audit/critical_batch_stop':
+            target_to_stop = body.get('target', 'all')  # 'primary', 'resolver', 'retry', 'all'
+            stopped_msgs = []
+
+            def _kill_proc(proc):
+                if not proc or proc.poll() is not None:
+                    return None
+                pid = proc.pid
+                try:
+                    if sys.platform == 'win32':
+                        subprocess.run(['taskkill', '/F', '/T', '/PID', str(pid)], capture_output=True)
+                    else:
+                        import signal
+                        try:
+                            os.kill(pid, signal.SIGTERM)
+                            time.sleep(0.3)
+                            if proc.poll() is None:
+                                os.kill(pid, signal.SIGKILL)
+                        except ProcessLookupError:
+                            pass
+                except Exception:
+                    try:
+                        proc.kill()
+                    except Exception:
+                        pass
+                return pid
+
+            if target_to_stop in ('primary', 'all') and is_primary_audit_running():
+                pid = _kill_proc(AUDIT_PROCESS)
+                AUDIT_PROCESS = None
+                stopped_msgs.append(f"Mesin Korpus Utama (PID {pid}) dihentikan")
+
+            if target_to_stop in ('resolver', 'all') and is_resolver_audit_running():
+                pid = _kill_proc(AUDIT_RESOLVER_PROCESS)
+                AUDIT_RESOLVER_PROCESS = None
+                stopped_msgs.append(f"Mesin Tahqiq Hadis Kuning (PID {pid}) dihentikan")
+
+            if target_to_stop in ('retry', 'all') and is_retry_audit_running():
+                pid = _kill_proc(AUDIT_RETRY_PROCESS)
+                AUDIT_RETRY_PROCESS = None
+                stopped_msgs.append(f"Worker Retry Gagal (PID {pid}) dihentikan")
+
+            msg = " & ".join(stopped_msgs) if stopped_msgs else "Tidak ada worker yang aktif."
+            self._json({'ok': True, 'message': msg})
+            con.close()
+            return
 
         # Endpoint Audit Scan Global
         if u.path == '/api/audit/scan':
