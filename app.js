@@ -2217,6 +2217,10 @@ function gambarPohonTasyjir(pohon) {
         <span class="tasyjir-zoom-val" id="tasyjir-zoom-val">100%</span>
         <button type="button" class="tasyjir-zoom-btn" onclick="zoomTasyjir(1,this)" title="Perbesar" aria-label="Perbesar pohon">+</button>
         <button type="button" class="tasyjir-zoom-btn tasyjir-zoom-reset" onclick="zoomTasyjir(0,this)" title="Kembalikan ukuran" aria-label="Kembalikan ukuran pohon">&#8635;</button>
+        <button type="button" class="tasyjir-zoom-btn tasyjir-fullscreen-btn" onclick="toggleTasyjirFullscreen(this)" title="Mode Layar Penuh" aria-label="Mode Layar Penuh">
+          <svg class="tasyjir-fs-icon-open" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M8 3H5a2 2 0 0 0-2 2v3m18 0V5a2 2 0 0 0-2-2h-3m0 18h3a2 2 0 0 0 2-2v-3M3 16v3a2 2 0 0 0 2 2h3"/></svg>
+          <svg class="tasyjir-fs-icon-close" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" style="display:none;"><path d="M8 3v3a2 2 0 0 1-2 2H3m18 0h-3a2 2 0 0 1-2-2V3m0 18v-3a2 2 0 0 1 2-2h3M3 16h3a2 2 0 0 1 2 2v3"/></svg>
+        </button>
       </div>
       <div class="tasyjir-scroll">
         <div class="tasyjir-scale" id="tasyjir-scale" data-w="${W}" data-h="${H}" style="width:${W}px; height:${H}px;">
@@ -2260,6 +2264,34 @@ function zoomTasyjir(arah, btn) {
   skala.style.height = (h * now) + 'px';
   const label = (wrap && wrap.querySelector('.tasyjir-zoom-val')) || document.getElementById('tasyjir-zoom-val');
   if (label) label.textContent = Math.round(now * 100) + '%';
+}
+
+function toggleTasyjirFullscreen(btn) {
+  const wrap = btn && btn.closest ? btn.closest('.tasyjir-wrap') : document.querySelector('.tasyjir-wrap');
+  if (!wrap) return;
+  const isFs = wrap.classList.toggle('is-fullscreen');
+  const openIcon = wrap.querySelector('.tasyjir-fs-icon-open');
+  const closeIcon = wrap.querySelector('.tasyjir-fs-icon-close');
+  if (openIcon && closeIcon) {
+    openIcon.style.display = isFs ? 'none' : '';
+    closeIcon.style.display = isFs ? 'inline-block' : 'none';
+  }
+  if (btn) {
+    btn.setAttribute('title', isFs ? 'Tutup Layar Penuh (Esc)' : 'Mode Layar Penuh');
+    btn.setAttribute('aria-label', isFs ? 'Tutup Layar Penuh' : 'Mode Layar Penuh');
+  }
+  if (isFs) {
+    document.body.style.overflow = 'hidden';
+    const onEsc = function(e) {
+      if (e.key === 'Escape' && wrap.classList.contains('is-fullscreen')) {
+        toggleTasyjirFullscreen(btn);
+        window.removeEventListener('keydown', onEsc);
+      }
+    };
+    window.addEventListener('keydown', onEsc);
+  } else {
+    document.body.style.overflow = '';
+  }
 }
 
 // ==========================================================================
@@ -3936,15 +3968,27 @@ function buildCardDetailContent(h, q = "") {
   `;
 
   if (branchChains.length > 0) {
-    // Jalur percabangan tidak digambar di sini — semuanya di tab Takhrij & Tasyjir.
-    // Tab Sanad tetap fokus pada rantai utama, jadi di sini hanya penunjuk ringkas.
-    // Catatan: tombol ini dulu mencari `.tab-btn[data-tab=...]` padahal atribut itu
-    // tidak pernah ada, sehingga tombolnya tidak berfungsi. Kini mencari lewat teks
-    // tombolnya, dengan pengaman bila tidak ditemukan.
+    // Jalur percabangan digambar di tab Takhrij & Tasyjir.
+    // Banner ini menghubungkan tab Sanad ke pohon tasyjir lengkap dengan visual terpadu.
     sanadTreeHtml += `
-      <div class="sanad-jalur-penunjuk">
-        <span>Ada <strong>${branchChains.length} riwayat lain</strong> untuk riwayat ini.</span>
-        <button type="button" onclick="event.stopPropagation(); bukaTabTakhrij(this);">Lihat pohon jalur &rarr;</button>
+      <div class="sanad-jalur-penunjuk sanad-jalur-penunjuk-v2" onclick="event.stopPropagation(); bukaTabTakhrij(this);" role="button" tabindex="0" title="Buka pohon silsilah lengkap (Tasyjir at-Turuq) di tab Takhrij">
+        <div class="sanad-jalur-penunjuk-info">
+          <div class="sanad-jalur-penunjuk-icon-box">
+            <svg class="sanad-jalur-penunjuk-icon" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <line x1="6" y1="3" x2="6" y2="15"></line>
+              <circle cx="18" cy="6" r="3"></circle>
+              <circle cx="6" cy="18" r="3"></circle>
+              <path d="M18 9a9 9 0 0 1-9 9"></path>
+            </svg>
+          </div>
+          <div>
+            <div class="sanad-jalur-penunjuk-title">Tersedia Silsilah Pohon Sanad (Tasyjīr al-Ṭuruq)</div>
+            <div class="sanad-jalur-penunjuk-sub">Ditemukan <strong>${branchChains.length} riwayat paralel</strong> dengan titik temu perawi (madār).</div>
+          </div>
+        </div>
+        <button type="button" class="sanad-jalur-penunjuk-btn" onclick="event.stopPropagation(); bukaTabTakhrij(this);" aria-label="Buka pohon silsilah lengkap di tab Takhrij">
+          Buka Pohon &rarr;
+        </button>
       </div>
     `;
   }
