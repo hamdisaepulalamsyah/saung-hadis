@@ -3388,6 +3388,20 @@ function buildSanadOrbChain(chain, weakestIndex, mode) {
 /**
  * Legenda orb (keterangan warna/bentuk) — membantu pembacaan graph sanad.
  */
+// Potong teks pada batas KATA, bukan batas huruf.
+// Sebelumnya beberapa tempat memakai substring(0, N) sehingga kalimat bisa
+// terputus di tengah kata ("...Barangsi..."). Elipsis hanya ditambahkan bila
+// teks memang benar-benar dipotong.
+function potongDiBatasKata(teks, maks) {
+  const s = String(teks == null ? '' : teks).trim();
+  if (s.length <= maks) return s;
+  const potong = s.slice(0, maks);
+  const spasi = potong.lastIndexOf(' ');
+  // Kalau tidak ada spasi sama sekali (satu kata sangat panjang), pakai
+  // potongan apa adanya supaya teks tidak hilang seluruhnya.
+  return (spasi > maks * 0.5 ? potong.slice(0, spasi) : potong).replace(/[,;:.\s]+$/, '') + '…';
+}
+
 function buildCard(h, q = "") {
   h.terjemah = h.terjemah || '';
   h.arabic = h.arabic || '';
@@ -3409,7 +3423,7 @@ function buildCard(h, q = "") {
   if (isUntranslated) {
     highlightedShortTerjemah = `<span style="color: var(--studio-muted); font-style: italic;">Terjemahan resmi belum tersedia dalam korpus mu‘tamad.</span>`;
   } else {
-    const shortTransText = h.terjemah.substring(0, 140) + (h.terjemah.length > 140 ? '...' : '');
+    const shortTransText = potongDiBatasKata(h.terjemah, 140);
     const formatted = q ? highlightIndonesian(shortTransText, q) : escapeHtml(shortTransText);
     highlightedShortTerjemah = parseInlineMarkdown(formatted);
   }
@@ -3815,7 +3829,7 @@ function buildCardDetailContent(h, q = "") {
         : (p.kitab ? getIndoBookName(p.kitab, '')
           : (ph.sources && ph.sources[0] ? String(ph.sources[0]).replace(/\s*No\..*$/, '') : 'Hadis'));
       const noLabel = firstM && firstM.no ? ` No. ${firstM.no}` : (p.no ? ` No. ${p.no}` : '');
-      const snippet = (ph.terjemah || "").substring(0, 90) + ((ph.terjemah || "").length > 90 ? '...' : '');
+      const snippet = potongDiBatasKata(ph.terjemah || "", 90);
       const simPct = Math.round((p.skor || 1) * 100);
       
       // ISTILAH NETRAL (v174). Sebelumnya baris ini menulis "Turuq penguat
@@ -4367,7 +4381,7 @@ async function toggleCard(headerEl) {
             headerArEl.innerHTML = q ? highlightArabic(h.arabic, q) : escapeHtml(h.arabic);
           }
           if (headerTrEl && h.terjemah) {
-            const shortText = h.terjemah.substring(0, 130) + (h.terjemah.length > 130 ? '...' : '');
+            const shortText = potongDiBatasKata(h.terjemah, 130);
             headerTrEl.innerHTML = `"${q ? highlightIndonesian(shortText, q) : escapeHtml(shortText)}"`;
           }
           
@@ -5157,6 +5171,7 @@ function openRawiProfile(keyEnc) {
         <button onclick="closeRawiProfile()" style="background:none; border:none; font-size:18px; cursor:pointer; color:var(--studio-muted); padding:4px;">✕</button>
       </div>
       <div id="rawi-bio-section" style="margin-bottom:1rem;"></div>
+      <div id="rawi-jarh-action-section"></div>
       <div style="display:flex; gap:6px; flex-wrap:wrap; margin-bottom:1.25rem;">
         ${books.map(b => `<span style="font-size:11px; padding:3px 10px; border-radius: var(--radius-2xl); background:var(--studio-accent-subtle); color:var(--studio-accent); font-weight:600;">${escapeHtml(b)}</span>`).join('')}
       </div>
@@ -5175,6 +5190,20 @@ function openRawiProfile(keyEnc) {
   overlay.style.display = 'block';
   loadRawiProfileHadiths(ids, name);
   renderRawiBio(name);
+  fetchRawiJarhData(name, '').then(turats => {
+    const actSec = document.getElementById('rawi-jarh-action-section');
+    if (actSec && turats) {
+      const jCount = (turats.jarh || []).length;
+      const gCount = (turats.guru || []).length;
+      actSec.innerHTML = `
+        <button type="button" class="export-btn" style="width: 100%; margin-bottom: 1.25rem; min-height: 42px; display: flex; align-items: center; justify-content: center; gap: 8px; background: var(--studio-accent-subtle); border-color: var(--studio-accent-border); color: var(--studio-accent); font-weight: 700; cursor: pointer;" onclick="closeRawiProfile(); showRawiDetail('${escapeJsString(name)}', '${escapeJsString(turats.nama_ar || '')}', '${escapeJsString(role)}', '${escapeJsString(v[1] || '')}');">
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="16" y1="13" x2="8" y2="13"/><line x1="16" y1="17" x2="8" y2="17"/></svg>
+          Buka Jarh wa Ta'dil Turats (${jCount} Riwayat Naqd) & Guru (${gCount})
+        </button>
+      `;
+    }
+  });
+
 }
 
 function findBio(nama) {
@@ -6303,7 +6332,7 @@ async function openHadithFromJelajah(id, skipPush = false) {
             headerArEl.innerHTML = q ? highlightArabic(hadis.arabic, q) : escapeHtml(hadis.arabic);
           }
           if (headerTrEl && hadis.terjemah) {
-            const shortText = hadis.terjemah.substring(0, 130) + (hadis.terjemah.length > 130 ? '...' : '');
+            const shortText = potongDiBatasKata(hadis.terjemah, 130);
             headerTrEl.innerHTML = `"${q ? highlightIndonesian(shortText, q) : escapeHtml(shortText)}"`;
           }
           
@@ -6535,6 +6564,107 @@ const CRED_EXPLANATION = {
   }
 };
 
+// ==========================================================================
+// DATA ENGINE: JARH WA TA'DIL & PROFIL PERAWI TURATS (OPSI B)
+// ==========================================================================
+let JARH_PETA = null;
+let JARH_PETA_LOADING = null;
+const JARH_CHUNKS = {};
+let currentRawiModalReq = 0;
+
+function ensureJarhPetaLoaded() {
+  if (JARH_PETA) return Promise.resolve(JARH_PETA);
+  if (JARH_PETA_LOADING) return JARH_PETA_LOADING;
+  JARH_PETA_LOADING = fetch(`${getAppRoot()}chunks/jarh_peta.json`)
+    .then(r => {
+      if (!r.ok) throw new Error("Gagal mengunduh peta Jarh");
+      return r.json();
+    })
+    .then(data => {
+      JARH_PETA = data;
+      JARH_PETA_LOADING = null;
+      return JARH_PETA;
+    })
+    .catch(err => {
+      console.warn("jarh_peta.json tidak tersedia:", err);
+      JARH_PETA_LOADING = null;
+      return null;
+    });
+  return JARH_PETA_LOADING;
+}
+
+function fetchRawiJarhData(nameTr, nameAr) {
+  return ensureJarhPetaLoaded().then(peta => {
+    if (!peta) return null;
+    
+    const normAr = s => {
+      if (!s) return "";
+      return s.replace(/[\u064B-\u065F\u0670]/g, '')
+              .replace(/[إأآ]/g, 'ا')
+              .replace(/ى/g, 'ي')
+              .replace(/ة/g, 'ه')
+              .split(/\s+/).join(' ').trim();
+    };
+    const normTr = s => {
+      if (!s) return "";
+      let t = s.toLowerCase().replace(/['’ʿʾ`‘]/g, '');
+      t = t.replace(/\b(ibn|bin|binti|bnt|abu|abi|al|abd|b)\b/g, ' ');
+      return t.replace(/\s+/g, '').trim();
+    };
+
+    let loc = null;
+    if (nameTr) {
+      const trClean = nameTr.toLowerCase().trim();
+      const trNorm = normTr(nameTr);
+      if (peta[trClean]) loc = peta[trClean];
+      else if (peta[trNorm]) loc = peta[trNorm];
+    }
+    if (!loc && nameAr) {
+      const arClean = nameAr.trim();
+      const arNorm = normAr(nameAr);
+      if (peta[arClean]) loc = peta[arClean];
+      else if (peta[arNorm]) loc = peta[arNorm];
+    }
+    
+    if (!loc) return null;
+    const [bucket, rawiId] = loc;
+    
+    if (JARH_CHUNKS[bucket]) {
+      return JARH_CHUNKS[bucket][String(rawiId)] || null;
+    }
+    
+    return fetch(`${getAppRoot()}chunks/jarh_${bucket}.json`)
+      .then(r => {
+        if (!r.ok) throw new Error(`Gagal unduh chunk jarh_${bucket}`);
+        return r.json();
+      })
+      .then(chunkData => {
+        JARH_CHUNKS[bucket] = chunkData;
+        return chunkData[String(rawiId)] || null;
+      })
+      .catch(err => {
+        console.warn("Gagal memuat chunk jarh:", err);
+        return null;
+      });
+  });
+}
+
+function switchRawiTab(tabId) {
+  const tabs = ['bio', 'jarh', 'guru'];
+  tabs.forEach(t => {
+    const btn = document.getElementById(`rawi-tab-${t}`);
+    const pane = document.getElementById(`rawi-pane-${t}`);
+    if (btn) {
+      if (t === tabId) btn.classList.add('active');
+      else btn.classList.remove('active');
+    }
+    if (pane) {
+      if (t === tabId) pane.style.display = 'block';
+      else pane.style.display = 'none';
+    }
+  });
+}
+
 // 1. DETAIL PERAWI (MODAL ON DESKTOP, BOTTOM SHEET ON MOBILE §79 & §93)
 function showRawiDetail(nameTr, nameAr, role, status) {
   const normStatus = (status || '').toLowerCase();
@@ -6551,24 +6681,60 @@ function showRawiDetail(nameTr, nameAr, role, status) {
   else if (normStatus === 'dhaif') badgeClass = "rc-dhaif";
 
   const cleanNameEscaped = escapeJsString(nameTr);
+  const thisReq = ++currentRawiModalReq;
 
   const rawiHtml = `
-    <div style="text-align: center; padding-top: 6px; margin-bottom: 20px;">
+    <div style="text-align: center; padding-top: 6px; margin-bottom: 16px;">
       <div style="font-size: 11px; font-weight: 700; color: var(--studio-muted); text-transform: uppercase; letter-spacing: 0.08em; margin-bottom: 8px;">Profil Perawi Jalur Sanad</div>
-      <div class="arabic" style="font-size: 32px; color: var(--studio-accent); margin-bottom: 8px; font-weight: normal; line-height: 1.25;">${escapeHtml(nameAr || "---")}</div>
-      <h3 style="font-size: 18px; font-weight: 700; color: var(--studio-primary); margin: 0 0 4px 0; letter-spacing: -0.02em;">${escapeHtml(nameTr)}</h3>
-      <div style="font-size: 12px; color: var(--studio-muted); font-weight: 500; text-transform: uppercase; letter-spacing: 0.04em;">${escapeHtml(role)}</div>
-    </div>
-    
-    <div style="background: var(--studio-deck); border: 1px solid var(--studio-border); border-radius: var(--radius-lg); padding: 16px; margin-bottom: 20px;">
-      <div style="display: flex; align-items: center; gap: 8px; margin-bottom: 8px;">
+      <div class="arabic" style="font-size: 30px; color: var(--studio-accent); margin-bottom: 6px; font-weight: normal; line-height: 1.3;">${escapeHtml(nameAr || "---")}</div>
+      <h3 style="font-size: 18px; font-weight: 700; color: var(--studio-primary); margin: 0 0 6px 0; letter-spacing: -0.02em;">${escapeHtml(nameTr)}</h3>
+      <div style="display: flex; align-items: center; justify-content: center; gap: 8px; flex-wrap: wrap;">
         <span class="rawi-cred ${badgeClass}" style="margin: 0; font-size: 11px; padding: 3px 10px; font-weight: 700;">${getCredLabel(status)}</span>
-        <span style="font-size: 13px; font-weight: 700; color: var(--studio-primary);">${expl.label}</span>
+        <span style="font-size: 12px; color: var(--studio-muted); font-weight: 600; text-transform: uppercase; letter-spacing: 0.04em;">${escapeHtml(role)}</span>
       </div>
-      <p style="font-size: 13px; line-height: 1.55; color: var(--studio-secondary); margin: 0;">${expl.desc}</p>
+    </div>
+
+    <!-- Tabs Navigasi -->
+    <div class="rawi-tabs" role="tablist">
+      <button type="button" class="rawi-tab-btn active" id="rawi-tab-bio" onclick="switchRawiTab('bio')">
+        Profil & Nasab
+      </button>
+      <button type="button" class="rawi-tab-btn" id="rawi-tab-jarh" onclick="switchRawiTab('jarh')">
+        Jarh wa Ta'dil <span class="rawi-tab-count" id="rawi-tab-jarh-count">...</span>
+      </button>
+      <button type="button" class="rawi-tab-btn" id="rawi-tab-guru" onclick="switchRawiTab('guru')">
+        Guru Talaqqi <span class="rawi-tab-count" id="rawi-tab-guru-count">...</span>
+      </button>
+    </div>
+
+    <!-- Tab 1: Bio & Nasab -->
+    <div id="rawi-pane-bio" class="rawi-tab-pane">
+      <div style="background: var(--studio-deck); border: 1px solid var(--studio-border); border-radius: var(--radius-lg); padding: 14px 16px; margin-bottom: 14px;">
+        <div style="display: flex; align-items: center; gap: 8px; margin-bottom: 6px;">
+          <span style="font-size: 13px; font-weight: 700; color: var(--studio-primary);">${expl.label}</span>
+        </div>
+        <p style="font-size: 13px; line-height: 1.55; color: var(--studio-secondary); margin: 0;">${expl.desc}</p>
+      </div>
+      <div id="rawi-turats-bio">
+        <div style="text-align: center; padding: 16px; color: var(--studio-muted); font-size: 12px;">Memeriksa biografi turats...</div>
+      </div>
+    </div>
+
+    <!-- Tab 2: Jarh wa Ta'dil -->
+    <div id="rawi-pane-jarh" class="rawi-tab-pane" style="display: none;">
+      <div id="rawi-turats-jarh">
+        <div style="text-align: center; padding: 20px; color: var(--studio-muted); font-size: 13px;">Memuat penilaian Jarh wa Ta'dil...</div>
+      </div>
+    </div>
+
+    <!-- Tab 3: Guru Talaqqi -->
+    <div id="rawi-pane-guru" class="rawi-tab-pane" style="display: none;">
+      <div id="rawi-turats-guru">
+        <div style="text-align: center; padding: 20px; color: var(--studio-muted); font-size: 13px;">Memuat daftar guru periwayatan...</div>
+      </div>
     </div>
     
-    <div style="display: flex; gap: 10px; flex-wrap: wrap;">
+    <div style="display: flex; gap: 10px; flex-wrap: wrap; margin-top: 20px; padding-top: 14px; border-top: 1px solid var(--studio-border);">
       <button class="pg-btn" style="flex: 1; min-height: 44px; padding: 10px 14px; font-size: 13px; font-weight: 600; display: flex; align-items: center; justify-content: center; gap: 6px;" onclick="searchHadithByRawi('${cleanNameEscaped}')">
         <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg> Cari Riwayat Perawi Ini
       </button>
@@ -6584,31 +6750,223 @@ function showRawiDetail(nameTr, nameAr, role, status) {
   // Mobile (<768px): tampilkan via Universal Bottom Sheet (§79 & §93)
   if (window.innerWidth <= 768) {
     openBottomSheet("Profil Perawi", rawiHtml);
-    return;
+  } else {
+    // Desktop: tampilkan via Modal Dinamis (dibuat hanya saat diklik)
+    let modal = document.getElementById('rawi-modal');
+    if (!modal) {
+      modal = document.createElement('div');
+      modal.id = 'rawi-modal';
+      modal.className = 'modal-overlay';
+      modal.onclick = closeRawiModal;
+      modal.innerHTML = `
+        <div class="modal-content" onclick="event.stopPropagation()">
+          <button class="modal-close-btn" onclick="closeRawiModal()">&times;</button>
+          <div id="rawi-modal-body"></div>
+        </div>
+      `;
+      document.body.appendChild(modal);
+    }
+    const body = document.getElementById('rawi-modal-body');
+    if (body) {
+      body.innerHTML = rawiHtml;
+    }
+    modal.style.display = 'flex';
+    modal.classList.add('active');
   }
 
-  // Desktop: tampilkan via Modal Dinamis (dibuat hanya saat diklik)
-  let modal = document.getElementById('rawi-modal');
-  if (!modal) {
-    modal = document.createElement('div');
-    modal.id = 'rawi-modal';
-    modal.className = 'modal-overlay';
-    modal.onclick = closeRawiModal;
-    modal.innerHTML = `
-      <div class="modal-content" onclick="event.stopPropagation()">
-        <button class="modal-close-btn" onclick="closeRawiModal()">&times;</button>
-        <div id="rawi-modal-body"></div>
-      </div>
-    `;
-    document.body.appendChild(modal);
-  }
-  const body = document.getElementById('rawi-modal-body');
-  if (body) {
-    body.innerHTML = rawiHtml;
-  }
-  modal.style.display = 'flex';
-  modal.classList.add('active');
+  // Muat data turats secara asinkron
+  fetchRawiJarhData(nameTr, nameAr).then(turats => {
+    if (thisReq !== currentRawiModalReq) return;
+    
+    const countJarhEl = document.getElementById('rawi-tab-jarh-count');
+    const countGuruEl = document.getElementById('rawi-tab-guru-count');
+    const bioEl = document.getElementById('rawi-turats-bio');
+    const jarhEl = document.getElementById('rawi-turats-jarh');
+    const guruEl = document.getElementById('rawi-turats-guru');
+
+    if (turats) {
+      const jarhList = turats.jarh || [];
+      const guruList = turats.guru || [];
+      if (countJarhEl) countJarhEl.textContent = jarhList.length;
+      if (countGuruEl) countGuruEl.textContent = guruList.length;
+
+      // 1. Render Bio & Nasab
+      if (bioEl) {
+        let bioContent = `
+          <div class="rawi-bio-meta-row">
+            <div class="rawi-bio-meta-item">
+              <div class="rawi-bio-meta-label">Tabaqah</div>
+              <div class="rawi-bio-meta-val">${escapeHtml(turats.tabaqa || '-')}</div>
+            </div>
+            <div class="rawi-bio-meta-item">
+              <div class="rawi-bio-meta-label">Kunyah / Laqab</div>
+              <div class="rawi-bio-meta-val">${escapeHtml(turats.kunyah || turats.laqab || '-')}</div>
+            </div>
+            <div class="rawi-bio-meta-item">
+              <div class="rawi-bio-meta-label">Wafat</div>
+              <div class="rawi-bio-meta-val">${turats.wafat ? turats.wafat + ' H' : '-'}</div>
+            </div>
+            <div class="rawi-bio-meta-item">
+              <div class="rawi-bio-meta-label">Kota Asal / Wafat</div>
+              <div class="rawi-bio-meta-val">${escapeHtml(turats.kota_wafat || turats.kota_tinggal || '-')}</div>
+            </div>
+          </div>
+        `;
+
+        if (turats.nasab) {
+          bioContent += `
+            <div style="background: var(--studio-surface); border: 1px solid var(--studio-border); border-radius: var(--radius-md); padding: 10px 12px; margin-bottom: 12px;">
+              <div style="font-size: 11px; font-weight: 700; text-transform: uppercase; color: var(--studio-muted); margin-bottom: 4px;">Nasab Lengkap</div>
+              <div class="arabic" style="font-size: 15px; line-height: 1.6; color: var(--studio-primary); direction: rtl; text-align: right;">${escapeHtml(turats.nasab)}</div>
+            </div>
+          `;
+        }
+
+        if (turats.hajar) {
+          bioContent += `
+            <div class="martabah-box">
+              <div class="martabah-box-title">
+                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
+                Taqrīb at-Tahdhīb (Al-Ḥāfiẓ Ibnu Ḥajar)
+              </div>
+              <div class="martabah-box-content">${escapeHtml(turats.hajar)}</div>
+            </div>
+          `;
+        }
+
+        if (turats.zahabi) {
+          bioContent += `
+            <div class="martabah-box">
+              <div class="martabah-box-title">
+                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
+                Al-Kāsyif / Mīzān al-I'tidāl (Al-Imām adz-Dzahabī)
+              </div>
+              <div class="martabah-box-content">${escapeHtml(turats.zahabi)}</div>
+            </div>
+          `;
+        }
+
+        const b = findBio(nameTr);
+        if (b && b.sebutan) {
+          bioContent += `
+            <div style="margin-top: 10px; font-size: 12px; color: var(--studio-muted); line-height: 1.5; padding: 10px 12px; background: var(--studio-deck); border-radius: var(--radius-md); border: 1px solid var(--studio-border);">
+              <span style="font-weight: 700; color: var(--studio-accent);">Catatan Ringkas:</span> ${escapeHtml(b.sebutan)}
+            </div>
+          `;
+        }
+
+        bioEl.innerHTML = bioContent;
+      }
+
+      // 2. Render Jarh wa Ta'dil
+      if (jarhEl) {
+        if (jarhList.length === 0) {
+          jarhEl.innerHTML = `
+            <div style="text-align: center; padding: 24px 16px; color: var(--studio-muted); font-size: 13px;">
+              Tidak ada catatan naqd khusus dalam korpus Harf untuk perawi ini.
+            </div>
+          `;
+        } else {
+          let jHtml = `
+            <div style="font-size: 11px; color: var(--studio-muted); margin-bottom: 12px; display: flex; align-items: center; gap: 6px;">
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><line x1="12" y1="16" x2="12" y2="12"/><line x1="12" y1="8" x2="12.01" y2="8"/></svg>
+              Kutipan naqd verbatim dari kitab-kitab Rijāl Turats dengan imam kritikus terlacak (${jarhList.length} penilaian):
+            </div>
+            <div style="max-height: 380px; overflow-y: auto; padding-right: 4px;">
+          `;
+          jHtml += jarhList.map(j => `
+            <div class="jarh-card">
+              <div class="jarh-critic">
+                <span>${escapeHtml(j.p)}</span>
+                <span style="font-size: 10px; font-weight: 600; color: var(--studio-muted); background: var(--studio-deck); padding: 2px 6px; border-radius: 4px; border: 1px solid var(--studio-border);">Kritikus Hadis</span>
+              </div>
+              <div class="jarh-quote">${escapeHtml(j.s)}</div>
+            </div>
+          `).join('');
+          jHtml += `</div>`;
+          jarhEl.innerHTML = jHtml;
+        }
+      }
+
+      // 3. Render Guru
+      if (guruEl) {
+        if (guruList.length === 0) {
+          guruEl.innerHTML = `
+            <div style="text-align: center; padding: 24px 16px; color: var(--studio-muted); font-size: 13px;">
+              Belum ada relasi guru tercatat untuk perawi ini.
+            </div>
+          `;
+        } else {
+          let gHtml = `
+            <div style="font-size: 11px; color: var(--studio-muted); margin-bottom: 12px;">
+              Daftar guru talaqqi utama yang sering diriwayatkan hadisnya:
+            </div>
+            <div class="guru-grid" style="max-height: 360px; overflow-y: auto; padding-right: 4px;">
+          `;
+          gHtml += guruList.map(g => `
+            <div class="guru-card">
+              <span class="guru-name">${escapeHtml(g.nama)}</span>
+              <span class="guru-count">${g.cnt} riwayat</span>
+            </div>
+          `).join('');
+          gHtml += `</div>`;
+          guruEl.innerHTML = gHtml;
+        }
+      }
+
+    } else {
+      // Perawi belum terpetakan dalam 3.299 Harf (aman & transparan)
+      if (countJarhEl) countJarhEl.textContent = '0';
+      if (countGuruEl) countGuruEl.textContent = '0';
+
+      if (bioEl) {
+        const b = findBio(nameTr);
+        if (b && (b.sebutan || b.peran || b.penilaian)) {
+          let extra = `<div style="background: var(--studio-surface); border: 1px solid var(--studio-border); border-radius: var(--radius-md); padding: 12px 14px; margin-top: 10px;">`;
+          if (b.sebutan) extra += `<div style="font-size: 13px; font-weight: 600; color: var(--studio-primary); margin-bottom: 6px;">${escapeHtml(b.sebutan)}</div>`;
+          if (b.generasi) extra += `<div style="font-size: 12px; color: var(--studio-muted); margin-bottom: 4px;"><strong>Generasi:</strong> ${escapeHtml(b.generasi)}</div>`;
+          if (b.wafat) extra += `<div style="font-size: 12px; color: var(--studio-muted); margin-bottom: 4px;"><strong>Wafat:</strong> ${escapeHtml(b.wafat)}</div>`;
+          if (b.penilaian) extra += `<div style="font-size: 12px; color: var(--studio-accent); margin-bottom: 4px;"><strong>Penilaian:</strong> ${escapeHtml(b.penilaian)}</div>`;
+          extra += `</div>`;
+          bioEl.innerHTML = extra;
+        } else {
+          bioEl.innerHTML = `
+            <div style="background: var(--studio-deck); border: 1px solid var(--studio-border); border-radius: var(--radius-md); padding: 12px 14px; font-size: 12px; color: var(--studio-secondary); line-height: 1.5;">
+              Catatan biografi terperinci untuk perawi ini sedang dalam verifikasi rujukan kutub thabaqat.
+            </div>
+          `;
+        }
+      }
+
+      if (jarhEl) {
+        jarhEl.innerHTML = `
+          <div style="padding: 24px 18px; text-align: center; background: var(--studio-deck); border: 1px solid var(--studio-border); border-radius: var(--radius-lg);">
+            <div style="font-size: 20px; margin-bottom: 8px;">📜</div>
+            <div style="font-size: 13px; font-weight: 700; color: var(--studio-accent); margin-bottom: 6px;">Status Verifikasi Turats Primer</div>
+            <p style="font-size: 12px; color: var(--studio-secondary); line-height: 1.6; margin: 0; max-width: 480px; margin-inline: auto;">
+              Data penilaian Jarh wa Ta'dil terperinci untuk perawi ini sedang dalam proses sinkronisasi turats primer bertahap. Sistem Saung Hadis memegang amanah ilmiah dan tidak mengarang derajat penilai tanpa sanad mu'tamad (AI-free data).
+            </p>
+          </div>
+        `;
+      }
+
+      if (guruEl) {
+        guruEl.innerHTML = `
+          <div style="padding: 24px 18px; text-align: center; background: var(--studio-deck); border: 1px solid var(--studio-border); border-radius: var(--radius-lg);">
+            <div style="font-size: 20px; margin-bottom: 8px;">🤝</div>
+            <div style="font-size: 13px; font-weight: 700; color: var(--studio-accent); margin-bottom: 6px;">Verifikasi Silsilah Talaqqi</div>
+            <p style="font-size: 12px; color: var(--studio-secondary); line-height: 1.6; margin: 0; max-width: 480px; margin-inline: auto;">
+              Silsilah guru periwayatan (Mashāyikh) untuk perawi ini sedang diverifikasi silang dengan jalur sanad 9 kitab induk hadis.
+            </p>
+          </div>
+        `;
+      }
+    }
+  }).catch(err => {
+    console.error("Gagal sinkronisasi data turats perawi:", err);
+  });
 }
+
 
 function openRawiInExplorer(rawiName) {
   closeRawiModal();

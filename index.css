@@ -912,7 +912,12 @@ html.light-theme .sticky-search-container {
   border-radius: var(--radius-lg);
   margin-bottom: 16px;
   transition: border-color var(--dur-base), box-shadow var(--dur-base);
-  overflow: hidden;
+  /* clip-path menggantikan overflow:hidden. Aturan repo melarang
+     overflow:hidden pada pembungkus langsung teks Arab: teks Arab dipaksa
+     patah kata sehingga baris terakhir matan sering tertinggal satu kata
+     sendirian (mis. "ورسوله"). clip-path tetap memotong sudut mengikuti
+     border-radius, tetapi tidak mengganggu lebar alami teks. */
+  clip-path: inset(0 round var(--radius-lg));
   /* Optimasi v129: lewati render kartu yang jauh di luar layar (hemat kerja
      browser saat daftar panjang). contain-intrinsic-size menjaga tinggi
      agar scrollbar tidak melompat. */
@@ -954,24 +959,28 @@ html.light-theme .sticky-search-container {
 .card-header {
   padding: var(--space-4) var(--space-5);
   cursor: pointer;
-  display: flex;
-  gap: 10px;
-  justify-content: space-between;
-  align-items: flex-start;
+  /* Catatan: .card-header sengaja BUKAN flex-row. Kolom tombol (.card-actions)
+     dikeluarkan dari aliran flex lalu ditempel di kanan-atas, supaya matan Arab
+     mendapat lebar penuh kartu. Sebelumnya tombol berdampingan dengan teks dan
+     memakan ~84px, sehingga matan terpaksa patah kata dan baris terakhir sering
+     tertinggal satu kata sendirian (mis. "ورسوله"). */
+  display: block;
+  position: relative;
   user-select: none;
 }
 
 .card-body {
-  flex: 1;
   min-width: 0;
 }
 
 .card-meta {
   display: flex;
   align-items: center;
-  gap: 8px;
   flex-wrap: wrap;
+  gap: 8px;
   margin-bottom: 12px;
+  /* Beri ruang di kanan supaya label tidak tertimpa tombol aksi. */
+  padding-inline-end: 40px;
 }
 
 .badge {
@@ -1044,12 +1053,19 @@ html.light-theme .sticky-search-container {
 
 .card-actions {
   display: flex;
-  flex-direction: column;
+  flex-direction: row;
   align-items: center;
-  gap: 4px;
+  justify-content: flex-end;
+  gap: 2px;
   flex-shrink: 0;
-  padding-top: 2px;
+  /* Ditempel di kanan-atas kartu, di luar aliran teks, agar matan Arab
+     memakai lebar penuh. Diletakkan sejajar baris label derajat (bukan
+     ditumpuk vertikal) supaya tidak mengambang di tengah kartu. */
+  position: absolute;
+  inset-block-start: var(--space-2);
+  inset-inline-end: var(--space-3);
 }
+
 
 .bookmark-btn {
   /* Tombol ikon di kartu diperkecil tampilannya supaya matan Arab mendapat
@@ -5378,3 +5394,174 @@ button svg,
     display: none;
   }
 }
+
+/* --- Jarh wa Ta'dil & Profil Perawi Turats (Opsi B) --- */
+.jarh-card {
+  background: var(--studio-surface);
+  border: 1px solid var(--studio-border);
+  border-radius: var(--radius-lg);
+  padding: 14px 16px;
+  margin-bottom: 10px;
+  transition: border-color 0.15s ease;
+}
+.jarh-card:hover {
+  border-color: var(--studio-accent-border);
+}
+.jarh-critic {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  font-size: 12px;
+  font-weight: 700;
+  color: var(--studio-accent);
+  margin-bottom: 8px;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+}
+.jarh-quote {
+  font-family: var(--font-arabic, 'Amiri', serif);
+  font-size: 16px;
+  line-height: 1.8;
+  color: var(--studio-primary);
+  direction: rtl;
+  text-align: right;
+}
+.guru-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+  gap: 8px;
+}
+.guru-card {
+  background: var(--studio-surface);
+  border: 1px solid var(--studio-border);
+  border-radius: var(--radius-md);
+  padding: 10px 12px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  font-size: 13px;
+}
+.guru-card .guru-name {
+  font-family: var(--font-arabic, 'Amiri', serif);
+  font-size: 15px;
+  color: var(--studio-primary);
+}
+.guru-card .guru-count {
+  font-size: 11px;
+  font-weight: 600;
+  color: var(--studio-muted);
+  background: var(--studio-deck);
+  padding: 2px 8px;
+  border-radius: var(--radius-2xl);
+  border: 1px solid var(--studio-border);
+  white-space: nowrap;
+}
+.rawi-bio-meta-row {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(140px, 1fr));
+  gap: 10px;
+  margin-bottom: 14px;
+}
+.rawi-bio-meta-item {
+  background: var(--studio-deck);
+  border: 1px solid var(--studio-border);
+  border-radius: var(--radius-md);
+  padding: 10px 12px;
+}
+.rawi-bio-meta-label {
+  font-size: 11px;
+  font-weight: 600;
+  color: var(--studio-muted);
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  margin-bottom: 4px;
+}
+.rawi-bio-meta-val {
+  font-size: 13px;
+  font-weight: 700;
+  color: var(--studio-primary);
+}
+
+/* --- Rawi Modal Tabs & Content Styling (Opsi B) --- */
+.rawi-tabs {
+  display: flex;
+  gap: 6px;
+  border-bottom: 1px solid var(--studio-border);
+  margin-bottom: 16px;
+  overflow-x: auto;
+  -webkit-overflow-scrolling: touch;
+  padding-bottom: 2px;
+}
+.rawi-tab-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 8px 14px;
+  border-radius: var(--radius-md) var(--radius-md) 0 0;
+  border: none;
+  border-bottom: 2px solid transparent;
+  background: transparent;
+  color: var(--studio-muted);
+  font-family: var(--font-sans);
+  font-size: 13px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.15s ease;
+  white-space: nowrap;
+  min-height: 40px;
+}
+.rawi-tab-btn:hover {
+  color: var(--studio-primary);
+  background: var(--studio-hover);
+}
+.rawi-tab-btn.active {
+  color: var(--studio-accent);
+  border-bottom-color: var(--studio-accent);
+  background: var(--studio-deck);
+  font-weight: 700;
+}
+.rawi-tab-count {
+  font-size: 11px;
+  font-weight: 700;
+  padding: 1px 7px;
+  border-radius: var(--radius-full);
+  background: var(--studio-surface);
+  border: 1px solid var(--studio-border);
+  color: var(--studio-muted);
+}
+.rawi-tab-btn.active .rawi-tab-count {
+  border-color: var(--studio-accent-border);
+  color: var(--studio-accent);
+  background: var(--studio-accent-subtle);
+}
+.rawi-tab-pane {
+  display: block;
+}
+.martabah-box {
+  background: var(--studio-surface);
+  border: 1px solid var(--studio-border);
+  border-radius: var(--radius-md);
+  padding: 12px 14px;
+  margin-bottom: 10px;
+}
+.martabah-box-title {
+  font-size: 11px;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  color: var(--studio-accent);
+  margin-bottom: 6px;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+.martabah-box-content {
+  font-family: var(--font-arabic, 'Amiri', serif);
+  font-size: 16px;
+  line-height: 1.6;
+  direction: rtl;
+  text-align: right;
+  color: var(--studio-primary);
+}
