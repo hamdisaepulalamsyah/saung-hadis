@@ -1,0 +1,25 @@
+{
+  "versi_build": "v178",
+  "waktu_deploy_terakhir": "2026-09-27T13:56:27.000Z",
+  "waktu_status_dihasilkan": "2026-09-27T13:56:55.817Z",
+  "cek_rute": {
+    "/": 200,
+    "/cari": 200,
+    "/perawi": 200,
+    "/jelajah": 200,
+    "/kajian": 200,
+    "/metodologi": 200
+  },
+  "cek_pencarian_indonesia": {
+    "shalat": 87,
+    "umar": 1397,
+    "allah": 785
+  },
+  "cek_pencarian_arab": {
+    "صلاة": 785
+  },
+  "waktu_interaktif_ms": 2189,
+  "waktu_first_contentful_paint_ms": 2288,
+  "jumlah_perawi_sekarang": 26002,
+  "catatan": ""
+}
