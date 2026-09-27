@@ -51,13 +51,32 @@ def sync_to_web(apply=False):
 
     con = sqlite3.connect(DB_PATH)
     cur = con.cursor()
-    cur.execute("SELECT id, terjemah, fawaid FROM hadis ORDER BY id ASC;")
-    master_map = {r[0]: {'terjemah': r[1], 'fawaid': r[2]} for r in cur.fetchall()}
+    cur.execute("SELECT id, terjemah, fawaid, data_status FROM hadis ORDER BY id ASC;")
+    master_map = {r[0]: {'terjemah': r[1], 'fawaid': r[2], 'data_status': r[3]} for r in cur.fetchall()}
+
+    # Ambil pemetaan sanad terbaru dari database master (termasuk simpul yang telah di-resolve)
+    print("   Mengambil sanad mutakhir dari tabel sanad...")
+    cur.execute("""
+        SELECT s.hadis_id, s.urutan, s.rawi_id, r.nama_translit, r.nama_ar
+        FROM sanad s
+        LEFT JOIN rawi r ON s.rawi_id = r.id
+        ORDER BY s.hadis_id ASC, s.urutan ASC;
+    """)
+    sanad_master = {}
+    for hid, urut, rid, n_tr, n_ar in cur.fetchall():
+        if hid not in sanad_master:
+            sanad_master[hid] = []
+        sanad_master[hid].append({
+            'name_ar': n_ar or '',
+            'name_translit': n_tr or '',
+            'id': rid
+        })
     con.close()
 
     total_chunks = 78
     updated_terjemah_total = 0
     updated_fawaid_total = 0
+    updated_sanad_total = 0
 
     for ci in range(total_chunks):
         json_file = os.path.join(CHUNKS_DIR, f"chunk_{ci}.json")
@@ -78,27 +97,43 @@ def sync_to_web(apply=False):
                 continue
 
             new_tr = m['terjemah']
-            new_fw_raw = m['fawaid']
+            dstatus = m.get('data_status')
 
-            # Parsing fawaid
-            new_fw = new_fw_raw
-            if isinstance(new_fw_raw, str) and new_fw_raw.strip().startswith('[') and new_fw_raw.strip().endswith(']'):
-                try:
-                    parsed = json.loads(new_fw_raw)
-                    if isinstance(parsed, list):
-                        new_fw = parsed
-                except Exception:
-                    pass
+            # KEBIJAKAN OPSI A (Murni Turats Non-AI):
+            # Jika hadis/fawaid masih berstatus draft AI belum ditinjau, sembunyikan dari etalase publik!
+            if dstatus == 'draft_ai_belum_ditinjau':
+                new_fw = None
+            else:
+                new_fw_raw = m['fawaid']
+                new_fw = new_fw_raw
+                if isinstance(new_fw_raw, str) and new_fw_raw.strip().startswith('[') and new_fw_raw.strip().endswith(']'):
+                    try:
+                        parsed = json.loads(new_fw_raw)
+                        if isinstance(parsed, list):
+                            new_fw = parsed
+                    except Exception:
+                        pass
 
             if new_tr and new_tr != h.get('terjemah'):
                 h['terjemah'] = new_tr
                 updated_terjemah_total += 1
                 chunk_modified = True
 
-            if new_fw and str(new_fw) != str(h.get('fawaid')):
+            if new_fw != h.get('fawaid'):
                 h['fawaid'] = new_fw
                 updated_fawaid_total += 1
                 chunk_modified = True
+
+            # Sinkronkan sanad mutakhir
+            if hid in sanad_master and sanad_master[hid]:
+                curr_sanad = h.get('sanad') or []
+                # Bandingkan apakah rawi_id berbeda
+                curr_ids = [s.get('id') for s in curr_sanad if isinstance(s, dict)]
+                new_ids = [s.get('id') for s in sanad_master[hid]]
+                if curr_ids != new_ids:
+                    h['sanad'] = sanad_master[hid]
+                    updated_sanad_total += 1
+                    chunk_modified = True
 
         if apply and chunk_modified:
             with open(json_file, 'w', encoding='utf-8') as f:
@@ -111,7 +146,8 @@ def sync_to_web(apply=False):
 
     print(f"\n📦 Hasil Perbandingan Chunks:")
     print(f"   - Hadis dengan terjemahan diperbarui : {updated_terjemah_total} hadis")
-    print(f"   - Hadis dengan fawaid diperbarui     : {updated_fawaid_total} hadis")
+    print(f"   - Hadis dengan fawaid disesuaikan    : {updated_fawaid_total} hadis")
+    print(f"   - Hadis dengan sanad diperbarui      : {updated_sanad_total} hadis")
 
     # Update hadis_search_index_slim.json
     slim_modified = 0
