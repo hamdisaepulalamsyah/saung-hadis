@@ -8535,9 +8535,13 @@ function saveChunkToIndexedDB(chunkIdx, data) {
 function processSearchIndex(indexData) {
   if (!Array.isArray(indexData) || indexData.length === 0) return;
   
-  // Auto-detect format: compact index (keys: i,s,r,c,a,t) vs full database (keys: id,status,sources,...)
+  // Auto-detect format:
+  // 1) compact index (keys: i,s,r,c,a,t)
+  // 2) slim json index (keys: i,t,s,k,n) - teks Arab/rawi dipecah di FTS/chunks
+  // 3) full database (keys: id,status,sources,...)
   const sample = indexData[0];
   const isCompact = ('i' in sample && 'a' in sample && !('id' in sample));
+  const isSlimJson = ('i' in sample && 't' in sample && 's' in sample && !('id' in sample) && !('a' in sample));
   
   if (isCompact) {
     HADIS_DB = indexData.map(x => ({
@@ -8553,6 +8557,23 @@ function processSearchIndex(indexData) {
       _normSources: null
     }));
     console.log("processSearchIndex: format compact terdeteksi, total:", HADIS_DB.length);
+  } else if (isSlimJson) {
+    HADIS_DB = indexData.map(x => {
+      const srcList = x.s ? [x.s] : [];
+      return {
+        id: x.i,
+        status: 'sahih',
+        rawi_awal: '',
+        sources: srcList,
+        arabic: '',
+        terjemah: x.t || '',
+        _normArabic: '',
+        _normTerjemah: x.t ? normalizeIndonesian(x.t) : null,
+        _normRawiAwal: '',
+        _normSources: srcList.map(s => normalizeIndonesian(s))
+      };
+    });
+    console.log("processSearchIndex: format slim json terdeteksi, total:", HADIS_DB.length);
   } else {
     // Full database format — use directly
     HADIS_DB = indexData;

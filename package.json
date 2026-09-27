@@ -4,7 +4,9 @@
   "description": "",
   "main": "hadis_db.js",
   "scripts": {
-    "test": "echo \"Error: no test specified\" && exit 1"
+    "test": "echo \"Error: no test specified\" && exit 1",
+    "status": "node tools/probe_status.js",
+    "sitemap": "node tools/generate_sitemap.js"
   },
   "repository": {
     "type": "git",
@@ -20,5 +22,8 @@
   "homepage": "https://github.com/hamdisaepulalamsyah-web/saung-hadis#readme",
   "dependencies": {
     "@heyputer/puter.js": "^2.5.1"
+  },
+  "devDependencies": {
+    "puppeteer": "^25.12.0"
   }
 }
