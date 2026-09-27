@@ -2170,6 +2170,7 @@ function gambarPohonTasyjir(pohon) {
       const safeNama = escapeJsString(s.nama);
       const safeNamaAr = escapeJsString(s.namaAr || '');
       const safePeran = escapeJsString(s.peran || (isImam ? 'Penyusun Kitab' : (isNabi ? 'Nabi' : 'Perawi')));
+      const safeStatus = escapeJsString(s.status || '');
       const safeHarfId = s.harfId ? String(s.harfId) : '';
       const clickAttr = `onclick="event.stopPropagation(); showRawiDetail('${safeNama}', '${safeNamaAr}', '${safePeran}', '${safeStatus}', '${safeHarfId}')" style="cursor: pointer;" role="button" tabindex="0" aria-label="${escapeHtml(judul)}"`;
 
@@ -3554,13 +3555,25 @@ function parseInlineMarkdown(s) {
     .replace(/(?<!\*)\*(?!\*)(.*?)(?<!\*)\*/g, '<em>$1</em>');
 }
 
-// Sanitasi Residu Chatbot AI & Meta Leakage (Epik 1.1 Tahap 5)
+// Sanitasi Residu Chatbot AI, Bot Headers, Model Names & Meta Leakage
 function cleanFawaidText(s) {
   if (!s) return "";
   let text = String(s).trim();
-  // Potong kata pengantar percakapan AI seperti 'Berikut adalah ekstrak syarah...' atau 'Berikut ini adalah...'
-  text = text.replace(/^(?:berikut\s+adalah|berikut\s+ini\s+adalah)[\s\S]*?(?=(?:##|\d+[\.\)]|[\*\-•]|\n\n))/i, '').trim();
-  text = text.replace(/^(?:berikut\s+adalah|berikut\s+ini\s+adalah)[^\n:]*[:\n]/i, '').trim();
+  
+  // 1. Bersihkan header agent AI (Al-Mutarjim, Al-Mu'addil, Al-Musnid, Al-Mukharrij, Asy-Syarih, Al-Muhaqqiq)
+  text = text.replace(/^[^\w\n]*?(?:Al-Mutarjim|Al-Mu'addil|Al-Musnid|Al-Mukharrij|Asy-Syarih|Al-Muhaqqiq)[^\n]*\n*/gim, '');
+  
+  // 2. Bersihkan metadata teknis model bot (misal: "Model: Th/mimo-v2.5:free · 14.89s" atau "Model: ...")
+  text = text.replace(/^Model:\s*[^\n]+(?:\n|$)/gim, '');
+  text = text.replace(/\[(?:Model|Pekerja|Worker):?[^\]]*\]/gi, '');
+  
+  // 3. Bersihkan kata pembuka percakapan bot AI
+  text = text.replace(/^(?:Berikut\s+(?:adalah|ini\s+adalah)|Saya\s+akan|Tentu(?:kan)?|Here\s+is|Sure,?)[\s\S]*?(?=(?:##|\d+[\.\)]|[\*\-•]|\n\n))/i, '').trim();
+  text = text.replace(/^(?:Berikut\s+(?:adalah|ini\s+adalah)|Saya\s+akan|Tentu)[^\n:]*[:\n]/i, '').trim();
+
+  // 4. Bersihkan emoji residual yang mungkin tersisa dari bot AI (misal 🌐, ⚖️, 🧬, 📚, 📖, 🕵️)
+  text = text.replace(/[\U00010000-\U0010ffff\u2600-\u26ff\u2700-\u27bf]/g, '').trim();
+
   return text;
 }
 
@@ -4183,7 +4196,7 @@ function buildCardDetailContent(h, q = "") {
         <svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="var(--studio-accent)" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" style="margin: 0 auto 10px; display: block;"><path d="M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2z"></path><path d="M22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z"></path></svg>
         <div style="font-weight: 700; font-size: 14px; color: var(--studio-primary); margin-bottom: 6px;">Fawā'id Sedang Dalam Tahap Riset Turāts</div>
         <p style="color: var(--studio-muted); margin: 0 auto 16px; font-size: 13px; max-width: 500px; line-height: 1.6;">
-          Poin-poin istinbāṭ hukum dan faidah fiqhiyyah untuk riwayat ini sedang dianalisis mendalam dari kutub syurūḥ mu'tamad melalui multi-agent pipeline Saung Hadis.
+          Poin-poin istinbāṭ hukum dan fawā'id fiqhiyyah untuk riwayat ini sedang dihimpun secara bertahap dari kitab-kitab syarah mu‘tamad para ulama hadis.
         </p>
         
       </div>
@@ -6814,6 +6827,32 @@ function switchRawiTab(tabId) {
   });
 }
 
+function formatTabaqahLabel(tab) {
+  if (!tab) return '-';
+  const raw = String(tab).trim();
+  const dict = [
+    { ar: 'الصحابة', id: "Generasi ke-1 (Sahabat Nabi ﷺ)" },
+    { ar: 'الأولى', id: "Generasi ke-1 (Sahabat Nabi ﷺ)" },
+    { ar: 'الثانية عشرة', id: "Generasi ke-12 (Murid Imam Mukharrij)" },
+    { ar: 'الحادية عشرة', id: "Generasi ke-11 (Imam Mukharrij Kitab Hadis)" },
+    { ar: 'العاشرة', id: "Generasi ke-10 (Kibar Murid Hadis)" },
+    { ar: 'التاسعة', id: "Generasi ke-9 (Shighar Atba' al-Atba')" },
+    { ar: 'الثامنة', id: "Generasi ke-8 (Atba' al-Atba' Menengah)" },
+    { ar: 'السابعة', id: "Generasi ke-7 (Kibar Atba' al-Atba')" },
+    { ar: 'السادسة', id: "Generasi ke-6 (Atba' at-Tabi'in Menengah)" },
+    { ar: 'الخامسة', id: "Generasi ke-5 (Kibar Atba' at-Tabi'in)" },
+    { ar: 'الرابعة', id: "Generasi ke-4 (Tabi'in Muda)" },
+    { ar: 'الثالثة', id: "Generasi ke-3 (Tabi'in Menengah)" },
+    { ar: 'الثانية', id: "Generasi ke-2 (Tabi'in Senior)" }
+  ];
+  for (const item of dict) {
+    if (raw.includes(item.ar)) {
+      return `${item.id} <span style="font-size:11px; opacity:0.8; font-weight:normal;">(${raw})</span>`;
+    }
+  }
+  return escapeHtml(raw);
+}
+
 // 1. DETAIL PERAWI (MODAL ON DESKTOP, BOTTOM SHEET ON MOBILE §79 & §93)
 function showRawiDetail(nameTr, nameAr, role, status, harfId = null) {
   const normStatus = (status || '').toLowerCase();
@@ -6944,8 +6983,8 @@ function showRawiDetail(nameTr, nameAr, role, status, harfId = null) {
         let bioContent = `
           <div class="rawi-bio-meta-row">
             <div class="rawi-bio-meta-item">
-              <div class="rawi-bio-meta-label">Tabaqah</div>
-              <div class="rawi-bio-meta-val">${escapeHtml(turats.tabaqa || '-')}</div>
+              <div class="rawi-bio-meta-label">Tabaqah (Generasi)</div>
+              <div class="rawi-bio-meta-val">${formatTabaqahLabel(turats.tabaqa)}</div>
             </div>
             <div class="rawi-bio-meta-item">
               <div class="rawi-bio-meta-label">Kunyah / Laqab</div>
@@ -7090,7 +7129,9 @@ function showRawiDetail(nameTr, nameAr, role, status, harfId = null) {
       if (jarhEl) {
         jarhEl.innerHTML = `
           <div style="padding: 24px 18px; text-align: center; background: var(--studio-deck); border: 1px solid var(--studio-border); border-radius: var(--radius-lg);">
-            <div style="font-size: 20px; margin-bottom: 8px;">📜</div>
+            <div style="display: flex; justify-content: center; margin-bottom: 8px; color: var(--studio-accent);">
+              <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"></path><polyline points="14 2 14 8 20 8"></polyline><line x1="16" y1="13" x2="8" y2="13"></line><line x1="16" y1="17" x2="8" y2="17"></line><polyline points="10 9 9 9 8 9"></polyline></svg>
+            </div>
             <div style="font-size: 13px; font-weight: 700; color: var(--studio-accent); margin-bottom: 6px;">Status Verifikasi Turats Primer</div>
             <p style="font-size: 12px; color: var(--studio-secondary); line-height: 1.6; margin: 0; max-width: 480px; margin-inline: auto;">
               Data penilaian Jarh wa Ta'dil terperinci untuk perawi ini sedang dalam proses sinkronisasi turats primer bertahap. Sistem Saung Hadis memegang amanah ilmiah dan tidak mengarang derajat penilai tanpa sanad mu'tamad (AI-free data).
@@ -7102,7 +7143,9 @@ function showRawiDetail(nameTr, nameAr, role, status, harfId = null) {
       if (guruEl) {
         guruEl.innerHTML = `
           <div style="padding: 24px 18px; text-align: center; background: var(--studio-deck); border: 1px solid var(--studio-border); border-radius: var(--radius-lg);">
-            <div style="font-size: 20px; margin-bottom: 8px;">🤝</div>
+            <div style="display: flex; justify-content: center; margin-bottom: 8px; color: var(--studio-accent);">
+              <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"></path><circle cx="9" cy="7" r="4"></circle><path d="M23 21v-2a4 4 0 0 0-3-3.87"></path><path d="M16 3.13a4 4 0 0 1 0 7.75"></path></svg>
+            </div>
             <div style="font-size: 13px; font-weight: 700; color: var(--studio-accent); margin-bottom: 6px;">Verifikasi Silsilah Talaqqi</div>
             <p style="font-size: 12px; color: var(--studio-secondary); line-height: 1.6; margin: 0; max-width: 480px; margin-inline: auto;">
               Silsilah guru periwayatan (Mashāyikh) untuk perawi ini sedang diverifikasi silang dengan jalur sanad 9 kitab induk hadis.

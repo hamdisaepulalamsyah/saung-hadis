@@ -4392,17 +4392,17 @@ function mulaiTampilanRisetAktif(hid, activeWorkers, customModels){
   if(latSpan) latSpan.textContent = '';
 
   const titles = {
-    mutarjim: { name: 'Al-Mutarjim', icon: '🌐', role: 'Penerjemah & Transliterasi Baku Syariat' },
-    mukharrij: { name: 'Al-Mukharrij', icon: '📚', role: 'Takhrij & Katalog Mukhrij Kutubut Tis‘ah' },
-    musnid: { name: 'Al-Musnid', icon: '🧬', role: 'Silsilah Sanad Multijalur & Madār' },
-    rijal: { name: "Al-Mu'addil", icon: '⚖️', role: 'Validasi Rijal & Jarh wa Ta‘dil' },
-    syarih: { name: 'Asy-Syarih', icon: '📖', role: "Syarah & Fawā'id Ilmiah" },
-    auditor: { name: 'Al-Muhaqqiq', icon: '🕵️', role: 'Audit Anti-Halusinasi & Catatan Kaki' }
+    mutarjim: { name: 'Al-Mutarjim', icon: '<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" style="display:inline-block; vertical-align:middle;"><circle cx="12" cy="12" r="10"></circle><line x1="2" y1="12" x2="22" y2="12"></line><path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"></path></svg>', role: 'Penerjemah & Transliterasi Baku Syariat' },
+    mukharrij: { name: 'Al-Mukharrij', icon: '<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" style="display:inline-block; vertical-align:middle;"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"></path><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"></path></svg>', role: 'Takhrij & Katalog Mukhrij Kutubut Tis‘ah' },
+    musnid: { name: 'Al-Musnid', icon: '<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" style="display:inline-block; vertical-align:middle;"><line x1="6" y1="3" x2="6" y2="15"></line><circle cx="18" cy="6" r="3"></circle><circle cx="6" cy="18" r="3"></circle><path d="M18 9a9 9 0 0 1-9 9"></path></svg>', role: 'Silsilah Sanad Multijalur & Madār' },
+    rijal: { name: "Al-Mu'addil", icon: '<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" style="display:inline-block; vertical-align:middle;"><path d="M12 3v18"></path><rect x="4" y="7" width="4" height="12" rx="1"></rect><rect x="16" y="7" width="4" height="12" rx="1"></rect><path d="M4 10h16"></path></svg>', role: 'Validasi Rijal & Jarh wa Ta‘dil' },
+    syarih: { name: 'Asy-Syarih', icon: '<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" style="display:inline-block; vertical-align:middle;"><path d="M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2z"></path><path d="M22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z"></path></svg>', role: "Syarah & Fawā'id Ilmiah" },
+    auditor: { name: 'Al-Muhaqqiq', icon: '<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" style="display:inline-block; vertical-align:middle;"><circle cx="11" cy="11" r="8"></circle><line x1="21" y1="21" x2="16.65" y2="16.65"></line></svg>', role: 'Audit Anti-Halusinasi & Catatan Kaki' }
   };
 
   let cardsHtml = '';
   activeWorkers.forEach(wid => {
-    const info = titles[wid] || { name: wid, icon: '🤖', role: 'Divisi Peneliti' };
+    const info = titles[wid] || { name: wid, icon: '<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"></circle></svg>', role: 'Divisi Peneliti' };
     const model = customModels[wid] || 'Default 9router';
     cardsHtml += `
       <div class="worker-live-card" id="live-card-${wid}">
@@ -4659,12 +4659,12 @@ function renderResultDisplay(){
   }
 
   const titles = {
-    mutarjim: '🌐 Al-Mutarjim — Penerjemah &amp; Transliterasi Baku Syariat',
-    mukharrij: '📚 Al-Mukharrij — Takhrij &amp; Katalog Mukhrij Kutubut Tis‘ah',
-    musnid: '🧬 Al-Musnid — Silsilah Sanad Multijalur &amp; Madār Hadis',
-    rijal: "⚖️ Al-Mu'addil — Validasi Rijal &amp; Jarh wa Ta‘dil",
-    syarih: "📖 Asy-Syarih — Syarah &amp; Fawa'id Ilmiah",
-    auditor: "🕵️ Al-Muhaqqiq — Audit Anti-Halusinasi &amp; Catatan Kaki"
+    mutarjim: 'Al-Mutarjim — Penerjemah &amp; Transliterasi Baku Syariat',
+    mukharrij: 'Al-Mukharrij — Takhrij &amp; Katalog Mukhrij Kutubut Tis‘ah',
+    musnid: 'Al-Musnid — Silsilah Sanad Multijalur &amp; Madār Hadis',
+    rijal: "Al-Mu'addil — Validasi Rijal &amp; Jarh wa Ta‘dil",
+    syarih: "Asy-Syarih — Syarah &amp; Fawa'id Ilmiah",
+    auditor: "Al-Muhaqqiq — Audit Anti-Halusinasi &amp; Catatan Kaki"
   };
 
   let html = '';
