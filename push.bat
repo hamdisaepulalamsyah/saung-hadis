@@ -4,7 +4,7 @@ echo   MENGUNGGAH PEMBARUAN SAUNG HADIS KE GITHUB (ONLINE)
 echo ======================================================
 echo.
 echo Menambahkan file kode dan aset baru...
-git add index.html index.css app.js sw.js rawi_bios.js manifest.json hadith_library_bg.webp icon_512.png .gitignore .vercelignore admin/server.py chunks/jarh_*.json
+git add index.html index.css app.js sw.js rawi_bios.js manifest.json hadith_library_bg.webp icon_512.png .gitignore .vercelignore admin/server.py chunks/jarh_*.json chunks/silsilah_*.json
 
 echo.
 echo Membuat commit perubahan...

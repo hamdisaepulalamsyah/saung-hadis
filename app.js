@@ -1878,6 +1878,7 @@ function bangunPohonTasyjir(chainUtama, cabangList, mukhrijList) {
   const kunciOf = (r) => {
     if (!r) return '';
     if (adalahNabi(r)) return KUNCI_NABI;   // semua bentuk nama Nabi -> satu simpul
+    if (r.harf_id || r.harfId) return 'h_' + (r.harf_id || r.harfId);
     return normalizeRawiAwal(r.name_translit) ||
       String(r.name_translit || '').toLowerCase();
   };
@@ -1906,7 +1907,7 @@ function bangunPohonTasyjir(chainUtama, cabangList, mukhrijList) {
         // antar jalur (satu jalur menulis transliterasi, jalur lain Arab).
         const namaTampil = (k === KUNCI_NABI)
           ? 'al-Rasūl Muḥammad ﷺ'
-          : (r.name_translit || '');
+          : (r.name_translit || r.name_ar || '');
         diTingkat.set(k, {
           kunci: k,
           nama: namaTampil,
@@ -1915,7 +1916,8 @@ function bangunPohonTasyjir(chainUtama, cabangList, mukhrijList) {
           peran: r.role || '',
           imam: !!r.__imam__,
           tingkat: t,
-          jalur: new Set()
+          jalur: new Set(),
+          harfId: r.harf_id || r.harfId || null
         });
       }
       diTingkat.get(k).jalur.add(j.idx);
@@ -2168,8 +2170,8 @@ function gambarPohonTasyjir(pohon) {
       const safeNama = escapeJsString(s.nama);
       const safeNamaAr = escapeJsString(s.namaAr || '');
       const safePeran = escapeJsString(s.peran || (isImam ? 'Penyusun Kitab' : (isNabi ? 'Nabi' : 'Perawi')));
-      const safeStatus = escapeJsString(s.status || (isImam ? 'imam' : (isNabi ? 'mashum' : '')));
-      const clickAttr = `onclick="event.stopPropagation(); showRawiDetail('${safeNama}', '${safeNamaAr}', '${safePeran}', '${safeStatus}')" style="cursor: pointer;" role="button" tabindex="0" aria-label="${escapeHtml(judul)}"`;
+      const safeHarfId = s.harfId ? String(s.harfId) : '';
+      const clickAttr = `onclick="event.stopPropagation(); showRawiDetail('${safeNama}', '${safeNamaAr}', '${safePeran}', '${safeStatus}', '${safeHarfId}')" style="cursor: pointer;" role="button" tabindex="0" aria-label="${escapeHtml(judul)}"`;
 
       simpul += `<g class="tasyjir-node" data-temu="${isTemu ? '1' : '0'}"${isImam ? ' data-imam="1"' : ''}${isNabi ? ' data-nabi="1"' : ''} ${clickAttr}>` +
         `<title>${judul} (Ketuk untuk melihat biografi & Jarh wa Ta'dil)</title>` +
@@ -2292,6 +2294,35 @@ function toggleTasyjirFullscreen(btn) {
   } else {
     document.body.style.overflow = '';
   }
+}
+
+// Cache & loader silsilah sanad Harf (Tasyjir Turuq)
+const SILSILAH_CHUNKS_CACHE = new Map();
+async function muatSilsilahHarf(h) {
+  if (!h || !h.id) return null;
+  const numId = parseInt(h.id, 10);
+  if (isNaN(numId)) return null;
+  const cIdx = numId % 10;
+  if (!SILSILAH_CHUNKS_CACHE.has(cIdx)) {
+    try {
+      const res = await fetch(`${getAppRoot()}chunks/silsilah_${cIdx}.json`);
+      if (res.ok) {
+        const data = await res.json();
+        SILSILAH_CHUNKS_CACHE.set(cIdx, data);
+      } else {
+        SILSILAH_CHUNKS_CACHE.set(cIdx, {});
+      }
+    } catch (e) {
+      console.warn(`Gagal memuat chunks/silsilah_${cIdx}.json:`, e);
+      SILSILAH_CHUNKS_CACHE.set(cIdx, {});
+    }
+  }
+  const chunk = SILSILAH_CHUNKS_CACHE.get(cIdx);
+  if (chunk && chunk[String(numId)]) {
+    h.silsilahHarf = chunk[String(numId)];
+    return h.silsilahHarf;
+  }
+  return null;
 }
 
 // ==========================================================================
@@ -3760,32 +3791,70 @@ function buildCardDetailContent(h, q = "") {
   // BOOK COMPILERS / MUKHRIJ — dirender via buildMukhrijListHtml(h) (dgn verifikasi sunnah.com)
 
   // ============ JALUR PERCABANGAN + TITIK TEMU (Isnād Bundle) ============
-  // Dihitung DI SINI (sebelum blok takhrij) karena hasilnya dipakai di dalam
-  // panel Takhrij. Detail tiap hadis pembanding sudah dimuat oleh pemanggil
-  // (muatDetailJalurParalel di toggleCard), sebab fungsi ini sinkron.
-  // Hadis tanpa sanad dilewati — bukan menggagalkan seluruh daftar.
+  // Prioritas 1: Silsilah multi-jalur asli naskah turats Harf (jika tersedia)
+  // Prioritas 2: Pasangan riwayat paralel teks dari korpus Saung Hadis
   let branchChains = [];
+  let isHarfTasyjir = false;
+  let mainChainForTree = h.sanad;
+
   try {
-    const parallels = findParallelRiwayat(h);
-    for (const p of parallels) {
-      if (p && p.hadith && Array.isArray(p.hadith.sanad) && p.hadith.sanad.length >= 2) {
-        const src = p.source;
-        const label = src ? `${getIndoBookName(src.n_translit, src.n_ar)} No. ${src.no}` : `Hadis #${p.hadith.id}`;
-        branchChains.push({ chain: p.hadith.sanad, label, mode: p.chain || 'syahid', sim: p.sim });
-        if (branchChains.length >= 5) break; // maks 5 cabang agar tetap terbaca
+    if (h.silsilahHarf && h.silsilahHarf.length >= 2) {
+      isHarfTasyjir = true;
+      const nodeToRawi = node => ({
+        name_translit: node[2] || node[1],
+        name_ar: node[1],
+        role: node[3] || 'Perawi',
+        status: node[3] === 'صحابي' ? 'sahabat' : '',
+        harf_id: node[0]
+      });
+
+      const mChain = h.silsilahHarf[0].map(nodeToRawi);
+      if (!mChain.some(r => /ras[uū]l|nab[iī]|النبي|الرسول/i.test((r.name_translit || '') + ' ' + (r.name_ar || '')))) {
+        mChain.unshift({
+          name_translit: 'al-Rasūl Muḥammad ﷺ',
+          name_ar: 'الرسول محمد ﷺ',
+          role: 'Nabi',
+          status: "ma'sum",
+          harf_id: 0
+        });
+      }
+      mainChainForTree = mChain;
+
+      for (let i = 1; i < Math.min(6, h.silsilahHarf.length); i++) {
+        const bChain = h.silsilahHarf[i].map(nodeToRawi);
+        if (!bChain.some(r => /ras[uū]l|nab[iī]|النبي|الرسول/i.test((r.name_translit || '') + ' ' + (r.name_ar || '')))) {
+          bChain.unshift({
+            name_translit: 'al-Rasūl Muḥammad ﷺ',
+            name_ar: 'الرسول محمد ﷺ',
+            role: 'Nabi',
+            status: "ma'sum",
+            harf_id: 0
+          });
+        }
+        branchChains.push({
+          chain: bChain,
+          label: `Jalur Turats ${i + 1}`,
+          mode: 'turats',
+          sim: 1.0
+        });
+      }
+    } else {
+      const parallels = findParallelRiwayat(h);
+      for (const p of parallels) {
+        if (p && p.hadith && Array.isArray(p.hadith.sanad) && p.hadith.sanad.length >= 2) {
+          const src = p.source;
+          const label = src ? `${getIndoBookName(src.n_translit, src.n_ar)} No. ${src.no}` : `Hadis #${p.hadith.id}`;
+          branchChains.push({ chain: p.hadith.sanad, label, mode: p.chain || 'syahid', sim: p.sim });
+          if (branchChains.length >= 5) break; // maks 5 cabang agar tetap terbaca
+        }
       }
     }
   } catch(_) {}
 
-  // ============ TASYJĪR AL-ṬURUQ — pohon jalur (bukan daftar) ============
-  // Dulu titik temu hanya ditulis sebagai daftar teks. Sekarang seluruh jalur
-  // DIGAMBAR sebagai pohon bertingkat sehingga percabangan dan titik temunya
-  // terlihat langsung. Lihat bangunPohonTasyjir() untuk aturan tata letaknya.
+  // ============ TASYJĪR AL-ṬURUQ — pohon jalur ============
   let blokTasyjir = "";
   try {
     if (branchChains.length) {
-      // Nama imam diambil dari 'mukhrij' (kitab tempat hadis tercatat), lalu
-      // dirapikan memakai TRANSLIT_REGISTRY bila kitabnya termasuk Kutubut Tis'ah.
       const daftarMukhrij = (Array.isArray(h.mukhrij) ? h.mukhrij : []).map(m => {
         const bk = classifyMukhrijBook(m.n_translit);
         const reg = bk && TRANSLIT_REGISTRY.books[bk];
@@ -3795,25 +3864,29 @@ function buildCardDetailContent(h, q = "") {
           no: m.no || ''
         };
       });
-      const pohon = bangunPohonTasyjir(h.sanad, branchChains, daftarMukhrij);
+      const pohon = bangunPohonTasyjir(mainChainForTree, branchChains, daftarMukhrij);
       const svgPohon = pohon ? gambarPohonTasyjir(pohon) : '';
       if (svgPohon) {
+        const subJudul = isHarfTasyjir
+          ? `Silsilah Turāts Asli &middot; ${pohon.jumlahJalur} jalur periwayatan &middot; Titik temu poros sanad (madār)`
+          : `Tasyjīr al-Ṭuruq &middot; ${pohon.jumlahJalur} jalur &middot; atas &#8594; bawah: Rasulullah ﷺ menuju penyusun kitab`;
+        const catatanJujur = isHarfTasyjir
+          ? `Pohon silsilah ini direkonstruksi dari <strong>silsilah sanad naskah turats Kutubut Tis'ah</strong> dengan titik temu periwayatan (madār as-sanad) yang saling menguatkan.`
+          : `Tasyjir ini digambar dari <strong>jalur sanad yang tersedia di korpus Saung Hadis</strong> saja. Dataset ini belum memetakan sanad per kitab, sehingga pohon ini <strong>bukan</strong> gambaran seluruh jalur periwayatan hadis di semua kitab.`;
+
         blokTasyjir = `
           <div class="tasyjir-blok">
             <div class="tasyjir-judul">
-              Pohon Jalur Riwayat
-              <span class="tasyjir-sub">Tasyjīr al-Ṭuruq &middot; ${pohon.jumlahJalur} jalur &middot; atas &#8594; bawah: Rasulullah ﷺ menuju penyusun kitab</span>
+              Pohon Silsilah Jalur Riwayat (Tasyjīr al-Ṭuruq)
+              <span class="tasyjir-sub">${subJudul}</span>
             </div>
             ${svgPohon}
             <div class="tasyjir-catatan-jujur">
-              Tasyjir ini digambar dari <strong>jalur sanad yang tersedia di korpus
-              Saung Hadis</strong> saja. Dataset ini belum memetakan sanad per kitab,
-              sehingga pohon ini <strong>bukan</strong> gambaran seluruh jalur
-              periwayatan hadis di semua kitab.
+              ${catatanJujur}
             </div>
             <div class="tasyjir-legenda">
-              <span class="tasyjir-legenda-item"><span class="tasyjir-dot tasyjir-dot-utama"></span>Titik temu</span>
-              <span class="tasyjir-legenda-item"><span class="tasyjir-dot tasyjir-dot-cabang"></span>Titik temu cabang</span>
+              <span class="tasyjir-legenda-item"><span class="tasyjir-dot tasyjir-dot-utama"></span>Titik temu poros sanad</span>
+              <span class="tasyjir-legenda-item"><span class="tasyjir-dot tasyjir-dot-cabang"></span>Jalur cabang</span>
               <span class="tasyjir-legenda-item"><span class="tasyjir-dot tasyjir-dot-biasa"></span>Jalur tunggal</span>
             </div>
           </div>`;
@@ -4423,6 +4496,8 @@ async function toggleCard(headerEl) {
           await ensureParallelIndexLoaded().catch(() => null);
           // Muat detail hadis pembanding agar sanad-nya tersedia.
           await muatDetailJalurParalel(h, 8);
+          // Muat silsilah rantai turats Harf (Tasyjir Turuq)
+          await muatSilsilahHarf(h).catch(() => null);
           
           // Re-render detail content with full data (hukum_detail, mukhrij, sanad, etc.)
           const q = typeof currentSearchQuery !== 'undefined' ? currentSearchQuery : "";
@@ -6644,7 +6719,30 @@ function ensureJarhPetaLoaded() {
   return JARH_PETA_LOADING;
 }
 
-function fetchRawiJarhData(nameTr, nameAr) {
+function fetchRawiJarhData(nameTr, nameAr, harfId) {
+  // Bila harfId disertakan langsung dari silsilah sanad Harf (prioritas tertinggi)
+  if (harfId && !isNaN(parseInt(harfId, 10)) && parseInt(harfId, 10) > 0) {
+    const hid = parseInt(harfId, 10);
+    const bucket = hid % 10;
+    if (JARH_CHUNKS[bucket]) {
+      const item = JARH_CHUNKS[bucket][`harf_${hid}`] || JARH_CHUNKS[bucket][String(hid)] || null;
+      if (item) return Promise.resolve(item);
+    }
+    return fetch(`${getAppRoot()}chunks/jarh_${bucket}.json`)
+      .then(r => {
+        if (!r.ok) throw new Error(`Gagal unduh chunk jarh_${bucket}`);
+        return r.json();
+      })
+      .then(chunkData => {
+        JARH_CHUNKS[bucket] = chunkData;
+        return chunkData[`harf_${hid}`] || chunkData[String(hid)] || null;
+      })
+      .catch(err => {
+        console.warn("Gagal memuat chunk jarh by harfId:", err);
+        return null;
+      });
+  }
+
   return ensureJarhPetaLoaded().then(peta => {
     if (!peta) return null;
     
@@ -6681,7 +6779,7 @@ function fetchRawiJarhData(nameTr, nameAr) {
     const [bucket, rawiId] = loc;
     
     if (JARH_CHUNKS[bucket]) {
-      return JARH_CHUNKS[bucket][String(rawiId)] || null;
+      return JARH_CHUNKS[bucket][`harf_${rawiId}`] || JARH_CHUNKS[bucket][String(rawiId)] || JARH_CHUNKS[bucket][`rawi_${rawiId}`] || null;
     }
     
     return fetch(`${getAppRoot()}chunks/jarh_${bucket}.json`)
@@ -6691,7 +6789,7 @@ function fetchRawiJarhData(nameTr, nameAr) {
       })
       .then(chunkData => {
         JARH_CHUNKS[bucket] = chunkData;
-        return chunkData[String(rawiId)] || null;
+        return chunkData[`harf_${rawiId}`] || chunkData[String(rawiId)] || chunkData[`rawi_${rawiId}`] || null;
       })
       .catch(err => {
         console.warn("Gagal memuat chunk jarh:", err);
@@ -6717,7 +6815,7 @@ function switchRawiTab(tabId) {
 }
 
 // 1. DETAIL PERAWI (MODAL ON DESKTOP, BOTTOM SHEET ON MOBILE §79 & §93)
-function showRawiDetail(nameTr, nameAr, role, status) {
+function showRawiDetail(nameTr, nameAr, role, status, harfId = null) {
   const normStatus = (status || '').toLowerCase();
   const expl = CRED_EXPLANATION[normStatus] || {
     label: getCredLabel(status),
@@ -6826,7 +6924,7 @@ function showRawiDetail(nameTr, nameAr, role, status) {
   }
 
   // Muat data turats secara asinkron
-  fetchRawiJarhData(nameTr, nameAr).then(turats => {
+  fetchRawiJarhData(nameTr, nameAr, harfId).then(turats => {
     if (thisReq !== currentRawiModalReq) return;
     
     const countJarhEl = document.getElementById('rawi-tab-jarh-count');
