@@ -74,6 +74,31 @@ def is_retry_audit_running():
 def is_audit_batch_running():
     return is_primary_audit_running() or is_resolver_audit_running() or is_retry_audit_running()
 
+def _baca_ekor_log(path, n=35, max_bytes=65536):
+    """Baca hanya n baris terakhir dari sebuah file log.
+
+    Mengapa tidak memakai readlines(): cara itu memuat SELURUH file ke memori
+    lebih dulu, padahal kita cuma butuh beberapa baris terakhir. Fungsi ini
+    dipanggil tiap 2 detik oleh dashboard, jadi biayanya harus tetap - tidak
+    ikut membesar seiring bertambahnya ukuran file log.
+    """
+    if not os.path.exists(path):
+        return ""
+    try:
+        with open(path, 'rb') as f:
+            f.seek(0, os.SEEK_END)
+            ukuran = f.tell()
+            f.seek(max(0, ukuran - max_bytes), os.SEEK_SET)
+            potongan = f.read()
+        # Baris pertama bisa terpotong di tengah -> buang agar tidak tampil rusak.
+        baris = potongan.decode('utf-8', errors='replace').splitlines(keepends=True)
+        if ukuran > max_bytes and baris:
+            baris = baris[1:]
+        return "".join(baris[-n:])
+    except Exception as e:
+        return f"Error membaca log: {e}"
+
+
 def get_audit_batch_status_data():
     p_run = is_primary_audit_running()
     p_pid = AUDIT_PROCESS.pid if p_run and AUDIT_PROCESS else None
@@ -87,8 +112,7 @@ def get_audit_batch_status_data():
     p_logs = ""
     if os.path.exists(AUDIT_LOG_FILE):
         try:
-            with open(AUDIT_LOG_FILE, 'r', encoding='utf-8', errors='replace') as f:
-                p_logs = "".join(f.readlines()[-35:])
+            p_logs = _baca_ekor_log(AUDIT_LOG_FILE, 35)
         except Exception as e:
             p_logs = f"Error membaca log primary: {e}"
 
@@ -104,8 +128,7 @@ def get_audit_batch_status_data():
     r_logs = ""
     if os.path.exists(AUDIT_RESOLVER_LOG_FILE):
         try:
-            with open(AUDIT_RESOLVER_LOG_FILE, 'r', encoding='utf-8', errors='replace') as f:
-                r_logs = "".join(f.readlines()[-35:])
+            r_logs = _baca_ekor_log(AUDIT_RESOLVER_LOG_FILE, 35)
         except Exception as e:
             r_logs = f"Error membaca log resolver: {e}"
 
@@ -3748,7 +3771,7 @@ function bukaModalLog(wid){
   if(!dlg) return;
 
   const wCfg = (aiWorkersConfig && aiWorkersConfig[wid]) ? aiWorkersConfig[wid] : { title: wid };
-  document.getElementById('modal-log-title').innerHTML = `Log Uji: ${wCfg.title || wid}`;
+  document.getElementById('modal-log-title').innerHTML = `Log Uji: ${esc(wCfg.title || wid)}`;
 
   if(!log){
     document.getElementById('modal-log-subtitle').textContent = 'Pekerja ini belum diuji sejak halaman dibuka.';
@@ -6105,13 +6128,13 @@ function pollBatchAuditStatus(){
       const autoScrollPrim = document.getElementById('autoscroll-log-primary')?.checked ?? true;
       const autoScrollResv = document.getElementById('autoscroll-log-resolver')?.checked ?? true;
 
-      if(boxPrim && DUAL_LOGS.primary){
+      if(boxPrim && DUAL_LOGS.primary && boxPrim.textContent !== DUAL_LOGS.primary){
         boxPrim.textContent = DUAL_LOGS.primary;
         if(autoScrollPrim){
           boxPrim.scrollTop = boxPrim.scrollHeight;
         }
       }
-      if(boxResv && DUAL_LOGS.resolver){
+      if(boxResv && DUAL_LOGS.resolver && boxResv.textContent !== DUAL_LOGS.resolver){
         boxResv.textContent = DUAL_LOGS.resolver;
         if(autoScrollResv){
           boxResv.scrollTop = boxResv.scrollHeight;
@@ -6199,7 +6222,7 @@ function muatAntreanAudit(page){
     .then(r => r.json())
     .then(d => {
       if(!d.ok){
-        if(container) container.innerHTML = `<div style="color:#ef4444; padding:20px;">Gagal memuat: ${d.error}</div>`;
+        if(container) container.innerHTML = `<div style="color:#ef4444; padding:20px;">Gagal memuat: ${esc(d.error)}</div>`;
         return;
       }
 
@@ -6276,7 +6299,7 @@ function muatAntreanAudit(page){
       if(container) container.innerHTML = tHtml;
     })
     .catch(err => {
-      if(container) container.innerHTML = `<div style="color:#ef4444; padding:20px;">Kesalahan jaringan: ${err.message}</div>`;
+      if(container) container.innerHTML = `<div style="color:#ef4444; padding:20px;">Kesalahan jaringan: ${esc(err.message)}</div>`;
     });
 }
 
@@ -6380,7 +6403,7 @@ function bukaModalHadisGagal(page){
     .then(r => r.json())
     .then(d => {
       if(!d.ok){
-        body.innerHTML = `<div style="color:#ef4444; padding:20px;">Gagal memuat: ${d.error || 'Kesalahan server'}</div>`;
+        body.innerHTML = `<div style="color:#ef4444; padding:20px;">Gagal memuat: ${esc(d.error || 'Kesalahan server')}</div>`;
         return;
       }
       const items = d.items || [];
@@ -6450,7 +6473,7 @@ function bukaModalHadisGagal(page){
       body.innerHTML = h;
     })
     .catch(err => {
-      body.innerHTML = `<div style="color:#ef4444; padding:20px;">Gagal memuat: ${err.message}</div>`;
+      body.innerHTML = `<div style="color:#ef4444; padding:20px;">Gagal memuat: ${esc(err.message)}</div>`;
     });
 }
 
@@ -6468,7 +6491,7 @@ function bukaDetailAuditHadis(hid){
     .then(r => r.json())
     .then(d => {
       if(!d.ok){
-        body.innerHTML = `<div style="color:#ef4444; padding:20px;">Gagal: ${d.error || 'Data tidak ditemukan'}</div>`;
+        body.innerHTML = `<div style="color:#ef4444; padding:20px;">Gagal: ${esc(d.error || 'Data tidak ditemukan')}</div>`;
         return;
       }
       const h = d.hadis || {};
@@ -6527,7 +6550,7 @@ function bukaDetailAuditHadis(hid){
       body.innerHTML = out;
     })
     .catch(err => {
-      body.innerHTML = `<div style="color:#ef4444; padding:20px;">Gagal: ${err.message}</div>`;
+      body.innerHTML = `<div style="color:#ef4444; padding:20px;">Gagal: ${esc(err.message)}</div>`;
     });
 }
 
@@ -6580,15 +6603,86 @@ def get_db():
 def esc(s):
     return str(s or '').replace('&','&amp;').replace('<','&lt;').replace('>','&gt;').replace('"','&quot;')
 
+# ============================================================================
+# LAPISAN KEAMANAN & AUTENTIKASI DASHBOARD
+# ============================================================================
+import hmac
+import threading
+from collections import defaultdict
+
+DASH_TOKEN = os.environ.get('SAUNG_DASH_TOKEN', '')
+ALAMAT_LOKAL = ('127.0.0.1', '::1')
+ASAL_DIIZINKAN = set(filter(None, os.environ.get(
+    'SAUNG_DASH_ORIGINS',
+    'https://dashboard.saunghadis.web.id,http://127.0.0.1:8777,http://localhost:8777'
+).split(',')))
+
+def _klien_lokal(alamat):
+    return str(alamat or '') in ALAMAT_LOKAL
+
+def _token_sah(header_auth):
+    if not DASH_TOKEN:
+        return False
+    if not header_auth or not header_auth.startswith('Bearer '):
+        return False
+    dikirim = header_auth[7:].strip()
+    return hmac.compare_digest(dikirim, DASH_TOKEN)
+
+_BATAS_MENIT = int(os.environ.get('SAUNG_DASH_RATE_LIMIT', '120'))
+_catatan = defaultdict(list)
+_kunci = threading.Lock()
+
+def _kena_batas(alamat):
+    sekarang = time.monotonic()
+    with _kunci:
+        riwayat = _catatan[alamat]
+        riwayat[:] = [t for t in riwayat if sekarang - t < 60.0]
+        if len(riwayat) >= _BATAS_MENIT:
+            return True
+        riwayat.append(sekarang)
+        return False
+
 class Handler(BaseHTTPRequestHandler):
     def log_message(self, *a): pass
 
+    def _periksa_izin(self):
+        alamat = self.client_address[0]
+        if DASH_TOKEN:
+            auth_h = self.headers.get('Authorization', '')
+            if not _token_sah(auth_h):
+                self._tolak(401, 'Autentikasi Bearer Token diperlukan')
+                return False
+        elif not _klien_lokal(alamat):
+            self._tolak(403, 'Akses publik ditolak. Gunakan SAUNG_DASH_TOKEN atau akses via lokal.')
+            return False
+
+        if _kena_batas(alamat):
+            self._tolak(429, 'Terlalu banyak permintaan (Rate limit exceeded)')
+            return False
+        return True
+
+    def _tolak(self, kode, pesan):
+        badan = json.dumps({'error': pesan}, ensure_ascii=False).encode('utf-8')
+        self.send_response(kode)
+        self.send_header('Content-Type', 'application/json; charset=utf-8')
+        self.send_header('WWW-Authenticate', 'Bearer')
+        self.send_header('Content-Length', len(badan))
+        self.send_header('Cache-Control', 'no-store')
+        self.end_headers()
+        try:
+            self.wfile.write(badan)
+        except Exception:
+            pass
+
     def do_OPTIONS(self):
+        asal = self.headers.get('Origin', '')
         self.send_response(204)
-        self.send_header('Access-Control-Allow-Origin', '*')
-        self.send_header('Access-Control-Allow-Methods', 'GET, POST, OPTIONS')
-        self.send_header('Access-Control-Allow-Headers', 'Content-Type, Authorization, X-Requested-With, Accept, Origin')
-        self.send_header('Access-Control-Max-Age', '86400')
+        if asal in ASAL_DIIZINKAN or not asal:
+            self.send_header('Access-Control-Allow-Origin', asal or 'https://dashboard.saunghadis.web.id')
+            self.send_header('Vary', 'Origin')
+            self.send_header('Access-Control-Allow-Methods', 'GET, POST, OPTIONS')
+            self.send_header('Access-Control-Allow-Headers', 'Content-Type, Authorization, X-Requested-With, Accept, Origin')
+            self.send_header('Access-Control-Max-Age', '86400')
         self.end_headers()
 
     def _json(self, d, code=200):
@@ -6603,12 +6697,23 @@ class Handler(BaseHTTPRequestHandler):
     def do_GET(self):
         u = urlparse(self.path)
         if u.path == '/':
-            body = PAGE.encode('utf-8')
+            halaman = PAGE
+            if DASH_TOKEN:
+                meta_tag = f'<meta name="saung-dash-token" content="{DASH_TOKEN}">'
+                if '<head>' in halaman:
+                    halaman = halaman.replace('<head>', f'<head>\n  {meta_tag}')
+                else:
+                    halaman = meta_tag + halaman
+            body = halaman.encode('utf-8')
             self.send_response(200)
             self.send_header('Content-Type', 'text/html; charset=utf-8')
             self.send_header('Cache-Control', 'no-store, no-cache, must-revalidate, max-age=0')
             self.send_header('Content-Length', len(body))
             self.end_headers(); self.wfile.write(body); return
+
+        # Periksa izin untuk seluruh rute API
+        if u.path.startswith('/api/') and not self._periksa_izin():
+            return
 
         # Endpoint Audit Overview Global
         if u.path == '/api/audit/overview':
@@ -7171,6 +7276,8 @@ class Handler(BaseHTTPRequestHandler):
         self._json({'error': 'path tidak dikenal'}, 404); con.close()
 
     def do_POST(self):
+        if not self._periksa_izin():
+            return
         global BATCH_PROCESS, AUDIT_PROCESS
         n = int(self.headers.get('Content-Length', 0))
         body = json.loads(self.rfile.read(n) or b'{}')
@@ -7709,28 +7816,29 @@ class Handler(BaseHTTPRequestHandler):
             if clean_fawaid:
                 clean_fawaid, _ = sanitize_fawaid(hid, clean_fawaid, raw_fw)
 
-            # Selalu perbarui status ke 'terjemah_ai' di tabel hadis
-            sql_parts = ["data_status = 'terjemah_ai'"]
-            params = []
-            if clean_terjemah:
-                sql_parts.append("terjemah = ?")
-                params.append(clean_terjemah)
+            # INTEGRITAS DATA: JANGAN menimpa terjemahan asli korpus secara otomatis!
+            # Simpan fawa'id dan hasil riset sebagai draft yang menunggu verifikasi manusia eksplisit.
             if clean_fawaid:
-                sql_parts.append("fawaid = ?")
-                params.append(clean_fawaid)
-            params.append(hid)
-            
-            con.execute(f"UPDATE hadis SET {', '.join(sql_parts)} WHERE id = ?", tuple(params))
-            con.execute("INSERT INTO log (aksi, detail) VALUES ('ai_hadis_terjemah_update', ?)",
-                        (json.dumps({'hadis_id': hid, 'terjemah_len': len(clean_terjemah), 'status': 'terjemah_ai'}, ensure_ascii=False),))
+                con.execute("""
+                    INSERT INTO faidah (hadis_id, teks_faidah, sumber, data_status) 
+                    VALUES (?, ?, ?, 'draft_ai_belum_ditinjau')
+                """, (hid, clean_fawaid, f"9router AI ({model})"))
+
+            con.execute("INSERT INTO log (aksi, detail) VALUES ('ai_draft_saved_unreviewed', ?)",
+                        (json.dumps({'hadis_id': hid, 'model': model, 'status': 'draft_ai_belum_ditinjau'}, ensure_ascii=False),))
             con.commit()
 
-            ai_cnt = con.execute("SELECT COUNT(*) FROM hadis WHERE data_status='terjemah_ai'").fetchone()[0]
-            template_cnt = con.execute("""
-                SELECT COUNT(*) FROM hadis 
-                WHERE (fawaid LIKE '["Hadits ini dinilai%' OR fawaid LIKE '[\"Hadits ini dinilai%')
-            """).fetchone()[0]
+            draft_cnt = con.execute("SELECT COUNT(*) FROM faidah WHERE data_status='draft_ai_belum_ditinjau'").fetchone()[0]
             con.close()
+
+            self._json({
+                'ok': True,
+                'hadis_id': hid,
+                'status': 'draft_ai_belum_ditinjau',
+                'pesan': 'Hasil riset AI disimpan sebagai DRAFT (wajib tinjauan manusia sebelum promosi). Terjemahan asli korpus terlindungi.',
+                'draft_unreviewed_count': draft_cnt
+            })
+            return
 
             self._json({
                 'ok': True,
@@ -7882,14 +7990,28 @@ Fawaid Saat Ini:
         if u.path == '/api/promote':
             tabel, idv, status = body.get('tabel'), body.get('id'), body.get('status')
             catatan = (body.get('catatan') or '').strip()
-            if tabel not in ('grading', 'takhrij', 'rawi', 'takhrij_eksternal') or status not in ('draft', 'perlu_verifikasi', 'terverifikasi'):
+            verif_manusia = body.get('verifikasi_manusia') or body.get('verifikasi_manusia_eksplisit')
+            valid_tables = ('grading', 'takhrij', 'rawi', 'takhrij_eksternal', 'faidah', 'hadis')
+            if tabel not in valid_tables or status not in ('draft', 'draft_ai_belum_ditinjau', 'perlu_verifikasi', 'terverifikasi'):
                 self._json({'error': 'permintaan tidak valid'}, 400); con.close(); return
-            if status == 'terverifikasi' and len(catatan) < 8:
-                self._json({'error': 'Kenaikan ke TERVERIFIKASI wajib catatan rujukan pengecekan (min. 8 karakter).'}, 400); con.close(); return
+
+            # Cek apakah target merupakan konten asal AI Studio
+            row_target = con.execute(f'SELECT data_status FROM {tabel} WHERE id=?', (idv,)).fetchone()
+            is_ai_draft = row_target and row_target[0] in ('draft_ai_belum_ditinjau', 'terjemah_ai')
+
+            if status == 'terverifikasi':
+                if is_ai_draft and (not verif_manusia or len(catatan) < 20):
+                    self._json({
+                        'error': 'Konten asal AI Studio WAJIB melalui antrean verifikasi manusia eksplisit (flag verifikasi_manusia=true & catatan kurasi min 20 karakter) sebelum dipromosikan ke publik.'
+                    }, 400)
+                    con.close(); return
+                elif len(catatan) < 8:
+                    self._json({'error': 'Kenaikan ke TERVERIFIKASI wajib catatan rujukan pengecekan (min. 8 karakter).'}, 400); con.close(); return
+
             con.execute(f'UPDATE {tabel} SET data_status=? WHERE id=?', (status, idv))
             con.execute("INSERT INTO log (aksi, detail) VALUES ('promote_admin', ?)",
-                        (json.dumps({'tabel': tabel, 'id': idv, 'ke': status, 'catatan': catatan}, ensure_ascii=False),))
-            con.commit(); self._json({'ok': True}); con.close(); return
+                        (json.dumps({'tabel': tabel, 'id': idv, 'ke': status, 'catatan': catatan, 'verifikasi_manusia': bool(verif_manusia)}, ensure_ascii=False),))
+            con.commit(); self._json({'ok': True, 'id': idv, 'status': status}); con.close(); return
 
         if u.path == '/api/bio':
             idr, bio, src = body.get('id'), body.get('bio', ''), (body.get('src') or '').strip()
@@ -7911,4 +8033,9 @@ Fawaid Saat Ini:
 
 if __name__ == '__main__':
     print(f'Panel tinjau data & Live Batch Studio: http://127.0.0.1:{PORT}  (Ctrl+C untuk berhenti)')
-    ThreadingHTTPServer(('0.0.0.0', PORT), Handler).serve_forever()
+    # Keamanan: bind ke loopback saja. Sebelumnya '0.0.0.0' membuka panel ini
+    # ke seluruh jaringan TANPA autentikasi - siapa pun dapat menjalankan worker
+    # (membakar kuota LLM), mengubah database, dan membaca data.
+    # Akses dari komputer sendiri lewat SSH tunnel:
+    #   ssh -L 8777:localhost:8777 user@vps
+    ThreadingHTTPServer(('127.0.0.1', PORT), Handler).serve_forever()
