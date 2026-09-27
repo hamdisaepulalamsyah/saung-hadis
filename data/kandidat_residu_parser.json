@@ -1,0 +1,3599 @@
+{
+ "meta": {
+  "sumber": "saung_master.db (read-only)",
+  "total_rawi": 26002,
+  "total_kandidat": 272,
+  "statistik": {
+   "nama_ar_pronom": 50,
+   "nama_tr_pronom": 120,
+   "peran_residu": 36,
+   "mawla": 112,
+   "terselamatkan": 48
+  },
+  "catatan": "SEMUA baris berstatus perlu_tinjauan. DILARANG dipromosikan tanpa verifikasi manusia."
+ },
+ "kandidat": [
+  {
+   "rawi_id": 311,
+   "kunci": "abu mabad nafidh mawla ibn abbas",
+   "nama_ar_asli": "أبو معبد نافذ مولى ابن عباس",
+   "nama_translit_asli": "Abu Ma'bad Nafidh Mawla Ibn Abbas",
+   "peran_asli": "Tabi'in",
+   "data_status_asli": "perlu_verifikasi",
+   "alasan": [
+    "mengandung_mawla_perlu_cek"
+   ],
+   "kandidat_nama_ar": null,
+   "status_tinjauan": "perlu_tinjauan"
+  },
+  {
+   "rawi_id": 397,
+   "kunci": "ayahku",
+   "nama_ar_asli": "اياهكو",
+   "nama_translit_asli": "Ayahku",
+   "peran_asli": "Tabi'in",
+   "data_status_asli": "perlu_verifikasi",
+   "alasan": [
+    "nama_ar_mengandung_kata_ganti",
+    "nama_translit_kata_ganti"
+   ],
+   "kandidat_nama_ar": null,
+   "status_tinjauan": "perlu_tinjauan"
+  },
+  {
+   "rawi_id": 407,
+   "kunci": "ayahnya",
+   "nama_ar_asli": "اياهنيا",
+   "nama_translit_asli": "Ayahnya",
+   "peran_asli": "Ayah (dari perawi sebelumnya)",
+   "data_status_asli": "perlu_verifikasi",
+   "alasan": [
+    "nama_ar_mengandung_kata_ganti",
+    "nama_translit_kata_ganti"
+   ],
+   "kandidat_nama_ar": null,
+   "status_tinjauan": "perlu_tinjauan"
+  },
+  {
+   "rawi_id": 418,
+   "kunci": "nafi bin umar",
+   "nama_ar_asli": "نافع مولى ibn عمر",
+   "nama_translit_asli": "Nafi' bin Umar",
+   "peran_asli": "Tabi'in",
+   "data_status_asli": "perlu_verifikasi",
+   "alasan": [
+    "mengandung_mawla_perlu_cek"
+   ],
+   "kandidat_nama_ar": null,
+   "status_tinjauan": "perlu_tinjauan"
+  },
+  {
+   "rawi_id": 546,
+   "kunci": "bapaknya",
+   "nama_ar_asli": "باباكنيا",
+   "nama_translit_asli": "Bapaknya",
+   "peran_asli": "Ayah (dari perawi sebelumnya)",
+   "data_status_asli": "perlu_verifikasi",
+   "alasan": [
+    "nama_ar_mengandung_kata_ganti",
+    "nama_translit_kata_ganti"
+   ],
+   "kandidat_nama_ar": null,
+   "status_tinjauan": "perlu_tinjauan"
+  },
+  {
+   "rawi_id": 592,
+   "kunci": "kakeknya",
+   "nama_ar_asli": "كاككنيا",
+   "nama_translit_asli": "Kakeknya",
+   "peran_asli": "Kakek (dari perawi sebelumnya)",
+   "data_status_asli": "perlu_verifikasi",
+   "alasan": [
+    "nama_ar_mengandung_kata_ganti",
+    "nama_translit_kata_ganti"
+   ],
+   "kandidat_nama_ar": null,
+   "status_tinjauan": "perlu_tinjauan"
+  },
+  {
+   "rawi_id": 834,
+   "kunci": "bapakku",
+   "nama_ar_asli": "باباككو",
+   "nama_translit_asli": "Bapakku",
+   "peran_asli": "Tabi'ut Tabi'in",
+   "data_status_asli": "perlu_verifikasi",
+   "alasan": [
+    "nama_ar_mengandung_kata_ganti",
+    "nama_translit_kata_ganti"
+   ],
+   "kandidat_nama_ar": null,
+   "status_tinjauan": "perlu_tinjauan"
+  },
+  {
+   "rawi_id": 965,
+   "kunci": "ibunya",
+   "nama_ar_asli": "يبونيا",
+   "nama_translit_asli": "Ibunya",
+   "peran_asli": "Tabi'in",
+   "data_status_asli": "perlu_verifikasi",
+   "alasan": [
+    "nama_translit_kata_ganti"
+   ],
+   "kandidat_nama_ar": null,
+   "status_tinjauan": "perlu_tinjauan"
+  },
+  {
+   "rawi_id": 1040,
+   "kunci": "bapaku",
+   "nama_ar_asli": "باباكو",
+   "nama_translit_asli": "Bapaku",
+   "peran_asli": "Tabi'ut Tabi'in",
+   "data_status_asli": "perlu_verifikasi",
+   "alasan": [
+    "nama_ar_mengandung_kata_ganti"
+   ],
+   "kandidat_nama_ar": null,
+   "status_tinjauan": "perlu_tinjauan"
+  },
+  {
+   "rawi_id": 2061,
+   "kunci": "bapakkku",
+   "nama_ar_asli": "باباكككو",
+   "nama_translit_asli": "Bapakkku",
+   "peran_asli": "Tabi'ut Tabi'in",
+   "data_status_asli": "perlu_verifikasi",
+   "alasan": [
+    "nama_translit_kata_ganti"
+   ],
+   "kandidat_nama_ar": null,
+   "status_tinjauan": "perlu_tinjauan"
+  },
+  {
+   "rawi_id": 2327,
+   "kunci": "kakekku",
+   "nama_ar_asli": "كاكككو",
+   "nama_translit_asli": "Kakekku",
+   "peran_asli": "Tabi'ut Tabi'in",
+   "data_status_asli": "perlu_verifikasi",
+   "alasan": [
+    "nama_ar_mengandung_kata_ganti",
+    "nama_translit_kata_ganti"
+   ],
+   "kandidat_nama_ar": null,
+   "status_tinjauan": "perlu_tinjauan"
+  },
+  {
+   "rawi_id": 3133,
+   "kunci": "kakeknya ummu bujaid",
+   "nama_ar_asli": "كاككنيا, وممو بوجايد",
+   "nama_translit_asli": "Kakeknya, Ummu Bujaid",
+   "peran_asli": "Sahabat",
+   "data_status_asli": "perlu_verifikasi",
+   "alasan": [
+    "nama_ar_mengandung_kata_ganti",
+    "nama_translit_kata_ganti"
+   ],
+   "kandidat_nama_ar": "وممو بوجايد",
+   "status_tinjauan": "perlu_tinjauan"
+  },
+  {
+   "rawi_id": 3913,
+   "kunci": "bapakku kab bin malik",
+   "nama_ar_asli": "باباككو, كا'ب بن ماليك",
+   "nama_translit_asli": "Bapakku, Ka'b bin Malik",
+   "peran_asli": "Sahabat",
+   "data_status_asli": "perlu_verifikasi",
+   "alasan": [
+    "nama_ar_mengandung_kata_ganti",
+    "nama_translit_kata_ganti"
+   ],
+   "kandidat_nama_ar": "كا'ب بن ماليك",
+   "status_tinjauan": "perlu_tinjauan"
+  },
+  {
+   "rawi_id": 3920,
+   "kunci": "ayahnya yaitu usaid bin zhuhair",
+   "nama_ar_asli": "اياهنيا وسايد بن ظوهاير",
+   "nama_translit_asli": "Ayahnya Usaid bin Zhuhair",
+   "peran_asli": "Sahabat",
+   "data_status_asli": "perlu_verifikasi",
+   "alasan": [
+    "nama_ar_mengandung_kata_ganti",
+    "nama_translit_kata_ganti"
+   ],
+   "kandidat_nama_ar": "وسايد بن ظوهاير",
+   "status_tinjauan": "perlu_tinjauan"
+  },
+  {
+   "rawi_id": 4014,
+   "kunci": "kakekku yaitu al harits bin amr",
+   "nama_ar_asli": "كاكككو ال هاريث بن 'امر",
+   "nama_translit_asli": "Kakekku Al Harits bin 'Amr",
+   "peran_asli": "Tabi'in",
+   "data_status_asli": "perlu_verifikasi",
+   "alasan": [
+    "nama_ar_mengandung_kata_ganti",
+    "nama_translit_kata_ganti"
+   ],
+   "kandidat_nama_ar": "ال هاريث بن 'امر",
+   "status_tinjauan": "perlu_tinjauan"
+  },
+  {
+   "rawi_id": 4040,
+   "kunci": "kakekku yaitu al khathab",
+   "nama_ar_asli": "كاكككو ال خاطاب",
+   "nama_translit_asli": "Kakekku Al Khathab",
+   "peran_asli": "Tabi'ut Tabi'in",
+   "data_status_asli": "perlu_verifikasi",
+   "alasan": [
+    "nama_ar_mengandung_kata_ganti",
+    "nama_translit_kata_ganti"
+   ],
+   "kandidat_nama_ar": "ال خاطاب",
+   "status_tinjauan": "perlu_tinjauan"
+  },
+  {
+   "rawi_id": 4091,
+   "kunci": "ayahnya yaitu abu qatadah",
+   "nama_ar_asli": "اياهنيا أبو قاتاداه",
+   "nama_translit_asli": "Ayahnya Abu Qatadah",
+   "peran_asli": "Tabi'ut Tabi'in",
+   "data_status_asli": "perlu_verifikasi",
+   "alasan": [
+    "nama_ar_mengandung_kata_ganti",
+    "nama_translit_kata_ganti"
+   ],
+   "kandidat_nama_ar": "أبو قاتاداه",
+   "status_tinjauan": "perlu_tinjauan"
+  },
+  {
+   "rawi_id": 4456,
+   "kunci": "isterinya",
+   "nama_ar_asli": "يسترينيا",
+   "nama_translit_asli": "Isterinya",
+   "peran_asli": "Tabi'in",
+   "data_status_asli": "perlu_verifikasi",
+   "alasan": [
+    "nama_translit_kata_ganti"
+   ],
+   "kandidat_nama_ar": null,
+   "status_tinjauan": "perlu_tinjauan"
+  },
+  {
+   "rawi_id": 4774,
+   "kunci": "ibuku",
+   "nama_ar_asli": "يبوكو",
+   "nama_translit_asli": "Ibuku",
+   "peran_asli": "Tabi'in",
+   "data_status_asli": "perlu_verifikasi",
+   "alasan": [
+    "nama_translit_kata_ganti"
+   ],
+   "kandidat_nama_ar": null,
+   "status_tinjauan": "perlu_tinjauan"
+  },
+  {
+   "rawi_id": 5256,
+   "kunci": "bapaknya radliallahu anhu",
+   "nama_ar_asli": "باباكنيا رادلياللاهو 'انهو",
+   "nama_translit_asli": "Bapaknya Radliallahu 'anhu",
+   "peran_asli": "Tabi'in",
+   "data_status_asli": "perlu_verifikasi",
+   "alasan": [
+    "nama_ar_mengandung_kata_ganti",
+    "nama_translit_kata_ganti"
+   ],
+   "kandidat_nama_ar": "رادلياللاهو 'انهو",
+   "status_tinjauan": "perlu_tinjauan"
+  },
+  {
+   "rawi_id": 5360,
+   "kunci": "bapaknya radliallahu anhuma",
+   "nama_ar_asli": "باباكنيا رادلياللاهو 'انهوما",
+   "nama_translit_asli": "Bapaknya Radliallahu 'anhuma",
+   "peran_asli": "Tabi'ut Tabi'in",
+   "data_status_asli": "perlu_verifikasi",
+   "alasan": [
+    "nama_ar_mengandung_kata_ganti",
+    "nama_translit_kata_ganti"
+   ],
+   "kandidat_nama_ar": "رادلياللاهو 'انهوما",
+   "status_tinjauan": "perlu_tinjauan"
+  },
+  {
+   "rawi_id": 5741,
+   "kunci": "bapaknya abu musa al anshariy radliallahu anhu",
+   "nama_ar_asli": "باباكنيا أبو موسا ال انصاري رادلياللاهو 'انهو",
+   "nama_translit_asli": "Bapaknya Abu Musa Al Anshariy Radliallahu 'anhu",
+   "peran_asli": "Sahabat",
+   "data_status_asli": "perlu_verifikasi",
+   "alasan": [
+    "nama_ar_mengandung_kata_ganti",
+    "nama_translit_kata_ganti"
+   ],
+   "kandidat_nama_ar": "أبو موسا ال انصاري رادلياللاهو 'انهو",
+   "status_tinjauan": "perlu_tinjauan"
+  },
+  {
+   "rawi_id": 5742,
+   "kunci": "kakekku abu burdah",
+   "nama_ar_asli": "كاكككو أبو بورداه",
+   "nama_translit_asli": "Kakekku Abu Burdah",
+   "peran_asli": "Tabi'in",
+   "data_status_asli": "perlu_verifikasi",
+   "alasan": [
+    "nama_ar_mengandung_kata_ganti",
+    "nama_translit_kata_ganti"
+   ],
+   "kandidat_nama_ar": "أبو بورداه",
+   "status_tinjauan": "perlu_tinjauan"
+  },
+  {
+   "rawi_id": 5745,
+   "kunci": "bapaknya husain bin ali",
+   "nama_ar_asli": "باباكنيا, هوساين بن 'الي",
+   "nama_translit_asli": "Bapaknya, Husain bin 'Ali",
+   "peran_asli": "Tabi'in",
+   "data_status_asli": "perlu_verifikasi",
+   "alasan": [
+    "nama_ar_mengandung_kata_ganti",
+    "nama_translit_kata_ganti"
+   ],
+   "kandidat_nama_ar": "هوساين بن 'الي",
+   "status_tinjauan": "perlu_tinjauan"
+  },
+  {
+   "rawi_id": 5803,
+   "kunci": "bapaknya al qasim",
+   "nama_ar_asli": "باباكنيا, ال قاسيم",
+   "nama_translit_asli": "Bapaknya, Al Qasim",
+   "peran_asli": "Tabi'in",
+   "data_status_asli": "perlu_verifikasi",
+   "alasan": [
+    "nama_ar_mengandung_kata_ganti",
+    "nama_translit_kata_ganti"
+   ],
+   "kandidat_nama_ar": "ال قاسيم",
+   "status_tinjauan": "perlu_tinjauan"
+  },
+  {
+   "rawi_id": 5819,
+   "kunci": "kakeknya abdullah bin hisyam",
+   "nama_ar_asli": "كاككنيا, 'ابدوللاه بن هيشام",
+   "nama_translit_asli": "Kakeknya, 'Abdullah bin Hisyam",
+   "peran_asli": "Tabi'ut Tabi'in",
+   "data_status_asli": "perlu_verifikasi",
+   "alasan": [
+    "nama_ar_mengandung_kata_ganti",
+    "nama_translit_kata_ganti"
+   ],
+   "kandidat_nama_ar": "'ابدوللاه بن هيشام",
+   "status_tinjauan": "perlu_tinjauan"
+  },
+  {
+   "rawi_id": 5820,
+   "kunci": "kakeknya rafi bin khadij radliallahu anhu",
+   "nama_ar_asli": "كاككنيا, رافي' بن خاديج رادلياللاهو 'انهو",
+   "nama_translit_asli": "Kakeknya, Rafi' bin Khadij Radliallahu 'anhu",
+   "peran_asli": "Sahabat",
+   "data_status_asli": "perlu_verifikasi",
+   "alasan": [
+    "nama_ar_mengandung_kata_ganti",
+    "nama_translit_kata_ganti"
+   ],
+   "kandidat_nama_ar": "رافي' بن خاديج رادلياللاهو 'انهو",
+   "status_tinjauan": "perlu_tinjauan"
+  },
+  {
+   "rawi_id": 5901,
+   "kunci": "ibunya radliallahu anhuma",
+   "nama_ar_asli": "يبونيا رادلياللاهو 'انهوما",
+   "nama_translit_asli": "Ibunya Radliallahu 'anhuma",
+   "peran_asli": "Sahabat",
+   "data_status_asli": "perlu_verifikasi",
+   "alasan": [
+    "nama_translit_kata_ganti"
+   ],
+   "kandidat_nama_ar": null,
+   "status_tinjauan": "perlu_tinjauan"
+  },
+  {
+   "rawi_id": 5916,
+   "kunci": "kakeknya abdurrahman bin auf radliallahu anhu",
+   "nama_ar_asli": "كاككنيا, 'ابدورراهمان بن 'اوف رادلياللاهو 'انهو",
+   "nama_translit_asli": "Kakeknya, 'Abdurrahman bin 'Auf Radliallahu 'anhu",
+   "peran_asli": "Sahabat",
+   "data_status_asli": "perlu_verifikasi",
+   "alasan": [
+    "nama_ar_mengandung_kata_ganti",
+    "nama_translit_kata_ganti"
+   ],
+   "kandidat_nama_ar": "'ابدورراهمان بن 'اوف رادلياللاهو 'انهو",
+   "status_tinjauan": "perlu_tinjauan"
+  },
+  {
+   "rawi_id": 5983,
+   "kunci": "ibunya ummu kultsum binti uqbah",
+   "nama_ar_asli": "يبونيا, وممو كولثوم بنت 'وقباه",
+   "nama_translit_asli": "Ibunya, Ummu Kultsum binti 'Uqbah",
+   "peran_asli": "Sahabat",
+   "data_status_asli": "perlu_verifikasi",
+   "alasan": [
+    "nama_translit_kata_ganti"
+   ],
+   "kandidat_nama_ar": "يبونيا, وممو كولثوم بنت 'وقباه",
+   "status_tinjauan": "perlu_tinjauan"
+  },
+  {
+   "rawi_id": 5989,
+   "kunci": "ibunya amrah binti abdur rahman",
+   "nama_ar_asli": "يبونيا, 'امراه بنت 'ابدور راهمان",
+   "nama_translit_asli": "Ibunya, 'Amrah binti 'Abdur Rahman",
+   "peran_asli": "Tabi'in",
+   "data_status_asli": "perlu_verifikasi",
+   "alasan": [
+    "nama_translit_kata_ganti"
+   ],
+   "kandidat_nama_ar": "يبونيا, 'امراه بنت 'ابدور راهمان",
+   "status_tinjauan": "perlu_tinjauan"
+  },
+  {
+   "rawi_id": 6174,
+   "kunci": "kakeknya rafi",
+   "nama_ar_asli": "كاككنيا, رافي'",
+   "nama_translit_asli": "Kakeknya, Rafi'",
+   "peran_asli": "Sahabat",
+   "data_status_asli": "perlu_verifikasi",
+   "alasan": [
+    "nama_ar_mengandung_kata_ganti",
+    "nama_translit_kata_ganti"
+   ],
+   "kandidat_nama_ar": "رافي'",
+   "status_tinjauan": "perlu_tinjauan"
+  },
+  {
+   "rawi_id": 6297,
+   "kunci": "bapaknya radliallahu anhum",
+   "nama_ar_asli": "باباكنيا رادلياللاهو 'انهوم",
+   "nama_translit_asli": "Bapaknya Radliallahu 'anhum",
+   "peran_asli": "Sahabat",
+   "data_status_asli": "perlu_verifikasi",
+   "alasan": [
+    "nama_ar_mengandung_kata_ganti",
+    "nama_translit_kata_ganti"
+   ],
+   "kandidat_nama_ar": "رادلياللاهو 'انهوم",
+   "status_tinjauan": "perlu_tinjauan"
+  },
+  {
+   "rawi_id": 6391,
+   "kunci": "bapakku abdullah bin al mutsannaa",
+   "nama_ar_asli": "باباككو, 'ابدوللاه بن ال موثاننا",
+   "nama_translit_asli": "Bapakku, 'Abdullah bin Al Mutsannaa",
+   "peran_asli": "Tabi'in",
+   "data_status_asli": "perlu_verifikasi",
+   "alasan": [
+    "nama_ar_mengandung_kata_ganti",
+    "nama_translit_kata_ganti"
+   ],
+   "kandidat_nama_ar": "'ابدوللاه بن ال موثاننا",
+   "status_tinjauan": "perlu_tinjauan"
+  },
+  {
+   "rawi_id": 6481,
+   "kunci": "kakeknya abdur rahman",
+   "nama_ar_asli": "كاككنيا, 'ابدور راهمان",
+   "nama_translit_asli": "Kakeknya, 'Abdur Rahman",
+   "peran_asli": "Sahabat",
+   "data_status_asli": "perlu_verifikasi",
+   "alasan": [
+    "nama_ar_mengandung_kata_ganti",
+    "nama_translit_kata_ganti"
+   ],
+   "kandidat_nama_ar": "'ابدور راهمان",
+   "status_tinjauan": "perlu_tinjauan"
+  },
+  {
+   "rawi_id": 6488,
+   "kunci": "kakeknya abu burdah",
+   "nama_ar_asli": "كاككنيا. أبو بورداه",
+   "nama_translit_asli": "Kakeknya. Abu Burdah",
+   "peran_asli": "Tabi'in",
+   "data_status_asli": "perlu_verifikasi",
+   "alasan": [
+    "nama_ar_mengandung_kata_ganti",
+    "nama_translit_kata_ganti"
+   ],
+   "kandidat_nama_ar": ". أبو بورداه",
+   "status_tinjauan": "perlu_tinjauan"
+  },
+  {
+   "rawi_id": 6571,
+   "kunci": "ibunya ummu salamah",
+   "nama_ar_asli": "يبونيا, وممو سالاماه",
+   "nama_translit_asli": "Ibunya, Ummu Salamah",
+   "peran_asli": "Tabi'in",
+   "data_status_asli": "perlu_verifikasi",
+   "alasan": [
+    "nama_translit_kata_ganti"
+   ],
+   "kandidat_nama_ar": "يبونيا, وممو سالاماه",
+   "status_tinjauan": "perlu_tinjauan"
+  },
+  {
+   "rawi_id": 6604,
+   "kunci": "bapaknya al mughirah bin syubah",
+   "nama_ar_asli": "باباكنيا, ال موغيراه بن شو'باه",
+   "nama_translit_asli": "Bapaknya, Al Mughirah bin Syu'bah",
+   "peran_asli": "Tabi'ut Tabi'in",
+   "data_status_asli": "perlu_verifikasi",
+   "alasan": [
+    "nama_ar_mengandung_kata_ganti",
+    "nama_translit_kata_ganti"
+   ],
+   "kandidat_nama_ar": "ال موغيراه بن شو'باه",
+   "status_tinjauan": "perlu_tinjauan"
+  },
+  {
+   "rawi_id": 6801,
+   "kunci": "ibunya shafiyyah binti syaibah",
+   "nama_ar_asli": "يبونيا صافياه بنت شايباه",
+   "nama_translit_asli": "Ibunya Shafiyyah binti Syaibah",
+   "peran_asli": "Sahabat",
+   "data_status_asli": "perlu_verifikasi",
+   "alasan": [
+    "nama_translit_kata_ganti"
+   ],
+   "kandidat_nama_ar": null,
+   "status_tinjauan": "perlu_tinjauan"
+  },
+  {
+   "rawi_id": 6990,
+   "kunci": "isterinya fathimah",
+   "nama_ar_asli": "يسترينيا, فاطيماه",
+   "nama_translit_asli": "Isterinya, Fathimah",
+   "peran_asli": "Tabi'in",
+   "data_status_asli": "perlu_verifikasi",
+   "alasan": [
+    "nama_translit_kata_ganti"
+   ],
+   "kandidat_nama_ar": "يسترينيا, فاطيماه",
+   "status_tinjauan": "perlu_tinjauan"
+  },
+  {
+   "rawi_id": 7262,
+   "kunci": "kakeknya jarir",
+   "nama_ar_asli": "كاككنيا, جارير",
+   "nama_translit_asli": "Kakeknya, Jarir",
+   "peran_asli": "Sahabat",
+   "data_status_asli": "perlu_verifikasi",
+   "alasan": [
+    "nama_ar_mengandung_kata_ganti",
+    "nama_translit_kata_ganti"
+   ],
+   "kandidat_nama_ar": "جارير",
+   "status_tinjauan": "perlu_tinjauan"
+  },
+  {
+   "rawi_id": 7280,
+   "kunci": "kakeknya hafsh bin ashim",
+   "nama_ar_asli": "كاككنيا, هافص بن 'اصيم",
+   "nama_translit_asli": "Kakeknya, Hafsh bin 'Ashim",
+   "peran_asli": "Tabi'ut Tabi'in",
+   "data_status_asli": "perlu_verifikasi",
+   "alasan": [
+    "nama_ar_mengandung_kata_ganti",
+    "nama_translit_kata_ganti"
+   ],
+   "kandidat_nama_ar": "هافص بن 'اصيم",
+   "status_tinjauan": "perlu_tinjauan"
+  },
+  {
+   "rawi_id": 8051,
+   "kunci": "ibunya musaikah",
+   "nama_ar_asli": "يبونيا, موسايكاه",
+   "nama_translit_asli": "Ibunya, Musaikah",
+   "peran_asli": "Tabi'in",
+   "data_status_asli": "perlu_verifikasi",
+   "alasan": [
+    "nama_translit_kata_ganti"
+   ],
+   "kandidat_nama_ar": "يبونيا, موسايكاه",
+   "status_tinjauan": "perlu_tinjauan"
+  },
+  {
+   "rawi_id": 8155,
+   "kunci": "kakekku bapak dari ibuku simak bin al walid al hanafi",
+   "nama_ar_asli": "كاكككو, باباك داري يبوكو, سيماك بن ال واليد ال هانافي",
+   "nama_translit_asli": "Kakekku, Bapak Dari Ibuku, Simak bin Al Walid Al Hanafi",
+   "peran_asli": "Tabi'ut Tabi'in",
+   "data_status_asli": "perlu_verifikasi",
+   "alasan": [
+    "nama_ar_mengandung_kata_ganti",
+    "nama_translit_kata_ganti"
+   ],
+   "kandidat_nama_ar": "باباك داري يبوكو, سيماك بن ال واليد ال هانافي",
+   "status_tinjauan": "perlu_tinjauan"
+  },
+  {
+   "rawi_id": 8168,
+   "kunci": "kakeknya abu barzah",
+   "nama_ar_asli": "كاككنيا, أبو بارزاه",
+   "nama_translit_asli": "Kakeknya, Abu Barzah",
+   "peran_asli": "Sahabat",
+   "data_status_asli": "perlu_verifikasi",
+   "alasan": [
+    "nama_ar_mengandung_kata_ganti",
+    "nama_translit_kata_ganti"
+   ],
+   "kandidat_nama_ar": "أبو بارزاه",
+   "status_tinjauan": "perlu_tinjauan"
+  },
+  {
+   "rawi_id": 8225,
+   "kunci": "bapaknya thalq bin ali",
+   "nama_ar_asli": "باباكنيا, طالق بن الي",
+   "nama_translit_asli": "Bapaknya, Thalq bin Ali",
+   "peran_asli": "Sahabat",
+   "data_status_asli": "perlu_verifikasi",
+   "alasan": [
+    "nama_ar_mengandung_kata_ganti",
+    "nama_translit_kata_ganti"
+   ],
+   "kandidat_nama_ar": "طالق بن الي",
+   "status_tinjauan": "perlu_tinjauan"
+  },
+  {
+   "rawi_id": 8545,
+   "kunci": "nafi mawla ibn umar",
+   "nama_ar_asli": "نافع مولى ابن عمر",
+   "nama_translit_asli": "Nāfiʻ Mawlá Ibn ʻUmar",
+   "peran_asli": "Rawi",
+   "data_status_asli": "terverifikasi",
+   "alasan": [
+    "mengandung_mawla_perlu_cek"
+   ],
+   "kandidat_nama_ar": null,
+   "status_tinjauan": "perlu_tinjauan"
+  },
+  {
+   "rawi_id": 8937,
+   "kunci": "ayahnya jubair bin nufair",
+   "nama_ar_asli": "اياهنيا, جوباير بن نوفاير",
+   "nama_translit_asli": "Ayahnya, Jubair bin Nufair",
+   "peran_asli": "Tabi'in",
+   "data_status_asli": "perlu_verifikasi",
+   "alasan": [
+    "nama_ar_mengandung_kata_ganti",
+    "nama_translit_kata_ganti"
+   ],
+   "kandidat_nama_ar": "جوباير بن نوفاير",
+   "status_tinjauan": "perlu_tinjauan"
+  },
+  {
+   "rawi_id": 9198,
+   "kunci": "bapaknya jubair bin nufair",
+   "nama_ar_asli": "باباكنيا, جوباير بن نوفاير",
+   "nama_translit_asli": "Bapaknya, Jubair bin Nufair",
+   "peran_asli": "Tabi'in",
+   "data_status_asli": "perlu_verifikasi",
+   "alasan": [
+    "nama_ar_mengandung_kata_ganti",
+    "nama_translit_kata_ganti"
+   ],
+   "kandidat_nama_ar": "جوباير بن نوفاير",
+   "status_tinjauan": "perlu_tinjauan"
+  },
+  {
+   "rawi_id": 9497,
+   "kunci": "ayahnya saad",
+   "nama_ar_asli": "اياهنيا, سا'اد",
+   "nama_translit_asli": "Ayahnya, Sa'ad",
+   "peran_asli": "Sahabat",
+   "data_status_asli": "perlu_verifikasi",
+   "alasan": [
+    "nama_ar_mengandung_kata_ganti",
+    "nama_translit_kata_ganti"
+   ],
+   "kandidat_nama_ar": "سا'اد",
+   "status_tinjauan": "perlu_tinjauan"
+  },
+  {
+   "rawi_id": 9528,
+   "kunci": "ayahnya abu musa",
+   "nama_ar_asli": "اياهنيا, أبو موسا",
+   "nama_translit_asli": "Ayahnya, Abu Musa",
+   "peran_asli": "Sahabat",
+   "data_status_asli": "perlu_verifikasi",
+   "alasan": [
+    "nama_ar_mengandung_kata_ganti",
+    "nama_translit_kata_ganti"
+   ],
+   "kandidat_nama_ar": "أبو موسا",
+   "status_tinjauan": "perlu_tinjauan"
+  },
+  {
+   "rawi_id": 9529,
+   "kunci": "ayahku abu burdah",
+   "nama_ar_asli": "اياهكو, أبو بورداه",
+   "nama_translit_asli": "Ayahku, Abu Burdah",
+   "peran_asli": "Tabi'in",
+   "data_status_asli": "perlu_verifikasi",
+   "alasan": [
+    "nama_ar_mengandung_kata_ganti",
+    "nama_translit_kata_ganti"
+   ],
+   "kandidat_nama_ar": "أبو بورداه",
+   "status_tinjauan": "perlu_tinjauan"
+  },
+  {
+   "rawi_id": 9534,
+   "kunci": "kakeknya abdullah bin salam",
+   "nama_ar_asli": "كاككنيا, ابدوللاه بن سالام",
+   "nama_translit_asli": "Kakeknya, Abdullah bin Salam",
+   "peran_asli": "Sahabat",
+   "data_status_asli": "perlu_verifikasi",
+   "alasan": [
+    "nama_ar_mengandung_kata_ganti",
+    "nama_translit_kata_ganti"
+   ],
+   "kandidat_nama_ar": "ابدوللاه بن سالام",
+   "status_tinjauan": "perlu_tinjauan"
+  },
+  {
+   "rawi_id": 9693,
+   "kunci": "ibunya yaitu ummu salamah",
+   "nama_ar_asli": "يبونيا وممو سالاماه",
+   "nama_translit_asli": "Ibunya Ummu Salamah",
+   "peran_asli": "Tabi'in",
+   "data_status_asli": "perlu_verifikasi",
+   "alasan": [
+    "nama_translit_kata_ganti"
+   ],
+   "kandidat_nama_ar": null,
+   "status_tinjauan": "perlu_tinjauan"
+  },
+  {
+   "rawi_id": 9744,
+   "kunci": "ibunya humaidhah binti yasir",
+   "nama_ar_asli": "يبونيا هومايضاه بنت ياسير",
+   "nama_translit_asli": "Ibunya Humaidhah binti Yasir",
+   "peran_asli": "Tabi'in",
+   "data_status_asli": "perlu_verifikasi",
+   "alasan": [
+    "nama_translit_kata_ganti"
+   ],
+   "kandidat_nama_ar": null,
+   "status_tinjauan": "perlu_tinjauan"
+  },
+  {
+   "rawi_id": 9753,
+   "kunci": "ayahnya yaitu abu katsir",
+   "nama_ar_asli": "اياهنيا أبو كاثير",
+   "nama_translit_asli": "Ayahnya Abu Katsir",
+   "peran_asli": "Tabi'in",
+   "data_status_asli": "perlu_verifikasi",
+   "alasan": [
+    "nama_ar_mengandung_kata_ganti",
+    "nama_translit_kata_ganti"
+   ],
+   "kandidat_nama_ar": "أبو كاثير",
+   "status_tinjauan": "perlu_tinjauan"
+  },
+  {
+   "rawi_id": 9998,
+   "kunci": "kakekku yaitu azhar as saman",
+   "nama_ar_asli": "كاكككو اظار اس سامان",
+   "nama_translit_asli": "Kakekku Azhar As Saman",
+   "peran_asli": "Tabi'ut Tabi'in",
+   "data_status_asli": "perlu_verifikasi",
+   "alasan": [
+    "nama_ar_mengandung_kata_ganti",
+    "nama_translit_kata_ganti"
+   ],
+   "kandidat_nama_ar": "اظار اس سامان",
+   "status_tinjauan": "perlu_tinjauan"
+  },
+  {
+   "rawi_id": 10179,
+   "kunci": "bapaknya saad",
+   "nama_ar_asli": "باباكنيا, سا'اد",
+   "nama_translit_asli": "Bapaknya, Sa'ad",
+   "peran_asli": "Tabi'ut Tabi'in",
+   "data_status_asli": "perlu_verifikasi",
+   "alasan": [
+    "nama_ar_mengandung_kata_ganti",
+    "nama_translit_kata_ganti"
+   ],
+   "kandidat_nama_ar": "سا'اد",
+   "status_tinjauan": "perlu_tinjauan"
+  },
+  {
+   "rawi_id": 10368,
+   "kunci": "bapaknya zaid bin tsabit",
+   "nama_ar_asli": "باباكنيا, زايد بن ثابيت",
+   "nama_translit_asli": "Bapaknya, Zaid bin Tsabit",
+   "peran_asli": "Sahabat",
+   "data_status_asli": "perlu_verifikasi",
+   "alasan": [
+    "nama_ar_mengandung_kata_ganti",
+    "nama_translit_kata_ganti"
+   ],
+   "kandidat_nama_ar": "زايد بن ثابيت",
+   "status_tinjauan": "perlu_tinjauan"
+  },
+  {
+   "rawi_id": 10402,
+   "kunci": "kakeknya umar bin alkhaththab",
+   "nama_ar_asli": "كاككنيا, ومار بن الخاططاب",
+   "nama_translit_asli": "Kakeknya, Umar bin Al-Khaththab",
+   "peran_asli": "Sahabat",
+   "data_status_asli": "perlu_verifikasi",
+   "alasan": [
+    "nama_ar_mengandung_kata_ganti",
+    "nama_translit_kata_ganti"
+   ],
+   "kandidat_nama_ar": "ومار بن الخاططاب",
+   "status_tinjauan": "perlu_tinjauan"
+  },
+  {
+   "rawi_id": 10423,
+   "kunci": "bapaknya wail bin hujr",
+   "nama_ar_asli": "باباكنيا, وايل بن هوجر",
+   "nama_translit_asli": "Bapaknya, Wail bin Hujr",
+   "peran_asli": "Sahabat",
+   "data_status_asli": "perlu_verifikasi",
+   "alasan": [
+    "nama_ar_mengandung_kata_ganti",
+    "nama_translit_kata_ganti"
+   ],
+   "kandidat_nama_ar": "وايل بن هوجر",
+   "status_tinjauan": "perlu_tinjauan"
+  },
+  {
+   "rawi_id": 10933,
+   "kunci": "shayban ibn farrukh",
+   "nama_ar_asli": "شيبان بن فروخ",
+   "nama_translit_asli": "Shaybān ibn Farrūkh",
+   "peran_asli": "Raw",
+   "data_status_asli": "perlu_verifikasi",
+   "alasan": [
+    "peran_residu_parser"
+   ],
+   "kandidat_nama_ar": null,
+   "status_tinjauan": "perlu_tinjauan"
+  },
+  {
+   "rawi_id": 10934,
+   "kunci": "sulayman ibn almughirah",
+   "nama_ar_asli": "سليمان بن المغيرة",
+   "nama_translit_asli": "Sulaymān ibn al-Mughīrah",
+   "peran_asli": "Raw",
+   "data_status_asli": "perlu_verifikasi",
+   "alasan": [
+    "peran_residu_parser"
+   ],
+   "kandidat_nama_ar": null,
+   "status_tinjauan": "perlu_tinjauan"
+  },
+  {
+   "rawi_id": 10935,
+   "kunci": "abi jarir",
+   "nama_ar_asli": "أبي جرير",
+   "nama_translit_asli": "Abī Jarīr",
+   "peran_asli": "Raw",
+   "data_status_asli": "perlu_verifikasi",
+   "alasan": [
+    "peran_residu_parser"
+   ],
+   "kandidat_nama_ar": null,
+   "status_tinjauan": "perlu_tinjauan"
+  },
+  {
+   "rawi_id": 10936,
+   "kunci": "almu tamir ibn sulayman",
+   "nama_ar_asli": "المعتمر بن سليمان",
+   "nama_translit_asli": "al-muʻtamir ibn Sulaymān",
+   "peran_asli": "Raw",
+   "data_status_asli": "perlu_verifikasi",
+   "alasan": [
+    "peran_residu_parser"
+   ],
+   "kandidat_nama_ar": null,
+   "status_tinjauan": "perlu_tinjauan"
+  },
+  {
+   "rawi_id": 10953,
+   "kunci": "abu altyah",
+   "nama_ar_asli": "أبو التياح",
+   "nama_translit_asli": "Abū Altyāḥ",
+   "peran_asli": "Tab'i",
+   "data_status_asli": "perlu_verifikasi",
+   "alasan": [
+    "peran_residu_parser"
+   ],
+   "kandidat_nama_ar": null,
+   "status_tinjauan": "perlu_tinjauan"
+  },
+  {
+   "rawi_id": 11038,
+   "kunci": "abu abd allah mawla shaddad",
+   "nama_ar_asli": "أبو عبد الله مولى شداد",
+   "nama_translit_asli": "Abū ʻAbd Allāh Mawlá Shaddād",
+   "peran_asli": "Rawi",
+   "data_status_asli": "perlu_verifikasi",
+   "alasan": [
+    "mengandung_mawla_perlu_cek"
+   ],
+   "kandidat_nama_ar": null,
+   "status_tinjauan": "perlu_tinjauan"
+  },
+  {
+   "rawi_id": 11331,
+   "kunci": "alharithu bin khufafin",
+   "nama_ar_asli": "الْحَارِثُ بْنُ خُفَافٍ",
+   "nama_translit_asli": "Alḥārithu bin Khufāfin",
+   "peran_asli": "Tab'iyin",
+   "data_status_asli": "perlu_verifikasi",
+   "alasan": [
+    "peran_residu_parser"
+   ],
+   "kandidat_nama_ar": null,
+   "status_tinjauan": "perlu_tinjauan"
+  },
+  {
+   "rawi_id": 11332,
+   "kunci": "khalidu bin abdi allaahi bin harmalata",
+   "nama_ar_asli": "خَالِدُ بْنُ عَبْدِ اللَّهِ بْنِ حَرْمَلَةَ",
+   "nama_translit_asli": "Khālidu bin ʻAbdi Allaahi bin Ḥarmalata",
+   "peran_asli": "Tab'iyin",
+   "data_status_asli": "perlu_verifikasi",
+   "alasan": [
+    "peran_residu_parser"
+   ],
+   "kandidat_nama_ar": null,
+   "status_tinjauan": "perlu_tinjauan"
+  },
+  {
+   "rawi_id": 11333,
+   "kunci": "muhammad bin amrinw",
+   "nama_ar_asli": "مُحَمَّدُ بْنُ عَمْرٍو",
+   "nama_translit_asli": "Muḥammad bin ʻAmrinw",
+   "peran_asli": "Tab'iyin",
+   "data_status_asli": "perlu_verifikasi",
+   "alasan": [
+    "peran_residu_parser"
+   ],
+   "kandidat_nama_ar": null,
+   "status_tinjauan": "perlu_tinjauan"
+  },
+  {
+   "rawi_id": 11442,
+   "kunci": "abu marrah mawla umm hani",
+   "nama_ar_asli": "أبو مرة مولى أم هانئ",
+   "nama_translit_asli": "Abū marrah Mawlá Umm Hāniʼ",
+   "peran_asli": "Tabi'in",
+   "data_status_asli": "perlu_verifikasi",
+   "alasan": [
+    "mengandung_mawla_perlu_cek"
+   ],
+   "kandidat_nama_ar": null,
+   "status_tinjauan": "perlu_tinjauan"
+  },
+  {
+   "rawi_id": 11553,
+   "kunci": "kurayb",
+   "nama_ar_asli": "كريب",
+   "nama_translit_asli": "Kurayb",
+   "peran_asli": "Tab'in",
+   "data_status_asli": "perlu_verifikasi",
+   "alasan": [
+    "peran_residu_parser"
+   ],
+   "kandidat_nama_ar": null,
+   "status_tinjauan": "perlu_tinjauan"
+  },
+  {
+   "rawi_id": 11554,
+   "kunci": "salamah ibn khyl",
+   "nama_ar_asli": "سلمة بن كهيل",
+   "nama_translit_asli": "Salamah ibn Khyl",
+   "peran_asli": "Tab'in",
+   "data_status_asli": "perlu_verifikasi",
+   "alasan": [
+    "peran_residu_parser"
+   ],
+   "kandidat_nama_ar": null,
+   "status_tinjauan": "perlu_tinjauan"
+  },
+  {
+   "rawi_id": 11573,
+   "kunci": "sharik ibn abi nimr",
+   "nama_ar_asli": "شريك بن أبي نمر",
+   "nama_translit_asli": "sharīk ibn Abī Nimr",
+   "peran_asli": "Tab'i",
+   "data_status_asli": "perlu_verifikasi",
+   "alasan": [
+    "peran_residu_parser"
+   ],
+   "kandidat_nama_ar": null,
+   "status_tinjauan": "perlu_tinjauan"
+  },
+  {
+   "rawi_id": 11574,
+   "kunci": "sa id ibn abi maryam",
+   "nama_ar_asli": "سعيد بن أبي مريم",
+   "nama_translit_asli": "Saʻīd ibn Abī Maryam",
+   "peran_asli": "Tab'i",
+   "data_status_asli": "perlu_verifikasi",
+   "alasan": [
+    "peran_residu_parser"
+   ],
+   "kandidat_nama_ar": null,
+   "status_tinjauan": "perlu_tinjauan"
+  },
+  {
+   "rawi_id": 11745,
+   "kunci": "thabit albannani",
+   "nama_ar_asli": "ثابت البناني",
+   "nama_translit_asli": "Thābit al-Bannānī",
+   "peran_asli": "Tab'i",
+   "data_status_asli": "perlu_verifikasi",
+   "alasan": [
+    "peran_residu_parser"
+   ],
+   "kandidat_nama_ar": null,
+   "status_tinjauan": "perlu_tinjauan"
+  },
+  {
+   "rawi_id": 12049,
+   "kunci": "aliuu bin alhasani bin shaqiqin",
+   "nama_ar_asli": "عَلِيُّ بْنُ الْحَسَنِ بْنِ شَقِيقٍ",
+   "nama_translit_asli": "ʻAlīuu bin Alḥasani bin Shaqīqin",
+   "peran_asli": "Rawi (Syaikh)",
+   "data_status_asli": "perlu_verifikasi",
+   "alasan": [
+    "peran_residu_parser"
+   ],
+   "kandidat_nama_ar": null,
+   "status_tinjauan": "perlu_tinjauan"
+  },
+  {
+   "rawi_id": 12050,
+   "kunci": "salamatu bin sulaymana",
+   "nama_ar_asli": "سَلَمَةُ بْنُ سُلَيْمَانَ",
+   "nama_translit_asli": "Salamatu bin Sulaymāna",
+   "peran_asli": "Rawi (Syaikh)",
+   "data_status_asli": "perlu_verifikasi",
+   "alasan": [
+    "peran_residu_parser"
+   ],
+   "kandidat_nama_ar": null,
+   "status_tinjauan": "perlu_tinjauan"
+  },
+  {
+   "rawi_id": 12105,
+   "kunci": "umayr mawla umm alfadl",
+   "nama_ar_asli": "عمير مولى أم الفضل",
+   "nama_translit_asli": "ʻUmayr Mawlá Umm al-Faḍl",
+   "peran_asli": "Rawi",
+   "data_status_asli": "perlu_verifikasi",
+   "alasan": [
+    "mengandung_mawla_perlu_cek"
+   ],
+   "kandidat_nama_ar": null,
+   "status_tinjauan": "perlu_tinjauan"
+  },
+  {
+   "rawi_id": 12372,
+   "kunci": "ata mawla sba",
+   "nama_ar_asli": "عطاء مولى سباع",
+   "nama_translit_asli": "ʻAṭāʼ Mawlá Sbāʻ",
+   "peran_asli": "Tabi'in",
+   "data_status_asli": "perlu_verifikasi",
+   "alasan": [
+    "mengandung_mawla_perlu_cek"
+   ],
+   "kandidat_nama_ar": null,
+   "status_tinjauan": "perlu_tinjauan"
+  },
+  {
+   "rawi_id": 12514,
+   "kunci": "ayahnya sabrah bin mabad",
+   "nama_ar_asli": "اياهنيا, سابراه بن ما'باد",
+   "nama_translit_asli": "Ayahnya, Sabrah bin Ma'bad",
+   "peran_asli": "Sahabat",
+   "data_status_asli": "perlu_verifikasi",
+   "alasan": [
+    "nama_ar_mengandung_kata_ganti",
+    "nama_translit_kata_ganti"
+   ],
+   "kandidat_nama_ar": "سابراه بن ما'باد",
+   "status_tinjauan": "perlu_tinjauan"
+  },
+  {
+   "rawi_id": 12515,
+   "kunci": "ayahku arrabi bin sabrah",
+   "nama_ar_asli": "اياهكو, ار-رابي' بن سابراه",
+   "nama_translit_asli": "Ayahku, Ar-Rabi' bin Sabrah",
+   "peran_asli": "Tabi'in",
+   "data_status_asli": "perlu_verifikasi",
+   "alasan": [
+    "nama_ar_mengandung_kata_ganti",
+    "nama_translit_kata_ganti"
+   ],
+   "kandidat_nama_ar": "ار-رابي' بن سابراه",
+   "status_tinjauan": "perlu_tinjauan"
+  },
+  {
+   "rawi_id": 12518,
+   "kunci": "ma maru bin rashidin",
+   "nama_ar_asli": "مَعْمَرُ بْنُ رَاشِدٍ",
+   "nama_translit_asli": "Maʻmaru bin Rāshidin",
+   "peran_asli": "Tab'in",
+   "data_status_asli": "perlu_verifikasi",
+   "alasan": [
+    "peran_residu_parser"
+   ],
+   "kandidat_nama_ar": null,
+   "status_tinjauan": "perlu_tinjauan"
+  },
+  {
+   "rawi_id": 12519,
+   "kunci": "isma ilu bin ulayaata",
+   "nama_ar_asli": "إِسْمَاعِيلُ بْنُ عُلَيَّةَ",
+   "nama_translit_asli": "Ismāʻīlu bin ʻUlayaata",
+   "peran_asli": "Tab'in",
+   "data_status_asli": "perlu_verifikasi",
+   "alasan": [
+    "peran_residu_parser"
+   ],
+   "kandidat_nama_ar": null,
+   "status_tinjauan": "perlu_tinjauan"
+  },
+  {
+   "rawi_id": 12553,
+   "kunci": "ayahu",
+   "nama_ar_asli": "اياهو",
+   "nama_translit_asli": "Ayahu",
+   "peran_asli": "Tabi'ut Tabi'in",
+   "data_status_asli": "perlu_verifikasi",
+   "alasan": [
+    "nama_translit_kata_ganti"
+   ],
+   "kandidat_nama_ar": null,
+   "status_tinjauan": "perlu_tinjauan"
+  },
+  {
+   "rawi_id": 12595,
+   "kunci": "ibunya yaitu zainab binti abu salamah",
+   "nama_ar_asli": "يبونيا زايناب بنت أبو سالاماه",
+   "nama_translit_asli": "Ibunya Zainab binti Abu Salamah",
+   "peran_asli": "Tabi'in",
+   "data_status_asli": "perlu_verifikasi",
+   "alasan": [
+    "nama_translit_kata_ganti"
+   ],
+   "kandidat_nama_ar": null,
+   "status_tinjauan": "perlu_tinjauan"
+  },
+  {
+   "rawi_id": 12609,
+   "kunci": "muhammad ibn abd alrahman mawla al talhah",
+   "nama_ar_asli": "محمد بن عبد الرحمن مولى آل طلحة",
+   "nama_translit_asli": "Muḥammad ibn ʻAbd al-Raḥmān Mawlá Āl Ṭalḥah",
+   "peran_asli": "Tabi'in",
+   "data_status_asli": "perlu_verifikasi",
+   "alasan": [
+    "mengandung_mawla_perlu_cek"
+   ],
+   "kandidat_nama_ar": null,
+   "status_tinjauan": "perlu_tinjauan"
+  },
+  {
+   "rawi_id": 12717,
+   "kunci": "abu sufyan mawla ibn abi ahmad",
+   "nama_ar_asli": "أبو سفيان مولى ابن أبي أحمد",
+   "nama_translit_asli": "Abū Sufyān Mawlá Ibn Abī Aḥmad",
+   "peran_asli": "Rawi",
+   "data_status_asli": "perlu_verifikasi",
+   "alasan": [
+    "mengandung_mawla_perlu_cek"
+   ],
+   "kandidat_nama_ar": null,
+   "status_tinjauan": "perlu_tinjauan"
+  },
+  {
+   "rawi_id": 12944,
+   "kunci": "kakeknya abdullah bin abbas",
+   "nama_ar_asli": "",
+   "nama_translit_asli": "Kakeknya, Abdullah bin Abbas",
+   "peran_asli": "Sahabat",
+   "data_status_asli": "perlu_verifikasi",
+   "alasan": [
+    "nama_translit_kata_ganti"
+   ],
+   "kandidat_nama_ar": null,
+   "status_tinjauan": "perlu_tinjauan"
+  },
+  {
+   "rawi_id": 13240,
+   "kunci": "abd alsalam ibn mutahhar",
+   "nama_ar_asli": "عبد السلام بن مطهر",
+   "nama_translit_asli": "ʻAbd al-Salām ibn Muṭahhar",
+   "peran_asli": "Haddatsana",
+   "data_status_asli": "perlu_verifikasi",
+   "alasan": [
+    "peran_residu_parser"
+   ],
+   "kandidat_nama_ar": null,
+   "status_tinjauan": "perlu_tinjauan"
+  },
+  {
+   "rawi_id": 13241,
+   "kunci": "ali ibn alhukm albannani",
+   "nama_ar_asli": "علي بن الحكم البناني",
+   "nama_translit_asli": "ʻAlī ibn al-ḥukm al-Bannānī",
+   "peran_asli": "An",
+   "data_status_asli": "perlu_verifikasi",
+   "alasan": [
+    "peran_residu_parser"
+   ],
+   "kandidat_nama_ar": null,
+   "status_tinjauan": "perlu_tinjauan"
+  },
+  {
+   "rawi_id": 13242,
+   "kunci": "abu alhasan aljazari",
+   "nama_ar_asli": "أبو الحسن الجزري",
+   "nama_translit_asli": "Abū al-Ḥasan al-Jazarī",
+   "peran_asli": "An",
+   "data_status_asli": "perlu_verifikasi",
+   "alasan": [
+    "peran_residu_parser"
+   ],
+   "kandidat_nama_ar": null,
+   "status_tinjauan": "perlu_tinjauan"
+  },
+  {
+   "rawi_id": 13243,
+   "kunci": "mqsm",
+   "nama_ar_asli": "مقسم",
+   "nama_translit_asli": "Mqsm",
+   "peran_asli": "An",
+   "data_status_asli": "perlu_verifikasi",
+   "alasan": [
+    "peran_residu_parser"
+   ],
+   "kandidat_nama_ar": null,
+   "status_tinjauan": "perlu_tinjauan"
+  },
+  {
+   "rawi_id": 13244,
+   "kunci": "abd alkarim",
+   "nama_ar_asli": "عبد الكريم",
+   "nama_translit_asli": "ʻAbd al-Karīm",
+   "peran_asli": "An",
+   "data_status_asli": "perlu_verifikasi",
+   "alasan": [
+    "peran_residu_parser"
+   ],
+   "kandidat_nama_ar": null,
+   "status_tinjauan": "perlu_tinjauan"
+  },
+  {
+   "rawi_id": 13248,
+   "kunci": "habib mawla urwah",
+   "nama_ar_asli": "حبيب مولى عروة",
+   "nama_translit_asli": "Ḥabīb Mawlá ʻUrwah",
+   "peran_asli": "Rawi",
+   "data_status_asli": "perlu_verifikasi",
+   "alasan": [
+    "mengandung_mawla_perlu_cek"
+   ],
+   "kandidat_nama_ar": null,
+   "status_tinjauan": "perlu_tinjauan"
+  },
+  {
+   "rawi_id": 13279,
+   "kunci": "a ishah zawj alnabi salla allah alayhi wasallam",
+   "nama_ar_asli": "عائشة زوج النبي صلى الله عليه وسلم",
+   "nama_translit_asli": "ʻĀʼishah Zawj al-Nabī ṣallá Allāh ʻalayhi wa-sallam",
+   "peran_asli": "Rawi",
+   "data_status_asli": "perlu_verifikasi",
+   "alasan": [
+    "nama_ar_mengandung_kata_ganti"
+   ],
+   "kandidat_nama_ar": "عائشة  النبي صلى الله عليه وسلم",
+   "status_tinjauan": "perlu_tinjauan"
+  },
+  {
+   "rawi_id": 13294,
+   "kunci": "summiya mawla abi bakr",
+   "nama_ar_asli": "سمي مولى أبي بكر",
+   "nama_translit_asli": "summiya Mawlá Abī Bakr",
+   "peran_asli": "Rawi",
+   "data_status_asli": "perlu_verifikasi",
+   "alasan": [
+    "mengandung_mawla_perlu_cek"
+   ],
+   "kandidat_nama_ar": null,
+   "status_tinjauan": "perlu_tinjauan"
+  },
+  {
+   "rawi_id": 13449,
+   "kunci": "sebagian ibunya",
+   "nama_ar_asli": "",
+   "nama_translit_asli": "sebagian ibunya",
+   "peran_asli": "Rawi",
+   "data_status_asli": "perlu_verifikasi",
+   "alasan": [
+    "nama_translit_kata_ganti"
+   ],
+   "kandidat_nama_ar": null,
+   "status_tinjauan": "perlu_tinjauan"
+  },
+  {
+   "rawi_id": 13603,
+   "kunci": "abu kathir mawla umm salamah",
+   "nama_ar_asli": "أبو كثير مولى أم سلمة",
+   "nama_translit_asli": "Abū Kathīr Mawlá Umm Salamah",
+   "peran_asli": "Rawi",
+   "data_status_asli": "perlu_verifikasi",
+   "alasan": [
+    "mengandung_mawla_perlu_cek"
+   ],
+   "kandidat_nama_ar": null,
+   "status_tinjauan": "perlu_tinjauan"
+  },
+  {
+   "rawi_id": 13609,
+   "kunci": "shaddad mawla iyad ibn amir",
+   "nama_ar_asli": "شداد مولى عياض بن عامر",
+   "nama_translit_asli": "Shaddād Mawlá ʻIyāḍ ibn ʻĀmir",
+   "peran_asli": "Rawi",
+   "data_status_asli": "perlu_verifikasi",
+   "alasan": [
+    "mengandung_mawla_perlu_cek"
+   ],
+   "kandidat_nama_ar": null,
+   "status_tinjauan": "perlu_tinjauan"
+  },
+  {
+   "rawi_id": 13761,
+   "kunci": "kurayb mawla ibn abbas",
+   "nama_ar_asli": "كريب مولى ابن عباس",
+   "nama_translit_asli": "Kurayb Mawlá Ibn ʻAbbās",
+   "peran_asli": "Rawi",
+   "data_status_asli": "perlu_verifikasi",
+   "alasan": [
+    "mengandung_mawla_perlu_cek"
+   ],
+   "kandidat_nama_ar": null,
+   "status_tinjauan": "perlu_tinjauan"
+  },
+  {
+   "rawi_id": 13832,
+   "kunci": "muhammad ibn isma il mawla bani hashim albasri",
+   "nama_ar_asli": "محمد بن إسماعيل مولى بني هاشم البصري",
+   "nama_translit_asli": "Muḥammad ibn Ismāʻīl Mawlá Banī Hāshim al-Baṣrī",
+   "peran_asli": "Rawi",
+   "data_status_asli": "perlu_verifikasi",
+   "alasan": [
+    "mengandung_mawla_perlu_cek"
+   ],
+   "kandidat_nama_ar": null,
+   "status_tinjauan": "perlu_tinjauan"
+  },
+  {
+   "rawi_id": 13965,
+   "kunci": "asbgh mawla amr ibn hryth",
+   "nama_ar_asli": "أصبغ مولى عمرو بن حريث",
+   "nama_translit_asli": "Aṣbgh Mawlá ʻAmr ibn Ḥryth",
+   "peran_asli": "Tabi'in",
+   "data_status_asli": "perlu_verifikasi",
+   "alasan": [
+    "mengandung_mawla_perlu_cek"
+   ],
+   "kandidat_nama_ar": null,
+   "status_tinjauan": "perlu_tinjauan"
+  },
+  {
+   "rawi_id": 13967,
+   "kunci": "abu alsa ib mawla hisham ibn zahrah",
+   "nama_ar_asli": "أبو السائب مولى هشام بن زهرة",
+   "nama_translit_asli": "Abū al-Sāʼib Mawlá Hishām ibn Zahrah",
+   "peran_asli": "Tabi'in",
+   "data_status_asli": "perlu_verifikasi",
+   "alasan": [
+    "mengandung_mawla_perlu_cek"
+   ],
+   "kandidat_nama_ar": null,
+   "status_tinjauan": "perlu_tinjauan"
+  },
+  {
+   "rawi_id": 13987,
+   "kunci": "mawla asma bint abi bakr",
+   "nama_ar_asli": "مولى أسماء بنت أبي بكر",
+   "nama_translit_asli": "Mawlá Asmāʼ bint Abī Bakr",
+   "peran_asli": "Rawi",
+   "data_status_asli": "perlu_verifikasi",
+   "alasan": [
+    "mengandung_mawla_perlu_cek"
+   ],
+   "kandidat_nama_ar": null,
+   "status_tinjauan": "perlu_tinjauan"
+  },
+  {
+   "rawi_id": 14022,
+   "kunci": "abu hamzah mawla alansar",
+   "nama_ar_asli": "أبو حمزة مولى الأنصار",
+   "nama_translit_asli": "Abū Ḥamzah Mawlá al-Anṣār",
+   "peran_asli": "Rawi",
+   "data_status_asli": "perlu_verifikasi",
+   "alasan": [
+    "mengandung_mawla_perlu_cek"
+   ],
+   "kandidat_nama_ar": null,
+   "status_tinjauan": "perlu_tinjauan"
+  },
+  {
+   "rawi_id": 14161,
+   "kunci": "abu ma bad mawla ibn abbas",
+   "nama_ar_asli": "أبو معبد مولى ابن عباس",
+   "nama_translit_asli": "Abū Maʻbad Mawlá Ibn ʻAbbās",
+   "peran_asli": "Rawi",
+   "data_status_asli": "perlu_verifikasi",
+   "alasan": [
+    "mengandung_mawla_perlu_cek"
+   ],
+   "kandidat_nama_ar": null,
+   "status_tinjauan": "perlu_tinjauan"
+  },
+  {
+   "rawi_id": 14202,
+   "kunci": "mawla umm uthman",
+   "nama_ar_asli": "مولى أم عثمان",
+   "nama_translit_asli": "Mawlá Umm ʻUthmān",
+   "peran_asli": "Rawi",
+   "data_status_asli": "perlu_verifikasi",
+   "alasan": [
+    "mengandung_mawla_perlu_cek"
+   ],
+   "kandidat_nama_ar": null,
+   "status_tinjauan": "perlu_tinjauan"
+  },
+  {
+   "rawi_id": 14218,
+   "kunci": "ayahnya yaitu kaab bin malik",
+   "nama_ar_asli": "",
+   "nama_translit_asli": "ayahnya Ka'ab bin Malik",
+   "peran_asli": "Sahabat",
+   "data_status_asli": "perlu_verifikasi",
+   "alasan": [
+    "nama_translit_kata_ganti"
+   ],
+   "kandidat_nama_ar": null,
+   "status_tinjauan": "perlu_tinjauan"
+  },
+  {
+   "rawi_id": 14310,
+   "kunci": "ishaq ibn salim mawla nawfal ibn adi",
+   "nama_ar_asli": "إسحاق بن سالم مولى نوفل بن عدي",
+   "nama_translit_asli": "Isḥāq ibn Sālim Mawlá Nawfal ibn ʻAdī",
+   "peran_asli": "Rawi",
+   "data_status_asli": "perlu_verifikasi",
+   "alasan": [
+    "mengandung_mawla_perlu_cek"
+   ],
+   "kandidat_nama_ar": null,
+   "status_tinjauan": "perlu_tinjauan"
+  },
+  {
+   "rawi_id": 14422,
+   "kunci": "dhkwan mawla a ishah",
+   "nama_ar_asli": "ذكوان مولى عائشة",
+   "nama_translit_asli": "Dhkwān Mawlá ʻĀʼishah",
+   "peran_asli": "Rawi",
+   "data_status_asli": "perlu_verifikasi",
+   "alasan": [
+    "mengandung_mawla_perlu_cek"
+   ],
+   "kandidat_nama_ar": null,
+   "status_tinjauan": "perlu_tinjauan"
+  },
+  {
+   "rawi_id": 14466,
+   "kunci": "a ishah zawj alnabi",
+   "nama_ar_asli": "عائشة زوج النبي",
+   "nama_translit_asli": "ʻĀʼishah Zawj al-Nabī",
+   "peran_asli": "Rawi",
+   "data_status_asli": "perlu_verifikasi",
+   "alasan": [
+    "nama_ar_mengandung_kata_ganti"
+   ],
+   "kandidat_nama_ar": "عائشة  النبي",
+   "status_tinjauan": "perlu_tinjauan"
+  },
+  {
+   "rawi_id": 14478,
+   "kunci": "amr ibn abi amr mawla almuttalib",
+   "nama_ar_asli": "عمرو بن أبي عمرو مولى المطلب",
+   "nama_translit_asli": "ʻAmr ibn Abī ʻAmr Mawlá al-Muṭṭalib",
+   "peran_asli": "Rawi",
+   "data_status_asli": "perlu_verifikasi",
+   "alasan": [
+    "mengandung_mawla_perlu_cek"
+   ],
+   "kandidat_nama_ar": null,
+   "status_tinjauan": "perlu_tinjauan"
+  },
+  {
+   "rawi_id": 14596,
+   "kunci": "alqasim mawla mu awiyah",
+   "nama_ar_asli": "القاسم مولى معاوية",
+   "nama_translit_asli": "al-Qāsim Mawlá Muʻāwiyah",
+   "peran_asli": "Rawi",
+   "data_status_asli": "perlu_verifikasi",
+   "alasan": [
+    "mengandung_mawla_perlu_cek"
+   ],
+   "kandidat_nama_ar": null,
+   "status_tinjauan": "perlu_tinjauan"
+  },
+  {
+   "rawi_id": 14638,
+   "kunci": "wrrad mawla almughirah ibn shu bat",
+   "nama_ar_asli": "ورّاد مولى المغيرة بن شعبة",
+   "nama_translit_asli": "Wrrād Mawlá al-Mughīrah ibn Shuʻbat",
+   "peran_asli": "Rawi",
+   "data_status_asli": "perlu_verifikasi",
+   "alasan": [
+    "mengandung_mawla_perlu_cek"
+   ],
+   "kandidat_nama_ar": null,
+   "status_tinjauan": "perlu_tinjauan"
+  },
+  {
+   "rawi_id": 14843,
+   "kunci": "yazid mawla almunba ith",
+   "nama_ar_asli": "يزيد مولى المنبعث",
+   "nama_translit_asli": "Yazīd Mawlá al-munbaʻith",
+   "peran_asli": "Rawi",
+   "data_status_asli": "perlu_verifikasi",
+   "alasan": [
+    "mengandung_mawla_perlu_cek"
+   ],
+   "kandidat_nama_ar": null,
+   "status_tinjauan": "perlu_tinjauan"
+  },
+  {
+   "rawi_id": 14922,
+   "kunci": "nafi mawla abd allah ibn umar",
+   "nama_ar_asli": "نافع مولى عبد الله بن عمر",
+   "nama_translit_asli": "Nāfiʻ Mawlá ʻAbd Allāh ibn ʻUmar",
+   "peran_asli": "Rawi",
+   "data_status_asli": "perlu_verifikasi",
+   "alasan": [
+    "mengandung_mawla_perlu_cek"
+   ],
+   "kandidat_nama_ar": null,
+   "status_tinjauan": "perlu_tinjauan"
+  },
+  {
+   "rawi_id": 14936,
+   "kunci": "nafi mawla abi qtadh alansari",
+   "nama_ar_asli": "نافع مولى أبي قتادة الأنصاري",
+   "nama_translit_asli": "Nāfiʻ Mawlá Abī Qtādh al-Anṣārī",
+   "peran_asli": "Rawi",
+   "data_status_asli": "perlu_verifikasi",
+   "alasan": [
+    "mengandung_mawla_perlu_cek"
+   ],
+   "kandidat_nama_ar": null,
+   "status_tinjauan": "perlu_tinjauan"
+  },
+  {
+   "rawi_id": 14937,
+   "kunci": "abu alnadr mawla umar ibn ubayd allah altaymi",
+   "nama_ar_asli": "أبو النضر مولى عمر بن عبيد الله التيمي",
+   "nama_translit_asli": "Abū al-Naḍr Mawlá ʻUmar ibn ʻUbayd Allāh al-Taymī",
+   "peran_asli": "Rawi",
+   "data_status_asli": "perlu_verifikasi",
+   "alasan": [
+    "mengandung_mawla_perlu_cek"
+   ],
+   "kandidat_nama_ar": null,
+   "status_tinjauan": "perlu_tinjauan"
+  },
+  {
+   "rawi_id": 14995,
+   "kunci": "kurayb mawla abd allah ibn abbas",
+   "nama_ar_asli": "كريب مولى عبد الله بن عباس",
+   "nama_translit_asli": "Kurayb Mawlá ʻAbd Allāh ibn ʻAbbās",
+   "peran_asli": "Tabi'in",
+   "data_status_asli": "perlu_verifikasi",
+   "alasan": [
+    "mengandung_mawla_perlu_cek"
+   ],
+   "kandidat_nama_ar": null,
+   "status_tinjauan": "perlu_tinjauan"
+  },
+  {
+   "rawi_id": 15083,
+   "kunci": "ibuku yaitu shafiyyah binti syaibah",
+   "nama_ar_asli": "",
+   "nama_translit_asli": "ibuku Shafiyyah binti Syaibah",
+   "peran_asli": "Rawi",
+   "data_status_asli": "perlu_verifikasi",
+   "alasan": [
+    "nama_translit_kata_ganti"
+   ],
+   "kandidat_nama_ar": null,
+   "status_tinjauan": "perlu_tinjauan"
+  },
+  {
+   "rawi_id": 15098,
+   "kunci": "salih mawla altw mh",
+   "nama_ar_asli": "صالح مولى التوأمة",
+   "nama_translit_asli": "Ṣāliḥ Mawlá Altwʼmh",
+   "peran_asli": "Rawi",
+   "data_status_asli": "perlu_verifikasi",
+   "alasan": [
+    "mengandung_mawla_perlu_cek"
+   ],
+   "kandidat_nama_ar": null,
+   "status_tinjauan": "perlu_tinjauan"
+  },
+  {
+   "rawi_id": 15099,
+   "kunci": "mawla lisa d",
+   "nama_ar_asli": "مولى لسعد",
+   "nama_translit_asli": "Mawlá li-Saʻd",
+   "peran_asli": "Rawi",
+   "data_status_asli": "perlu_verifikasi",
+   "alasan": [
+    "mengandung_mawla_perlu_cek"
+   ],
+   "kandidat_nama_ar": null,
+   "status_tinjauan": "perlu_tinjauan"
+  },
+  {
+   "rawi_id": 15216,
+   "kunci": "abu hasan mawla bani nawfal",
+   "nama_ar_asli": "أبو حسن مولى بني نوفل",
+   "nama_translit_asli": "Abū Ḥasan Mawlá Banī Nawfal",
+   "peran_asli": "Rawi",
+   "data_status_asli": "perlu_verifikasi",
+   "alasan": [
+    "mengandung_mawla_perlu_cek"
+   ],
+   "kandidat_nama_ar": null,
+   "status_tinjauan": "perlu_tinjauan"
+  },
+  {
+   "rawi_id": 15235,
+   "kunci": "kathir mawla ibn samrah",
+   "nama_ar_asli": "كثير مولى ابن سمرة",
+   "nama_translit_asli": "Kathīr Mawlá Ibn Samrah",
+   "peran_asli": "Tabi'in",
+   "data_status_asli": "perlu_verifikasi",
+   "alasan": [
+    "mengandung_mawla_perlu_cek"
+   ],
+   "kandidat_nama_ar": null,
+   "status_tinjauan": "perlu_tinjauan"
+  },
+  {
+   "rawi_id": 15287,
+   "kunci": "alhasan ibn sa d mawla alhasan ibn ali ibn abi talib",
+   "nama_ar_asli": "الحسن بن سعد مولى الحسن بن علي بن أبي طالب",
+   "nama_translit_asli": "al-Ḥasan ibn Saʻd Mawlá al-Ḥasan ibn ʻAlī ibn Abī Ṭālib",
+   "peran_asli": "Rawi",
+   "data_status_asli": "perlu_verifikasi",
+   "alasan": [
+    "mengandung_mawla_perlu_cek"
+   ],
+   "kandidat_nama_ar": null,
+   "status_tinjauan": "perlu_tinjauan"
+  },
+  {
+   "rawi_id": 15302,
+   "kunci": "abd allah ibn yazid mawla alaswad ibn sufyan",
+   "nama_ar_asli": "عبد الله بن يزيد مولى الأسود بن سفيان",
+   "nama_translit_asli": "ʻAbd Allāh ibn Yazīd Mawlá al-aswad ibn Sufyān",
+   "peran_asli": "Rawi",
+   "data_status_asli": "perlu_verifikasi",
+   "alasan": [
+    "mengandung_mawla_perlu_cek"
+   ],
+   "kandidat_nama_ar": null,
+   "status_tinjauan": "perlu_tinjauan"
+  },
+  {
+   "rawi_id": 15313,
+   "kunci": "suaminya",
+   "nama_ar_asli": "",
+   "nama_translit_asli": "suaminya",
+   "peran_asli": "Rawi",
+   "data_status_asli": "perlu_verifikasi",
+   "alasan": [
+    "nama_translit_kata_ganti"
+   ],
+   "kandidat_nama_ar": null,
+   "status_tinjauan": "perlu_tinjauan"
+  },
+  {
+   "rawi_id": 15323,
+   "kunci": "yazid mawla salamah",
+   "nama_ar_asli": "يزيد مولى سلمة",
+   "nama_translit_asli": "Yazīd Mawlá Salamah",
+   "peran_asli": "Rawi",
+   "data_status_asli": "perlu_verifikasi",
+   "alasan": [
+    "mengandung_mawla_perlu_cek"
+   ],
+   "kandidat_nama_ar": null,
+   "status_tinjauan": "perlu_tinjauan"
+  },
+  {
+   "rawi_id": 15365,
+   "kunci": "summiya mawla abi bakr ibn abd alrahman",
+   "nama_ar_asli": "سمي مولى أبي بكر بن عبد الرحمن",
+   "nama_translit_asli": "summiya Mawlá Abī Bakr ibn ʻAbd al-Raḥmān",
+   "peran_asli": "Rawi",
+   "data_status_asli": "perlu_verifikasi",
+   "alasan": [
+    "mengandung_mawla_perlu_cek"
+   ],
+   "kandidat_nama_ar": null,
+   "status_tinjauan": "perlu_tinjauan"
+  },
+  {
+   "rawi_id": 15392,
+   "kunci": "abu yunus mawla a ishah",
+   "nama_ar_asli": "أبو يونس مولى عائشة",
+   "nama_translit_asli": "Abū Yūnus Mawlá ʻĀʼishah",
+   "peran_asli": "Rawi",
+   "data_status_asli": "perlu_verifikasi",
+   "alasan": [
+    "mengandung_mawla_perlu_cek"
+   ],
+   "kandidat_nama_ar": null,
+   "status_tinjauan": "perlu_tinjauan"
+  },
+  {
+   "rawi_id": 15433,
+   "kunci": "abu alnadr mawla umar ibn ubayd allah",
+   "nama_ar_asli": "أبو النضر مولى عمر بن عبيد الله",
+   "nama_translit_asli": "Abū al-Naḍr Mawlá ʻUmar ibn ʻUbayd Allāh",
+   "peran_asli": "Rawi",
+   "data_status_asli": "perlu_verifikasi",
+   "alasan": [
+    "mengandung_mawla_perlu_cek"
+   ],
+   "kandidat_nama_ar": null,
+   "status_tinjauan": "perlu_tinjauan"
+  },
+  {
+   "rawi_id": 15435,
+   "kunci": "mawla qudamah ibn mz wn",
+   "nama_ar_asli": "مولى قدامة بن مظعون",
+   "nama_translit_asli": "Mawlá Qudāmah ibn Mẓʻwn",
+   "peran_asli": "Rawi",
+   "data_status_asli": "perlu_verifikasi",
+   "alasan": [
+    "mengandung_mawla_perlu_cek"
+   ],
+   "kandidat_nama_ar": null,
+   "status_tinjauan": "perlu_tinjauan"
+  },
+  {
+   "rawi_id": 15436,
+   "kunci": "mawla usamah ibn zayd",
+   "nama_ar_asli": "مولى أسامة بن زيد",
+   "nama_translit_asli": "Mawlá Usāmah ibn Zayd",
+   "peran_asli": "Rawi",
+   "data_status_asli": "perlu_verifikasi",
+   "alasan": [
+    "mengandung_mawla_perlu_cek"
+   ],
+   "kandidat_nama_ar": null,
+   "status_tinjauan": "perlu_tinjauan"
+  },
+  {
+   "rawi_id": 15442,
+   "kunci": "umayr mawla abd allah ibn abbas",
+   "nama_ar_asli": "عمير مولى عبد الله بن عباس",
+   "nama_translit_asli": "ʻUmayr Mawlá ʻAbd Allāh ibn ʻAbbās",
+   "peran_asli": "Rawi",
+   "data_status_asli": "perlu_verifikasi",
+   "alasan": [
+    "mengandung_mawla_perlu_cek"
+   ],
+   "kandidat_nama_ar": null,
+   "status_tinjauan": "perlu_tinjauan"
+  },
+  {
+   "rawi_id": 15455,
+   "kunci": "zamil mawla urwah",
+   "nama_ar_asli": "زميل مولى عروة",
+   "nama_translit_asli": "zamīl Mawlá ʻUrwah",
+   "peran_asli": "Rawi",
+   "data_status_asli": "perlu_verifikasi",
+   "alasan": [
+    "mengandung_mawla_perlu_cek"
+   ],
+   "kandidat_nama_ar": null,
+   "status_tinjauan": "perlu_tinjauan"
+  },
+  {
+   "rawi_id": 15511,
+   "kunci": "yazid ibn abi sa id mawla almuhri",
+   "nama_ar_asli": "يزيد بن أبي سعيد مولى المهري",
+   "nama_translit_asli": "Yazīd ibn Abī Saʻīd Mawlá al-Muhrī",
+   "peran_asli": "Rawi",
+   "data_status_asli": "perlu_verifikasi",
+   "alasan": [
+    "mengandung_mawla_perlu_cek"
+   ],
+   "kandidat_nama_ar": null,
+   "status_tinjauan": "perlu_tinjauan"
+  },
+  {
+   "rawi_id": 15596,
+   "kunci": "ayahnya yaitu abbad bin abdullah bin az zubair",
+   "nama_ar_asli": "",
+   "nama_translit_asli": "ayahnya 'Abbad bin Abdullah bin Az Zubair",
+   "peran_asli": "Rawi",
+   "data_status_asli": "perlu_verifikasi",
+   "alasan": [
+    "nama_translit_kata_ganti"
+   ],
+   "kandidat_nama_ar": null,
+   "status_tinjauan": "perlu_tinjauan"
+  },
+  {
+   "rawi_id": 15729,
+   "kunci": "abu alghayth mawla ibn muti",
+   "nama_ar_asli": "أبو الغيث مولى ابن مطيع",
+   "nama_translit_asli": "Abū al-Ghayth Mawlá Ibn Muṭīʻ",
+   "peran_asli": "Rawi",
+   "data_status_asli": "perlu_verifikasi",
+   "alasan": [
+    "mengandung_mawla_perlu_cek"
+   ],
+   "kandidat_nama_ar": null,
+   "status_tinjauan": "perlu_tinjauan"
+  },
+  {
+   "rawi_id": 15739,
+   "kunci": "abu muhammad mawla abi qtadh",
+   "nama_ar_asli": "أبو محمد مولى أبي قتادة",
+   "nama_translit_asli": "Abū Muḥammad Mawlá Abī Qtādh",
+   "peran_asli": "Tabi'in",
+   "data_status_asli": "perlu_verifikasi",
+   "alasan": [
+    "mengandung_mawla_perlu_cek"
+   ],
+   "kandidat_nama_ar": null,
+   "status_tinjauan": "perlu_tinjauan"
+  },
+  {
+   "rawi_id": 15760,
+   "kunci": "umayr mawla abi allahm",
+   "nama_ar_asli": "عمير مولى أبي اللحم",
+   "nama_translit_asli": "ʻUmayr Mawlá Abī al-laḥm",
+   "peran_asli": "Sahabat",
+   "data_status_asli": "perlu_verifikasi",
+   "alasan": [
+    "mengandung_mawla_perlu_cek"
+   ],
+   "kandidat_nama_ar": null,
+   "status_tinjauan": "perlu_tinjauan"
+  },
+  {
+   "rawi_id": 15993,
+   "kunci": "mawla zayd ibn thabit",
+   "nama_ar_asli": "مولى زيد بن ثابت",
+   "nama_translit_asli": "Mawlá Zayd ibn Thābit",
+   "peran_asli": "Rawi",
+   "data_status_asli": "perlu_verifikasi",
+   "alasan": [
+    "mengandung_mawla_perlu_cek"
+   ],
+   "kandidat_nama_ar": null,
+   "status_tinjauan": "perlu_tinjauan"
+  },
+  {
+   "rawi_id": 16089,
+   "kunci": "abd alrahman ibn alharith",
+   "nama_ar_asli": "عبد الرحمن بن الحارث",
+   "nama_translit_asli": "ʻAbd al-Raḥmān ibn al-Ḥārith",
+   "peran_asli": "An",
+   "data_status_asli": "perlu_verifikasi",
+   "alasan": [
+    "peran_residu_parser"
+   ],
+   "kandidat_nama_ar": null,
+   "status_tinjauan": "perlu_tinjauan"
+  },
+  {
+   "rawi_id": 16092,
+   "kunci": "abd allah ibn muhammad alnfyla",
+   "nama_ar_asli": "عبد الله بن محمد النفيلى",
+   "nama_translit_asli": "ʻAbd Allāh ibn Muḥammad Alnfylá",
+   "peran_asli": "Haddatsana",
+   "data_status_asli": "perlu_verifikasi",
+   "alasan": [
+    "peran_residu_parser"
+   ],
+   "kandidat_nama_ar": null,
+   "status_tinjauan": "perlu_tinjauan"
+  },
+  {
+   "rawi_id": 16093,
+   "kunci": "rajul min ahl alsham yuqal lahu abu manzur an mh",
+   "nama_ar_asli": "رجل من أهل الشام يقال له أبو منظور عن عمه",
+   "nama_translit_asli": "rajul min ahl al-Shām yuqāl la-hu Abū manẓūr ʻan ʻMh",
+   "peran_asli": "An",
+   "data_status_asli": "perlu_verifikasi",
+   "alasan": [
+    "peran_residu_parser"
+   ],
+   "kandidat_nama_ar": null,
+   "status_tinjauan": "perlu_tinjauan"
+  },
+  {
+   "rawi_id": 16094,
+   "kunci": "abd allah ibn muhammad alnfyla waibrahim ibn mahdi",
+   "nama_ar_asli": "عبد الله بن محمد النفيلى وإبراهيم بن مهدى",
+   "nama_translit_asli": "ʻAbd Allāh ibn Muḥammad Alnfylá wa-Ibrāhīm ibn Mahdī",
+   "peran_asli": "Haddatsana",
+   "data_status_asli": "perlu_verifikasi",
+   "alasan": [
+    "peran_residu_parser"
+   ],
+   "kandidat_nama_ar": null,
+   "status_tinjauan": "perlu_tinjauan"
+  },
+  {
+   "rawi_id": 16095,
+   "kunci": "ibrahim ibn mahdi alslma an abih an jaddih",
+   "nama_ar_asli": "إبراهيم بن مهدى السلمى عن أبيه عن جده",
+   "nama_translit_asli": "Ibrāhīm ibn Mahdī Alslmá ʻan Abīh ʻan jaddih",
+   "peran_asli": "An",
+   "data_status_asli": "perlu_verifikasi",
+   "alasan": [
+    "peran_residu_parser"
+   ],
+   "kandidat_nama_ar": null,
+   "status_tinjauan": "perlu_tinjauan"
+  },
+  {
+   "rawi_id": 16096,
+   "kunci": "muhammad ibn isa wmsdd",
+   "nama_ar_asli": "محمد بن عيسى ومسدد",
+   "nama_translit_asli": "Muḥammad ibn ʻĪsá Wmsdd",
+   "peran_asli": "Haddatsana",
+   "data_status_asli": "perlu_verifikasi",
+   "alasan": [
+    "peran_residu_parser"
+   ],
+   "kandidat_nama_ar": null,
+   "status_tinjauan": "perlu_tinjauan"
+  },
+  {
+   "rawi_id": 16097,
+   "kunci": "ibrahim ibn abd alrahman alskska",
+   "nama_ar_asli": "إبراهيم بن عبد الرحمن السكسكى",
+   "nama_translit_asli": "Ibrāhīm ibn ʻAbd al-Raḥmān Alskská",
+   "peran_asli": "An",
+   "data_status_asli": "perlu_verifikasi",
+   "alasan": [
+    "peran_residu_parser"
+   ],
+   "kandidat_nama_ar": null,
+   "status_tinjauan": "perlu_tinjauan"
+  },
+  {
+   "rawi_id": 16098,
+   "kunci": "umm al ala",
+   "nama_ar_asli": "أم العلاء",
+   "nama_translit_asli": "Umm al-ʻAlāʼ",
+   "peran_asli": "An",
+   "data_status_asli": "perlu_verifikasi",
+   "alasan": [
+    "peran_residu_parser"
+   ],
+   "kandidat_nama_ar": null,
+   "status_tinjauan": "perlu_tinjauan"
+  },
+  {
+   "rawi_id": 16183,
+   "kunci": "ammar mawla alharith ibn nawfal",
+   "nama_ar_asli": "عمار مولى الحارث بن نوفل",
+   "nama_translit_asli": "ʻAmmār Mawlá al-Ḥārith ibn Nawfal",
+   "peran_asli": "Rawi",
+   "data_status_asli": "perlu_verifikasi",
+   "alasan": [
+    "mengandung_mawla_perlu_cek"
+   ],
+   "kandidat_nama_ar": null,
+   "status_tinjauan": "perlu_tinjauan"
+  },
+  {
+   "rawi_id": 16207,
+   "kunci": "hani mawla uthman",
+   "nama_ar_asli": "هانئ مولى عثمان",
+   "nama_translit_asli": "Hāniʼ Mawlá ʻUthmān",
+   "peran_asli": "Rawi",
+   "data_status_asli": "perlu_verifikasi",
+   "alasan": [
+    "mengandung_mawla_perlu_cek"
+   ],
+   "kandidat_nama_ar": null,
+   "status_tinjauan": "perlu_tinjauan"
+  },
+  {
+   "rawi_id": 16281,
+   "kunci": "muhammad mawla almughirah",
+   "nama_ar_asli": "محمد مولى المغيرة",
+   "nama_translit_asli": "Muḥammad Mawlá al-Mughīrah",
+   "peran_asli": "Rawi",
+   "data_status_asli": "perlu_verifikasi",
+   "alasan": [
+    "mengandung_mawla_perlu_cek"
+   ],
+   "kandidat_nama_ar": null,
+   "status_tinjauan": "perlu_tinjauan"
+  },
+  {
+   "rawi_id": 16307,
+   "kunci": "abu sufyan quzman mawla ibn abi ahmad",
+   "nama_ar_asli": "أبو سفيان قزمان مولى ابن أبي أحمد",
+   "nama_translit_asli": "Abū Sufyān Quzmān Mawlá Ibn Abī Aḥmad",
+   "peran_asli": "Rawi",
+   "data_status_asli": "perlu_verifikasi",
+   "alasan": [
+    "mengandung_mawla_perlu_cek"
+   ],
+   "kandidat_nama_ar": null,
+   "status_tinjauan": "perlu_tinjauan"
+  },
+  {
+   "rawi_id": 16365,
+   "kunci": "thabit mawla abd alrahman ibn zayd",
+   "nama_ar_asli": "ثابت مولى عبد الرحمن بن زيد",
+   "nama_translit_asli": "Thābit Mawlá ʻAbd al-Raḥmān ibn Zayd",
+   "peran_asli": "Rawi",
+   "data_status_asli": "perlu_verifikasi",
+   "alasan": [
+    "mengandung_mawla_perlu_cek"
+   ],
+   "kandidat_nama_ar": null,
+   "status_tinjauan": "perlu_tinjauan"
+  },
+  {
+   "rawi_id": 16456,
+   "kunci": "abu qays mawla amr ibn al as",
+   "nama_ar_asli": "أبو قيس مولى عمرو بن العاص",
+   "nama_translit_asli": "Abū Qays Mawlá ʻAmr ibn al-ʻĀṣ",
+   "peran_asli": "Rawi",
+   "data_status_asli": "perlu_verifikasi",
+   "alasan": [
+    "mengandung_mawla_perlu_cek"
+   ],
+   "kandidat_nama_ar": null,
+   "status_tinjauan": "perlu_tinjauan"
+  },
+  {
+   "rawi_id": 16513,
+   "kunci": "wasil mawla abi uyaynah",
+   "nama_ar_asli": "واصل مولى أبي عيينة",
+   "nama_translit_asli": "Wāṣil Mawlá Abī ʻUyaynah",
+   "peran_asli": "Rawi",
+   "data_status_asli": "perlu_verifikasi",
+   "alasan": [
+    "mengandung_mawla_perlu_cek"
+   ],
+   "kandidat_nama_ar": null,
+   "status_tinjauan": "perlu_tinjauan"
+  },
+  {
+   "rawi_id": 16709,
+   "kunci": "abu alnajib mawla abd allah ibn sa d",
+   "nama_ar_asli": "أبو النجيب مولى عبد الله بن سعد",
+   "nama_translit_asli": "Abū al-Najīb Mawlá ʻAbd Allāh ibn Saʻd",
+   "peran_asli": "Rawi",
+   "data_status_asli": "perlu_verifikasi",
+   "alasan": [
+    "mengandung_mawla_perlu_cek"
+   ],
+   "kandidat_nama_ar": null,
+   "status_tinjauan": "perlu_tinjauan"
+  },
+  {
+   "rawi_id": 16740,
+   "kunci": "fa d mawla ubayd allah ibn ali ibn abi rafi",
+   "nama_ar_asli": "فائد مولى عبيد الله بن علي بن أبي رافع",
+   "nama_translit_asli": "Fāʼd Mawlá ʻUbayd Allāh ibn ʻAlī ibn Abī Rāfiʻ",
+   "peran_asli": "Rawi",
+   "data_status_asli": "perlu_verifikasi",
+   "alasan": [
+    "mengandung_mawla_perlu_cek"
+   ],
+   "kandidat_nama_ar": null,
+   "status_tinjauan": "perlu_tinjauan"
+  },
+  {
+   "rawi_id": 16819,
+   "kunci": "khattab ibn salih mawla alansari",
+   "nama_ar_asli": "خطاب بن صالح مولى الأنصاري",
+   "nama_translit_asli": "Khaṭṭāb ibn Ṣāliḥ Mawlá al-Anṣārī",
+   "peran_asli": "Rawi",
+   "data_status_asli": "perlu_verifikasi",
+   "alasan": [
+    "mengandung_mawla_perlu_cek"
+   ],
+   "kandidat_nama_ar": null,
+   "status_tinjauan": "perlu_tinjauan"
+  },
+  {
+   "rawi_id": 16832,
+   "kunci": "mqsm mawla ibn abbas",
+   "nama_ar_asli": "مقسم مولى ابن عباس",
+   "nama_translit_asli": "Mqsm Mawlá Ibn ʻAbbās",
+   "peran_asli": "Rawi",
+   "data_status_asli": "perlu_verifikasi",
+   "alasan": [
+    "mengandung_mawla_perlu_cek"
+   ],
+   "kandidat_nama_ar": null,
+   "status_tinjauan": "perlu_tinjauan"
+  },
+  {
+   "rawi_id": 16910,
+   "kunci": "muhammad ibn isma il mawla bani hashim",
+   "nama_ar_asli": "محمد بن إسماعيل مولى بني هاشم",
+   "nama_translit_asli": "Muḥammad ibn Ismāʻīl Mawlá Banī Hāshim",
+   "peran_asli": "Rawi",
+   "data_status_asli": "perlu_verifikasi",
+   "alasan": [
+    "mengandung_mawla_perlu_cek"
+   ],
+   "kandidat_nama_ar": null,
+   "status_tinjauan": "perlu_tinjauan"
+  },
+  {
+   "rawi_id": 16932,
+   "kunci": "nabhan mawla umm salamah",
+   "nama_ar_asli": "نبهان مولى أم سلمة",
+   "nama_translit_asli": "Nabhān Mawlá Umm Salamah",
+   "peran_asli": "Rawi",
+   "data_status_asli": "perlu_verifikasi",
+   "alasan": [
+    "mengandung_mawla_perlu_cek"
+   ],
+   "kandidat_nama_ar": null,
+   "status_tinjauan": "perlu_tinjauan"
+  },
+  {
+   "rawi_id": 16967,
+   "kunci": "maymunah zawj alnabi",
+   "nama_ar_asli": "ميمونة زوج النبي",
+   "nama_translit_asli": "Maymūnah Zawj al-Nabī",
+   "peran_asli": "Rawi",
+   "data_status_asli": "perlu_verifikasi",
+   "alasan": [
+    "nama_ar_mengandung_kata_ganti"
+   ],
+   "kandidat_nama_ar": "ميمونة  النبي",
+   "status_tinjauan": "perlu_tinjauan"
+  },
+  {
+   "rawi_id": 16979,
+   "kunci": "ubayd mawla abi rhm",
+   "nama_ar_asli": "عبيد مولى أبي رهم",
+   "nama_translit_asli": "ʻUbayd Mawlá Abī Rhm",
+   "peran_asli": "Rawi",
+   "data_status_asli": "perlu_verifikasi",
+   "alasan": [
+    "mengandung_mawla_perlu_cek"
+   ],
+   "kandidat_nama_ar": null,
+   "status_tinjauan": "perlu_tinjauan"
+  },
+  {
+   "rawi_id": 16982,
+   "kunci": "kedua kakeknya",
+   "nama_ar_asli": "",
+   "nama_translit_asli": "Kedua kakeknya",
+   "peran_asli": "Rawi",
+   "data_status_asli": "perlu_verifikasi",
+   "alasan": [
+    "nama_translit_kata_ganti"
+   ],
+   "kandidat_nama_ar": null,
+   "status_tinjauan": "perlu_tinjauan"
+  },
+  {
+   "rawi_id": 17367,
+   "kunci": "abu abd allah mawla al abi burdah",
+   "nama_ar_asli": "أبو عبد الله مولى آل أبي بردة",
+   "nama_translit_asli": "Abū ʻAbd Allāh Mawlá Āl Abī Burdah",
+   "peran_asli": "Rawi",
+   "data_status_asli": "perlu_verifikasi",
+   "alasan": [
+    "mengandung_mawla_perlu_cek"
+   ],
+   "kandidat_nama_ar": null,
+   "status_tinjauan": "perlu_tinjauan"
+  },
+  {
+   "rawi_id": 17458,
+   "kunci": "abu uthman mawla almughirah ibn shu bat",
+   "nama_ar_asli": "أبو عثمان مولى المغيرة بن شعبة",
+   "nama_translit_asli": "Abū ʻUthmān Mawlá al-Mughīrah ibn Shuʻbat",
+   "peran_asli": "Rawi",
+   "data_status_asli": "perlu_verifikasi",
+   "alasan": [
+    "mengandung_mawla_perlu_cek"
+   ],
+   "kandidat_nama_ar": null,
+   "status_tinjauan": "perlu_tinjauan"
+  },
+  {
+   "rawi_id": 17662,
+   "kunci": "sayfi abu sa id mawla alansar",
+   "nama_ar_asli": "صيفي أبو سعيد مولى الأنصار",
+   "nama_translit_asli": "Ṣayfī Abū Saʻīd Mawlá al-Anṣār",
+   "peran_asli": "Rawi",
+   "data_status_asli": "perlu_verifikasi",
+   "alasan": [
+    "mengandung_mawla_perlu_cek"
+   ],
+   "kandidat_nama_ar": null,
+   "status_tinjauan": "perlu_tinjauan"
+  },
+  {
+   "rawi_id": 17754,
+   "kunci": "yahya ibn uthman mawla abi bakr",
+   "nama_ar_asli": "يحيى بن عثمان مولى أبي بكر",
+   "nama_translit_asli": "Yaḥyá ibn ʻUthmān Mawlá Abī Bakr",
+   "peran_asli": "Rawi",
+   "data_status_asli": "perlu_verifikasi",
+   "alasan": [
+    "mengandung_mawla_perlu_cek"
+   ],
+   "kandidat_nama_ar": null,
+   "status_tinjauan": "perlu_tinjauan"
+  },
+  {
+   "rawi_id": 17763,
+   "kunci": "mawla lrb y ibn hrash",
+   "nama_ar_asli": "مولى لربعي بن حراش",
+   "nama_translit_asli": "Mawlá Lrbʻy ibn Ḥrāsh",
+   "peran_asli": "Rawi",
+   "data_status_asli": "perlu_verifikasi",
+   "alasan": [
+    "mengandung_mawla_perlu_cek"
+   ],
+   "kandidat_nama_ar": null,
+   "status_tinjauan": "perlu_tinjauan"
+  },
+  {
+   "rawi_id": 17809,
+   "kunci": "subayh mawla umm salamah",
+   "nama_ar_asli": "صبيح مولى أم سلمة",
+   "nama_translit_asli": "Ṣubayḥ Mawlá Umm Salamah",
+   "peran_asli": "Tabi'in",
+   "data_status_asli": "perlu_verifikasi",
+   "alasan": [
+    "mengandung_mawla_perlu_cek"
+   ],
+   "kandidat_nama_ar": null,
+   "status_tinjauan": "perlu_tinjauan"
+  },
+  {
+   "rawi_id": 17843,
+   "kunci": "ata mawla abi ahmad",
+   "nama_ar_asli": "عطاء مولى أبي أحمد",
+   "nama_translit_asli": "ʻAṭāʼ Mawlá Abī Aḥmad",
+   "peran_asli": "Rawi",
+   "data_status_asli": "perlu_verifikasi",
+   "alasan": [
+    "mengandung_mawla_perlu_cek"
+   ],
+   "kandidat_nama_ar": null,
+   "status_tinjauan": "perlu_tinjauan"
+  },
+  {
+   "rawi_id": 17933,
+   "kunci": "humran mawla uthman ibn affan",
+   "nama_ar_asli": "حمران مولى عثمان بن عفان",
+   "nama_translit_asli": "ḥumrān Mawlá ʻUthmān ibn ʻAffān",
+   "peran_asli": "Rawi",
+   "data_status_asli": "perlu_verifikasi",
+   "alasan": [
+    "mengandung_mawla_perlu_cek"
+   ],
+   "kandidat_nama_ar": null,
+   "status_tinjauan": "perlu_tinjauan"
+  },
+  {
+   "rawi_id": 17964,
+   "kunci": "abu zayd mawla alth lbyyn",
+   "nama_ar_asli": "أبو زيد مولى الثعلبيين",
+   "nama_translit_asli": "Abū Zayd Mawlá Althʻlbyyn",
+   "peran_asli": "Rawi",
+   "data_status_asli": "perlu_verifikasi",
+   "alasan": [
+    "mengandung_mawla_perlu_cek"
+   ],
+   "kandidat_nama_ar": null,
+   "status_tinjauan": "perlu_tinjauan"
+  },
+  {
+   "rawi_id": 18052,
+   "kunci": "abd almuhaymin ibn abbas ibn sahl ibn sa d alsa idi",
+   "nama_ar_asli": "عبد المهيمن بن عباس بن سهل بن سعد الساعدي",
+   "nama_translit_asli": "ʻAbd al-Muhaymin ibn ʻAbbās ibn Sahl ibn Saʻd al-Sāʻidī",
+   "peran_asli": "An",
+   "data_status_asli": "perlu_verifikasi",
+   "alasan": [
+    "peran_residu_parser"
+   ],
+   "kandidat_nama_ar": null,
+   "status_tinjauan": "perlu_tinjauan"
+  },
+  {
+   "rawi_id": 18053,
+   "kunci": "abbas ibn sahl ibn sa d alsa idi",
+   "nama_ar_asli": "عباس بن سهل بن سعد الساعدي",
+   "nama_translit_asli": "ʻAbbās ibn Sahl ibn Saʻd al-Sāʻidī",
+   "peran_asli": "An",
+   "data_status_asli": "perlu_verifikasi",
+   "alasan": [
+    "peran_residu_parser"
+   ],
+   "kandidat_nama_ar": null,
+   "status_tinjauan": "perlu_tinjauan"
+  },
+  {
+   "rawi_id": 18124,
+   "kunci": "abu marrah mawla aqil",
+   "nama_ar_asli": "أبو مرة مولى عقيل",
+   "nama_translit_asli": "Abū marrah Mawlá ʻAqīl",
+   "peran_asli": "Rawi",
+   "data_status_asli": "perlu_verifikasi",
+   "alasan": [
+    "mengandung_mawla_perlu_cek"
+   ],
+   "kandidat_nama_ar": null,
+   "status_tinjauan": "perlu_tinjauan"
+  },
+  {
+   "rawi_id": 18155,
+   "kunci": "abd allah ibn abd allah mawla bani hashim",
+   "nama_ar_asli": "عبد الله بن عبد الله مولى بني هاشم",
+   "nama_translit_asli": "ʻAbd Allāh ibn ʻAbd Allāh Mawlá Banī Hāshim",
+   "peran_asli": "Rawi",
+   "data_status_asli": "perlu_verifikasi",
+   "alasan": [
+    "mengandung_mawla_perlu_cek"
+   ],
+   "kandidat_nama_ar": null,
+   "status_tinjauan": "perlu_tinjauan"
+  },
+  {
+   "rawi_id": 18226,
+   "kunci": "abu muslim mawla zayd ibn suhan",
+   "nama_ar_asli": "أبو مسلم مولى زيد بن صوحان",
+   "nama_translit_asli": "Abū Muslim Mawlá Zayd ibn Ṣūḥān",
+   "peran_asli": "Rawi",
+   "data_status_asli": "perlu_verifikasi",
+   "alasan": [
+    "mengandung_mawla_perlu_cek"
+   ],
+   "kandidat_nama_ar": null,
+   "status_tinjauan": "perlu_tinjauan"
+  },
+  {
+   "rawi_id": 18282,
+   "kunci": "mawla li a ishah",
+   "nama_ar_asli": "مولى لعائشة",
+   "nama_translit_asli": "Mawlá li-ʻĀʼishah",
+   "peran_asli": "Rawi",
+   "data_status_asli": "perlu_verifikasi",
+   "alasan": [
+    "mengandung_mawla_perlu_cek"
+   ],
+   "kandidat_nama_ar": null,
+   "status_tinjauan": "perlu_tinjauan"
+  },
+  {
+   "rawi_id": 18383,
+   "kunci": "abu abd allah mawla shaddad ibn alhad",
+   "nama_ar_asli": "أبو عبد الله مولى شداد بن الهاد",
+   "nama_translit_asli": "Abū ʻAbd Allāh Mawlá Shaddād ibn al-hād",
+   "peran_asli": "Rawi",
+   "data_status_asli": "perlu_verifikasi",
+   "alasan": [
+    "mengandung_mawla_perlu_cek"
+   ],
+   "kandidat_nama_ar": null,
+   "status_tinjauan": "perlu_tinjauan"
+  },
+  {
+   "rawi_id": 18399,
+   "kunci": "ikrimah mawla ibn abbas",
+   "nama_ar_asli": "عكرمة مولى ابن عباس",
+   "nama_translit_asli": "ʻIkrimah Mawlá Ibn ʻAbbās",
+   "peran_asli": "Rawi",
+   "data_status_asli": "perlu_verifikasi",
+   "alasan": [
+    "mengandung_mawla_perlu_cek"
+   ],
+   "kandidat_nama_ar": null,
+   "status_tinjauan": "perlu_tinjauan"
+  },
+  {
+   "rawi_id": 18493,
+   "kunci": "mawla umm salamah",
+   "nama_ar_asli": "مولى أم سلمة",
+   "nama_translit_asli": "Mawlá Umm Salamah",
+   "peran_asli": "Rawi",
+   "data_status_asli": "perlu_verifikasi",
+   "alasan": [
+    "mengandung_mawla_perlu_cek"
+   ],
+   "kandidat_nama_ar": null,
+   "status_tinjauan": "perlu_tinjauan"
+  },
+  {
+   "rawi_id": 18766,
+   "kunci": "maysarah mawla fadalah",
+   "nama_ar_asli": "ميسرة مولى فضالة",
+   "nama_translit_asli": "Maysarah Mawlá Faḍālah",
+   "peran_asli": "Rawi",
+   "data_status_asli": "perlu_verifikasi",
+   "alasan": [
+    "mengandung_mawla_perlu_cek"
+   ],
+   "kandidat_nama_ar": null,
+   "status_tinjauan": "perlu_tinjauan"
+  },
+  {
+   "rawi_id": 18796,
+   "kunci": "ibrahim ibn muhammad",
+   "nama_ar_asli": "إبراهيم بن محمد",
+   "nama_translit_asli": "Ibrāhīm ibn Muḥammad",
+   "peran_asli": "An",
+   "data_status_asli": "perlu_verifikasi",
+   "alasan": [
+    "peran_residu_parser"
+   ],
+   "kandidat_nama_ar": null,
+   "status_tinjauan": "perlu_tinjauan"
+  },
+  {
+   "rawi_id": 18797,
+   "kunci": "mu awiyah ibn abd allah ibn ja far",
+   "nama_ar_asli": "معاوية بن عبد الله بن جعفر",
+   "nama_translit_asli": "Muʻāwiyah ibn ʻAbd Allāh ibn Jaʻfar",
+   "peran_asli": "An",
+   "data_status_asli": "perlu_verifikasi",
+   "alasan": [
+    "peran_residu_parser"
+   ],
+   "kandidat_nama_ar": null,
+   "status_tinjauan": "perlu_tinjauan"
+  },
+  {
+   "rawi_id": 18828,
+   "kunci": "abu al brd mawla bani khtmh",
+   "nama_ar_asli": "أبو الأبرد مولى بني خطمة",
+   "nama_translit_asli": "Abū Alʼbrd Mawlá Banī Khṭmh",
+   "peran_asli": "Rawi",
+   "data_status_asli": "perlu_verifikasi",
+   "alasan": [
+    "mengandung_mawla_perlu_cek"
+   ],
+   "kandidat_nama_ar": null,
+   "status_tinjauan": "perlu_tinjauan"
+  },
+  {
+   "rawi_id": 18977,
+   "kunci": "yazid ibn abd allah mawla alshba",
+   "nama_ar_asli": "يزيد بن عبد الله مولى الصهباء",
+   "nama_translit_asli": "Yazīd ibn ʻAbd Allāh Mawlá Alṣhbāʼ",
+   "peran_asli": "Rawi",
+   "data_status_asli": "perlu_verifikasi",
+   "alasan": [
+    "mengandung_mawla_perlu_cek"
+   ],
+   "kandidat_nama_ar": null,
+   "status_tinjauan": "perlu_tinjauan"
+  },
+  {
+   "rawi_id": 18978,
+   "kunci": "abu hariz mawla mu awiyah",
+   "nama_ar_asli": "أبو حريز مولى معاوية",
+   "nama_translit_asli": "Abū Ḥarīz Mawlá Muʻāwiyah",
+   "peran_asli": "Rawi",
+   "data_status_asli": "perlu_verifikasi",
+   "alasan": [
+    "mengandung_mawla_perlu_cek"
+   ],
+   "kandidat_nama_ar": null,
+   "status_tinjauan": "perlu_tinjauan"
+  },
+  {
+   "rawi_id": 18994,
+   "kunci": "qays abu imarah mawla alansar",
+   "nama_ar_asli": "قيس أبو عمارة مولى الأنصار",
+   "nama_translit_asli": "Qays Abū ʻImārah Mawlá al-Anṣār",
+   "peran_asli": "Rawi",
+   "data_status_asli": "perlu_verifikasi",
+   "alasan": [
+    "mengandung_mawla_perlu_cek"
+   ],
+   "kandidat_nama_ar": null,
+   "status_tinjauan": "perlu_tinjauan"
+  },
+  {
+   "rawi_id": 19000,
+   "kunci": "abu muhammad mawla umar ibn alkhitab",
+   "nama_ar_asli": "أبو محمد مولى عمر بن الخطاب",
+   "nama_translit_asli": "Abū Muḥammad Mawlá ʻUmar ibn al-khiṭāb",
+   "peran_asli": "Rawi",
+   "data_status_asli": "perlu_verifikasi",
+   "alasan": [
+    "mengandung_mawla_perlu_cek"
+   ],
+   "kandidat_nama_ar": null,
+   "status_tinjauan": "perlu_tinjauan"
+  },
+  {
+   "rawi_id": 19080,
+   "kunci": "abd allah ibn umayr mawla ibn abbas",
+   "nama_ar_asli": "عبد الله بن عمير مولى ابن عباس",
+   "nama_translit_asli": "ʻAbd Allāh ibn ʻUmayr Mawlá Ibn ʻAbbās",
+   "peran_asli": "Rawi",
+   "data_status_asli": "perlu_verifikasi",
+   "alasan": [
+    "mengandung_mawla_perlu_cek"
+   ],
+   "kandidat_nama_ar": null,
+   "status_tinjauan": "perlu_tinjauan"
+  },
+  {
+   "rawi_id": 19145,
+   "kunci": "ibrahim ibn ata mawla umran",
+   "nama_ar_asli": "إبراهيم بن عطاء مولى عمران",
+   "nama_translit_asli": "Ibrāhīm ibn ʻAṭāʼ Mawlá ʻUmrān",
+   "peran_asli": "Rawi",
+   "data_status_asli": "perlu_verifikasi",
+   "alasan": [
+    "mengandung_mawla_perlu_cek"
+   ],
+   "kandidat_nama_ar": null,
+   "status_tinjauan": "perlu_tinjauan"
+  },
+  {
+   "rawi_id": 19324,
+   "kunci": "abu alhasan mawla bani nawfal",
+   "nama_ar_asli": "أبو الحسن مولى بني نوفل",
+   "nama_translit_asli": "Abū al-Ḥasan Mawlá Banī Nawfal",
+   "peran_asli": "Rawi",
+   "data_status_asli": "perlu_verifikasi",
+   "alasan": [
+    "mengandung_mawla_perlu_cek"
+   ],
+   "kandidat_nama_ar": null,
+   "status_tinjauan": "perlu_tinjauan"
+  },
+  {
+   "rawi_id": 19378,
+   "kunci": "farrukh mawla uthman ibn affan",
+   "nama_ar_asli": "فروخ مولى عثمان بن عفان",
+   "nama_translit_asli": "Farrūkh Mawlá ʻUthmān ibn ʻAffān",
+   "peran_asli": "Rawi",
+   "data_status_asli": "perlu_verifikasi",
+   "alasan": [
+    "mengandung_mawla_perlu_cek"
+   ],
+   "kandidat_nama_ar": null,
+   "status_tinjauan": "perlu_tinjauan"
+  },
+  {
+   "rawi_id": 19550,
+   "kunci": "abd allah ibn yazid mawla almunba ith",
+   "nama_ar_asli": "عبد الله بن يزيد مولى المنبعث",
+   "nama_translit_asli": "ʻAbd Allāh ibn Yazīd Mawlá al-munbaʻith",
+   "peran_asli": "Rawi",
+   "data_status_asli": "perlu_verifikasi",
+   "alasan": [
+    "mengandung_mawla_perlu_cek"
+   ],
+   "kandidat_nama_ar": null,
+   "status_tinjauan": "perlu_tinjauan"
+  },
+  {
+   "rawi_id": 19680,
+   "kunci": "umayr mawla ibn mas ud",
+   "nama_ar_asli": "عمير مولى ابن مسعود",
+   "nama_translit_asli": "ʻUmayr Mawlá Ibn Masʻūd",
+   "peran_asli": "Rawi",
+   "data_status_asli": "perlu_verifikasi",
+   "alasan": [
+    "mengandung_mawla_perlu_cek"
+   ],
+   "kandidat_nama_ar": null,
+   "status_tinjauan": "perlu_tinjauan"
+  },
+  {
+   "rawi_id": 19719,
+   "kunci": "abdu al azizi bin almutaalibi",
+   "nama_ar_asli": "عَبْدُ الْعَزِيزِ بْنُ الْمُطَّلِبِ",
+   "nama_translit_asli": "ʻAbdu Alʻazīzi bin Almuṭaalibi",
+   "peran_asli": "Haddatsana",
+   "data_status_asli": "perlu_verifikasi",
+   "alasan": [
+    "peran_residu_parser"
+   ],
+   "kandidat_nama_ar": null,
+   "status_tinjauan": "perlu_tinjauan"
+  },
+  {
+   "rawi_id": 19720,
+   "kunci": "abdu allaahi bin alhasani",
+   "nama_ar_asli": "عَبْدُ اللَّهِ بْنُ الْحَسَنِ",
+   "nama_translit_asli": "ʻAbdu Allaahi bin Alḥasani",
+   "peran_asli": "An",
+   "data_status_asli": "perlu_verifikasi",
+   "alasan": [
+    "peran_residu_parser"
+   ],
+   "kandidat_nama_ar": null,
+   "status_tinjauan": "perlu_tinjauan"
+  },
+  {
+   "rawi_id": 19840,
+   "kunci": "kakekku abdullah bin amru",
+   "nama_ar_asli": "",
+   "nama_translit_asli": "Kakekku, Abdullah bin Amru",
+   "peran_asli": "Sahabat",
+   "data_status_asli": "perlu_verifikasi",
+   "alasan": [
+    "nama_translit_kata_ganti"
+   ],
+   "kandidat_nama_ar": null,
+   "status_tinjauan": "perlu_tinjauan"
+  },
+  {
+   "rawi_id": 19900,
+   "kunci": "abu umar mawla asma",
+   "nama_ar_asli": "أبو عمر مولى أسماء",
+   "nama_translit_asli": "Abū ʻUmar Mawlá Asmāʼ",
+   "peran_asli": "Rawi",
+   "data_status_asli": "perlu_verifikasi",
+   "alasan": [
+    "mengandung_mawla_perlu_cek"
+   ],
+   "kandidat_nama_ar": null,
+   "status_tinjauan": "perlu_tinjauan"
+  },
+  {
+   "rawi_id": 19937,
+   "kunci": "ttab mawla hurmuz",
+   "nama_ar_asli": "عتّاب مولى هرمز",
+   "nama_translit_asli": "ʻTtāb Mawlá Hurmuz",
+   "peran_asli": "Tabi'in",
+   "data_status_asli": "perlu_verifikasi",
+   "alasan": [
+    "mengandung_mawla_perlu_cek"
+   ],
+   "kandidat_nama_ar": null,
+   "status_tinjauan": "perlu_tinjauan"
+  },
+  {
+   "rawi_id": 19943,
+   "kunci": "abu alhukm mawla bani layth",
+   "nama_ar_asli": "أبو الحكم مولى بني ليث",
+   "nama_translit_asli": "Abū al-ḥukm Mawlá Banī Layth",
+   "peran_asli": "Rawi",
+   "data_status_asli": "perlu_verifikasi",
+   "alasan": [
+    "mengandung_mawla_perlu_cek"
+   ],
+   "kandidat_nama_ar": null,
+   "status_tinjauan": "perlu_tinjauan"
+  },
+  {
+   "rawi_id": 20102,
+   "kunci": "muhammad ibn abi yahya mawla al slmyyn",
+   "nama_ar_asli": "محمد بن أبي يحيى مولى الأسلميين",
+   "nama_translit_asli": "Muḥammad ibn Abī Yaḥyá Mawlá Alʼslmyyn",
+   "peran_asli": "Rawi",
+   "data_status_asli": "perlu_verifikasi",
+   "alasan": [
+    "mengandung_mawla_perlu_cek"
+   ],
+   "kandidat_nama_ar": null,
+   "status_tinjauan": "perlu_tinjauan"
+  },
+  {
+   "rawi_id": 20161,
+   "kunci": "nbyshh mawla alnabi",
+   "nama_ar_asli": "نبيشة مولى النبي",
+   "nama_translit_asli": "Nbyshh Mawlá al-Nabī",
+   "peran_asli": "Rawi",
+   "data_status_asli": "perlu_verifikasi",
+   "alasan": [
+    "mengandung_mawla_perlu_cek"
+   ],
+   "kandidat_nama_ar": null,
+   "status_tinjauan": "perlu_tinjauan"
+  },
+  {
+   "rawi_id": 20178,
+   "kunci": "mawla liabi sa id",
+   "nama_ar_asli": "مولى لأبي سعيد",
+   "nama_translit_asli": "Mawlá li-Abī Saʻīd",
+   "peran_asli": "Rawi",
+   "data_status_asli": "perlu_verifikasi",
+   "alasan": [
+    "mengandung_mawla_perlu_cek"
+   ],
+   "kandidat_nama_ar": null,
+   "status_tinjauan": "perlu_tinjauan"
+  },
+  {
+   "rawi_id": 20213,
+   "kunci": "sa d mawla abi bakr",
+   "nama_ar_asli": "سعد مولى أبي بكر",
+   "nama_translit_asli": "Saʻd Mawlá Abī Bakr",
+   "peran_asli": "Sahabat",
+   "data_status_asli": "perlu_verifikasi",
+   "alasan": [
+    "mengandung_mawla_perlu_cek"
+   ],
+   "kandidat_nama_ar": null,
+   "status_tinjauan": "perlu_tinjauan"
+  },
+  {
+   "rawi_id": 20316,
+   "kunci": "mawla lm mr altaymi",
+   "nama_ar_asli": "مولى لمعمر التيمي",
+   "nama_translit_asli": "Mawlá Lmʻmr al-Taymī",
+   "peran_asli": "Tabi'in",
+   "data_status_asli": "perlu_verifikasi",
+   "alasan": [
+    "mengandung_mawla_perlu_cek"
+   ],
+   "kandidat_nama_ar": null,
+   "status_tinjauan": "perlu_tinjauan"
+  },
+  {
+   "rawi_id": 20473,
+   "kunci": "mawla llzbyr",
+   "nama_ar_asli": "مولى للزبير",
+   "nama_translit_asli": "Mawlá Llzbyr",
+   "peran_asli": "Rawi",
+   "data_status_asli": "perlu_verifikasi",
+   "alasan": [
+    "mengandung_mawla_perlu_cek"
+   ],
+   "kandidat_nama_ar": null,
+   "status_tinjauan": "perlu_tinjauan"
+  },
+  {
+   "rawi_id": 20493,
+   "kunci": "ziyad ibn abi ziyad mawla ibn ayyash",
+   "nama_ar_asli": "زياد بن أبي زياد مولى ابن عياش",
+   "nama_translit_asli": "Ziyād ibn Abī Ziyād Mawlá Ibn ʻAyyāsh",
+   "peran_asli": "Rawi",
+   "data_status_asli": "perlu_verifikasi",
+   "alasan": [
+    "mengandung_mawla_perlu_cek"
+   ],
+   "kandidat_nama_ar": null,
+   "status_tinjauan": "perlu_tinjauan"
+  },
+  {
+   "rawi_id": 20503,
+   "kunci": "sadaqah ibn bashir mawla al mryyn",
+   "nama_ar_asli": "صدقة بن بشير مولى العمريين",
+   "nama_translit_asli": "Ṣadaqah ibn Bashīr Mawlá Alʻmryyn",
+   "peran_asli": "Rawi",
+   "data_status_asli": "perlu_verifikasi",
+   "alasan": [
+    "mengandung_mawla_perlu_cek"
+   ],
+   "kandidat_nama_ar": null,
+   "status_tinjauan": "perlu_tinjauan"
+  },
+  {
+   "rawi_id": 20548,
+   "kunci": "ibunya asma binti umais",
+   "nama_ar_asli": "",
+   "nama_translit_asli": "ibunya Asma' binti 'Umais",
+   "peran_asli": "Sahabat",
+   "data_status_asli": "perlu_verifikasi",
+   "alasan": [
+    "nama_translit_kata_ganti"
+   ],
+   "kandidat_nama_ar": null,
+   "status_tinjauan": "perlu_tinjauan"
+  },
+  {
+   "rawi_id": 20572,
+   "kunci": "abu sa id mawla abd allah ibn amir ibn kryz",
+   "nama_ar_asli": "أبو سعيد مولى عبد الله بن عامر بن كريز",
+   "nama_translit_asli": "Abū Saʻīd Mawlá ʻAbd Allāh ibn ʻĀmir ibn Kryz",
+   "peran_asli": "Rawi",
+   "data_status_asli": "perlu_verifikasi",
+   "alasan": [
+    "mengandung_mawla_perlu_cek"
+   ],
+   "kandidat_nama_ar": null,
+   "status_tinjauan": "perlu_tinjauan"
+  },
+  {
+   "rawi_id": 20595,
+   "kunci": "dia ayahku",
+   "nama_ar_asli": "",
+   "nama_translit_asli": "dia (ayahku)",
+   "peran_asli": "Sahabat",
+   "data_status_asli": "perlu_verifikasi",
+   "alasan": [
+    "nama_translit_kata_ganti"
+   ],
+   "kandidat_nama_ar": null,
+   "status_tinjauan": "perlu_tinjauan"
+  },
+  {
+   "rawi_id": 20644,
+   "kunci": "abu hamid mawla msaf",
+   "nama_ar_asli": "أبو حميد مولى مسافع",
+   "nama_translit_asli": "Abū Ḥamīd Mawlá Msāfʻ",
+   "peran_asli": "Rawi",
+   "data_status_asli": "perlu_verifikasi",
+   "alasan": [
+    "mengandung_mawla_perlu_cek"
+   ],
+   "kandidat_nama_ar": null,
+   "status_tinjauan": "perlu_tinjauan"
+  },
+  {
+   "rawi_id": 20792,
+   "kunci": "abu sa id mawla bani amir",
+   "nama_ar_asli": "أبو سعيد مولى بني عامر",
+   "nama_translit_asli": "Abū Saʻīd Mawlá Banī ʻĀmir",
+   "peran_asli": "Rawi",
+   "data_status_asli": "perlu_verifikasi",
+   "alasan": [
+    "mengandung_mawla_perlu_cek"
+   ],
+   "kandidat_nama_ar": null,
+   "status_tinjauan": "perlu_tinjauan"
+  },
+  {
+   "rawi_id": 20875,
+   "kunci": "abu sa id mawla bani hashim",
+   "nama_ar_asli": "أبو سعيد مولى بني هاشم",
+   "nama_translit_asli": "Abū Saʻīd Mawlá Banī Hāshim",
+   "peran_asli": "Rawi",
+   "data_status_asli": "perlu_verifikasi",
+   "alasan": [
+    "mengandung_mawla_perlu_cek"
+   ],
+   "kandidat_nama_ar": null,
+   "status_tinjauan": "perlu_tinjauan"
+  },
+  {
+   "rawi_id": 20883,
+   "kunci": "bapaknya abdurrahman bin utsman",
+   "nama_ar_asli": "",
+   "nama_translit_asli": "bapaknya, Abdurrahman bin Utsman",
+   "peran_asli": "Sahabat",
+   "data_status_asli": "perlu_verifikasi",
+   "alasan": [
+    "nama_translit_kata_ganti"
+   ],
+   "kandidat_nama_ar": null,
+   "status_tinjauan": "perlu_tinjauan"
+  },
+  {
+   "rawi_id": 20915,
+   "kunci": "suami ibunya",
+   "nama_ar_asli": "",
+   "nama_translit_asli": "suami ibunya",
+   "peran_asli": "Rawi",
+   "data_status_asli": "perlu_verifikasi",
+   "alasan": [
+    "nama_translit_kata_ganti"
+   ],
+   "kandidat_nama_ar": null,
+   "status_tinjauan": "perlu_tinjauan"
+  },
+  {
+   "rawi_id": 21033,
+   "kunci": "alsa ib mawla abi mhdhwrh",
+   "nama_ar_asli": "السائب مولى أبي محذورة",
+   "nama_translit_asli": "al-Sāʼib Mawlá Abī Mḥdhwrh",
+   "peran_asli": "Tabi'in",
+   "data_status_asli": "perlu_verifikasi",
+   "alasan": [
+    "mengandung_mawla_perlu_cek"
+   ],
+   "kandidat_nama_ar": null,
+   "status_tinjauan": "perlu_tinjauan"
+  },
+  {
+   "rawi_id": 21248,
+   "kunci": "abu mansur mawla alansar",
+   "nama_ar_asli": "أبو منصور مولى الأنصار",
+   "nama_translit_asli": "Abū Manṣūr Mawlá al-Anṣār",
+   "peran_asli": "Rawi",
+   "data_status_asli": "perlu_verifikasi",
+   "alasan": [
+    "mengandung_mawla_perlu_cek"
+   ],
+   "kandidat_nama_ar": null,
+   "status_tinjauan": "perlu_tinjauan"
+  },
+  {
+   "rawi_id": 21288,
+   "kunci": "bapaknya muadz bin anas al juhani",
+   "nama_ar_asli": "",
+   "nama_translit_asli": "Bapaknya, Mu'adz bin Anas Al Juhani",
+   "peran_asli": "Sahabat",
+   "data_status_asli": "perlu_verifikasi",
+   "alasan": [
+    "nama_translit_kata_ganti"
+   ],
+   "kandidat_nama_ar": null,
+   "status_tinjauan": "perlu_tinjauan"
+  },
+  {
+   "rawi_id": 21321,
+   "kunci": "mawla abd allah ibn amir",
+   "nama_ar_asli": "مولى عبد الله بن عامر",
+   "nama_translit_asli": "Mawlá ʻAbd Allāh ibn ʻĀmir",
+   "peran_asli": "Rawi",
+   "data_status_asli": "perlu_verifikasi",
+   "alasan": [
+    "mengandung_mawla_perlu_cek"
+   ],
+   "kandidat_nama_ar": null,
+   "status_tinjauan": "perlu_tinjauan"
+  },
+  {
+   "rawi_id": 21613,
+   "kunci": "bapaknya abu az zinad",
+   "nama_ar_asli": "",
+   "nama_translit_asli": "Bapaknya, Abu Az Zinad",
+   "peran_asli": "Rawi",
+   "data_status_asli": "perlu_verifikasi",
+   "alasan": [
+    "nama_translit_kata_ganti"
+   ],
+   "kandidat_nama_ar": null,
+   "status_tinjauan": "perlu_tinjauan"
+  },
+  {
+   "rawi_id": 21705,
+   "kunci": "bapaknya aus",
+   "nama_ar_asli": "",
+   "nama_translit_asli": "Bapaknya, Aus",
+   "peran_asli": "Rawi",
+   "data_status_asli": "perlu_verifikasi",
+   "alasan": [
+    "nama_translit_kata_ganti"
+   ],
+   "kandidat_nama_ar": null,
+   "status_tinjauan": "perlu_tinjauan"
+  },
+  {
+   "rawi_id": 21711,
+   "kunci": "kakeknya aus bin hudzaifah",
+   "nama_ar_asli": "",
+   "nama_translit_asli": "kakeknya, Aus bin Hudzaifah",
+   "peran_asli": "Sahabat",
+   "data_status_asli": "perlu_verifikasi",
+   "alasan": [
+    "nama_translit_kata_ganti"
+   ],
+   "kandidat_nama_ar": null,
+   "status_tinjauan": "perlu_tinjauan"
+  },
+  {
+   "rawi_id": 21792,
+   "kunci": "bapaknya abdullah bin atik",
+   "nama_ar_asli": "",
+   "nama_translit_asli": "Bapaknya, Abdullah bin 'Atik",
+   "peran_asli": "Sahabat",
+   "data_status_asli": "perlu_verifikasi",
+   "alasan": [
+    "nama_translit_kata_ganti"
+   ],
+   "kandidat_nama_ar": null,
+   "status_tinjauan": "perlu_tinjauan"
+  },
+  {
+   "rawi_id": 21850,
+   "kunci": "bapaknya as saib bin khallad",
+   "nama_ar_asli": "",
+   "nama_translit_asli": "Bapaknya, As Sa'ib bin Khallad",
+   "peran_asli": "Rawi",
+   "data_status_asli": "perlu_verifikasi",
+   "alasan": [
+    "nama_translit_kata_ganti"
+   ],
+   "kandidat_nama_ar": null,
+   "status_tinjauan": "perlu_tinjauan"
+  },
+  {
+   "rawi_id": 21866,
+   "kunci": "kakeknya amr bin al qary",
+   "nama_ar_asli": "",
+   "nama_translit_asli": "kakeknya, 'Amr bin Al Qary",
+   "peran_asli": "Sahabat",
+   "data_status_asli": "perlu_verifikasi",
+   "alasan": [
+    "nama_translit_kata_ganti"
+   ],
+   "kandidat_nama_ar": null,
+   "status_tinjauan": "perlu_tinjauan"
+  },
+  {
+   "rawi_id": 21904,
+   "kunci": "ibunya anak perempuan abu al hakam al ghifari",
+   "nama_ar_asli": "",
+   "nama_translit_asli": "Ibunya, anak perempuan Abu Al Hakam Al Ghifari",
+   "peran_asli": "Sahabat",
+   "data_status_asli": "perlu_verifikasi",
+   "alasan": [
+    "nama_translit_kata_ganti"
+   ],
+   "kandidat_nama_ar": null,
+   "status_tinjauan": "perlu_tinjauan"
+  },
+  {
+   "rawi_id": 21960,
+   "kunci": "kakeknya asad bin kurz",
+   "nama_ar_asli": "",
+   "nama_translit_asli": "kakeknya, Asad bin Kurz",
+   "peran_asli": "Sahabat",
+   "data_status_asli": "perlu_verifikasi",
+   "alasan": [
+    "nama_translit_kata_ganti"
+   ],
+   "kandidat_nama_ar": null,
+   "status_tinjauan": "perlu_tinjauan"
+  },
+  {
+   "rawi_id": 21964,
+   "kunci": "kakekku yazid bin asad",
+   "nama_ar_asli": "",
+   "nama_translit_asli": "kakekku, Yazid bin Asad",
+   "peran_asli": "Sahabat",
+   "data_status_asli": "perlu_verifikasi",
+   "alasan": [
+    "nama_translit_kata_ganti"
+   ],
+   "kandidat_nama_ar": null,
+   "status_tinjauan": "perlu_tinjauan"
+  },
+  {
+   "rawi_id": 22005,
+   "kunci": "bapaknya muthair",
+   "nama_ar_asli": "",
+   "nama_translit_asli": "bapaknya, Muthair",
+   "peran_asli": "Rawi",
+   "data_status_asli": "perlu_verifikasi",
+   "alasan": [
+    "nama_translit_kata_ganti"
+   ],
+   "kandidat_nama_ar": null,
+   "status_tinjauan": "perlu_tinjauan"
+  },
+  {
+   "rawi_id": 22012,
+   "kunci": "kakeknya abu hasan",
+   "nama_ar_asli": "",
+   "nama_translit_asli": "kakeknya Abu Hasan",
+   "peran_asli": "Sahabat",
+   "data_status_asli": "perlu_verifikasi",
+   "alasan": [
+    "nama_translit_kata_ganti"
+   ],
+   "kandidat_nama_ar": null,
+   "status_tinjauan": "perlu_tinjauan"
+  },
+  {
+   "rawi_id": 22036,
+   "kunci": "kakeknya al faqih bin saad",
+   "nama_ar_asli": "",
+   "nama_translit_asli": "kakeknya, Al Faqih bin Saad",
+   "peran_asli": "Sahabat",
+   "data_status_asli": "perlu_verifikasi",
+   "alasan": [
+    "nama_translit_kata_ganti"
+   ],
+   "kandidat_nama_ar": null,
+   "status_tinjauan": "perlu_tinjauan"
+  },
+  {
+   "rawi_id": 22040,
+   "kunci": "kakeknya abidah bin amr al kilabi",
+   "nama_ar_asli": "",
+   "nama_translit_asli": "kakeknya, 'Abidah bin 'Amr Al Kilabi",
+   "peran_asli": "Sahabat",
+   "data_status_asli": "perlu_verifikasi",
+   "alasan": [
+    "nama_translit_kata_ganti"
+   ],
+   "kandidat_nama_ar": null,
+   "status_tinjauan": "perlu_tinjauan"
+  },
+  {
+   "rawi_id": 22045,
+   "kunci": "bapaknya suwaid bin hanzlalah",
+   "nama_ar_asli": "",
+   "nama_translit_asli": "Bapaknya, Suwaid bin Hanzlalah",
+   "peran_asli": "Rawi",
+   "data_status_asli": "perlu_verifikasi",
+   "alasan": [
+    "nama_translit_kata_ganti"
+   ],
+   "kandidat_nama_ar": null,
+   "status_tinjauan": "perlu_tinjauan"
+  },
+  {
+   "rawi_id": 22066,
+   "kunci": "kakeknya al miqdam bin madi kariba",
+   "nama_ar_asli": "",
+   "nama_translit_asli": "kakeknya, Al Miqdam bin Ma'di Kariba",
+   "peran_asli": "Rawi",
+   "data_status_asli": "perlu_verifikasi",
+   "alasan": [
+    "nama_translit_kata_ganti"
+   ],
+   "kandidat_nama_ar": null,
+   "status_tinjauan": "perlu_tinjauan"
+  },
+  {
+   "rawi_id": 22208,
+   "kunci": "kakeknya mamthur",
+   "nama_ar_asli": "",
+   "nama_translit_asli": "kakeknya Mamthur",
+   "peran_asli": "Rawi",
+   "data_status_asli": "perlu_verifikasi",
+   "alasan": [
+    "nama_translit_kata_ganti"
+   ],
+   "kandidat_nama_ar": null,
+   "status_tinjauan": "perlu_tinjauan"
+  },
+  {
+   "rawi_id": 22251,
+   "kunci": "bapaknya malik",
+   "nama_ar_asli": "",
+   "nama_translit_asli": "Bapaknya, Malik",
+   "peran_asli": "Sahabat",
+   "data_status_asli": "perlu_verifikasi",
+   "alasan": [
+    "nama_translit_kata_ganti"
+   ],
+   "kandidat_nama_ar": null,
+   "status_tinjauan": "perlu_tinjauan"
+  },
+  {
+   "rawi_id": 22253,
+   "kunci": "bapaknya malik bin nadllah",
+   "nama_ar_asli": "",
+   "nama_translit_asli": "Bapaknya, Malik bin Nadllah",
+   "peran_asli": "Sahabat",
+   "data_status_asli": "perlu_verifikasi",
+   "alasan": [
+    "nama_translit_kata_ganti"
+   ],
+   "kandidat_nama_ar": null,
+   "status_tinjauan": "perlu_tinjauan"
+  },
+  {
+   "rawi_id": 22813,
+   "kunci": "bapaknya yakni wail bin hujr al hadlrami",
+   "nama_ar_asli": "",
+   "nama_translit_asli": "bapaknya yakni Wa`il bin Hujr Al Hadlrami",
+   "peran_asli": "Sahabat",
+   "data_status_asli": "perlu_verifikasi",
+   "alasan": [
+    "nama_translit_kata_ganti"
+   ],
+   "kandidat_nama_ar": null,
+   "status_tinjauan": "perlu_tinjauan"
+  },
+  {
+   "rawi_id": 22883,
+   "kunci": "kakeknya hidzyam as sadi",
+   "nama_ar_asli": "",
+   "nama_translit_asli": "kakeknya, Hidzyam As Sa'di",
+   "peran_asli": "Rawi",
+   "data_status_asli": "perlu_verifikasi",
+   "alasan": [
+    "nama_translit_kata_ganti"
+   ],
+   "kandidat_nama_ar": null,
+   "status_tinjauan": "perlu_tinjauan"
+  },
+  {
+   "rawi_id": 22911,
+   "kunci": "kakeknya arfajah",
+   "nama_ar_asli": "",
+   "nama_translit_asli": "kakeknya, Arfajah",
+   "peran_asli": "Sahabat",
+   "data_status_asli": "perlu_verifikasi",
+   "alasan": [
+    "nama_translit_kata_ganti"
+   ],
+   "kandidat_nama_ar": null,
+   "status_tinjauan": "perlu_tinjauan"
+  },
+  {
+   "rawi_id": 22933,
+   "kunci": "kakeknya yakni aus bin hudzaifah",
+   "nama_ar_asli": "",
+   "nama_translit_asli": "kakeknya yakni Aus bin Hudzaifah",
+   "peran_asli": "Sahabat",
+   "data_status_asli": "perlu_verifikasi",
+   "alasan": [
+    "nama_translit_kata_ganti"
+   ],
+   "kandidat_nama_ar": null,
+   "status_tinjauan": "perlu_tinjauan"
+  },
+  {
+   "rawi_id": 22951,
+   "kunci": "kakeknya yakni riyah bin rubayyi al hanzhali al katib",
+   "nama_ar_asli": "",
+   "nama_translit_asli": "kakeknya yakni Riyah bin Rubayyi' Al Hanzhali Al Katib",
+   "peran_asli": "Rawi",
+   "data_status_asli": "perlu_verifikasi",
+   "alasan": [
+    "nama_translit_kata_ganti"
+   ],
+   "kandidat_nama_ar": null,
+   "status_tinjauan": "perlu_tinjauan"
+  },
+  {
+   "rawi_id": 22955,
+   "kunci": "kakekku riyah bin rubayyi",
+   "nama_ar_asli": "",
+   "nama_translit_asli": "kakekku, Riyah bin Rubayyi'",
+   "peran_asli": "Sahabat",
+   "data_status_asli": "perlu_verifikasi",
+   "alasan": [
+    "nama_translit_kata_ganti"
+   ],
+   "kandidat_nama_ar": null,
+   "status_tinjauan": "perlu_tinjauan"
+  },
+  {
+   "rawi_id": 22980,
+   "kunci": "ibunya yakni fathimah binti husain",
+   "nama_ar_asli": "",
+   "nama_translit_asli": "Ibunya yakni Fathimah binti Husain",
+   "peran_asli": "Rawi",
+   "data_status_asli": "perlu_verifikasi",
+   "alasan": [
+    "nama_translit_kata_ganti"
+   ],
+   "kandidat_nama_ar": null,
+   "status_tinjauan": "perlu_tinjauan"
+  },
+  {
+   "rawi_id": 22982,
+   "kunci": "kakeknya alqamah",
+   "nama_ar_asli": "",
+   "nama_translit_asli": "kakeknya, Alqamah",
+   "peran_asli": "Rawi",
+   "data_status_asli": "perlu_verifikasi",
+   "alasan": [
+    "nama_translit_kata_ganti"
+   ],
+   "kandidat_nama_ar": null,
+   "status_tinjauan": "perlu_tinjauan"
+  },
+  {
+   "rawi_id": 23042,
+   "kunci": "bapaknya asy syarid",
+   "nama_ar_asli": "",
+   "nama_translit_asli": "bapaknya, Asy Syarid",
+   "peran_asli": "Sahabat",
+   "data_status_asli": "perlu_verifikasi",
+   "alasan": [
+    "nama_translit_kata_ganti"
+   ],
+   "kandidat_nama_ar": null,
+   "status_tinjauan": "perlu_tinjauan"
+  },
+  {
+   "rawi_id": 23443,
+   "kunci": "ayahku jafar bin abdullah",
+   "nama_ar_asli": "",
+   "nama_translit_asli": "Ayahku Ja'far bin Abdullah",
+   "peran_asli": "Rawi",
+   "data_status_asli": "perlu_verifikasi",
+   "alasan": [
+    "nama_translit_kata_ganti"
+   ],
+   "kandidat_nama_ar": null,
+   "status_tinjauan": "perlu_tinjauan"
+  },
+  {
+   "rawi_id": 23667,
+   "kunci": "ayahnya saad bin ubadah",
+   "nama_ar_asli": "",
+   "nama_translit_asli": "ayahnya -Sa'ad bin 'Ubadah-",
+   "peran_asli": "Sahabat",
+   "data_status_asli": "perlu_verifikasi",
+   "alasan": [
+    "nama_translit_kata_ganti"
+   ],
+   "kandidat_nama_ar": null,
+   "status_tinjauan": "perlu_tinjauan"
+  },
+  {
+   "rawi_id": 23792,
+   "kunci": "ibunya putri abu al halam al ghifari",
+   "nama_ar_asli": "",
+   "nama_translit_asli": "ibunya, putri Abu Al Halam Al Ghifari",
+   "peran_asli": "Sahabat",
+   "data_status_asli": "perlu_verifikasi",
+   "alasan": [
+    "nama_translit_kata_ganti"
+   ],
+   "kandidat_nama_ar": null,
+   "status_tinjauan": "perlu_tinjauan"
+  },
+  {
+   "rawi_id": 23811,
+   "kunci": "ummu utsman binti sufyah ibunya keturunan pembesar syaibah",
+   "nama_ar_asli": "",
+   "nama_translit_asli": "Ummu 'Utsman binti Sufyah, ibunya keturunan pembesar Syaibah",
+   "peran_asli": "Rawi",
+   "data_status_asli": "perlu_verifikasi",
+   "alasan": [
+    "nama_translit_kata_ganti"
+   ],
+   "kandidat_nama_ar": null,
+   "status_tinjauan": "perlu_tinjauan"
+  },
+  {
+   "rawi_id": 23869,
+   "kunci": "ayahku abdullah bin thikhfah",
+   "nama_ar_asli": "",
+   "nama_translit_asli": "ayahku, 'Abdullah bin Thikhfah",
+   "peran_asli": "Sahabat",
+   "data_status_asli": "perlu_verifikasi",
+   "alasan": [
+    "nama_translit_kata_ganti"
+   ],
+   "kandidat_nama_ar": null,
+   "status_tinjauan": "perlu_tinjauan"
+  },
+  {
+   "rawi_id": 23932,
+   "kunci": "kakekku rafi bin sinan",
+   "nama_ar_asli": "",
+   "nama_translit_asli": "kakekku, Rafi' bin Sinan",
+   "peran_asli": "Sahabat",
+   "data_status_asli": "perlu_verifikasi",
+   "alasan": [
+    "nama_translit_kata_ganti"
+   ],
+   "kandidat_nama_ar": null,
+   "status_tinjauan": "perlu_tinjauan"
+  },
+  {
+   "rawi_id": 23984,
+   "kunci": "ayahnya dlamrah",
+   "nama_ar_asli": "",
+   "nama_translit_asli": "ayahnya, Dlamrah",
+   "peran_asli": "Rawi",
+   "data_status_asli": "perlu_verifikasi",
+   "alasan": [
+    "nama_translit_kata_ganti"
+   ],
+   "kandidat_nama_ar": null,
+   "status_tinjauan": "perlu_tinjauan"
+  },
+  {
+   "rawi_id": 23987,
+   "kunci": "ayahnya abdullah bin abu hadrad",
+   "nama_ar_asli": "",
+   "nama_translit_asli": "ayahnya, 'Abdullah bin Abu Hadrad",
+   "peran_asli": "Sahabat",
+   "data_status_asli": "perlu_verifikasi",
+   "alasan": [
+    "nama_translit_kata_ganti"
+   ],
+   "kandidat_nama_ar": null,
+   "status_tinjauan": "perlu_tinjauan"
+  },
+  {
+   "rawi_id": 24022,
+   "kunci": "ibunya ummu sulaiman",
+   "nama_ar_asli": "",
+   "nama_translit_asli": "ibunya, Ummu Sulaiman",
+   "peran_asli": "Rawi",
+   "data_status_asli": "perlu_verifikasi",
+   "alasan": [
+    "nama_translit_kata_ganti"
+   ],
+   "kandidat_nama_ar": null,
+   "status_tinjauan": "perlu_tinjauan"
+  },
+  {
+   "rawi_id": 24088,
+   "kunci": "ibunya ibnu zubair",
+   "nama_ar_asli": "",
+   "nama_translit_asli": "Ibunya Ibnu Zubair",
+   "peran_asli": "Sahabat",
+   "data_status_asli": "perlu_verifikasi",
+   "alasan": [
+    "nama_translit_kata_ganti"
+   ],
+   "kandidat_nama_ar": null,
+   "status_tinjauan": "perlu_tinjauan"
+  },
+  {
+   "rawi_id": 24217,
+   "kunci": "isterinya rafi bin hudaij",
+   "nama_ar_asli": "",
+   "nama_translit_asli": "Isterinya Rafi' bin Hudaij",
+   "peran_asli": "Rawi",
+   "data_status_asli": "perlu_verifikasi",
+   "alasan": [
+    "nama_translit_kata_ganti"
+   ],
+   "kandidat_nama_ar": null,
+   "status_tinjauan": "perlu_tinjauan"
+  },
+  {
+   "rawi_id": 24385,
+   "kunci": "suaminya durrah binti abu lahab",
+   "nama_ar_asli": "",
+   "nama_translit_asli": "Suaminya Durrah binti Abu Lahab",
+   "peran_asli": "Rawi",
+   "data_status_asli": "perlu_verifikasi",
+   "alasan": [
+    "nama_translit_kata_ganti"
+   ],
+   "kandidat_nama_ar": null,
+   "status_tinjauan": "perlu_tinjauan"
+  },
+  {
+   "rawi_id": 25010,
+   "kunci": "ibunya yaitu musaikah",
+   "nama_ar_asli": "",
+   "nama_translit_asli": "Ibunya Musaikah",
+   "peran_asli": "Rawi",
+   "data_status_asli": "perlu_verifikasi",
+   "alasan": [
+    "nama_translit_kata_ganti"
+   ],
+   "kandidat_nama_ar": null,
+   "status_tinjauan": "perlu_tinjauan"
+  },
+  {
+   "rawi_id": 25237,
+   "kunci": "warrad mawla almughirah",
+   "nama_ar_asli": "وراد مولى المغيرة",
+   "nama_translit_asli": "Warrād Mawlá al-Mughīrah",
+   "peran_asli": "Rawi",
+   "data_status_asli": "perlu_verifikasi",
+   "alasan": [
+    "mengandung_mawla_perlu_cek"
+   ],
+   "kandidat_nama_ar": null,
+   "status_tinjauan": "perlu_tinjauan"
+  },
+  {
+   "rawi_id": 25393,
+   "kunci": "ibunya ibrahim bin abdurrahman bin auf",
+   "nama_ar_asli": "",
+   "nama_translit_asli": "Ibunya Ibrahim bin Abdurrahman bin Auf",
+   "peran_asli": "Sahabat",
+   "data_status_asli": "perlu_verifikasi",
+   "alasan": [
+    "nama_translit_kata_ganti"
+   ],
+   "kandidat_nama_ar": null,
+   "status_tinjauan": "perlu_tinjauan"
+  },
+  {
+   "rawi_id": 25624,
+   "kunci": "bapaknya nafi",
+   "nama_ar_asli": "",
+   "nama_translit_asli": "Bapaknya, Nafi'",
+   "peran_asli": "Rawi",
+   "data_status_asli": "perlu_verifikasi",
+   "alasan": [
+    "nama_translit_kata_ganti"
+   ],
+   "kandidat_nama_ar": null,
+   "status_tinjauan": "perlu_tinjauan"
+  },
+  {
+   "rawi_id": 25713,
+   "kunci": "salim mawla alnasriyin",
+   "nama_ar_asli": "سالم مولى النصريين",
+   "nama_translit_asli": "Sālim Mawlá al-Naṣrīyīn",
+   "peran_asli": "Rawi",
+   "data_status_asli": "perlu_verifikasi",
+   "alasan": [
+    "mengandung_mawla_perlu_cek"
+   ],
+   "kandidat_nama_ar": null,
+   "status_tinjauan": "perlu_tinjauan"
+  },
+  {
+   "rawi_id": 25762,
+   "kunci": "ayahku jafar",
+   "nama_ar_asli": "",
+   "nama_translit_asli": "ayahku, Ja'far",
+   "peran_asli": "Rawi",
+   "data_status_asli": "perlu_verifikasi",
+   "alasan": [
+    "nama_translit_kata_ganti"
+   ],
+   "kandidat_nama_ar": null,
+   "status_tinjauan": "perlu_tinjauan"
+  },
+  {
+   "rawi_id": 25819,
+   "kunci": "ayahnya kaab",
+   "nama_ar_asli": "",
+   "nama_translit_asli": "ayahnya, Ka'ab",
+   "peran_asli": "Sahabat",
+   "data_status_asli": "perlu_verifikasi",
+   "alasan": [
+    "nama_translit_kata_ganti"
+   ],
+   "kandidat_nama_ar": null,
+   "status_tinjauan": "perlu_tinjauan"
+  },
+  {
+   "rawi_id": 25857,
+   "kunci": "kakeknya abdullah bin shawan",
+   "nama_ar_asli": "",
+   "nama_translit_asli": "kakeknya, Abdullah bin Shawan",
+   "peran_asli": "Rawi",
+   "data_status_asli": "perlu_verifikasi",
+   "alasan": [
+    "nama_translit_kata_ganti"
+   ],
+   "kandidat_nama_ar": null,
+   "status_tinjauan": "perlu_tinjauan"
+  },
+  {
+   "rawi_id": 25899,
+   "kunci": "ayahnya jubair bin nufair al hadlrami",
+   "nama_ar_asli": "",
+   "nama_translit_asli": "ayahnya, Jubair bin Nufair Al Hadlrami",
+   "peran_asli": "Rawi",
+   "data_status_asli": "perlu_verifikasi",
+   "alasan": [
+    "nama_translit_kata_ganti"
+   ],
+   "kandidat_nama_ar": null,
+   "status_tinjauan": "perlu_tinjauan"
+  }
+ ]
+}

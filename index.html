@@ -188,7 +188,7 @@
       <h4 id="db-loading-title" style="font-size: 13px; font-weight: 700; margin: 0; font-family: var(--font-heading);">Saung Hadis</h4>
       <span id="db-loading-percent" style="font-size: 11px; font-weight: 600; font-family: var(--font-mono);">0%</span>
     </div>
-    <p id="db-loading-status" style="font-size: 11.5px; font-weight: 500; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; margin: 0;">Menghubungkan sanad...</p>
+    <p id="db-loading-status" style="font-size: 11.5px; font-weight: 500; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; margin: 0;">Menyiapkan indeks pencarian…</p>
     <div style="width: 100%; height: 3px; background: var(--studio-border); border-radius: 1.5px; overflow: hidden; margin-top: 4px; position: relative;">
       <div id="db-loading-bar" style="width: 0%; height: 100%; border-radius: 1.5px; transition: width 0.2s ease;"></div>
     </div>
@@ -494,7 +494,7 @@
     </div>
     <div class="main" style="padding: 0;">
       <div class="rawi-search-box">
-        <input type="text" id="rawi-search-input" placeholder="Cari perawi (mis. Abu Hurairah, Ibnu Umar, Aisyah)…" oninput="renderRawiExplorer()" class="rawi-search-input">
+        <input type="text" id="rawi-search-input" placeholder="Saring daftar perawi ini (nama perawi saja)…" oninput="renderRawiExplorer()" class="rawi-search-input">
       </div>
       <div class="rawi-filter-row" id="rawi-filter-row">
         <button class="rawi-filter-chip active" data-filter="all" onclick="filterRawiExplorer('all', this)">Semua (26.351)</button>
@@ -802,7 +802,7 @@
   <div class="command-palette-card" role="combobox" aria-expanded="true">
     <div class="palette-search-box">
       <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="color:var(--studio-muted); flex-shrink:0;"><circle cx="11" cy="11" r="8"></circle><line x1="21" y1="21" x2="16.65" y2="16.65"></line></svg>
-      <input type="text" id="palette-search-input" placeholder="Cari hadis, perawi, kitab, atau ketik perintah... (Esc untuk batal)" autocomplete="off" spellcheck="false" oninput="handlePaletteSearch(this.value)" onkeydown="handlePaletteKeydown(event)">
+      <input type="text" id="palette-search-input" placeholder="Perintah cepat: buka hadis, kitab, perawi, atau halaman… (Esc batal)" autocomplete="off" spellcheck="false" oninput="handlePaletteSearch(this.value)" onkeydown="handlePaletteKeydown(event)">
       <button type="button" class="palette-esc-badge" onclick="closeCommandPalette()" aria-label="Tutup command palette">ESC</button>
     </div>
     <div class="palette-results-box" id="palette-results">

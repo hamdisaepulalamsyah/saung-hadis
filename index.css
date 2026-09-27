@@ -3495,6 +3495,7 @@ html.light-theme .sticky-search-container {
   gap: 12px;
   box-shadow: var(--shadow-md);
   max-width: 320px;
+  pointer-events: none;
 }
 
 @keyframes db-spin {

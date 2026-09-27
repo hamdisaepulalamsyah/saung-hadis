@@ -2858,6 +2858,17 @@ function getBadgeTranslitLabel(status, withArabic = false) {
   return 'Mawḍū‘';
 }
 
+// Badge derajat + tooltip penjelasan singkat untuk pembaca awam.
+// Istilah teknis TIDAK dihilangkan (tetap presisi), hanya diberi penjelasan
+// di tooltip agar pembaca yang belum mengenal istilah bisa memahaminya.
+function getBadgeWithTooltip(status, withArabic = false) {
+  const norm = normalizeStatus(status);
+  const info = TRANSLIT_REGISTRY.grades[norm] || {};
+  const label = getBadgeTranslitLabel(status, withArabic);
+  const def = info.definition || 'Derajat hadis menurut penilaian para ulama hadis.';
+  return `<span class="badge ${getBadgeClass(status)}" title="${escapeHtml(def)}" data-tooltip="${escapeHtml(def)}">${escapeHtml(label)}</span>`;
+}
+
 function getCredLabel(status) {
   if (!status || typeof status !== 'string') return '';
   const norm = status.toLowerCase().trim();
@@ -2870,9 +2881,16 @@ function getCredLabel(status) {
   return status.charAt(0).toUpperCase() + status.slice(1);
 }
 
-function doSearch() {  const q = document.getElementById('q-home').value.trim();
-  document.getElementById('q-search').value = q;
-  showPage('cari');
+// q-home adalah SHORTCUT, bukan instance pencarian independen.
+// Tugasnya: teruskan query ke halaman /cari (route dengan ?q=) lalu jalankan.
+// Dengan begitu tidak ada dua mesin pencarian yang bisa berbeda hasil.
+function doSearch() {
+  const q = document.getElementById('q-home').value.trim();
+  const qSearch = document.getElementById('q-search');
+  if (qSearch) qSearch.value = q;
+  // Forward ke /cari?q=... supaya URL bisa dibagikan & state konsisten.
+  showPage('cari', true);
+  pushRoute('/cari' + (q ? ('?q=' + encodeURIComponent(q)) : ''));
   runSearch(q);
 }
 
@@ -3519,7 +3537,7 @@ function buildCard(h, q = "") {
       <div class="card-header" onclick="toggleCard(this)">
         <div class="card-body">
           <div class="card-meta">
-            <span class="badge ${getBadgeClass(h.status)}">${getBadgeTranslitLabel(h.status)}</span>
+            ${getBadgeWithTooltip(h.status, false)}
             ${srcBadges}
           </div>
           <div class="hadis-text arabic">${highlightedArabic}</div>
@@ -4038,20 +4056,40 @@ function buildCardDetailContent(h, q = "") {
     statusSanadBadge = `<span class="spec-val status-ittisal">Ittiṣāl (Bersambung)</span>`;
   }
 
-  // Fase 18 v129: strip info (kedalaman/status/sahabat/mushannif), label arah,
-  // dan legenda DIHAPUS dari awal rantai - sesuai permintaan Bos: cukup lihat
-  // rantai sanad langsung, pembaca paham. Fokus pada visual rantai.
-  let sanadTreeHtml = `
-    <div class="sanad-container">
-      ${buildSanadOrbChain(h.sanad, sanadAnalysis.weakestIndex, "main")}
-      <div class="sanad-catatan-jujur">
-        Ini adalah <strong>jalur sanad yang tersedia di korpus Saung Hadis</strong>.
-        Dataset ini belum memetakan sanad per kitab, sehingga rantai ini
-        <strong>bukan</strong> diklaim sebagai "sanad Bukhari" atau "sanad Muslim"
-        tertentu &mdash; dan tidak berarti seluruh jalur periwayatan hadis ini
-        sudah tercakup.
-      </div>
-  `;
+  // State jujur untuk hadis yang memang tidak punya data sanad (mis. 1.016
+  // hadis baru dengan id >= 38933). Jangan tampilkan sebagai error/kosong:
+  // beri keterangan jelas bahwa sanadnya belum tersedia di korpus.
+  const hasSanadData = Array.isArray(h.sanad) && h.sanad.length > 0;
+  let sanadTreeHtml;
+  if (!hasSanadData) {
+    sanadTreeHtml = `
+      <div class="sanad-container">
+        <div class="sanad-kosong" role="status" style="border: 1px dashed var(--studio-border); border-radius: var(--radius-lg); padding: 24px 20px; text-align: center; background: var(--studio-deck);">
+          <div style="display: flex; justify-content: center; margin-bottom: 10px; color: var(--studio-accent);">
+            <svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><line x1="6" y1="3" x2="6" y2="15"></line><circle cx="18" cy="6" r="3"></circle><circle cx="6" cy="18" r="3"></circle><path d="M18 9a9 9 0 0 1-9 9"></path></svg>
+          </div>
+          <div style="font-size: 14px; font-weight: 700; color: var(--studio-primary); margin-bottom: 6px;">Sanad Belum Tersedia di Korpus</div>
+          <p style="font-size: 12.5px; color: var(--studio-muted); line-height: 1.65; margin: 0 auto; max-width: 520px;">
+            Hadis ini belum memiliki data rantai periwayatan (sanad) pada korpus Saung Hadis.
+            Hal ini <strong>bukan berarti sanadnya tidak ada</strong> &mdash; hanya belum terpetakan
+            pada dataset kami. Silakan rujuk kitab induk yang tercantum pada tab
+            <strong>Takhrij &amp; Tasyjir</strong> untuk menelusuri jalur aslinya.
+          </p>
+        </div>
+    `;
+  } else {
+    sanadTreeHtml = `
+      <div class="sanad-container">
+        ${buildSanadOrbChain(h.sanad, sanadAnalysis.weakestIndex, "main")}
+        <div class="sanad-catatan-jujur">
+          Ini adalah <strong>jalur sanad yang tersedia di korpus Saung Hadis</strong>.
+          Dataset ini belum memetakan sanad per kitab, sehingga rantai ini
+          <strong>bukan</strong> diklaim sebagai "sanad Bukhari" atau "sanad Muslim"
+          tertentu &mdash; dan tidak berarti seluruh jalur periwayatan hadis ini
+          sudah tercakup.
+        </div>
+    `;
+  }
 
   if (branchChains.length > 0) {
     // Jalur percabangan digambar di tab Takhrij & Tasyjir.
@@ -8793,6 +8831,14 @@ function initializeApp() {
         if (isArabic) {
           e.target.style.direction = 'rtl';
           e.target.style.textAlign = 'right';
+          // Deteksi huruf Arab: picu unduh index teks-penuh (FTS) SEGERA,
+          // tanpa menunggu timer 60 detik. Index ringkas hanya menyimpan
+          // ±100 karakter pertama, sehingga pencarian Arab sering meleset
+          // bila FTS belum tersedia. ensureFtsIndexLoaded() idempoten
+          // (aman dipanggil berulang, hanya mengunduh sekali).
+          if (typeof ensureFtsIndexLoaded === 'function') {
+            ensureFtsIndexLoaded();
+          }
         } else {
           e.target.style.direction = 'ltr';
           e.target.style.textAlign = val ? 'left' : 'center';
@@ -8849,8 +8895,14 @@ function initializeApp() {
   if (hasInitialRoute) {
     openRoute();
   } else {
-    // Background pre-warm after 15 seconds (completely outside Lighthouse audit window)
-    setTimeout(triggerDbLoad, 15000);
+    // Background pre-warm saat browser idle (non-blocking, tidak menutup konten).
+    // Beranda (9 kartu kitab) sudah tampil dari HTML statis, jadi indeks boleh
+    // dimuat diam-diam setelah halaman tenang. Timeout jadi jaring pengaman.
+    if ('requestIdleCallback' in window) {
+      requestIdleCallback(() => triggerDbLoad(), { timeout: 15000 });
+    } else {
+      setTimeout(triggerDbLoad, 8000);
+    }
   }
 
   // Muat index teks-penuh di belakang layar (pelengkap pencarian, opsional)
@@ -8902,6 +8954,20 @@ function openRoute() {
     else if (boot.view === 'kitab') { showPage('jelajah'); selectBook(KITAB_DISPLAY[boot.kode] || boot.kode); }
     else if (boot.view === 'perawi') { showPage('perawi'); }
   } catch (e) { console.warn('route boot gagal:', e); }
+  // Rute /cari?q=... — q-home & tautan yang dibagikan mengarah ke sini.
+  // Sinkronkan input pencarian, lalu jalankan query.
+  try {
+    const qp = new URLSearchParams(location.search);
+    const qCari = qp.get('q');
+    if (qCari) {
+      const qSearch = document.getElementById('q-search');
+      if (qSearch) qSearch.value = qCari;
+      showPage('cari', true);
+      runSearch(qCari);
+    } else if (location.pathname === '/cari') {
+      showPage('cari', true);
+    }
+  } catch (e) { console.warn('route cari gagal:', e); }
   // Konten statis SEO sudah selesai digantikan tampilan aplikasi
   const sc = document.getElementById('seo-content');
   if (sc) sc.remove();
