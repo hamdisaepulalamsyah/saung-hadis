@@ -87,7 +87,36 @@
   <meta name="twitter:title" content="Saung Hadis · Ensiklopedia & Verifikasi Hadis">
   <meta name="twitter:description" content="Pencarian, verifikasi, dan visualisasi silsilah sanad hadis dari Kutubut Tis‘ah.">
   <meta name="twitter:image" content="https://saunghadis.web.id/icon_512.png">
-  
+
+  <!-- Structured data (schema.org) — membantu crawler AI & mesin pencari memahami
+       entitas situs. Data per-halaman (/hadis/:id, /kitab/:kode, /perawi/:kunci)
+       ditambah oleh api/seo.js. -->
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "WebSite",
+        "name": "Saung Hadis",
+        "url": "https://saunghadis.web.id/",
+        "inLanguage": "id",
+        "description": "Ensiklopedia dan verifikasi hadis: pencarian matan, terjemahan, silsilah sanad, dan takhrij dari Kutubut Tis‘ah.",
+        "potentialAction": {
+          "@type": "SearchAction",
+          "target": "https://saunghadis.web.id/cari?q={search_term_string}",
+          "query-input": "required name=search_term_string"
+        }
+      },
+      {
+        "@type": "Organization",
+        "name": "Saung Hadis",
+        "url": "https://saunghadis.web.id/",
+        "logo": "https://saunghadis.web.id/icon_512.png"
+      }
+    ]
+  }
+  </script>
+
   <!-- Google Fonts Preconnect and Resource Hints -->
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -165,6 +194,28 @@
        Pragma/Expires cache-buster juga dihapus - Vercel sudah atur via header. -->
 </head>
 <body>
+
+<noscript>
+  <div style="max-width:760px;margin:0 auto;padding:24px;font-family:Georgia,serif;line-height:1.7">
+    <h1>Saung Hadis — Ensiklopedia &amp; Verifikasi Hadis</h1>
+    <p>Saung Hadis adalah basis data hadis dari Kutubut Tis‘ah (9 kitab induk) lengkap dengan
+    matan Arab, terjemahan Indonesia, silsilah sanad, takhrij silang, dan derajat hadis.
+    Situs ini memerlukan JavaScript untuk pencarian interaktif. Sebagian besar konten juga
+    tersedia sebagai halaman statis yang dapat dibaca langsung:</p>
+    <ul>
+      <li><a href="/kitab/bukhari">Ṣaḥīḥ al-Bukhārī</a></li>
+      <li><a href="/kitab/muslim">Ṣaḥīḥ Muslim</a></li>
+      <li><a href="/kitab/tirmidhi">Sunan al-Tirmidhī</a></li>
+      <li><a href="/kitab/abi_dawud">Sunan Abū Dāwud</a></li>
+      <li><a href="/kitab/an_nasai">Sunan al-Nasā’ī</a></li>
+      <li><a href="/kitab/ibn_majah">Sunan Ibn Mājah</a></li>
+      <li><a href="/kitab/darimi">Sunan al-Dārimī</a></li>
+      <li><a href="/kitab/ahmad">Musnad Aḥmad</a></li>
+      <li><a href="/kitab/malik">Muwaṭṭa’ Mālik</a></li>
+    </ul>
+    <p>Contoh halaman hadis: <a href="/hadis/1">Hadis #1</a>.</p>
+  </div>
+</noscript>
 
 <!-- Animated Dot Grid Background (dekoratif, aria-hidden) -->
 <!-- Canvas partikel: titik-titik dot yang bermorph membentuk siluet buku -->

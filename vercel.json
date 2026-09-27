@@ -219,6 +219,26 @@
     {
       "source": "/perawi/:kunci",
       "destination": "/index.html"
+    },
+    {
+      "source": "/cari",
+      "destination": "/index.html"
+    },
+    {
+      "source": "/jelajah",
+      "destination": "/index.html"
+    },
+    {
+      "source": "/perawi",
+      "destination": "/index.html"
+    },
+    {
+      "source": "/favorit",
+      "destination": "/index.html"
+    },
+    {
+      "source": "/tentang",
+      "destination": "/index.html"
     }
   ]
 }

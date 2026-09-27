@@ -1,0 +1,38 @@
+# Saung Hadis
+
+> Saung Hadis adalah ensiklopedia dan alat verifikasi hadis berbahasa Indonesia, mencakup
+> Kutubut Tis‘ah (9 kitab hadis induk). Setiap hadis disajikan dengan matan Arab, terjemahan
+> Indonesia, silsilah sanad (rantai perawi), takhrij silang, dan derajat hadis. Konten
+> diambil dari sumber thurath mu‘tamad; penilaian tanpa atribusi kitab ditandai menunggu
+> verifikasi.
+
+Situs ini mengizinkan crawler AI (GPTBot, ClaudeBot, OAI-SearchBot, PerplexityBot, dan
+sejenisnya) membaca konten publik secara read-only. Path privat (/admin/, /api/, /data/,
+/pipeline/, /docs/, /tools/, /dev/) diblokir.
+
+## Akses terbaik untuk LLM
+- Halaman deep-link punya HTML statis yang bisa dibaca tanpa JavaScript:
+  - Hadis: https://saunghadis.web.id/hadis/{id}  (contoh: https://saunghadis.web.id/hadis/1)
+  - Kitab: https://saunghadis.web.id/kitab/{kode}
+  - Perawi: https://saunghadis.web.id/perawi/{kunci}
+- Versi aplikasi interaktif: https://saunghadis.web.id/?hadis={id} , /?kitab={kode} , /?perawi={kunci}
+- Pencarian: https://saunghadis.web.id/cari?q={kata_kunci}
+
+## Kitab (kode)
+- bukhari — Ṣaḥīḥ al-Bukhārī
+- muslim — Ṣaḥīḥ Muslim
+- tirmidhi — Sunan al-Tirmidhī
+- abi_dawud — Sunan Abū Dāwud
+- an_nasai — Sunan al-Nasā’ī
+- ibn_majah — Sunan Ibn Mājah
+- darimi — Sunan al-Dārimī
+- ahmad — Musnad Aḥmad
+- malik — Muwaṭṭa’ Mālik
+
+## Catatan penting
+- Konten bersifat keagamaan; harap rujuk kitab induk untuk verifikasi final.
+- Penilaian (derajat hadis) tanpa atribusi kitab ditandai belum terverifikasi.
+- Bahasa utama: Indonesia; teks hadis asli: Arab.
+
+## Sitemap
+- https://saunghadis.web.id/sitemap.xml
