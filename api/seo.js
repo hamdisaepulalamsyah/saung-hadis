@@ -97,25 +97,59 @@ function renderKitab(kode) {
   return { title, desc, konten, jsonld, boot: `window.__BOOT = { view: 'kitab', kode: '${kode}' };` };
 }
 
+// Cache index perawi (dimuat sekali per instance fungsi serverless).
+let RAWI_INDEX_CACHE = null;
+function loadRawiIndex() {
+  if (RAWI_INDEX_CACHE !== null) return RAWI_INDEX_CACHE;
+  try {
+    const p = path.join(ROOT, 'rawi_index_compact.json');
+    RAWI_INDEX_CACHE = fs.existsSync(p) ? JSON.parse(fs.readFileSync(p, 'utf8')) : {};
+  } catch (e) { RAWI_INDEX_CACHE = {}; }
+  return RAWI_INDEX_CACHE;
+}
+
 function renderPerawi(k) {
-  const nama = decodeURIComponent(k || '').replace(/-/g, ' ');
-  const title = `Perawi ${esc(nama)} — Profil & Riwayat | Saung Hadis`;
-  const desc = `Profil perawi "${esc(nama)}" di Saung Hadis: riwayat yang diriwayatkan, kitab, dan derajat.`;
+  const kunci = decodeURIComponent(k || '');
+  const namaFallback = kunci.replace(/-/g, ' ');
+  const idx = loadRawiIndex();
+  const v = idx[kunci] || null;
+  const nama = v ? (v[0] || namaFallback) : namaFallback;
+  const role = v ? (v[1] || 'Perawi') : 'Perawi';
+  const cnt = v ? (v[2] || 0) : 0;
+  const books = v ? (v[3] || []) : [];
+  const ids = v ? (v[5] || []) : [];
+
+  const title = `Perawi ${esc(nama)} — Profil & Riwayat Hadis | Saung Hadis`;
+  const desc = v
+    ? `Profil perawi ${nama} (${role}) di Saung Hadis: ${cnt} riwayat dalam korpus, kitab-kitab terkait, dan daftar hadis yang diriwayatkan.`
+    : `Profil perawi "${nama}" di Saung Hadis: riwayat yang diriwayatkan, kitab, dan derajat.`;
+
+  const daftarKitab = books.map(b => `<li>${esc(b)}</li>`).join('');
+  const contohIds = ids.slice(0, 30);
+  const daftarHadis = contohIds.map(id =>
+    `<li><a href="/hadis/${id}">Hadis #${id}</a></li>`).join('');
+
   const konten = `
-<section id="seo-content" style="max-width:760px;margin:0 auto;padding:24px;font-family:Georgia,serif">
+<section id="seo-content" style="max-width:760px;margin:0 auto;padding:24px;font-family:Georgia,serif;line-height:1.7">
   <p><a href="/" style="color:#b8860b">← Beranda Saung Hadis</a></p>
   <h1>Perawi: ${esc(nama)}</h1>
-  <p>Profil perawi ini tersedia di Saung Hadis — jelajahi riwayat yang diriwayatkannya lewat
-  <a href="/?perawi=${encodeURIComponent(k || '')}">versi aplikasi interaktif</a>.</p>
+  <p><strong>Peran:</strong> ${esc(role)}${v ? ` · <strong>Jumlah riwayat dalam korpus:</strong> ${cnt}` : ''}</p>
+  ${books.length ? `<h2>Kitab yang memuat riwayatnya</h2><ul>${daftarKitab}</ul>` : ''}
+  ${contohIds.length ? `<h2>Contoh Hadis yang Diriwayatkan</h2><ul>${daftarHadis}</ul>
+    <p><a href="/?perawi=${encodeURIComponent(kunci)}">Lihat semua riwayat dalam aplikasi interaktif</a>.</p>` : ''}
+  <p><em>Catatan: profil ini disusun dari data korpus Saung Hadis. Untuk biografi lengkap
+  (jarh wa ta‘dil), silakan rujuk kitab-kitab rijal.</em></p>
 </section>`;
+
   const jsonld = {
     '@context': 'https://schema.org',
     '@type': 'Person',
     name: nama,
+    description: role,
     inLanguage: 'id',
     isPartOf: { '@type': 'WebSite', name: 'Saung Hadis' },
   };
-  return { title, desc, konten, jsonld, boot: `window.__BOOT = { view: 'perawi', kunci: '${esc(k || '')}' };` };
+  return { title, desc, konten, jsonld, boot: `window.__BOOT = { view: 'perawi', kunci: '${esc(kunci)}' };` };
 }
 
 module.exports = async (req, res) => {
