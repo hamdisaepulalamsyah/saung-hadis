@@ -71,3 +71,36 @@ Pemeriksaan `/hadis/1` (GPTBot): canonical=1, og:title=1, og:url=1, JSON-LD=2 (W
 - JSON-LD index.html → valid (2 node)
 - Simulasi transformasi → 0 duplikasi tag
 - Live (GPTBot & ClaudeBot) → semua 200, tag bersih
+
+---
+
+# ADDENDUM (lanjutan, 27 Sep 2026)
+
+## A. Sitemap diperbaiki + generator dibuat
+- `sitemap.xml`: **39.958 URL** (naik dari 38.942) — kini mencakup **1.016 hadis baru**
+  (id ≥ 38933) yang sebelumnya tidak ada. Setiap URL diberi `lastmod` (dari mtime
+  `data/saung_master.db`), `changefreq`, dan `priority`. XML divalidasi.
+- `tools/generate_sitemap.js`: generator read-only. Jalankan `node tools/generate_sitemap.js`
+  setiap kali data berubah. Hanya memasukkan hadis yang benar-benar ada di `chunks/`.
+- Catatan: URL perawi (26.002) TIDAK dimasukkan karena akan melewati batas 50.000 URL/berkas —
+  perlu sitemap-index terpisah bila ingin ditambahkan.
+
+## B. Halaman perawi diperkaya (temuan tambahan)
+- Sebelumnya `/perawi/<kunci>` untuk crawler hanya 1 paragraf generik.
+- Kini `api/seo.js` memuat `rawi_index_compact.json` (cache per-instance) dan menampilkan:
+  nama, peran, jumlah riwayat, daftar kitab, dan 30 tautan contoh hadis. JSON-LD `Person`
+  ditambah `description`. Fallback aman bila kunci tak ditemukan.
+
+## C. Verifikasi LIVE final (GPTBot)
+| Item | Hasil |
+|---|---|
+| `sitemap.xml` | 200, 39.958 URL, 39.958 `lastmod` |
+| `/perawi/al-rasul muhammad (nabi)` | 200, "Jumlah riwayat" ada, 33 tautan hadis, ld+json=2, canonical=1 |
+| `/hadis/1`, `/kitab/bukhari` | 200, canonical tunggal, ld+json=2 |
+
+## D. Butuh tindakan pemilik (tidak bisa dikerjakan agen)
+- Submit `sitemap.xml` ke **Bing Webmaster Tools** (dipakai ChatGPT) & **Google Search Console**.
+- Daftar di direktori/dashboard AI bila ada, dan pastikan tidak ada WAF yang memblokir bot AI.
+
+Commit terkait: `6e987f2` (sitemap), `3647eac` (perawi).
+
