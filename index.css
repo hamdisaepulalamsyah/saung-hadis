@@ -5796,33 +5796,41 @@ html.light-theme .maktabah-home-banner {
 .perpustakaan-wrap {
   max-width: 1200px;
   margin: 0 auto;
-  padding: 32px 20px calc(88px + env(safe-area-inset-bottom, 0px));
+  padding: 24px 16px calc(88px + env(safe-area-inset-bottom, 0px));
+}
+
+@media (min-width: 768px) {
+  .perpustakaan-wrap {
+    padding: 32px 20px calc(88px + env(safe-area-inset-bottom, 0px));
+  }
 }
 
 .perpustakaan-header {
   text-align: center;
-  margin-bottom: 2rem;
+  margin-bottom: 1.5rem;
 }
 
-.perpustakaan-badge-header {
-  display: inline-flex;
-  align-items: center;
-  gap: 6px;
-  background: rgba(217, 119, 6, 0.12);
-  color: var(--studio-accent);
-  border: 1px solid rgba(217, 119, 6, 0.28);
-  padding: 4px 14px;
-  border-radius: 999px;
-  font-size: 12px;
-  font-weight: 700;
-  margin-bottom: 12px;
+.perpustakaan-header h1 {
+  font-size: clamp(1.4rem, 5vw, 1.85rem);
+  font-weight: 800;
+  color: var(--studio-primary);
+  margin-bottom: 8px;
+  line-height: 1.25;
+}
+
+.perpustakaan-header p {
+  font-size: clamp(0.85rem, 3.5vw, 0.95rem);
+  color: var(--studio-muted);
+  max-width: 680px;
+  margin: 0 auto;
+  line-height: 1.55;
 }
 
 .perpustakaan-controls {
   display: flex;
   flex-direction: column;
-  gap: 16px;
-  margin-bottom: 24px;
+  gap: 14px;
+  margin-bottom: 20px;
 }
 
 .perpustakaan-search-box {
@@ -5834,14 +5842,14 @@ html.light-theme .maktabah-home-banner {
 
 .perpustakaan-search-box input {
   width: 100%;
-  height: 50px;
-  padding: 0 44px 0 46px;
+  height: 48px;
+  padding: 0 44px 0 44px;
   background: var(--studio-surface);
   border: 1.5px solid var(--studio-border);
   border-radius: var(--radius-lg, 12px);
   color: var(--studio-primary);
   font-family: var(--font-sans);
-  font-size: 15px;
+  font-size: clamp(13.5px, 3.5vw, 15px);
   transition: border-color 0.2s, box-shadow 0.2s;
 }
 
@@ -5853,7 +5861,7 @@ html.light-theme .maktabah-home-banner {
 
 .perpustakaan-search-box .search-icon {
   position: absolute;
-  left: 16px;
+  left: 14px;
   top: 50%;
   transform: translateY(-50%);
   color: var(--studio-muted);
@@ -5862,14 +5870,14 @@ html.light-theme .maktabah-home-banner {
 
 .perpustakaan-search-box .clear-btn {
   position: absolute;
-  right: 12px;
+  right: 10px;
   top: 50%;
   transform: translateY(-50%);
   background: none;
   border: none;
   color: var(--studio-muted);
   cursor: pointer;
-  padding: 8px;
+  padding: 6px;
   font-size: 14px;
   border-radius: 50%;
   min-width: 32px;
@@ -5879,22 +5887,40 @@ html.light-theme .maktabah-home-banner {
 .perpustakaan-filter-bar {
   display: flex;
   align-items: center;
-  justify-content: center;
   gap: 8px;
-  flex-wrap: wrap;
+  overflow-x: auto;
+  overflow-y: hidden;
+  white-space: nowrap;
+  flex-wrap: nowrap;
+  -webkit-overflow-scrolling: touch;
+  scrollbar-width: none;
+  padding: 4px 2px 8px 2px;
+}
+
+.perpustakaan-filter-bar::-webkit-scrollbar {
+  display: none;
+}
+
+@media (min-width: 768px) {
+  .perpustakaan-filter-bar {
+    justify-content: center;
+    flex-wrap: wrap;
+    overflow-x: visible;
+  }
 }
 
 .perpustakaan-chip {
-  padding: 8px 16px;
+  flex-shrink: 0;
+  padding: 6px 14px;
   border-radius: 999px;
   background: var(--studio-surface);
   border: 1px solid var(--studio-border);
   color: var(--studio-secondary);
-  font-size: 13px;
+  font-size: 12.5px;
   font-weight: 600;
   cursor: pointer;
   transition: all 0.2s ease;
-  min-height: 44px;
+  min-height: 38px;
   display: inline-flex;
   align-items: center;
 }
@@ -5915,23 +5941,23 @@ html.light-theme .maktabah-home-banner {
   display: flex;
   justify-content: space-between;
   align-items: center;
-  font-size: 13px;
+  font-size: 12px;
   color: var(--studio-muted);
   border-bottom: 1px solid var(--studio-border);
-  padding-bottom: 12px;
+  padding-bottom: 10px;
 }
 
 /* Grid Layout */
 .perpustakaan-grid {
   display: grid;
-  grid-template-columns: repeat(auto-fill, minmax(340px, 1fr));
-  gap: 20px;
+  grid-template-columns: 1fr;
+  gap: 16px;
 }
 
-@media (max-width: 640px) {
+@media (min-width: 640px) {
   .perpustakaan-grid {
-    grid-template-columns: 1fr;
-    gap: 16px;
+    grid-template-columns: repeat(auto-fill, minmax(320px, 1fr));
+    gap: 20px;
   }
 }
 
@@ -5940,13 +5966,21 @@ html.light-theme .maktabah-home-banner {
   background: var(--studio-surface);
   border: 1px solid var(--studio-border);
   border-radius: var(--radius-xl, 14px);
-  padding: 20px;
+  padding: 16px;
   display: flex;
   flex-direction: column;
   justify-content: space-between;
   transition: transform 0.2s ease, border-color 0.2s ease, box-shadow 0.2s ease;
   position: relative;
   overflow: hidden;
+  width: 100%;
+  box-sizing: border-box;
+}
+
+@media (min-width: 640px) {
+  .kitab-card {
+    padding: 20px;
+  }
 }
 
 .kitab-card:hover {
@@ -5959,11 +5993,11 @@ html.light-theme .maktabah-home-banner {
   display: flex;
   align-items: center;
   justify-content: space-between;
-  margin-bottom: 12px;
+  margin-bottom: 10px;
 }
 
 .kitab-category-badge {
-  font-size: 11.5px;
+  font-size: 11px;
   font-weight: 700;
   text-transform: uppercase;
   letter-spacing: 0.5px;
@@ -5996,7 +6030,7 @@ html.light-theme .maktabah-home-banner {
 }
 
 .kitab-jilid-badge {
-  font-size: 11.5px;
+  font-size: 11px;
   font-weight: 600;
   color: var(--studio-muted);
   background: var(--studio-bg);
@@ -6007,37 +6041,42 @@ html.light-theme .maktabah-home-banner {
 
 .kitab-title-ar {
   font-family: var(--font-arabic, 'Amiri', serif);
-  font-size: 1.35rem;
+  font-size: clamp(1.15rem, 4.5vw, 1.35rem);
   font-weight: 700;
   color: var(--studio-primary);
   direction: rtl;
   text-align: right;
-  line-height: 1.65;
-  margin-bottom: 8px;
+  line-height: 1.6;
+  margin-bottom: 6px;
+  word-break: break-word;
 }
 
 .kitab-title-id {
-  font-size: 1.05rem;
+  font-size: clamp(0.92rem, 3.5vw, 1.05rem);
   font-weight: 700;
   color: var(--studio-primary);
   margin-bottom: 4px;
+  word-break: break-word;
+  line-height: 1.35;
 }
 
 .kitab-author {
-  font-size: 0.85rem;
+  font-size: 0.825rem;
   color: var(--studio-secondary);
   display: flex;
   align-items: center;
   gap: 6px;
-  margin-bottom: 10px;
+  margin-bottom: 8px;
+  word-break: break-word;
 }
 
 .kitab-desc {
-  font-size: 0.825rem;
+  font-size: 0.8rem;
   color: var(--studio-muted);
-  line-height: 1.55;
-  margin-bottom: 14px;
+  line-height: 1.5;
+  margin-bottom: 12px;
   flex-grow: 1;
+  word-break: break-word;
 }
 
 .kitab-tahqiq-box {
@@ -6047,23 +6086,22 @@ html.light-theme .maktabah-home-banner {
   border: 1px dashed var(--studio-border);
   padding: 6px 10px;
   border-radius: 6px;
-  margin-bottom: 16px;
-  white-space: nowrap;
-  overflow: hidden;
-  text-overflow: ellipsis;
+  margin-bottom: 14px;
+  line-height: 1.4;
+  word-break: break-word;
 }
 
 .kitab-card-actions {
   display: flex;
   align-items: center;
   gap: 8px;
-  padding-top: 14px;
+  padding-top: 12px;
   border-top: 1px solid var(--studio-border);
 }
 
 .kitab-btn-baca {
   flex: 1;
-  min-height: 44px;
+  min-height: 42px;
   display: inline-flex;
   align-items: center;
   justify-content: center;
@@ -6072,11 +6110,12 @@ html.light-theme .maktabah-home-banner {
   color: #ffffff;
   border: none;
   border-radius: var(--radius-md, 8px);
-  font-size: 13px;
+  font-size: clamp(12px, 3.2vw, 13px);
   font-weight: 700;
   cursor: pointer;
   text-decoration: none;
   transition: opacity 0.2s;
+  padding: 6px 10px;
 }
 
 .kitab-btn-baca:hover {
@@ -6085,7 +6124,7 @@ html.light-theme .maktabah-home-banner {
 
 .kitab-btn-unduh {
   flex: 1;
-  min-height: 44px;
+  min-height: 42px;
   display: inline-flex;
   align-items: center;
   justify-content: center;
@@ -6094,11 +6133,12 @@ html.light-theme .maktabah-home-banner {
   color: var(--studio-primary);
   border: 1.5px solid var(--studio-border);
   border-radius: var(--radius-md, 8px);
-  font-size: 13px;
+  font-size: clamp(12px, 3.2vw, 13px);
   font-weight: 600;
   cursor: pointer;
   text-decoration: none;
   transition: all 0.2s;
+  padding: 6px 10px;
 }
 
 .kitab-btn-unduh:hover {
@@ -6107,34 +6147,62 @@ html.light-theme .maktabah-home-banner {
   background: rgba(217, 119, 6, 0.05);
 }
 
-/* Reader Modal Custom */
+/* Reader Modal Custom - Mobile Adaptive */
 .kitab-reader-dialog {
-  max-width: 1100px !important;
-  width: 95vw !important;
-  height: 90vh !important;
-  max-height: 90vh !important;
+  width: 100vw !important;
+  height: 100% !important;
+  max-width: 100vw !important;
+  max-height: 100vh !important;
+  border-radius: 0 !important;
+  margin: 0 !important;
   display: flex !important;
   flex-direction: column !important;
   padding: 0 !important;
   overflow: hidden !important;
 }
 
-.kitab-reader-header {
-  padding: 14px 20px;
-  border-bottom: 1px solid var(--studio-border);
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
-  background: var(--studio-surface);
+@media (min-width: 768px) {
+  .kitab-reader-dialog {
+    width: 95vw !important;
+    max-width: 1100px !important;
+    height: 90vh !important;
+    max-height: 90vh !important;
+    border-radius: var(--radius-xl, 14px) !important;
+    margin: auto !important;
+  }
 }
 
-.kitab-reader-title-area {
+.kitab-reader-header {
+  padding: 10px 14px;
+  border-bottom: 1px solid var(--studio-border);
+  background: var(--studio-surface);
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  flex-shrink: 0;
+}
+@media (min-width: 640px) {
+  .kitab-reader-header {
+    padding: 12px 20px;
+    gap: 10px;
+  }
+}
+
+.kitab-reader-top-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  width: 100%;
+}
+
+.kitab-reader-title-box {
   min-width: 0;
   flex: 1;
 }
 
 .kitab-reader-kicker {
-  font-size: 10.5px;
+  font-size: 11px;
   font-weight: 700;
   text-transform: uppercase;
   letter-spacing: 0.5px;
@@ -6142,7 +6210,7 @@ html.light-theme .maktabah-home-banner {
 }
 
 .kitab-reader-title {
-  font-size: 16px;
+  font-size: clamp(14px, 4vw, 17px);
   font-weight: 700;
   color: var(--studio-primary);
   margin: 2px 0 0;
@@ -6151,52 +6219,93 @@ html.light-theme .maktabah-home-banner {
   text-overflow: ellipsis;
 }
 
+.kitab-reader-close-btn {
+  position: static !important;
+  width: 36px;
+  height: 36px;
+  background: var(--studio-bg);
+  border: 1px solid var(--studio-border);
+  border-radius: 8px;
+  color: var(--studio-muted);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 20px;
+  cursor: pointer;
+  flex-shrink: 0;
+  transition: all 0.2s;
+}
+
+.kitab-reader-close-btn:hover {
+  color: var(--studio-primary);
+  border-color: var(--studio-accent);
+}
+
+.kitab-reader-bottom-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  flex-wrap: wrap;
+  width: 100%;
+}
+
 .kitab-reader-author {
   font-size: 12px;
   color: var(--studio-muted);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  max-width: 220px;
+}
+@media (min-width: 640px) {
+  .kitab-reader-author {
+    max-width: 400px;
+  }
 }
 
 .kitab-reader-actions {
   display: flex;
   align-items: center;
-  gap: 8px;
-  flex-shrink: 0;
+  gap: 6px;
+  flex-wrap: wrap;
+  margin-left: auto;
 }
 
 .kitab-reader-jilid-select-wrap {
   display: flex;
   align-items: center;
-  gap: 6px;
+  gap: 4px;
 }
 
 .reader-jilid-label {
-  font-size: 12px;
+  font-size: 11.5px;
   color: var(--studio-muted);
 }
 
 .reader-jilid-select {
-  height: 38px;
-  padding: 0 10px;
+  height: 34px;
+  padding: 0 8px;
   background: var(--studio-bg);
   border: 1px solid var(--studio-border);
   border-radius: 6px;
   color: var(--studio-primary);
-  font-size: 12.5px;
+  font-size: 12px;
   font-family: var(--font-sans);
 }
 
 .btn-reader-action {
-  height: 38px;
-  padding: 0 12px;
+  height: 34px;
+  padding: 0 10px;
   background: var(--studio-bg);
   border: 1px solid var(--studio-border);
   border-radius: 6px;
   color: var(--studio-secondary);
-  font-size: 12px;
+  font-size: 11.5px;
   font-weight: 600;
   display: inline-flex;
   align-items: center;
-  gap: 6px;
+  gap: 4px;
   text-decoration: none;
   cursor: pointer;
   transition: all 0.2s;

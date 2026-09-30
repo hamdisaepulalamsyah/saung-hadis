@@ -1,7 +1,7 @@
 {
-  "versi_build": "v181",
-  "waktu_deploy_terakhir": "2026-09-30T15:25:00.000Z",
-  "waktu_status_dihasilkan": "2026-09-30T15:25:00.000Z",
+  "versi_build": "v182",
+  "waktu_deploy_terakhir": "2026-09-30T16:30:00.000Z",
+  "waktu_status_dihasilkan": "2026-09-30T16:30:00.000Z",
   "cek_rute": {
     "/": 200,
     "/cari": 200,
@@ -22,5 +22,5 @@
   "waktu_interaktif_ms": 1427,
   "waktu_first_contentful_paint_ms": 1512,
   "jumlah_perawi_sekarang": 26002,
-  "catatan": "v181: Peluncuran fitur Maktabah Digital Turats Tahap 1 (38 Kitab Induk Hadis, Syarah, Musthalah, Rijal dengan In-App Reader & Direct Download PDF)"
+  "catatan": "v182: Integrasi 135 Flipbook Resmi PKH, Pembersihan Capsule Badge & Optimasi Mobile Adaptive View (Horizontal Scrollable Carousel, Two-Row Header Reader, Fullscreen Modal di HP)"
 }
