@@ -51,8 +51,8 @@ def sync_to_web(apply=False):
 
     con = sqlite3.connect(DB_PATH)
     cur = con.cursor()
-    cur.execute("SELECT id, terjemah, fawaid, data_status FROM hadis ORDER BY id ASC;")
-    master_map = {r[0]: {'terjemah': r[1], 'fawaid': r[2], 'data_status': r[3]} for r in cur.fetchall()}
+    cur.execute("SELECT id, terjemah, fawaid, data_status, matan_ar FROM hadis ORDER BY id ASC;")
+    master_map = {r[0]: {'terjemah': r[1], 'fawaid': r[2], 'data_status': r[3], 'matan_ar': r[4]} for r in cur.fetchall()}
 
     # Ambil pemetaan sanad terbaru dari database master (termasuk simpul yang telah di-resolve)
     print("   Mengambil sanad mutakhir dari tabel sanad...")
@@ -74,6 +74,7 @@ def sync_to_web(apply=False):
     con.close()
 
     total_chunks = 78
+    updated_arabic_total = 0
     updated_terjemah_total = 0
     updated_fawaid_total = 0
     updated_sanad_total = 0
@@ -114,6 +115,12 @@ def sync_to_web(apply=False):
                     except Exception:
                         pass
 
+            new_ar = m.get('matan_ar')
+            if new_ar and new_ar != h.get('arabic'):
+                h['arabic'] = new_ar
+                updated_arabic_total += 1
+                chunk_modified = True
+
             if new_tr and new_tr != h.get('terjemah'):
                 h['terjemah'] = new_tr
                 updated_terjemah_total += 1
@@ -145,6 +152,7 @@ def sync_to_web(apply=False):
                 f.write(";\n")
 
     print(f"\n📦 Hasil Perbandingan Chunks:")
+    print(f"   - Hadis dengan matan Arab diperbarui : {updated_arabic_total} hadis")
     print(f"   - Hadis dengan terjemahan diperbarui : {updated_terjemah_total} hadis")
     print(f"   - Hadis dengan fawaid disesuaikan    : {updated_fawaid_total} hadis")
     print(f"   - Hadis dengan sanad diperbarui      : {updated_sanad_total} hadis")
