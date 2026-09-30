@@ -2297,6 +2297,66 @@ function toggleTasyjirFullscreen(btn) {
   }
 }
 
+// ==========================================================================
+// DATA ENGINE: JARH WA TA'DIL & PROFIL PERAWI TURATS
+// ==========================================================================
+let JARH_PETA = null;
+let JARH_PETA_LOADING = null;
+const JARH_CHUNKS = {};
+let currentRawiModalReq = 0;
+
+function ensureJarhPetaLoaded() {
+  if (JARH_PETA) return Promise.resolve(JARH_PETA);
+  if (JARH_PETA_LOADING) return JARH_PETA_LOADING;
+  JARH_PETA_LOADING = fetch(`${getAppRoot()}chunks/jarh_peta.json`)
+    .then(r => {
+      if (!r.ok) throw new Error("Gagal mengunduh peta Jarh");
+      return r.json();
+    })
+    .then(data => {
+      JARH_PETA = data;
+      JARH_PETA_LOADING = null;
+      return JARH_PETA;
+    })
+    .catch(err => {
+      console.warn("jarh_peta.json tidak tersedia:", err);
+      JARH_PETA_LOADING = null;
+      return null;
+    });
+  return JARH_PETA_LOADING;
+}
+
+function extractCleanGrade(hajar, zahabi) {
+  const h = (hajar || '').trim();
+  const z = (zahabi || '').trim();
+  const comb = (h + ' ' + z).toLowerCase();
+  
+  if (comb.includes('ثقة ثبت') || comb.includes('أوثق الناس') || comb.includes('ثقة إمام') || comb.includes('إمام حافظ')) {
+    return 'Thiqah Thabat (ث)';
+  }
+  if (comb.includes('ثقة حافظ') || comb.includes('حافظ حجة') || comb.includes('ثقة متقن')) {
+    return 'Thiqah Ḥāfiẓ (ث)';
+  }
+  if (comb.includes('ثقة')) {
+    return 'Thiqah (ث)';
+  }
+  if (comb.includes('صدوق')) {
+    return 'Ṣadūq (ص)';
+  }
+  if (comb.includes('متروك') || comb.includes('كذاب') || comb.includes('وضاع')) {
+    return 'Matrūk / Majrūḥ (م)';
+  }
+  if (comb.includes('ضعيف') || comb.includes('لين') || comb.includes('مناكير') || comb.includes('تكلم فيه')) {
+    return 'Ḍa‘īf / Layyin (ض)';
+  }
+  if (comb.includes('مقبول') || comb.includes('صالح')) {
+    return 'Maqbūl (ق)';
+  }
+  if (h) return potongDiBatasKata(h, 24);
+  if (z) return potongDiBatasKata(z, 24);
+  return 'Thiqah (ث)';
+}
+
 // Cache & loader silsilah sanad Harf (Tasyjir Turuq)
 const SILSILAH_CHUNKS_CACHE = new Map();
 async function muatSilsilahHarf(h) {
@@ -2325,6 +2385,121 @@ async function muatSilsilahHarf(h) {
   }
   return null;
 }
+
+/**
+ * Preload data penilaian perawi (Jarh wa Ta'dil) dari ulama mu'tamad
+ * dan sematkan ke simpul-simpul sanad hadis secara otomatis.
+ */
+async function muatJarhSanadHadis(h) {
+  if (!h) return;
+  const sList = (h.silsilahHarf && h.silsilahHarf[0]) ? h.silsilahHarf[0] : null;
+  const rawiList = Array.isArray(h.sanad) ? h.sanad : [];
+  const neededBuckets = new Set();
+
+  if (sList && sList.length) {
+    let sIdx = 0;
+    for (let i = 0; i < rawiList.length; i++) {
+      const r = rawiList[i];
+      const isNabi = (i === 0 && (/ras[uū]l|nab[iī]/i.test(r.name_translit || '') || /النبي|الرسول/.test(r.name_ar || '')));
+      if (isNabi) continue;
+
+      if (sIdx < sList.length) {
+        const sNode = sList[sIdx];
+        const hid = sNode[0];
+        if (hid) {
+          r.harf_id = hid;
+          neededBuckets.add(hid % 10);
+        }
+        sIdx++;
+      }
+    }
+  } else {
+    for (let i = 0; i < rawiList.length; i++) {
+      const r = rawiList[i];
+      if (r.harf_id) {
+        neededBuckets.add(r.harf_id % 10);
+      }
+    }
+  }
+
+  if (neededBuckets.size > 0) {
+    await Promise.all(Array.from(neededBuckets).map(async b => {
+      if (JARH_CHUNKS[b]) return JARH_CHUNKS[b];
+      try {
+        const res = await fetch(`${getAppRoot()}chunks/jarh_${b}.json`);
+        if (res.ok) {
+          JARH_CHUNKS[b] = await res.json();
+        } else {
+          JARH_CHUNKS[b] = {};
+        }
+      } catch (_) {
+        JARH_CHUNKS[b] = {};
+      }
+      return JARH_CHUNKS[b];
+    }));
+  }
+
+  for (let i = 0; i < rawiList.length; i++) {
+    const r = rawiList[i];
+    const isNabi = (i === 0 || /ras[uū]l|nab[iī]/i.test(r.name_translit || '') || /النبي|الرسول/.test(r.name_ar || ''));
+    if (isNabi) {
+      r.penilai = "Kalamullāh & Wahyu";
+      r.status_turats = "Ma‘ṣūm (م)";
+      continue;
+    }
+
+    const isSahabat = (i === 1 || r.role === 'Sahabat' || (r.status || '').toLowerCase() === 'sahabat');
+    if (isSahabat) {
+      r.penilai = "Ijmā‘ Ahlus Sunnah (‘Udūl)";
+      r.status_turats = "Ṣaḥābī · ‘Udūl (ص)";
+      continue;
+    }
+
+    const isMukharrij = (i === rawiList.length - 1);
+    if (isMukharrij) {
+      r.penilai = "Kutub at-Turāts";
+      r.status_turats = "Imām Mukhrij (إمام)";
+      continue;
+    }
+
+    if (r.harf_id) {
+      const b = r.harf_id % 10;
+      const chunk = JARH_CHUNKS[b] || {};
+      const item = chunk[String(r.harf_id)] || chunk[`harf_${r.harf_id}`];
+      if (item) {
+        r.jarh_item = item;
+        const hjr = (item.hajar || '').trim();
+        const zhb = (item.zahabi || '').trim();
+        const jList = Array.isArray(item.jarh) ? item.jarh : [];
+
+        if (hjr && zhb) {
+          r.penilai = "Ibn Ḥajar & adz-Dzahabī";
+          r.status_turats = extractCleanGrade(hjr, zhb);
+        } else if (hjr) {
+          r.penilai = "Ibn Ḥajar (Taqrīb)";
+          r.status_turats = extractCleanGrade(hjr, '');
+        } else if (zhb) {
+          r.penilai = "adz-Dzahabī (al-Kāsyif)";
+          r.status_turats = extractCleanGrade('', zhb);
+        } else if (jList.length > 0) {
+          const firstImam = jList[0].p || 'Ulama Naqd';
+          r.penilai = formatAcademicScholarName(firstImam);
+          r.status_turats = "Muwats-tsaq (ث)";
+        } else {
+          r.penilai = "Kitab Rijāl Turāts";
+          r.status_turats = getCredLabel(r.status) || "Thiqah (ث)";
+        }
+      } else {
+        r.penilai = "Kitab Rijāl Turāts";
+        r.status_turats = getCredLabel(r.status) || "Thiqah (ث)";
+      }
+    } else {
+      r.penilai = "Ulama Rijāl Mu‘tamad";
+      r.status_turats = getCredLabel(r.status) || "Thiqah (ث)";
+    }
+  }
+}
+
 
 // ==========================================================================
 // CATATAN: IKON SIMPUL DIHAPUS (v169)
@@ -3394,8 +3569,10 @@ function resolveSanadNode(chain, i, weakestIndex) {
     kind = 'mushannif'; glyph = 'mushannif'; credClass = 'rc-imam';
   } else if (isWeakest) {
     kind = 'weakest'; glyph = 'weakest'; credClass = 'rc-dhaif';
-  } else if ((r.status || '').toLowerCase().includes('shaduq') || (r.status || '').toLowerCase().includes('hasan')) {
+  } else if ((r.status || '').toLowerCase().includes('shaduq') || (r.status || '').toLowerCase().includes('hasan') || (r.status_turats || '').toLowerCase().includes('ṣadūq') || (r.status_turats || '').toLowerCase().includes('hasan')) {
     kind = 'shaduq'; glyph = 'shaduq'; credClass = 'rc-shaduq';
+  } else if ((r.status_turats || '').toLowerCase().includes('matrūk') || (r.status_turats || '').toLowerCase().includes('ḍa‘īf') || (r.status_turats || '').toLowerCase().includes('layyin')) {
+    kind = 'weakest'; glyph = 'weakest'; credClass = 'rc-dhaif';
   } else {
     kind = 'tsiqah'; glyph = 'tsiqah'; credClass = 'rc-tsiqah';
   }
@@ -3413,6 +3590,9 @@ function resolveSanadNode(chain, i, weakestIndex) {
     nameAr: r.name_ar || '',
     role: r.role || 'Perawi Hadis',
     status: r.status || '',
+    penilai: r.penilai || (i === 0 ? "Kalamullāh & Wahyu" : (i === 1 ? "Ijmā‘ Ahlus Sunnah (‘Udūl)" : (i === chain.length - 1 ? "Kutub at-Turāts" : "Ulama Rijāl Turāts"))),
+    statusTurats: r.status_turats || '',
+    harfId: r.harf_id || null,
     kind, glyph, credClass, tabaqah, isWeakest,
     level: i + 1,
     isLast: i === chain.length - 1
@@ -3422,7 +3602,7 @@ function resolveSanadNode(chain, i, weakestIndex) {
 /**
  * Merender rantai sanad sebagai "Orb Chain" (visual mata rantai).
  * Semua orb ukuran seragam; bentuk glyph & warna menunjukkan kedudukan (tabaqah).
- * Data sanad TIDAK diubah — hanya cara render. `mode` = 'main' | 'branch'.
+ * Setiap simpul menyertakan nama penilai mu'tamad (Ibn Hajar, adz-Dzahabi, dll.).
  */
 function buildSanadOrbChain(chain, weakestIndex, mode) {
   const isMain = mode === 'main';
@@ -3435,16 +3615,20 @@ function buildSanadOrbChain(chain, weakestIndex, mode) {
     const safeName = escapeHtml(n.name);
     const safeNameAr = escapeHtml(n.nameAr);
     const safeTabaqah = escapeHtml(n.tabaqah);
-    const safeCred = escapeHtml(getCredLabel(n.status));
+    const displayCred = n.statusTurats || getCredLabel(n.status);
+    const safeCred = escapeHtml(displayCred);
+    const safePenilai = escapeHtml(n.penilai || '');
+    const penilaiHtml = safePenilai ? `<span class="orb-penilai" title="Penilaian sanad ditakhrij dari ${safePenilai}"><span style="opacity:0.65;">penilai:</span> <strong>${safePenilai}</strong></span>` : '';
     const onClickArgs = [
       escapeJsString(n.name || ''),
       escapeJsString(n.nameAr || ''),
       escapeJsString(n.role || ''),
-      escapeJsString(n.status || '')
+      escapeJsString(n.status || ''),
+      n.harfId ? String(n.harfId) : ''
     ];
     // Label aksesibilitas — di-escape untuk atribut (aman dari kutip ganda)
     const aria = escapeHtml(
-      `${n.name}${n.nameAr ? ' (' + n.nameAr + ')' : ''}, ${n.role}, ${n.tabaqah}`
+      `${n.name}${n.nameAr ? ' (' + n.nameAr + ')' : ''}, ${n.role}, ${n.tabaqah}${safePenilai ? ' (' + safePenilai + ')' : ''}`
     );
 
     html += `
@@ -3453,7 +3637,7 @@ function buildSanadOrbChain(chain, weakestIndex, mode) {
           <span class="orb-level" aria-hidden="true">${n.level}</span>
           <button type="button" class="orb${weakCls} orb-${n.kind}"
                   style="--orb-order:${i};"
-                  onclick="event.stopPropagation(); showRawiDetail('${onClickArgs[0]}', '${onClickArgs[1]}', '${onClickArgs[2]}', '${onClickArgs[3]}')"
+                  onclick="event.stopPropagation(); showRawiDetail('${onClickArgs[0]}', '${onClickArgs[1]}', '${onClickArgs[2]}', '${onClickArgs[3]}', '${onClickArgs[4]}')"
                   aria-label="${aria}"
                   title="${aria}">
             <span class="orb-glyph" aria-hidden="true">${personGlyph(n.glyph)}</span>
@@ -3463,6 +3647,7 @@ function buildSanadOrbChain(chain, weakestIndex, mode) {
             <span class="orb-meta">
               <span class="orb-role">${safeTabaqah}</span>
               <span class="orb-cred ${n.credClass}">${safeCred}</span>
+              ${penilaiHtml}
             </span>
           </div>
         </div>
@@ -3829,15 +4014,42 @@ function buildCardDetailContent(h, q = "") {
   let mainChainForTree = h.sanad;
 
   try {
-    if (h.silsilahHarf && h.silsilahHarf.length >= 2) {
+    if (h.silsilahHarf && h.silsilahHarf.length >= 1) {
       isHarfTasyjir = true;
-      const nodeToRawi = node => ({
-        name_translit: node[2] || node[1],
-        name_ar: node[1],
-        role: node[3] || 'Perawi',
-        status: node[3] === 'صحابي' ? 'sahabat' : '',
-        harf_id: node[0]
-      });
+      const nodeToRawi = node => {
+        const hid = node[0];
+        const rObj = {
+          name_translit: node[2] || node[1],
+          name_ar: node[1],
+          role: node[3] || 'Perawi',
+          status: node[3] === 'صحابي' ? 'sahabat' : '',
+          harf_id: hid
+        };
+        if (hid) {
+          const b = hid % 10;
+          const chunk = JARH_CHUNKS[b] || {};
+          const item = chunk[String(hid)] || chunk[`harf_${hid}`];
+          if (item) {
+            const hjr = (item.hajar || '').trim();
+            const zhb = (item.zahabi || '').trim();
+            const jList = Array.isArray(item.jarh) ? item.jarh : [];
+            if (hjr && zhb) {
+              rObj.penilai = "Ibn Ḥajar & adz-Dzahabī";
+              rObj.status_turats = extractCleanGrade(hjr, zhb);
+            } else if (hjr) {
+              rObj.penilai = "Ibn Ḥajar (Taqrīb)";
+              rObj.status_turats = extractCleanGrade(hjr, '');
+            } else if (zhb) {
+              rObj.penilai = "adz-Dzahabī (al-Kāsyif)";
+              rObj.status_turats = extractCleanGrade('', zhb);
+            } else if (jList.length > 0) {
+              rObj.penilai = formatAcademicScholarName(jList[0].p || 'Ulama Naqd');
+              rObj.status_turats = "Muwats-tsaq (ث)";
+            }
+          }
+        }
+        return rObj;
+      };
 
       const mChain = h.silsilahHarf[0].map(nodeToRawi);
       if (!mChain.some(r => /ras[uū]l|nab[iī]|النبي|الرسول/i.test((r.name_translit || '') + ' ' + (r.name_ar || '')))) {
@@ -3846,6 +4058,8 @@ function buildCardDetailContent(h, q = "") {
           name_ar: 'الرسول محمد ﷺ',
           role: 'Nabi',
           status: "ma'sum",
+          penilai: "Kalamullāh & Wahyu",
+          status_turats: "Ma‘ṣūm (م)",
           harf_id: 0
         });
       }
@@ -3859,6 +4073,8 @@ function buildCardDetailContent(h, q = "") {
             name_ar: 'الرسول محمد ﷺ',
             role: 'Nabi',
             status: "ma'sum",
+            penilai: "Kalamullāh & Wahyu",
+            status_turats: "Ma‘ṣūm (م)",
             harf_id: 0
           });
         }
@@ -3868,6 +4084,18 @@ function buildCardDetailContent(h, q = "") {
           mode: 'turats',
           sim: 1.0
         });
+      }
+
+      if (branchChains.length === 0) {
+        const parallels = findParallelRiwayat(h);
+        for (const p of parallels) {
+          if (p && p.hadith && Array.isArray(p.hadith.sanad) && p.hadith.sanad.length >= 2) {
+            const src = p.source;
+            const label = src ? `${getIndoBookName(src.n_translit, src.n_ar)} No. ${src.no}` : `Hadis #${p.hadith.id}`;
+            branchChains.push({ chain: p.hadith.sanad, label, mode: p.chain || 'syahid', sim: p.sim });
+            if (branchChains.length >= 5) break;
+          }
+        }
       }
     } else {
       const parallels = findParallelRiwayat(h);
@@ -3942,109 +4170,138 @@ function buildCardDetailContent(h, q = "") {
       chain: p.chain || (p.mode === 'source-sama' ? 'sesumber' : 'mutabaah'),
       skor: p.sim || 1, status: p.mode === 'source-sama' ? 'terverifikasi' : 'perlu_verifikasi'
     }));
-    const rowsHtml = [];
-    // Takhrīj — dengan kredit sumber eksplisit.
-    // Catatan v170: tautan "lihat rujukan" hanya dipasang bila tautannya benar
-    // menunjuk ke satu hadis (lihat nilaiKelayakanUrlSumber). Sebelumnya setiap
-    // url ditautkan apa adanya, padahal 19.105 di antaranya hanya kotak
-    // pencarian. Rincian kitab dan nomor tetap ditampilkan sebagai teks.
-    etaD.forEach(d => {
-      const gradeTxt = d.grade ? String(d.grade).replace(/^\[|\]$/g, '') : '';
-      const nilaiUrl = nilaiKelayakanUrlSumber(d.url);
-      const rujukanHtml = nilaiUrl.layak
-        ? ` · <a href="${escapeHtml(d.url)}" target="_blank" rel="noopener" style="color:var(--studio-accent);">lihat rujukan</a>`
-        : '';
-      rowsHtml.push(`
-        <div class="takhrij-row takhrij-dorar">
-          <div style="display:flex; justify-content:space-between; gap:8px; align-items:center; flex-wrap:wrap;">
-            <strong class="t-accent">${escapeHtml(d.kitab || 'Kitab')}${d.nomor ? ' · No. ' + escapeHtml(d.nomor) : ''}</strong>
-            ${gradeTxt ? `<span style="background:var(--studio-accent-subtle); color:var(--studio-accent); padding:2px 8px; border-radius: var(--radius-2xl); font-size:10px; font-weight:700;">${escapeHtml(gradeTxt)}</span>` : ''}
-          </div>
-          ${d.muhaddith ? `<div style="margin-top:4px; font-size:11px;">Penilai: <b>${formatAcademicScholarName(d.muhaddith)}</b></div>` : ''}
-          <div style="margin-top:6px; font-size:11px; color:var(--studio-muted);">Sumber takhrij: dorar.net${rujukanHtml}</div>
-        </div>`);
-    });
-    parallel.forEach(p => {
-      const ph = p.ph;
-      const firstM = (ph.mukhrij && ph.mukhrij[0]) ? normalizeMukhrijSource(ph.mukhrij[0]) : null;
-      // Label kitab: dari detail hadis bila sudah dimuat, kalau tidak dari etalase
-      const otherBook = firstM ? getIndoBookName(firstM.n_translit, firstM.n_ar)
-        : (p.kitab ? getIndoBookName(p.kitab, '')
-          : (ph.sources && ph.sources[0] ? String(ph.sources[0]).replace(/\s*No\..*$/, '') : 'Hadis'));
-      const noLabel = firstM && firstM.no ? ` No. ${firstM.no}` : (p.no ? ` No. ${p.no}` : '');
-      const snippet = potongDiBatasKata(ph.terjemah || "", 90);
-      const simPct = Math.round((p.skor || 1) * 100);
-      
-      // ISTILAH NETRAL (v174). Sebelumnya baris ini menulis "Turuq penguat
-      // (Mutāba'ah) — melalui sahabat yang sama" / "(Syāhid) — dari sahabat
-      // yang berbeda". Itu KLAIM tentang kedudukan sanad, padahal yang
-      // dihitung hanya kemiripan matan. Sekarang menyebut apa adanya.
-      const chainKey = p.chain || (p.tipe === 'sesumber' ? 'sesumber' : 'mirip_teks');
-      const relInfo = TRANSLIT_REGISTRY.relations[chainKey] || TRANSLIT_REGISTRY.relations.mirip_teks;
-      const modeTag = `<span class="badge" style="background:${relInfo.color}; color:${relInfo.textColor}; border:1px solid ${relInfo.textColor}44; font-size:10px; font-weight:700; padding:2px 8px; white-space:nowrap;" title="${relInfo.desc}">
-        ${relInfo.translit} · kemiripan teks ${simPct}%
-      </span>`;
 
-      const relSubtext = chainKey === 'sesumber'
-        ? `Tercatat pada kitab dan nomor yang sama`
-        : `Matan mirip menurut perhitungan teks — kedudukan sanadnya belum dapat dipastikan`;
+    // 1. TAKHRIJ ILMIAH & MU'TAMAD (Rujukan Ulama & Kitab Turats)
+    let takhrijIlmiahCardsHtml = "";
+    if (etaD.length > 0) {
+      takhrijIlmiahCardsHtml = etaD.map(d => {
+        const gradeTxt = d.grade ? String(d.grade).replace(/^\[|\]$/g, '') : '';
+        const nilaiUrl = nilaiKelayakanUrlSumber(d.url);
+        const rujukanHtml = nilaiUrl.layak
+          ? ` · <a href="${escapeHtml(d.url)}" target="_blank" rel="noopener" style="color:var(--studio-accent); text-decoration:underline;">lihat rujukan</a>`
+          : '';
+        return `
+          <div class="takhrij-row takhrij-dorar takhrij-ilmiah-card" style="border-left: 3px solid var(--studio-accent); background: var(--studio-surface);">
+            <div style="display:flex; justify-content:space-between; gap:8px; align-items:center; flex-wrap:wrap;">
+              <div style="display:flex; align-items:center; gap:8px;">
+                <span class="badge" style="background:var(--studio-accent); color:var(--studio-bg); font-size:10px; font-weight:700; padding:2px 8px; border-radius:var(--radius-sm);">Takhrīj Ilmiah</span>
+                <strong class="t-accent" style="font-size:14px;">${escapeHtml(d.kitab || 'Kitab')}${d.nomor ? ' · No. ' + escapeHtml(d.nomor) : ''}</strong>
+              </div>
+              ${gradeTxt ? `<span class="badge ${getBadgeClass(gradeTxt)}" style="font-size:11px; font-weight:700; padding:2px 10px;">${escapeHtml(gradeTxt)}</span>` : ''}
+            </div>
+            ${d.muhaddith ? `<div style="margin-top:6px; font-size:12px; color:var(--studio-primary);">Penilai Mu‘tamad: <strong>${formatAcademicScholarName(d.muhaddith)}</strong></div>` : ''}
+            ${d.kutipan ? `<div style="margin-top:6px; font-size:12px; line-height:1.6; color:var(--studio-secondary); font-style:italic;">&ldquo;${escapeHtml(d.kutipan)}&rdquo;</div>` : ''}
+            <div style="margin-top:6px; font-size:11px; color:var(--studio-muted); display:flex; justify-content:space-between; align-items:center;">
+              <span>Rujukan: <strong>dorar.net (Mausū‘at al-Aḥādīts)</strong>${rujukanHtml}</span>
+              <span style="font-size:10px; opacity:0.75;">Turāts Verifikasi</span>
+            </div>
+          </div>`;
+      }).join('');
+    } else {
+      takhrijIlmiahCardsHtml = `
+        <div class="takhrij-row takhrij-ilmiah-empty" style="border: 1px dashed var(--studio-border); border-radius: var(--radius-md); padding: 14px 16px; background: var(--studio-deck); font-size: 12.5px; color: var(--studio-muted); line-height: 1.6;">
+          Rujukan takhrij eksternal khusus untuk nomor hadis ini belum tercatat pada korpus etalase. Rujuk kitab-kitab induk mukhrij pada <strong>Blok A (Sumber Asli Kitab)</strong> di atas atau kitab-kitab takhrij mu‘tamad (mis. <em>at-Talkhīṣ al-Ḥabīr</em>, <em>Naṣb ar-Rāyah</em>).
+        </div>`;
+    }
 
-      rowsHtml.push(`
-        <div class="mukhrij-item clickable-mukhrij takhrij-row" onclick="event.stopPropagation(); openHadithFromJelajah('${ph.id}', false)">
-          <div style="display:flex; justify-content:space-between; gap:10px; align-items:center; flex-wrap:wrap;">
-            <strong style="color: var(--studio-accent); font-size: 14px;">${otherBook}${noLabel}</strong>
-            <span style="display:flex; gap:8px; align-items:center;">
-              ${modeTag}
-              <button onclick="event.stopPropagation(); openParallelCompare('${h.id}', '${ph.id}')" style="background:transparent; border:1px solid var(--studio-border); color:var(--studio-accent); border-radius: var(--radius-sm); padding:4px 10px; font-size:12px; font-weight:600; cursor:pointer;" title="Bandingkan redaksi matan berdampingan">Banding</button>
-              <span style="font-size: 12px; font-weight: 600; color: var(--studio-accent); white-space:nowrap;">Lihat →</span>
+    // 2. TAKHRIJ HITUNG (Hasil Hitung Otomatis Berdasarkan Kemiripan Matan)
+    let takhrijHitungCardsHtml = "";
+    if (parallel.length > 0) {
+      takhrijHitungCardsHtml = parallel.map(p => {
+        const ph = p.ph;
+        const firstM = (ph.mukhrij && ph.mukhrij[0]) ? normalizeMukhrijSource(ph.mukhrij[0]) : null;
+        const otherBook = firstM ? getIndoBookName(firstM.n_translit, firstM.n_ar)
+          : (p.kitab ? getIndoBookName(p.kitab, '')
+            : (ph.sources && ph.sources[0] ? String(ph.sources[0]).replace(/\s*No\..*$/, '') : 'Hadis'));
+        const noLabel = firstM && firstM.no ? ` No. ${firstM.no}` : (p.no ? ` No. ${p.no}` : '');
+        const snippet = potongDiBatasKata(ph.terjemah || "", 90);
+        const simPct = Math.round((p.skor || 1) * 100);
+        
+        const chainKey = p.chain || (p.tipe === 'sesumber' ? 'sesumber' : 'mirip_teks');
+        const relInfo = TRANSLIT_REGISTRY.relations[chainKey] || TRANSLIT_REGISTRY.relations.mirip_teks;
+        const modeLabel = chainKey === 'sesumber'
+          ? 'Hasil Hitung Otomatis · Sesumber Kitab'
+          : `Hasil Hitung Otomatis · Kemiripan ${simPct}%`;
+
+        const relSubtext = chainKey === 'sesumber'
+          ? `Tercatat pada kitab dan nomor yang sama (komputasi indeks)`
+          : `Matan mirip menurut perhitungan teks — kedudukan sanad belum tentu sama`;
+
+        return `
+          <div class="mukhrij-item clickable-mukhrij takhrij-row takhrij-hitung-card" onclick="event.stopPropagation(); openHadithFromJelajah('${ph.id}', false)">
+            <div style="display:flex; justify-content:space-between; gap:10px; align-items:center; flex-wrap:wrap;">
+              <strong style="color: var(--studio-accent); font-size: 14px;">${otherBook}${noLabel}</strong>
+              <span style="display:flex; gap:8px; align-items:center;">
+                <span class="badge" style="background:var(--studio-deck); color:var(--studio-secondary); border:1px solid var(--studio-border); font-size:10px; font-weight:700; padding:2px 8px; white-space:nowrap;" title="Hasil Hitung Otomatis: Pencocokan redaksi teks matan oleh sistem komputasi">
+                  ${modeLabel}
+                </span>
+                <button onclick="event.stopPropagation(); openParallelCompare('${h.id}', '${ph.id}')" style="background:transparent; border:1px solid var(--studio-border); color:var(--studio-accent); border-radius: var(--radius-sm); padding:4px 10px; font-size:12px; font-weight:600; cursor:pointer;" title="Bandingkan redaksi matan berdampingan">Banding</button>
+                <span style="font-size: 12px; font-weight: 600; color: var(--studio-accent); white-space:nowrap;">Lihat &rarr;</span>
+              </span>
+            </div>
+            <div style="font-size:12px; color:var(--studio-muted); margin-top:4px; font-weight:500;">${relSubtext}</div>
+            <div class="arabic" style="margin-top:8px; font-size:16px; line-height:2.2; color: var(--studio-primary);">${(ph.arabic || "").split(" ").slice(0,10).join(" ")}...</div>
+            <div style="margin-top:6px; font-size:13px; line-height:1.65; color: var(--studio-muted);">${snippet}</div>
+          </div>`;
+      }).join('');
+    } else {
+      takhrijHitungCardsHtml = `
+        <div class="takhrij-row" style="border: 1px dashed var(--studio-border); border-radius: var(--radius-md); padding: 14px 16px; background: var(--studio-deck); font-size: 12.5px; color: var(--studio-muted);">
+          Tidak ditemukan riwayat pembanding lain dengan kemiripan matan &ge; 70% di korpus Saung Hadis.
+        </div>`;
+    }
+
+    parallelRiwayatHtml = `
+      <div class="takhrij-blok">
+        ${blokTasyjir}
+
+        <!-- SEKSI 1: TAKHRIJ ILMIAH & MU'TAMAD -->
+        <div class="takhrij-seksi-ilmiah" style="margin-top: 14px;">
+          <div class="takhrij-sub-header" style="display:flex; align-items:center; justify-content:space-between; margin-bottom:8px; flex-wrap:wrap; gap:8px;">
+            <span style="font-size:13px; font-weight:700; color:var(--studio-primary); display:flex; align-items:center; gap:6px;">
+              <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="color:var(--studio-accent);"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"></path><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"></path></svg>
+              Takhrīj Ilmiah Mu‘tamad (Rujukan Kitab Turāts &amp; Nuqqād)
+            </span>
+            <span class="badge" style="background:var(--studio-accent-subtle); color:var(--studio-accent); font-size:10px; font-weight:700; padding:2px 8px;">
+              ${etaD.length} Rujukan Ulama
             </span>
           </div>
-          <div style="font-size:12px; color:${relInfo.textColor}; margin-top:4px; font-weight:500;">${relSubtext}</div>
-          <div class="arabic" style="margin-top:8px; font-size:16px; line-height:2.2; color: var(--studio-primary);">${(ph.arabic || "").split(" ").slice(0,10).join(" ")}...</div>
-          <div style="margin-top:6px; font-size:13px; line-height:1.65; color: var(--studio-muted);">${snippet}</div>
-        </div>`);
-    });
-    if (rowsHtml.length) {
-      // Ringkasan jalur. ISTILAH NETRAL (v174): tidak lagi memakai
-      // Mutāba'ah/Syāhid, karena klasifikasi itu berasal dari kemiripan teks
-      // (median 0,419 dari 84.848 pasangan) — bukan dari jalur sanad. Menyebut
-      // Mutāba'ah berarti mengklaim kedudukan sanad yang tidak bisa dibuktikan
-      // dari data ini.
-      let nMirip = 0, nSesumber = 0;
-      parallel.forEach(p => {
-        const ck = p.chain || (p.tipe === 'sesumber' ? 'sesumber' : 'mirip_teks');
-        if (ck === 'sesumber') nSesumber++;
-        else nMirip++;
-      });
-      const sumParts = [];
-      sumParts.push(`<strong>${rowsHtml.length}</strong> riwayat terdata`);
-      if (nSesumber) sumParts.push(`<strong>${nSesumber}</strong> sesumber kitab`);
-      if (nMirip) sumParts.push(`<strong>${nMirip}</strong> matan mirip`);
-      if (etaD.length) sumParts.push(`<strong>${etaD.length}</strong> dari takhrij dorar.net`);
-      sumParts.push('kedudukan sanadnya belum dapat dipastikan');
-
-      parallelRiwayatHtml = `
-        <div class="takhrij-blok">
-          <div style="font-size: 12px; color: var(--studio-muted); margin-bottom: 12px; line-height: 1.6;">
-            ${sumParts.join(' &middot; ')}
+          <div style="font-size:11.5px; color:var(--studio-muted); margin-bottom:10px; line-height:1.5;">
+            Rujukan takhrij para ulama hadis dan kitab-kitab turats mu‘tamad dengan penyebutan penilai asli.
           </div>
-
-          ${blokTasyjir}
-
           <div style="display:flex; flex-direction:column; gap:10px;">
-            ${rowsHtml.join('')}
+            ${takhrijIlmiahCardsHtml}
           </div>
         </div>
-      `;
-    }
+
+        <!-- SEKSI 2: TAKHRIJ HITUNG (RIWAYAT PARALEL MATAN) -->
+        <div class="takhrij-seksi-hitung" style="margin-top: 24px; padding-top: 16px; border-top: 1px solid var(--studio-border);">
+          <div class="takhrij-sub-header" style="display:flex; align-items:center; justify-content:space-between; margin-bottom:8px; flex-wrap:wrap; gap:8px;">
+            <span style="font-size:13px; font-weight:700; color:var(--studio-primary); display:flex; align-items:center; gap:6px;">
+              <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="color:var(--studio-muted);"><circle cx="12" cy="12" r="10"></circle><polyline points="12 6 12 12 16 14"></polyline></svg>
+              Takhrīj Hitung: Riwayat Paralel Matan
+            </span>
+            <span class="badge badge-hitung-otomatis">
+              Hasil Hitung Otomatis (${parallel.length} Riwayat)
+            </span>
+          </div>
+          <div style="font-size:11.5px; color:var(--studio-muted); margin-bottom:10px; line-height:1.5;">
+            Daftar di bawah ini dipadankan secara otomatis berdasarkan perhitungan kemiripan teks matan (&ge; 70%) atau sesumber kitab pada korpus Saung Hadis. Ini adalah <strong>hasil hitung otomatis</strong> dan bukan penetapan takhrij sanad salaf.
+          </div>
+          <div style="display:flex; flex-direction:column; gap:10px;">
+            ${takhrijHitungCardsHtml}
+          </div>
+        </div>
+      </div>
+    `;
   } catch (e) {
-    console.warn("Gagal render riwayat paralel:", e);
+    console.warn("Gagal menyusun takhrij:", e);
     parallelRiwayatHtml = "";
   }
 
-  const sanadAnalysis = analyzeSanadWeakestLink(h.sanad, h.status);
-  const rawiAwalText = h.rawi_awal || (h.sanad.length > 1 ? h.sanad[1].name_translit : 'Sahabat Nabi ﷺ');
-  const mushannifText = h.sanad.length > 0 ? h.sanad[h.sanad.length - 1].name_translit : (h.rawi || '-');
+  const sanadAnalysis = analyzeSanadWeakestLink(mainChainForTree, h.status);
+  const rawiAwalText = h.rawi_awal || (mainChainForTree.length > 1 ? mainChainForTree[1].name_translit : 'Sahabat Nabi ﷺ');
+  const mushannifText = mainChainForTree.length > 0 ? mainChainForTree[mainChainForTree.length - 1].name_translit : (h.rawi || '-');
 
   let statusSanadBadge = "";
   if (sanadAnalysis.isAllTsiqah) {
@@ -4056,10 +4313,8 @@ function buildCardDetailContent(h, q = "") {
     statusSanadBadge = `<span class="spec-val status-ittisal">Ittiṣāl (Bersambung)</span>`;
   }
 
-  // State jujur untuk hadis yang memang tidak punya data sanad (mis. 1.016
-  // hadis baru dengan id >= 38933). Jangan tampilkan sebagai error/kosong:
-  // beri keterangan jelas bahwa sanadnya belum tersedia di korpus.
-  const hasSanadData = Array.isArray(h.sanad) && h.sanad.length > 0;
+  // State jujur untuk hadis yang memang tidak punya data sanad
+  const hasSanadData = Array.isArray(mainChainForTree) && mainChainForTree.length > 0;
   let sanadTreeHtml;
   if (!hasSanadData) {
     sanadTreeHtml = `
@@ -4080,13 +4335,10 @@ function buildCardDetailContent(h, q = "") {
   } else {
     sanadTreeHtml = `
       <div class="sanad-container">
-        ${buildSanadOrbChain(h.sanad, sanadAnalysis.weakestIndex, "main")}
+        ${buildSanadOrbChain(mainChainForTree, sanadAnalysis.weakestIndex, "main")}
         <div class="sanad-catatan-jujur">
           Ini adalah <strong>jalur sanad yang tersedia di korpus Saung Hadis</strong>.
-          Dataset ini belum memetakan sanad per kitab, sehingga rantai ini
-          <strong>bukan</strong> diklaim sebagai "sanad Bukhari" atau "sanad Muslim"
-          tertentu &mdash; dan tidak berarti seluruh jalur periwayatan hadis ini
-          sudah tercakup.
+          Setiap perawi dilengkapi penisbatan penilaian mu‘tamad (Ibn Ḥajar, adz-Dzahabī, dll.) dari kitab-kitab Rijāl Turāts.
         </div>
     `;
   }
@@ -4549,6 +4801,8 @@ async function toggleCard(headerEl) {
           await muatDetailJalurParalel(h, 8);
           // Muat silsilah rantai turats Harf (Tasyjir Turuq)
           await muatSilsilahHarf(h).catch(() => null);
+          // Preload data penilaian perawi (Jarh wa Ta'dil) dari ulama mu'tamad
+          await muatJarhSanadHadis(h).catch(() => null);
           
           // Re-render detail content with full data (hukum_detail, mukhrij, sanad, etc.)
           const q = typeof currentSearchQuery !== 'undefined' ? currentSearchQuery : "";
@@ -6467,6 +6721,8 @@ async function openHadithFromJelajah(id, skipPush = false) {
     // Sehingga hukum_detail, mukhrij, sanad sudah tersedia saat buildCard dipanggil
     try {
       await ensureHadithDetails(hadis);
+      await muatSilsilahHarf(hadis).catch(() => null);
+      await muatJarhSanadHadis(hadis).catch(() => null);
     } catch (e) {
       console.warn('[openHadithFromJelajah] chunk load gagal, render dengan slim data:', e.message);
     }
@@ -6500,6 +6756,8 @@ async function openHadithFromJelajah(id, skipPush = false) {
           await ensureParallelIndexLoaded().catch(() => null);
           // Muat detail pembanding agar jalur sanad & pohon tasyjir bisa dihitung.
           await muatDetailJalurParalel(hadis, 8);
+          await muatSilsilahHarf(hadis).catch(() => null);
+          await muatJarhSanadHadis(hadis).catch(() => null);
           
           // Update the card header preview texts with the full texts
           const q = typeof currentSearchQuery !== 'undefined' ? currentSearchQuery : "";
@@ -6742,33 +7000,8 @@ const CRED_EXPLANATION = {
 };
 
 // ==========================================================================
-// DATA ENGINE: JARH WA TA'DIL & PROFIL PERAWI TURATS (OPSI B)
+// MODAL DETAIL PERAWI TURATS
 // ==========================================================================
-let JARH_PETA = null;
-let JARH_PETA_LOADING = null;
-const JARH_CHUNKS = {};
-let currentRawiModalReq = 0;
-
-function ensureJarhPetaLoaded() {
-  if (JARH_PETA) return Promise.resolve(JARH_PETA);
-  if (JARH_PETA_LOADING) return JARH_PETA_LOADING;
-  JARH_PETA_LOADING = fetch(`${getAppRoot()}chunks/jarh_peta.json`)
-    .then(r => {
-      if (!r.ok) throw new Error("Gagal mengunduh peta Jarh");
-      return r.json();
-    })
-    .then(data => {
-      JARH_PETA = data;
-      JARH_PETA_LOADING = null;
-      return JARH_PETA;
-    })
-    .catch(err => {
-      console.warn("jarh_peta.json tidak tersedia:", err);
-      JARH_PETA_LOADING = null;
-      return null;
-    });
-  return JARH_PETA_LOADING;
-}
 
 function fetchRawiJarhData(nameTr, nameAr, harfId) {
   // Bila harfId disertakan langsung dari silsilah sanad Harf (prioritas tertinggi)

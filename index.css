@@ -1863,6 +1863,22 @@ html.light-theme .sticky-search-container {
 .takhrij-row:last-child {
   margin-bottom: 0;
 }
+.takhrij-ilmiah-card {
+  border-left: 3px solid var(--studio-accent) !important;
+  background: var(--studio-surface) !important;
+}
+.takhrij-hitung-card {
+  background: var(--studio-deck);
+  border: 1px solid var(--studio-border);
+}
+.badge-hitung-otomatis {
+  background: var(--studio-deck);
+  border: 1px solid var(--studio-border);
+  color: var(--studio-secondary);
+  font-size: 10px;
+  font-weight: 700;
+  padding: 2px 8px;
+}
 /* v158: layout diubah dari dua kolom berdampingan menjadi SATU kolom berurutan.
    Alasannya: dua kolom itu isinya tidak sejenis (jalur riwayat di kiri, katalog
    kitab di kanan) sehingga sulit dipahami. Kini isinya tersusun bertahap:
@@ -5188,6 +5204,22 @@ html.anim-js .orb-node.orb-enter-css {
 .orb-cred.rc-shaduq { color: var(--grade-hasan-text); }
 .orb-cred.rc-dhaif { color: var(--grade-dhaif-text); }
 .orb-cred.rc-imam { color: var(--studio-accent); }
+.orb-penilai {
+  font-size: 10.5px;
+  color: var(--studio-secondary);
+  display: inline-flex;
+  align-items: center;
+  gap: 3px;
+  padding: 1px 7px;
+  border-radius: var(--radius-sm);
+  background: var(--studio-surface);
+  border: 1px solid var(--studio-border);
+  white-space: nowrap;
+}
+.orb-penilai strong {
+  color: var(--studio-primary);
+  font-weight: 600;
+}
 
 /* Garis penghubung antar orb — melambangkan ittiṣāl (ketersambungan).
    Berada di kolom tengah (.orb-row) dan di-geser 67px dari tepi kiri kolom
