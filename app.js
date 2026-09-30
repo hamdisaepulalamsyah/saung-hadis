@@ -2945,7 +2945,9 @@ function showPage(id, keepState = false) {
   if (id === 'perawi') {
     renderRawiExplorer();
   }
-  
+  if (id === 'perpustakaan') {
+    initPerpustakaanPage();
+  }
   
   activePage = id;
   if (!keepState) {
@@ -7919,6 +7921,7 @@ function handlePaletteSearch(q) {
     { type: 'action', id: 'page_beranda', title: 'Beranda Saung Hadis', meta: 'Halaman Utama', icon: '<path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"></path><polyline points="9 22 9 12 15 12 15 22"></polyline>', run: () => showPage('beranda') },
     { type: 'action', id: 'page_cari', title: 'Pencarian Komprehensif', meta: 'Cari Hadis & Sanad', icon: '<circle cx="11" cy="11" r="8"></circle><line x1="21" y1="21" x2="16.65" y2="16.65"></line>', run: () => showPage('cari') },
     { type: 'action', id: 'page_jelajah', title: 'Jelajah Kutubut Tis\'ah', meta: '9 Kitab Induk', icon: '<path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"></path><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"></path>', run: () => showPage('jelajah') },
+    { type: 'action', id: 'page_perpustakaan', title: 'Perpustakaan Kitab Turats (Maktabah)', meta: 'Baca Langsung & Unduh PDF Kitab Hadis', icon: '<path d="M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2z"></path><path d="M22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z"></path>', run: () => showPage('perpustakaan') },
     { type: 'action', id: 'page_perawi', title: 'Ensiklopedia Perawi Hadis', meta: 'Biografi & Jarh Wa Ta\'dil', icon: '<path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"></path><circle cx="9" cy="7" r="4"></circle>', run: () => showPage('perawi') },
     { type: 'action', id: 'toggle_theme', title: 'Ganti Tema (Dark / Light)', meta: 'Tampilan Visual', icon: '<circle cx="12" cy="12" r="5"></circle><line x1="12" y1="1" x2="12" y2="3"></line><line x1="12" y1="21" x2="12" y2="23"></line>', run: () => toggleTheme() }
   ];
@@ -8357,6 +8360,8 @@ window.addEventListener('keydown', function(e) {
     closeRiwayatComparison();
     closeBottomSheet();
     closeRawiModal();
+    tutupReaderKitab();
+    tutupDownloadKitab();
   }
 });
 
@@ -9222,6 +9227,11 @@ function openRoute() {
       showPage('cari', true);
     }
   } catch (e) { console.warn('route cari gagal:', e); }
+
+  if (location.pathname === '/perpustakaan' || location.pathname === '/maktabah' || (location.search && location.search.includes('tab=perpustakaan'))) {
+    showPage('perpustakaan', true);
+  }
+
   // Konten statis SEO sudah selesai digantikan tampilan aplikasi
   const sc = document.getElementById('seo-content');
   if (sc) sc.remove();
@@ -9231,6 +9241,10 @@ window.addEventListener('popstate', () => {
   if (m) { openHadithFromJelajah(m[1], true); return; }
   const mk = location.pathname.match(/^\/kitab\/([a-z_]+)/);
   if (mk) { showPage('jelajah'); selectBook(KITAB_DISPLAY[mk[1]] || mk[1]); return; }
+  if (location.pathname === '/perpustakaan' || location.pathname === '/maktabah') {
+    showPage('perpustakaan', true);
+    return;
+  }
   showPage(location.pathname === '/' ? 'beranda' : activePage || 'beranda', true);
 });
 
@@ -9776,4 +9790,316 @@ try {
     run();
   }
 })();
+
+// ==========================================================================
+// MAKTABAH / PERPUSTAKAAN DIGITAL KITAB TURATS (v181)
+// ==========================================================================
+let PERPUSTAKAAN_DATA = null;
+let perpustakaanFilter = 'all';
+let perpustakaanSearchQuery = '';
+let currentReaderBook = null;
+let currentReaderJilid = 1;
+
+async function initPerpustakaanPage() {
+  if (!PERPUSTAKAAN_DATA) {
+    await loadPerpustakaanData();
+  } else {
+    renderPerpustakaanGrid();
+  }
+}
+
+async function loadPerpustakaanData() {
+  const countInfo = document.getElementById('perpustakaan-count-info');
+  const grid = document.getElementById('perpustakaan-grid');
+  if (countInfo) countInfo.textContent = 'Memuat katalog perpustakaan…';
+  if (grid) {
+    grid.innerHTML = `
+      <div style="grid-column: 1 / -1; padding: 48px 20px; text-align: center; color: var(--studio-muted);">
+        <div class="db-spinner" style="width: 32px; height: 32px; border: 3px solid var(--studio-border); border-top-color: var(--studio-accent); border-radius: 50%; margin: 0 auto 16px; animation: db-spin 0.8s linear infinite;"></div>
+        <div>Menyiapkan koleksi naskah digital turats…</div>
+      </div>
+    `;
+  }
+  try {
+    const res = await fetch(getAppRoot() + 'perpustakaan_db.json');
+    if (!res.ok) throw new Error('HTTP ' + res.status);
+    PERPUSTAKAAN_DATA = await res.json();
+    renderPerpustakaanGrid();
+  } catch (err) {
+    console.error('Gagal memuat perpustakaan_db.json:', err);
+    if (grid) {
+      grid.innerHTML = `
+        <div style="grid-column: 1 / -1; padding: 40px 20px; text-align: center; background: var(--studio-surface); border: 1px dashed var(--studio-border); border-radius: 12px;">
+          <h3 style="color: var(--studio-primary); margin-bottom: 8px;">Gagal Memuat Katalog</h3>
+          <p style="color: var(--studio-muted); font-size: 13px; margin-bottom: 16px;">Terjadi kendala saat menghubungkan ke katalog perpustakaan.</p>
+          <button class="kitab-btn-baca" style="max-width: 200px; margin: 0 auto;" onclick="loadPerpustakaanData()">Coba Lagi</button>
+        </div>
+      `;
+    }
+    if (countInfo) countInfo.textContent = 'Gagal memuat katalog';
+  }
+}
+
+function filterPerpustakaan(kategori, el) {
+  perpustakaanFilter = kategori;
+  const chips = document.querySelectorAll('.perpustakaan-chip');
+  chips.forEach(c => c.classList.remove('active'));
+  if (el) el.classList.add('active');
+  renderPerpustakaanGrid();
+}
+
+function searchPerpustakaan(val) {
+  perpustakaanSearchQuery = (val || '').toLowerCase().trim();
+  const clearBtn = document.getElementById('perpustakaan-search-clear');
+  if (clearBtn) {
+    clearBtn.style.display = perpustakaanSearchQuery ? 'block' : 'none';
+  }
+  renderPerpustakaanGrid();
+}
+
+function clearSearchPerpustakaan() {
+  const inp = document.getElementById('perpustakaan-search-input');
+  if (inp) {
+    inp.value = '';
+    inp.focus();
+  }
+  searchPerpustakaan('');
+}
+
+function renderPerpustakaanGrid() {
+  if (!PERPUSTAKAAN_DATA || !Array.isArray(PERPUSTAKAAN_DATA)) return;
+  const grid = document.getElementById('perpustakaan-grid');
+  const countInfo = document.getElementById('perpustakaan-count-info');
+  if (!grid) return;
+
+  const filtered = PERPUSTAKAAN_DATA.filter(item => {
+    // 1. Kategori filter
+    if (perpustakaanFilter !== 'all' && item.kategori !== perpustakaanFilter) {
+      return false;
+    }
+    // 2. Query filter
+    if (perpustakaanSearchQuery) {
+      const q = perpustakaanSearchQuery;
+      const haystack = [
+        item.judul_ar || '',
+        item.judul_id || '',
+        item.muallif_ar || '',
+        item.muallif_id || '',
+        item.tahqiq || '',
+        item.penerbit || '',
+        item.deskripsi || ''
+      ].join(' ').toLowerCase();
+      if (!haystack.includes(q)) return false;
+    }
+    return true;
+  });
+
+  if (countInfo) {
+    if (perpustakaanSearchQuery) {
+      countInfo.textContent = `Menampilkan ${filtered.length} dari ${PERPUSTAKAAN_DATA.length} kitab (pencarian: "${perpustakaanSearchQuery}")`;
+    } else if (perpustakaanFilter !== 'all') {
+      const catLabels = { matan: 'Matan Hadis', syarah: 'Syarah Hadis', musthalah: 'Musthalah Hadis', rijal: "Rijal & Jarh wa Ta'dil" };
+      countInfo.textContent = `Menampilkan ${filtered.length} kitab kategori ${catLabels[perpustakaanFilter] || perpustakaanFilter}`;
+    } else {
+      countInfo.textContent = `Menampilkan seluruh ${filtered.length} kitab mu‘tamad`;
+    }
+  }
+
+  if (filtered.length === 0) {
+    grid.innerHTML = `
+      <div style="grid-column: 1 / -1; padding: 48px 20px; text-align: center; background: var(--studio-surface); border: 1px dashed var(--studio-border); border-radius: 12px;">
+        <svg width="40" height="40" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" style="color: var(--studio-muted); margin-bottom: 12px;"><circle cx="11" cy="11" r="8"></circle><line x1="21" y1="21" x2="16.65" y2="16.65"></line></svg>
+        <h3 style="color: var(--studio-primary); margin-bottom: 6px;">Tidak Ditemukan Kitab</h3>
+        <p style="color: var(--studio-muted); font-size: 13.5px; margin-bottom: 16px;">Tidak ada kitab yang sesuai dengan kata kunci "${escapeHtml(perpustakaanSearchQuery)}".</p>
+        <button class="kitab-btn-baca" style="max-width: 180px; margin: 0 auto;" onclick="clearSearchPerpustakaan()">Atur Ulang Pencarian</button>
+      </div>
+    `;
+    return;
+  }
+
+  const catClassMap = {
+    matan: 'cat-matan',
+    syarah: 'cat-syarah',
+    musthalah: 'cat-musthalah',
+    rijal: 'cat-rijal'
+  };
+
+  const cardsHtml = filtered.map(item => {
+    const catClass = catClassMap[item.kategori] || 'cat-matan';
+    const jilidLabel = item.jilid_total > 1 ? `${item.jilid_total} Jilid` : '1 Jilid Lengkap';
+    const safeId = escapeJsString(item.id);
+
+    return `
+      <div class="kitab-card" id="card-kitab-${safeId}">
+        <div>
+          <div class="kitab-card-top">
+            <span class="kitab-category-badge ${catClass}">${escapeHtml(item.kategori_label || item.kategori)}</span>
+            <span class="kitab-jilid-badge">${escapeHtml(jilidLabel)}</span>
+          </div>
+
+          <div class="kitab-title-ar arabic">${escapeHtml(item.judul_ar || '')}</div>
+          <h3 class="kitab-title-id">${escapeHtml(item.judul_id || '')}</h3>
+          
+          <div class="kitab-author">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 20h9"></path><path d="M16.5 3.5a2.121 2.121 0 0 1 3 3L7 19l-4 1 1-4L16.5 3.5z"></path></svg>
+            <span>${escapeHtml(item.muallif_id || item.muallif_ar || '')}</span>
+          </div>
+
+          <p class="kitab-desc">${escapeHtml(item.deskripsi || '')}</p>
+        </div>
+
+        <div>
+          <div class="kitab-tahqiq-box" title="${escapeHtml(item.tahqiq || item.penerbit || '')}">
+            ${escapeHtml(item.tahqiq || item.penerbit || 'Rujukan Turats Mu‘tamad')}
+          </div>
+
+          <div class="kitab-card-actions">
+            <button class="kitab-btn-baca" onclick="bukaReaderKitab('${safeId}', 1)">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2z"></path><path d="M22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z"></path></svg>
+              <span>Lihat Kitab</span>
+            </button>
+            <button class="kitab-btn-unduh" onclick="bukaDownloadKitab('${safeId}')">
+              <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path><polyline points="7 10 12 15 17 10"></polyline><line x1="12" y1="15" x2="12" y2="3"></line></svg>
+              <span>Unduh PDF</span>
+            </button>
+          </div>
+        </div>
+      </div>
+    `;
+  }).join('');
+
+  grid.innerHTML = cardsHtml;
+}
+
+function bukaReaderKitab(bookId, jilidNomor = 1) {
+  if (!PERPUSTAKAAN_DATA) return;
+  const book = PERPUSTAKAAN_DATA.find(b => b.id === bookId);
+  if (!book) return;
+
+  currentReaderBook = book;
+  currentReaderJilid = parseInt(jilidNomor, 10) || 1;
+
+  const modal = document.getElementById('kitab-reader-modal');
+  const titleEl = document.getElementById('reader-title');
+  const authorEl = document.getElementById('reader-author');
+  const kickerEl = document.getElementById('reader-kicker');
+  const jilidSelectWrap = document.getElementById('reader-jilid-select-wrap');
+  const jilidSelect = document.getElementById('reader-jilid-select');
+  const directDownload = document.getElementById('reader-direct-download');
+  const externalLink = document.getElementById('reader-external-link');
+  const iframe = document.getElementById('reader-iframe');
+  const loading = document.getElementById('reader-loading');
+
+  if (!modal || !iframe) return;
+
+  if (titleEl) titleEl.textContent = book.judul_id + (book.judul_ar ? ` (${book.judul_ar})` : '');
+  if (authorEl) authorEl.textContent = `${book.muallif_id || ''} · ${book.tahqiq || ''}`;
+  if (kickerEl) kickerEl.textContent = `${book.kategori_label || 'Kitab Turats'} · ${book.jilid_total} Jilid`;
+
+  // Populate Jilid Selector
+  const jilidList = book.daftar_jilid || [];
+  if (jilidList.length > 1) {
+    if (jilidSelectWrap) jilidSelectWrap.style.display = 'flex';
+    if (jilidSelect) {
+      jilidSelect.innerHTML = jilidList.map(j => {
+        return `<option value="${j.jilid}" ${j.jilid === currentReaderJilid ? 'selected' : ''}>${escapeHtml(j.label)}</option>`;
+      }).join('');
+    }
+  } else {
+    if (jilidSelectWrap) jilidSelectWrap.style.display = 'none';
+  }
+
+  // Current volume object
+  const activeJilidObj = jilidList.find(j => j.jilid === currentReaderJilid) || jilidList[0] || {};
+  const bacaUrl = activeJilidObj.url_baca || `https://archive.org/embed/${book.archive_id || ''}`;
+  const downloadUrl = activeJilidObj.url_download || (activeJilidObj.url_baca ? activeJilidObj.url_baca.replace('/embed/', '/download/') : '#');
+
+  if (directDownload) {
+    directDownload.href = downloadUrl;
+  }
+  if (externalLink) {
+    externalLink.href = bacaUrl;
+  }
+
+  // Load iframe
+  if (loading) loading.style.display = 'flex';
+  iframe.src = bacaUrl;
+
+  modal.classList.add('active');
+  modal.style.setProperty('display', 'flex', 'important');
+  document.body.style.overflow = 'hidden';
+}
+
+function gantiJilidReaderSelect(jilidVal) {
+  if (!currentReaderBook) return;
+  const num = parseInt(jilidVal, 10);
+  bukaReaderKitab(currentReaderBook.id, num);
+}
+
+function tutupReaderKitab() {
+  const modal = document.getElementById('kitab-reader-modal');
+  const iframe = document.getElementById('reader-iframe');
+  if (modal) {
+    modal.classList.remove('active');
+    modal.style.setProperty('display', 'none', 'important');
+  }
+  if (iframe) {
+    iframe.src = 'about:blank';
+  }
+  currentReaderBook = null;
+  document.body.style.overflow = '';
+}
+
+function bukaDownloadKitab(bookId) {
+  if (!PERPUSTAKAAN_DATA) return;
+  const book = PERPUSTAKAAN_DATA.find(b => b.id === bookId);
+  if (!book) return;
+
+  const jilidList = book.daftar_jilid || [];
+  if (jilidList.length === 1 && jilidList[0].url_download) {
+    window.open(jilidList[0].url_download, '_blank', 'noopener,noreferrer');
+    showToast(`Mengunduh berkas ${book.judul_id}…`);
+    return;
+  }
+
+  // Buka modal unduh jika ada banyak jilid
+  const modal = document.getElementById('kitab-download-modal');
+  const titleEl = document.getElementById('download-modal-title');
+  const listEl = document.getElementById('kitab-download-list');
+
+  if (!modal || !listEl) return;
+
+  if (titleEl) {
+    titleEl.textContent = `${book.judul_id} (${book.jilid_total} Jilid)`;
+  }
+
+  listEl.innerHTML = jilidList.map(j => {
+    return `
+      <div class="download-item-row">
+        <div class="download-item-info">
+          <span class="download-item-label">${escapeHtml(j.label)}</span>
+          <span class="download-item-size">${escapeHtml(j.size || 'Format PDF')} · Naskah Resmi</span>
+        </div>
+        <a href="${escapeHtml(j.url_download || '#')}" target="_blank" rel="noopener noreferrer" class="btn-download-jilid" onclick="showToast('Mengunduh ${escapeJsString(j.label)}…');">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path><polyline points="7 10 12 15 17 10"></polyline><line x1="12" y1="15" x2="12" y2="3"></line></svg>
+          <span>Unduh PDF</span>
+        </a>
+      </div>
+    `;
+  }).join('');
+
+  modal.classList.add('active');
+  modal.style.setProperty('display', 'flex', 'important');
+  document.body.style.overflow = 'hidden';
+}
+
+function tutupDownloadKitab() {
+  const modal = document.getElementById('kitab-download-modal');
+  if (modal) {
+    modal.classList.remove('active');
+    modal.style.setProperty('display', 'none', 'important');
+  }
+  document.body.style.overflow = '';
+}
+
 

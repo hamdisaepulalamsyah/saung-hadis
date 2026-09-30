@@ -178,8 +178,8 @@
     .hadis-text.arabic, .arabic { font-family: 'Amiri', 'Scheherazade New', serif; }
   </style>
 
-  <link rel="stylesheet" href="tokens.css?v=180">
-  <link rel="stylesheet" href="index.css?v=180">
+  <link rel="stylesheet" href="tokens.css?v=181">
+  <link rel="stylesheet" href="index.css?v=181">
   
   <!-- PWA & Apple Web App support -->
   <link rel="manifest" href="manifest.json">
@@ -189,7 +189,7 @@
   <meta name="apple-mobile-web-app-title" content="Saung Hadis">
   <link rel="apple-touch-icon" href="icon_512.png">
   <meta name="theme-color" content="#0e1015">
-  <meta name="version" content="v180">
+  <meta name="version" content="v181">
   <!-- Optimasi (v126): lucide DIHAPUS (0 pemakaian, tadinya blocking dari CDN).
        Pragma/Expires cache-buster juga dihapus - Vercel sudah atur via header. -->
 </head>
@@ -268,6 +268,7 @@
       <a href="#" class="active" data-page="beranda" onclick="showPage('beranda'); return false;">Beranda</a>
       <a href="#" data-page="cari" onclick="showPage('cari'); return false;">Pencarian</a>
       <a href="#" data-page="jelajah" onclick="showPage('jelajah'); return false;">Jelajah Bab</a>
+      <a href="#" data-page="perpustakaan" onclick="showPage('perpustakaan'); return false;">Maktabah</a>
       <a href="#" data-page="perawi" onclick="showPage('perawi'); return false;">Perawi</a>
       <a href="#" data-page="favorit" onclick="showPage('favorit'); return false;">Kajian</a>
       <a href="#" data-page="tentang" onclick="showPage('tentang'); return false;">Tentang</a>
@@ -517,6 +518,21 @@
         </div>
       </div>
     </div>
+
+    <!-- Banner Pintasan Maktabah -->
+    <div class="maktabah-home-banner" onclick="showPage('perpustakaan'); return false;" role="button" tabindex="0">
+      <div class="maktabah-home-content">
+        <div class="maktabah-home-badge">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2z"></path><path d="M22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z"></path></svg>
+          <span>Fitur Baru · Maktabah Digital</span>
+        </div>
+        <h3 class="maktabah-home-title">Perpustakaan Kitab Turats Lengkap</h3>
+        <p class="maktabah-home-desc">Baca langsung secara online atau unduh naskah PDF resmi kitab-kitab hadis, syarah induk (Fatḥul Bārī, Syarḥ Muslim Nawawī), kaidah musthalah, dan biografi perawi hadis mu‘tamad.</p>
+      </div>
+      <div class="maktabah-home-action">
+        <span class="btn-maktabah-banner">Jelajahi Maktabah →</span>
+      </div>
+    </div>
   </div>
 </div>
 
@@ -532,6 +548,44 @@
       <div id="jelajah-container">
         <!-- Will be filled dynamically by JavaScript -->
       </div>
+    </div>
+  </div>
+</div>
+
+<!-- ===== PAGE: PERPUSTAKAAN (Maktabah Digital) ===== -->
+<div class="page" id="pg-perpustakaan">
+  <div class="perpustakaan-wrap">
+    <div class="about-header perpustakaan-header">
+      <div class="perpustakaan-badge-header">
+        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2z"></path><path d="M22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z"></path></svg>
+        <span>Maktabah Turats Digital</span>
+      </div>
+      <h1>Perpustakaan Kitab Turats</h1>
+      <p>Katalog naskah digital kitab-kitab induk hadis, syarah, kaidah musthalah, dan perawi hadis mu‘tamad. Pratinjau baca langsung dan unduhan PDF resmi.</p>
+    </div>
+
+    <div class="perpustakaan-controls">
+      <div class="perpustakaan-search-box">
+        <svg class="search-icon" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><circle cx="11" cy="11" r="8"></circle><path d="M21 21l-4.35-4.35"></path></svg>
+        <input type="text" id="perpustakaan-search-input" placeholder="Cari kitab (Arab/Latin), pengarang, atau pentahqiq…" oninput="searchPerpustakaan(this.value)" autocomplete="off">
+        <button class="clear-btn" id="perpustakaan-search-clear" onclick="clearSearchPerpustakaan()" style="display:none;" title="Bersihkan">✕</button>
+      </div>
+
+      <div class="perpustakaan-filter-bar" id="perpustakaan-filter-bar">
+        <button class="perpustakaan-chip active" data-filter="all" onclick="filterPerpustakaan('all', this)">Semua (38)</button>
+        <button class="perpustakaan-chip" data-filter="matan" onclick="filterPerpustakaan('matan', this)">Matan Hadis (15)</button>
+        <button class="perpustakaan-chip" data-filter="syarah" onclick="filterPerpustakaan('syarah', this)">Syarah Hadis (8)</button>
+        <button class="perpustakaan-chip" data-filter="musthalah" onclick="filterPerpustakaan('musthalah', this)">Musthalah Hadis (7)</button>
+        <button class="perpustakaan-chip" data-filter="rijal" onclick="filterPerpustakaan('rijal', this)">Rijal &amp; Jarh wa Ta'dil (8)</button>
+      </div>
+
+      <div class="perpustakaan-meta-bar">
+        <span id="perpustakaan-count-info" class="perpustakaan-count-info">Menyiapkan katalog kitab…</span>
+      </div>
+    </div>
+
+    <div id="perpustakaan-grid" class="perpustakaan-grid">
+      <!-- Diinjeksi dinamis oleh JavaScript -->
     </div>
   </div>
 </div>
@@ -768,9 +822,10 @@
   </div>
 </footer>
 
-<script src="anim.js?v=180" defer></script>
-<script src="saranEjaan.js?v=180" defer></script>
-<script src="app.js?v=180" defer></script>
+<script src="anim.js?v=181" defer></script>
+<script src="saranEjaan.js?v=181" defer></script>
+<script src="perpustakaan_db.js?v=181" defer></script>
+<script src="app.js?v=181" defer></script>
 
 <!-- Mobile Bottom Navigation (Streamlined 5 Core Tabs) -->
 <nav class="mobile-bottom-nav">
@@ -794,6 +849,13 @@
       <path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"></path>
     </svg>
     <span>Jelajah</span>
+  </a>
+  <a href="#" data-page="perpustakaan" onclick="showPage('perpustakaan'); return false;">
+    <svg width="20" height="20" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+      <path d="M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2z"></path>
+      <path d="M22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z"></path>
+    </svg>
+    <span>Maktabah</span>
   </a>
   <a href="#" data-page="perawi" onclick="showPage('perawi'); return false;">
     <svg width="20" height="20" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
@@ -890,6 +952,58 @@
 
 <!-- RAWI EXPLORER PROFILE OVERLAY -->
 <div id="rawi-profile-overlay" style="display:none; position:fixed; inset:0; z-index:10000;"></div>
+
+<!-- MODAL: IN-APP KITAB READER (v181) -->
+<div id="kitab-reader-modal" class="modal-overlay" style="display:none !important;" onclick="if(event.target===this) tutupReaderKitab();">
+  <div class="modal-content kitab-reader-dialog" onclick="event.stopPropagation()">
+    <div class="modal-header-clean kitab-reader-header">
+      <div class="kitab-reader-title-area">
+        <div class="kitab-reader-kicker" id="reader-kicker">Pratinjau Naskah Digital</div>
+        <h3 class="kitab-reader-title" id="reader-title">Nama Kitab</h3>
+        <div class="kitab-reader-author" id="reader-author">Nama Pengarang</div>
+      </div>
+      <div class="kitab-reader-actions">
+        <div class="kitab-reader-jilid-select-wrap" id="reader-jilid-select-wrap">
+          <label for="reader-jilid-select" class="reader-jilid-label">Jilid:</label>
+          <select id="reader-jilid-select" class="reader-jilid-select" onchange="gantiJilidReaderSelect(this.value)"></select>
+        </div>
+        <a id="reader-direct-download" href="#" target="_blank" rel="noopener noreferrer" class="btn-reader-action" title="Unduh PDF jilid ini">
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path><polyline points="7 10 12 15 17 10"></polyline><line x1="12" y1="15" x2="12" y2="3"></line></svg>
+          <span class="btn-reader-label">Unduh PDF</span>
+        </a>
+        <a id="reader-external-link" href="#" target="_blank" rel="noopener noreferrer" class="btn-reader-action" title="Buka Naskah di Tab Baru">
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"></path><polyline points="15 3 21 3 21 9"></polyline><line x1="10" y1="14" x2="21" y2="3"></line></svg>
+          <span class="btn-reader-label">Tab Baru</span>
+        </a>
+        <button class="modal-close-btn" onclick="tutupReaderKitab()" aria-label="Tutup Pratinjau">&times;</button>
+      </div>
+    </div>
+    <div class="kitab-reader-frame-container">
+      <div id="reader-loading" class="reader-loading-spinner">
+        <div class="db-spinner" style="width:36px; height:36px; border:3px solid var(--studio-border); border-top-color:var(--studio-accent); border-radius:50%; animation:db-spin 0.8s linear infinite;"></div>
+        <span style="font-size:13px; color:var(--studio-muted); margin-top:10px;">Menghubungkan ke arsip digital naskah…</span>
+      </div>
+      <iframe id="reader-iframe" class="reader-iframe" src="about:blank" allowfullscreen onload="const l=document.getElementById('reader-loading'); if(l) l.style.display='none';"></iframe>
+    </div>
+  </div>
+</div>
+
+<!-- MODAL: UNDUH JILID KITAB (v181) -->
+<div id="kitab-download-modal" class="modal-overlay" style="display:none !important;" onclick="if(event.target===this) tutupDownloadKitab();">
+  <div class="modal-content kitab-download-dialog" onclick="event.stopPropagation()">
+    <div class="modal-header-clean">
+      <div>
+        <div style="font-size:11px; font-weight:700; text-transform:uppercase; letter-spacing:0.5px; color:var(--studio-accent);">Unduh Berkas PDF Resmi</div>
+        <h3 style="font-size:17px; font-weight:700; color:var(--studio-primary); margin:2px 0 0 0;" id="download-modal-title">Pilih Jilid Kitab</h3>
+      </div>
+      <button class="modal-close-btn" onclick="tutupDownloadKitab()" aria-label="Tutup Dialog">&times;</button>
+    </div>
+    <p style="font-size:13px; color:var(--studio-muted); margin:12px 0 16px;">Tersedia berkas naskah PDF lengkap per-jilid dari repositori arsip turats terbuka:</p>
+    <div class="kitab-download-list" id="kitab-download-list">
+      <!-- Diisi dinamis oleh JavaScript -->
+    </div>
+  </div>
+</div>
 
 <!-- Aggressive SW Cache Synchronizer (v150) -->
 <script>

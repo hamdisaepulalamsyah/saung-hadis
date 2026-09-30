@@ -256,6 +256,14 @@
     {
       "source": "/metodologi",
       "destination": "/index.html"
+    },
+    {
+      "source": "/maktabah",
+      "destination": "/index.html"
+    },
+    {
+      "source": "/perpustakaan",
+      "destination": "/index.html"
     }
   ]
 }

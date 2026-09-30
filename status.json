@@ -1,12 +1,13 @@
 {
-  "versi_build": "v180",
-  "waktu_deploy_terakhir": "2026-09-30T14:57:00.000Z",
-  "waktu_status_dihasilkan": "2026-09-30T14:57:00.000Z",
+  "versi_build": "v181",
+  "waktu_deploy_terakhir": "2026-09-30T15:25:00.000Z",
+  "waktu_status_dihasilkan": "2026-09-30T15:25:00.000Z",
   "cek_rute": {
     "/": 200,
     "/cari": 200,
     "/perawi": 200,
     "/jelajah": 200,
+    "/maktabah": 200,
     "/kajian": 200,
     "/metodologi": 200
   },
@@ -21,5 +22,5 @@
   "waktu_interaktif_ms": 1427,
   "waktu_first_contentful_paint_ms": 1512,
   "jumlah_perawi_sekarang": 26002,
-  "catatan": ""
+  "catatan": "v181: Peluncuran fitur Maktabah Digital Turats Tahap 1 (38 Kitab Induk Hadis, Syarah, Musthalah, Rijal dengan In-App Reader & Direct Download PDF)"
 }
