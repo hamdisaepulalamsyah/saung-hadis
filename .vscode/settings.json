@@ -1,0 +1,25 @@
+{
+  "files.watcherExclude": {
+    "**/.git/objects/**": true,
+    "**/.git/subtree-cache/**": true,
+    "**/node_modules/**": true,
+    "**/hadis_search_fts.*": true,
+    "**/hadis_search_index_slim.*": true,
+    "**/hadis_db.*": true,
+    "**/shamela_chapters.*": true,
+    "**/sitemap.xml": true,
+    "**/rawi_bios.*": true,
+    "**/chunks/**": true
+  },
+  "search.exclude": {
+    "**/node_modules": true,
+    "**/hadis_search_fts.*": true,
+    "**/hadis_search_index_slim.*": true,
+    "**/shamela_chapters.*": true,
+    "**/sitemap.xml": true,
+    "**/rawi_bios.*": true,
+    "**/chunks": true
+  },
+  "typescript.tsserver.maxTsServerMemory": 512,
+  "javascript.suggest.enabled": true
+}
