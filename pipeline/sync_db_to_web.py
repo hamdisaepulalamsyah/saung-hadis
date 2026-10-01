@@ -15,6 +15,8 @@ import json
 import sqlite3
 import unicodedata
 import argparse
+import re
+import glob
 
 sys.stdout.reconfigure(encoding='utf-8')
 
@@ -73,18 +75,18 @@ def sync_to_web(apply=False):
         })
     con.close()
 
-    total_chunks = 78
+    json_files = sorted(glob.glob(os.path.join(CHUNKS_DIR, "chunk_*.json")), key=lambda p: int(re.search(r'\d+', os.path.basename(p)).group()))
+    total_chunks = len(json_files)
     updated_arabic_total = 0
     updated_terjemah_total = 0
     updated_fawaid_total = 0
     updated_sanad_total = 0
 
-    for ci in range(total_chunks):
-        json_file = os.path.join(CHUNKS_DIR, f"chunk_{ci}.json")
-        js_file = os.path.join(CHUNKS_DIR, f"chunk_{ci}.js")
+    print(f"   Memproses {total_chunks} chunk files (chunk_0 s/d chunk_{total_chunks-1})...")
 
-        if not os.path.exists(json_file):
-            continue
+    for json_file in json_files:
+        ci = int(re.search(r'\d+', os.path.basename(json_file)).group())
+        js_file = os.path.join(CHUNKS_DIR, f"chunk_{ci}.js")
 
         with open(json_file, 'r', encoding='utf-8') as f:
             chunk_data = json.load(f)
