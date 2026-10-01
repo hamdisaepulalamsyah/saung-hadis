@@ -1,5 +1,5 @@
 // ==========================================================================
-// SAUNG HADIS · HIGH-PERFORMANCE BACKGROUND SEARCH WORKER (v100)
+// SAUNG HADIS · HIGH-PERFORMANCE BACKGROUND SEARCH WORKER (v185)
 // Executes Arabic & Indonesian FTS without blocking the main UI thread.
 // ==========================================================================
 
@@ -21,16 +21,25 @@ function normalizeArabic(text) {
 function normalizeIndonesian(text) {
   if (!text) return "";
   if (typeof text !== 'string') text = String(text);
-  if (!/[^\x20-\x7E]/.test(text)) {
-    return text.toLowerCase().replace(/[-'`’‘]/g, "");
-  }
-  return text
-    .toLowerCase()
-    .replace(/[-'`’‘]/g, "")
+  let t = text.toLowerCase().replace(/[-'`’‘"()[\];:!?]/g, " ");
+  t = t
     .replace(/ṣ/g, "s").replace(/ḥ/g, "h").replace(/ṭ/g, "t").replace(/ḍ/g, "d").replace(/ẓ/g, "z")
     .replace(/ā/g, "a").replace(/ī/g, "i").replace(/ū/g, "u")
-    .normalize("NFD").replace(/[\u0300-\u036f]/g, "")
-    .trim();
+    .normalize("NFD").replace(/[\u0300-\u036f]/g, "");
+  t = t.replace(/\bsholat\b/g, 'shalat')
+       .replace(/\bsolat\b/g, 'shalat')
+       .replace(/\bsalat\b/g, 'shalat')
+       .replace(/\bramadhan\b/g, 'ramadan');
+  return t.replace(/\s+/g, " ").trim();
+}
+
+function cleanAscii(str) {
+  if (!str) return "";
+  return String(str)
+    .normalize('NFD')
+    .replace(/[\u0300-\u036f]/g, '')
+    .toLowerCase()
+    .replace(/[^a-z0-9]/g, '');
 }
 
 function normalizeStatus(status) {
@@ -44,31 +53,36 @@ function normalizeStatus(status) {
   return 'sahih';
 }
 
-// --------------------------------------------------------------------------
-// SKOR RELEVANSI (v149) — HANYA untuk MENENTUKAN URUTAN.
-// Tidak pernah mengubah definisi "cocok", tidak pernah menambah/mengurangi
-// hasil. Sudah diuji di tools/uji-skor-relevansi.js pada 5000 hadis nyata:
-// jumlah & isi hasil identik, hanya urutan yang berubah.
-//
-// Prinsip: dahulukan NOMOR HADIS KECIL (sesuai urutan kitab asli). Untuk
-// query seperti "Bukhari", pengguna wajar melihat No.1, 2, 3 lebih dulu —
-// bukan nomor acak yang kebetulan datanya lebih lengkap.
-// Kelengkapan data hanya dipakai sebagai tie-break kecil.
-// --------------------------------------------------------------------------
-function hitungSkorRelevansi(h) {
+function parseBookNumberQuery(q) {
+  if (!q) return null;
+  const trimmed = q.trim();
+  if (/^\d+$/.test(trimmed)) {
+    return { book: null, no: trimmed };
+  }
+  const m = trimmed.match(/^([a-z\s]+?)\s*(?:no\.?|nomor|#)?\s*(\d+)$/i);
+  if (m) {
+    const b = cleanAscii(m[1]);
+    const no = m[2];
+    if (b.length >= 3 && no) {
+      return { book: b, no: no };
+    }
+  }
+  return null;
+}
+
+function hitungSkorRelevansi(h, isExactBookNum) {
   var s = 0;
+  if (isExactBookNum) {
+    s += 50000;
+  }
   var no = null;
   var src = h.sources || [];
   for (var i = 0; i < src.length; i++) {
     var m = String(src[i]).match(/No\.\s*(\d+)/i);
     if (m) { var n = parseInt(m[1], 10); if (!isNaN(n)) { no = n; break; } }
   }
-  s += (no !== null) ? Math.max(0, 1000 - no) : 0;   // nomor kecil = utama
-  // tie-break kecil (maks 6 poin, tidak mendominasi)
-  if (h.arabic && h.arabic.length > 120) s += 2;
-  if (Array.isArray(h.sanad) && h.sanad.length > 0) s += 2;
-  if (Array.isArray(h.ulama) && h.ulama.length > 0) s += 1;
-  if (Array.isArray(h.mukhrij) && h.mukhrij.length > 0) s += 1;
+  s += (no !== null) ? Math.max(0, 1000 - no) : 0;
+  if (h.arabic && h.arabic.length > 50) s += 2;
   return s;
 }
 
@@ -83,7 +97,6 @@ self.addEventListener('message', (event) => {
     return;
   }
 
-  // Optimasi (v127): index FTS dikirim terpisah & opsional (bisa besar).
   if (data.type === 'INIT_FTS') {
     FTS_STORE = data.fts || null;
     self.postMessage({ type: 'FTS_DONE', count: FTS_STORE ? Object.keys(FTS_STORE).length : 0 });
@@ -102,6 +115,7 @@ self.addEventListener('message', (event) => {
     const hasArabic = /[\u0600-\u06FF]/.test(query);
     const hasIndonesian = !hasArabic || /[a-zA-Z0-9]/.test(query);
     const activeFilter = filter || 'all';
+    const bookNumQuery = parseBookNumberQuery(query);
 
     const matchedIds = [];
     const matchedScores = [];
@@ -110,7 +124,6 @@ self.addEventListener('message', (event) => {
     for (let i = 0; i < len; i++) {
       const h = HADIS_STORE[i];
 
-      // Karantina Integritas Data (Epik 1.1): Jangan tampilkan hadis yang matan dan terjemahannya sama-sama kosong
       const hasMatan = !!((h.arabic && h.arabic.trim()) || (h._normArabic && h._normArabic.trim()));
       const hasTerjemah = !!((h.terjemah && h.terjemah.trim() && !h.terjemah.toLowerCase().includes('belum tersedia')));
       if (!hasMatan && !hasTerjemah) {
@@ -118,26 +131,49 @@ self.addEventListener('message', (event) => {
       }
 
       let matchQ = false;
+      let isExactBookNum = false;
 
-      // Pelengkap teks-penuh FTS
-      const ftsEntry = FTS_STORE ? FTS_STORE[String(h.id)] : null;
+      // 1. Pencocokan eksak pola nomor / kitab+nomor
+      if (bookNumQuery && h.sources && h.sources.length > 0) {
+        for (let j = 0; j < h.sources.length; j++) {
+          const sRaw = String(h.sources[j]);
+          const numMatch = sRaw.match(/No\.\s*(\d+)/i) || sRaw.match(/(\d+)/);
+          const srcNo = numMatch ? numMatch[1] : '';
+          if (srcNo === bookNumQuery.no) {
+            if (!bookNumQuery.book) {
+              matchQ = true;
+              isExactBookNum = true;
+              break;
+            } else {
+              const sClean = cleanAscii(sRaw);
+              if (sClean.includes(bookNumQuery.book)) {
+                matchQ = true;
+                isExactBookNum = true;
+                break;
+              }
+            }
+          }
+        }
+      }
 
-      if (hasArabic) {
+      // 2. Pencocokan teks Arab langsung
+      if (!matchQ && hasArabic && normQ) {
         if (h._normArabic && h._normArabic.includes(normQ)) {
           matchQ = true;
-        } else if (ftsEntry && ftsEntry[0] && ftsEntry[0].includes(normQ)) {
+        } else if (h.arabic && normalizeArabic(h.arabic).includes(normQ)) {
           matchQ = true;
         }
       }
 
-      if (!matchQ && hasIndonesian) {
+      // 3. Pencocokan teks Indonesia
+      if (!matchQ && hasIndonesian && normIdQ) {
         if (h._normTerjemah && h._normTerjemah.includes(normIdQ)) {
+          matchQ = true;
+        } else if (h.terjemah && normalizeIndonesian(h.terjemah).includes(normIdQ)) {
           matchQ = true;
         } else if (h._normRawiAwal && h._normRawiAwal.includes(normIdQ)) {
           matchQ = true;
         } else if (h._normSources && h._normSources.some(s => s.includes(normIdQ))) {
-          matchQ = true;
-        } else if (ftsEntry && ftsEntry[1] && ftsEntry[1].includes(normIdQ)) {
           matchQ = true;
         }
       }
@@ -158,14 +194,10 @@ self.addEventListener('message', (event) => {
           if (!matchF) continue;
         }
         matchedIds.push(h.id);
-        matchedScores.push(hitungSkorRelevansi(h));
+        matchedScores.push(hitungSkorRelevansi(h, isExactBookNum));
       }
     }
 
-    // Urutkan berdasar relevansi (v149). PENTING: ini HANYA mengubah URUTAN —
-    // jumlah & isi hasil tetap sama persis (sudah diverifikasi di
-    // tools/uji-skor-relevansi.js). Bila ada skor yang sama, urutan asli
-    // dipertahankan (sort stabil) agar hasil tetap dapat diprediksi.
     if (matchedScores.length === matchedIds.length) {
       const idx = matchedIds.map((_, i) => i);
       idx.sort((a, b) => matchedScores[b] - matchedScores[a]);

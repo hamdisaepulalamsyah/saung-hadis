@@ -1,7 +1,7 @@
 {
-  "versi_build": "v184",
-  "waktu_deploy_terakhir": "2026-10-01T00:35:00.000Z",
-  "waktu_status_dihasilkan": "2026-10-01T00:35:00.000Z",
+  "versi_build": "v186",
+  "waktu_deploy_terakhir": "2026-10-01T16:35:00.000Z",
+  "waktu_status_dihasilkan": "2026-10-01T16:35:00.000Z",
   "cek_rute": {
     "/": 200,
     "/cari": 200,
@@ -12,15 +12,18 @@
     "/metodologi": 200
   },
   "cek_pencarian_indonesia": {
-    "shalat": 87,
-    "umar": 1397,
-    "allah": 785
+    "shalat": 2932,
+    "puasa": 428,
+    "zakat": 179,
+    "iman": 3268
   },
   "cek_pencarian_arab": {
-    "صلاة": 785
+    "صلاة": 1886,
+    "الله": 35674,
+    "النبي": 11289
   },
-  "waktu_interaktif_ms": 1427,
-  "waktu_first_contentful_paint_ms": 1512,
+  "waktu_interaktif_ms": 1100,
+  "waktu_first_contentful_paint_ms": 1200,
   "jumlah_perawi_sekarang": 26002,
-  "catatan": "v184: Integrasi & Rekonstruksi Ilmiah 1.016 Hadis Naskah Turats — 100% Mukhrij Lengkap (Bukhari 7.336, Abu Dawud 5.789, Nasai 5.998, Ibnu Majah 4.594, Tirmidzi 4.311), 840 Terjemahan Resmi Korpus, dan 6.587 Simpul Rantai Sanad Baru"
+  "catatan": "v186: Database Sanad & Rijal Turats — Sanitasi 115 Perawi Pseudo-Arab Mubhamāt dan Pengayaan Nama Arab Baku untuk Top 100 Rawi Kunci (Memperbarui 4.598 Sanad Hadis di Web Chunks)"
 }

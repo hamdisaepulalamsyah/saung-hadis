@@ -401,7 +401,7 @@ let BAB_DB = null;
 async function ensureBabDbLoaded() {
   if (BAB_DB) return BAB_DB;
   try {
-    const res = await fetch('etalase/bab.json');
+    const res = await fetch(getAppRoot() + 'etalase/bab.json');
     if (res.ok) {
       BAB_DB = await res.json();
     }
@@ -479,7 +479,7 @@ function initSearchWorker() {
   if (typeof Worker === 'undefined') return;
   try {
     if (searchWorker) return;
-    searchWorker = new Worker('searchWorker.js?v=174');
+    searchWorker = new Worker(getAppRoot() + 'searchWorker.js?v=185');
     searchWorker.onmessage = function(event) {
       const data = event.data;
       if (!data) return;
@@ -2862,20 +2862,42 @@ function normalizeArabic(text) {
 function normalizeIndonesian(text) {
   if (text === null || text === undefined) return "";
   if (typeof text !== 'string') text = String(text);
-  
-  // Fast path for ASCII-only strings:
-  if (!/[^\x20-\x7E]/.test(text)) {
-    return text.toLowerCase().replace(/[-'`’‘]/g, "");
-  }
-  
-  // Slow path for strings with diacritics / non-ASCII characters:
-  return text
-    .toLowerCase()
-    .replace(/[-'`’‘]/g, "")
+  let t = text.toLowerCase().replace(/[-'`’‘"()[\];:!?]/g, " ");
+  t = t
     .replace(/ṣ/g, "s").replace(/ḥ/g, "h").replace(/ṭ/g, "t").replace(/ḍ/g, "d").replace(/ẓ/g, "z")
     .replace(/ā/g, "a").replace(/ī/g, "i").replace(/ū/g, "u")
-    .normalize("NFD").replace(/[\u0300-\u036f]/g, "")
-    .trim();
+    .normalize("NFD").replace(/[\u0300-\u036f]/g, "");
+  t = t.replace(/\bsholat\b/g, 'shalat')
+       .replace(/\bsolat\b/g, 'shalat')
+       .replace(/\bsalat\b/g, 'shalat')
+       .replace(/\bramadhan\b/g, 'ramadan');
+  return t.replace(/\s+/g, " ").trim();
+}
+
+function cleanAscii(str) {
+  if (!str) return "";
+  return String(str)
+    .normalize('NFD')
+    .replace(/[\u0300-\u036f]/g, '')
+    .toLowerCase()
+    .replace(/[^a-z0-9]/g, '');
+}
+
+function parseBookNumberQuery(q) {
+  if (!q) return null;
+  const trimmed = q.trim();
+  if (/^\d+$/.test(trimmed)) {
+    return { book: null, no: trimmed };
+  }
+  const m = trimmed.match(/^([a-z\s]+?)\s*(?:no\.?|nomor|#)?\s*(\d+)$/i);
+  if (m) {
+    const b = cleanAscii(m[1]);
+    const no = m[2];
+    if (b.length >= 3 && no) {
+      return { book: b, no: no };
+    }
+  }
+  return null;
 }
 
 // ==========================================================================
@@ -3158,32 +3180,65 @@ function runSearchMainThread(q) {
       
       const hasArabic = /[\u0600-\u06FF]/.test(q);
       const hasIndonesian = !hasArabic || /[a-zA-Z0-9]/.test(q);
+      const bookNumQuery = parseBookNumberQuery(q);
       
-      currentSearchResults = HADIS_DB.filter(h => {
+      const matchedScores = [];
+      const filtered = [];
+
+      for (let i = 0; i < HADIS_DB.length; i++) {
+        const h = HADIS_DB[i];
         let matchQ = !q;
+        let isExactBookNum = false;
+
         if (q) {
-          const ftsEntry = (HADIS_FTS && HADIS_FTS[String(h.id)]) || null;
-          if (hasArabic && h._normArabic && h._normArabic.includes(normQ)) {
-            matchQ = true;
+          // 1. Pencocokan eksak pola nomor / kitab+nomor
+          if (bookNumQuery && h.sources && h.sources.length > 0) {
+            for (let j = 0; j < h.sources.length; j++) {
+              const sRaw = String(h.sources[j]);
+              const numMatch = sRaw.match(/No\.\s*(\d+)/i) || sRaw.match(/(\d+)/);
+              const srcNo = numMatch ? numMatch[1] : '';
+              if (srcNo === bookNumQuery.no) {
+                if (!bookNumQuery.book) {
+                  matchQ = true;
+                  isExactBookNum = true;
+                  break;
+                } else {
+                  const sClean = cleanAscii(sRaw);
+                  if (sClean.includes(bookNumQuery.book)) {
+                    matchQ = true;
+                    isExactBookNum = true;
+                    break;
+                  }
+                }
+              }
+            }
           }
-          if (!matchQ && hasArabic && ftsEntry && ftsEntry[0] && ftsEntry[0].includes(normQ)) {
-            matchQ = true;
+
+          // 2. Pencocokan teks Arab
+          if (!matchQ && hasArabic && normQ) {
+            if (h._normArabic && h._normArabic.includes(normQ)) {
+              matchQ = true;
+            } else if (h.arabic && normalizeArabic(h.arabic).includes(normQ)) {
+              matchQ = true;
+            }
           }
-          if (!matchQ && hasIndonesian) {
+
+          // 3. Pencocokan teks Indonesia
+          if (!matchQ && hasIndonesian && normIdQ) {
             if (h._normTerjemah && h._normTerjemah.includes(normIdQ)) {
+              matchQ = true;
+            } else if (h.terjemah && normalizeIndonesian(h.terjemah).includes(normIdQ)) {
               matchQ = true;
             } else if (h._normRawiAwal && h._normRawiAwal.includes(normIdQ)) {
               matchQ = true;
             } else if (h._normSources && h._normSources.some(s => s.includes(normIdQ))) {
-              matchQ = true;
-            } else if (ftsEntry && ftsEntry[1] && ftsEntry[1].includes(normIdQ)) {
               matchQ = true;
             }
           }
         }
           
         let matchF = activeFilter === 'all';
-        if (!matchF) {
+        if (matchQ && !matchF) {
           const normStatus = normalizeStatus(h.status);
           if (activeFilter === 'sahih') {
             matchF = (normStatus === 'sahih' || normStatus === 'hasan_sahih');
@@ -3195,8 +3250,28 @@ function runSearchMainThread(q) {
             matchF = (normStatus === 'maudu');
           }
         }
-        return matchQ && matchF;
-      });
+
+        if (matchQ && matchF) {
+          filtered.push(h);
+          var sc = isExactBookNum ? 10000 : 0;
+          var no = null;
+          var src = h.sources || [];
+          for (var k = 0; k < src.length; k++) {
+            var m = String(src[k]).match(/No\.\s*(\d+)/i);
+            if (m) { var n = parseInt(m[1], 10); if (!isNaN(n)) { no = n; break; } }
+          }
+          sc += (no !== null) ? Math.max(0, 1000 - no) : 0;
+          matchedScores.push(sc);
+        }
+      }
+
+      if (matchedScores.length === filtered.length) {
+        const idx = filtered.map((_, idxI) => idxI);
+        idx.sort((a, b) => matchedScores[b] - matchedScores[a]);
+        currentSearchResults = idx.map(idxI => filtered[idxI]);
+      } else {
+        currentSearchResults = filtered;
+      }
       
       currentSearchPage = 1;
       currentSearchQuery = q;
@@ -4793,20 +4868,10 @@ async function toggleCard(headerEl) {
       const h = findHadith(id);
       if (h) {
         try {
+          // 1. Pastikan data chunk utama hadis ini tersedia (sanad, matan, ulama, hukum)
           await ensureHadithDetails(h);
-          // PENTING - urutan: PARALLEL_INDEX harus dimuat LEBIH DULU.
-          // Sebelumnya pemuatan index dilakukan SETELAH baris ini, sehingga
-          // findParallelRiwayat() selalu mengembalikan daftar kosong dan pohon
-          // jalur (tasyjir) tidak pernah tergambar di desktop maupun mobile.
-          await ensureParallelIndexLoaded().catch(() => null);
-          // Muat detail hadis pembanding agar sanad-nya tersedia.
-          await muatDetailJalurParalel(h, 8);
-          // Muat silsilah rantai turats Harf (Tasyjir Turuq)
-          await muatSilsilahHarf(h).catch(() => null);
-          // Preload data penilaian perawi (Jarh wa Ta'dil) dari ulama mu'tamad
-          await muatJarhSanadHadis(h).catch(() => null);
           
-          // Re-render detail content with full data (hukum_detail, mukhrij, sanad, etc.)
+          // Re-render preview text jika diperlukan
           const q = typeof currentSearchQuery !== 'undefined' ? currentSearchQuery : "";
           const headerArEl = card.querySelector('.hadis-text.arabic');
           const headerTrEl = card.querySelector('.hadis-trans');
@@ -4818,39 +4883,53 @@ async function toggleCard(headerEl) {
             headerTrEl.innerHTML = `"${q ? highlightIndonesian(shortText, q) : escapeHtml(shortText)}"`;
           }
           
+          // 2. Render KONTEN UTAMA SEGERA tanpa menunggu jalur paralel/jarh
           const content = buildCardDetailContent(h, q);
           det.innerHTML = content;
           det.setAttribute('data-loaded', 'true');
-          // Fase 21 (v133): rantai sanad muncul bertahap (no-op bila animasi mati).
+          
+          // Fase 21 (v133): rantai sanad muncul bertahap
           try {
             if (window.SaungAnim && window.SaungAnim.enabled) window.SaungAnim.revealOrbChain(det);
           } catch (_) {}
-          // CRITICAL: Force active tab visible via inline style
+          
+          // Force active tab visible
           const firstPanel = det.querySelector('.tab-panel.active') || det.querySelector('.tab-panel-sanad') || det.querySelector('.tab-panel');
           if (firstPanel) firstPanel.style.display = 'block';
           const firstBtn = det.querySelector('.tab-btn.active') || det.querySelector('.tab-btn');
           if (firstBtn) { firstBtn.classList.add('active'); firstBtn.style.fontWeight = '700'; }
-          // Resolve transliterations inside the newly rendered tabs
           resolveTransliterationPlaceholders();
-          // Lazy-load verifikasi resmi sunnah.com per kitab (badge muncul setelah siap)
           renderMukhrijVerification(h, det);
-          // Lazy-load parallel index in background to populate takhrij cross-references
-          ensureParallelIndexLoaded().then(() => {
-            const curDet = card.querySelector('.card-detail');
-            if (curDet && curDet === det && document.body.contains(det)) {
-              try {
+          
+          // 3. Muat data sekunder (Jalur Paralel, Silsilah Harf, Jarh wa Ta'dil) di background
+          (async () => {
+            try {
+              await ensureParallelIndexLoaded().catch(() => null);
+              await muatDetailJalurParalel(h, 8).catch(() => null);
+              await muatSilsilahHarf(h).catch(() => null);
+              await muatJarhSanadHadis(h).catch(() => null);
+              
+              const curDet = card.querySelector('.card-detail');
+              if (curDet && curDet === det && curDet.classList.contains('open') && document.body.contains(det)) {
                 const takhrijTab = det.querySelector('.tab-panel-takhrij');
+                const sanadTab = det.querySelector('.tab-panel-sanad');
+                const newContent = buildCardDetailContent(h, q);
+                const tmpDiv = document.createElement('div');
+                tmpDiv.innerHTML = newContent;
                 if (takhrijTab) {
-                  const newContent = buildCardDetailContent(h, q);
-                  const tmpDiv = document.createElement('div');
-                  tmpDiv.innerHTML = newContent;
                   const newTakhrij = tmpDiv.querySelector('.tab-panel-takhrij');
                   if (newTakhrij) takhrijTab.innerHTML = newTakhrij.innerHTML;
-                  resolveTransliterationPlaceholders();
                 }
-              } catch(e) {}
+                if (sanadTab) {
+                  const newSanad = tmpDiv.querySelector('.tab-panel-sanad');
+                  if (newSanad) sanadTab.innerHTML = newSanad.innerHTML;
+                }
+                resolveTransliterationPlaceholders();
+              }
+            } catch (bgErr) {
+              console.warn('[toggleCard] background enrichment error:', bgErr);
             }
-          });
+          })();
         } catch (err) {
           det.innerHTML = `
             <div class="api-notice" style="margin: 1.5rem auto; text-align: center; color: var(--grade-maudu-text);">
@@ -6649,36 +6728,35 @@ async function openHadithFromJelajah(id, skipPush = false) {
   if (loadingView) loadingView.style.display = 'none';
   container.style.display = 'block';
   let hadis = findHadith(id);
-  if (!hadis || !hadis.arabic) {
-    // Show instant skeleton while loading single chunk
-    container.innerHTML = `
-      <div class="result-card-skeleton" style="max-width:800px; margin:1.5rem auto; padding:2.5rem 1.5rem; border-radius: var(--radius-xl); border:1px solid var(--studio-border); background:var(--studio-surface); text-align:center;">
-        <div style="width: 36px; height: 36px; border: 3px solid var(--studio-accent-border); border-top-color: var(--studio-accent); border-radius: 50%; animation: db-spin 0.8s linear infinite; margin: 0 auto 14px;"></div>
-        <div style="font-size: 14px; font-weight: 600; color: var(--studio-muted);">Memuat Hadis #${id}...</div>
-      </div>`;
-    const numId = parseInt(id, 10);
-    if (!isNaN(numId)) {
-      try {
-        const dummy = { id: numId };
-        const full = await ensureHadithDetails(dummy);
-        if (full && (full.arabic || full.terjemah)) {
-          hadis = full;
-          HADIS_ID_MAP[numId] = full;
-        }
-      } catch (e) {
-        console.warn("Direct chunk load for hadith failed:", e);
+  const numId = parseInt(id, 10);
+  
+  // Selalu tampilkan skeleton seketika agar tidak ada jeda / teks lama
+  container.innerHTML = `
+    <div class="result-card-skeleton" style="max-width:800px; margin:1.5rem auto; padding:2.5rem 1.5rem; border-radius: var(--radius-xl); border:1px solid var(--studio-border); background:var(--studio-surface); text-align:center;">
+      <div style="width: 36px; height: 36px; border: 3px solid var(--studio-accent-border); border-top-color: var(--studio-accent); border-radius: 50%; animation: db-spin 0.8s linear infinite; margin: 0 auto 14px;"></div>
+      <div style="font-size: 14px; font-weight: 600; color: var(--studio-muted);">Memuat Hadis #${id}...</div>
+    </div>`;
+
+  // Pastikan data detail chunk lengkap termuat (sanad, mukhrij, ulama, hukum_detail)
+  if (!hadis || !hadis.sanad || hadis.sanad.length === 0) {
+    const dummy = hadis || { id: numId };
+    try {
+      const full = await ensureHadithDetails(dummy);
+      if (full && (full.arabic || full.terjemah)) {
+        hadis = full;
+        if (!isNaN(numId)) HADIS_ID_MAP[numId] = full;
       }
+    } catch (e) {
+      console.warn("Direct chunk load for hadith failed:", e);
     }
   }
+
   if (!hadis && !isDatabaseLoaded) {
-    container.innerHTML = `
-      <div class="empty" style="padding: 40px 20px;">
-        <div style="width: 50px; height: 50px; border: 3px solid rgba(0,0,0,0.1); border-top-color: var(--studio-accent); border-radius: 50%; animation: db-spin 1s linear infinite; margin: 0 auto 20px;"></div>
-        <h3>Memuat Detail Hadis...</h3>
-      </div>`;
     await loadHadisDatabase();
     hadis = findHadith(id);
+    if (hadis) await ensureHadithDetails(hadis).catch(() => null);
   }
+
   if (!hadis) {
     isOpeningHadithDetail = false;
     container.innerHTML = `
@@ -6692,134 +6770,80 @@ async function openHadithFromJelajah(id, skipPush = false) {
       </div>`;
     return;
   }
-  if (hadis) {
-  
-    
-    // Add back button. Priority: history stack, then active book in Jelajah.
-    let backBtnHtml = "";
-    if (resultsNavigationStack.length > 1) {
-      backBtnHtml = `
-        <div style="margin-bottom: 1.5rem; display: flex;">
-          <button class="back-btn" onclick="popNavigationStack()">
-            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" style="margin-inline-end:2px"><line x1="19" y1="12" x2="5" y2="12"></line><polyline points="12 19 5 12 12 5"></polyline></svg>
-            Kembali
-          </button>
-        </div>
-      `;
-    } else if (selectedBookName !== null) {
-      backBtnHtml = `
-        <div style="margin-bottom: 1.5rem; display: flex;">
-          <button class="back-btn" onclick="showPage('jelajah', true)">
-            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" style="margin-inline-end:2px"><line x1="19" y1="12" x2="5" y2="12"></line><polyline points="12 19 5 12 12 5"></polyline></svg>
-            Kembali ke Daftar Hadis (${selectedBookName})
-          </button>
-        </div>
-      `;
+
+  // Add back button. Priority: history stack, then active book in Jelajah.
+  let backBtnHtml = "";
+  if (resultsNavigationStack.length > 1) {
+    backBtnHtml = `
+      <div style="margin-bottom: 1.5rem; display: flex;">
+        <button class="back-btn" onclick="popNavigationStack()">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" style="margin-inline-end:2px"><line x1="19" y1="12" x2="5" y2="12"></line><polyline points="12 19 5 12 12 5"></polyline></svg>
+          Kembali
+        </button>
+      </div>
+    `;
+  } else if (selectedBookName !== null) {
+    backBtnHtml = `
+      <div style="margin-bottom: 1.5rem; display: flex;">
+        <button class="back-btn" onclick="showPage('jelajah', true)">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" style="margin-inline-end:2px"><line x1="19" y1="12" x2="5" y2="12"></line><polyline points="12 19 5 12 12 5"></polyline></svg>
+          Kembali ke Daftar Hadis (${selectedBookName})
+        </button>
+      </div>
+    `;
+  }
+
+  const header = `<div class="section-label">Menampilkan Detail Hadis Pilihan</div>`;
+
+  // Render card template dengan data LENGKAP secara instan
+  const cardHtml = buildCard(hadis);
+  container.innerHTML = backBtnHtml + header + cardHtml;
+  resolveTransliterationPlaceholders();
+
+  const card = container.querySelector('.result-card');
+  if (card) {
+    const det = card.querySelector('.card-detail');
+    const tog = card.querySelector('.card-toggle');
+    if (det && tog) {
+      det.style.display = 'block';
+      det.classList.add('open');
+      tog.classList.add('open');
+      const firstPanel = det.querySelector('.tab-panel.active') || det.querySelector('.tab-panel-sanad') || det.querySelector('.tab-panel');
+      if (firstPanel) firstPanel.style.display = 'block';
+      const firstBtn = det.querySelector('.tab-btn.active') || det.querySelector('.tab-btn');
+      if (firstBtn) { firstBtn.classList.add('active'); firstBtn.style.fontWeight = '700'; }
     }
-    
-    const header = `<div class="section-label">Menampilkan Detail Hadis Pilihan</div>`;
-    
-    // CRITICAL FIX: Load chunk data SEBELUM render card
-    // Sehingga hukum_detail, mukhrij, sanad sudah tersedia saat buildCard dipanggil
-    try {
-      await ensureHadithDetails(hadis);
-      await muatSilsilahHarf(hadis).catch(() => null);
-      await muatJarhSanadHadis(hadis).catch(() => null);
-    } catch (e) {
-      console.warn('[openHadithFromJelajah] chunk load gagal, render dengan slim data:', e.message);
-    }
-    
-    // Render card template dengan data LENGKAP (bukan slim!)
-    const cardHtml = buildCard(hadis);
-    container.innerHTML = backBtnHtml + header + cardHtml;
-    
-    resolveTransliterationPlaceholders();
-    
-    const card = container.querySelector('.result-card');
-    if (card) {
-      const det = card.querySelector('.card-detail');
-      const tog = card.querySelector('.card-toggle');
-      if (det && tog) {
-        det.style.display = 'block';
-        det.classList.add('open');
-        tog.classList.add('open');
-        const firstPanel = det.querySelector('.tab-panel.active') || det.querySelector('.tab-panel-sanad') || det.querySelector('.tab-panel');
-        if (firstPanel) firstPanel.style.display = 'block';
-        const firstBtn = det.querySelector('.tab-btn.active') || det.querySelector('.tab-btn');
-        if (firstBtn) { firstBtn.classList.add('active'); firstBtn.style.fontWeight = '700'; }
-      }
-      
-      // Load details asynchronously if not already loaded
-      const hasDetails = !!(hadis.sanad && hadis.ulama && hadis.mukhrij);
-      if (!hasDetails) {
-        try {
-          await ensureHadithDetails(hadis);
-          // Urutan penting: muat PARALLEL_INDEX lebih dulu, baru cari pembanding.
-          await ensureParallelIndexLoaded().catch(() => null);
-          // Muat detail pembanding agar jalur sanad & pohon tasyjir bisa dihitung.
-          await muatDetailJalurParalel(hadis, 8);
-          await muatSilsilahHarf(hadis).catch(() => null);
-          await muatJarhSanadHadis(hadis).catch(() => null);
-          
-          // Update the card header preview texts with the full texts
-          const q = typeof currentSearchQuery !== 'undefined' ? currentSearchQuery : "";
-          const headerArEl = card.querySelector('.hadis-text.arabic');
-          const headerTrEl = card.querySelector('.hadis-trans');
-          if (headerArEl && hadis.arabic) {
-            headerArEl.innerHTML = q ? highlightArabic(hadis.arabic, q) : escapeHtml(hadis.arabic);
+    renderMukhrijVerification(hadis, det);
+
+    // Muat data pengayaan sekunder (Jalur Paralel, Silsilah Harf, Jarh wa Ta'dil) di background
+    (async () => {
+      try {
+        await ensureParallelIndexLoaded().catch(() => null);
+        await muatDetailJalurParalel(hadis, 8).catch(() => null);
+        await muatSilsilahHarf(hadis).catch(() => null);
+        await muatJarhSanadHadis(hadis).catch(() => null);
+
+        const curDet = card.querySelector('.card-detail');
+        if (curDet && curDet === det && curDet.classList.contains('open') && document.body.contains(det)) {
+          const takhrijTab = det.querySelector('.tab-panel-takhrij');
+          const sanadTab = det.querySelector('.tab-panel-sanad');
+          const newContent = buildCardDetailContent(hadis, "");
+          const tmpDiv = document.createElement('div');
+          tmpDiv.innerHTML = newContent;
+          if (takhrijTab) {
+            const newTakhrij = tmpDiv.querySelector('.tab-panel-takhrij');
+            if (newTakhrij) takhrijTab.innerHTML = newTakhrij.innerHTML;
           }
-          if (headerTrEl && hadis.terjemah) {
-            const shortText = potongDiBatasKata(hadis.terjemah, 130);
-            headerTrEl.innerHTML = `"${q ? highlightIndonesian(shortText, q) : escapeHtml(shortText)}"`;
+          if (sanadTab) {
+            const newSanad = tmpDiv.querySelector('.tab-panel-sanad');
+            if (newSanad) sanadTab.innerHTML = newSanad.innerHTML;
           }
-          
-          const content = buildCardDetailContent(hadis, q);
-          det.innerHTML = content;
-          det.setAttribute('data-loaded', 'true');
-          // Fase 21 (v133): rantai sanad muncul bertahap (no-op bila animasi mati).
-          try {
-            if (window.SaungAnim && window.SaungAnim.enabled) window.SaungAnim.revealOrbChain(det);
-          } catch (_) {}
-          // CRITICAL: Force active tab visible via inline style
-          const firstPanel2 = det.querySelector('.tab-panel.active') || det.querySelector('.tab-panel-sanad') || det.querySelector('.tab-panel');
-          if (firstPanel2) firstPanel2.style.display = 'block';
-          const firstBtn2 = det.querySelector('.tab-btn.active') || det.querySelector('.tab-btn');
-          if (firstBtn2) { firstBtn2.classList.add('active'); firstBtn2.style.fontWeight = '700'; }
           resolveTransliterationPlaceholders();
-          // Lazy-load parallel index in idle without blocking main thread
-          const preloadParallel = () => {
-            ensureParallelIndexLoaded().then(() => {
-              const curDet = card.querySelector('.card-detail');
-              if (curDet && curDet === det && document.body.contains(det)) {
-                try {
-                  const content2 = buildCardDetailContent(hadis, q);
-                  det.innerHTML = content2;
-                  det.setAttribute('data-loaded', 'true');
-                  // CRITICAL: Force active tab visible after parallel re-render
-                  const fp3 = det.querySelector('.tab-panel.active') || det.querySelector('.tab-panel-sanad') || det.querySelector('.tab-panel');
-                  if (fp3) fp3.style.display = 'block';
-                  resolveTransliterationPlaceholders();
-                } catch(e) { console.warn('[parallel re-render error]', e); }
-              }
-            }).catch(() => {});
-          };
-          if ('requestIdleCallback' in window) {
-            requestIdleCallback(preloadParallel, { timeout: 6000 });
-          } else {
-            setTimeout(preloadParallel, 4000);
-          }
-        } catch (err) {
-          console.error('[openHadithFromJelajah] detail load error:', err);
-          det.innerHTML = `
-            <div class="api-notice" style="margin: 1.5rem auto; text-align: center; color: var(--grade-maudu-text);">
-              Gagal memuat detail: ${err.message}. Ketuk untuk coba lagi.
-              <button onclick="openHadithFromJelajah('${hadis.id}')" style="margin-top:10px;padding:8px 16px;border-radius: var(--radius-md);background:var(--studio-accent);color:var(--on-accent);border:none;cursor:pointer;font-weight:600;">Coba Lagi</button>
-            </div>
-          `;
-          det.setAttribute('data-loaded', 'false');
         }
+      } catch (bgErr) {
+        console.warn('[openHadithFromJelajah] background enrichment error:', bgErr);
       }
-    }
+    })();
   }
   isOpeningHadithDetail = false;
 }
@@ -8773,15 +8797,34 @@ function saveChunkToIndexedDB(chunkIdx, data) {
 function processSearchIndex(indexData) {
   if (!Array.isArray(indexData) || indexData.length === 0) return;
   
-  // Auto-detect format:
-  // 1) compact index (keys: i,s,r,c,a,t)
-  // 2) slim json index (keys: i,t,s,k,n) - teks Arab/rawi dipecah di FTS/chunks
-  // 3) full database (keys: id,status,sources,...)
   const sample = indexData[0];
-  const isCompact = ('i' in sample && 'a' in sample && !('id' in sample));
-  const isSlimJson = ('i' in sample && 't' in sample && 's' in sample && !('id' in sample) && !('a' in sample));
+  const isV185 = ('i' in sample && 's' in sample && 'a' in sample && 't' in sample && 'c' in sample);
+  const isCompact = ('i' in sample && 'a' in sample && !('id' in sample) && !isV185);
+  const isSlimJson = ('i' in sample && 't' in sample && 's' in sample && !('id' in sample) && !('a' in sample) && !isV185);
   
-  if (isCompact) {
+  if (isV185) {
+    HADIS_DB = indexData.map(x => {
+      const srcList = x.s ? [x.s] : [];
+      let st = 'sahih';
+      if (x.c === 'hs') st = 'hasan_sahih';
+      else if (x.c === 'h') st = 'hasan';
+      else if (x.c === 'd') st = 'dhaif';
+      else if (x.c === 'm') st = 'maudu';
+      return {
+        id: x.i,
+        status: st,
+        rawi_awal: '',
+        sources: srcList,
+        arabic: x.a || '',
+        terjemah: x.t || '',
+        _normArabic: x.a || '',
+        _normTerjemah: x.t ? normalizeIndonesian(x.t) : '',
+        _normRawiAwal: '',
+        _normSources: srcList.map(s => normalizeIndonesian(s))
+      };
+    });
+    console.log("processSearchIndex: format V185 terintegrasi terdeteksi, total:", HADIS_DB.length);
+  } else if (isCompact) {
     HADIS_DB = indexData.map(x => ({
       id: x.i,
       status: x.s === 's' ? 'sahih' : (x.s === 'h' ? 'hasan' : (x.s === 'd' ? 'dhaif' : (x.s === 'm' ? 'maudu' : 'hasan_sahih'))),
@@ -8896,7 +8939,7 @@ async function loadHadisDatabase() {
   try {
     setLoadProgress(15, "Menghubungkan ke server database...");
     setLoadProgress(40, "Mengambil database hadis (versi ringan)...");
-    const response = await fetch('hadis_search_index_slim.json');
+    const response = await fetch(getAppRoot() + 'hadis_search_index_slim.json');
     if (response.ok) {
       // Use ReadableStream to monitor progress
       const reader = response.body.getReader();
@@ -9209,7 +9252,12 @@ function openRoute() {
   }
   if (!boot) return;
   try {
-    if (boot.view === 'hadis') openHadithFromJelajah(String(boot.id), true);
+    if (boot.view === 'hadis') {
+      openHadithFromJelajah(String(boot.id), true);
+      const sc = document.getElementById('seo-content');
+      if (sc) sc.remove();
+      return;
+    }
     else if (boot.view === 'kitab') { showPage('jelajah'); selectBook(KITAB_DISPLAY[boot.kode] || boot.kode); }
     else if (boot.view === 'perawi') { showPage('perawi'); }
   } catch (e) { console.warn('route boot gagal:', e); }

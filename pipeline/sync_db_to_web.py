@@ -133,13 +133,10 @@ def sync_to_web(apply=False):
                 updated_fawaid_total += 1
                 chunk_modified = True
 
-            # Sinkronkan sanad mutakhir
+            # Sinkronkan sanad mutakhir (termasuk jika nama_ar / nama_translit diperbarui)
             if hid in sanad_master and sanad_master[hid]:
                 curr_sanad = h.get('sanad') or []
-                # Bandingkan apakah rawi_id berbeda
-                curr_ids = [s.get('id') for s in curr_sanad if isinstance(s, dict)]
-                new_ids = [s.get('id') for s in sanad_master[hid]]
-                if curr_ids != new_ids:
+                if curr_sanad != sanad_master[hid]:
                     h['sanad'] = sanad_master[hid]
                     updated_sanad_total += 1
                     chunk_modified = True

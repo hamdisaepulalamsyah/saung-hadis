@@ -44,7 +44,23 @@ Proyek ini mengadopsi **`Vibecoding_UI_Design_System_Blueprint.md`** sebagai sum
 3. **Skala Spasi & Grid:** Mengikuti basis kelipatan 4px (`4px`, `8px`, `12px`, `16px`, `24px`, `32px`). Tidak ada margin/padding sembarangan (hindari 13px, 17px, 21px).
 4. **Tipografi Berstandar Turats:** Latin menggunakan *Plus Jakarta Sans* / *Inter* dengan bobot terukur (400, 500, 600, 700); teks Arab menggunakan *Amiri* / *Scheherazade New* dengan `line-height: 1.75–1.85` yang lega untuk kemudahan membaca harakat.
 5. **Format Fawā'id Terstruktur:** Konten faedah hadis wajib diparsing rapi menjadi subbagian tematik (*Asbāb al-Wurūd*, *Fawā'id Fiqhiyyah*, *Fawā'id Tarbawiyyah & Adab*) dengan penomoran badge rapi dan judul berbobot tebal (`strong`), tidak boleh di-escape sebagai teks markdown mentah (`##` / `**`).
-6. **Standar Aksesibilitas & UI v91 (DesignMeter Compliant):** Mengadopsi gaya visual *NgodingPakeAI.com* (DM Sans, border presisi 2px solid, palet Charcoal Slate & Warm Amber), kontras WCAG AA/AAA (`--studio-primary: #f8fafc`, `--studio-secondary: #cbd5e1`, `--studio-accent-cta: #c2410c`), touch targets interaktif wajib `>= 44px`, fixed mobile bottom nav bar dengan padding clearance `body` / `.main`, serta zero layout overlap.
+
+## Panduan Eksekusi Ramah Resource (Low-Resource Environment Guidelines)
+
+Host machine memiliki spesifikasi hemat daya (Dual-Core AMD A4, 4 GB RAM). Setiap agen/AI wajib mematuhi protokol eksekusi berikut:
+1. **Prioritaskan Pengujian Unit/Logic Ringan**:
+   - Untuk memvalidasi logika pencarian, indeks hadis, atau routing, gunakan pengujian berbasis Node/fetch langsung (`test_pure_search.js`, script HTTP/evaluasi logic) tanpa menyalakan browser utuh.
+2. **Aturan Uji Browser (Puppeteer/Playwright)**:
+   - Gunakan browser automation HANYA jika mutlak diperlukan untuk verifikasi render visual DOM.
+   - Wajib selalu menyertakan flag penghemat GPU:
+     `['--no-sandbox', '--disable-setuid-sandbox', '--disable-gpu', '--disable-dev-shm-usage', '--disable-software-rasterizer', '--mute-audio', '--no-first-run']`
+   - Wajib mendeklarasikan `let browser;` di luar blok `try`, dan di blok `finally` wajib memanggil pembersihan:
+     ```javascript
+     if (browser) await browser.close();
+     server.close(() => process.exit(0));
+     ```
+3. **Jangan Membuka Banyak Sesi Paralel**:
+   - Jalankan tugas pengujian secara sequential (satu per satu), jangan biarkan proses lama menggantung sebelum melangkah ke proses berikutnya.
 
 <!-- ngodingpakeai:skill:start -->
 # NgodingPakeAI — Codebase Sync

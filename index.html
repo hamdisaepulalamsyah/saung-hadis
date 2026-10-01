@@ -817,10 +817,10 @@
   </div>
 </footer>
 
-<script src="anim.js?v=184" defer></script>
-<script src="saranEjaan.js?v=184" defer></script>
-<script src="perpustakaan_db.js?v=184" defer></script>
-<script src="app.js?v=184" defer></script>
+<script src="anim.js?v=185" defer></script>
+<script src="saranEjaan.js?v=185" defer></script>
+<script src="perpustakaan_db.js?v=185" defer></script>
+<script src="app.js?v=185" defer></script>
 
 <!-- Mobile Bottom Navigation (Streamlined 5 Core Tabs) -->
 <nav class="mobile-bottom-nav">
@@ -1004,28 +1004,17 @@
   </div>
 </div>
 
-<!-- Aggressive SW Cache Synchronizer (v150) -->
+<!-- Cache Synchronizer (v186) -->
 <script>
 (function() {
-  var EXPECTED_SW = "saung-hadis-cache-v177";
+  var EXPECTED_SW = "saung-hadis-cache-v186";
   var saved = localStorage.getItem("sw_version");
   if (saved !== EXPECTED_SW) {
     localStorage.setItem("sw_version", EXPECTED_SW);
     if ('caches' in window) {
       caches.keys().then(function(names) {
         return Promise.all(names.map(function(n) { return caches.delete(n); }));
-      }).then(function() {
-        if ('serviceWorker' in navigator) {
-          navigator.serviceWorker.getRegistrations().then(function(regs) {
-            for (var r of regs) r.unregister();
-            location.reload(true);
-          });
-        } else {
-          location.reload(true);
-        }
       });
-    } else {
-      location.reload(true);
     }
   }
 })();
