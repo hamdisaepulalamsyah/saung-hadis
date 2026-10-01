@@ -4,11 +4,11 @@ echo   MENGUNGGAH PEMBARUAN SAUNG HADIS KE GITHUB (ONLINE)
 echo ======================================================
 echo.
 echo Menambahkan file kode dan aset baru...
-git add index.html index.css app.js sw.js rawi_bios.js manifest.json perpustakaan_db.json perpustakaan_db.js status.json vercel.json hadith_library_bg.webp icon_512.png .gitignore .vercelignore admin/server.py chunks/jarh_*.json chunks/silsilah_*.json
+git add index.html index.css app.js searchWorker.js sw.js rawi_bios.js status.json hadis_search_index_slim.json chunks/chunk_*.json chunks/chunk_*.js pipeline/apply_sanitasi_mubhamat.py pipeline/apply_top100_enrichment.py pipeline/sync_db_to_web.py AGENTS.md
 
 echo.
 echo Membuat commit perubahan...
-git commit -m "feat(audit): Al-Kasyif 9Router Deep-Audit Console, fix Nabi/Malik rawi mapping, graceful fawaid, and v77"
+git commit -m "feat(database): v186 - Sanitasi 115 rawi mubhamat, pengayaan nama Arab baku Top 100 rijal, dan perbaikan detail hadis instan"
 
 echo.
 echo Mengirim ke GitHub (branch: main)...
