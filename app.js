@@ -1681,6 +1681,7 @@ function findParallelRiwayat(h) {
     const utamaRawi = normalizeRawiAwal(h.rawi_awal || (h.sanad && h.sanad[1] ? h.sanad[1].name_translit : ''));
     for (const [pid, sim] of entries) {
       if (isSeen(pid)) continue;
+      if (typeof sim === 'number' && sim < 0.60) continue;
       const other = HADIS_ID_MAP[pid] || findHadith(pid);
       if (!other) continue;
       markSeen(pid);

@@ -33,7 +33,8 @@ SELECT t.hadis_a, t.hadis_b, t.tipe, t.skor, t.data_status, h2.status_lama, m.ki
 FROM takhrij t JOIN hadis h2 ON h2.id = t.hadis_b
 LEFT JOIN mukhrij m ON m.id = (
   SELECT m2.id FROM mukhrij m2 WHERE m2.hadis_id = t.hadis_b LIMIT 1)
-WHERE (t.tipe='sesumber' OR (t.tipe='mirip_teks' AND t.skor >= 0.7)) AND t.data_status<>'draft'
+WHERE ((t.tipe='sesumber' AND t.skor >= 0.5) OR (t.tipe='mirip_teks' AND t.skor >= 0.65)) 
+  AND t.data_status NOT IN ('draft', 'ditolak_matan_berbeda')
 '''
 for a, b, tipe, skor, status, status_b, kname, kno in con.execute(q):
     takhrij.setdefault(a, []).append({'id': b, 'tipe': tipe, 'skor': round(skor or 0, 2),
@@ -114,7 +115,8 @@ for hid in all_hids:
     }
 gdir = os.path.join(ROOT, 'etalase', 'g')
 os.makedirs(gdir, exist_ok=True)
-for ci, mapping in G.items():
+for ci in range(80):
+    mapping = G.get(ci, {})
     with open(os.path.join(gdir, f'eta_{ci}.js'), 'w', encoding='utf-8') as fjs:
         fjs.write('if (typeof HADIS_ETA === "undefined") HADIS_ETA = {};\n')
         fjs.write(f'HADIS_ETA[{ci}] = ')
