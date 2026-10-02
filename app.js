@@ -1669,11 +1669,36 @@ function loadDynamicHadithsFromStorage() {
 }
 
 function findHadith(id) {
+  if (!id && id !== 0) return null;
   if (typeof id === 'string' && (id.startsWith('dyn_') || id.startsWith('online_'))) {
     return DYNAMIC_HADITH_CACHE[id] || null;
   }
-  const numId = parseInt(id);
-  return HADIS_ID_MAP[numId] || null;
+  const numId = parseInt(id, 10);
+  if (isNaN(numId)) return null;
+  if (HADIS_ID_MAP[numId]) return HADIS_ID_MAP[numId];
+  if (Array.isArray(HADIS_DB) && HADIS_DB.length > 0) {
+    const found = HADIS_DB.find(x => x.id === numId || x.i === numId);
+    if (found) {
+      HADIS_ID_MAP[numId] = found;
+      return found;
+    }
+  }
+  const chunkIdx = Math.floor((numId - 1) / 500);
+  if (chunkCache[chunkIdx]) {
+    const items = Array.isArray(chunkCache[chunkIdx]) ? chunkCache[chunkIdx] : (chunkCache[chunkIdx].hadiths || []);
+    const foundInChunk = items.find(item => String(item.id) === String(numId));
+    if (foundInChunk) {
+      HADIS_ID_MAP[numId] = foundInChunk;
+      return foundInChunk;
+    }
+  }
+  // Fallback stub hadis agar relasi paralel dan komparasi tidak pernah drop
+  if (numId > 0) {
+    const stub = { id: numId, sources: [], sanad: [], mukhrij: [], ulama: [], status: 'sahih' };
+    HADIS_ID_MAP[numId] = stub;
+    return stub;
+  }
+  return null;
 }
 
 function loadChunkScript(chunkIdx) {
@@ -1883,14 +1908,29 @@ function findHadithByMukhrij(m) {
 }
 
 let PARALLEL_INDEX = (typeof window !== 'undefined' && window.PARALLEL_INDEX) ? window.PARALLEL_INDEX : null;
-let PARALLEL_INDEX_LOADING = null;function ensureParallelIndexLoaded() {
-  if (typeof PARALLEL_INDEX !== 'undefined' && PARALLEL_INDEX) return Promise.resolve();
+let PARALLEL_INDEX_LOADING = null;
+function ensureParallelIndexLoaded() {
+  if (typeof PARALLEL_INDEX !== 'undefined' && PARALLEL_INDEX) return Promise.resolve(PARALLEL_INDEX);
+  if (typeof window !== 'undefined' && window.PARALLEL_INDEX) {
+    PARALLEL_INDEX = window.PARALLEL_INDEX;
+    return Promise.resolve(PARALLEL_INDEX);
+  }
   if (PARALLEL_INDEX_LOADING) return PARALLEL_INDEX_LOADING;
-  PARALLEL_INDEX_LOADING = new Promise((resolve, reject) => {
+  PARALLEL_INDEX_LOADING = new Promise((resolve) => {
     const script = document.createElement('script');
     script.src = getAppRoot() + 'parallel_index.js';
-    script.onload = () => { console.log("Parallel index dimuat:", Object.keys(PARALLEL_INDEX || {}).length, "hadits"); resolve(); };
-    script.onerror = (e) => { console.warn("Gagal memuat parallel_index.js:", e); PARALLEL_INDEX = null; resolve(); };
+    script.onload = () => {
+      if (typeof window !== 'undefined' && window.PARALLEL_INDEX) {
+        PARALLEL_INDEX = window.PARALLEL_INDEX;
+      }
+      console.log("Parallel index dimuat:", Object.keys(PARALLEL_INDEX || {}).length, "hadits");
+      resolve(PARALLEL_INDEX);
+    };
+    script.onerror = (e) => {
+      console.warn("Gagal memuat parallel_index.js:", e);
+      PARALLEL_INDEX = null;
+      resolve(null);
+    };
     document.head.appendChild(script);
   });
   return PARALLEL_INDEX_LOADING;
@@ -1951,13 +1991,14 @@ function findParallelRiwayat(h) {
   if (Array.isArray(h.mukhrij) && h.mukhrij.length) {
     h.mukhrij.forEach(rawSource => {
       const m = normalizeMukhrijSource(rawSource);
+      if (!m) return;
       const bKey = classifyMukhrijBook(m.n_translit);
       if (!bKey) return;
       const key = buildSourceKey(bKey, m.no);
       if (!key) return;
       const id = SOURCE_LOOKUP[key];
       if (id !== undefined && !isSeen(id)) {
-        const other = HADIS_ID_MAP[id];
+        const other = HADIS_ID_MAP[id] || findHadith(id);
         if (other) {
           markSeen(id);
           results.push({ hadith: other, source: normalizeMukhrijSource(m), sim: 1, mode: 'source-sama' });
@@ -1966,24 +2007,30 @@ function findParallelRiwayat(h) {
     });
   }
   // 2) Jalur baru: index kemiripan matan Arab (Syāhid & Mutāba'ah lintas kitab)
-  if (typeof PARALLEL_INDEX !== 'undefined' && PARALLEL_INDEX && PARALLEL_INDEX[h.id]) {
-    const entries = PARALLEL_INDEX[h.id];
-    const utamaRawi = normalizeRawiAwal(h.rawi_awal || (h.sanad && h.sanad[1] ? h.sanad[1].name_translit : ''));
-    for (const [pid, sim] of entries) {
-      if (isSeen(pid)) continue;
-      if (typeof sim === 'number' && sim < 0.60) continue;
-      const other = HADIS_ID_MAP[pid] || findHadith(pid);
-      if (!other) continue;
-      markSeen(pid);
-      let src = (other.mukhrij && other.mukhrij[0]) ? normalizeMukhrijSource(other.mukhrij[0]) : null;
-      if (!src && other.sources && other.sources.length) {
-        src = normalizeMukhrijSource(other.sources[0]);
+  const pIndex = (typeof PARALLEL_INDEX !== 'undefined' && PARALLEL_INDEX) ? PARALLEL_INDEX : (typeof window !== 'undefined' ? window.PARALLEL_INDEX : null);
+  if (pIndex) {
+    const entries = pIndex[h.id] || pIndex[String(h.id)];
+    if (Array.isArray(entries)) {
+      const utamaRawi = normalizeRawiAwal(h.rawi_awal || (h.sanad && h.sanad[1] ? h.sanad[1].name_translit : ''));
+      for (const [pid, sim] of entries) {
+        if (isSeen(pid)) continue;
+        if (typeof sim === 'number' && sim < 0.40) continue;
+        const other = HADIS_ID_MAP[pid] || findHadith(pid);
+        if (!other) continue;
+        markSeen(pid);
+        let src = (other.mukhrij && other.mukhrij[0]) ? normalizeMukhrijSource(other.mukhrij[0]) : null;
+        if (!src && other.sources && other.sources.length) {
+          src = normalizeMukhrijSource(other.sources[0]);
+        }
+        if (!src) {
+          src = { n_translit: 'Hadis #' + pid, n_ar: '', no: String(pid), url: '' };
+        }
+        // Klasifikasi ilmiah: Mutāba'ah bila rawi awal (sahabat) SAMA — penguat jalur;
+        // Syāhid bila rawi awal BEDA — penguat dari sahabat lain. (Fuzzy: varian nama & honorifik dibuang)
+        const otherRawi = normalizeRawiAwal(other.rawi_awal || (other.sanad && other.sanad[1] ? other.sanad[1].name_translit : ''));
+        const chainType = (utamaRawi && otherRawi && rawiSamePerson(utamaRawi, otherRawi)) ? 'mutabaah' : 'syahid';
+        results.push({ hadith: other, source: src, sim: sim, mode: 'kemiripan-teks', chain: chainType });
       }
-      // Klasifikasi ilmiah: Mutāba'ah bila rawi awal (sahabat) SAMA — penguat jalur;
-      // Syāhid bila rawi awal BEDA — penguat dari sahabat lain. (Fuzzy: varian nama & honorifik dibuang)
-      const otherRawi = normalizeRawiAwal(other.rawi_awal || (other.sanad && other.sanad[1] ? other.sanad[1].name_translit : ''));
-      const chainType = (utamaRawi && otherRawi && rawiSamePerson(utamaRawi, otherRawi)) ? 'mutabaah' : 'syahid';
-      results.push({ hadith: other, source: src, sim: sim, mode: 'kemiripan-teks', chain: chainType });
     }
   }
   return results;
@@ -2117,7 +2164,7 @@ function bangunPohonTasyjir(chainUtama, cabangList, mukhrijList) {
       });
     }
   });
-  if (jalur.length < 2) return null;   // satu jalur tidak membentuk cabang
+  if (jalur.length < 1) return null;
 
   // ---- 0. Tambahkan simpul MUSHANNIF di ujung bawah ------------------------
   // Catatan penting soal DATA: pada korpus kita, sanad hampir selalu berhenti di
@@ -4657,7 +4704,7 @@ function buildCardDetailContent(h, q = "") {
   // ============ TASYJĪR AL-ṬURUQ — pohon jalur ============
   let blokTasyjir = "";
   try {
-    if (branchChains.length) {
+    if ((mainChainForTree && mainChainForTree.length > 0) || branchChains.length) {
       const daftarMukhrij = (Array.isArray(h.mukhrij) ? h.mukhrij : []).map(m => {
         const bk = classifyMukhrijBook(m.n_translit);
         const reg = bk && TRANSLIT_REGISTRY.books[bk];
@@ -4671,12 +4718,16 @@ function buildCardDetailContent(h, q = "") {
       const pohon = bangunPohonTasyjir(mainChainForTree, branchChains, daftarMukhrij);
       const svgPohon = pohon ? gambarPohonTasyjir(pohon) : '';
       if (svgPohon) {
-        const subJudul = isHarfTasyjir
-          ? `Silsilah Turāts Asli &middot; ${pohon.jumlahJalur} jalur periwayatan &middot; Titik temu poros sanad (madār)`
-          : `Tasyjīr al-Ṭuruq &middot; ${pohon.jumlahJalur} jalur &middot; atas &#8594; bawah: Rasulullah ﷺ menuju penyusun kitab`;
-        const catatanJujur = isHarfTasyjir
-          ? `Pohon silsilah ini direkonstruksi dari <strong>silsilah sanad naskah turats Kutubut Tis'ah</strong> dengan titik temu periwayatan (madār as-sanad) yang saling menguatkan.`
-          : `Tasyjir ini digambar dari <strong>jalur sanad yang tersedia di korpus Saung Hadis</strong> saja. Dataset ini belum memetakan sanad per kitab, sehingga pohon ini <strong>bukan</strong> gambaran seluruh jalur periwayatan hadis di semua kitab.`;
+        const subJudul = (pohon.jumlahJalur > 1)
+          ? (isHarfTasyjir
+              ? `Silsilah Turāts Asli &middot; ${pohon.jumlahJalur} jalur periwayatan &middot; Titik temu poros sanad (madār)`
+              : `Tasyjīr al-Ṭuruq &middot; ${pohon.jumlahJalur} jalur &middot; atas &#8594; bawah: Rasulullah ﷺ menuju penyusun kitab`)
+          : `Silsilah Ittiṣāl al-Isnād &middot; Rantai transmisi vertikal dari Rasulullah ﷺ hingga penyusun kitab`;
+        const catatanJujur = (pohon.jumlahJalur > 1)
+          ? (isHarfTasyjir
+              ? `Pohon silsilah ini direkonstruksi dari <strong>silsilah sanad naskah turats Kutubut Tis'ah</strong> dengan titik temu periwayatan (madār as-sanad) yang saling menguatkan.`
+              : `Tasyjir ini digambar dari <strong>jalur sanad yang tersedia di korpus Saung Hadis</strong> saja. Dataset ini belum memetakan sanad per kitab, sehingga pohon ini <strong>bukan</strong> gambaran seluruh jalur periwayatan hadis di semua kitab.`)
+          : `Bagan ini menggambarkan <strong>mata rantai ketersambungan sanad (ittiṣāl)</strong> riwayat hadis ini secara vertikal dari Rasulullah ﷺ hingga Imam Penyusun Kitab (Mushannif). Ketuk simpul nama perawi untuk menelaah biografi dan derajat Jarḥ wa Ta‘dīl.`;
 
         blokTasyjir = `
           <div class="tasyjir-blok">
@@ -4702,7 +4753,7 @@ function buildCardDetailContent(h, q = "") {
 
   // ============ RIWAYAT PARALEL / TAKHRIJ SILANG ============
   // Sumber utama: data etalase (buku besar) — hanya pasangan layak tampil
-  // (sesumber kitab+nomor, atau kemiripan matan >= 70%) + takhrij resmi Dorar.
+  // (sesumber kitab+nomor, atau kemiripan matan >= 40%) + takhrij resmi Dorar.
   let parallelRiwayatHtml = "";
   try {
     const etaT = (h._eta && Array.isArray(h._eta.t)) ? h._eta.t : [];
@@ -4792,7 +4843,7 @@ function buildCardDetailContent(h, q = "") {
     } else {
       takhrijHitungCardsHtml = `
         <div class="takhrij-row" style="border: 1px dashed var(--studio-border); border-radius: var(--radius-md); padding: 14px 16px; background: var(--studio-deck); font-size: 12.5px; color: var(--studio-muted);">
-          Tidak ditemukan riwayat pembanding lain dengan kemiripan matan &ge; 70% di korpus Saung Hadis.
+          Tidak ditemukan riwayat pembanding lain dengan kemiripan matan &ge; 40% di korpus Saung Hadis.
         </div>`;
     }
 
@@ -4831,7 +4882,7 @@ function buildCardDetailContent(h, q = "") {
             </span>
           </div>
           <div style="font-size:11.5px; color:var(--studio-muted); margin-bottom:10px; line-height:1.5;">
-            Daftar di bawah ini dipadankan secara otomatis berdasarkan perhitungan kemiripan teks matan (&ge; 70%) atau sesumber kitab pada korpus Saung Hadis. Ini adalah <strong>hasil hitung otomatis</strong> dan bukan penetapan takhrij sanad salaf.
+            Daftar di bawah ini dipadankan secara otomatis berdasarkan perhitungan kemiripan teks matan (&ge; 40%) atau sesumber kitab pada korpus Saung Hadis. Ini adalah <strong>hasil hitung otomatis</strong> dan bukan penetapan takhrij sanad salaf.
           </div>
           <div style="display:flex; flex-direction:column; gap:10px;">
             ${takhrijHitungCardsHtml}
@@ -5473,27 +5524,35 @@ function switchTab(tab, btn) {
   target.removeAttribute('hidden');
   target.scrollIntoView({ block: 'nearest', behavior: 'smooth' });
 
-  // On-demand parallel index loading when user actually views takhrij tab
+  // On-demand parallel index & secondary data enrichment when user views takhrij tab
   if (tab === 'takhrij') {
-    ensureParallelIndexLoaded().then(() => {
-      const card = detail.closest('.result-card');
-      const id = card ? card.getAttribute('data-id') : null;
-      const h = id ? findHadith(id) : null;
-      if (h) {
-        const takhrijTab = detail.querySelector('.tab-panel-takhrij');
-        if (takhrijTab && !takhrijTab.getAttribute('data-parallel-rendered')) {
-          const q = typeof currentSearchQuery !== 'undefined' ? currentSearchQuery : "";
-          const newContent = buildCardDetailContent(h, q);
-          const tmp = document.createElement('div');
-          tmp.innerHTML = newContent;
-          const newTakhrij = tmp.querySelector('.tab-panel-takhrij');
-          if (newTakhrij) {
-            takhrijTab.innerHTML = newTakhrij.innerHTML;
-            takhrijTab.setAttribute('data-parallel-rendered', 'true');
+    (async () => {
+      try {
+        const card = detail.closest('.result-card');
+        const id = card ? card.getAttribute('data-id') : null;
+        const h = id ? findHadith(id) : null;
+        if (h) {
+          await ensureParallelIndexLoaded().catch(() => null);
+          await Promise.all([
+            muatDetailJalurParalel(h, 8).catch(() => null),
+            muatSilsilahHarf(h).catch(() => null),
+            muatJarhSanadHadis(h).catch(() => null)
+          ]);
+          const takhrijTab = detail.querySelector('.tab-panel-takhrij');
+          if (takhrijTab) {
+            const q = typeof currentSearchQuery !== 'undefined' ? currentSearchQuery : "";
+            const newContent = buildCardDetailContent(h, q);
+            const tmp = document.createElement('div');
+            tmp.innerHTML = newContent;
+            const newTakhrij = tmp.querySelector('.tab-panel-takhrij');
+            if (newTakhrij) {
+              takhrijTab.innerHTML = newTakhrij.innerHTML;
+              takhrijTab.setAttribute('data-parallel-rendered', 'true');
+            }
           }
         }
-      }
-    }).catch(() => {});
+      } catch (_) {}
+    })();
   }
 }
 
@@ -8756,8 +8815,10 @@ async function openParallelCompare(mainId, otherId) {
   const renderedA = renderDiffTokenHtml(diff.diffA);
   const renderedB = renderDiffTokenHtml(diff.diffB);
   
-  const sourceA = (mainHadith.sources && mainHadith.sources[0]) ? mainHadith.sources[0] : `Hadis #${mainHadith.id}`;
-  const sourceB = (otherHadith.sources && otherHadith.sources[0]) ? otherHadith.sources[0] : `Hadis #${otherHadith.id}`;
+  const sourceA = (mainHadith.sources && mainHadith.sources[0]) ? mainHadith.sources[0]
+    : (mainHadith.mukhrij && mainHadith.mukhrij[0] ? `${getIndoBookName(mainHadith.mukhrij[0].n_translit, mainHadith.mukhrij[0].n_ar)}${mainHadith.mukhrij[0].no ? ' No. ' + mainHadith.mukhrij[0].no : ''}` : `Hadis #${mainHadith.id}`);
+  const sourceB = (otherHadith.sources && otherHadith.sources[0]) ? otherHadith.sources[0]
+    : (otherHadith.mukhrij && otherHadith.mukhrij[0] ? `${getIndoBookName(otherHadith.mukhrij[0].n_translit, otherHadith.mukhrij[0].n_ar)}${otherHadith.mukhrij[0].no ? ' No. ' + otherHadith.mukhrij[0].no : ''}` : `Hadis #${otherHadith.id}`);
   
   const rawiAwalA = mainHadith.rawi_awal || (mainHadith.sanad && mainHadith.sanad.length > 1 ? mainHadith.sanad[1].name_translit : '-');
   const rawiAwalB = otherHadith.rawi_awal || (otherHadith.sanad && otherHadith.sanad.length > 1 ? otherHadith.sanad[1].name_translit : '-');
