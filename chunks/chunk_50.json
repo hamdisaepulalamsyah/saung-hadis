@@ -29,8 +29,8 @@
         "id": 8564
       },
       {
-        "name_ar": "شعبة",
-        "name_translit": "Shuʻbat",
+        "name_ar": "شعبة بن الحجاج بن الورد العتكي",
+        "name_translit": "Syu‘bah ibn al-Ḥajjāj",
         "id": 10483
       },
       {
@@ -93,13 +93,13 @@
         "id": 64
       },
       {
-        "name_ar": "أنس بن مالك",
-        "name_translit": "Anas ibn Mālik",
+        "name_ar": "أنس بن مالك بن النضر الأنصاري الخزرجي رضي الله عنه",
+        "name_translit": "Anas ibn Mālik al-Anṣārī",
         "id": 60
       },
       {
-        "name_ar": "قتادة",
-        "name_translit": "Qtādh",
+        "name_ar": "قتادة بن دعامة السدوسي",
+        "name_translit": "Qatādah ibn Di‘āmah as-Sadūsī",
         "id": 10652
       },
       {
@@ -330,18 +330,18 @@
         "id": 18538
       },
       {
-        "name_ar": "الأعمش",
-        "name_translit": "Alʼʻmsh",
+        "name_ar": "سليمان بن مهران الأعمش",
+        "name_translit": "Al-A‘masy Sulaymān ibn Mihrān",
         "id": 10442
       },
       {
-        "name_ar": "وكيع",
-        "name_translit": "Wakīʻ",
+        "name_ar": "وكيع بن الجراح",
+        "name_translit": "Wakī‘ ibn al-Jarrāḥ",
         "id": 10431
       },
       {
         "name_ar": "علي بن محمد",
-        "name_translit": "ʻAlī ibn Muḥammad",
+        "name_translit": "‘Alī ibn Muḥammad",
         "id": 17740
       }
     ],
@@ -399,18 +399,18 @@
         "id": 10444
       },
       {
-        "name_ar": "شعبة",
-        "name_translit": "Shuʻbat",
+        "name_ar": "شعبة بن الحجاج بن الورد العتكي",
+        "name_translit": "Syu‘bah ibn al-Ḥajjāj",
         "id": 10483
       },
       {
-        "name_ar": "قتادة",
-        "name_translit": "Qtādh",
+        "name_ar": "قتادة بن دعامة السدوسي",
+        "name_translit": "Qatādah ibn Di‘āmah as-Sadūsī",
         "id": 10652
       },
       {
-        "name_ar": "أنس بن مالك",
-        "name_translit": "Anas ibn Mālik",
+        "name_ar": "أنس بن مالك بن النضر الأنصاري الخزرجي رضي الله عنه",
+        "name_translit": "Anas ibn Mālik al-Anṣārī",
         "id": 60
       }
     ],
@@ -468,8 +468,8 @@
         "id": 11244
       },
       {
-        "name_ar": "شعبة",
-        "name_translit": "Shuʻbat",
+        "name_ar": "شعبة بن الحجاج بن الورد العتكي",
+        "name_translit": "Syu‘bah ibn al-Ḥajjāj",
         "id": 10483
       },
       {
@@ -522,8 +522,8 @@
     ],
     "sanad": [
       {
-        "name_ar": "رَسُولُ اللَّهِ صَلَّى اللَّهُ عَلَيْهِ وَسَلَّمَ",
-        "name_translit": "Rasūlu Allaahi Ṣalaaá Allaahu ʻAlayhi Wasalaama",
+        "name_ar": "الرسول محمد ﷺ",
+        "name_translit": "Nabi Muhammad ﷺ",
         "id": 12420
       },
       {
@@ -626,8 +626,8 @@
         "id": 10561
       },
       {
-        "name_ar": "أبو بكر بن أبي شيبة",
-        "name_translit": "Abū Bakr ibn Abī Shaybah",
+        "name_ar": "عبد الله بن محمد بن أبي شيبة إبراهيم العبسي أبو بكر",
+        "name_translit": "Abū Bakr ‘Abdullāh ibn Abī Syaibah",
         "id": 193
       }
     ],
@@ -690,8 +690,8 @@
         "id": 10482
       },
       {
-        "name_ar": "شعبة",
-        "name_translit": "Shuʻbat",
+        "name_ar": "شعبة بن الحجاج بن الورد العتكي",
+        "name_translit": "Syu‘bah ibn al-Ḥajjāj",
         "id": 10483
       },
       {
@@ -754,8 +754,8 @@
         "id": 64
       },
       {
-        "name_ar": "أبو هريرة",
-        "name_translit": "Abū Hurayrah",
+        "name_ar": "عبد الرحمن بن صخر الدوسي أبو هريرة رضي الله عنه",
+        "name_translit": "Abū Hurayrah ad-Dausī",
         "id": 41
       },
       {
@@ -769,13 +769,13 @@
         "id": 10772
       },
       {
-        "name_ar": "قتادة",
-        "name_translit": "Qtādh",
+        "name_ar": "قتادة بن دعامة السدوسي",
+        "name_translit": "Qatādah ibn Di‘āmah as-Sadūsī",
         "id": 10652
       },
       {
-        "name_ar": "شعبة",
-        "name_translit": "Shuʻbat",
+        "name_ar": "شعبة بن الحجاج بن الورد العتكي",
+        "name_translit": "Syu‘bah ibn al-Ḥajjāj",
         "id": 10483
       },
       {
@@ -828,8 +828,8 @@
     ],
     "sanad": [
       {
-        "name_ar": "رَسُولُ اللَّهِ صَلَّى اللَّهُ عَلَيْهِ وَسَلَّمَ",
-        "name_translit": "Rasūlu Allaahi Ṣalaaá Allaahu ʻAlayhi Wasalaama",
+        "name_ar": "الرسول محمد ﷺ",
+        "name_translit": "Nabi Muhammad ﷺ",
         "id": 12420
       },
       {
@@ -912,8 +912,8 @@
         "id": 2438
       },
       {
-        "name_ar": "أبوه",
-        "name_translit": "Bapaknya",
+        "name_ar": "أبوه (مبهم)",
+        "name_translit": "Abūhu (Mubham / Ayahnya)",
         "id": 546
       },
       {
@@ -927,8 +927,8 @@
         "id": 1683
       },
       {
-        "name_ar": "أبوه",
-        "name_translit": "Bapaknya",
+        "name_ar": "أبوه (مبهم)",
+        "name_translit": "Abūhu (Mubham / Ayahnya)",
         "id": 546
       },
       {
@@ -981,8 +981,8 @@
         "id": 10584
       },
       {
-        "name_ar": "جابر بن عبد الله",
-        "name_translit": "Jābir ibn ʻAbd Allāh",
+        "name_ar": "جابر بن عبد الله بن عمرو بن حرام الأنصاري السلمي رضي الله عنهما",
+        "name_translit": "Jābir ibn ‘Abdillāh al-Anṣārī",
         "id": 131
       },
       {
@@ -996,13 +996,13 @@
         "id": 10439
       },
       {
-        "name_ar": "وكيع",
-        "name_translit": "Wakīʻ",
+        "name_ar": "وكيع بن الجراح",
+        "name_translit": "Wakī‘ ibn al-Jarrāḥ",
         "id": 10431
       },
       {
         "name_ar": "علي بن محمد",
-        "name_translit": "ʻAlī ibn Muḥammad",
+        "name_translit": "‘Alī ibn Muḥammad",
         "id": 17740
       }
     ],
@@ -1060,8 +1060,8 @@
         "id": 14600
       },
       {
-        "name_ar": "قتادة",
-        "name_translit": "Qtādh",
+        "name_ar": "قتادة بن دعامة السدوسي",
+        "name_translit": "Qatādah ibn Di‘āmah as-Sadūsī",
         "id": 10652
       },
       {
@@ -1129,8 +1129,8 @@
         "id": 10471
       },
       {
-        "name_ar": "أبو بكر بن أبي شيبة",
-        "name_translit": "Abū Bakr ibn Abī Shaybah",
+        "name_ar": "عبد الله بن محمد بن أبي شيبة إبراهيم العبسي أبو بكر",
+        "name_translit": "Abū Bakr ‘Abdullāh ibn Abī Syaibah",
         "id": 193
       },
       {
@@ -1218,8 +1218,8 @@
         "id": 10792
       },
       {
-        "name_ar": "أبو بكر بن أبي شيبة",
-        "name_translit": "Abū Bakr ibn Abī Shaybah",
+        "name_ar": "عبد الله بن محمد بن أبي شيبة إبراهيم العبسي أبو بكر",
+        "name_translit": "Abū Bakr ‘Abdullāh ibn Abī Syaibah",
         "id": 193
       }
     ],
@@ -1297,8 +1297,8 @@
         "id": 11160
       },
       {
-        "name_ar": "عثمان بن أبي شيبة",
-        "name_translit": "ʻUthmān ibn Abī Shaybah",
+        "name_ar": "عثمان بن محمد بن أبي شيبة",
+        "name_translit": "‘Utsmān ibn Abī Syaibah",
         "id": 11058
       }
     ],
@@ -1347,12 +1347,12 @@
       },
       {
         "name_ar": "علي بن محمد",
-        "name_translit": "ʻAlī ibn Muḥammad",
+        "name_translit": "‘Alī ibn Muḥammad",
         "id": 17740
       },
       {
-        "name_ar": "وكيع",
-        "name_translit": "Wakīʻ",
+        "name_ar": "وكيع بن الجراح",
+        "name_translit": "Wakī‘ ibn al-Jarrāḥ",
         "id": 10431
       },
       {
@@ -1494,8 +1494,8 @@
         "id": 64
       },
       {
-        "name_ar": "جابر بن عبد الله",
-        "name_translit": "Jābir ibn ʻAbd Allāh",
+        "name_ar": "جابر بن عبد الله بن عمرو بن حرام الأنصاري السلمي رضي الله عنهما",
+        "name_translit": "Jābir ibn ‘Abdillāh al-Anṣārī",
         "id": 131
       },
       {
@@ -1583,8 +1583,8 @@
         "id": 10631
       },
       {
-        "name_ar": "أنس بن مالك",
-        "name_translit": "Anas ibn Mālik",
+        "name_ar": "أنس بن مالك بن النضر الأنصاري الخزرجي رضي الله عنه",
+        "name_translit": "Anas ibn Mālik al-Anṣārī",
         "id": 60
       },
       {
@@ -1647,8 +1647,8 @@
         "id": 14572
       },
       {
-        "name_ar": "أبو إسحاق السبيعي",
-        "name_translit": "Abu Ishaq as-Sabi'i",
+        "name_ar": "عمرو بن عبد الله بن عبيد الهمداني السبيعي الكوفي أبو إسحاق",
+        "name_translit": "Abū Isḥāq ‘Amr ibn ‘Abdillāh as-Sabī‘ī",
         "id": 501
       },
       {
@@ -1701,13 +1701,13 @@
         "id": 10584
       },
       {
-        "name_ar": "أبو هريرة",
-        "name_translit": "Abū Hurayrah",
+        "name_ar": "عبد الرحمن بن صخر الدوسي أبو هريرة رضي الله عنه",
+        "name_translit": "Abū Hurayrah ad-Dausī",
         "id": 41
       },
       {
-        "name_ar": "أبو سلمة بن عبد الرحمن",
-        "name_translit": "Abu Salamah bin Abdurrahman",
+        "name_ar": "أبو سلمة بن عبد الرحمن بن عوف القرشي الزهري المدني",
+        "name_translit": "Abū Salamah ibn ‘Abd ar-Raḥmān ibn ‘Awf",
         "id": 380
       },
       {
@@ -1810,8 +1810,8 @@
         "id": 18548
       },
       {
-        "name_ar": "أبو هريرة",
-        "name_translit": "Abū Hurayrah",
+        "name_ar": "عبد الرحمن بن صخر الدوسي أبو هريرة رضي الله عنه",
+        "name_translit": "Abū Hurayrah ad-Dausī",
         "id": 41
       }
     ],
@@ -1939,7 +1939,7 @@
       },
       {
         "name_ar": "معدان بن أبي طلحة اليعمري",
-        "name_translit": "Maʻdān ibn Abī Ṭalḥah al-Yaʻmurī",
+        "name_translit": "Ma‘dān ibn Abī Ṭalḥah al-Ya‘murī",
         "id": 13624
       },
       {
@@ -1948,8 +1948,8 @@
         "id": 18550
       },
       {
-        "name_ar": "قتادة",
-        "name_translit": "Qtādh",
+        "name_ar": "قتادة بن دعامة السدوسي",
+        "name_translit": "Qatādah ibn Di‘āmah as-Sadūsī",
         "id": 10652
       },
       {
@@ -1963,8 +1963,8 @@
         "id": 10632
       },
       {
-        "name_ar": "أبو بكر بن أبي شيبة",
-        "name_translit": "Abū Bakr ibn Abī Shaybah",
+        "name_ar": "عبد الله بن محمد بن أبي شيبة إبراهيم العبسي أبو بكر",
+        "name_translit": "Abū Bakr ‘Abdullāh ibn Abī Syaibah",
         "id": 193
       }
     ],
@@ -2012,8 +2012,8 @@
         "id": 64
       },
       {
-        "name_ar": "أبو هريرة",
-        "name_translit": "Abū Hurayrah",
+        "name_ar": "عبد الرحمن بن صخر الدوسي أبو هريرة رضي الله عنه",
+        "name_translit": "Abū Hurayrah ad-Dausī",
         "id": 41
       },
       {
@@ -2081,8 +2081,8 @@
         "id": 10584
       },
       {
-        "name_ar": "عبد الله بن عمر رضي الله عنه",
-        "name_translit": "'Abd Allāh ibn 'Umar",
+        "name_ar": "عبد الله بن عمر بن الخطاب القرشي العدوي رضي الله عنهما",
+        "name_translit": "‘Abdullāh ibn ‘Umar ibn al-Khaṭṭāb",
         "id": 366
       },
       {
@@ -2150,8 +2150,8 @@
         "id": 64
       },
       {
-        "name_ar": "عبد الله بن عمر رضي الله عنه",
-        "name_translit": "'Abd Allāh ibn 'Umar",
+        "name_ar": "عبد الله بن عمر بن الخطاب القرشي العدوي رضي الله عنهما",
+        "name_translit": "‘Abdullāh ibn ‘Umar ibn al-Khaṭṭāb",
         "id": 366
       },
       {
@@ -2160,8 +2160,8 @@
         "id": 10621
       },
       {
-        "name_ar": "سفيان بن عيينة",
-        "name_translit": "Sufyān ibn ʻUyaynah",
+        "name_ar": "سفيان بن عيينة بن أبي عمران ميمون الهلالي أبو محمد",
+        "name_translit": "Sufyān ibn ‘Uyaynah al-Hilālī",
         "id": 6
       },
       {
@@ -2288,8 +2288,8 @@
         "id": 10971
       },
       {
-        "name_ar": "أبو إسحاق السبيعي",
-        "name_translit": "Abu Ishaq as-Sabi'i",
+        "name_ar": "عمرو بن عبد الله بن عبيد الهمداني السبيعي الكوفي أبو إسحاق",
+        "name_translit": "Abū Isḥāq ‘Amr ibn ‘Abdillāh as-Sabī‘ī",
         "id": 501
       },
       {
@@ -2426,13 +2426,13 @@
         "id": 10471
       },
       {
-        "name_ar": "أبو بكر بن أبي شيبة",
-        "name_translit": "Abū Bakr ibn Abī Shaybah",
+        "name_ar": "عبد الله بن محمد بن أبي شيبة إبراهيم العبسي أبو بكر",
+        "name_translit": "Abū Bakr ‘Abdullāh ibn Abī Syaibah",
         "id": 193
       },
       {
-        "name_ar": "وكيع",
-        "name_translit": "Wakīʻ",
+        "name_ar": "وكيع بن الجراح",
+        "name_translit": "Wakī‘ ibn al-Jarrāḥ",
         "id": 10431
       },
       {
@@ -2500,8 +2500,8 @@
         "id": 64
       },
       {
-        "name_ar": "أبو هريرة",
-        "name_translit": "Abū Hurayrah",
+        "name_ar": "عبد الرحمن بن صخر الدوسي أبو هريرة رضي الله عنه",
+        "name_translit": "Abū Hurayrah ad-Dausī",
         "id": 41
       },
       {
@@ -2520,8 +2520,8 @@
         "id": 10632
       },
       {
-        "name_ar": "أبو بكر بن أبي شيبة",
-        "name_translit": "Abū Bakr ibn Abī Shaybah",
+        "name_ar": "عبد الله بن محمد بن أبي شيبة إبراهيم العبسي أبو بكر",
+        "name_translit": "Abū Bakr ‘Abdullāh ibn Abī Syaibah",
         "id": 193
       }
     ],
@@ -2643,8 +2643,8 @@
         "id": 64
       },
       {
-        "name_ar": "أنس بن مالك",
-        "name_translit": "Anas ibn Mālik",
+        "name_ar": "أنس بن مالك بن النضر الأنصاري الخزرجي رضي الله عنه",
+        "name_translit": "Anas ibn Mālik al-Anṣārī",
         "id": 60
       },
       {
@@ -2717,8 +2717,8 @@
         "id": 64
       },
       {
-        "name_ar": "أبو هريرة",
-        "name_translit": "Abū Hurayrah",
+        "name_ar": "عبد الرحمن بن صخر الدوسي أبو هريرة رضي الله عنه",
+        "name_translit": "Abū Hurayrah ad-Dausī",
         "id": 41
       },
       {
@@ -2727,8 +2727,8 @@
         "id": 42
       },
       {
-        "name_ar": "الأعمش",
-        "name_translit": "Alʼʻmsh",
+        "name_ar": "سليمان بن مهران الأعمش",
+        "name_translit": "Al-A‘masy Sulaymān ibn Mihrān",
         "id": 10442
       },
       {
@@ -2737,8 +2737,8 @@
         "id": 10546
       },
       {
-        "name_ar": "أبو بكر بن أبي شيبة",
-        "name_translit": "Abū Bakr ibn Abī Shaybah",
+        "name_ar": "عبد الله بن محمد بن أبي شيبة إبراهيم العبسي أبو بكر",
+        "name_translit": "Abū Bakr ‘Abdullāh ibn Abī Syaibah",
         "id": 193
       }
     ],
@@ -2875,8 +2875,8 @@
         "id": 10544
       },
       {
-        "name_ar": "سفيان بن عيينة",
-        "name_translit": "Sufyān ibn ʻUyaynah",
+        "name_ar": "سفيان بن عيينة بن أبي عمران ميمون الهلالي أبو محمد",
+        "name_translit": "Sufyān ibn ‘Uyaynah al-Hilālī",
         "id": 6
       },
       {
@@ -2939,8 +2939,8 @@
         "id": 16967
       },
       {
-        "name_ar": "أبو بكر بن أبي شيبة",
-        "name_translit": "Abū Bakr ibn Abī Shaybah",
+        "name_ar": "عبد الله بن محمد بن أبي شيبة إبراهيم العبسي أبو بكر",
+        "name_translit": "Abū Bakr ‘Abdullāh ibn Abī Syaibah",
         "id": 193
       },
       {
@@ -3008,8 +3008,8 @@
         "id": 84
       },
       {
-        "name_ar": "جابر بن عبد الله",
-        "name_translit": "Jābir ibn ʻAbd Allāh",
+        "name_ar": "جابر بن عبد الله بن عمرو بن حرام الأنصاري السلمي رضي الله عنهما",
+        "name_translit": "Jābir ibn ‘Abdillāh al-Anṣārī",
         "id": 131
       },
       {
@@ -3161,8 +3161,8 @@
         "id": 124
       },
       {
-        "name_ar": "أبو بكر بن أبي شيبة",
-        "name_translit": "Abū Bakr ibn Abī Shaybah",
+        "name_ar": "عبد الله بن محمد بن أبي شيبة إبراهيم العبسي أبو بكر",
+        "name_translit": "Abū Bakr ‘Abdullāh ibn Abī Syaibah",
         "id": 193
       }
     ],
@@ -3304,8 +3304,8 @@
         "id": 13779
       },
       {
-        "name_ar": "أنس بن مالك",
-        "name_translit": "Anas ibn Mālik",
+        "name_ar": "أنس بن مالك بن النضر الأنصاري الخزرجي رضي الله عنه",
+        "name_translit": "Anas ibn Mālik al-Anṣārī",
         "id": 60
       }
     ],
@@ -3353,8 +3353,8 @@
         "id": 10584
       },
       {
-        "name_ar": "أبو بكر بن أبي شيبة",
-        "name_translit": "Abū Bakr ibn Abī Shaybah",
+        "name_ar": "عبد الله بن محمد بن أبي شيبة إبراهيم العبسي أبو بكر",
+        "name_translit": "Abū Bakr ‘Abdullāh ibn Abī Syaibah",
         "id": 193
       },
       {
@@ -3363,8 +3363,8 @@
         "id": 14474
       },
       {
-        "name_ar": "سفيان بن عيينة",
-        "name_translit": "Sufyān ibn ʻUyaynah",
+        "name_ar": "سفيان بن عيينة بن أبي عمران ميمون الهلالي أبو محمد",
+        "name_translit": "Sufyān ibn ‘Uyaynah al-Hilālī",
         "id": 6
       },
       {
@@ -3373,13 +3373,13 @@
         "id": 10466
       },
       {
-        "name_ar": "أبو سلمة بن عبد الرحمن",
-        "name_translit": "Abu Salamah bin Abdurrahman",
+        "name_ar": "أبو سلمة بن عبد الرحمن بن عوف القرشي الزهري المدني",
+        "name_translit": "Abū Salamah ibn ‘Abd ar-Raḥmān ibn ‘Awf",
         "id": 380
       },
       {
-        "name_ar": "أبو هريرة",
-        "name_translit": "Abū Hurayrah",
+        "name_ar": "عبد الرحمن بن صخر الدوسي أبو هريرة رضي الله عنه",
+        "name_translit": "Abū Hurayrah ad-Dausī",
         "id": 41
       }
     ],
@@ -3432,13 +3432,13 @@
         "id": 13168
       },
       {
-        "name_ar": "أبو هازيم",
-        "name_translit": "Abu Hazim",
+        "name_ar": "سلمة بن دينار أبو حازم الأعرج",
+        "name_translit": "Abū Ḥāzim Salamah ibn Dīnār",
         "id": 772
       },
       {
-        "name_ar": "سفيان بن عيينة",
-        "name_translit": "Sufyān ibn ʻUyaynah",
+        "name_ar": "سفيان بن عيينة بن أبي عمران ميمون الهلالي أبو محمد",
+        "name_translit": "Sufyān ibn ‘Uyaynah al-Hilālī",
         "id": 6
       },
       {
@@ -3496,8 +3496,8 @@
         "id": 64
       },
       {
-        "name_ar": "عبد الله بن عمر رضي الله عنه",
-        "name_translit": "'Abd Allāh ibn 'Umar",
+        "name_ar": "عبد الله بن عمر بن الخطاب القرشي العدوي رضي الله عنهما",
+        "name_translit": "‘Abdullāh ibn ‘Umar ibn al-Khaṭṭāb",
         "id": 366
       },
       {
@@ -3585,8 +3585,8 @@
         "id": 11478
       },
       {
-        "name_ar": "شعبة",
-        "name_translit": "Shuʻbat",
+        "name_ar": "شعبة بن الحجاج بن الورد العتكي",
+        "name_translit": "Syu‘bah ibn al-Ḥajjāj",
         "id": 10483
       },
       {
@@ -3595,8 +3595,8 @@
         "id": 12176
       },
       {
-        "name_ar": "أبو بكر بن أبي شيبة",
-        "name_translit": "Abū Bakr ibn Abī Shaybah",
+        "name_ar": "عبد الله بن محمد بن أبي شيبة إبراهيم العبسي أبو بكر",
+        "name_translit": "Abū Bakr ‘Abdullāh ibn Abī Syaibah",
         "id": 193
       }
     ],
@@ -3639,8 +3639,8 @@
     ],
     "sanad": [
       {
-        "name_ar": "رَسُولُ اللَّهِ صَلَّى اللَّهُ عَلَيْهِ وَسَلَّمَ",
-        "name_translit": "Rasūlu Allaahi Ṣalaaá Allaahu ʻAlayhi Wasalaama",
+        "name_ar": "الرسول محمد ﷺ",
+        "name_translit": "Nabi Muhammad ﷺ",
         "id": 12420
       },
       {
@@ -3719,7 +3719,7 @@
       },
       {
         "name_ar": "علي بن محمد",
-        "name_translit": "ʻAlī ibn Muḥammad",
+        "name_translit": "‘Alī ibn Muḥammad",
         "id": 17740
       },
       {
@@ -3733,8 +3733,8 @@
         "id": 10811
       },
       {
-        "name_ar": "أبو إسحاق السبيعي",
-        "name_translit": "Abu Ishaq as-Sabi'i",
+        "name_ar": "عمرو بن عبد الله بن عبيد الهمداني السبيعي الكوفي أبو إسحاق",
+        "name_translit": "Abū Isḥāq ‘Amr ibn ‘Abdillāh as-Sabī‘ī",
         "id": 501
       },
       {
@@ -3812,8 +3812,8 @@
         "id": 138
       },
       {
-        "name_ar": "أبو عوانة",
-        "name_translit": "Abu Awanah",
+        "name_ar": "الوضاح بن عبد الله اليشكري أبو عوانة",
+        "name_translit": "Abū ‘Awānah al-Waḍḍāḥ ibn ‘Abdillāh",
         "id": 513
       },
       {
@@ -3876,8 +3876,8 @@
         "id": 11648
       },
       {
-        "name_ar": "الأعمش",
-        "name_translit": "Alʼʻmsh",
+        "name_ar": "سليمان بن مهران الأعمش",
+        "name_translit": "Al-A‘masy Sulaymān ibn Mihrān",
         "id": 10442
       },
       {
@@ -4024,8 +4024,8 @@
         "id": 7329
       },
       {
-        "name_ar": "سالم",
-        "name_translit": "Salim",
+        "name_ar": "سالم بن عبد الله بن عمر بن الخطاب",
+        "name_translit": "Sālim ibn ‘Abdillāh ibn ‘Umar",
         "id": 934
       },
       {
@@ -4034,8 +4034,8 @@
         "id": 10466
       },
       {
-        "name_ar": "يونس بن يزيد الأيلي",
-        "name_translit": "Yunus bin Yazid al-Ayli",
+        "name_ar": "يونس بن يزيد بن أبي النجاد القرشي الأيلي أبو يزيد",
+        "name_translit": "Yūnus ibn Yazīd al-Aylī",
         "id": 413
       },
       {
@@ -4044,8 +4044,8 @@
         "id": 13384
       },
       {
-        "name_ar": "عثمان بن أبي شيبة",
-        "name_translit": "ʻUthmān ibn Abī Shaybah",
+        "name_ar": "عثمان بن محمد بن أبي شيبة",
+        "name_translit": "‘Utsmān ibn Abī Syaibah",
         "id": 11058
       }
     ],
@@ -4093,13 +4093,13 @@
         "id": 64
       },
       {
-        "name_ar": "أنس بن مالك",
-        "name_translit": "Anas ibn Mālik",
+        "name_ar": "أنس بن مالك بن النضر الأنصاري الخزرجي رضي الله عنه",
+        "name_translit": "Anas ibn Mālik al-Anṣārī",
         "id": 60
       },
       {
-        "name_ar": "قتادة",
-        "name_translit": "Qtādh",
+        "name_ar": "قتادة بن دعامة السدوسي",
+        "name_translit": "Qatādah ibn Di‘āmah as-Sadūsī",
         "id": 10652
       },
       {
@@ -4177,8 +4177,8 @@
         "id": 11126
       },
       {
-        "name_ar": "الأعمش",
-        "name_translit": "Alʼʻmsh",
+        "name_ar": "سليمان بن مهران الأعمش",
+        "name_translit": "Al-A‘masy Sulaymān ibn Mihrān",
         "id": 10442
       },
       {
@@ -4315,8 +4315,8 @@
         "id": 64
       },
       {
-        "name_ar": "أبو بكر بن أبي شيبة",
-        "name_translit": "Abū Bakr ibn Abī Shaybah",
+        "name_ar": "عبد الله بن محمد بن أبي شيبة إبراهيم العبسي أبو بكر",
+        "name_translit": "Abū Bakr ‘Abdullāh ibn Abī Syaibah",
         "id": 193
       },
       {
@@ -4325,8 +4325,8 @@
         "id": 14474
       },
       {
-        "name_ar": "سفيان بن عيينة",
-        "name_translit": "Sufyān ibn ʻUyaynah",
+        "name_ar": "سفيان بن عيينة بن أبي عمران ميمون الهلالي أبو محمد",
+        "name_translit": "Sufyān ibn ‘Uyaynah al-Hilālī",
         "id": 6
       },
       {
@@ -4340,8 +4340,8 @@
         "id": 108
       },
       {
-        "name_ar": "أبو هريرة",
-        "name_translit": "Abū Hurayrah",
+        "name_ar": "عبد الرحمن بن صخر الدوسي أبو هريرة رضي الله عنه",
+        "name_translit": "Abū Hurayrah ad-Dausī",
         "id": 41
       }
     ],
@@ -4399,8 +4399,8 @@
         "id": 18480
       },
       {
-        "name_ar": "الأعمش",
-        "name_translit": "Alʼʻmsh",
+        "name_ar": "سليمان بن مهران الأعمش",
+        "name_translit": "Al-A‘masy Sulaymān ibn Mihrān",
         "id": 10442
       },
       {
@@ -4483,8 +4483,8 @@
         "id": 117
       },
       {
-        "name_ar": "أبو بكر بن أبي شيبة",
-        "name_translit": "Abū Bakr ibn Abī Shaybah",
+        "name_ar": "عبد الله بن محمد بن أبي شيبة إبراهيم العبسي أبو بكر",
+        "name_translit": "Abū Bakr ‘Abdullāh ibn Abī Syaibah",
         "id": 193
       }
     ],
@@ -4621,8 +4621,8 @@
         "id": 11491
       },
       {
-        "name_ar": "أبو بكر بن أبي شيبة",
-        "name_translit": "Abū Bakr ibn Abī Shaybah",
+        "name_ar": "عبد الله بن محمد بن أبي شيبة إبراهيم العبسي أبو بكر",
+        "name_translit": "Abū Bakr ‘Abdullāh ibn Abī Syaibah",
         "id": 193
       }
     ],
@@ -4670,8 +4670,8 @@
         "id": 10584
       },
       {
-        "name_ar": "أبو هريرة",
-        "name_translit": "Abū Hurayrah",
+        "name_ar": "عبد الرحمن بن صخر الدوسي أبو هريرة رضي الله عنه",
+        "name_translit": "Abū Hurayrah ad-Dausī",
         "id": 41
       },
       {
@@ -4680,8 +4680,8 @@
         "id": 42
       },
       {
-        "name_ar": "الأعمش",
-        "name_translit": "Alʼʻmsh",
+        "name_ar": "سليمان بن مهران الأعمش",
+        "name_translit": "Al-A‘masy Sulaymān ibn Mihrān",
         "id": 10442
       },
       {
@@ -4690,8 +4690,8 @@
         "id": 10546
       },
       {
-        "name_ar": "أبو بكر بن أبي شيبة",
-        "name_translit": "Abū Bakr ibn Abī Shaybah",
+        "name_ar": "عبد الله بن محمد بن أبي شيبة إبراهيم العبسي أبو بكر",
+        "name_translit": "Abū Bakr ‘Abdullāh ibn Abī Syaibah",
         "id": 193
       }
     ],
@@ -4848,8 +4848,8 @@
         "id": 11727
       },
       {
-        "name_ar": "علي بن أبي طالب",
-        "name_translit": "ʻAlī ibn Abī Ṭālib",
+        "name_ar": "علي بن أبي طالب بن عبد المطلب الهاشمي القرشي أمير المؤمنين",
+        "name_translit": "‘Alī ibn Abī Ṭālib al-Hāsyimī",
         "id": 127
       }
     ],
@@ -5129,8 +5129,8 @@
         "id": 64
       },
       {
-        "name_ar": "أبو هريرة",
-        "name_translit": "Abū Hurayrah",
+        "name_ar": "عبد الرحمن بن صخر الدوسي أبو هريرة رضي الله عنه",
+        "name_translit": "Abū Hurayrah ad-Dausī",
         "id": 41
       },
       {
@@ -5144,13 +5144,13 @@
         "id": 10563
       },
       {
-        "name_ar": "سفيان بن عيينة",
-        "name_translit": "Sufyān ibn ʻUyaynah",
+        "name_ar": "سفيان بن عيينة بن أبي عمران ميمون الهلالي أبو محمد",
+        "name_translit": "Sufyān ibn ‘Uyaynah al-Hilālī",
         "id": 6
       },
       {
-        "name_ar": "أبو بكر بن أبي شيبة",
-        "name_translit": "Abū Bakr ibn Abī Shaybah",
+        "name_ar": "عبد الله بن محمد بن أبي شيبة إبراهيم العبسي أبو بكر",
+        "name_translit": "Abū Bakr ‘Abdullāh ibn Abī Syaibah",
         "id": 193
       }
     ],
@@ -5198,13 +5198,13 @@
         "id": 10471
       },
       {
-        "name_ar": "أبو بكر بن أبي شيبة",
-        "name_translit": "Abū Bakr ibn Abī Shaybah",
+        "name_ar": "عبد الله بن محمد بن أبي شيبة إبراهيم العبسي أبو بكر",
+        "name_translit": "Abū Bakr ‘Abdullāh ibn Abī Syaibah",
         "id": 193
       },
       {
-        "name_ar": "سفيان بن عيينة",
-        "name_translit": "Sufyān ibn ʻUyaynah",
+        "name_ar": "سفيان بن عيينة بن أبي عمران ميمون الهلالي أبو محمد",
+        "name_translit": "Sufyān ibn ‘Uyaynah al-Hilālī",
         "id": 6
       },
       {
@@ -5228,8 +5228,8 @@
         "id": 12741
       },
       {
-        "name_ar": "أبو هريرة",
-        "name_translit": "Abū Hurayrah",
+        "name_ar": "عبد الرحمن بن صخر الدوسي أبو هريرة رضي الله عنه",
+        "name_translit": "Abū Hurayrah ad-Dausī",
         "id": 41
       }
     ],
@@ -5277,8 +5277,8 @@
         "id": 10584
       },
       {
-        "name_ar": "أبو بكر بن أبي شيبة",
-        "name_translit": "Abū Bakr ibn Abī Shaybah",
+        "name_ar": "عبد الله بن محمد بن أبي شيبة إبراهيم العبسي أبو بكر",
+        "name_translit": "Abū Bakr ‘Abdullāh ibn Abī Syaibah",
         "id": 193
       },
       {
@@ -5297,8 +5297,8 @@
         "id": 10667
       },
       {
-        "name_ar": "أبو هريرة",
-        "name_translit": "Abū Hurayrah",
+        "name_ar": "عبد الرحمن بن صخر الدوسي أبو هريرة رضي الله عنه",
+        "name_translit": "Abū Hurayrah ad-Dausī",
         "id": 41
       }
     ],
@@ -5435,8 +5435,8 @@
         "id": 89
       },
       {
-        "name_ar": "أبو بكر بن أبي شيبة",
-        "name_translit": "Abū Bakr ibn Abī Shaybah",
+        "name_ar": "عبد الله بن محمد بن أبي شيبة إبراهيم العبسي أبو بكر",
+        "name_translit": "Abū Bakr ‘Abdullāh ibn Abī Syaibah",
         "id": 193
       }
     ],
@@ -5504,8 +5504,8 @@
         "id": 11965
       },
       {
-        "name_ar": "أبو بكر بن أبي شيبة",
-        "name_translit": "Abū Bakr ibn Abī Shaybah",
+        "name_ar": "عبد الله بن محمد بن أبي شيبة إبراهيم العبسي أبو بكر",
+        "name_translit": "Abū Bakr ‘Abdullāh ibn Abī Syaibah",
         "id": 193
       }
     ],
@@ -5662,8 +5662,8 @@
         "id": 10792
       },
       {
-        "name_ar": "أبو بكر بن أبي شيبة",
-        "name_translit": "Abū Bakr ibn Abī Shaybah",
+        "name_ar": "عبد الله بن محمد بن أبي شيبة إبراهيم العبسي أبو بكر",
+        "name_translit": "Abū Bakr ‘Abdullāh ibn Abī Syaibah",
         "id": 193
       }
     ],
@@ -5736,8 +5736,8 @@
         "id": 18587
       },
       {
-        "name_ar": "عبد الله بن عمر رضي الله عنه",
-        "name_translit": "'Abd Allāh ibn 'Umar",
+        "name_ar": "عبد الله بن عمر بن الخطاب القرشي العدوي رضي الله عنهما",
+        "name_translit": "‘Abdullāh ibn ‘Umar ibn al-Khaṭṭāb",
         "id": 366
       }
     ],
@@ -5785,8 +5785,8 @@
         "id": 64
       },
       {
-        "name_ar": "عبد الله بن عمر رضي الله عنه",
-        "name_translit": "'Abd Allāh ibn 'Umar",
+        "name_ar": "عبد الله بن عمر بن الخطاب القرشي العدوي رضي الله عنهما",
+        "name_translit": "‘Abdullāh ibn ‘Umar ibn al-Khaṭṭāb",
         "id": 366
       },
       {
@@ -5859,8 +5859,8 @@
         "id": 18304
       },
       {
-        "name_ar": "أبو عوانة",
-        "name_translit": "Abu Awanah",
+        "name_ar": "الوضاح بن عبد الله اليشكري أبو عوانة",
+        "name_translit": "Abū ‘Awānah al-Waḍḍāḥ ibn ‘Abdillāh",
         "id": 513
       },
       {
@@ -5869,8 +5869,8 @@
         "id": 11566
       },
       {
-        "name_ar": "مجاهد",
-        "name_translit": "Mujāhid",
+        "name_ar": "مجاهد بن جبر المكي",
+        "name_translit": "Mujāhid ibn Jabr al-Makkī",
         "id": 132
       },
       {
@@ -5928,8 +5928,8 @@
         "id": 18
       },
       {
-        "name_ar": "مجاهد",
-        "name_translit": "Mujāhid",
+        "name_ar": "مجاهد بن جبر المكي",
+        "name_translit": "Mujāhid ibn Jabr al-Makkī",
         "id": 132
       },
       {
@@ -6032,13 +6032,13 @@
         "id": 10439
       },
       {
-        "name_ar": "وكيع",
-        "name_translit": "Wakīʻ",
+        "name_ar": "وكيع بن الجراح",
+        "name_translit": "Wakī‘ ibn al-Jarrāḥ",
         "id": 10431
       },
       {
         "name_ar": "علي بن محمد",
-        "name_translit": "ʻAlī ibn Muḥammad",
+        "name_translit": "‘Alī ibn Muḥammad",
         "id": 17740
       }
     ],
@@ -6244,8 +6244,8 @@
         "id": 10869
       },
       {
-        "name_ar": "أبو بكر بن أبي شيبة",
-        "name_translit": "Abū Bakr ibn Abī Shaybah",
+        "name_ar": "عبد الله بن محمد بن أبي شيبة إبراهيم العبسي أبو بكر",
+        "name_translit": "Abū Bakr ‘Abdullāh ibn Abī Syaibah",
         "id": 193
       }
     ],
@@ -6313,8 +6313,8 @@
         "id": 5193
       },
       {
-        "name_ar": "جابر بن عبد الله",
-        "name_translit": "Jābir ibn ʻAbd Allāh",
+        "name_ar": "جابر بن عبد الله بن عمرو بن حرام الأنصاري السلمي رضي الله عنهما",
+        "name_translit": "Jābir ibn ‘Abdillāh al-Anṣārī",
         "id": 131
       }
     ],
@@ -6357,8 +6357,8 @@
     ],
     "sanad": [
       {
-        "name_ar": "رسول الله",
-        "name_translit": "Rasūl Allāh",
+        "name_ar": "الرسول محمد ﷺ",
+        "name_translit": "Nabi Muhammad ﷺ",
         "id": 11515
       },
       {
@@ -6377,8 +6377,8 @@
         "id": 11394
       },
       {
-        "name_ar": "عكرمة مولى ابن عباس",
-        "name_translit": "'Ikrimah Mawlá Ibn 'Abbās",
+        "name_ar": "عكرمة القرشي الهاشمي أبو عبد الله مولى ابن عباس",
+        "name_translit": "‘Ikrimah Mawlá Ibn ‘Abbās",
         "id": 1056
       },
       {
@@ -6505,8 +6505,8 @@
         "id": 64
       },
       {
-        "name_ar": "أنس بن مالك",
-        "name_translit": "Anas ibn Mālik",
+        "name_ar": "أنس بن مالك بن النضر الأنصاري الخزرجي رضي الله عنه",
+        "name_translit": "Anas ibn Mālik al-Anṣārī",
         "id": 60
       },
       {
@@ -6569,8 +6569,8 @@
     ],
     "sanad": [
       {
-        "name_ar": "رَسُولُ اللَّهِ صَلَّى اللَّهُ عَلَيْهِ وَسَلَّمَ",
-        "name_translit": "Rasūlu Allaahi Ṣalaaá Allaahu ʻAlayhi Wasalaama",
+        "name_ar": "الرسول محمد ﷺ",
+        "name_translit": "Nabi Muhammad ﷺ",
         "id": 12420
       },
       {
@@ -6638,8 +6638,8 @@
     ],
     "sanad": [
       {
-        "name_ar": "رسول الله",
-        "name_translit": "Rasūl Allāh",
+        "name_ar": "الرسول محمد ﷺ",
+        "name_translit": "Nabi Muhammad ﷺ",
         "id": 11515
       },
       {
@@ -6737,8 +6737,8 @@
         "id": 17759
       },
       {
-        "name_ar": "أنس بن مالك",
-        "name_translit": "Anas ibn Mālik",
+        "name_ar": "أنس بن مالك بن النضر الأنصاري الخزرجي رضي الله عنه",
+        "name_translit": "Anas ibn Mālik al-Anṣārī",
         "id": 60
       }
     ],
@@ -6781,8 +6781,8 @@
     ],
     "sanad": [
       {
-        "name_ar": "رَسُولُ اللَّهِ صَلَّى اللَّهُ عَلَيْهِ وَسَلَّمَ",
-        "name_translit": "Rasūlu Allaahi Ṣalaaá Allaahu ʻAlayhi Wasalaama",
+        "name_ar": "الرسول محمد ﷺ",
+        "name_translit": "Nabi Muhammad ﷺ",
         "id": 12420
       },
       {
@@ -6959,13 +6959,13 @@
         "id": 10946
       },
       {
-        "name_ar": "أبو هازيم",
-        "name_translit": "Abu Hazim",
+        "name_ar": "سلمة بن دينار أبو حازم الأعرج",
+        "name_translit": "Abū Ḥāzim Salamah ibn Dīnār",
         "id": 772
       },
       {
-        "name_ar": "أبو هريرة",
-        "name_translit": "Abū Hurayrah",
+        "name_ar": "عبد الرحمن بن صخر الدوسي أبو هريرة رضي الله عنه",
+        "name_translit": "Abū Hurayrah ad-Dausī",
         "id": 41
       }
     ],
@@ -7038,8 +7038,8 @@
         "id": 13226
       },
       {
-        "name_ar": "أبو بكر بن أبي شيبة",
-        "name_translit": "Abū Bakr ibn Abī Shaybah",
+        "name_ar": "عبد الله بن محمد بن أبي شيبة إبراهيم العبسي أبو بكر",
+        "name_translit": "Abū Bakr ‘Abdullāh ibn Abī Syaibah",
         "id": 193
       }
     ],
@@ -7087,8 +7087,8 @@
         "id": 64
       },
       {
-        "name_ar": "أبو بكر بن أبي شيبة",
-        "name_translit": "Abū Bakr ibn Abī Shaybah",
+        "name_ar": "عبد الله بن محمد بن أبي شيبة إبراهيم العبسي أبو بكر",
+        "name_translit": "Abū Bakr ‘Abdullāh ibn Abī Syaibah",
         "id": 193
       },
       {
@@ -7250,8 +7250,8 @@
         "id": 27
       },
       {
-        "name_ar": "أبو بكر بن أبي شيبة",
-        "name_translit": "Abū Bakr ibn Abī Shaybah",
+        "name_ar": "عبد الله بن محمد بن أبي شيبة إبراهيم العبسي أبو بكر",
+        "name_translit": "Abū Bakr ‘Abdullāh ibn Abī Syaibah",
         "id": 193
       }
     ],
@@ -7299,8 +7299,8 @@
         "id": 10471
       },
       {
-        "name_ar": "عبد الله بن عمر رضي الله عنه",
-        "name_translit": "'Abd Allāh ibn 'Umar",
+        "name_ar": "عبد الله بن عمر بن الخطاب القرشي العدوي رضي الله عنهما",
+        "name_translit": "‘Abdullāh ibn ‘Umar ibn al-Khaṭṭāb",
         "id": 366
       },
       {
@@ -7309,8 +7309,8 @@
         "id": 10899
       },
       {
-        "name_ar": "أبو إسحاق السبيعي",
-        "name_translit": "Abu Ishaq as-Sabi'i",
+        "name_ar": "عمرو بن عبد الله بن عبيد الهمداني السبيعي الكوفي أبو إسحاق",
+        "name_translit": "Abū Isḥāq ‘Amr ibn ‘Abdillāh as-Sabī‘ī",
         "id": 501
       },
       {
@@ -7373,8 +7373,8 @@
         "id": 17736
       },
       {
-        "name_ar": "سفيان بن عيينة",
-        "name_translit": "Sufyān ibn ʻUyaynah",
+        "name_ar": "سفيان بن عيينة بن أبي عمران ميمون الهلالي أبو محمد",
+        "name_translit": "Sufyān ibn ‘Uyaynah al-Hilālī",
         "id": 6
       },
       {
@@ -7437,8 +7437,8 @@
         "id": 64
       },
       {
-        "name_ar": "أبو هريرة",
-        "name_translit": "Abū Hurayrah",
+        "name_ar": "عبد الرحمن بن صخر الدوسي أبو هريرة رضي الله عنه",
+        "name_translit": "Abū Hurayrah ad-Dausī",
         "id": 41
       },
       {
@@ -7447,8 +7447,8 @@
         "id": 42
       },
       {
-        "name_ar": "الأعمش",
-        "name_translit": "Alʼʻmsh",
+        "name_ar": "سليمان بن مهران الأعمش",
+        "name_translit": "Al-A‘masy Sulaymān ibn Mihrān",
         "id": 10442
       },
       {
@@ -7457,8 +7457,8 @@
         "id": 10546
       },
       {
-        "name_ar": "أبو بكر بن أبي شيبة",
-        "name_translit": "Abū Bakr ibn Abī Shaybah",
+        "name_ar": "عبد الله بن محمد بن أبي شيبة إبراهيم العبسي أبو بكر",
+        "name_translit": "Abū Bakr ‘Abdullāh ibn Abī Syaibah",
         "id": 193
       }
     ],
@@ -7506,8 +7506,8 @@
         "id": 10542
       },
       {
-        "name_ar": "أنس بن مالك",
-        "name_translit": "Anas ibn Mālik",
+        "name_ar": "أنس بن مالك بن النضر الأنصاري الخزرجي رضي الله عنه",
+        "name_translit": "Anas ibn Mālik al-Anṣārī",
         "id": 60
       },
       {
@@ -7575,8 +7575,8 @@
         "id": 64
       },
       {
-        "name_ar": "أبو هريرة",
-        "name_translit": "Abū Hurayrah",
+        "name_ar": "عبد الرحمن بن صخر الدوسي أبو هريرة رضي الله عنه",
+        "name_translit": "Abū Hurayrah ad-Dausī",
         "id": 41
       },
       {
@@ -7590,8 +7590,8 @@
         "id": 10466
       },
       {
-        "name_ar": "سفيان بن عيينة",
-        "name_translit": "Sufyān ibn ʻUyaynah",
+        "name_ar": "سفيان بن عيينة بن أبي عمران ميمون الهلالي أبو محمد",
+        "name_translit": "Sufyān ibn ‘Uyaynah al-Hilālī",
         "id": 6
       },
       {
@@ -7738,8 +7738,8 @@
         "id": 11057
       },
       {
-        "name_ar": "الأعمش",
-        "name_translit": "Alʼʻmsh",
+        "name_ar": "سليمان بن مهران الأعمش",
+        "name_translit": "Al-A‘masy Sulaymān ibn Mihrān",
         "id": 10442
       },
       {
@@ -7797,8 +7797,8 @@
     ],
     "sanad": [
       {
-        "name_ar": "رَسُولُ اللَّهِ صَلَّى اللَّهُ عَلَيْهِ وَسَلَّمَ",
-        "name_translit": "Rasūlu Allaahi Ṣalaaá Allaahu ʻAlayhi Wasalaama",
+        "name_ar": "الرسول محمد ﷺ",
+        "name_translit": "Nabi Muhammad ﷺ",
         "id": 12420
       },
       {
@@ -8182,8 +8182,8 @@
         "id": 155
       },
       {
-        "name_ar": "عبد الرحمن بن مهدى",
-        "name_translit": "ʻAbd al-Raḥmān ibn Mahdī",
+        "name_ar": "عبد الرحمن بن مهدي",
+        "name_translit": "‘Abd al-Raḥmān ibn Mahdī",
         "id": 8550
       },
       {
@@ -8315,8 +8315,8 @@
         "id": 64
       },
       {
-        "name_ar": "أنس بن مالك",
-        "name_translit": "Anas ibn Mālik",
+        "name_ar": "أنس بن مالك بن النضر الأنصاري الخزرجي رضي الله عنه",
+        "name_translit": "Anas ibn Mālik al-Anṣārī",
         "id": 60
       },
       {
@@ -8404,8 +8404,8 @@
         "id": 10899
       },
       {
-        "name_ar": "عبد الله بن عمر رضي الله عنه",
-        "name_translit": "'Abd Allāh ibn 'Umar",
+        "name_ar": "عبد الله بن عمر بن الخطاب القرشي العدوي رضي الله عنهما",
+        "name_translit": "‘Abdullāh ibn ‘Umar ibn al-Khaṭṭāb",
         "id": 366
       },
       {
@@ -8468,8 +8468,8 @@
         "id": 14474
       },
       {
-        "name_ar": "سفيان بن عيينة",
-        "name_translit": "Sufyān ibn ʻUyaynah",
+        "name_ar": "سفيان بن عيينة بن أبي عمران ميمون الهلالي أبو محمد",
+        "name_translit": "Sufyān ibn ‘Uyaynah al-Hilālī",
         "id": 6
       },
       {
@@ -8542,8 +8542,8 @@
         "id": 11244
       },
       {
-        "name_ar": "شعبة",
-        "name_translit": "Shuʻbat",
+        "name_ar": "شعبة بن الحجاج بن الورد العتكي",
+        "name_translit": "Syu‘bah ibn al-Ḥajjāj",
         "id": 10483
       },
       {
@@ -8627,12 +8627,12 @@
       },
       {
         "name_ar": "علي بن محمد",
-        "name_translit": "ʻAlī ibn Muḥammad",
+        "name_translit": "‘Alī ibn Muḥammad",
         "id": 17740
       },
       {
-        "name_ar": "عبد الرحمن بن مهدى",
-        "name_translit": "ʻAbd al-Raḥmān ibn Mahdī",
+        "name_ar": "عبد الرحمن بن مهدي",
+        "name_translit": "‘Abd al-Raḥmān ibn Mahdī",
         "id": 8550
       },
       {
@@ -8695,18 +8695,18 @@
         "id": 18340
       },
       {
-        "name_ar": "أبي",
-        "name_translit": "Bapakku",
+        "name_ar": "أبي (مبهم)",
+        "name_translit": "Abī (Mubham / Ayahku)",
         "id": 834
       },
       {
-        "name_ar": "أبوه",
-        "name_translit": "Bapaknya",
+        "name_ar": "أبوه (مبهم)",
+        "name_translit": "Abūhu (Mubham / Ayahnya)",
         "id": 546
       },
       {
-        "name_ar": "جده",
-        "name_translit": "Kakeknya",
+        "name_ar": "جده (مبهم)",
+        "name_translit": "Jaddihi (Mubham / Kakeknya)",
         "id": 592
       }
     ],
@@ -8779,8 +8779,8 @@
         "id": 18613
       },
       {
-        "name_ar": "أبو بكر بن أبي شيبة",
-        "name_translit": "Abū Bakr ibn Abī Shaybah",
+        "name_ar": "عبد الله بن محمد بن أبي شيبة إبراهيم العبسي أبو بكر",
+        "name_translit": "Abū Bakr ‘Abdullāh ibn Abī Syaibah",
         "id": 193
       }
     ],
@@ -8828,8 +8828,8 @@
         "id": 64
       },
       {
-        "name_ar": "جابر بن عبد الله",
-        "name_translit": "Jābir ibn ʻAbd Allāh",
+        "name_ar": "جابر بن عبد الله بن عمرو بن حرام الأنصاري السلمي رضي الله عنهما",
+        "name_translit": "Jābir ibn ‘Abdillāh al-Anṣārī",
         "id": 131
       },
       {
@@ -8902,8 +8902,8 @@
         "id": 64
       },
       {
-        "name_ar": "أبو هريرة",
-        "name_translit": "Abū Hurayrah",
+        "name_ar": "عبد الرحمن بن صخر الدوسي أبو هريرة رضي الله عنه",
+        "name_translit": "Abū Hurayrah ad-Dausī",
         "id": 41
       },
       {
@@ -8927,8 +8927,8 @@
         "id": 11033
       },
       {
-        "name_ar": "أبو بكر بن أبي شيبة",
-        "name_translit": "Abū Bakr ibn Abī Shaybah",
+        "name_ar": "عبد الله بن محمد بن أبي شيبة إبراهيم العبسي أبو بكر",
+        "name_translit": "Abū Bakr ‘Abdullāh ibn Abī Syaibah",
         "id": 193
       }
     ],
@@ -8976,8 +8976,8 @@
         "id": 64
       },
       {
-        "name_ar": "أبى بن كعب",
-        "name_translit": "Abī ibn Kaʻb",
+        "name_ar": "أبي بن كعب",
+        "name_translit": "Ubayy ibn Ka‘b",
         "id": 12207
       },
       {
@@ -9045,8 +9045,8 @@
         "id": 64
       },
       {
-        "name_ar": "جابر بن عبد الله",
-        "name_translit": "Jābir ibn ʻAbd Allāh",
+        "name_ar": "جابر بن عبد الله بن عمرو بن حرام الأنصاري السلمي رضي الله عنهما",
+        "name_translit": "Jābir ibn ‘Abdillāh al-Anṣārī",
         "id": 131
       },
       {
@@ -9060,8 +9060,8 @@
         "id": 10472
       },
       {
-        "name_ar": "سفيان بن عيينة",
-        "name_translit": "Sufyān ibn ʻUyaynah",
+        "name_ar": "سفيان بن عيينة بن أبي عمران ميمون الهلالي أبو محمد",
+        "name_translit": "Sufyān ibn ‘Uyaynah al-Hilālī",
         "id": 6
       },
       {
@@ -9193,8 +9193,8 @@
         "id": 1918
       },
       {
-        "name_ar": "ال ا'ماش",
-        "name_translit": "Al A'masy",
+        "name_ar": "سليمان بن مهران الأسدي الكاهلي أبو محمد الأعمش",
+        "name_translit": "Al-A‘masy Sulaymān ibn Mihrān",
         "id": 439
       },
       {
@@ -9213,8 +9213,8 @@
         "id": 375
       },
       {
-        "name_ar": "جابر بن عبد الله",
-        "name_translit": "Jābir ibn ʻAbd Allāh",
+        "name_ar": "جابر بن عبد الله بن عمرو بن حرام الأنصاري السلمي رضي الله عنهما",
+        "name_translit": "Jābir ibn ‘Abdillāh al-Anṣārī",
         "id": 131
       }
     ],
@@ -9262,8 +9262,8 @@
         "id": 64
       },
       {
-        "name_ar": "جابر بن عبد الله",
-        "name_translit": "Jābir ibn ʻAbd Allāh",
+        "name_ar": "جابر بن عبد الله بن عمرو بن حرام الأنصاري السلمي رضي الله عنهما",
+        "name_translit": "Jābir ibn ‘Abdillāh al-Anṣārī",
         "id": 131
       },
       {
@@ -9420,8 +9420,8 @@
         "id": 11746
       },
       {
-        "name_ar": "أنس بن مالك",
-        "name_translit": "Anas ibn Mālik",
+        "name_ar": "أنس بن مالك بن النضر الأنصاري الخزرجي رضي الله عنه",
+        "name_translit": "Anas ibn Mālik al-Anṣārī",
         "id": 60
       }
     ],
@@ -9469,8 +9469,8 @@
         "id": 64
       },
       {
-        "name_ar": "أبو بكر بن أبي شيبة",
-        "name_translit": "Abū Bakr ibn Abī Shaybah",
+        "name_ar": "عبد الله بن محمد بن أبي شيبة إبراهيم العبسي أبو بكر",
+        "name_translit": "Abū Bakr ‘Abdullāh ibn Abī Syaibah",
         "id": 193
       },
       {
@@ -9681,13 +9681,13 @@
         "id": 64
       },
       {
-        "name_ar": "أبو هريرة",
-        "name_translit": "Abū Hurayrah",
+        "name_ar": "عبد الرحمن بن صخر الدوسي أبو هريرة رضي الله عنه",
+        "name_translit": "Abū Hurayrah ad-Dausī",
         "id": 41
       },
       {
-        "name_ar": "أبو سلمة بن عبد الرحمن",
-        "name_translit": "Abu Salamah bin Abdurrahman",
+        "name_ar": "أبو سلمة بن عبد الرحمن بن عوف القرشي الزهري المدني",
+        "name_translit": "Abū Salamah ibn ‘Abd ar-Raḥmān ibn ‘Awf",
         "id": 380
       },
       {
@@ -9760,8 +9760,8 @@
         "id": 64
       },
       {
-        "name_ar": "أبو بكر بن أبي شيبة",
-        "name_translit": "Abū Bakr ibn Abī Shaybah",
+        "name_ar": "عبد الله بن محمد بن أبي شيبة إبراهيم العبسي أبو بكر",
+        "name_translit": "Abū Bakr ‘Abdullāh ibn Abī Syaibah",
         "id": 193
       },
       {
@@ -9770,8 +9770,8 @@
         "id": 14474
       },
       {
-        "name_ar": "سفيان بن عيينة",
-        "name_translit": "Sufyān ibn ʻUyaynah",
+        "name_ar": "سفيان بن عيينة بن أبي عمران ميمون الهلالي أبو محمد",
+        "name_translit": "Sufyān ibn ‘Uyaynah al-Hilālī",
         "id": 6
       },
       {
@@ -9780,13 +9780,13 @@
         "id": 10466
       },
       {
-        "name_ar": "أبو سلمة بن عبد الرحمن",
-        "name_translit": "Abu Salamah bin Abdurrahman",
+        "name_ar": "أبو سلمة بن عبد الرحمن بن عوف القرشي الزهري المدني",
+        "name_translit": "Abū Salamah ibn ‘Abd ar-Raḥmān ibn ‘Awf",
         "id": 380
       },
       {
-        "name_ar": "أبو هريرة",
-        "name_translit": "Abū Hurayrah",
+        "name_ar": "عبد الرحمن بن صخر الدوسي أبو هريرة رضي الله عنه",
+        "name_translit": "Abū Hurayrah ad-Dausī",
         "id": 41
       }
     ],
@@ -9839,8 +9839,8 @@
         "id": 7329
       },
       {
-        "name_ar": "سالم",
-        "name_translit": "Salim",
+        "name_ar": "سالم بن عبد الله بن عمر بن الخطاب",
+        "name_translit": "Sālim ibn ‘Abdillāh ibn ‘Umar",
         "id": 934
       },
       {
@@ -9918,8 +9918,8 @@
         "id": 10899
       },
       {
-        "name_ar": "عبد الله بن عمر رضي الله عنه",
-        "name_translit": "'Abd Allāh ibn 'Umar",
+        "name_ar": "عبد الله بن عمر بن الخطاب القرشي العدوي رضي الله عنهما",
+        "name_translit": "‘Abdullāh ibn ‘Umar ibn al-Khaṭṭāb",
         "id": 366
       },
       {
@@ -10051,8 +10051,8 @@
     ],
     "sanad": [
       {
-        "name_ar": "رَسُولُ اللَّهِ صَلَّى اللَّهُ عَلَيْهِ وَسَلَّمَ",
-        "name_translit": "Rasūlu Allaahi Ṣalaaá Allaahu ʻAlayhi Wasalaama",
+        "name_ar": "الرسول محمد ﷺ",
+        "name_translit": "Nabi Muhammad ﷺ",
         "id": 12420
       },
       {
@@ -10150,8 +10150,8 @@
         "id": 64
       },
       {
-        "name_ar": "أبو هريرة",
-        "name_translit": "Abū Hurayrah",
+        "name_ar": "عبد الرحمن بن صخر الدوسي أبو هريرة رضي الله عنه",
+        "name_translit": "Abū Hurayrah ad-Dausī",
         "id": 41
       },
       {
@@ -10372,8 +10372,8 @@
         "id": 64
       },
       {
-        "name_ar": "عبد الله بن عمر رضي الله عنه",
-        "name_translit": "'Abd Allāh ibn 'Umar",
+        "name_ar": "عبد الله بن عمر بن الخطاب القرشي العدوي رضي الله عنهما",
+        "name_translit": "‘Abdullāh ibn ‘Umar ibn al-Khaṭṭāb",
         "id": 366
       },
       {
@@ -10436,8 +10436,8 @@
         "id": 64
       },
       {
-        "name_ar": "عبد الله بن عمر رضي الله عنه",
-        "name_translit": "'Abd Allāh ibn 'Umar",
+        "name_ar": "عبد الله بن عمر بن الخطاب القرشي العدوي رضي الله عنهما",
+        "name_translit": "‘Abdullāh ibn ‘Umar ibn al-Khaṭṭāb",
         "id": 366
       },
       {
@@ -10456,8 +10456,8 @@
         "id": 10557
       },
       {
-        "name_ar": "سفيان بن عيينة",
-        "name_translit": "Sufyān ibn ʻUyaynah",
+        "name_ar": "سفيان بن عيينة بن أبي عمران ميمون الهلالي أبو محمد",
+        "name_translit": "Sufyān ibn ‘Uyaynah al-Hilālī",
         "id": 6
       },
       {
@@ -10510,8 +10510,8 @@
         "id": 64
       },
       {
-        "name_ar": "أبو هريرة",
-        "name_translit": "Abū Hurayrah",
+        "name_ar": "عبد الرحمن بن صخر الدوسي أبو هريرة رضي الله عنه",
+        "name_translit": "Abū Hurayrah ad-Dausī",
         "id": 41
       },
       {
@@ -10530,8 +10530,8 @@
         "id": 10792
       },
       {
-        "name_ar": "أبو بكر بن أبي شيبة",
-        "name_translit": "Abū Bakr ibn Abī Shaybah",
+        "name_ar": "عبد الله بن محمد بن أبي شيبة إبراهيم العبسي أبو بكر",
+        "name_translit": "Abū Bakr ‘Abdullāh ibn Abī Syaibah",
         "id": 193
       },
       {
@@ -10752,8 +10752,8 @@
         "id": 18629
       },
       {
-        "name_ar": "جارير",
-        "name_translit": "Jarir",
+        "name_ar": "جرير بن عبد الحميد",
+        "name_translit": "Jarīr ibn ‘Abd al-Ḥamīd",
         "id": 377
       },
       {
@@ -10895,8 +10895,8 @@
         "id": 64
       },
       {
-        "name_ar": "أبو هريرة",
-        "name_translit": "Abū Hurayrah",
+        "name_ar": "عبد الرحمن بن صخر الدوسي أبو هريرة رضي الله عنه",
+        "name_translit": "Abū Hurayrah ad-Dausī",
         "id": 41
       },
       {
@@ -10905,13 +10905,13 @@
         "id": 11073
       },
       {
-        "name_ar": "ايوب",
-        "name_translit": "Ayyub",
+        "name_ar": "أيوب بن أبي تميمة كيسان السختياني",
+        "name_translit": "Ayyūb as-Sakhtiyānī",
         "id": 518
       },
       {
-        "name_ar": "سفيان بن عيينة",
-        "name_translit": "Sufyān ibn ʻUyaynah",
+        "name_ar": "سفيان بن عيينة بن أبي عمران ميمون الهلالي أبو محمد",
+        "name_translit": "Sufyān ibn ‘Uyaynah al-Hilālī",
         "id": 6
       },
       {
@@ -10984,8 +10984,8 @@
         "id": 11705
       },
       {
-        "name_ar": "أبو بكر بن أبي شيبة",
-        "name_translit": "Abū Bakr ibn Abī Shaybah",
+        "name_ar": "عبد الله بن محمد بن أبي شيبة إبراهيم العبسي أبو بكر",
+        "name_translit": "Abū Bakr ‘Abdullāh ibn Abī Syaibah",
         "id": 193
       }
     ],
@@ -11053,8 +11053,8 @@
         "id": 4434
       },
       {
-        "name_ar": "أبو سلمة بن عبد الرحمن",
-        "name_translit": "Abu Salamah bin Abdurrahman",
+        "name_ar": "أبو سلمة بن عبد الرحمن بن عوف القرشي الزهري المدني",
+        "name_translit": "Abū Salamah ibn ‘Abd ar-Raḥmān ibn ‘Awf",
         "id": 380
       },
       {
@@ -11250,8 +11250,8 @@
         "id": 64
       },
       {
-        "name_ar": "أبو هريرة",
-        "name_translit": "Abū Hurayrah",
+        "name_ar": "عبد الرحمن بن صخر الدوسي أبو هريرة رضي الله عنه",
+        "name_translit": "Abū Hurayrah ad-Dausī",
         "id": 41
       },
       {
@@ -11270,8 +11270,8 @@
         "id": 18636
       },
       {
-        "name_ar": "أبو بكر بن أبي شيبة",
-        "name_translit": "Abū Bakr ibn Abī Shaybah",
+        "name_ar": "عبد الله بن محمد بن أبي شيبة إبراهيم العبسي أبو بكر",
+        "name_translit": "Abū Bakr ‘Abdullāh ibn Abī Syaibah",
         "id": 193
       }
     ],
@@ -11324,8 +11324,8 @@
         "id": 897
       },
       {
-        "name_ar": "سفيان بن عيينة",
-        "name_translit": "Sufyan bin Uyainah",
+        "name_ar": "سفيان بن عيينة بن أبي عمران ميمون الهلالي أبو محمد",
+        "name_translit": "Sufyān ibn ‘Uyaynah al-Hilālī",
         "id": 714
       },
       {
@@ -11334,8 +11334,8 @@
         "id": 2643
       },
       {
-        "name_ar": "عبد الله بن عمر رضي الله عنه",
-        "name_translit": "'Abd Allāh ibn 'Umar",
+        "name_ar": "عبد الله بن عمر بن الخطاب القرشي العدوي رضي الله عنهما",
+        "name_translit": "‘Abdullāh ibn ‘Umar ibn al-Khaṭṭāb",
         "id": 366
       }
     ],
@@ -11462,8 +11462,8 @@
         "id": 10899
       },
       {
-        "name_ar": "عبد الله بن عمر رضي الله عنه",
-        "name_translit": "'Abd Allāh ibn 'Umar",
+        "name_ar": "عبد الله بن عمر بن الخطاب القرشي العدوي رضي الله عنهما",
+        "name_translit": "‘Abdullāh ibn ‘Umar ibn al-Khaṭṭāb",
         "id": 366
       },
       {
@@ -11526,8 +11526,8 @@
         "id": 1110
       },
       {
-        "name_ar": "أبو إسحاق السبيعي",
-        "name_translit": "Abu Ishaq as-Sabi'i",
+        "name_ar": "عمرو بن عبد الله بن عبيد الهمداني السبيعي الكوفي أبو إسحاق",
+        "name_translit": "Abū Isḥāq ‘Amr ibn ‘Abdillāh as-Sabī‘ī",
         "id": 501
       },
       {
@@ -11536,8 +11536,8 @@
         "id": 10971
       },
       {
-        "name_ar": "أبو بكر بن أبي شيبة",
-        "name_translit": "Abū Bakr ibn Abī Shaybah",
+        "name_ar": "عبد الله بن محمد بن أبي شيبة إبراهيم العبسي أبو بكر",
+        "name_translit": "Abū Bakr ‘Abdullāh ibn Abī Syaibah",
         "id": 193
       }
     ],
@@ -11595,8 +11595,8 @@
         "id": 14070
       },
       {
-        "name_ar": "أبو إسحاق السبيعي",
-        "name_translit": "Abu Ishaq as-Sabi'i",
+        "name_ar": "عمرو بن عبد الله بن عبيد الهمداني السبيعي الكوفي أبو إسحاق",
+        "name_translit": "Abū Isḥāq ‘Amr ibn ‘Abdillāh as-Sabī‘ī",
         "id": 501
       },
       {
@@ -11743,18 +11743,18 @@
         "id": 10439
       },
       {
-        "name_ar": "أبو إسحاق السبيعي",
-        "name_translit": "Abu Ishaq as-Sabi'i",
+        "name_ar": "عمرو بن عبد الله بن عبيد الهمداني السبيعي الكوفي أبو إسحاق",
+        "name_translit": "Abū Isḥāq ‘Amr ibn ‘Abdillāh as-Sabī‘ī",
         "id": 501
       },
       {
-        "name_ar": "مجاهد",
-        "name_translit": "Mujāhid",
+        "name_ar": "مجاهد بن جبر المكي",
+        "name_translit": "Mujāhid ibn Jabr al-Makkī",
         "id": 132
       },
       {
-        "name_ar": "عبد الله بن عمر رضي الله عنه",
-        "name_translit": "'Abd Allāh ibn 'Umar",
+        "name_ar": "عبد الله بن عمر بن الخطاب القرشي العدوي رضي الله عنهما",
+        "name_translit": "‘Abdullāh ibn ‘Umar ibn al-Khaṭṭāb",
         "id": 366
       }
     ],
@@ -11822,8 +11822,8 @@
         "id": 10561
       },
       {
-        "name_ar": "أبو بكر بن أبي شيبة",
-        "name_translit": "Abū Bakr ibn Abī Shaybah",
+        "name_ar": "عبد الله بن محمد بن أبي شيبة إبراهيم العبسي أبو بكر",
+        "name_translit": "Abū Bakr ‘Abdullāh ibn Abī Syaibah",
         "id": 193
       }
     ],
@@ -11871,8 +11871,8 @@
         "id": 10584
       },
       {
-        "name_ar": "أبو هريرة",
-        "name_translit": "Abū Hurayrah",
+        "name_ar": "عبد الرحمن بن صخر الدوسي أبو هريرة رضي الله عنه",
+        "name_translit": "Abū Hurayrah ad-Dausī",
         "id": 41
       },
       {
@@ -11960,8 +11960,8 @@
         "id": 16295
       },
       {
-        "name_ar": "أبو معاوية الضرير",
-        "name_translit": "Abu Mu'awiyah adh-Dharir",
+        "name_ar": "محمد بن خازم السعدي الكوفي أبو معاوية الضرير",
+        "name_translit": "Abū Mu‘āwiyah Muḥammad ibn Khāzim",
         "id": 373
       },
       {
@@ -12108,8 +12108,8 @@
         "id": 10668
       },
       {
-        "name_ar": "أبو بكر بن أبي شيبة",
-        "name_translit": "Abū Bakr ibn Abī Shaybah",
+        "name_ar": "عبد الله بن محمد بن أبي شيبة إبراهيم العبسي أبو بكر",
+        "name_translit": "Abū Bakr ‘Abdullāh ibn Abī Syaibah",
         "id": 193
       }
     ],
@@ -12177,8 +12177,8 @@
         "id": 983
       },
       {
-        "name_ar": "أبو هازيم",
-        "name_translit": "Abu Hazim",
+        "name_ar": "سلمة بن دينار أبو حازم الأعرج",
+        "name_translit": "Abū Ḥāzim Salamah ibn Dīnār",
         "id": 772
       },
       {
@@ -12246,13 +12246,13 @@
         "id": 7891
       },
       {
-        "name_ar": "جارير",
-        "name_translit": "Jarir",
+        "name_ar": "جرير بن عبد الحميد",
+        "name_translit": "Jarīr ibn ‘Abd al-Ḥamīd",
         "id": 377
       },
       {
-        "name_ar": "أبو بكر بن أبي شيبة",
-        "name_translit": "Abū Bakr ibn Abī Shaybah",
+        "name_ar": "عبد الله بن محمد بن أبي شيبة إبراهيم العبسي أبو بكر",
+        "name_translit": "Abū Bakr ‘Abdullāh ibn Abī Syaibah",
         "id": 193
       }
     ],
@@ -12301,12 +12301,12 @@
       },
       {
         "name_ar": "علي بن محمد",
-        "name_translit": "ʻAlī ibn Muḥammad",
+        "name_translit": "‘Alī ibn Muḥammad",
         "id": 17740
       },
       {
-        "name_ar": "وكيع",
-        "name_translit": "Wakīʻ",
+        "name_ar": "وكيع بن الجراح",
+        "name_translit": "Wakī‘ ibn al-Jarrāḥ",
         "id": 10431
       },
       {
@@ -12315,8 +12315,8 @@
         "id": 18639
       },
       {
-        "name_ar": "إبراهيم",
-        "name_translit": "Ibrahim",
+        "name_ar": "إبراهيم بن يزيد بن قيس النخعي",
+        "name_translit": "Ibrāhīm an-Nakha‘ī",
         "id": 473
       },
       {
@@ -12399,8 +12399,8 @@
         "id": 10639
       },
       {
-        "name_ar": "شعبة",
-        "name_translit": "Shuʻbat",
+        "name_ar": "شعبة بن الحجاج بن الورد العتكي",
+        "name_translit": "Syu‘bah ibn al-Ḥajjāj",
         "id": 10483
       },
       {
@@ -12473,8 +12473,8 @@
         "id": 64
       },
       {
-        "name_ar": "أم سلمة",
-        "name_translit": "Umm Salamah",
+        "name_ar": "أم سلمة هند بنت أبي أمية رضي الله عنها",
+        "name_translit": "Hind bint Abī Umayyah Umm Salamah",
         "id": 858
       },
       {
@@ -12493,8 +12493,8 @@
         "id": 10792
       },
       {
-        "name_ar": "أبو بكر بن أبي شيبة",
-        "name_translit": "Abū Bakr ibn Abī Shaybah",
+        "name_ar": "عبد الله بن محمد بن أبي شيبة إبراهيم العبسي أبو بكر",
+        "name_translit": "Abū Bakr ‘Abdullāh ibn Abī Syaibah",
         "id": 193
       }
     ],
@@ -12542,8 +12542,8 @@
         "id": 64
       },
       {
-        "name_ar": "أبو بكر بن أبي شيبة",
-        "name_translit": "Abū Bakr ibn Abī Shaybah",
+        "name_ar": "عبد الله بن محمد بن أبي شيبة إبراهيم العبسي أبو بكر",
+        "name_translit": "Abū Bakr ‘Abdullāh ibn Abī Syaibah",
         "id": 193
       },
       {
@@ -12616,8 +12616,8 @@
         "id": 64
       },
       {
-        "name_ar": "علي بن أبي طالب",
-        "name_translit": "ʻAlī ibn Abī Ṭālib",
+        "name_ar": "علي بن أبي طالب بن عبد المطلب الهاشمي القرشي أمير المؤمنين",
+        "name_translit": "‘Alī ibn Abī Ṭālib al-Hāsyimī",
         "id": 127
       },
       {
@@ -12652,7 +12652,7 @@
       },
       {
         "name_ar": "علي بن محمد",
-        "name_translit": "ʻAlī ibn Muḥammad",
+        "name_translit": "‘Alī ibn Muḥammad",
         "id": 17740
       }
     ],
@@ -12715,18 +12715,18 @@
         "id": 13620
       },
       {
-        "name_ar": "أبو أسامة حماد بن أسامة",
-        "name_translit": "Abu Usamah Hammad bin Usamah",
+        "name_ar": "حماد بن أسامة بن زيد القرشي الكوفي أبو أسامة",
+        "name_translit": "Abū Usāmah Ḥammād ibn Usāmah",
         "id": 527
       },
       {
-        "name_ar": "وكيع",
-        "name_translit": "Wakīʻ",
+        "name_ar": "وكيع بن الجراح",
+        "name_translit": "Wakī‘ ibn al-Jarrāḥ",
         "id": 10431
       },
       {
-        "name_ar": "أبو بكر بن أبي شيبة",
-        "name_translit": "Abū Bakr ibn Abī Shaybah",
+        "name_ar": "عبد الله بن محمد بن أبي شيبة إبراهيم العبسي أبو بكر",
+        "name_translit": "Abū Bakr ‘Abdullāh ibn Abī Syaibah",
         "id": 193
       }
     ],
@@ -12774,8 +12774,8 @@
         "id": 64
       },
       {
-        "name_ar": "أنس بن مالك",
-        "name_translit": "Anas ibn Mālik",
+        "name_ar": "أنس بن مالك بن النضر الأنصاري الخزرجي رضي الله عنه",
+        "name_translit": "Anas ibn Mālik al-Anṣārī",
         "id": 60
       },
       {
@@ -12784,8 +12784,8 @@
         "id": 17435
       },
       {
-        "name_ar": "شعبة",
-        "name_translit": "Shuʻbat",
+        "name_ar": "شعبة بن الحجاج بن الورد العتكي",
+        "name_translit": "Syu‘bah ibn al-Ḥajjāj",
         "id": 10483
       },
       {
@@ -13076,7 +13076,7 @@
       },
       {
         "name_ar": "علي بن محمد",
-        "name_translit": "ʻAlī ibn Muḥammad",
+        "name_translit": "‘Alī ibn Muḥammad",
         "id": 17740
       },
       {
@@ -13100,8 +13100,8 @@
         "id": 11585
       },
       {
-        "name_ar": "أبو هريرة",
-        "name_translit": "Abū Hurayrah",
+        "name_ar": "عبد الرحمن بن صخر الدوسي أبو هريرة رضي الله عنه",
+        "name_translit": "Abū Hurayrah ad-Dausī",
         "id": 41
       }
     ],
@@ -13224,7 +13224,7 @@
       },
       {
         "name_ar": "علي بن محمد",
-        "name_translit": "ʻAlī ibn Muḥammad",
+        "name_translit": "‘Alī ibn Muḥammad",
         "id": 17740
       },
       {
@@ -13238,8 +13238,8 @@
         "id": 14572
       },
       {
-        "name_ar": "أبو إسحاق السبيعي",
-        "name_translit": "Abu Ishaq as-Sabi'i",
+        "name_ar": "عمرو بن عبد الله بن عبيد الهمداني السبيعي الكوفي أبو إسحاق",
+        "name_translit": "Abū Isḥāq ‘Amr ibn ‘Abdillāh as-Sabī‘ī",
         "id": 501
       },
       {
@@ -13248,8 +13248,8 @@
         "id": 18650
       },
       {
-        "name_ar": "علي بن أبي طالب",
-        "name_translit": "ʻAlī ibn Abī Ṭālib",
+        "name_ar": "علي بن أبي طالب بن عبد المطلب الهاشمي القرشي أمير المؤمنين",
+        "name_translit": "‘Alī ibn Abī Ṭālib al-Hāsyimī",
         "id": 127
       }
     ],
@@ -13297,8 +13297,8 @@
         "id": 10471
       },
       {
-        "name_ar": "عثمان بن أبي شيبة",
-        "name_translit": "ʻUthmān ibn Abī Shaybah",
+        "name_ar": "عثمان بن محمد بن أبي شيبة",
+        "name_translit": "‘Utsmān ibn Abī Syaibah",
         "id": 11058
       },
       {
@@ -13307,8 +13307,8 @@
         "id": 18651
       },
       {
-        "name_ar": "الأعمش",
-        "name_translit": "Alʼʻmsh",
+        "name_ar": "سليمان بن مهران الأعمش",
+        "name_translit": "Al-A‘masy Sulaymān ibn Mihrān",
         "id": 10442
       },
       {
@@ -13371,8 +13371,8 @@
         "id": 64
       },
       {
-        "name_ar": "عثمان بن أبي شيبة",
-        "name_translit": "ʻUthmān ibn Abī Shaybah",
+        "name_ar": "عثمان بن محمد بن أبي شيبة",
+        "name_translit": "‘Utsmān ibn Abī Syaibah",
         "id": 11058
       },
       {
@@ -13381,8 +13381,8 @@
         "id": 18651
       },
       {
-        "name_ar": "الأعمش",
-        "name_translit": "Alʼʻmsh",
+        "name_ar": "سليمان بن مهران الأعمش",
+        "name_translit": "Al-A‘masy Sulaymān ibn Mihrān",
         "id": 10442
       },
       {
@@ -13411,8 +13411,8 @@
         "id": 10626
       },
       {
-        "name_ar": "أبى بن كعب",
-        "name_translit": "Abī ibn Kaʻb",
+        "name_ar": "أبي بن كعب",
+        "name_translit": "Ubayy ibn Ka‘b",
         "id": 12207
       }
     ],
@@ -13672,8 +13672,8 @@
         "id": 64
       },
       {
-        "name_ar": "عبد الله بن عمر رضي الله عنه",
-        "name_translit": "'Abd Allāh ibn 'Umar",
+        "name_ar": "عبد الله بن عمر بن الخطاب القرشي العدوي رضي الله عنهما",
+        "name_translit": "‘Abdullāh ibn ‘Umar ibn al-Khaṭṭāb",
         "id": 366
       },
       {
@@ -13761,8 +13761,8 @@
         "id": 18548
       },
       {
-        "name_ar": "عبد الله بن عمر رضي الله عنه",
-        "name_translit": "'Abd Allāh ibn 'Umar",
+        "name_ar": "عبد الله بن عمر بن الخطاب القرشي العدوي رضي الله عنهما",
+        "name_translit": "‘Abdullāh ibn ‘Umar ibn al-Khaṭṭāb",
         "id": 366
       }
     ],
@@ -13810,8 +13810,8 @@
         "id": 64
       },
       {
-        "name_ar": "أبو بكر بن أبي شيبة",
-        "name_translit": "Abū Bakr ibn Abī Shaybah",
+        "name_ar": "عبد الله بن محمد بن أبي شيبة إبراهيم العبسي أبو بكر",
+        "name_translit": "Abū Bakr ‘Abdullāh ibn Abī Syaibah",
         "id": 193
       },
       {
@@ -13830,8 +13830,8 @@
         "id": 10466
       },
       {
-        "name_ar": "عروة بن الزبير",
-        "name_translit": "'Urwah bin az-Zubair",
+        "name_ar": "عروة بن الزبير بن العوام القرشي الأسدي أبو عبد الله",
+        "name_translit": "‘Urwah ibn az-Zubayr ibn al-‘Awwām",
         "id": 507
       },
       {
@@ -13879,8 +13879,8 @@
     ],
     "sanad": [
       {
-        "name_ar": "رَسُولُ اللَّهِ صَلَّى اللَّهُ عَلَيْهِ وَسَلَّمَ",
-        "name_translit": "Rasūlu Allaahi Ṣalaaá Allaahu ʻAlayhi Wasalaama",
+        "name_ar": "الرسول محمد ﷺ",
+        "name_translit": "Nabi Muhammad ﷺ",
         "id": 12420
       },
       {
@@ -13983,8 +13983,8 @@
         "id": 18656
       },
       {
-        "name_ar": "علي بن أبي طالب",
-        "name_translit": "ʻAlī ibn Abī Ṭālib",
+        "name_ar": "علي بن أبي طالب بن عبد المطلب الهاشمي القرشي أمير المؤمنين",
+        "name_translit": "‘Alī ibn Abī Ṭālib al-Hāsyimī",
         "id": 127
       }
     ],
@@ -14047,13 +14047,13 @@
         "id": 1482
       },
       {
-        "name_ar": "قتادة",
-        "name_translit": "Qatadah",
+        "name_ar": "قتادة بن دعامة بن قتادة السدوسي أبو الخطاب",
+        "name_translit": "Qatādah ibn Di‘āmah as-Sadūsī",
         "id": 478
       },
       {
-        "name_ar": "أنس بن مالك",
-        "name_translit": "Anas ibn Mālik",
+        "name_ar": "أنس بن مالك بن النضر الأنصاري الخزرجي رضي الله عنه",
+        "name_translit": "Anas ibn Mālik al-Anṣārī",
         "id": 60
       }
     ],
@@ -14254,8 +14254,8 @@
         "id": 64
       },
       {
-        "name_ar": "أنس بن مالك",
-        "name_translit": "Anas ibn Mālik",
+        "name_ar": "أنس بن مالك بن النضر الأنصاري الخزرجي رضي الله عنه",
+        "name_translit": "Anas ibn Mālik al-Anṣārī",
         "id": 60
       },
       {
@@ -14318,8 +14318,8 @@
         "id": 64
       },
       {
-        "name_ar": "أنس بن مالك",
-        "name_translit": "Anas ibn Mālik",
+        "name_ar": "أنس بن مالك بن النضر الأنصاري الخزرجي رضي الله عنه",
+        "name_translit": "Anas ibn Mālik al-Anṣārī",
         "id": 60
       },
       {
@@ -14387,8 +14387,8 @@
         "id": 64
       },
       {
-        "name_ar": "أبو بكر بن أبي شيبة",
-        "name_translit": "Abū Bakr ibn Abī Shaybah",
+        "name_ar": "عبد الله بن محمد بن أبي شيبة إبراهيم العبسي أبو بكر",
+        "name_translit": "Abū Bakr ‘Abdullāh ibn Abī Syaibah",
         "id": 193
       },
       {
@@ -14461,8 +14461,8 @@
         "id": 64
       },
       {
-        "name_ar": "علي بن أبي طالب",
-        "name_translit": "ʻAlī ibn Abī Ṭālib",
+        "name_ar": "علي بن أبي طالب بن عبد المطلب الهاشمي القرشي أمير المؤمنين",
+        "name_translit": "‘Alī ibn Abī Ṭālib al-Hāsyimī",
         "id": 127
       },
       {
@@ -14471,13 +14471,13 @@
         "id": 14418
       },
       {
-        "name_ar": "أبو إسحاق السبيعي",
-        "name_translit": "Abu Ishaq as-Sabi'i",
+        "name_ar": "عمرو بن عبد الله بن عبيد الهمداني السبيعي الكوفي أبو إسحاق",
+        "name_translit": "Abū Isḥāq ‘Amr ibn ‘Abdillāh as-Sabī‘ī",
         "id": 501
       },
       {
-        "name_ar": "شعبة",
-        "name_translit": "Shuʻbat",
+        "name_ar": "شعبة بن الحجاج بن الورد العتكي",
+        "name_translit": "Syu‘bah ibn al-Ḥajjāj",
         "id": 10483
       },
       {
@@ -14491,13 +14491,13 @@
         "id": 155
       },
       {
-        "name_ar": "وكيع",
-        "name_translit": "Wakīʻ",
+        "name_ar": "وكيع بن الجراح",
+        "name_translit": "Wakī‘ ibn al-Jarrāḥ",
         "id": 10431
       },
       {
         "name_ar": "علي بن محمد",
-        "name_translit": "ʻAlī ibn Muḥammad",
+        "name_translit": "‘Alī ibn Muḥammad",
         "id": 17740
       }
     ],
@@ -14555,8 +14555,8 @@
         "id": 18275
       },
       {
-        "name_ar": "الأعمش",
-        "name_translit": "Alʼʻmsh",
+        "name_ar": "سليمان بن مهران الأعمش",
+        "name_translit": "Al-A‘masy Sulaymān ibn Mihrān",
         "id": 10442
       },
       {
@@ -14856,8 +14856,8 @@
         "id": 11469
       },
       {
-        "name_ar": "قتادة",
-        "name_translit": "Qtādh",
+        "name_ar": "قتادة بن دعامة السدوسي",
+        "name_translit": "Qatādah ibn Di‘āmah as-Sadūsī",
         "id": 10652
       },
       {
@@ -14871,8 +14871,8 @@
         "id": 11491
       },
       {
-        "name_ar": "أبو بكر بن أبي شيبة",
-        "name_translit": "Abū Bakr ibn Abī Shaybah",
+        "name_ar": "عبد الله بن محمد بن أبي شيبة إبراهيم العبسي أبو بكر",
+        "name_translit": "Abū Bakr ‘Abdullāh ibn Abī Syaibah",
         "id": 193
       }
     ],
@@ -14920,8 +14920,8 @@
         "id": 10584
       },
       {
-        "name_ar": "أبو بكر بن أبي شيبة",
-        "name_translit": "Abū Bakr ibn Abī Shaybah",
+        "name_ar": "عبد الله بن محمد بن أبي شيبة إبراهيم العبسي أبو بكر",
+        "name_translit": "Abū Bakr ‘Abdullāh ibn Abī Syaibah",
         "id": 193
       },
       {
@@ -14950,8 +14950,8 @@
         "id": 13243
       },
       {
-        "name_ar": "أم سلمة",
-        "name_translit": "Umm Salamah",
+        "name_ar": "أم سلمة هند بنت أبي أمية رضي الله عنها",
+        "name_translit": "Hind bint Abī Umayyah Umm Salamah",
         "id": 858
       }
     ],
@@ -14999,8 +14999,8 @@
         "id": 64
       },
       {
-        "name_ar": "عبد الله بن عمر رضي الله عنه",
-        "name_translit": "'Abd Allāh ibn 'Umar",
+        "name_ar": "عبد الله بن عمر بن الخطاب القرشي العدوي رضي الله عنهما",
+        "name_translit": "‘Abdullāh ibn ‘Umar ibn al-Khaṭṭāb",
         "id": 366
       },
       {
@@ -15152,8 +15152,8 @@
         "id": 64
       },
       {
-        "name_ar": "أم سلمة",
-        "name_translit": "Umm Salamah",
+        "name_ar": "أم سلمة هند بنت أبي أمية رضي الله عنها",
+        "name_translit": "Hind bint Abī Umayyah Umm Salamah",
         "id": 858
       },
       {
@@ -15301,12 +15301,12 @@
       },
       {
         "name_ar": "علي بن محمد",
-        "name_translit": "ʻAlī ibn Muḥammad",
+        "name_translit": "‘Alī ibn Muḥammad",
         "id": 17740
       },
       {
-        "name_ar": "وكيع",
-        "name_translit": "Wakīʻ",
+        "name_ar": "وكيع بن الجراح",
+        "name_translit": "Wakī‘ ibn al-Jarrāḥ",
         "id": 10431
       },
       {
@@ -15404,8 +15404,8 @@
         "id": 10632
       },
       {
-        "name_ar": "أبو بكر بن أبي شيبة",
-        "name_translit": "Abū Bakr ibn Abī Shaybah",
+        "name_ar": "عبد الله بن محمد بن أبي شيبة إبراهيم العبسي أبو بكر",
+        "name_translit": "Abū Bakr ‘Abdullāh ibn Abī Syaibah",
         "id": 193
       }
     ],
@@ -15473,8 +15473,8 @@
         "id": 2607
       },
       {
-        "name_ar": "أبوه",
-        "name_translit": "Bapaknya",
+        "name_ar": "أبوه (مبهم)",
+        "name_translit": "Abūhu (Mubham / Ayahnya)",
         "id": 546
       },
       {
@@ -15532,8 +15532,8 @@
         "id": 11127
       },
       {
-        "name_ar": "عبد الرحمن بن مهدى",
-        "name_translit": "ʻAbd al-Raḥmān ibn Mahdī",
+        "name_ar": "عبد الرحمن بن مهدي",
+        "name_translit": "‘Abd al-Raḥmān ibn Mahdī",
         "id": 8550
       },
       {
@@ -15552,8 +15552,8 @@
         "id": 11474
       },
       {
-        "name_ar": "عبد الله بن عمر رضي الله عنه",
-        "name_translit": "'Abd Allāh ibn 'Umar",
+        "name_ar": "عبد الله بن عمر بن الخطاب القرشي العدوي رضي الله عنهما",
+        "name_translit": "‘Abdullāh ibn ‘Umar ibn al-Khaṭṭāb",
         "id": 366
       }
     ],
@@ -15606,8 +15606,8 @@
         "id": 4244
       },
       {
-        "name_ar": "عكرمة مولى ابن عباس",
-        "name_translit": "'Ikrimah Mawlá Ibn 'Abbās",
+        "name_ar": "عكرمة القرشي الهاشمي أبو عبد الله مولى ابن عباس",
+        "name_translit": "‘Ikrimah Mawlá Ibn ‘Abbās",
         "id": 1056
       },
       {
@@ -15665,13 +15665,13 @@
     ],
     "sanad": [
       {
-        "name_ar": "رسول الله",
-        "name_translit": "Rasūl Allāh",
+        "name_ar": "الرسول محمد ﷺ",
+        "name_translit": "Nabi Muhammad ﷺ",
         "id": 11515
       },
       {
-        "name_ar": "جابر بن عبد الله",
-        "name_translit": "Jābir ibn ʻAbd Allāh",
+        "name_ar": "جابر بن عبد الله بن عمرو بن حرام الأنصاري السلمي رضي الله عنهما",
+        "name_translit": "Jābir ibn ‘Abdillāh al-Anṣārī",
         "id": 131
       },
       {
@@ -15749,13 +15749,13 @@
         "id": 10944
       },
       {
-        "name_ar": "الأعمش",
-        "name_translit": "Alʼʻmsh",
+        "name_ar": "سليمان بن مهران الأعمش",
+        "name_translit": "Al-A‘masy Sulaymān ibn Mihrān",
         "id": 10442
       },
       {
-        "name_ar": "إبراهيم",
-        "name_translit": "Ibrahim",
+        "name_ar": "إبراهيم بن يزيد بن قيس النخعي",
+        "name_translit": "Ibrāhīm an-Nakha‘ī",
         "id": 473
       },
       {
@@ -15971,13 +15971,13 @@
         "id": 10471
       },
       {
-        "name_ar": "عثمان بن أبي شيبة",
-        "name_translit": "ʻUthmān ibn Abī Shaybah",
+        "name_ar": "عثمان بن محمد بن أبي شيبة",
+        "name_translit": "‘Utsmān ibn Abī Syaibah",
         "id": 11058
       },
       {
-        "name_ar": "أبو بكر بن أبي شيبة",
-        "name_translit": "Abū Bakr ibn Abī Shaybah",
+        "name_ar": "عبد الله بن محمد بن أبي شيبة إبراهيم العبسي أبو بكر",
+        "name_translit": "Abū Bakr ‘Abdullāh ibn Abī Syaibah",
         "id": 193
       },
       {
@@ -15986,8 +15986,8 @@
         "id": 14474
       },
       {
-        "name_ar": "سفيان بن عيينة",
-        "name_translit": "Sufyān ibn ʻUyaynah",
+        "name_ar": "سفيان بن عيينة بن أبي عمران ميمون الهلالي أبو محمد",
+        "name_translit": "Sufyān ibn ‘Uyaynah al-Hilālī",
         "id": 6
       },
       {
@@ -16065,8 +16065,8 @@
         "id": 2768
       },
       {
-        "name_ar": "يازيد بن هارون",
-        "name_translit": "Yazid bin Harun",
+        "name_ar": "يزيد بن هارون بن زاذي السلمي الواسطي أبو خالد",
+        "name_translit": "Yazīd ibn Hārūn al-Wāsiṭī",
         "id": 1615
       },
       {
@@ -16080,18 +16080,18 @@
         "id": 1803
       },
       {
-        "name_ar": "يازيد بن هارون",
-        "name_translit": "Yazid bin Harun",
+        "name_ar": "يزيد بن هارون بن زاذي السلمي الواسطي أبو خالد",
+        "name_translit": "Yazīd ibn Hārūn al-Wāsiṭī",
         "id": 1615
       },
       {
-        "name_ar": "أبو معاوية الضرير",
-        "name_translit": "Abu Mu'awiyah adh-Dharir",
+        "name_ar": "محمد بن خازم السعدي الكوفي أبو معاوية الضرير",
+        "name_translit": "Abū Mu‘āwiyah Muḥammad ibn Khāzim",
         "id": 373
       },
       {
-        "name_ar": "يحيى بن سعيد",
-        "name_translit": "Yahya bin Sa'id",
+        "name_ar": "يحيى بن سعيد بن قيس الأنصاري",
+        "name_translit": "Yaḥyá ibn Sa‘īd al-Anṣārī",
         "id": 435
       },
       {
@@ -16144,8 +16144,8 @@
     ],
     "sanad": [
       {
-        "name_ar": "رَسُولُ اللَّهِ صَلَّى اللَّهُ عَلَيْهِ وَسَلَّمَ",
-        "name_translit": "Rasūlu Allaahi Ṣalaaá Allaahu ʻAlayhi Wasalaama",
+        "name_ar": "الرسول محمد ﷺ",
+        "name_translit": "Nabi Muhammad ﷺ",
         "id": 12420
       },
       {
@@ -16391,8 +16391,8 @@
         "id": 1553
       },
       {
-        "name_ar": "إبراهيم",
-        "name_translit": "Ibrahim",
+        "name_ar": "إبراهيم بن يزيد بن قيس النخعي",
+        "name_translit": "Ibrāhīm an-Nakha‘ī",
         "id": 473
       },
       {
@@ -16401,8 +16401,8 @@
         "id": 10508
       },
       {
-        "name_ar": "شعبة",
-        "name_translit": "Shuʻbat",
+        "name_ar": "شعبة بن الحجاج بن الورد العتكي",
+        "name_translit": "Syu‘bah ibn al-Ḥajjāj",
         "id": 10483
       },
       {
@@ -16539,8 +16539,8 @@
         "id": 64
       },
       {
-        "name_ar": "عبد الله بن عمر رضي الله عنه",
-        "name_translit": "'Abd Allāh ibn 'Umar",
+        "name_ar": "عبد الله بن عمر بن الخطاب القرشي العدوي رضي الله عنهما",
+        "name_translit": "‘Abdullāh ibn ‘Umar ibn al-Khaṭṭāb",
         "id": 366
       },
       {
@@ -16554,13 +16554,13 @@
         "id": 164
       },
       {
-        "name_ar": "أبو أسامة حماد بن أسامة",
-        "name_translit": "Abu Usamah Hammad bin Usamah",
+        "name_ar": "حماد بن أسامة بن زيد القرشي الكوفي أبو أسامة",
+        "name_translit": "Abū Usāmah Ḥammād ibn Usāmah",
         "id": 527
       },
       {
         "name_ar": "علي بن محمد",
-        "name_translit": "ʻAlī ibn Muḥammad",
+        "name_translit": "‘Alī ibn Muḥammad",
         "id": 17740
       },
       {
@@ -16619,12 +16619,12 @@
       },
       {
         "name_ar": "علي بن محمد",
-        "name_translit": "ʻAlī ibn Muḥammad",
+        "name_translit": "‘Alī ibn Muḥammad",
         "id": 17740
       },
       {
-        "name_ar": "أبو أسامة حماد بن أسامة",
-        "name_translit": "Abu Usamah Hammad bin Usamah",
+        "name_ar": "حماد بن أسامة بن زيد القرشي الكوفي أبو أسامة",
+        "name_translit": "Abū Usāmah Ḥammād ibn Usāmah",
         "id": 527
       },
       {
@@ -16638,8 +16638,8 @@
         "id": 12556
       },
       {
-        "name_ar": "أبو هريرة",
-        "name_translit": "Abū Hurayrah",
+        "name_ar": "عبد الرحمن بن صخر الدوسي أبو هريرة رضي الله عنه",
+        "name_translit": "Abū Hurayrah ad-Dausī",
         "id": 41
       }
     ],
@@ -16682,8 +16682,8 @@
     ],
     "sanad": [
       {
-        "name_ar": "رسول الله",
-        "name_translit": "Rasūl Allāh",
+        "name_ar": "الرسول محمد ﷺ",
+        "name_translit": "Nabi Muhammad ﷺ",
         "id": 11515
       },
       {
@@ -16786,13 +16786,13 @@
         "id": 10466
       },
       {
-        "name_ar": "أبو سلمة بن عبد الرحمن",
-        "name_translit": "Abu Salamah bin Abdurrahman",
+        "name_ar": "أبو سلمة بن عبد الرحمن بن عوف القرشي الزهري المدني",
+        "name_translit": "Abū Salamah ibn ‘Abd ar-Raḥmān ibn ‘Awf",
         "id": 380
       },
       {
-        "name_ar": "أبو هريرة",
-        "name_translit": "Abū Hurayrah",
+        "name_ar": "عبد الرحمن بن صخر الدوسي أبو هريرة رضي الله عنه",
+        "name_translit": "Abū Hurayrah ad-Dausī",
         "id": 41
       }
     ],
@@ -16934,8 +16934,8 @@
         "id": 190
       },
       {
-        "name_ar": "سفيان بن عيينة",
-        "name_translit": "Sufyān ibn ʻUyaynah",
+        "name_ar": "سفيان بن عيينة بن أبي عمران ميمون الهلالي أبو محمد",
+        "name_translit": "Sufyān ibn ‘Uyaynah al-Hilālī",
         "id": 6
       },
       {
@@ -17018,8 +17018,8 @@
         "id": 14474
       },
       {
-        "name_ar": "عثمان بن أبي شيبة",
-        "name_translit": "ʻUthmān ibn Abī Shaybah",
+        "name_ar": "عثمان بن محمد بن أبي شيبة",
+        "name_translit": "‘Utsmān ibn Abī Syaibah",
         "id": 11058
       }
     ],
@@ -17067,8 +17067,8 @@
         "id": 64
       },
       {
-        "name_ar": "أبو هريرة",
-        "name_translit": "Abū Hurayrah",
+        "name_ar": "عبد الرحمن بن صخر الدوسي أبو هريرة رضي الله عنه",
+        "name_translit": "Abū Hurayrah ad-Dausī",
         "id": 41
       },
       {
@@ -17285,12 +17285,12 @@
       },
       {
         "name_ar": "علي بن محمد",
-        "name_translit": "ʻAlī ibn Muḥammad",
+        "name_translit": "‘Alī ibn Muḥammad",
         "id": 17740
       },
       {
-        "name_ar": "وكيع",
-        "name_translit": "Wakīʻ",
+        "name_ar": "وكيع بن الجراح",
+        "name_translit": "Wakī‘ ibn al-Jarrāḥ",
         "id": 10431
       },
       {
@@ -17432,8 +17432,8 @@
         "id": 64
       },
       {
-        "name_ar": "أبو بكر بن أبي شيبة",
-        "name_translit": "Abū Bakr ibn Abī Shaybah",
+        "name_ar": "عبد الله بن محمد بن أبي شيبة إبراهيم العبسي أبو بكر",
+        "name_translit": "Abū Bakr ‘Abdullāh ibn Abī Syaibah",
         "id": 193
       },
       {
@@ -17442,18 +17442,18 @@
         "id": 10971
       },
       {
-        "name_ar": "أبو إسحاق السبيعي",
-        "name_translit": "Abu Ishaq as-Sabi'i",
+        "name_ar": "عمرو بن عبد الله بن عبيد الهمداني السبيعي الكوفي أبو إسحاق",
+        "name_translit": "Abū Isḥāq ‘Amr ibn ‘Abdillāh as-Sabī‘ī",
         "id": 501
       },
       {
-        "name_ar": "أبو سلمة بن عبد الرحمن",
-        "name_translit": "Abu Salamah bin Abdurrahman",
+        "name_ar": "أبو سلمة بن عبد الرحمن بن عوف القرشي الزهري المدني",
+        "name_translit": "Abū Salamah ibn ‘Abd ar-Raḥmān ibn ‘Awf",
         "id": 380
       },
       {
-        "name_ar": "أم سلمة",
-        "name_translit": "Umm Salamah",
+        "name_ar": "أم سلمة هند بنت أبي أمية رضي الله عنها",
+        "name_translit": "Hind bint Abī Umayyah Umm Salamah",
         "id": 858
       }
     ],
@@ -17526,8 +17526,8 @@
         "id": 10636
       },
       {
-        "name_ar": "أبو بكر بن أبي شيبة",
-        "name_translit": "Abū Bakr ibn Abī Shaybah",
+        "name_ar": "عبد الله بن محمد بن أبي شيبة إبراهيم العبسي أبو بكر",
+        "name_translit": "Abū Bakr ‘Abdullāh ibn Abī Syaibah",
         "id": 193
       }
     ],
@@ -17664,8 +17664,8 @@
         "id": 11250
       },
       {
-        "name_ar": "أبو بكر بن أبي شيبة",
-        "name_translit": "Abū Bakr ibn Abī Shaybah",
+        "name_ar": "عبد الله بن محمد بن أبي شيبة إبراهيم العبسي أبو بكر",
+        "name_translit": "Abū Bakr ‘Abdullāh ibn Abī Syaibah",
         "id": 193
       }
     ],
@@ -17728,8 +17728,8 @@
         "id": 12234
       },
       {
-        "name_ar": "الأعمش",
-        "name_translit": "Alʼʻmsh",
+        "name_ar": "سليمان بن مهران الأعمش",
+        "name_translit": "Al-A‘masy Sulaymān ibn Mihrān",
         "id": 10442
       },
       {
@@ -17743,8 +17743,8 @@
         "id": 8547
       },
       {
-        "name_ar": "عثمان بن أبي شيبة",
-        "name_translit": "ʻUthmān ibn Abī Shaybah",
+        "name_ar": "عثمان بن محمد بن أبي شيبة",
+        "name_translit": "‘Utsmān ibn Abī Syaibah",
         "id": 11058
       }
     ],
@@ -17792,8 +17792,8 @@
         "id": 64
       },
       {
-        "name_ar": "أنس بن مالك",
-        "name_translit": "Anas ibn Mālik",
+        "name_ar": "أنس بن مالك بن النضر الأنصاري الخزرجي رضي الله عنه",
+        "name_translit": "Anas ibn Mālik al-Anṣārī",
         "id": 60
       },
       {
@@ -17940,13 +17940,13 @@
         "id": 1110
       },
       {
-        "name_ar": "إبراهيم",
-        "name_translit": "Ibrahim",
+        "name_ar": "إبراهيم بن يزيد بن قيس النخعي",
+        "name_translit": "Ibrāhīm an-Nakha‘ī",
         "id": 473
       },
       {
-        "name_ar": "الأعمش",
-        "name_translit": "Alʼʻmsh",
+        "name_ar": "سليمان بن مهران الأعمش",
+        "name_translit": "Al-A‘masy Sulaymān ibn Mihrān",
         "id": 10442
       },
       {
@@ -17955,18 +17955,18 @@
         "id": 10546
       },
       {
-        "name_ar": "وكيع",
-        "name_translit": "Wakīʻ",
+        "name_ar": "وكيع بن الجراح",
+        "name_translit": "Wakī‘ ibn al-Jarrāḥ",
         "id": 10431
       },
       {
-        "name_ar": "أبو بكر بن أبي شيبة",
-        "name_translit": "Abū Bakr ibn Abī Shaybah",
+        "name_ar": "عبد الله بن محمد بن أبي شيبة إبراهيم العبسي أبو بكر",
+        "name_translit": "Abū Bakr ‘Abdullāh ibn Abī Syaibah",
         "id": 193
       },
       {
         "name_ar": "علي بن محمد",
-        "name_translit": "ʻAlī ibn Muḥammad",
+        "name_translit": "‘Alī ibn Muḥammad",
         "id": 17740
       }
     ],
@@ -18034,8 +18034,8 @@
         "id": 10668
       },
       {
-        "name_ar": "أبو بكر بن أبي شيبة",
-        "name_translit": "Abū Bakr ibn Abī Shaybah",
+        "name_ar": "عبد الله بن محمد بن أبي شيبة إبراهيم العبسي أبو بكر",
+        "name_translit": "Abū Bakr ‘Abdullāh ibn Abī Syaibah",
         "id": 193
       }
     ],
@@ -18152,18 +18152,18 @@
     ],
     "sanad": [
       {
-        "name_ar": "رسول الله",
-        "name_translit": "Rasūl Allāh",
+        "name_ar": "الرسول محمد ﷺ",
+        "name_translit": "Nabi Muhammad ﷺ",
         "id": 11515
       },
       {
         "name_ar": "علي بن محمد",
-        "name_translit": "ʻAlī ibn Muḥammad",
+        "name_translit": "‘Alī ibn Muḥammad",
         "id": 17740
       },
       {
-        "name_ar": "وكيع",
-        "name_translit": "Wakīʻ",
+        "name_ar": "وكيع بن الجراح",
+        "name_translit": "Wakī‘ ibn al-Jarrāḥ",
         "id": 10431
       },
       {
@@ -18172,8 +18172,8 @@
         "id": 12887
       },
       {
-        "name_ar": "أبو إسحاق السبيعي",
-        "name_translit": "Abu Ishaq as-Sabi'i",
+        "name_ar": "عمرو بن عبد الله بن عبيد الهمداني السبيعي الكوفي أبو إسحاق",
+        "name_translit": "Abū Isḥāq ‘Amr ibn ‘Abdillāh as-Sabī‘ī",
         "id": 501
       },
       {
@@ -18226,8 +18226,8 @@
     ],
     "sanad": [
       {
-        "name_ar": "رسول الله",
-        "name_translit": "Rasūl Allāh",
+        "name_ar": "الرسول محمد ﷺ",
+        "name_translit": "Nabi Muhammad ﷺ",
         "id": 11515
       },
       {
@@ -18325,8 +18325,8 @@
         "id": 89
       },
       {
-        "name_ar": "أبو بكر بن أبي شيبة",
-        "name_translit": "Abū Bakr ibn Abī Shaybah",
+        "name_ar": "عبد الله بن محمد بن أبي شيبة إبراهيم العبسي أبو بكر",
+        "name_translit": "Abū Bakr ‘Abdullāh ibn Abī Syaibah",
         "id": 193
       }
     ],
@@ -18374,8 +18374,8 @@
         "id": 10471
       },
       {
-        "name_ar": "أنس بن مالك",
-        "name_translit": "Anas ibn Mālik",
+        "name_ar": "أنس بن مالك بن النضر الأنصاري الخزرجي رضي الله عنه",
+        "name_translit": "Anas ibn Mālik al-Anṣārī",
         "id": 60
       },
       {
@@ -18384,8 +18384,8 @@
         "id": 10577
       },
       {
-        "name_ar": "سفيان بن عيينة",
-        "name_translit": "Sufyān ibn ʻUyaynah",
+        "name_ar": "سفيان بن عيينة بن أبي عمران ميمون الهلالي أبو محمد",
+        "name_translit": "Sufyān ibn ‘Uyaynah al-Hilālī",
         "id": 6
       },
       {
@@ -18438,8 +18438,8 @@
         "id": 10584
       },
       {
-        "name_ar": "أبو بكر بن أبي شيبة",
-        "name_translit": "Abū Bakr ibn Abī Shaybah",
+        "name_ar": "عبد الله بن محمد بن أبي شيبة إبراهيم العبسي أبو بكر",
+        "name_translit": "Abū Bakr ‘Abdullāh ibn Abī Syaibah",
         "id": 193
       },
       {
@@ -18453,13 +18453,13 @@
         "id": 13732
       },
       {
-        "name_ar": "أبو سلمة بن عبد الرحمن",
-        "name_translit": "Abu Salamah bin Abdurrahman",
+        "name_ar": "أبو سلمة بن عبد الرحمن بن عوف القرشي الزهري المدني",
+        "name_translit": "Abū Salamah ibn ‘Abd ar-Raḥmān ibn ‘Awf",
         "id": 380
       },
       {
-        "name_ar": "أبو هريرة",
-        "name_translit": "Abū Hurayrah",
+        "name_ar": "عبد الرحمن بن صخر الدوسي أبو هريرة رضي الله عنه",
+        "name_translit": "Abū Hurayrah ad-Dausī",
         "id": 41
       }
     ],
@@ -18522,8 +18522,8 @@
         "id": 10472
       },
       {
-        "name_ar": "جابر بن عبد الله",
-        "name_translit": "Jābir ibn ʻAbd Allāh",
+        "name_ar": "جابر بن عبد الله بن عمرو بن حرام الأنصاري السلمي رضي الله عنهما",
+        "name_translit": "Jābir ibn ‘Abdillāh al-Anṣārī",
         "id": 131
       }
     ],
@@ -18596,8 +18596,8 @@
         "id": 10561
       },
       {
-        "name_ar": "أبو بكر بن أبي شيبة",
-        "name_translit": "Abū Bakr ibn Abī Shaybah",
+        "name_ar": "عبد الله بن محمد بن أبي شيبة إبراهيم العبسي أبو بكر",
+        "name_translit": "Abū Bakr ‘Abdullāh ibn Abī Syaibah",
         "id": 193
       }
     ],
@@ -18645,8 +18645,8 @@
         "id": 64
       },
       {
-        "name_ar": "أم سلمة",
-        "name_translit": "Umm Salamah",
+        "name_ar": "أم سلمة هند بنت أبي أمية رضي الله عنها",
+        "name_translit": "Hind bint Abī Umayyah Umm Salamah",
         "id": 858
       },
       {
@@ -18788,8 +18788,8 @@
         "id": 11287
       },
       {
-        "name_ar": "أبو هريرة",
-        "name_translit": "Abū Hurayrah",
+        "name_ar": "عبد الرحمن بن صخر الدوسي أبو هريرة رضي الله عنه",
+        "name_translit": "Abū Hurayrah ad-Dausī",
         "id": 41
       },
       {
@@ -18803,13 +18803,13 @@
         "id": 10466
       },
       {
-        "name_ar": "سفيان بن عيينة",
-        "name_translit": "Sufyān ibn ʻUyaynah",
+        "name_ar": "سفيان بن عيينة بن أبي عمران ميمون الهلالي أبو محمد",
+        "name_translit": "Sufyān ibn ‘Uyaynah al-Hilālī",
         "id": 6
       },
       {
-        "name_ar": "أبو بكر بن أبي شيبة",
-        "name_translit": "Abū Bakr ibn Abī Shaybah",
+        "name_ar": "عبد الله بن محمد بن أبي شيبة إبراهيم العبسي أبو بكر",
+        "name_translit": "Abū Bakr ‘Abdullāh ibn Abī Syaibah",
         "id": 193
       }
     ],
@@ -18857,8 +18857,8 @@
         "id": 64
       },
       {
-        "name_ar": "أبو هريرة",
-        "name_translit": "Abū Hurayrah",
+        "name_ar": "عبد الرحمن بن صخر الدوسي أبو هريرة رضي الله عنه",
+        "name_translit": "Abū Hurayrah ad-Dausī",
         "id": 41
       },
       {
@@ -18877,13 +18877,13 @@
         "id": 10470
       },
       {
-        "name_ar": "سفيان بن عيينة",
-        "name_translit": "Sufyān ibn ʻUyaynah",
+        "name_ar": "سفيان بن عيينة بن أبي عمران ميمون الهلالي أبو محمد",
+        "name_translit": "Sufyān ibn ‘Uyaynah al-Hilālī",
         "id": 6
       },
       {
-        "name_ar": "أبو بكر بن أبي شيبة",
-        "name_translit": "Abū Bakr ibn Abī Shaybah",
+        "name_ar": "عبد الله بن محمد بن أبي شيبة إبراهيم العبسي أبو بكر",
+        "name_translit": "Abū Bakr ‘Abdullāh ibn Abī Syaibah",
         "id": 193
       },
       {
@@ -18946,8 +18946,8 @@
         "id": 108
       },
       {
-        "name_ar": "قتادة",
-        "name_translit": "Qtādh",
+        "name_ar": "قتادة بن دعامة السدوسي",
+        "name_translit": "Qatādah ibn Di‘āmah as-Sadūsī",
         "id": 10652
       },
       {
@@ -19030,13 +19030,13 @@
         "id": 4508
       },
       {
-        "name_ar": "أبوه",
-        "name_translit": "Bapaknya",
+        "name_ar": "أبوه (مبهم)",
+        "name_translit": "Abūhu (Mubham / Ayahnya)",
         "id": 546
       },
       {
-        "name_ar": "جده",
-        "name_translit": "Kakeknya",
+        "name_ar": "جده (مبهم)",
+        "name_translit": "Jaddihi (Mubham / Kakeknya)",
         "id": 592
       }
     ],
@@ -19084,8 +19084,8 @@
         "id": 64
       },
       {
-        "name_ar": "أبو هريرة",
-        "name_translit": "Abū Hurayrah",
+        "name_ar": "عبد الرحمن بن صخر الدوسي أبو هريرة رضي الله عنه",
+        "name_translit": "Abū Hurayrah ad-Dausī",
         "id": 41
       },
       {
@@ -19109,13 +19109,13 @@
         "id": 10668
       },
       {
-        "name_ar": "أبو أسامة حماد بن أسامة",
-        "name_translit": "Abu Usamah Hammad bin Usamah",
+        "name_ar": "حماد بن أسامة بن زيد القرشي الكوفي أبو أسامة",
+        "name_translit": "Abū Usāmah Ḥammād ibn Usāmah",
         "id": 527
       },
       {
-        "name_ar": "أبو بكر بن أبي شيبة",
-        "name_translit": "Abū Bakr ibn Abī Shaybah",
+        "name_ar": "عبد الله بن محمد بن أبي شيبة إبراهيم العبسي أبو بكر",
+        "name_translit": "Abū Bakr ‘Abdullāh ibn Abī Syaibah",
         "id": 193
       }
     ],
@@ -19183,8 +19183,8 @@
         "id": 17704
       },
       {
-        "name_ar": "أبو بكر بن أبي شيبة",
-        "name_translit": "Abū Bakr ibn Abī Shaybah",
+        "name_ar": "عبد الله بن محمد بن أبي شيبة إبراهيم العبسي أبو بكر",
+        "name_translit": "Abū Bakr ‘Abdullāh ibn Abī Syaibah",
         "id": 193
       }
     ],
@@ -19237,8 +19237,8 @@
         "id": 5322
       },
       {
-        "name_ar": "قتادة",
-        "name_translit": "Qatadah",
+        "name_ar": "قتادة بن دعامة بن قتادة السدوسي أبو الخطاب",
+        "name_translit": "Qatādah ibn Di‘āmah as-Sadūsī",
         "id": 478
       },
       {
@@ -19247,18 +19247,18 @@
         "id": 16295
       },
       {
-        "name_ar": "عفان",
-        "name_translit": "Affān",
+        "name_ar": "عفان بن مسلم بن عبد الله الصفار",
+        "name_translit": "‘Affān ibn Muslim ash-Shaffār",
         "id": 245
       },
       {
-        "name_ar": "هاممام",
-        "name_translit": "Hammam",
+        "name_ar": "همام بن يحيى بن دينار العوذي البصري أبو عبد الله",
+        "name_translit": "Hammām ibn Yaḥyá al-‘Awdhī",
         "id": 685
       },
       {
-        "name_ar": "قتادة",
-        "name_translit": "Qatadah",
+        "name_ar": "قتادة بن دعامة بن قتادة السدوسي أبو الخطاب",
+        "name_translit": "Qatādah ibn Di‘āmah as-Sadūsī",
         "id": 478
       },
       {
@@ -19341,8 +19341,8 @@
         "id": 13651
       },
       {
-        "name_ar": "شعبة",
-        "name_translit": "Shuʻbat",
+        "name_ar": "شعبة بن الحجاج بن الورد العتكي",
+        "name_translit": "Syu‘bah ibn al-Ḥajjāj",
         "id": 10483
       },
       {
@@ -19351,8 +19351,8 @@
         "id": 12176
       },
       {
-        "name_ar": "أبو بكر بن أبي شيبة",
-        "name_translit": "Abū Bakr ibn Abī Shaybah",
+        "name_ar": "عبد الله بن محمد بن أبي شيبة إبراهيم العبسي أبو بكر",
+        "name_translit": "Abū Bakr ‘Abdullāh ibn Abī Syaibah",
         "id": 193
       }
     ],
@@ -19400,8 +19400,8 @@
         "id": 64
       },
       {
-        "name_ar": "أبو هريرة",
-        "name_translit": "Abū Hurayrah",
+        "name_ar": "عبد الرحمن بن صخر الدوسي أبو هريرة رضي الله عنه",
+        "name_translit": "Abū Hurayrah ad-Dausī",
         "id": 41
       },
       {
@@ -19548,8 +19548,8 @@
         "id": 14405
       },
       {
-        "name_ar": "سفيان بن عيينة",
-        "name_translit": "Sufyān ibn ʻUyaynah",
+        "name_ar": "سفيان بن عيينة بن أبي عمران ميمون الهلالي أبو محمد",
+        "name_translit": "Sufyān ibn ‘Uyaynah al-Hilālī",
         "id": 6
       },
       {
@@ -19765,8 +19765,8 @@
         "id": 5223
       },
       {
-        "name_ar": "سفيان بن عيينة",
-        "name_translit": "Sufyān ibn ʻUyaynah",
+        "name_ar": "سفيان بن عيينة بن أبي عمران ميمون الهلالي أبو محمد",
+        "name_translit": "Sufyān ibn ‘Uyaynah al-Hilālī",
         "id": 6
       },
       {
@@ -19834,13 +19834,13 @@
     ],
     "sanad": [
       {
-        "name_ar": "رَسُولُ اللَّهِ صَلَّى اللَّهُ عَلَيْهِ وَسَلَّمَ",
-        "name_translit": "Rasūlu Allaahi Ṣalaaá Allaahu ʻAlayhi Wasalaama",
+        "name_ar": "الرسول محمد ﷺ",
+        "name_translit": "Nabi Muhammad ﷺ",
         "id": 12420
       },
       {
-        "name_ar": "عبد الله بن عمر رضي الله عنه",
-        "name_translit": "'Abd Allāh ibn 'Umar",
+        "name_ar": "عبد الله بن عمر بن الخطاب القرشي العدوي رضي الله عنهما",
+        "name_translit": "‘Abdullāh ibn ‘Umar ibn al-Khaṭṭāb",
         "id": 366
       },
       {
@@ -19854,8 +19854,8 @@
         "id": 164
       },
       {
-        "name_ar": "جارير",
-        "name_translit": "Jarir",
+        "name_ar": "جرير بن عبد الحميد",
+        "name_translit": "Jarīr ibn ‘Abd al-Ḥamīd",
         "id": 377
       },
       {
@@ -19992,8 +19992,8 @@
         "id": 8560
       },
       {
-        "name_ar": "ايوب",
-        "name_translit": "Ayyub",
+        "name_ar": "أيوب بن أبي تميمة كيسان السختياني",
+        "name_translit": "Ayyūb as-Sakhtiyānī",
         "id": 518
       },
       {
@@ -20002,8 +20002,8 @@
         "id": 10472
       },
       {
-        "name_ar": "جابر بن عبد الله",
-        "name_translit": "Jābir ibn ʻAbd Allāh",
+        "name_ar": "جابر بن عبد الله بن عمرو بن حرام الأنصاري السلمي رضي الله عنهما",
+        "name_translit": "Jābir ibn ‘Abdillāh al-Anṣārī",
         "id": 131
       }
     ],
@@ -20214,8 +20214,8 @@
         "id": 10548
       },
       {
-        "name_ar": "يونس بن يزيد الأيلي",
-        "name_translit": "Yunus bin Yazid al-Ayli",
+        "name_ar": "يونس بن يزيد بن أبي النجاد القرشي الأيلي أبو يزيد",
+        "name_translit": "Yūnus ibn Yazīd al-Aylī",
         "id": 413
       },
       {
@@ -20268,8 +20268,8 @@
     ],
     "sanad": [
       {
-        "name_ar": "رسول الله",
-        "name_translit": "Rasūl Allāh",
+        "name_ar": "الرسول محمد ﷺ",
+        "name_translit": "Nabi Muhammad ﷺ",
         "id": 11515
       },
       {
@@ -20293,13 +20293,13 @@
         "id": 10439
       },
       {
-        "name_ar": "وكيع",
-        "name_translit": "Wakīʻ",
+        "name_ar": "وكيع بن الجراح",
+        "name_translit": "Wakī‘ ibn al-Jarrāḥ",
         "id": 10431
       },
       {
         "name_ar": "علي بن محمد",
-        "name_translit": "ʻAlī ibn Muḥammad",
+        "name_translit": "‘Alī ibn Muḥammad",
         "id": 17740
       },
       {
@@ -20442,7 +20442,7 @@
       },
       {
         "name_ar": "علي بن محمد",
-        "name_translit": "ʻAlī ibn Muḥammad",
+        "name_translit": "‘Alī ibn Muḥammad",
         "id": 17740
       },
       {
@@ -20520,8 +20520,8 @@
         "id": 10439
       },
       {
-        "name_ar": "يحيى بن سعيد",
-        "name_translit": "Yahya bin Sa'id",
+        "name_ar": "يحيى بن سعيد بن قيس الأنصاري",
+        "name_translit": "Yaḥyá ibn Sa‘īd al-Anṣārī",
         "id": 435
       },
       {
@@ -20579,8 +20579,8 @@
         "id": 64
       },
       {
-        "name_ar": "أبو هريرة",
-        "name_translit": "Abū Hurayrah",
+        "name_ar": "عبد الرحمن بن صخر الدوسي أبو هريرة رضي الله عنه",
+        "name_translit": "Abū Hurayrah ad-Dausī",
         "id": 41
       },
       {
@@ -20673,8 +20673,8 @@
         "id": 10546
       },
       {
-        "name_ar": "الأعمش",
-        "name_translit": "Alʼʻmsh",
+        "name_ar": "سليمان بن مهران الأعمش",
+        "name_translit": "Al-A‘masy Sulaymān ibn Mihrān",
         "id": 10442
       },
       {
@@ -20816,8 +20816,8 @@
         "id": 64
       },
       {
-        "name_ar": "أبو هريرة",
-        "name_translit": "Abū Hurayrah",
+        "name_ar": "عبد الرحمن بن صخر الدوسي أبو هريرة رضي الله عنه",
+        "name_translit": "Abū Hurayrah ad-Dausī",
         "id": 41
       },
       {
@@ -20846,8 +20846,8 @@
         "id": 16375
       },
       {
-        "name_ar": "أبو بكر بن أبي شيبة",
-        "name_translit": "Abū Bakr ibn Abī Shaybah",
+        "name_ar": "عبد الله بن محمد بن أبي شيبة إبراهيم العبسي أبو بكر",
+        "name_translit": "Abū Bakr ‘Abdullāh ibn Abī Syaibah",
         "id": 193
       }
     ],
@@ -20895,8 +20895,8 @@
         "id": 64
       },
       {
-        "name_ar": "عبد الله بن عمر رضي الله عنه",
-        "name_translit": "'Abd Allāh ibn 'Umar",
+        "name_ar": "عبد الله بن عمر بن الخطاب القرشي العدوي رضي الله عنهما",
+        "name_translit": "‘Abdullāh ibn ‘Umar ibn al-Khaṭṭāb",
         "id": 366
       },
       {
@@ -20974,13 +20974,13 @@
         "id": 10544
       },
       {
-        "name_ar": "سفيان بن عيينة",
-        "name_translit": "Sufyān ibn ʻUyaynah",
+        "name_ar": "سفيان بن عيينة بن أبي عمران ميمون الهلالي أبو محمد",
+        "name_translit": "Sufyān ibn ‘Uyaynah al-Hilālī",
         "id": 6
       },
       {
-        "name_ar": "ايوب",
-        "name_translit": "Ayyub",
+        "name_ar": "أيوب بن أبي تميمة كيسان السختياني",
+        "name_translit": "Ayyūb as-Sakhtiyānī",
         "id": 518
       },
       {
@@ -21206,8 +21206,8 @@
         "id": 17717
       },
       {
-        "name_ar": "أبو أسامة حماد بن أسامة",
-        "name_translit": "Abu Usamah Hammad bin Usamah",
+        "name_ar": "حماد بن أسامة بن زيد القرشي الكوفي أبو أسامة",
+        "name_translit": "Abū Usāmah Ḥammād ibn Usāmah",
         "id": 527
       },
       {
@@ -21497,8 +21497,8 @@
         "id": 2418
       },
       {
-        "name_ar": "وقايل",
-        "name_translit": "Uqail",
+        "name_ar": "عقيل بن خالد الأيلي",
+        "name_translit": "‘Uqayl ibn Khālid al-Aylī",
         "id": 866
       },
       {
@@ -21507,8 +21507,8 @@
         "id": 13280
       },
       {
-        "name_ar": "عروة بن الزبير",
-        "name_translit": "'Urwah bin az-Zubair",
+        "name_ar": "عروة بن الزبير بن العوام القرشي الأسدي أبو عبد الله",
+        "name_translit": "‘Urwah ibn az-Zubayr ibn al-‘Awwām",
         "id": 507
       },
       {
@@ -21581,8 +21581,8 @@
         "id": 11729
       },
       {
-        "name_ar": "سفيان بن عيينة",
-        "name_translit": "Sufyān ibn ʻUyaynah",
+        "name_ar": "سفيان بن عيينة بن أبي عمران ميمون الهلالي أبو محمد",
+        "name_translit": "Sufyān ibn ‘Uyaynah al-Hilālī",
         "id": 6
       },
       {
@@ -21773,8 +21773,8 @@
         "id": 64
       },
       {
-        "name_ar": "وكيع",
-        "name_translit": "Wakīʻ",
+        "name_ar": "وكيع بن الجراح",
+        "name_translit": "Wakī‘ ibn al-Jarrāḥ",
         "id": 10431
       },
       {
@@ -22039,8 +22039,8 @@
         "id": 8546
       },
       {
-        "name_ar": "أبو أسامة حماد بن أسامة",
-        "name_translit": "Abu Usamah Hammad bin Usamah",
+        "name_ar": "حماد بن أسامة بن زيد القرشي الكوفي أبو أسامة",
+        "name_translit": "Abū Usāmah Ḥammād ibn Usāmah",
         "id": 527
       },
       {
@@ -22123,8 +22123,8 @@
         "id": 10472
       },
       {
-        "name_ar": "جابر بن عبد الله",
-        "name_translit": "Jābir ibn ʻAbd Allāh",
+        "name_ar": "جابر بن عبد الله بن عمرو بن حرام الأنصاري السلمي رضي الله عنهما",
+        "name_translit": "Jābir ibn ‘Abdillāh al-Anṣārī",
         "id": 131
       }
     ],
@@ -22256,8 +22256,8 @@
         "id": 10444
       },
       {
-        "name_ar": "شعبة",
-        "name_translit": "Shuʻbat",
+        "name_ar": "شعبة بن الحجاج بن الورد العتكي",
+        "name_translit": "Syu‘bah ibn al-Ḥajjāj",
         "id": 10483
       },
       {
@@ -22346,7 +22346,7 @@
       },
       {
         "name_ar": "علي بن محمد",
-        "name_translit": "ʻAlī ibn Muḥammad",
+        "name_translit": "‘Alī ibn Muḥammad",
         "id": 17740
       }
     ],
@@ -22478,18 +22478,18 @@
         "id": 18340
       },
       {
-        "name_ar": "أبي",
-        "name_translit": "Bapakku",
+        "name_ar": "أبي (مبهم)",
+        "name_translit": "Abī (Mubham / Ayahku)",
         "id": 834
       },
       {
-        "name_ar": "أبوه",
-        "name_translit": "Bapaknya",
+        "name_ar": "أبوه (مبهم)",
+        "name_translit": "Abūhu (Mubham / Ayahnya)",
         "id": 546
       },
       {
-        "name_ar": "جده",
-        "name_translit": "Kakeknya",
+        "name_ar": "جده (مبهم)",
+        "name_translit": "Jaddihi (Mubham / Kakeknya)",
         "id": 592
       }
     ],
@@ -22532,13 +22532,13 @@
     ],
     "sanad": [
       {
-        "name_ar": "رسول الله",
-        "name_translit": "Rasūl Allāh",
+        "name_ar": "الرسول محمد ﷺ",
+        "name_translit": "Nabi Muhammad ﷺ",
         "id": 11515
       },
       {
-        "name_ar": "عبد الله بن عمر رضي الله عنه",
-        "name_translit": "'Abd Allāh ibn 'Umar",
+        "name_ar": "عبد الله بن عمر بن الخطاب القرشي العدوي رضي الله عنهما",
+        "name_translit": "‘Abdullāh ibn ‘Umar ibn al-Khaṭṭāb",
         "id": 366
       },
       {
@@ -22621,8 +22621,8 @@
         "id": 14070
       },
       {
-        "name_ar": "أبو إسحاق السبيعي",
-        "name_translit": "Abu Ishaq as-Sabi'i",
+        "name_ar": "عمرو بن عبد الله بن عبيد الهمداني السبيعي الكوفي أبو إسحاق",
+        "name_translit": "Abū Isḥāq ‘Amr ibn ‘Abdillāh as-Sabī‘ī",
         "id": 501
       },
       {
@@ -22769,18 +22769,18 @@
         "id": 18340
       },
       {
-        "name_ar": "أبي",
-        "name_translit": "Bapakku",
+        "name_ar": "أبي (مبهم)",
+        "name_translit": "Abī (Mubham / Ayahku)",
         "id": 834
       },
       {
-        "name_ar": "أبوه",
-        "name_translit": "Bapaknya",
+        "name_ar": "أبوه (مبهم)",
+        "name_translit": "Abūhu (Mubham / Ayahnya)",
         "id": 546
       },
       {
-        "name_ar": "جده",
-        "name_translit": "Kakeknya",
+        "name_ar": "جده (مبهم)",
+        "name_translit": "Jaddihi (Mubham / Kakeknya)",
         "id": 592
       }
     ],
@@ -22838,8 +22838,8 @@
         "id": 15131
       },
       {
-        "name_ar": "عبد الله بن عمر رضي الله عنه",
-        "name_translit": "'Abd Allāh ibn 'Umar",
+        "name_ar": "عبد الله بن عمر بن الخطاب القرشي العدوي رضي الله عنهما",
+        "name_translit": "‘Abdullāh ibn ‘Umar ibn al-Khaṭṭāb",
         "id": 366
       },
       {
@@ -22991,8 +22991,8 @@
         "id": 18735
       },
       {
-        "name_ar": "أبو هريرة",
-        "name_translit": "Abū Hurayrah",
+        "name_ar": "عبد الرحمن بن صخر الدوسي أبو هريرة رضي الله عنه",
+        "name_translit": "Abū Hurayrah ad-Dausī",
         "id": 41
       }
     ],
@@ -23203,8 +23203,8 @@
         "id": 14314
       },
       {
-        "name_ar": "ال اوزا'ي",
-        "name_translit": "Al Auza'i",
+        "name_ar": "عبد الرحمن بن عمرو بن أبي عمرو الأوزاعي",
+        "name_translit": "Al-Awzā‘ī ‘Abd ar-Raḥmān ibn ‘Amr",
         "id": 535
       },
       {
@@ -23213,8 +23213,8 @@
         "id": 10899
       },
       {
-        "name_ar": "عبد الله بن عمر رضي الله عنه",
-        "name_translit": "'Abd Allāh ibn 'Umar",
+        "name_ar": "عبد الله بن عمر بن الخطاب القرشي العدوي رضي الله عنهما",
+        "name_translit": "‘Abdullāh ibn ‘Umar ibn al-Khaṭṭāb",
         "id": 366
       }
     ],
@@ -23326,13 +23326,13 @@
     ],
     "sanad": [
       {
-        "name_ar": "رسول الله",
-        "name_translit": "Rasūl Allāh",
+        "name_ar": "الرسول محمد ﷺ",
+        "name_translit": "Nabi Muhammad ﷺ",
         "id": 11515
       },
       {
-        "name_ar": "أنس بن مالك",
-        "name_translit": "Anas ibn Mālik",
+        "name_ar": "أنس بن مالك بن النضر الأنصاري الخزرجي رضي الله عنه",
+        "name_translit": "Anas ibn Mālik al-Anṣārī",
         "id": 60
       },
       {
@@ -23415,13 +23415,13 @@
         "id": 10849
       },
       {
-        "name_ar": "أبو أسامة حماد بن أسامة",
-        "name_translit": "Abu Usamah Hammad bin Usamah",
+        "name_ar": "حماد بن أسامة بن زيد القرشي الكوفي أبو أسامة",
+        "name_translit": "Abū Usāmah Ḥammād ibn Usāmah",
         "id": 527
       },
       {
-        "name_ar": "أبو بكر بن أبي شيبة",
-        "name_translit": "Abū Bakr ibn Abī Shaybah",
+        "name_ar": "عبد الله بن محمد بن أبي شيبة إبراهيم العبسي أبو بكر",
+        "name_translit": "Abū Bakr ‘Abdullāh ibn Abī Syaibah",
         "id": 193
       }
     ],
@@ -23479,8 +23479,8 @@
         "id": 10439
       },
       {
-        "name_ar": "ايوب",
-        "name_translit": "Ayyub",
+        "name_ar": "أيوب بن أبي تميمة كيسان السختياني",
+        "name_translit": "Ayyūb as-Sakhtiyānī",
         "id": 518
       },
       {
@@ -23765,8 +23765,8 @@
         "id": 64
       },
       {
-        "name_ar": "عبد الله بن عمر رضي الله عنه",
-        "name_translit": "'Abd Allāh ibn 'Umar",
+        "name_ar": "عبد الله بن عمر بن الخطاب القرشي العدوي رضي الله عنهما",
+        "name_translit": "‘Abdullāh ibn ‘Umar ibn al-Khaṭṭāb",
         "id": 366
       },
       {
@@ -23854,8 +23854,8 @@
         "id": 18739
       },
       {
-        "name_ar": "أبو هريرة",
-        "name_translit": "Abū Hurayrah",
+        "name_ar": "عبد الرحمن بن صخر الدوسي أبو هريرة رضي الله عنه",
+        "name_translit": "Abū Hurayrah ad-Dausī",
         "id": 41
       }
     ],
@@ -24179,8 +24179,8 @@
         "id": 64
       },
       {
-        "name_ar": "عبد الله بن عمر رضي الله عنه",
-        "name_translit": "'Abd Allāh ibn 'Umar",
+        "name_ar": "عبد الله بن عمر بن الخطاب القرشي العدوي رضي الله عنهما",
+        "name_translit": "‘Abdullāh ibn ‘Umar ibn al-Khaṭṭāb",
         "id": 366
       },
       {
@@ -24322,13 +24322,13 @@
         "id": 13843
       },
       {
-        "name_ar": "سالم",
-        "name_translit": "Salim",
+        "name_ar": "سالم بن عبد الله بن عمر بن الخطاب",
+        "name_translit": "Sālim ibn ‘Abdillāh ibn ‘Umar",
         "id": 934
       },
       {
-        "name_ar": "أبوه",
-        "name_translit": "Bapaknya",
+        "name_ar": "أبوه (مبهم)",
+        "name_translit": "Abūhu (Mubham / Ayahnya)",
         "id": 546
       },
       {
@@ -24347,8 +24347,8 @@
         "id": 2511
       },
       {
-        "name_ar": "أبو سلمة بن عبد الرحمن",
-        "name_translit": "Abu Salamah bin Abdurrahman",
+        "name_ar": "أبو سلمة بن عبد الرحمن بن عوف القرشي الزهري المدني",
+        "name_translit": "Abū Salamah ibn ‘Abd ar-Raḥmān ibn ‘Awf",
         "id": 380
       },
       {
@@ -24367,8 +24367,8 @@
         "id": 466
       },
       {
-        "name_ar": "عبد الله بن عمر رضي الله عنه",
-        "name_translit": "'Abd Allāh ibn 'Umar",
+        "name_ar": "عبد الله بن عمر بن الخطاب القرشي العدوي رضي الله عنهما",
+        "name_translit": "‘Abdullāh ibn ‘Umar ibn al-Khaṭṭāb",
         "id": 366
       }
     ],
@@ -24431,8 +24431,8 @@
         "id": 12234
       },
       {
-        "name_ar": "الأعمش",
-        "name_translit": "Alʼʻmsh",
+        "name_ar": "سليمان بن مهران الأعمش",
+        "name_translit": "Al-A‘masy Sulaymān ibn Mihrān",
         "id": 10442
       },
       {
@@ -24490,8 +24490,8 @@
         "id": 10542
       },
       {
-        "name_ar": "عبد الله بن عمر رضي الله عنه",
-        "name_translit": "'Abd Allāh ibn 'Umar",
+        "name_ar": "عبد الله بن عمر بن الخطاب القرشي العدوي رضي الله عنهما",
+        "name_translit": "‘Abdullāh ibn ‘Umar ibn al-Khaṭṭāb",
         "id": 366
       },
       {
@@ -24737,8 +24737,8 @@
         "id": 11048
       },
       {
-        "name_ar": "شعبة",
-        "name_translit": "Shuʻbat",
+        "name_ar": "شعبة بن الحجاج بن الورد العتكي",
+        "name_translit": "Syu‘bah ibn al-Ḥajjāj",
         "id": 10483
       },
       {
@@ -24747,8 +24747,8 @@
         "id": 11033
       },
       {
-        "name_ar": "أبو بكر بن أبي شيبة",
-        "name_translit": "Abū Bakr ibn Abī Shaybah",
+        "name_ar": "عبد الله بن محمد بن أبي شيبة إبراهيم العبسي أبو بكر",
+        "name_translit": "Abū Bakr ‘Abdullāh ibn Abī Syaibah",
         "id": 193
       }
     ],
@@ -24796,8 +24796,8 @@
         "id": 64
       },
       {
-        "name_ar": "أبو بكر بن أبي شيبة",
-        "name_translit": "Abū Bakr ibn Abī Shaybah",
+        "name_ar": "عبد الله بن محمد بن أبي شيبة إبراهيم العبسي أبو بكر",
+        "name_translit": "Abū Bakr ‘Abdullāh ibn Abī Syaibah",
         "id": 193
       },
       {
@@ -24811,13 +24811,13 @@
         "id": 11490
       },
       {
-        "name_ar": "أبو سلمة بن عبد الرحمن",
-        "name_translit": "Abu Salamah bin Abdurrahman",
+        "name_ar": "أبو سلمة بن عبد الرحمن بن عوف القرشي الزهري المدني",
+        "name_translit": "Abū Salamah ibn ‘Abd ar-Raḥmān ibn ‘Awf",
         "id": 380
       },
       {
-        "name_ar": "أبو هريرة",
-        "name_translit": "Abū Hurayrah",
+        "name_ar": "عبد الرحمن بن صخر الدوسي أبو هريرة رضي الله عنه",
+        "name_translit": "Abū Hurayrah ad-Dausī",
         "id": 41
       }
     ],
@@ -24860,8 +24860,8 @@
     ],
     "sanad": [
       {
-        "name_ar": "رَسُولُ اللَّهِ صَلَّى اللَّهُ عَلَيْهِ وَسَلَّمَ",
-        "name_translit": "Rasūlu Allaahi Ṣalaaá Allaahu ʻAlayhi Wasalaama",
+        "name_ar": "الرسول محمد ﷺ",
+        "name_translit": "Nabi Muhammad ﷺ",
         "id": 12420
       },
       {
@@ -24939,8 +24939,8 @@
         "id": 64
       },
       {
-        "name_ar": "وكيع",
-        "name_translit": "Wakīʻ",
+        "name_ar": "وكيع بن الجراح",
+        "name_translit": "Wakī‘ ibn al-Jarrāḥ",
         "id": 10431
       },
       {
@@ -24989,8 +24989,8 @@
         "id": 852
       },
       {
-        "name_ar": "أبي",
-        "name_translit": "Bapakku",
+        "name_ar": "أبي (مبهم)",
+        "name_translit": "Abī (Mubham / Ayahku)",
         "id": 834
       }
     ],
@@ -25033,8 +25033,8 @@
     ],
     "sanad": [
       {
-        "name_ar": "رَسُولُ اللَّهِ صَلَّى اللَّهُ عَلَيْهِ وَسَلَّمَ",
-        "name_translit": "Rasūlu Allaahi Ṣalaaá Allaahu ʻAlayhi Wasalaama",
+        "name_ar": "الرسول محمد ﷺ",
+        "name_translit": "Nabi Muhammad ﷺ",
         "id": 12420
       },
       {
@@ -25112,8 +25112,8 @@
         "id": 10544
       },
       {
-        "name_ar": "جارير",
-        "name_translit": "Jarir",
+        "name_ar": "جرير بن عبد الحميد",
+        "name_translit": "Jarīr ibn ‘Abd al-Ḥamīd",
         "id": 377
       },
       {
@@ -25171,8 +25171,8 @@
     ],
     "sanad": [
       {
-        "name_ar": "رسول الله",
-        "name_translit": "Rasūl Allāh",
+        "name_ar": "الرسول محمد ﷺ",
+        "name_translit": "Nabi Muhammad ﷺ",
         "id": 11515
       },
       {
@@ -25196,8 +25196,8 @@
         "id": 10429
       },
       {
-        "name_ar": "أبو سلمة بن عبد الرحمن",
-        "name_translit": "Abu Salamah bin Abdurrahman",
+        "name_ar": "أبو سلمة بن عبد الرحمن بن عوف القرشي الزهري المدني",
+        "name_translit": "Abū Salamah ibn ‘Abd ar-Raḥmān ibn ‘Awf",
         "id": 380
       },
       {
@@ -25250,8 +25250,8 @@
         "id": 64
       },
       {
-        "name_ar": "جابر بن عبد الله",
-        "name_translit": "Jābir ibn ʻAbd Allāh",
+        "name_ar": "جابر بن عبد الله بن عمرو بن حرام الأنصاري السلمي رضي الله عنهما",
+        "name_translit": "Jābir ibn ‘Abdillāh al-Anṣārī",
         "id": 131
       },
       {
@@ -25349,8 +25349,8 @@
         "id": 11965
       },
       {
-        "name_ar": "الأعمش",
-        "name_translit": "Alʼʻmsh",
+        "name_ar": "سليمان بن مهران الأعمش",
+        "name_translit": "Al-A‘masy Sulaymān ibn Mihrān",
         "id": 10442
       },
       {
@@ -25507,8 +25507,8 @@
         "id": 14260
       },
       {
-        "name_ar": "الأعمش",
-        "name_translit": "Alʼʻmsh",
+        "name_ar": "سليمان بن مهران الأعمش",
+        "name_translit": "Al-A‘masy Sulaymān ibn Mihrān",
         "id": 10442
       },
       {
@@ -25527,8 +25527,8 @@
         "id": 84
       },
       {
-        "name_ar": "أبو هريرة",
-        "name_translit": "Abū Hurayrah",
+        "name_ar": "عبد الرحمن بن صخر الدوسي أبو هريرة رضي الله عنه",
+        "name_translit": "Abū Hurayrah ad-Dausī",
         "id": 41
       }
     ],
@@ -25576,8 +25576,8 @@
         "id": 64
       },
       {
-        "name_ar": "أبو هريرة",
-        "name_translit": "Abū Hurayrah",
+        "name_ar": "عبد الرحمن بن صخر الدوسي أبو هريرة رضي الله عنه",
+        "name_translit": "Abū Hurayrah ad-Dausī",
         "id": 41
       },
       {
@@ -25813,8 +25813,8 @@
         "id": 10472
       },
       {
-        "name_ar": "جابر بن عبد الله",
-        "name_translit": "Jābir ibn ʻAbd Allāh",
+        "name_ar": "جابر بن عبد الله بن عمرو بن حرام الأنصاري السلمي رضي الله عنهما",
+        "name_translit": "Jābir ibn ‘Abdillāh al-Anṣārī",
         "id": 131
       }
     ],
@@ -25936,13 +25936,13 @@
         "id": 64
       },
       {
-        "name_ar": "أبو هريرة",
-        "name_translit": "Abū Hurayrah",
+        "name_ar": "عبد الرحمن بن صخر الدوسي أبو هريرة رضي الله عنه",
+        "name_translit": "Abū Hurayrah ad-Dausī",
         "id": 41
       },
       {
-        "name_ar": "أبو سلمة بن عبد الرحمن",
-        "name_translit": "Abu Salamah bin Abdurrahman",
+        "name_ar": "أبو سلمة بن عبد الرحمن بن عوف القرشي الزهري المدني",
+        "name_translit": "Abū Salamah ibn ‘Abd ar-Raḥmān ibn ‘Awf",
         "id": 380
       },
       {
@@ -26020,8 +26020,8 @@
         "id": 13782
       },
       {
-        "name_ar": "شعبة",
-        "name_translit": "Shuʻbat",
+        "name_ar": "شعبة بن الحجاج بن الورد العتكي",
+        "name_translit": "Syu‘bah ibn al-Ḥajjāj",
         "id": 10483
       },
       {
@@ -26272,8 +26272,8 @@
         "id": 10004
       },
       {
-        "name_ar": "أبو بكر بن أبي شيبة",
-        "name_translit": "Abū Bakr ibn Abī Shaybah",
+        "name_ar": "عبد الله بن محمد بن أبي شيبة إبراهيم العبسي أبو بكر",
+        "name_translit": "Abū Bakr ‘Abdullāh ibn Abī Syaibah",
         "id": 193
       }
     ],
@@ -26415,8 +26415,8 @@
         "id": 5322
       },
       {
-        "name_ar": "قتادة",
-        "name_translit": "Qatadah",
+        "name_ar": "قتادة بن دعامة بن قتادة السدوسي أبو الخطاب",
+        "name_translit": "Qatādah ibn Di‘āmah as-Sadūsī",
         "id": 478
       },
       {
@@ -26474,8 +26474,8 @@
         "id": 64
       },
       {
-        "name_ar": "أبو بكر بن أبي شيبة",
-        "name_translit": "Abū Bakr ibn Abī Shaybah",
+        "name_ar": "عبد الله بن محمد بن أبي شيبة إبراهيم العبسي أبو بكر",
+        "name_translit": "Abū Bakr ‘Abdullāh ibn Abī Syaibah",
         "id": 193
       },
       {
@@ -26489,8 +26489,8 @@
         "id": 10684
       },
       {
-        "name_ar": "قتادة",
-        "name_translit": "Qtādh",
+        "name_ar": "قتادة بن دعامة السدوسي",
+        "name_translit": "Qatādah ibn Di‘āmah as-Sadūsī",
         "id": 10652
       },
       {
@@ -26573,18 +26573,18 @@
         "id": 10696
       },
       {
-        "name_ar": "وكيع",
-        "name_translit": "Wakīʻ",
+        "name_ar": "وكيع بن الجراح",
+        "name_translit": "Wakī‘ ibn al-Jarrāḥ",
         "id": 10431
       },
       {
-        "name_ar": "أبو بكر بن أبي شيبة",
-        "name_translit": "Abū Bakr ibn Abī Shaybah",
+        "name_ar": "عبد الله بن محمد بن أبي شيبة إبراهيم العبسي أبو بكر",
+        "name_translit": "Abū Bakr ‘Abdullāh ibn Abī Syaibah",
         "id": 193
       },
       {
         "name_ar": "علي بن محمد",
-        "name_translit": "ʻAlī ibn Muḥammad",
+        "name_translit": "‘Alī ibn Muḥammad",
         "id": 17740
       }
     ],
@@ -26702,7 +26702,7 @@
       },
       {
         "name_ar": "علي بن محمد",
-        "name_translit": "ʻAlī ibn Muḥammad",
+        "name_translit": "‘Alī ibn Muḥammad",
         "id": 17740
       },
       {
@@ -26711,8 +26711,8 @@
         "id": 10546
       },
       {
-        "name_ar": "الأعمش",
-        "name_translit": "Alʼʻmsh",
+        "name_ar": "سليمان بن مهران الأعمش",
+        "name_translit": "Al-A‘masy Sulaymān ibn Mihrān",
         "id": 10442
       },
       {
@@ -26805,8 +26805,8 @@
         "id": 17664
       },
       {
-        "name_ar": "أبو بكر بن أبي شيبة",
-        "name_translit": "Abū Bakr ibn Abī Shaybah",
+        "name_ar": "عبد الله بن محمد بن أبي شيبة إبراهيم العبسي أبو بكر",
+        "name_translit": "Abū Bakr ‘Abdullāh ibn Abī Syaibah",
         "id": 193
       }
     ],
@@ -26859,8 +26859,8 @@
         "id": 76
       },
       {
-        "name_ar": "عبد الرحمن بن مهدى",
-        "name_translit": "ʻAbd al-Raḥmān ibn Mahdī",
+        "name_ar": "عبد الرحمن بن مهدي",
+        "name_translit": "‘Abd al-Raḥmān ibn Mahdī",
         "id": 8550
       },
       {
@@ -26869,13 +26869,13 @@
         "id": 153
       },
       {
-        "name_ar": "قتادة",
-        "name_translit": "Qtādh",
+        "name_ar": "قتادة بن دعامة السدوسي",
+        "name_translit": "Qatādah ibn Di‘āmah as-Sadūsī",
         "id": 10652
       },
       {
-        "name_ar": "أنس بن مالك",
-        "name_translit": "Anas ibn Mālik",
+        "name_ar": "أنس بن مالك بن النضر الأنصاري الخزرجي رضي الله عنه",
+        "name_translit": "Anas ibn Mālik al-Anṣārī",
         "id": 60
       }
     ],
@@ -26948,8 +26948,8 @@
         "id": 10632
       },
       {
-        "name_ar": "أبو بكر بن أبي شيبة",
-        "name_translit": "Abū Bakr ibn Abī Shaybah",
+        "name_ar": "عبد الله بن محمد بن أبي شيبة إبراهيم العبسي أبو بكر",
+        "name_translit": "Abū Bakr ‘Abdullāh ibn Abī Syaibah",
         "id": 193
       }
     ],
@@ -27091,8 +27091,8 @@
         "id": 11495
       },
       {
-        "name_ar": "أبو بكر بن أبي شيبة",
-        "name_translit": "Abū Bakr ibn Abī Shaybah",
+        "name_ar": "عبد الله بن محمد بن أبي شيبة إبراهيم العبسي أبو بكر",
+        "name_translit": "Abū Bakr ‘Abdullāh ibn Abī Syaibah",
         "id": 193
       }
     ],
@@ -27234,8 +27234,8 @@
         "id": 13843
       },
       {
-        "name_ar": "عروة بن الزبير",
-        "name_translit": "'Urwah bin az-Zubair",
+        "name_ar": "عروة بن الزبير بن العوام القرشي الأسدي أبو عبد الله",
+        "name_translit": "‘Urwah ibn az-Zubayr ibn al-‘Awwām",
         "id": 507
       },
       {
@@ -27254,8 +27254,8 @@
         "id": 1199
       },
       {
-        "name_ar": "ال اوزا'ي",
-        "name_translit": "Al Auza'i",
+        "name_ar": "عبد الرحمن بن عمرو بن أبي عمرو الأوزاعي",
+        "name_translit": "Al-Awzā‘ī ‘Abd ar-Raḥmān ibn ‘Amr",
         "id": 535
       },
       {
@@ -27264,8 +27264,8 @@
         "id": 13843
       },
       {
-        "name_ar": "عروة بن الزبير",
-        "name_translit": "'Urwah bin az-Zubair",
+        "name_ar": "عروة بن الزبير بن العوام القرشي الأسدي أبو عبد الله",
+        "name_translit": "‘Urwah ibn az-Zubayr ibn al-‘Awwām",
         "id": 507
       },
       {
@@ -27338,8 +27338,8 @@
         "id": 89
       },
       {
-        "name_ar": "أبو بكر بن أبي شيبة",
-        "name_translit": "Abū Bakr ibn Abī Shaybah",
+        "name_ar": "عبد الله بن محمد بن أبي شيبة إبراهيم العبسي أبو بكر",
+        "name_translit": "Abū Bakr ‘Abdullāh ibn Abī Syaibah",
         "id": 193
       }
     ],
@@ -27397,13 +27397,13 @@
         "id": 1110
       },
       {
-        "name_ar": "إبراهيم",
-        "name_translit": "Ibrahim",
+        "name_ar": "إبراهيم بن يزيد بن قيس النخعي",
+        "name_translit": "Ibrāhīm an-Nakha‘ī",
         "id": 473
       },
       {
-        "name_ar": "الأعمش",
-        "name_translit": "Alʼʻmsh",
+        "name_ar": "سليمان بن مهران الأعمش",
+        "name_translit": "Al-A‘masy Sulaymān ibn Mihrān",
         "id": 10442
       },
       {
@@ -27466,8 +27466,8 @@
         "id": 18
       },
       {
-        "name_ar": "عبد الله بن عمر رضي الله عنه",
-        "name_translit": "'Abd Allāh ibn 'Umar",
+        "name_ar": "عبد الله بن عمر بن الخطاب القرشي العدوي رضي الله عنهما",
+        "name_translit": "‘Abdullāh ibn ‘Umar ibn al-Khaṭṭāb",
         "id": 366
       },
       {
@@ -27476,8 +27476,8 @@
         "id": 12795
       },
       {
-        "name_ar": "أبو إسحاق السبيعي",
-        "name_translit": "Abu Ishaq as-Sabi'i",
+        "name_ar": "عمرو بن عبد الله بن عبيد الهمداني السبيعي الكوفي أبو إسحاق",
+        "name_translit": "Abū Isḥāq ‘Amr ibn ‘Abdillāh as-Sabī‘ī",
         "id": 501
       },
       {
@@ -27565,8 +27565,8 @@
         "id": 1202
       },
       {
-        "name_ar": "أبوه",
-        "name_translit": "Bapaknya",
+        "name_ar": "أبوه (مبهم)",
+        "name_translit": "Abūhu (Mubham / Ayahnya)",
         "id": 546
       },
       {
@@ -27698,8 +27698,8 @@
         "id": 64
       },
       {
-        "name_ar": "أبو بكر بن أبي شيبة",
-        "name_translit": "Abū Bakr ibn Abī Shaybah",
+        "name_ar": "عبد الله بن محمد بن أبي شيبة إبراهيم العبسي أبو بكر",
+        "name_translit": "Abū Bakr ‘Abdullāh ibn Abī Syaibah",
         "id": 193
       },
       {
@@ -27718,8 +27718,8 @@
         "id": 10482
       },
       {
-        "name_ar": "شعبة",
-        "name_translit": "Shuʻbat",
+        "name_ar": "شعبة بن الحجاج بن الورد العتكي",
+        "name_translit": "Syu‘bah ibn al-Ḥajjāj",
         "id": 10483
       },
       {
@@ -27797,8 +27797,8 @@
         "id": 1110
       },
       {
-        "name_ar": "أبو إسحاق السبيعي",
-        "name_translit": "Abu Ishaq as-Sabi'i",
+        "name_ar": "عمرو بن عبد الله بن عبيد الهمداني السبيعي الكوفي أبو إسحاق",
+        "name_translit": "Abū Isḥāq ‘Amr ibn ‘Abdillāh as-Sabī‘ī",
         "id": 501
       },
       {
@@ -27812,8 +27812,8 @@
         "id": 10640
       },
       {
-        "name_ar": "أبو بكر بن أبي شيبة",
-        "name_translit": "Abū Bakr ibn Abī Shaybah",
+        "name_ar": "عبد الله بن محمد بن أبي شيبة إبراهيم العبسي أبو بكر",
+        "name_translit": "Abū Bakr ‘Abdullāh ibn Abī Syaibah",
         "id": 193
       }
     ],
@@ -27876,8 +27876,8 @@
         "id": 13280
       },
       {
-        "name_ar": "أبو سلمة بن عبد الرحمن",
-        "name_translit": "Abu Salamah bin Abdurrahman",
+        "name_ar": "أبو سلمة بن عبد الرحمن بن عوف القرشي الزهري المدني",
+        "name_translit": "Abū Salamah ibn ‘Abd ar-Raḥmān ibn ‘Awf",
         "id": 380
       },
       {
@@ -27965,8 +27965,8 @@
         "id": 18223
       },
       {
-        "name_ar": "أبو بكر بن أبي شيبة",
-        "name_translit": "Abū Bakr ibn Abī Shaybah",
+        "name_ar": "عبد الله بن محمد بن أبي شيبة إبراهيم العبسي أبو بكر",
+        "name_translit": "Abū Bakr ‘Abdullāh ibn Abī Syaibah",
         "id": 193
       }
     ],
@@ -28029,13 +28029,13 @@
         "id": 11626
       },
       {
-        "name_ar": "إبراهيم",
-        "name_translit": "Ibrahim",
+        "name_ar": "إبراهيم بن يزيد بن قيس النخعي",
+        "name_translit": "Ibrāhīm an-Nakha‘ī",
         "id": 473
       },
       {
-        "name_ar": "الأعمش",
-        "name_translit": "Alʼʻmsh",
+        "name_ar": "سليمان بن مهران الأعمش",
+        "name_translit": "Al-A‘masy Sulaymān ibn Mihrān",
         "id": 10442
       },
       {
@@ -28093,8 +28093,8 @@
     ],
     "sanad": [
       {
-        "name_ar": "رَسُولُ اللَّهِ صَلَّى اللَّهُ عَلَيْهِ وَسَلَّمَ",
-        "name_translit": "Rasūlu Allaahi Ṣalaaá Allaahu ʻAlayhi Wasalaama",
+        "name_ar": "الرسول محمد ﷺ",
+        "name_translit": "Nabi Muhammad ﷺ",
         "id": 12420
       },
       {
@@ -28113,8 +28113,8 @@
         "id": 11062
       },
       {
-        "name_ar": "إبراهيم",
-        "name_translit": "Ibrahim",
+        "name_ar": "إبراهيم بن يزيد بن قيس النخعي",
+        "name_translit": "Ibrāhīm an-Nakha‘ī",
         "id": 473
       },
       {
@@ -28192,8 +28192,8 @@
         "id": 547
       },
       {
-        "name_ar": "أبوه",
-        "name_translit": "Bapaknya",
+        "name_ar": "أبوه (مبهم)",
+        "name_translit": "Abūhu (Mubham / Ayahnya)",
         "id": 546
       },
       {
@@ -28261,8 +28261,8 @@
         "id": 70
       },
       {
-        "name_ar": "أنس بن مالك",
-        "name_translit": "Anas ibn Mālik",
+        "name_ar": "أنس بن مالك بن النضر الأنصاري الخزرجي رضي الله عنه",
+        "name_translit": "Anas ibn Mālik al-Anṣārī",
         "id": 60
       }
     ],
@@ -28330,8 +28330,8 @@
         "id": 18784
       },
       {
-        "name_ar": "أبو هريرة",
-        "name_translit": "Abū Hurayrah",
+        "name_ar": "عبد الرحمن بن صخر الدوسي أبو هريرة رضي الله عنه",
+        "name_translit": "Abū Hurayrah ad-Dausī",
         "id": 41
       }
     ],
@@ -28448,13 +28448,13 @@
         "id": 64
       },
       {
-        "name_ar": "أبو هريرة",
-        "name_translit": "Abū Hurayrah",
+        "name_ar": "عبد الرحمن بن صخر الدوسي أبو هريرة رضي الله عنه",
+        "name_translit": "Abū Hurayrah ad-Dausī",
         "id": 41
       },
       {
-        "name_ar": "أبو سلمة بن عبد الرحمن",
-        "name_translit": "Abu Salamah bin Abdurrahman",
+        "name_ar": "أبو سلمة بن عبد الرحمن بن عوف القرشي الزهري المدني",
+        "name_translit": "Abū Salamah ibn ‘Abd ar-Raḥmān ibn ‘Awf",
         "id": 380
       },
       {
@@ -28474,7 +28474,7 @@
       },
       {
         "name_ar": "علي بن محمد",
-        "name_translit": "ʻAlī ibn Muḥammad",
+        "name_translit": "‘Alī ibn Muḥammad",
         "id": 17740
       },
       {
@@ -28547,8 +28547,8 @@
         "id": 10971
       },
       {
-        "name_ar": "أبو بكر بن أبي شيبة",
-        "name_translit": "Abū Bakr ibn Abī Shaybah",
+        "name_ar": "عبد الله بن محمد بن أبي شيبة إبراهيم العبسي أبو بكر",
+        "name_translit": "Abū Bakr ‘Abdullāh ibn Abī Syaibah",
         "id": 193
       }
     ],
@@ -28680,8 +28680,8 @@
         "id": 64
       },
       {
-        "name_ar": "عبد الله بن عمر رضي الله عنه",
-        "name_translit": "'Abd Allāh ibn 'Umar",
+        "name_ar": "عبد الله بن عمر بن الخطاب القرشي العدوي رضي الله عنهما",
+        "name_translit": "‘Abdullāh ibn ‘Umar ibn al-Khaṭṭāb",
         "id": 366
       },
       {
@@ -28774,8 +28774,8 @@
         "id": 10529
       },
       {
-        "name_ar": "عبد الرحمن بن مهدى",
-        "name_translit": "ʻAbd al-Raḥmān ibn Mahdī",
+        "name_ar": "عبد الرحمن بن مهدي",
+        "name_translit": "‘Abd al-Raḥmān ibn Mahdī",
         "id": 8550
       },
       {
@@ -28828,13 +28828,13 @@
         "id": 64
       },
       {
-        "name_ar": "أبو بكر بن أبي شيبة",
-        "name_translit": "Abū Bakr ibn Abī Shaybah",
+        "name_ar": "عبد الله بن محمد بن أبي شيبة إبراهيم العبسي أبو بكر",
+        "name_translit": "Abū Bakr ‘Abdullāh ibn Abī Syaibah",
         "id": 193
       },
       {
-        "name_ar": "سفيان بن عيينة",
-        "name_translit": "Sufyān ibn ʻUyaynah",
+        "name_ar": "سفيان بن عيينة بن أبي عمران ميمون الهلالي أبو محمد",
+        "name_translit": "Sufyān ibn ‘Uyaynah al-Hilālī",
         "id": 6
       },
       {
@@ -28897,8 +28897,8 @@
         "id": 64
       },
       {
-        "name_ar": "أنس بن مالك",
-        "name_translit": "Anas ibn Mālik",
+        "name_ar": "أنس بن مالك بن النضر الأنصاري الخزرجي رضي الله عنه",
+        "name_translit": "Anas ibn Mālik al-Anṣārī",
         "id": 60
       },
       {
@@ -28991,8 +28991,8 @@
         "id": 15215
       },
       {
-        "name_ar": "شعبة",
-        "name_translit": "Shuʻbat",
+        "name_ar": "شعبة بن الحجاج بن الورد العتكي",
+        "name_translit": "Syu‘bah ibn al-Ḥajjāj",
         "id": 10483
       },
       {
@@ -29001,8 +29001,8 @@
         "id": 10985
       },
       {
-        "name_ar": "أبو بكر بن أبي شيبة",
-        "name_translit": "Abū Bakr ibn Abī Shaybah",
+        "name_ar": "عبد الله بن محمد بن أبي شيبة إبراهيم العبسي أبو بكر",
+        "name_translit": "Abū Bakr ‘Abdullāh ibn Abī Syaibah",
         "id": 193
       }
     ],
@@ -29050,8 +29050,8 @@
         "id": 64
       },
       {
-        "name_ar": "أبو هريرة",
-        "name_translit": "Abū Hurayrah",
+        "name_ar": "عبد الرحمن بن صخر الدوسي أبو هريرة رضي الله عنه",
+        "name_translit": "Abū Hurayrah ad-Dausī",
         "id": 41
       },
       {
@@ -29065,13 +29065,13 @@
         "id": 17590
       },
       {
-        "name_ar": "وكيع",
-        "name_translit": "Wakīʻ",
+        "name_ar": "وكيع بن الجراح",
+        "name_translit": "Wakī‘ ibn al-Jarrāḥ",
         "id": 10431
       },
       {
-        "name_ar": "أبو بكر بن أبي شيبة",
-        "name_translit": "Abū Bakr ibn Abī Shaybah",
+        "name_ar": "عبد الله بن محمد بن أبي شيبة إبراهيم العبسي أبو بكر",
+        "name_translit": "Abū Bakr ‘Abdullāh ibn Abī Syaibah",
         "id": 193
       }
     ],
@@ -29139,8 +29139,8 @@
         "id": 10867
       },
       {
-        "name_ar": "جابر بن عبد الله",
-        "name_translit": "Jābir ibn ʻAbd Allāh",
+        "name_ar": "جابر بن عبد الله بن عمرو بن حرام الأنصاري السلمي رضي الله عنهما",
+        "name_translit": "Jābir ibn ‘Abdillāh al-Anṣārī",
         "id": 131
       }
     ],
@@ -29262,8 +29262,8 @@
         "id": 12740
       },
       {
-        "name_ar": "شعبة",
-        "name_translit": "Shuʻbat",
+        "name_ar": "شعبة بن الحجاج بن الورد العتكي",
+        "name_translit": "Syu‘bah ibn al-Ḥajjāj",
         "id": 10483
       },
       {
@@ -29400,8 +29400,8 @@
         "id": 18
       },
       {
-        "name_ar": "عكرمة مولى ابن عباس",
-        "name_translit": "'Ikrimah Mawlá Ibn 'Abbās",
+        "name_ar": "عكرمة القرشي الهاشمي أبو عبد الله مولى ابن عباس",
+        "name_translit": "‘Ikrimah Mawlá Ibn ‘Abbās",
         "id": 1056
       },
       {
@@ -29494,8 +29494,8 @@
         "id": 15574
       },
       {
-        "name_ar": "علي بن أبي طالب",
-        "name_translit": "ʻAlī ibn Abī Ṭālib",
+        "name_ar": "علي بن أبي طالب بن عبد المطلب الهاشمي القرشي أمير المؤمنين",
+        "name_translit": "‘Alī ibn Abī Ṭālib al-Hāsyimī",
         "id": 127
       }
     ],
@@ -29558,8 +29558,8 @@
         "id": 10429
       },
       {
-        "name_ar": "هاججاج",
-        "name_translit": "Hajjaj",
+        "name_ar": "حجاج بن محمد الأعور المصيصي",
+        "name_translit": "Ḥajjāj ibn Muḥammad al-A‘war",
         "id": 471
       },
       {
@@ -29785,8 +29785,8 @@
         "id": 18805
       },
       {
-        "name_ar": "أنس بن مالك",
-        "name_translit": "Anas ibn Mālik",
+        "name_ar": "أنس بن مالك بن النضر الأنصاري الخزرجي رضي الله عنه",
+        "name_translit": "Anas ibn Mālik al-Anṣārī",
         "id": 60
       }
     ],
@@ -29992,8 +29992,8 @@
         "id": 1109
       },
       {
-        "name_ar": "وكيع",
-        "name_translit": "Wakīʻ",
+        "name_ar": "وكيع بن الجراح",
+        "name_translit": "Wakī‘ ibn al-Jarrāḥ",
         "id": 10431
       },
       {
@@ -30298,8 +30298,8 @@
         "id": 64
       },
       {
-        "name_ar": "أنس بن مالك",
-        "name_translit": "Anas ibn Mālik",
+        "name_ar": "أنس بن مالك بن النضر الأنصاري الخزرجي رضي الله عنه",
+        "name_translit": "Anas ibn Mālik al-Anṣārī",
         "id": 60
       },
       {
@@ -30540,8 +30540,8 @@
         "id": 13533
       },
       {
-        "name_ar": "أنس بن مالك",
-        "name_translit": "Anas ibn Mālik",
+        "name_ar": "أنس بن مالك بن النضر الأنصاري الخزرجي رضي الله عنه",
+        "name_translit": "Anas ibn Mālik al-Anṣārī",
         "id": 60
       }
     ],
@@ -30663,8 +30663,8 @@
     ],
     "sanad": [
       {
-        "name_ar": "رَسُولُ اللَّهِ صَلَّى اللَّهُ عَلَيْهِ وَسَلَّمَ",
-        "name_translit": "Rasūlu Allaahi Ṣalaaá Allaahu ʻAlayhi Wasalaama",
+        "name_ar": "الرسول محمد ﷺ",
+        "name_translit": "Nabi Muhammad ﷺ",
         "id": 12420
       },
       {
@@ -30742,8 +30742,8 @@
         "id": 10471
       },
       {
-        "name_ar": "عبد الله بن عمر رضي الله عنه",
-        "name_translit": "'Abd Allāh ibn 'Umar",
+        "name_ar": "عبد الله بن عمر بن الخطاب القرشي العدوي رضي الله عنهما",
+        "name_translit": "‘Abdullāh ibn ‘Umar ibn al-Khaṭṭāb",
         "id": 366
       },
       {
@@ -30811,8 +30811,8 @@
         "id": 64
       },
       {
-        "name_ar": "جابر بن عبد الله",
-        "name_translit": "Jābir ibn ʻAbd Allāh",
+        "name_ar": "جابر بن عبد الله بن عمرو بن حرام الأنصاري السلمي رضي الله عنهما",
+        "name_translit": "Jābir ibn ‘Abdillāh al-Anṣārī",
         "id": 131
       },
       {
@@ -31018,13 +31018,13 @@
     ],
     "sanad": [
       {
-        "name_ar": "رسول الله",
-        "name_translit": "Rasūl Allāh",
+        "name_ar": "الرسول محمد ﷺ",
+        "name_translit": "Nabi Muhammad ﷺ",
         "id": 11515
       },
       {
-        "name_ar": "أبو بكر بن أبي شيبة",
-        "name_translit": "Abū Bakr ibn Abī Shaybah",
+        "name_ar": "عبد الله بن محمد بن أبي شيبة إبراهيم العبسي أبو بكر",
+        "name_translit": "Abū Bakr ‘Abdullāh ibn Abī Syaibah",
         "id": 193
       },
       {
@@ -31048,8 +31048,8 @@
         "id": 108
       },
       {
-        "name_ar": "أبو هريرة",
-        "name_translit": "Abū Hurayrah",
+        "name_ar": "عبد الرحمن بن صخر الدوسي أبو هريرة رضي الله عنه",
+        "name_translit": "Abū Hurayrah ad-Dausī",
         "id": 41
       }
     ],
@@ -31092,8 +31092,8 @@
     ],
     "sanad": [
       {
-        "name_ar": "رسول الله",
-        "name_translit": "Rasūl Allāh",
+        "name_ar": "الرسول محمد ﷺ",
+        "name_translit": "Nabi Muhammad ﷺ",
         "id": 11515
       },
       {
@@ -31186,13 +31186,13 @@
         "id": 14286
       },
       {
-        "name_ar": "أبو أسامة حماد بن أسامة",
-        "name_translit": "Abu Usamah Hammad bin Usamah",
+        "name_ar": "حماد بن أسامة بن زيد القرشي الكوفي أبو أسامة",
+        "name_translit": "Abū Usāmah Ḥammād ibn Usāmah",
         "id": 527
       },
       {
-        "name_ar": "أبو بكر بن أبي شيبة",
-        "name_translit": "Abū Bakr ibn Abī Shaybah",
+        "name_ar": "عبد الله بن محمد بن أبي شيبة إبراهيم العبسي أبو بكر",
+        "name_translit": "Abū Bakr ‘Abdullāh ibn Abī Syaibah",
         "id": 193
       }
     ],
@@ -31309,8 +31309,8 @@
     ],
     "sanad": [
       {
-        "name_ar": "رَسُولُ اللَّهِ صَلَّى اللَّهُ عَلَيْهِ وَسَلَّمَ",
-        "name_translit": "Rasūlu Allaahi Ṣalaaá Allaahu ʻAlayhi Wasalaama",
+        "name_ar": "الرسول محمد ﷺ",
+        "name_translit": "Nabi Muhammad ﷺ",
         "id": 12420
       },
       {
@@ -31373,8 +31373,8 @@
     ],
     "sanad": [
       {
-        "name_ar": "رَسُولُ اللَّهِ صَلَّى اللَّهُ عَلَيْهِ وَسَلَّمَ",
-        "name_translit": "Rasūlu Allaahi Ṣalaaá Allaahu ʻAlayhi Wasalaama",
+        "name_ar": "الرسول محمد ﷺ",
+        "name_translit": "Nabi Muhammad ﷺ",
         "id": 12420
       },
       {
@@ -31477,8 +31477,8 @@
         "id": 11745
       },
       {
-        "name_ar": "أنس بن مالك",
-        "name_translit": "Anas ibn Mālik",
+        "name_ar": "أنس بن مالك بن النضر الأنصاري الخزرجي رضي الله عنه",
+        "name_translit": "Anas ibn Mālik al-Anṣārī",
         "id": 60
       }
     ],
@@ -31531,13 +31531,13 @@
         "id": 10726
       },
       {
-        "name_ar": "أبو هازيم",
-        "name_translit": "Abu Hazim",
+        "name_ar": "سلمة بن دينار أبو حازم الأعرج",
+        "name_translit": "Abū Ḥāzim Salamah ibn Dīnār",
         "id": 772
       },
       {
-        "name_ar": "سفيان بن عيينة",
-        "name_translit": "Sufyān ibn ʻUyaynah",
+        "name_ar": "سفيان بن عيينة بن أبي عمران ميمون الهلالي أبو محمد",
+        "name_translit": "Sufyān ibn ‘Uyaynah al-Hilālī",
         "id": 6
       },
       {
@@ -31585,8 +31585,8 @@
     ],
     "sanad": [
       {
-        "name_ar": "رَسُولُ اللَّهِ صَلَّى اللَّهُ عَلَيْهِ وَسَلَّمَ",
-        "name_translit": "Rasūlu Allaahi Ṣalaaá Allaahu ʻAlayhi Wasalaama",
+        "name_ar": "الرسول محمد ﷺ",
+        "name_translit": "Nabi Muhammad ﷺ",
         "id": 12420
       },
       {
@@ -31674,8 +31674,8 @@
         "id": 10944
       },
       {
-        "name_ar": "الأعمش",
-        "name_translit": "Alʼʻmsh",
+        "name_ar": "سليمان بن مهران الأعمش",
+        "name_translit": "Al-A‘masy Sulaymān ibn Mihrān",
         "id": 10442
       },
       {
@@ -31807,8 +31807,8 @@
         "id": 18841
       },
       {
-        "name_ar": "الأعمش",
-        "name_translit": "Alʼʻmsh",
+        "name_ar": "سليمان بن مهران الأعمش",
+        "name_translit": "Al-A‘masy Sulaymān ibn Mihrān",
         "id": 10442
       },
       {
@@ -31817,8 +31817,8 @@
         "id": 42
       },
       {
-        "name_ar": "أبو هريرة",
-        "name_translit": "Abū Hurayrah",
+        "name_ar": "عبد الرحمن بن صخر الدوسي أبو هريرة رضي الله عنه",
+        "name_translit": "Abū Hurayrah ad-Dausī",
         "id": 41
       }
     ],
@@ -31866,8 +31866,8 @@
         "id": 10471
       },
       {
-        "name_ar": "جابر بن عبد الله",
-        "name_translit": "Jābir ibn ʻAbd Allāh",
+        "name_ar": "جابر بن عبد الله بن عمرو بن حرام الأنصاري السلمي رضي الله عنهما",
+        "name_translit": "Jābir ibn ‘Abdillāh al-Anṣārī",
         "id": 131
       },
       {
@@ -32025,7 +32025,7 @@
       },
       {
         "name_ar": "معدان بن أبي طلحة اليعمري",
-        "name_translit": "Maʻdān ibn Abī Ṭalḥah al-Yaʻmurī",
+        "name_translit": "Ma‘dān ibn Abī Ṭalḥah al-Ya‘murī",
         "id": 13624
       },
       {
@@ -32167,8 +32167,8 @@
         "id": 10584
       },
       {
-        "name_ar": "أبو هريرة",
-        "name_translit": "Abū Hurayrah",
+        "name_ar": "عبد الرحمن بن صخر الدوسي أبو هريرة رضي الله عنه",
+        "name_translit": "Abū Hurayrah ad-Dausī",
         "id": 41
       },
       {
@@ -32192,8 +32192,8 @@
         "id": 10561
       },
       {
-        "name_ar": "أبو بكر بن أبي شيبة",
-        "name_translit": "Abū Bakr ibn Abī Shaybah",
+        "name_ar": "عبد الله بن محمد بن أبي شيبة إبراهيم العبسي أبو بكر",
+        "name_translit": "Abū Bakr ‘Abdullāh ibn Abī Syaibah",
         "id": 193
       },
       {
@@ -32256,8 +32256,8 @@
         "id": 1000
       },
       {
-        "name_ar": "حماد بن سلمة",
-        "name_translit": "Hammad bin Salamah",
+        "name_ar": "حماد بن سلمة بن دينار البصري أبو سلمة",
+        "name_translit": "Ḥammād ibn Salamah al-Baṣrī",
         "id": 999
       },
       {
@@ -32276,13 +32276,13 @@
         "id": 3991
       },
       {
-        "name_ar": "عفان",
-        "name_translit": "Affān",
+        "name_ar": "عفان بن مسلم بن عبد الله الصفار",
+        "name_translit": "‘Affān ibn Muslim ash-Shaffār",
         "id": 245
       },
       {
-        "name_ar": "هومايد",
-        "name_translit": "Humaid",
+        "name_ar": "حميد بن أبي حميد الطويل",
+        "name_translit": "Ḥumayd ibn Abī Ḥumayd ath-Thawīl",
         "id": 663
       },
       {
@@ -32360,8 +32360,8 @@
         "id": 10542
       },
       {
-        "name_ar": "أبو هريرة",
-        "name_translit": "Abū Hurayrah",
+        "name_ar": "عبد الرحمن بن صخر الدوسي أبو هريرة رضي الله عنه",
+        "name_translit": "Abū Hurayrah ad-Dausī",
         "id": 41
       },
       {
@@ -32385,8 +32385,8 @@
         "id": 10632
       },
       {
-        "name_ar": "أبو بكر بن أبي شيبة",
-        "name_translit": "Abū Bakr ibn Abī Shaybah",
+        "name_ar": "عبد الله بن محمد بن أبي شيبة إبراهيم العبسي أبو بكر",
+        "name_translit": "Abū Bakr ‘Abdullāh ibn Abī Syaibah",
         "id": 193
       }
     ],
@@ -32439,8 +32439,8 @@
         "id": 382
       },
       {
-        "name_ar": "عبد الله بن وهب",
-        "name_translit": "Abdullah bin Wahb",
+        "name_ar": "عبد الله بن وهب بن مسلم القرشي الفهري أبو محمد المصري",
+        "name_translit": "‘Abdullāh ibn Wahb al-Mishrī",
         "id": 420
       },
       {
@@ -32449,8 +32449,8 @@
         "id": 18847
       },
       {
-        "name_ar": "أبوه",
-        "name_translit": "Bapaknya",
+        "name_ar": "أبوه (مبهم)",
+        "name_translit": "Abūhu (Mubham / Ayahnya)",
         "id": 546
       },
       {
@@ -32479,8 +32479,8 @@
         "id": 18847
       },
       {
-        "name_ar": "أبوه",
-        "name_translit": "Bapaknya",
+        "name_ar": "أبوه (مبهم)",
+        "name_translit": "Abūhu (Mubham / Ayahnya)",
         "id": 546
       },
       {
@@ -32553,8 +32553,8 @@
         "id": 14286
       },
       {
-        "name_ar": "وكيع",
-        "name_translit": "Wakīʻ",
+        "name_ar": "وكيع بن الجراح",
+        "name_translit": "Wakī‘ ibn al-Jarrāḥ",
         "id": 10431
       },
       {
@@ -32563,8 +32563,8 @@
         "id": 10444
       },
       {
-        "name_ar": "أبو بكر بن أبي شيبة",
-        "name_translit": "Abū Bakr ibn Abī Shaybah",
+        "name_ar": "عبد الله بن محمد بن أبي شيبة إبراهيم العبسي أبو بكر",
+        "name_translit": "Abū Bakr ‘Abdullāh ibn Abī Syaibah",
         "id": 193
       },
       {
@@ -32681,8 +32681,8 @@
         "id": 64
       },
       {
-        "name_ar": "أبو بكر بن أبي شيبة",
-        "name_translit": "Abū Bakr ibn Abī Shaybah",
+        "name_ar": "عبد الله بن محمد بن أبي شيبة إبراهيم العبسي أبو بكر",
+        "name_translit": "Abū Bakr ‘Abdullāh ibn Abī Syaibah",
         "id": 193
       },
       {
@@ -32780,8 +32780,8 @@
         "id": 10667
       },
       {
-        "name_ar": "أبو هريرة",
-        "name_translit": "Abū Hurayrah",
+        "name_ar": "عبد الرحمن بن صخر الدوسي أبو هريرة رضي الله عنه",
+        "name_translit": "Abū Hurayrah ad-Dausī",
         "id": 41
       }
     ],
@@ -32829,8 +32829,8 @@
         "id": 64
       },
       {
-        "name_ar": "علي بن أبي طالب",
-        "name_translit": "ʻAlī ibn Abī Ṭālib",
+        "name_ar": "علي بن أبي طالب بن عبد المطلب الهاشمي القرشي أمير المؤمنين",
+        "name_translit": "‘Alī ibn Abī Ṭālib al-Hāsyimī",
         "id": 127
       },
       {
@@ -32839,8 +32839,8 @@
         "id": 14070
       },
       {
-        "name_ar": "أبو إسحاق السبيعي",
-        "name_translit": "Abu Ishaq as-Sabi'i",
+        "name_ar": "عمرو بن عبد الله بن عبيد الهمداني السبيعي الكوفي أبو إسحاق",
+        "name_translit": "Abū Isḥāq ‘Amr ibn ‘Abdillāh as-Sabī‘ī",
         "id": 501
       },
       {
@@ -32977,13 +32977,13 @@
         "id": 64
       },
       {
-        "name_ar": "أبو هريرة",
-        "name_translit": "Abū Hurayrah",
+        "name_ar": "عبد الرحمن بن صخر الدوسي أبو هريرة رضي الله عنه",
+        "name_translit": "Abū Hurayrah ad-Dausī",
         "id": 41
       },
       {
-        "name_ar": "أبو سلمة بن عبد الرحمن",
-        "name_translit": "Abu Salamah bin Abdurrahman",
+        "name_ar": "أبو سلمة بن عبد الرحمن بن عوف القرشي الزهري المدني",
+        "name_translit": "Abū Salamah ibn ‘Abd ar-Raḥmān ibn ‘Awf",
         "id": 380
       },
       {
@@ -32997,8 +32997,8 @@
         "id": 11491
       },
       {
-        "name_ar": "أبو بكر بن أبي شيبة",
-        "name_translit": "Abū Bakr ibn Abī Shaybah",
+        "name_ar": "عبد الله بن محمد بن أبي شيبة إبراهيم العبسي أبو بكر",
+        "name_translit": "Abū Bakr ‘Abdullāh ibn Abī Syaibah",
         "id": 193
       }
     ],
@@ -33046,8 +33046,8 @@
         "id": 64
       },
       {
-        "name_ar": "جابر بن عبد الله",
-        "name_translit": "Jābir ibn ʻAbd Allāh",
+        "name_ar": "جابر بن عبد الله بن عمرو بن حرام الأنصاري السلمي رضي الله عنهما",
+        "name_translit": "Jābir ibn ‘Abdillāh al-Anṣārī",
         "id": 131
       },
       {
@@ -33110,8 +33110,8 @@
         "id": 64
       },
       {
-        "name_ar": "أنس بن مالك",
-        "name_translit": "Anas ibn Mālik",
+        "name_ar": "أنس بن مالك بن النضر الأنصاري الخزرجي رضي الله عنه",
+        "name_translit": "Anas ibn Mālik al-Anṣārī",
         "id": 60
       },
       {
@@ -33199,8 +33199,8 @@
         "id": 17106
       },
       {
-        "name_ar": "أبو بكر بن أبي شيبة",
-        "name_translit": "Abū Bakr ibn Abī Shaybah",
+        "name_ar": "عبد الله بن محمد بن أبي شيبة إبراهيم العبسي أبو بكر",
+        "name_translit": "Abū Bakr ‘Abdullāh ibn Abī Syaibah",
         "id": 193
       }
     ],
@@ -33253,8 +33253,8 @@
         "id": 18
       },
       {
-        "name_ar": "عكرمة مولى ابن عباس",
-        "name_translit": "'Ikrimah Mawlá Ibn 'Abbās",
+        "name_ar": "عكرمة القرشي الهاشمي أبو عبد الله مولى ابن عباس",
+        "name_translit": "‘Ikrimah Mawlá Ibn ‘Abbās",
         "id": 1056
       },
       {
@@ -33327,8 +33327,8 @@
         "id": 18860
       },
       {
-        "name_ar": "الأعمش",
-        "name_translit": "Alʼʻmsh",
+        "name_ar": "سليمان بن مهران الأعمش",
+        "name_translit": "Al-A‘masy Sulaymān ibn Mihrān",
         "id": 10442
       },
       {
@@ -33337,8 +33337,8 @@
         "id": 17759
       },
       {
-        "name_ar": "أنس بن مالك",
-        "name_translit": "Anas ibn Mālik",
+        "name_ar": "أنس بن مالك بن النضر الأنصاري الخزرجي رضي الله عنه",
+        "name_translit": "Anas ibn Mālik al-Anṣārī",
         "id": 60
       }
     ],
@@ -33455,8 +33455,8 @@
         "id": 64
       },
       {
-        "name_ar": "علي بن أبي طالب",
-        "name_translit": "ʻAlī ibn Abī Ṭālib",
+        "name_ar": "علي بن أبي طالب بن عبد المطلب الهاشمي القرشي أمير المؤمنين",
+        "name_translit": "‘Alī ibn Abī Ṭālib al-Hāsyimī",
         "id": 127
       },
       {
@@ -33470,8 +33470,8 @@
         "id": 11750
       },
       {
-        "name_ar": "الأعمش",
-        "name_translit": "Alʼʻmsh",
+        "name_ar": "سليمان بن مهران الأعمش",
+        "name_translit": "Al-A‘masy Sulaymān ibn Mihrān",
         "id": 10442
       },
       {
@@ -33480,8 +33480,8 @@
         "id": 10546
       },
       {
-        "name_ar": "عثمان بن أبي شيبة",
-        "name_translit": "ʻUthmān ibn Abī Shaybah",
+        "name_ar": "عثمان بن محمد بن أبي شيبة",
+        "name_translit": "‘Utsmān ibn Abī Syaibah",
         "id": 11058
       }
     ],
@@ -33529,8 +33529,8 @@
         "id": 64
       },
       {
-        "name_ar": "أبو هريرة",
-        "name_translit": "Abū Hurayrah",
+        "name_ar": "عبد الرحمن بن صخر الدوسي أبو هريرة رضي الله عنه",
+        "name_translit": "Abū Hurayrah ad-Dausī",
         "id": 41
       },
       {
@@ -33598,13 +33598,13 @@
         "id": 64
       },
       {
-        "name_ar": "أبو هريرة",
-        "name_translit": "Abū Hurayrah",
+        "name_ar": "عبد الرحمن بن صخر الدوسي أبو هريرة رضي الله عنه",
+        "name_translit": "Abū Hurayrah ad-Dausī",
         "id": 41
       },
       {
-        "name_ar": "أبو هازيم",
-        "name_translit": "Abu Hazim",
+        "name_ar": "سلمة بن دينار أبو حازم الأعرج",
+        "name_translit": "Abū Ḥāzim Salamah ibn Dīnār",
         "id": 772
       },
       {
@@ -33618,8 +33618,8 @@
         "id": 10004
       },
       {
-        "name_ar": "أبو بكر بن أبي شيبة",
-        "name_translit": "Abū Bakr ibn Abī Shaybah",
+        "name_ar": "عبد الله بن محمد بن أبي شيبة إبراهيم العبسي أبو بكر",
+        "name_translit": "Abū Bakr ‘Abdullāh ibn Abī Syaibah",
         "id": 193
       }
     ],
@@ -33662,8 +33662,8 @@
     ],
     "sanad": [
       {
-        "name_ar": "رسول الله",
-        "name_translit": "Rasūl Allāh",
+        "name_ar": "الرسول محمد ﷺ",
+        "name_translit": "Nabi Muhammad ﷺ",
         "id": 11515
       },
       {
@@ -33672,8 +33672,8 @@
         "id": 14190
       },
       {
-        "name_ar": "عبد الرحمن بن مهدى",
-        "name_translit": "ʻAbd al-Raḥmān ibn Mahdī",
+        "name_ar": "عبد الرحمن بن مهدي",
+        "name_translit": "‘Abd al-Raḥmān ibn Mahdī",
         "id": 8550
       },
       {
@@ -33810,13 +33810,13 @@
         "id": 64
       },
       {
-        "name_ar": "أبو بكر بن أبي شيبة",
-        "name_translit": "Abū Bakr ibn Abī Shaybah",
+        "name_ar": "عبد الله بن محمد بن أبي شيبة إبراهيم العبسي أبو بكر",
+        "name_translit": "Abū Bakr ‘Abdullāh ibn Abī Syaibah",
         "id": 193
       },
       {
         "name_ar": "علي بن محمد",
-        "name_translit": "ʻAlī ibn Muḥammad",
+        "name_translit": "‘Alī ibn Muḥammad",
         "id": 17740
       },
       {
@@ -33825,8 +33825,8 @@
         "id": 10546
       },
       {
-        "name_ar": "الأعمش",
-        "name_translit": "Alʼʻmsh",
+        "name_ar": "سليمان بن مهران الأعمش",
+        "name_translit": "Al-A‘masy Sulaymān ibn Mihrān",
         "id": 10442
       },
       {
@@ -33835,8 +33835,8 @@
         "id": 10679
       },
       {
-        "name_ar": "أم سلمة",
-        "name_translit": "Umm Salamah",
+        "name_ar": "أم سلمة هند بنت أبي أمية رضي الله عنها",
+        "name_translit": "Hind bint Abī Umayyah Umm Salamah",
         "id": 858
       }
     ],
@@ -33914,8 +33914,8 @@
         "id": 15152
       },
       {
-        "name_ar": "أبو بكر بن أبي شيبة",
-        "name_translit": "Abū Bakr ibn Abī Shaybah",
+        "name_ar": "عبد الله بن محمد بن أبي شيبة إبراهيم العبسي أبو بكر",
+        "name_translit": "Abū Bakr ‘Abdullāh ibn Abī Syaibah",
         "id": 193
       }
     ],
@@ -34333,8 +34333,8 @@
         "id": 10584
       },
       {
-        "name_ar": "أم سلمة",
-        "name_translit": "Umm Salamah",
+        "name_ar": "أم سلمة هند بنت أبي أمية رضي الله عنها",
+        "name_translit": "Hind bint Abī Umayyah Umm Salamah",
         "id": 858
       },
       {
@@ -34491,18 +34491,18 @@
         "id": 64
       },
       {
-        "name_ar": "أبو بكر بن أبي شيبة",
-        "name_translit": "Abū Bakr ibn Abī Shaybah",
+        "name_ar": "عبد الله بن محمد بن أبي شيبة إبراهيم العبسي أبو بكر",
+        "name_translit": "Abū Bakr ‘Abdullāh ibn Abī Syaibah",
         "id": 193
       },
       {
         "name_ar": "علي بن محمد",
-        "name_translit": "ʻAlī ibn Muḥammad",
+        "name_translit": "‘Alī ibn Muḥammad",
         "id": 17740
       },
       {
-        "name_ar": "وكيع",
-        "name_translit": "Wakīʻ",
+        "name_ar": "وكيع بن الجراح",
+        "name_translit": "Wakī‘ ibn al-Jarrāḥ",
         "id": 10431
       },
       {
@@ -34669,8 +34669,8 @@
         "id": 11073
       },
       {
-        "name_ar": "ايوب",
-        "name_translit": "Ayyub",
+        "name_ar": "أيوب بن أبي تميمة كيسان السختياني",
+        "name_translit": "Ayyūb as-Sakhtiyānī",
         "id": 518
       },
       {
@@ -34679,8 +34679,8 @@
         "id": 75
       },
       {
-        "name_ar": "أبو بكر بن أبي شيبة",
-        "name_translit": "Abū Bakr ibn Abī Shaybah",
+        "name_ar": "عبد الله بن محمد بن أبي شيبة إبراهيم العبسي أبو بكر",
+        "name_translit": "Abū Bakr ‘Abdullāh ibn Abī Syaibah",
         "id": 193
       }
     ],
@@ -34753,8 +34753,8 @@
         "id": 14418
       },
       {
-        "name_ar": "علي بن أبي طالب",
-        "name_translit": "ʻAlī ibn Abī Ṭālib",
+        "name_ar": "علي بن أبي طالب بن عبد المطلب الهاشمي القرشي أمير المؤمنين",
+        "name_translit": "‘Alī ibn Abī Ṭālib al-Hāsyimī",
         "id": 127
       }
     ],
@@ -34822,8 +34822,8 @@
         "id": 10621
       },
       {
-        "name_ar": "عبد الله بن عمر رضي الله عنه",
-        "name_translit": "'Abd Allāh ibn 'Umar",
+        "name_ar": "عبد الله بن عمر بن الخطاب القرشي العدوي رضي الله عنهما",
+        "name_translit": "‘Abdullāh ibn ‘Umar ibn al-Khaṭṭāb",
         "id": 366
       }
     ],
@@ -34866,13 +34866,13 @@
     ],
     "sanad": [
       {
-        "name_ar": "رسول الله",
-        "name_translit": "Rasūl Allāh",
+        "name_ar": "الرسول محمد ﷺ",
+        "name_translit": "Nabi Muhammad ﷺ",
         "id": 11515
       },
       {
-        "name_ar": "علي بن أبي طالب",
-        "name_translit": "ʻAlī ibn Abī Ṭālib",
+        "name_ar": "علي بن أبي طالب بن عبد المطلب الهاشمي القرشي أمير المؤمنين",
+        "name_translit": "‘Alī ibn Abī Ṭālib al-Hāsyimī",
         "id": 127
       },
       {
@@ -34902,7 +34902,7 @@
       },
       {
         "name_ar": "علي بن محمد",
-        "name_translit": "ʻAlī ibn Muḥammad",
+        "name_translit": "‘Alī ibn Muḥammad",
         "id": 17740
       }
     ],
@@ -34950,8 +34950,8 @@
         "id": 64
       },
       {
-        "name_ar": "أبو هريرة",
-        "name_translit": "Abū Hurayrah",
+        "name_ar": "عبد الرحمن بن صخر الدوسي أبو هريرة رضي الله عنه",
+        "name_translit": "Abū Hurayrah ad-Dausī",
         "id": 41
       },
       {
@@ -35182,8 +35182,8 @@
         "id": 18874
       },
       {
-        "name_ar": "أبو معاوية الضرير",
-        "name_translit": "Abu Mu'awiyah adh-Dharir",
+        "name_ar": "محمد بن خازم السعدي الكوفي أبو معاوية الضرير",
+        "name_translit": "Abū Mu‘āwiyah Muḥammad ibn Khāzim",
         "id": 373
       },
       {
@@ -35202,8 +35202,8 @@
         "id": 734
       },
       {
-        "name_ar": "أبوه",
-        "name_translit": "Bapaknya",
+        "name_ar": "أبوه (مبهم)",
+        "name_translit": "Abūhu (Mubham / Ayahnya)",
         "id": 546
       }
     ],
@@ -35251,8 +35251,8 @@
         "id": 64
       },
       {
-        "name_ar": "علي بن أبي طالب",
-        "name_translit": "ʻAlī ibn Abī Ṭālib",
+        "name_ar": "علي بن أبي طالب بن عبد المطلب الهاشمي القرشي أمير المؤمنين",
+        "name_translit": "‘Alī ibn Abī Ṭālib al-Hāsyimī",
         "id": 127
       },
       {
@@ -35345,8 +35345,8 @@
         "id": 15574
       },
       {
-        "name_ar": "علي بن أبي طالب",
-        "name_translit": "ʻAlī ibn Abī Ṭālib",
+        "name_ar": "علي بن أبي طالب بن عبد المطلب الهاشمي القرشي أمير المؤمنين",
+        "name_translit": "‘Alī ibn Abī Ṭālib al-Hāsyimī",
         "id": 127
       }
     ],
@@ -35414,8 +35414,8 @@
         "id": 10850
       },
       {
-        "name_ar": "أبو بكر بن أبي شيبة",
-        "name_translit": "Abū Bakr ibn Abī Shaybah",
+        "name_ar": "عبد الله بن محمد بن أبي شيبة إبراهيم العبسي أبو بكر",
+        "name_translit": "Abū Bakr ‘Abdullāh ibn Abī Syaibah",
         "id": 193
       }
     ],
@@ -35463,8 +35463,8 @@
         "id": 64
       },
       {
-        "name_ar": "عبد الله بن عمر رضي الله عنه",
-        "name_translit": "'Abd Allāh ibn 'Umar",
+        "name_ar": "عبد الله بن عمر بن الخطاب القرشي العدوي رضي الله عنهما",
+        "name_translit": "‘Abdullāh ibn ‘Umar ibn al-Khaṭṭāb",
         "id": 366
       },
       {
@@ -35538,7 +35538,7 @@
       },
       {
         "name_ar": "علي بن محمد",
-        "name_translit": "ʻAlī ibn Muḥammad",
+        "name_translit": "‘Alī ibn Muḥammad",
         "id": 17740
       },
       {
@@ -35606,8 +35606,8 @@
     ],
     "sanad": [
       {
-        "name_ar": "رَسُولُ اللَّهِ صَلَّى اللَّهُ عَلَيْهِ وَسَلَّمَ",
-        "name_translit": "Rasūlu Allaahi Ṣalaaá Allaahu ʻAlayhi Wasalaama",
+        "name_ar": "الرسول محمد ﷺ",
+        "name_translit": "Nabi Muhammad ﷺ",
         "id": 12420
       },
       {
@@ -35754,8 +35754,8 @@
     ],
     "sanad": [
       {
-        "name_ar": "رَسُولُ اللَّهِ صَلَّى اللَّهُ عَلَيْهِ وَسَلَّمَ",
-        "name_translit": "Rasūlu Allaahi Ṣalaaá Allaahu ʻAlayhi Wasalaama",
+        "name_ar": "الرسول محمد ﷺ",
+        "name_translit": "Nabi Muhammad ﷺ",
         "id": 12420
       },
       {
@@ -35833,8 +35833,8 @@
         "id": 64
       },
       {
-        "name_ar": "أنس بن مالك",
-        "name_translit": "Anas ibn Mālik",
+        "name_ar": "أنس بن مالك بن النضر الأنصاري الخزرجي رضي الله عنه",
+        "name_translit": "Anas ibn Mālik al-Anṣārī",
         "id": 60
       },
       {
@@ -35966,8 +35966,8 @@
         "id": 64
       },
       {
-        "name_ar": "أبو هريرة",
-        "name_translit": "Abū Hurayrah",
+        "name_ar": "عبد الرحمن بن صخر الدوسي أبو هريرة رضي الله عنه",
+        "name_translit": "Abū Hurayrah ad-Dausī",
         "id": 41
       },
       {
@@ -35981,13 +35981,13 @@
         "id": 10466
       },
       {
-        "name_ar": "سفيان بن عيينة",
-        "name_translit": "Sufyān ibn ʻUyaynah",
+        "name_ar": "سفيان بن عيينة بن أبي عمران ميمون الهلالي أبو محمد",
+        "name_translit": "Sufyān ibn ‘Uyaynah al-Hilālī",
         "id": 6
       },
       {
-        "name_ar": "أبو بكر بن أبي شيبة",
-        "name_translit": "Abū Bakr ibn Abī Shaybah",
+        "name_ar": "عبد الله بن محمد بن أبي شيبة إبراهيم العبسي أبو بكر",
+        "name_translit": "Abū Bakr ‘Abdullāh ibn Abī Syaibah",
         "id": 193
       },
       {
@@ -36322,7 +36322,7 @@
       },
       {
         "name_ar": "علي بن محمد",
-        "name_translit": "ʻAlī ibn Muḥammad",
+        "name_translit": "‘Alī ibn Muḥammad",
         "id": 17740
       },
       {
@@ -36346,13 +36346,13 @@
         "id": 10466
       },
       {
-        "name_ar": "سالم",
-        "name_translit": "Salim",
+        "name_ar": "سالم بن عبد الله بن عمر بن الخطاب",
+        "name_translit": "Sālim ibn ‘Abdillāh ibn ‘Umar",
         "id": 934
       },
       {
-        "name_ar": "عبد الله بن عمر رضي الله عنه",
-        "name_translit": "'Abd Allāh ibn 'Umar",
+        "name_ar": "عبد الله بن عمر بن الخطاب القرشي العدوي رضي الله عنهما",
+        "name_translit": "‘Abdullāh ibn ‘Umar ibn al-Khaṭṭāb",
         "id": 366
       }
     ],
@@ -36425,8 +36425,8 @@
         "id": 10466
       },
       {
-        "name_ar": "أنس بن مالك",
-        "name_translit": "Anas ibn Mālik",
+        "name_ar": "أنس بن مالك بن النضر الأنصاري الخزرجي رضي الله عنه",
+        "name_translit": "Anas ibn Mālik al-Anṣārī",
         "id": 60
       }
     ],
@@ -36469,8 +36469,8 @@
     ],
     "sanad": [
       {
-        "name_ar": "رَسُولُ اللَّهِ صَلَّى اللَّهُ عَلَيْهِ وَسَلَّمَ",
-        "name_translit": "Rasūlu Allaahi Ṣalaaá Allaahu ʻAlayhi Wasalaama",
+        "name_ar": "الرسول محمد ﷺ",
+        "name_translit": "Nabi Muhammad ﷺ",
         "id": 12420
       },
       {
@@ -36612,8 +36612,8 @@
     ],
     "sanad": [
       {
-        "name_ar": "رَسُولُ اللَّهِ صَلَّى اللَّهُ عَلَيْهِ وَسَلَّمَ",
-        "name_translit": "Rasūlu Allaahi Ṣalaaá Allaahu ʻAlayhi Wasalaama",
+        "name_ar": "الرسول محمد ﷺ",
+        "name_translit": "Nabi Muhammad ﷺ",
         "id": 12420
       },
       {
@@ -36765,8 +36765,8 @@
         "id": 10471
       },
       {
-        "name_ar": "أبو بكر بن أبي شيبة",
-        "name_translit": "Abū Bakr ibn Abī Shaybah",
+        "name_ar": "عبد الله بن محمد بن أبي شيبة إبراهيم العبسي أبو بكر",
+        "name_translit": "Abū Bakr ‘Abdullāh ibn Abī Syaibah",
         "id": 193
       },
       {
@@ -36780,8 +36780,8 @@
         "id": 10611
       },
       {
-        "name_ar": "الأعمش",
-        "name_translit": "Alʼʻmsh",
+        "name_ar": "سليمان بن مهران الأعمش",
+        "name_translit": "Al-A‘masy Sulaymān ibn Mihrān",
         "id": 10442
       },
       {
@@ -36790,8 +36790,8 @@
         "id": 42
       },
       {
-        "name_ar": "أبو هريرة",
-        "name_translit": "Abū Hurayrah",
+        "name_ar": "عبد الرحمن بن صخر الدوسي أبو هريرة رضي الله عنه",
+        "name_translit": "Abū Hurayrah ad-Dausī",
         "id": 41
       }
     ],
