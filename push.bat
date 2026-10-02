@@ -4,11 +4,11 @@ echo   MENGUNGGAH PEMBARUAN SAUNG HADIS KE GITHUB (ONLINE)
 echo ======================================================
 echo.
 echo Menambahkan file kode dan aset baru...
-git add index.html index.css app.js searchWorker.js sw.js rawi_bios.js status.json hadis_search_index_slim.json hadis_search_index_slim.js hadis_search_fts.js chunks/chunk_*.json chunks/chunk_*.js pipeline/sync_db_to_web.py pipeline/regenerate_search_indices.py AGENTS.md
+git add index.html index.css tokens.css manifest.json app.js searchWorker.js sw.js rawi_bios.js status.json hadis_search_index_slim.json hadis_search_index_slim.js hadis_search_fts.js chunks/chunk_*.json chunks/chunk_*.js pipeline/sync_db_to_web.py pipeline/regenerate_search_indices.py AGENTS.md brand/ public/ tools/generate_brand_assets.py push.bat
 
 echo.
 echo Membuat commit perubahan...
-git commit -m "feat(database): v186 - Sanitasi 115 rawi mubhamat, pengayaan nama Arab baku Top 100 rijal, dan perbaikan detail hadis instan"
+git commit -m "feat(brand): integrasi identitas vector logo Saung Hadis resmi (SVG, favicon, navbar, footer & theme tokens)"
 
 echo.
 echo Mengirim ke GitHub (branch: main)...

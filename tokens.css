@@ -76,6 +76,10 @@
      (emas = kemuliaan sanad) dan tidak tertukar dengan aksen tombol. */
   --studio-gold: #f59e0b;
   --studio-gold-glow: rgba(245, 158, 11, 0.45);
+  /* --- Brand Logo Tokens (Brand Guideline Identity) --- */
+  --brand-roof-left: #f8fafc;
+  --brand-roof-right: #f59e0b;
+  --brand-mark-body: #f8fafc;
   /* --- Dot Grid Background (Fase 7 v117) --- */
   --grid-dot-color: rgba(245, 158, 11, 0.11);
   --grid-dot-size: 1.5px;
@@ -220,6 +224,10 @@ html.light-theme,
      putih akan membuat tulisan sulit dibaca. */
   --studio-gold: #b45309;
   --studio-gold-glow: rgba(180, 83, 9, 0.35);
+  /* --- Brand Logo Tokens (Brand Guideline Identity) --- */
+  --brand-roof-left: #0F2E26;
+  --brand-roof-right: #B66B5A;
+  --brand-mark-body: #0F2E26;
   /* --- Dot Grid Background (Fase 7 v117) --- */
   --grid-dot-color: rgba(180, 83, 9, 0.10);
   --grid-dot-size: 1.5px;

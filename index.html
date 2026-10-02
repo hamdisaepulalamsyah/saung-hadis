@@ -150,9 +150,10 @@
     })();
   </script>
   
-  <!-- v146: berkas ini sebenarnya JPEG (1024x1024), bukan PNG — type diselaraskan. -->
-  <link rel="icon" type="image/jpeg" href="/icon_512.png">
-  <link rel="shortcut icon" href="/icon_512.png">
+  <!-- Brand Identity: Vector Favicon (SVG) with legacy raster fallback -->
+  <link rel="icon" type="image/svg+xml" href="/brand/favicon.svg">
+  <link rel="alternate icon" type="image/jpeg" href="/icon_512.png">
+  <link rel="shortcut icon" href="/brand/favicon.svg">
 
   <!-- KRITIKAL CSS (v130): gaya minimum agar layar awal (latar + header)
        tampil SEKETIKA tanpa menunggu tokens.css/index.css selesai diunduh.
@@ -250,14 +251,13 @@
 <header class="header">
   <div class="header-container">
     <a class="logo" href="#" onclick="showPage('beranda'); return false;">
-      <div class="logo-mark">
-        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
-          <path d="M3 10L12 3L21 10" />
-          <path d="M6 10V20" />
-          <path d="M18 10V20" />
-          <path d="M4 20H20" />
-          <path d="M9 16c1.5-1 3.5-1 5 0" />
-          <path d="M12 16v3" />
+      <div class="logo-mark" aria-label="Logo Saung Hadis">
+        <svg width="22" height="22" viewBox="0 0 1000 1000" fill="none" role="img" aria-hidden="true">
+          <polygon points="496,204 80,498 232,498 481,316" fill="var(--brand-roof-left)" />
+          <polygon points="504,204 519,316 768,498 920,498" fill="var(--brand-roof-right)" />
+          <path d="M 330,450 L 251,503 L 251,554 L 485,698 L 485,599 C 485,493 411,450 330,450 Z" fill="var(--brand-mark-body)" />
+          <path d="M 251,633 L 441,748 C 452,738 462,742 466,754 C 467,787 438,810 401,810 L 313,810 C 271,810 251,787 251,750 Z" fill="var(--brand-mark-body)" />
+          <path d="M 639,450 L 738,521 L 738,810 L 639,810 L 639,661 C 592,659 550,680 523,698 L 523,614 C 550,587 592,576 639,576 Z" fill="var(--brand-mark-body)" />
         </svg>
       </div>
       <div class="logo-text-wrap">
@@ -827,7 +827,16 @@
 
 <footer class="footer">
   <div class="footer-container">
-    <span class="footer-brand-name" aria-label="Saung Hadis">saung<span class="logo-accent">hadis</span></span>
+    <div style="display:inline-flex; align-items:center; gap:8px;">
+      <svg width="20" height="20" viewBox="0 0 1000 1000" fill="none" role="img" aria-hidden="true" style="flex-shrink:0;">
+        <polygon points="496,204 80,498 232,498 481,316" fill="var(--brand-roof-left)" />
+        <polygon points="504,204 519,316 768,498 920,498" fill="var(--brand-roof-right)" />
+        <path d="M 330,450 L 251,503 L 251,554 L 485,698 L 485,599 C 485,493 411,450 330,450 Z" fill="var(--brand-mark-body)" />
+        <path d="M 251,633 L 441,748 C 452,738 462,742 466,754 C 467,787 438,810 401,810 L 313,810 C 271,810 251,787 251,750 Z" fill="var(--brand-mark-body)" />
+        <path d="M 639,450 L 738,521 L 738,810 L 639,810 L 639,661 C 592,659 550,680 523,698 L 523,614 C 550,587 592,576 639,576 Z" fill="var(--brand-mark-body)" />
+      </svg>
+      <span class="footer-brand-name" aria-label="Saung Hadis">saung<span class="logo-accent">hadis</span></span>
+    </div>
     <p class="footer-copy">
       &copy; 2026 · Project by <strong>hamdipyxis</strong>
     </p>
@@ -1086,6 +1095,13 @@
           <div class="hcard-footer">
             <div class="hcard-rawi" id="hcard-rawi">...</div>
             <div class="hcard-branding">
+              <svg width="24" height="24" viewBox="0 0 1000 1000" fill="none" role="img" aria-hidden="true" style="margin-bottom:2px;">
+                <polygon points="496,204 80,498 232,498 481,316" fill="var(--brand-roof-left)" />
+                <polygon points="504,204 519,316 768,498 920,498" fill="var(--brand-roof-right)" />
+                <path d="M 330,450 L 251,503 L 251,554 L 485,698 L 485,599 C 485,493 411,450 330,450 Z" fill="var(--brand-mark-body)" />
+                <path d="M 251,633 L 441,748 C 452,738 462,742 466,754 C 467,787 438,810 401,810 L 313,810 C 271,810 251,787 251,750 Z" fill="var(--brand-mark-body)" />
+                <path d="M 639,450 L 738,521 L 738,810 L 639,810 L 639,661 C 592,659 550,680 523,698 L 523,614 C 550,587 592,576 639,576 Z" fill="var(--brand-mark-body)" />
+              </svg>
               <span class="hcard-brand-title">Saung Hadis</span>
               <span class="hcard-brand-sub">saung-hadis.vercel.app</span>
             </div>
