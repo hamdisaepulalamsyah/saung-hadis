@@ -1605,6 +1605,26 @@ html.light-theme .sticky-search-container {
 .tasyjir-fullscreen-btn {
   margin-left: 6px;
 }
+.tasyjir-lang-toggle {
+  min-width: 68px;
+  padding: 0 10px;
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 0.02em;
+  margin-left: 6px;
+  background: var(--studio-surface);
+  border: 1px solid var(--studio-border);
+  color: var(--studio-primary);
+  cursor: pointer;
+  border-radius: var(--radius-sm);
+  transition: all 0.15s ease;
+  user-select: none;
+}
+.tasyjir-lang-toggle:hover {
+  border-color: var(--studio-accent);
+  color: var(--studio-accent);
+  background: var(--studio-deck);
+}
 .tasyjir-zoom-val {
   min-width: 46px;
   text-align: center;

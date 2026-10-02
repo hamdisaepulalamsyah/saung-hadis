@@ -213,6 +213,291 @@ function formatAcademicScholarName(name) {
   return escapeHtml(name);
 }
 
+// ==========================================================================
+// MODUL TRANSLITERASI & PEMBERSIHAN NAMA PERAWI (KUTUBUT TIS'AH)
+// Standar Ilmiah Filologi Hadis:
+// 1. Memperbaiki keanehan mekanis Harf ('Abdi Allaahi -> ‘Abdullāh, 'Amriw -> ‘Amr, dll.)
+// 2. Transliterasi fonetis + kamus otomatis untuk simpul Arab tanpa Latin
+// 3. Dukungan dua bahasa (Latin / Arab) pada pohon silsilah sanad (Tasyjir)
+// ==========================================================================
+const ARABIC_BASE_WORDS = {
+  // Ism & Nama Dasar
+  'محمد': 'Muḥammad', 'أحمد': 'Aḥmad', 'محمود': 'Maḥmūd', 'حامد': 'Ḥāmid',
+  'علي': '‘Alī', 'عمر': '‘Umar', 'عمرو': '‘Amr', 'عثمان': '‘Utsmān',
+  'حسن': 'Ḥasan', 'حسين': 'Ḥusain', 'الحسن': 'al-Ḥasan', 'الحسين': 'al-Ḥusain',
+  'أنس': 'Anas', 'سعيد': 'Sa‘īd', 'سعد': 'Sa‘d', 'سالم': 'Sālim', 'سليمان': 'Sulaimān',
+  'إبراهيم': 'Ibrāhīm', 'إسماعيل': 'Ismā‘īl', 'إسحاق': 'Isḥāq', 'يعقوب': 'Ya‘qūb',
+  'يوسف': 'Yūsuf', 'يحيى': 'Yaḥyā', 'عيسى': '‘Īsā', 'موسى': 'Mūsā', 'داود': 'Dāwud',
+  'هارون': 'Hārūn', 'هشام': 'Hisyām', 'عروة': '‘Urwah', 'طلحة': 'Ṭalḥah',
+  'معاوية': 'Mu‘āwiyah', 'يزيد': 'Yazīd', 'حبيب': 'Ḥabīb', 'قتيبة': 'Qutaibah',
+  'شعبة': 'Syu‘bah', 'وكيع': 'Wakī‘', 'حماد': 'Ḥammād', 'أسامة': 'Usāmah',
+  'أيوب': 'Ayyūb', 'يونس': 'Yūnus', 'خالد': 'Khālid', 'وليد': 'Walīd',
+  'عبيدة': '‘Ubaidah', 'عبيد': '‘Ubaid', 'عبيد الله': '‘Ubaidullāh',
+  'طاوس': 'Ṭāwūs', 'طاووس': 'Ṭāwūs', 'مجاهد': 'Mujāhid', 'جابر': 'Jābir',
+  'معمر': 'Ma‘mar', 'راشد': 'Rāsyid', 'عطاء': '‘Aṭā’', 'مكحول': 'Mak-ḥūl',
+  'قتادة': 'Qatādah', 'ثابت': 'Tsābit', 'عكرمة': '‘Ikrimah', 'نافع': 'Nāfi‘',
+  'مالك': 'Mālik', 'حفص': 'Ḥafṣ', 'عاصم': '‘Āṣim', 'منصور': 'Manṣūr',
+  'مسروق': 'Masrūq', 'شريح': 'Syuraiḥ', 'قاسم': 'Qāsim', 'ذكوان': 'Dzakwān',
+  'همام': 'Hammām', 'حرب': 'Ḥarb', 'سماك': 'Simāk', 'جبير': 'Jubair',
+  'حجر': 'Ḥajar', 'إياس': 'Iyās', 'جعفر': 'Ja‘far', 'كثير': 'Katsīr',
+  'حكم': 'Ḥakam', 'زهير': 'Zuhair', 'حديج': 'Ḥadīj', 'غندر': 'Ghundar',
+  'زمن': 'Zaman', 'راهويه': 'Rāhawayh', 'خطاب': 'Khaṭṭāb', 'حرام': 'Ḥarām',
+  'وضاح': 'Waḍḍāḥ', 'عازب': '‘Āzib', 'أسود': 'Aswad', 'قلابة': 'Qilābah',
+  'هند': 'Hind', 'أمية': 'Umayyah', 'سرح': 'Sarḥ', 'مرثد': 'Martsad',
+  'يزني': 'Yazanī', 'شعيب': 'Syu‘aib', 'حمزة': 'Ḥamzah', 'سلمة': 'Salamah',
+  'حسان': 'Ḥassān', 'مروان': 'Marwān', 'روح': 'Rauḥ', 'زريع': 'Zurai‘',
+  'علاء': '‘Alā’', 'بندار': 'Bundār', 'بشار': 'Basysyār',
+  'مغيرة': 'Mughīrah', 'بريدة': 'Buraidah', 'حصيب': 'Ḥuṣaib', 'خشرم': 'Khasyram',
+  'معتمر': 'Mu‘tamir', 'جرير': 'Jarīr', 'قطان': 'Qaṭṭān', 'نعمان': 'Nu‘mān',
+  'غيلان': 'Ghailān', 'مسلمة': 'Maslamah', 'قعنبي': 'Qa‘nabī', 'مبارك': 'Mubārak',
+  'يسار': 'Yasār', 'أسلم': 'Aslam', 'حبان': 'Ḥabbān', 'فضيل': 'Fuḍail',
+  'عياض': '‘Iyāḍ', 'وهب': 'Wahb', 'معاذ': 'Mu‘ādz', 'حذيفة': 'Ḥudzaifah',
+  'بلال': 'Bilāl', 'عمار': '‘Ammār', 'ياسر': 'Yāsir', 'مقداد': 'Miqdād',
+  'سلمان': 'Salmān', 'ربيع': 'Rabī‘', 'ضحاك': 'Ḍaḥḥāk', 'أوزاعي': 'Auzā‘ī',
+  'ثوري': 'Tsaurī', 'عيينة': '‘Uyainah', 'معين': 'Ma‘īn', 'مديني': 'Madīnī',
+  'حنبل': 'Ḥanbal', 'شافعي': 'Syāfi‘ī', 'طاهر': 'Ṭāhir', 'بحر': 'Baḥr',
+  'نصر': 'Naṣr', 'عوف': '‘Auf', 'براء': 'Barā’', 'دينار': 'Dīnār',
+  'بشير': 'Basyīr', 'سفيان': 'Sufyān', 'شريك': 'Syarīk', 'مطرف': 'Muṭarrif',
+  'ميمون': 'Maimūn', 'واصل': 'Wāṣil', 'ثور': 'Tsaur', 'وهيب': 'Wuhaib',
+  'حميد': 'Ḥumaid', 'عباد': '‘Abbād', 'قسامة': 'Qasāmah', 'زرارة': 'Zurārah',
+  'كعب': 'Ka‘b', 'آدم': 'Ādam', 'عائشة': '‘Ā’isyah', 'صهيب': 'Ṣuhaib',
+  'علية': '‘Ulayyah', 'دعامة': 'Di‘āmah', 'لهيعة': 'Lahī‘ah', 'يعمر': 'Ya‘mar',
+  'طرخان': 'Ṭarkhān', 'تبوذكي': 'Tabūdzakī', 'مسندي': 'Musnadī', 'جريج': 'Juraij',
+  'عفان': '‘Affān', 'حمران': 'Ḥumrān', 'أبان': 'Abān', 'حذاء': 'Ḥaddzā’',
+  'بشر': 'Bisyr', 'مفضل': 'Mufaḍḍal', 'مقدمي': 'Muqaddamī', 'هاشم': 'Hāsyim',
+  'شقيق': 'Syaqīq', 'يمان': 'Yamān', 'واقد': 'Wāqid', 'عدوي': '‘Adawī',
+  'حرمي': 'Ḥaramiyy', 'عمارة': '‘Umārah', 'عتكي': '‘Atakī', 'قتادة': 'Qatādah',
+  'منذر': 'Mundzir', 'عوقي': '‘Awaqī', 'سويد': 'Suwaid', 'حجير': 'Ḥujair',
+  'باهلي': 'Bāhilī', 'نبيل': 'Nabīl', 'بكار': 'Bakkār', 'عيشي': '‘Aisyī',
+  'نمري': 'Namarī', 'يمامي': 'Yamāmī', 'رافع': 'Rāfi‘', 'قشيري': 'Qusyairī',
+  'بغدادي': 'Baghdādī', 'حجاج': 'Ḥajjāj', 'ثقفي': 'Tsaqafī',
+  'زيد': 'Zaid', 'فارس': 'Fāris', 'بناني': 'Bunānī',
+
+  // Tokoh / Nisbah Khusus
+  'بخاري': 'Bukhārī', 'مسلم': 'Muslim', 'ترمذي': 'Tirmidhī',
+  'نسائي': 'Nasā’ī', 'دارمي': 'Dārimī', 'شعبي': 'Sya‘bī',
+  'أعمش': 'A‘masy', 'زهري': 'Zuhrī', 'نخعي': 'Nakha‘ī',
+  'أنصاري': 'Anṣārī', 'قرشي': 'Qurasyī', 'بصري': 'Baṣrī',
+  'كوفي': 'Kūfī', 'مدني': 'Madanī', 'مكي': 'Makkī',
+  'شامي': 'Syāmī', 'مصري': 'Miṣrī', 'صنعاني': 'Ṣan‘ānī',
+  'دوسي': 'Dausī', 'أسدي': 'Asadī', 'سمان': 'Sammān',
+  'أثرم': 'Atsram', 'مخزومي': 'Makhzūmī', 'يشكري': 'Yasykurī',
+  'بكري': 'Bakrī', 'حمصي': 'Ḥimṣī', 'أوسي': 'Ausī',
+  'زرقي': 'Zuraqī', 'عدني': '‘Adanī', 'حنظلي': 'Ḥanẓalī',
+  'جرمي': 'Jarmiyy', 'أزدي': 'Azdī', 'خزاعي': 'Khuzā‘ī',
+  'تميمي': 'Tamīmī', 'سلمي': 'Sulamī', 'هذلي': 'Hudzaliyy',
+  'جهني': 'Juhanī', 'خزرجي': 'Khazrajī', 'عنبري': '‘Anbarī',
+  'سختياني': 'Sakhtiyānī', 'ضبي': 'Ḍabbī', 'طائفي': 'Ṭā’ifī',
+  'أسلمي': 'Aslamī', 'هلالي': 'Hilālī', 'خدري': 'Khudrī',
+  'جدلي': 'Jadalī', 'تنيسي': 'Tinnīsī', 'فلاس': 'Fallās',
+  'عاص': '‘Āṣ', 'ليث': 'Laits', 'زبير': 'Zubair',
+  'ماجه': 'Mājah', 'هريرة': 'Hurairah', 'شيبة': 'Syaibah',
+  'عباس': '‘Abbās'
+};
+
+const ARABIC_CHAR_FALLBACK = {
+  'ا': 'a', 'أ': 'a', 'إ': 'i', 'آ': 'ā', 'ء': '’', 'ؤ': '’', 'ئ': '’',
+  'ب': 'b', 'ت': 't', 'ث': 'ts', 'ج': 'j', 'ح': 'ḥ', 'خ': 'kh',
+  'د': 'd', 'ذ': 'dz', 'ر': 'r', 'ز': 'z', 'س': 's', 'ش': 'sy',
+  'ص': 'ṣ', 'ض': 'ḍ', 'ط': 'ṭ', 'ظ': 'ẓ', 'ع': '‘', 'غ': 'gh',
+  'ف': 'f', 'ق': 'q', 'ك': 'k', 'ل': 'l', 'م': 'm', 'ن': 'n',
+  'ه': 'h', 'و': 'w', 'ي': 'y', 'ى': 'ā', 'ة': 'ah'
+};
+
+function transliterateArabicWord(w) {
+  if (!w) return '';
+  let pref = '';
+  let rest = w;
+  if (rest.startsWith('ال') && rest.length > 2) {
+    const root = rest.slice(2);
+    const firstChar = root[0];
+    const syams = {
+      'ت': 'at-', 'ث': 'ats-', 'د': 'ad-', 'ذ': 'adz-', 'ر': 'ar-',
+      'ز': 'az-', 'س': 'as-', 'ش': 'asy-', 'ص': 'aṣ-', 'ض': 'aḍ-',
+      'ط': 'aṭ-', 'ظ': 'aẓ-', 'ل': 'al-', 'ن': 'an-'
+    };
+    pref = syams[firstChar] || 'al-';
+    if (ARABIC_BASE_WORDS[root]) {
+      return pref + ARABIC_BASE_WORDS[root];
+    }
+    rest = root;
+  }
+  if (ARABIC_BASE_WORDS[rest]) {
+    return pref + ARABIC_BASE_WORDS[rest];
+  }
+  let s = '';
+  for (let i = 0; i < rest.length; i++) {
+    const c = rest[i];
+    s += ARABIC_CHAR_FALLBACK[c] || c;
+  }
+  if (!s) return w;
+  return pref + s.charAt(0).toUpperCase() + s.slice(1);
+}
+
+function transliterateArabicName(ar) {
+  if (!ar) return '';
+  let str = String(ar).trim();
+  str = str.replace(/عبد\s+الله/g, '__ABDULLAH__');
+  str = str.replace(/عبد\s+الرحمن/g, '__ABDURRAHMAN__');
+  str = str.replace(/عبد\s+العزيز/g, '__ABDULAZIZ__');
+  str = str.replace(/عبد\s+الرزاق/g, '__ABDURRAZZAQ__');
+  str = str.replace(/عبد\s+الملك/g, '__ABDULMALIK__');
+  str = str.replace(/عبد\s+الوهاب/g, '__ABDULWAHHAB__');
+  str = str.replace(/عبد\s+الحميد/g, '__ABDULHAMID__');
+  str = str.replace(/عبد\s+([^\s]+)/g, (m, g1) => '__ABDUL__' + g1);
+  str = str.replace(/أبو\s+بكر/g, '__ABUBAKR__');
+  str = str.replace(/أبي\s+بكر/g, '__ABIBAKR__');
+  str = str.replace(/أبو\s+هريرة/g, '__ABUHURAIRAH__');
+  str = str.replace(/أبي\s+هريرة/g, '__ABIHURAIRAH__');
+  str = str.replace(/ابن\s+أبي\s+شيبة/g, '__IBNABISYAIBAH__');
+  str = str.replace(/زوج\s+رسول\s+الله/g, '__ZAUJRASUL__');
+  str = str.replace(/رسول\s+الله/g, '__RASULULLAH__');
+
+  const tokens = str.split(/\s+/);
+  const out = [];
+  for (const tok of tokens) {
+    if (!tok) continue;
+    if (tok === '__ABDULLAH__') out.push('‘Abdullāh');
+    else if (tok === '__ABDURRAHMAN__') out.push('‘Abdurrahmān');
+    else if (tok === '__ABDULAZIZ__') out.push('‘Abdul ‘Azīz');
+    else if (tok === '__ABDURRAZZAQ__') out.push('‘Abdurrazzāq');
+    else if (tok === '__ABDULMALIK__') out.push('‘Abdul Malik');
+    else if (tok === '__ABDULWAHHAB__') out.push('‘Abdul Wahhāb');
+    else if (tok === '__ABDULHAMID__') out.push('‘Abdul Ḥamīd');
+    else if (tok.startsWith('__ABDUL__')) out.push('‘Abdul ' + transliterateArabicWord(tok.slice(9)));
+    else if (tok === '__ABUBAKR__') out.push('Abū Bakr');
+    else if (tok === '__ABIBAKR__') out.push('Abī Bakr');
+    else if (tok === '__ABUHURAIRAH__') out.push('Abū Hurairah');
+    else if (tok === '__ABIHURAIRAH__') out.push('Abī Hurairah');
+    else if (tok === '__IBNABISYAIBAH__') out.push('Ibn Abī Syaibah');
+    else if (tok === '__ZAUJRASUL__') out.push('Zauj Rasūlillāh ﷺ');
+    else if (tok === '__RASULULLAH__') out.push('Rasūlullāh ﷺ');
+    else if (tok === 'بن') out.push('bin');
+    else if (tok === 'ابن') out.push('Ibn');
+    else if (tok === 'بنت') out.push('binti');
+    else if (tok === 'أبو') out.push('Abū');
+    else if (tok === 'أبي') out.push('Abī');
+    else if (tok === 'أبا') out.push('Abā');
+    else if (tok === 'أم') out.push('Umm');
+    else if (tok === 'مولى') out.push('Maulā');
+    else if (tok === 'ربيب') out.push('Rabīb');
+    else out.push(transliterateArabicWord(tok));
+  }
+  return out.join(' ');
+}
+
+function cleanRawiName(nameTr, nameAr) {
+  const hasArabicChars = /[\u0600-\u06FF]/.test(nameTr || '');
+  if (!nameTr || !nameTr.trim() || hasArabicChars) {
+    if (nameAr && nameAr.trim()) {
+      return transliterateArabicName(nameAr);
+    }
+    return (nameTr || '').trim();
+  }
+
+  let s = String(nameTr).trim();
+  s = s.replace(/[ʻ‘`]+/g, '‘').replace(/[ʼ’]+/g, '’');
+
+  // Waw farqah pada 'Amr (عمرو)
+  s = s.replace(/\b‘*Amri?w\b/gi, '‘Amr');
+
+  // Compound 'Abd + Asmaul Husna
+  s = s.replace(/‘?Abd[ui]?\s+Alla(?:ah|h)[iu]?/gi, '‘Abdullāh');
+  s = s.replace(/‘?Abd\s+All[aā]h/gi, '‘Abdullāh');
+  s = s.replace(/‘?Abd[ui]?\s+(?:Al|Ar|Ad|An|As|Az|At|Ash|Ath)-?ra[hḥ]m[aā]ni?/gi, '‘Abdurrahmān');
+  s = s.replace(/‘?Abd[ui]?\s+Al-?ra[hḥ]m[aā]ni?/gi, '‘Abdurrahmān');
+  s = s.replace(/‘?Abd[ui]?\s+Al-?([a-zA-Zāīūḍṣṭẓḥśḱ]+)/gi, (m, g1) => '‘Abdul ' + g1);
+  s = s.replace(/‘?Abd[ui]?\s+([A-Z][a-zA-Zāīūḍṣṭẓḥśḱ]+)/g, (m, g1) => {
+    if (g1 === 'Allāh' || g1 === 'Allah') return '‘Abdullāh';
+    return '‘Abdul ' + g1;
+  });
+
+  // Pembenahan transliterasi cacat mekanis Harf
+  const fixes = [
+    [/\bAlla(?:ay|i)thu?\b/gi, 'al-Laits'],
+    [/\bQtaybh\b/gi, 'Qutaibah'],
+    [/\bAl[ʻ'‘]?[aā][sṣ]i?\b/gi, 'al-‘Āṣ'],
+    [/\bShu‘batu\b/gi, 'Syu‘bah'],
+    [/\bSa‘din\b/gi, 'Sa‘d'],
+    [/\bAlḥajaaāj\b/gi, 'al-Ḥajjāj'],
+    [/\bAlqaṭaaānu\b/gi, 'al-Qaṭṭān'],
+    [/\bAlkhaṭaaābi\b/gi, 'al-Khaṭṭāb'],
+    [/\b‘Abaaāsin\b/gi, '‘Abbās'],
+    [/\bḤamaaādu\b/gi, 'Ḥammād'],
+    [/\b‘Amaaārin\b/gi, '‘Ammār'],
+    [/\bḤabaaāna\b/gi, 'Ḥabbān'],
+    [/\bAlsaakhtiyaānīuu\b/gi, 'as-Sakhtiyānī'],
+    [/\bAlthaawrīuu\b/gi, 'ats-Tsaurī'],
+    [/\bAlnaakha‘īuu\b/gi, 'an-Nakha‘ī'],
+    [/\bAlzuubayri\b/gi, 'az-Zubair'],
+    [/\bAlnuu‘mānu\b/gi, 'an-Nu‘mān'],
+    [/\bAlḍaabiiyuu\b/gi, 'aḍ-Ḍabbī'],
+    [/\bAlʼaslamīuu\b/gi, 'al-Aslamī'],
+    [/\bAlqa‘nabīuu\b/gi, 'al-Qa‘nabī'],
+    [/\bAlsaabī‘īuu\b/gi, 'as-Sabī‘ī'],
+    [/\bAl-?yzny\b/gi, 'al-Yazanī'],
+    [/\bAl-?msndy\b/gi, 'al-Musnadī'],
+    [/\bAl-?tbwdhky\b/gi, 'at-Tabūdzakī'],
+    [/\bAl-?‘?yshy\b/gi, 'al-‘Aisyī']
+  ];
+  for (const [re, rep] of fixes) s = s.replace(re, rep);
+
+  // Vokal rusak mekanis Harf
+  s = s.replace(/aaā/g, 'ā').replace(/aā/g, 'ā');
+  s = s.replace(/uuw/g, 'ū');
+  s = s.replace(/īuu/g, 'ī').replace(/iiyuu/g, 'ī').replace(/īyuu/g, 'ī');
+
+  // Awalan Al-
+  s = s.replace(/\bAl([A-Zāīūḍṣṭẓḥśḱ])/g, 'al-$1');
+  s = s.replace(/\bAl([a-z])/g, (m, g1) => 'al-' + g1.toUpperCase());
+
+  // Tanwin -in di akhir kata
+  s = s.replace(/\b([a-zA-Zāīūḍṣṭẓḥśḱ]+)in\b/gi, (m, g1) => {
+    if (/^(bin|ibn|binti|din|ma‘in|ya‘in|amin)$/i.test(m)) return m;
+    return g1;
+  });
+
+  // Rapikan apostrof ganda
+  s = s.replace(/‘+/g, '‘').replace(/’+/g, '’');
+
+  return s.trim();
+}
+
+function namaDalamAr(nama) {
+  const s = String(nama || '').trim();
+  if (/رسول|نبي|صلى الله عليه وسلم/i.test(s)) return 'الرسول محمد ﷺ';
+  let inti = s.replace(/\s+(?:بن|ابن|بنت)\s+.*$/i, '').trim();
+  const tokens = (inti || s).split(/\s+/);
+  if (tokens.length > 2 && (tokens[0] === 'أبو' || tokens[0] === 'أبي' || tokens[0] === 'أبا' || tokens[0] === 'أم' || tokens[0] === 'عبد')) {
+    inti = tokens.slice(0, 2).join(' ');
+  }
+  const pakai = inti || s;
+  return pakai.length > 20 ? pakai.slice(0, 19) + '…' : pakai;
+}
+
+// Registry pohon untuk re-render instan saat toggle bahasa diklik
+const TASYJIR_DATA_REGISTRY = new Map();
+
+function toggleTasyjirLang(btn) {
+  const cur = (typeof localStorage !== 'undefined' ? localStorage.getItem('saung_tasyjir_lang') : null) || 'latin';
+  const next = cur === 'ar' ? 'latin' : 'ar';
+  if (typeof localStorage !== 'undefined') localStorage.setItem('saung_tasyjir_lang', next);
+  const wrap = btn && btn.closest ? btn.closest('.tasyjir-wrap') : null;
+  if (wrap) {
+    const tId = wrap.getAttribute('data-tasyjir-id');
+    const pohon = TASYJIR_DATA_REGISTRY.get(tId);
+    if (pohon) {
+      const newHtml = gambarPohonTasyjir(pohon, next);
+      const temp = document.createElement('div');
+      temp.innerHTML = newHtml;
+      const newWrap = temp.firstElementChild;
+      if (newWrap) {
+        wrap.parentNode.replaceChild(newWrap, wrap);
+      }
+    }
+  }
+}
+
 function isMuttafaqAlayh(h) {
   if (!h) return false;
   const sourcesStr = (h.sources || []).map(s => String(s).toLowerCase()).join(' ');
@@ -1855,7 +2140,7 @@ function bangunPohonTasyjir(chainUtama, cabangList, mukhrijList) {
       }
       j.chain.push({
         name_translit: mukhrijPertama.nama || 'Mushannif',
-        name_ar: '',
+        name_ar: mukhrijPertama.nama_ar || mukhrijPertama.author_ar || '',
         role: 'Penyusun kitab',
         status: '',
         __imam__: true
@@ -1907,13 +2192,13 @@ function bangunPohonTasyjir(chainUtama, cabangList, mukhrijList) {
       if (!diTingkat.has(k)) {
         // Nama tampilan Nabi diseragamkan supaya tidak berganti-ganti bentuk
         // antar jalur (satu jalur menulis transliterasi, jalur lain Arab).
-        const namaTampil = (k === KUNCI_NABI)
+        const namaLatinBersih = (k === KUNCI_NABI)
           ? 'al-Rasūl Muḥammad ﷺ'
-          : (r.name_translit || r.name_ar || '');
+          : cleanRawiName(r.name_translit, r.name_ar);
         diTingkat.set(k, {
           kunci: k,
-          nama: namaTampil,
-          namaAr: r.name_ar || '',
+          nama: namaLatinBersih,
+          namaAr: (k === KUNCI_NABI) ? 'الرسول محمد ﷺ' : (r.name_ar || ''),
           status: r.status || '',
           peran: r.role || '',
           imam: !!r.__imam__,
@@ -1983,47 +2268,55 @@ function bangunPohonTasyjir(chainUtama, cabangList, mukhrijList) {
 //   - sumbu datar  = urutan dalam satu tingkat, dibagi rata
 //   - simpul yang dipakai banyak jalur diberi penekanan (itulah titik temu)
 // Hanya memakai warna dari token (lewat variabel CSS) supaya ikut tema gelap/terang.
-function gambarPohonTasyjir(pohon) {
+function gambarPohonTasyjir(pohon, langMode = null) {
   if (!pohon || !pohon.tingkat || pohon.tingkat.length < 2) return '';
+
+  const langAktif = langMode || (typeof localStorage !== 'undefined' ? localStorage.getItem('saung_tasyjir_lang') : null) || 'latin';
+  const isAr = langAktif === 'ar';
+
+  const wrapId = 'tasyjir-' + Math.random().toString(36).slice(2, 9);
+  if (TASYJIR_DATA_REGISTRY.size > 40) TASYJIR_DATA_REGISTRY.clear();
+  TASYJIR_DATA_REGISTRY.set(wrapId, pohon);
 
   // Nama kini ditulis DI DALAM simpul (kotak membulat berisi nama), bukan lagi
   // sebagai label di bawahnya.
-  // PELAJARAN PENTING (jangan diulang): percobaan pertama memakai SATU ukuran
-  // simpul untuk semua, dihitung dari nama terpanjang ("al-Rasūl Muhammad ﷺ",
-  // 21 huruf) → semua simpul jadi 87 px dan saling menumpuk, karena 87 px lebih
-  // besar daripada jarak antar tingkat (84 px). Sekarang setiap simpul memakai
-  // lebar NAMANYA SENDIRI, dan jarak antar pusat dihitung per tingkat dari
-  // lebar simpul yang benar-benar ada di tingkat itu. Inilah cara yang benar.
   const GAP_X = 26;                  // sela antar tepi simpul (kiri-kanan)
   const GAP_Y = 72;                  // jarak antar tingkat (pusat ke pusat)
   const TINGGI_SIMPUL = 38;          // tinggi simpul seragam (semua sama)
   const PAD = 30;
   const MAX_SIMPUL_TINGKAT = 6;      // batasi agar tidak melebar & tetap terbaca
-  const FS_NAMA = 12.5;              // ukuran font nama di dalam simpul
-  const PAD_NAMA = 22;               // ruang kiri-kanan nama di dalam simpul
-  const LEBAR_MIN = 54;              // lebar minimum simpul
+  const FS_NAMA = isAr ? 13.5 : 12.5; // ukuran font nama di dalam simpul
+  const PAD_NAMA = isAr ? 20 : 22;   // ruang kiri-kanan nama di dalam simpul
+  const LEBAR_MIN = isAr ? 58 : 54;  // lebar minimum simpul
 
   // Lebar perkiraan sebuah teks pada ukuran font tertentu.
-  // Diperlukan karena nama digambar di dalam SVG: bila lebar nama melebihi lebar
-  // simpul, nama PASTI keluar dari bentuknya. Perkiraan ini memakai faktor
-  // 0,58 x font-size per huruf (rata-rata untuk huruf Latin kecil).
-  const lebarTeks = (t, fs) => String(t || '').length * fs * 0.58;
-  // Nama di dalam bentuk harus PENDEK. Yang dipakai adalah KUNJUNGAN pertama
-  // (nisbah) karena itulah yang membedakan perawi:
-  // "Mālik bin Anas" → "Mālik", "Nāfi' bin 'Umar" → "Nāfi'".
-  // Batas 24 huruf (bukan 18) dipilih setelah memeriksa gambar: nama Rasulullah
-  // masih terpotong pada batas lama padahal lebar kotaknya masih longgar. Karena
-  // lebar kotak kini mengikuti panjang nama, batas potong hanya perlu menahan
-  // nama yang benar-benar keterlaluan panjangnya.
+  // Faktor rata-rata: Arab 0,65, Latin 0,58
+  const lebarTeks = (t, fs) => isAr ? String(t || '').length * fs * 0.65 : String(t || '').length * fs * 0.58;
+
+  // Nama ringkas di dalam bentuk simpul
   const namaDalam = (nama) => {
     const s = String(nama || '').trim();
     const inti = s.replace(/\s*bin\s+.*$/i, '').replace(/\s*ibn\s+.*$/i, '').replace(/\s*binti\s+.*$/i, '').trim();
     const pakai = (inti || s);
     return pakai.length > 24 ? pakai.slice(0, 23) + '…' : pakai;
   };
-  // Lebar kotak simpul untuk sebuah nama — dihitung per simpul.
-  const lebarSimpul = (nama) =>
-    Math.max(LEBAR_MIN, Math.round(lebarTeks(namaDalam(nama), FS_NAMA) + PAD_NAMA * 2));
+
+  const simpulNamaTeks = (s) => {
+    const isImam = !!s.imam;
+    const isNabi = s.kunci === 'nabi' || s.tingkat === 0;
+    if (isAr) {
+      if (isNabi) return 'الرسول محمد ﷺ';
+      if (isImam) return s.namaAr || s.nama;
+      return namaDalamAr(s.namaAr || s.nama);
+    }
+    if (isNabi) return 'al-Rasūl Muḥammad ﷺ';
+    if (isImam) return s.nama;
+    return namaDalam(s.nama);
+  };
+
+  // Lebar kotak simpul — dihitung per simpul sesuai teks aktif
+  const lebarSimpul = (s) =>
+    Math.max(LEBAR_MIN, Math.round(lebarTeks(simpulNamaTeks(s), FS_NAMA) + PAD_NAMA * 2));
 
   // Tentukan lebar berdasarkan tingkat terpadat.
   let kolomMaks = 1;
@@ -2031,39 +2324,31 @@ function gambarPohonTasyjir(pohon) {
   const kolomTampil = Math.min(kolomMaks, MAX_SIMPUL_TINGKAT);
 
   // Total lebar yang dibutuhkan tiap tingkat = jumlah lebar simpulnya + sela.
-  // Tingkat terlebar menentukan lebar gambar.
   let tingkatTerlebar = 0;
   pohon.tingkat.forEach(b => {
     const tampil = b.slice(0, MAX_SIMPUL_TINGKAT);
-    const lebar = tampil.reduce((a, s) => a + lebarSimpul(s.nama), 0) + Math.max(0, tampil.length - 1) * GAP_X;
+    const lebar = tampil.reduce((a, s) => a + lebarSimpul(s), 0) + Math.max(0, tampil.length - 1) * GAP_X;
     if (lebar > tingkatTerlebar) tingkatTerlebar = lebar;
   });
 
   const W = Math.max(520, PAD * 2 + tingkatTerlebar);
   const H = PAD * 2 + (pohon.tingkat.length - 1) * GAP_Y + TINGGI_SIMPUL;
 
-  // Posisi tiap simpul: {x, y} per (tingkat, kunci). x adalah TITIK TENGAH
-  // simpul; tiap tingkat dipusatkan sendiri agar pohon tetap seimbang meski
-  // jumlah perawinya berbeda-beda.
+  // Posisi tiap simpul: {x, y} per (tingkat, kunci).
   const posisi = new Map();
   pohon.tingkat.forEach((baris, t) => {
     const tampil = baris.slice(0, MAX_SIMPUL_TINGKAT);
     const n = tampil.length || 1;
-    const lebarTotal = tampil.reduce((a, s) => a + lebarSimpul(s.nama), 0) + Math.max(0, n - 1) * GAP_X;
+    const lebarTotal = tampil.reduce((a, s) => a + lebarSimpul(s), 0) + Math.max(0, n - 1) * GAP_X;
     let x = (W - lebarTotal) / 2;
     tampil.forEach((s) => {
-      const lebar = lebarSimpul(s.nama);
+      const lebar = lebarSimpul(s);
       posisi.set(t + '|' + s.kunci, { x: x + lebar / 2, y: PAD + t * GAP_Y + TINGGI_SIMPUL / 2, lebar });
       x += lebar + GAP_X;
     });
   });
 
   // ---- warna per CABANG ----
-  // Sebelumnya warna garis mengikuti STATUS perawi (utama/mutabaah/syahid),
-  // sehingga satu tingkat bisa berisi banyak warna sekaligus dan terlihat
-  // ramai. Sekarang warna mengikuti NOMOR JALUR: semua garis milik satu jalur
-  // berwarna sama, sehingga mata bisa melacak satu jalur dari atas ke bawah.
-  // Palet diambil dari token tema (bukan warna keras) agar ikut mode gelap/terang.
   const PALET_JALUR = [
     'var(--studio-accent)',
     'var(--grade-accent-muttafaq)',
@@ -2075,51 +2360,24 @@ function gambarPohonTasyjir(pohon) {
   const warnaJalur = (idx) => PALET_JALUR[idx % PALET_JALUR.length];
 
   // ---- garis (siku / ortogonal) ----
-  // Digambar sebagai siku "└─┘" seperti bagan silsilah, bukan kurva S.
-  // Alasan: pada pohon bercabang banyak, garis siku lebih mudah dilacak mata
-  // daripada kurva — setiap belokan menunjukkan dengan jelas cabang mana yang
-  // dituju. Ini juga sesuai bentuk bagan yang dipakai platform rujukan.
   let garis = '';
   pohon.busur.forEach(b => {
     const p1 = posisi.get(b.dari.tingkat + '|' + b.dari.kunci);
     const p2 = posisi.get(b.ke.tingkat + '|' + b.ke.kunci);
     if (!p1 || !p2) return;
-    // Semua simpul kini sama TINGGI, jadi garis cukup berhenti di setengah
-    // tinggi — tidak lagi bercabang antara "simpul biasa" dan "titik temu".
     const y1 = p1.y + TINGGI_SIMPUL / 2;   // bawah simpul atas
     const y2 = p2.y - TINGGI_SIMPUL / 2;   // atas simpul bawah
-    const yTengah = (y1 + y2) / 2;                                    // titik belok
+    const yTengah = (y1 + y2) / 2;         // titik belok
     const w = b.mode === 'utama' ? 2.2 : 1.6;
     const op = b.mode === 'utama' ? 0.9 : 0.65;
     const wrn = warnaJalur(b.jalur);
-    // Bila x sama (lurus), cukup satu garis tegak. Bila berbeda, gambar siku.
     const d = Math.abs(p1.x - p2.x) < 0.5
       ? `M${p1.x.toFixed(1)},${y1.toFixed(1)} L${p2.x.toFixed(1)},${y2.toFixed(1)}`
       : `M${p1.x.toFixed(1)},${y1.toFixed(1)} L${p1.x.toFixed(1)},${yTengah.toFixed(1)} L${p2.x.toFixed(1)},${yTengah.toFixed(1)} L${p2.x.toFixed(1)},${y2.toFixed(1)}`;
     garis += `<path d="${d}" fill="none" stroke="${wrn}" stroke-width="${w}" stroke-opacity="${op}" stroke-linecap="round" stroke-linejoin="round"/>`;
   });
 
-  // Banyaknya jalur yang melalui sebuah simpul — dipakai untuk menentukan
-  // penekanan (titik temu) dan jumlah pada lencana.
-  function jmlTemu(kunci) {
-    for (const b of pohon.tingkat) {
-      for (const s of b) if (s.kunci === kunci) return s.jalur.size;
-    }
-    return 0;
-  }
-
   // ---- simpul ----
-  // Simpul berbentuk KOTAK MEMBULAT BERISI NAMA (bukan ikon). Alasannya jujur dan
-  // sudah dibuktikan lewat pemeriksaan gambar: ikon siluet manusia tidak terbaca
-  // pada ukuran 26–34 px — yang terlihat hanya bintik gelap. Nama jauh lebih
-  // berguna bagi pembaca daripada ikon yang harus ditebak.
-  // Bentuk & warna dipakai sebagai PEMBEDA PERAN (bukan hiasan):
-  //   Rawi biasa  : kotak, latar --studio-surface, tepi warna jalurnya
-  //   Titik temu  : kotak, latar --studio-deck (lebih pekat), tepi warna jalur
-  //   Rasulullah  : tepi EMAS + cahaya emas berdenyut pelan
-  //   Mushannif   : kotak terisi emas penuh — simpul terakhir/puncak pohon
-  // Semua simpul sama tinggi; lebarnya mengikuti panjang namanya masing-masing
-  // supaya tidak ada nama yang melimpah keluar atau ruang yang terbuang.
   let simpul = '';
   pohon.tingkat.forEach((baris, t) => {
     const tampil = baris.slice(0, MAX_SIMPUL_TINGKAT);
@@ -2133,9 +2391,6 @@ function gambarPohonTasyjir(pohon) {
       const idxJalur = s.jalur.values().next().value || 0;
       const tepi = warnaJalur(idxJalur);
 
-      // Pemetaan warna. Setiap pasangan dipilih agar tulisan di dalamnya
-      // kontras tinggi: teks terang di atas latar gelap, atau teks --studio-bg
-      // (gelap) di atas latar emas yang terang.
       let isi, warnaTeks, warnaTepi, lebarTepi, kelasGlow = '';
       if (isImam) {
         isi = 'var(--studio-gold)';
@@ -2160,10 +2415,13 @@ function gambarPohonTasyjir(pohon) {
         lebarTepi = 1.6;
       }
 
-      const namaPendek = namaDalam(s.nama);
+      const teksSimpul = simpulNamaTeks(s);
+      const fontFam = isAr ? "var(--font-arabic, 'Amiri', 'Scheherazade New', serif)" : 'inherit';
+      const yOffset = isAr ? 5.0 : 4.4;
+
       const ket = isImam ? 'Penyusun kitab (mushannif)'
         : (isTemu ? jml + ' jalur bertemu di sini' : jml + ' jalur');
-      const judul = escapeHtml(s.nama + ' — ' + ket + (s.peran ? ' · ' + s.peran : ''));
+      const judul = escapeHtml((s.nama || s.namaAr) + ' — ' + ket + (s.peran ? ' · ' + s.peran : ''));
       const x = p.x, y = p.y;
       const lebar = p.lebar;
       const x0 = (x - lebar / 2).toFixed(1), y0 = (y - TINGGI_SIMPUL / 2).toFixed(1);
@@ -2179,16 +2437,10 @@ function gambarPohonTasyjir(pohon) {
       simpul += `<g class="tasyjir-node" data-temu="${isTemu ? '1' : '0'}"${isImam ? ' data-imam="1"' : ''}${isNabi ? ' data-nabi="1"' : ''} ${clickAttr}>` +
         `<title>${judul} (Ketuk untuk melihat biografi & Jarh wa Ta'dil)</title>` +
         `<rect class="tasyjir-shape${kelasGlow}" x="${x0}" y="${y0}" width="${lebar}" height="${TINGGI_SIMPUL}" rx="${sudut}" fill="${isi}" stroke="${warnaTepi}" stroke-width="${lebarTepi}"/>` +
-        `<text x="${x.toFixed(1)}" y="${(y + 4.4).toFixed(1)}" text-anchor="middle" font-size="${FS_NAMA}" font-weight="${isImam || isTemu || isNabi ? 700 : 500}" fill="${warnaTeks}">${escapeHtml(namaPendek)}</text>` +
+        `<text x="${x.toFixed(1)}" y="${(y + yOffset).toFixed(1)}" text-anchor="middle" font-size="${FS_NAMA}" font-family="${fontFam}" font-weight="${isImam || isTemu || isNabi ? 700 : 500}" fill="${warnaTeks}" dir="${isAr ? 'rtl' : 'ltr'}">${escapeHtml(teksSimpul)}</text>` +
         `</g>`;
 
-      // Lencana jumlah jalur, ditaruh di sudut kanan-atas di LUAR bentuk supaya
-      // nama tidak pernah tertutup.
-      // Angkanya memakai --studio-primary di atas --studio-surface, BUKAN warna
-      // jalur — setelah diukur, angka gelap di atas jalur hijau tema terang hanya
-      // mencapai 3,60:1 (butuh 4,5:1). Dengan piringan --studio-surface + tepi
-      // warna jalur, kontrasnya pasti aman di KEDUA tema, sementara warna jalur
-      // tetap terbaca lewat tepinya.
+      // Lencana jumlah jalur
       if (isTemu) {
         const bx = (x + lebar / 2 - 2).toFixed(1), by = (y - TINGGI_SIMPUL / 2 + 2).toFixed(1);
         simpul += `<circle cx="${bx}" cy="${by}" r="8.5" fill="var(--studio-surface)" stroke="${tepi}" stroke-width="1.8"/>` +
@@ -2203,25 +2455,16 @@ function gambarPohonTasyjir(pohon) {
     ? `<div class="tasyjir-catatan">Ditampilkan maksimum ${MAX_SIMPUL_TINGKAT} perawi per tingkat agar tetap terbaca.</div>`
     : '';
 
-  // PENTING: atribut width & height wajib ditulis.
-  // index.css punya aturan global `svg:not([width]):not([height]) { width:1em;
-  // height:1em }` yang ditujukan untuk ikon agar seragam. Pohon ini TIDAK punya
-  // atribut itu, sehingga selama ini ia ikut dipaksa menjadi 1em (~14px) — inilah
-  // sebab sebenarnya pohon tampak kecil sekali, meski skala gambar sudah
-  // diperbesar. Dengan menuliskan width/height, pohon keluar dari aturan ikon
-  // tersebut dan tampil pada ukuran sebenarnya.
-  // Kontrol zoom. Pohon bisa menjadi lebar (mis. 897px) sementara layar HP
-  // hanya 360px, sehingga kadang perlu dikecilkan agar seluruh bentuk terlihat,
-  // dan kadang perlu diperbesar untuk membaca nama perawi.
-  // Skala diterapkan lewat transform pada SVG; lebar wadah disesuaikan agar
-  // gulir mendatar tetap bekerja dengan benar (tanpa ini, isi bisa terpotong).
   return `
-    <div class="tasyjir-wrap">
+    <div class="tasyjir-wrap" data-tasyjir-id="${wrapId}">
       <div class="tasyjir-zoom">
         <button type="button" class="tasyjir-zoom-btn" onclick="zoomTasyjir(-1,this)" title="Perkecil" aria-label="Perkecil pohon">&#8722;</button>
         <span class="tasyjir-zoom-val" id="tasyjir-zoom-val">100%</span>
         <button type="button" class="tasyjir-zoom-btn" onclick="zoomTasyjir(1,this)" title="Perbesar" aria-label="Perbesar pohon">+</button>
         <button type="button" class="tasyjir-zoom-btn tasyjir-zoom-reset" onclick="zoomTasyjir(0,this)" title="Kembalikan ukuran" aria-label="Kembalikan ukuran pohon">&#8635;</button>
+        <button type="button" class="tasyjir-zoom-btn tasyjir-lang-toggle" onclick="toggleTasyjirLang(this)" title="Ganti bahasa tampilan: Latin / Arab (Klik untuk bertukar)" aria-label="Ganti bahasa nama sanad">
+          <span class="tasyjir-lang-indicator">${isAr ? '🇸🇦 Arab' : '🔤 Latin'}</span>
+        </button>
         <button type="button" class="tasyjir-zoom-btn tasyjir-fullscreen-btn" onclick="toggleTasyjirFullscreen(this)" title="Mode Layar Penuh" aria-label="Mode Layar Penuh">
           <svg class="tasyjir-fs-icon-open" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M8 3H5a2 2 0 0 0-2 2v3m18 0V5a2 2 0 0 0-2-2h-3m0 18h3a2 2 0 0 0 2-2v-3M3 16v3a2 2 0 0 0 2 2h3"/></svg>
           <svg class="tasyjir-fs-icon-close" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" style="display:none;"><path d="M8 3v3a2 2 0 0 1-2 2H3m18 0h-3a2 2 0 0 1-2-2V3m0 18v-3a2 2 0 0 1 2-2h3M3 16h3a2 2 0 0 1 2 2v3"/></svg>
@@ -3669,7 +3912,7 @@ function resolveSanadNode(chain, i, weakestIndex) {
   else tabaqah = 'Tābi‘ūn / Atbā‘';
 
   return {
-    name: r.name_translit || 'Perawi',
+    name: cleanRawiName(r.name_translit, r.name_ar) || 'Perawi',
     nameAr: r.name_ar || '',
     role: r.role || 'Perawi Hadis',
     status: r.status || '',
@@ -4102,7 +4345,7 @@ function buildCardDetailContent(h, q = "") {
       const nodeToRawi = node => {
         const hid = node[0];
         const rObj = {
-          name_translit: node[2] || node[1],
+          name_translit: cleanRawiName(node[2], node[1]),
           name_ar: node[1],
           role: node[3] || 'Perawi',
           status: node[3] === 'صحابي' ? 'sahabat' : '',
@@ -4202,6 +4445,7 @@ function buildCardDetailContent(h, q = "") {
         const reg = bk && TRANSLIT_REGISTRY.books[bk];
         return {
           nama: reg ? reg.imam : (m.n_translit || ''),
+          nama_ar: reg ? (reg.author_ar || reg.ar || '') : (m.n_ar || ''),
           kitab: reg ? reg.translit : (m.n_translit || ''),
           no: m.no || ''
         };
@@ -7241,6 +7485,7 @@ function formatTabaqahLabel(tab) {
 
 // 1. DETAIL PERAWI (MODAL ON DESKTOP, BOTTOM SHEET ON MOBILE §79 & §93)
 function showRawiDetail(nameTr, nameAr, role, status, harfId = null) {
+  nameTr = cleanRawiName(nameTr, nameAr);
   const normStatus = (status || '').toLowerCase();
   const expl = CRED_EXPLANATION[normStatus] || {
     label: getCredLabel(status),
