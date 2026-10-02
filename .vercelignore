@@ -33,3 +33,12 @@ data/
 .ngodingpakeai_models.json
 force_reset.html
 *.md
+
+# --- Optimasi Storage & Deploy Vercel (buang JSON duplikat yang tidak dipakai web/api) ---
+rawi_bios.json
+parallel_index.json
+hadis_search_fts.json
+*.backup*
+*.bak
+*.db*
+*.gz
