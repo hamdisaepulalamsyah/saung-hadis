@@ -10,7 +10,7 @@
     "sanad": [
       {
         "name_ar": "الرسول محمد ﷺ",
-        "name_translit": "al-Rasūl Muḥammad ﷺ",
+        "name_translit": "Nabi Muhammad ﷺ",
         "id": 64
       },
       {
@@ -79,7 +79,7 @@
     "sanad": [
       {
         "name_ar": "الرسول محمد ﷺ",
-        "name_translit": "al-Rasūl Muḥammad ﷺ",
+        "name_translit": "Nabi Muhammad ﷺ",
         "id": 64
       },
       {
@@ -158,7 +158,7 @@
     "sanad": [
       {
         "name_ar": "الرسول محمد ﷺ",
-        "name_translit": "al-Rasūl Muḥammad ﷺ",
+        "name_translit": "Nabi Muhammad ﷺ",
         "id": 64
       },
       {
@@ -232,7 +232,7 @@
     "sanad": [
       {
         "name_ar": "الرسول محمد ﷺ",
-        "name_translit": "al-Rasūl Muḥammad ﷺ",
+        "name_translit": "Nabi Muhammad ﷺ",
         "id": 64
       },
       {
@@ -301,7 +301,7 @@
     "sanad": [
       {
         "name_ar": "الرسول محمد ﷺ",
-        "name_translit": "al-Rasūl Muḥammad ﷺ",
+        "name_translit": "Nabi Muhammad ﷺ",
         "id": 64
       },
       {
@@ -370,7 +370,7 @@
     "sanad": [
       {
         "name_ar": "الرسول محمد ﷺ",
-        "name_translit": "al-Rasūl Muḥammad ﷺ",
+        "name_translit": "Nabi Muhammad ﷺ",
         "id": 64
       },
       {
@@ -523,7 +523,7 @@
     "sanad": [
       {
         "name_ar": "الرسول محمد ﷺ",
-        "name_translit": "al-Rasūl Muḥammad ﷺ",
+        "name_translit": "Nabi Muhammad ﷺ",
         "id": 64
       },
       {
@@ -661,7 +661,7 @@
     "sanad": [
       {
         "name_ar": "الرسول محمد ﷺ",
-        "name_translit": "al-Rasūl Muḥammad ﷺ",
+        "name_translit": "Nabi Muhammad ﷺ",
         "id": 64
       },
       {
@@ -670,7 +670,7 @@
         "id": 111
       },
       {
-        "name_ar": "هامماد",
+        "name_ar": "حماد",
         "name_translit": "Hammad",
         "id": 530
       },
@@ -735,7 +735,7 @@
     "sanad": [
       {
         "name_ar": "الرسول محمد ﷺ",
-        "name_translit": "al-Rasūl Muḥammad ﷺ",
+        "name_translit": "Nabi Muhammad ﷺ",
         "id": 64
       },
       {
@@ -873,7 +873,7 @@
     "sanad": [
       {
         "name_ar": "الرسول محمد ﷺ",
-        "name_translit": "al-Rasūl Muḥammad ﷺ",
+        "name_translit": "Nabi Muhammad ﷺ",
         "id": 64
       },
       {
@@ -947,7 +947,7 @@
     "sanad": [
       {
         "name_ar": "الرسول محمد ﷺ",
-        "name_translit": "al-Rasūl Muḥammad ﷺ",
+        "name_translit": "Nabi Muhammad ﷺ",
         "id": 64
       },
       {
@@ -1025,8 +1025,8 @@
     ],
     "sanad": [
       {
-        "name_ar": "النبي محمد",
-        "name_translit": "al-Nabī Muḥammad",
+        "name_ar": "الرسول محمد ﷺ",
+        "name_translit": "Nabi Muhammad ﷺ",
         "id": 10471
       },
       {
@@ -1115,7 +1115,7 @@
     "sanad": [
       {
         "name_ar": "الرسول محمد ﷺ",
-        "name_translit": "al-Rasūl Muḥammad ﷺ",
+        "name_translit": "Nabi Muhammad ﷺ",
         "id": 64
       },
       {
@@ -1129,8 +1129,8 @@
         "id": 12887
       },
       {
-        "name_ar": "أبو يصاق",
-        "name_translit": "Abu Ishaq",
+        "name_ar": "أبو إسحاق السبيعي",
+        "name_translit": "Abu Ishaq as-Sabi'i",
         "id": 501
       },
       {
@@ -1253,11 +1253,11 @@
     "sanad": [
       {
         "name_ar": "الرسول محمد ﷺ",
-        "name_translit": "al-Rasūl Muḥammad ﷺ",
+        "name_translit": "Nabi Muhammad ﷺ",
         "id": 64
       },
       {
-        "name_ar": "يبراهيم بن موسا",
+        "name_ar": "إبراهيم بن موسى",
         "name_translit": "Ibrahim bin Musa",
         "id": 4962
       },
@@ -1267,8 +1267,8 @@
         "id": 14151
       },
       {
-        "name_ar": "موسادداد",
-        "name_translit": "Musaddad",
+        "name_ar": "مسدد بن مسرهد",
+        "name_translit": "Musaddad bin Musarhad",
         "id": 2758
       },
       {
@@ -1337,16 +1337,16 @@
     "sanad": [
       {
         "name_ar": "الرسول محمد ﷺ",
-        "name_translit": "al-Rasūl Muḥammad ﷺ",
+        "name_translit": "Nabi Muhammad ﷺ",
         "id": 64
       },
       {
-        "name_ar": "أبو موسا",
+        "name_ar": "أبو موسى",
         "name_translit": "Abu Musa",
         "id": 1048
       },
       {
-        "name_ar": "أبو بورداه",
+        "name_ar": "أبو بردة",
         "name_translit": "Abu Burdah",
         "id": 388
       },
@@ -1356,8 +1356,8 @@
         "id": 14831
       },
       {
-        "name_ar": "أبو وساماه",
-        "name_translit": "Abu Usamah",
+        "name_ar": "أبو أسامة حماد بن أسامة",
+        "name_translit": "Abu Usamah Hammad bin Usamah",
         "id": 527
       },
       {
@@ -1410,13 +1410,13 @@
     ],
     "sanad": [
       {
-        "name_ar": "النبي محمد",
-        "name_translit": "al-Nabī Muḥammad",
+        "name_ar": "الرسول محمد ﷺ",
+        "name_translit": "Nabi Muhammad ﷺ",
         "id": 10471
       },
       {
-        "name_ar": "موسادداد",
-        "name_translit": "Musaddad",
+        "name_ar": "مسدد بن مسرهد",
+        "name_translit": "Musaddad bin Musarhad",
         "id": 2758
       },
       {
@@ -1440,8 +1440,8 @@
         "id": 11512
       },
       {
-        "name_ar": "عائشة",
-        "name_translit": "ʻĀʼishah",
+        "name_ar": "عائشة بنت أبي بكر",
+        "name_translit": "‘Ā’isyah bint Abī Bakr",
         "id": 10506
       }
     ],
@@ -1485,7 +1485,7 @@
     "sanad": [
       {
         "name_ar": "الرسول محمد ﷺ",
-        "name_translit": "al-Rasūl Muḥammad ﷺ",
+        "name_translit": "Nabi Muhammad ﷺ",
         "id": 64
       },
       {
@@ -1554,7 +1554,7 @@
     "sanad": [
       {
         "name_ar": "الرسول محمد ﷺ",
-        "name_translit": "al-Rasūl Muḥammad ﷺ",
+        "name_translit": "Nabi Muhammad ﷺ",
         "id": 64
       },
       {
@@ -1623,7 +1623,7 @@
     "sanad": [
       {
         "name_ar": "الرسول محمد ﷺ",
-        "name_translit": "al-Rasūl Muḥammad ﷺ",
+        "name_translit": "Nabi Muhammad ﷺ",
         "id": 64
       },
       {
@@ -1692,7 +1692,7 @@
     "sanad": [
       {
         "name_ar": "الرسول محمد ﷺ",
-        "name_translit": "al-Rasūl Muḥammad ﷺ",
+        "name_translit": "Nabi Muhammad ﷺ",
         "id": 64
       },
       {
@@ -1756,7 +1756,7 @@
     "sanad": [
       {
         "name_ar": "الرسول محمد ﷺ",
-        "name_translit": "al-Rasūl Muḥammad ﷺ",
+        "name_translit": "Nabi Muhammad ﷺ",
         "id": 64
       },
       {
@@ -1829,8 +1829,8 @@
     ],
     "sanad": [
       {
-        "name_ar": "النبي محمد",
-        "name_translit": "al-Nabī Muḥammad",
+        "name_ar": "الرسول محمد ﷺ",
+        "name_translit": "Nabi Muhammad ﷺ",
         "id": 10471
       },
       {
@@ -1898,8 +1898,8 @@
     ],
     "sanad": [
       {
-        "name_ar": "رسول الله صلى الله عليه وسلم",
-        "name_translit": "Rasūl Allāh ṣallá Allāh ʻalayhi wa-sallam",
+        "name_ar": "الرسول محمد ﷺ",
+        "name_translit": "Nabi Muhammad ﷺ",
         "id": 10584
       },
       {
@@ -1913,8 +1913,8 @@
         "id": 14839
       },
       {
-        "name_ar": "أبو يصاق",
-        "name_translit": "Abu Ishaq",
+        "name_ar": "أبو إسحاق السبيعي",
+        "name_translit": "Abu Ishaq as-Sabi'i",
         "id": 501
       },
       {
@@ -1968,7 +1968,7 @@
     "sanad": [
       {
         "name_ar": "الرسول محمد ﷺ",
-        "name_translit": "al-Rasūl Muḥammad ﷺ",
+        "name_translit": "Nabi Muhammad ﷺ",
         "id": 64
       },
       {
@@ -2042,7 +2042,7 @@
     "sanad": [
       {
         "name_ar": "الرسول محمد ﷺ",
-        "name_translit": "al-Rasūl Muḥammad ﷺ",
+        "name_translit": "Nabi Muhammad ﷺ",
         "id": 64
       },
       {
@@ -2066,8 +2066,8 @@
         "id": 6
       },
       {
-        "name_ar": "موسادداد",
-        "name_translit": "Musaddad",
+        "name_ar": "مسدد بن مسرهد",
+        "name_translit": "Musaddad bin Musarhad",
         "id": 2758
       },
       {
@@ -2115,8 +2115,8 @@
     ],
     "sanad": [
       {
-        "name_ar": "النبي محمد",
-        "name_translit": "al-Nabī Muḥammad",
+        "name_ar": "الرسول محمد ﷺ",
+        "name_translit": "Nabi Muhammad ﷺ",
         "id": 10471
       },
       {
@@ -2140,8 +2140,8 @@
         "id": 6
       },
       {
-        "name_ar": "موسادداد",
-        "name_translit": "Musaddad",
+        "name_ar": "مسدد بن مسرهد",
+        "name_translit": "Musaddad bin Musarhad",
         "id": 2758
       }
     ],
@@ -2185,7 +2185,7 @@
     "sanad": [
       {
         "name_ar": "الرسول محمد ﷺ",
-        "name_translit": "al-Rasūl Muḥammad ﷺ",
+        "name_translit": "Nabi Muhammad ﷺ",
         "id": 64
       },
       {
@@ -2338,7 +2338,7 @@
     "sanad": [
       {
         "name_ar": "الرسول محمد ﷺ",
-        "name_translit": "al-Rasūl Muḥammad ﷺ",
+        "name_translit": "Nabi Muhammad ﷺ",
         "id": 64
       },
       {
@@ -2362,8 +2362,8 @@
         "id": 10827
       },
       {
-        "name_ar": "موسادداد",
-        "name_translit": "Musaddad",
+        "name_ar": "مسدد بن مسرهد",
+        "name_translit": "Musaddad bin Musarhad",
         "id": 2758
       }
     ],
@@ -2411,8 +2411,8 @@
         "id": 11515
       },
       {
-        "name_ar": "موسادداد",
-        "name_translit": "Musaddad",
+        "name_ar": "مسدد بن مسرهد",
+        "name_translit": "Musaddad bin Musarhad",
         "id": 2758
       },
       {
@@ -2431,8 +2431,8 @@
         "id": 14842
       },
       {
-        "name_ar": "عائشة",
-        "name_translit": "ʻĀʼishah",
+        "name_ar": "عائشة بنت أبي بكر",
+        "name_translit": "‘Ā’isyah bint Abī Bakr",
         "id": 10506
       }
     ],
@@ -2476,16 +2476,16 @@
     "sanad": [
       {
         "name_ar": "الرسول محمد ﷺ",
-        "name_translit": "al-Rasūl Muḥammad ﷺ",
+        "name_translit": "Nabi Muhammad ﷺ",
         "id": 64
       },
       {
-        "name_ar": "شو.باه",
-        "name_translit": "Syu.bah",
+        "name_ar": "شعبة بن الحجاج",
+        "name_translit": "Syu'bah bin al-Hajjaj",
         "id": 5322
       },
       {
-        "name_ar": "سالاماه بن كوهايل",
+        "name_ar": "سلمة بن كوهايل",
         "name_translit": "Salamah bin Kuhail",
         "id": 1250
       },
@@ -2500,32 +2500,32 @@
         "id": 7162
       },
       {
-        "name_ar": "موسادداد",
-        "name_translit": "Musaddad",
+        "name_ar": "مسدد بن مسرهد",
+        "name_translit": "Musaddad bin Musarhad",
         "id": 2758
       },
       {
-        "name_ar": "ياهيا",
+        "name_ar": "يحيى",
         "name_translit": "Yahya",
         "id": 376
       },
       {
-        "name_ar": "شو.باه",
-        "name_translit": "Syu.bah",
+        "name_ar": "شعبة بن الحجاج",
+        "name_translit": "Syu'bah bin al-Hajjaj",
         "id": 5322
       },
       {
-        "name_ar": "موسا بن يسما'يل",
+        "name_ar": "موسى بن يسما'يل",
         "name_translit": "Musa bin Isma'il",
         "id": 4837
       },
       {
-        "name_ar": "هامماد",
+        "name_ar": "حماد",
         "name_translit": "Hammad",
         "id": 530
       },
       {
-        "name_ar": "سالاماه بن كوهايل",
+        "name_ar": "سلمة بن كوهايل",
         "name_translit": "Salamah bin Kuhail",
         "id": 1250
       }
@@ -2570,7 +2570,7 @@
     "sanad": [
       {
         "name_ar": "الرسول محمد ﷺ",
-        "name_translit": "al-Rasūl Muḥammad ﷺ",
+        "name_translit": "Nabi Muhammad ﷺ",
         "id": 64
       },
       {
@@ -2639,7 +2639,7 @@
     "sanad": [
       {
         "name_ar": "الرسول محمد ﷺ",
-        "name_translit": "al-Rasūl Muḥammad ﷺ",
+        "name_translit": "Nabi Muhammad ﷺ",
         "id": 64
       },
       {
@@ -2717,8 +2717,8 @@
     ],
     "sanad": [
       {
-        "name_ar": "الرسول محمد صلى الله عليه وسلم",
-        "name_translit": "al-Rasūl Muḥammad ṣallá Allāh ʻalayhi wa-sallam",
+        "name_ar": "الرسول محمد ﷺ",
+        "name_translit": "Nabi Muhammad ﷺ",
         "id": 1
       },
       {
@@ -2797,12 +2797,12 @@
     "sanad": [
       {
         "name_ar": "الرسول محمد ﷺ",
-        "name_translit": "al-Rasūl Muḥammad ﷺ",
+        "name_translit": "Nabi Muhammad ﷺ",
         "id": 64
       },
       {
-        "name_ar": "موسادداد",
-        "name_translit": "Musaddad",
+        "name_ar": "مسدد بن مسرهد",
+        "name_translit": "Musaddad bin Musarhad",
         "id": 2758
       },
       {
@@ -2811,7 +2811,7 @@
         "id": 14847
       },
       {
-        "name_ar": "موسا بن يسما'يل",
+        "name_ar": "موسى بن يسما'يل",
         "name_translit": "Musa bin Isma'il",
         "id": 4837
       },
@@ -2881,7 +2881,7 @@
     "sanad": [
       {
         "name_ar": "الرسول محمد ﷺ",
-        "name_translit": "al-Rasūl Muḥammad ﷺ",
+        "name_translit": "Nabi Muhammad ﷺ",
         "id": 64
       },
       {
@@ -2960,7 +2960,7 @@
     "sanad": [
       {
         "name_ar": "الرسول محمد ﷺ",
-        "name_translit": "al-Rasūl Muḥammad ﷺ",
+        "name_translit": "Nabi Muhammad ﷺ",
         "id": 64
       },
       {
@@ -3028,8 +3028,8 @@
     ],
     "sanad": [
       {
-        "name_ar": "رسول الله صلى الله عليه وسلم",
-        "name_translit": "Rasūl Allāh ṣallá Allāh ʻalayhi wa-sallam",
+        "name_ar": "الرسول محمد ﷺ",
+        "name_translit": "Nabi Muhammad ﷺ",
         "id": 10584
       },
       {
@@ -3097,8 +3097,8 @@
     ],
     "sanad": [
       {
-        "name_ar": "النبي محمد",
-        "name_translit": "al-Nabī Muḥammad",
+        "name_ar": "الرسول محمد ﷺ",
+        "name_translit": "Nabi Muhammad ﷺ",
         "id": 10471
       },
       {
@@ -3107,8 +3107,8 @@
         "id": 41
       },
       {
-        "name_ar": "يكريماه",
-        "name_translit": "Ikrimah",
+        "name_ar": "عكرمة مولى ابن عباس",
+        "name_translit": "'Ikrimah Mawlá Ibn 'Abbās",
         "id": 1056
       },
       {
@@ -3251,7 +3251,7 @@
     "sanad": [
       {
         "name_ar": "الرسول محمد ﷺ",
-        "name_translit": "al-Rasūl Muḥammad ﷺ",
+        "name_translit": "Nabi Muhammad ﷺ",
         "id": 64
       },
       {
@@ -3330,7 +3330,7 @@
     "sanad": [
       {
         "name_ar": "الرسول محمد ﷺ",
-        "name_translit": "al-Rasūl Muḥammad ﷺ",
+        "name_translit": "Nabi Muhammad ﷺ",
         "id": 64
       },
       {
@@ -3399,7 +3399,7 @@
     "sanad": [
       {
         "name_ar": "الرسول محمد ﷺ",
-        "name_translit": "al-Rasūl Muḥammad ﷺ",
+        "name_translit": "Nabi Muhammad ﷺ",
         "id": 64
       },
       {
@@ -3468,7 +3468,7 @@
     "sanad": [
       {
         "name_ar": "الرسول محمد ﷺ",
-        "name_translit": "al-Rasūl Muḥammad ﷺ",
+        "name_translit": "Nabi Muhammad ﷺ",
         "id": 64
       },
       {
@@ -3566,8 +3566,8 @@
         "id": 10640
       },
       {
-        "name_ar": "نافع",
-        "name_translit": "Nāfiʻ",
+        "name_ar": "نافع مولى ابن عمر",
+        "name_translit": "Nāfi‘ Mawlá Ibn ‘Umar",
         "id": 10899
       },
       {
@@ -3616,7 +3616,7 @@
     "sanad": [
       {
         "name_ar": "الرسول محمد ﷺ",
-        "name_translit": "al-Rasūl Muḥammad ﷺ",
+        "name_translit": "Nabi Muhammad ﷺ",
         "id": 64
       },
       {
@@ -3625,8 +3625,8 @@
         "id": 7329
       },
       {
-        "name_ar": "نافع",
-        "name_translit": "Nāfiʻ",
+        "name_ar": "نافع مولى ابن عمر",
+        "name_translit": "Nāfi‘ Mawlá Ibn ‘Umar",
         "id": 10899
       },
       {
@@ -3690,7 +3690,7 @@
     "sanad": [
       {
         "name_ar": "الرسول محمد ﷺ",
-        "name_translit": "al-Rasūl Muḥammad ﷺ",
+        "name_translit": "Nabi Muhammad ﷺ",
         "id": 64
       },
       {
@@ -3699,8 +3699,8 @@
         "id": 18
       },
       {
-        "name_ar": "يكريماه",
-        "name_translit": "Ikrimah",
+        "name_ar": "عكرمة مولى ابن عباس",
+        "name_translit": "'Ikrimah Mawlá Ibn 'Abbās",
         "id": 1056
       },
       {
@@ -3764,7 +3764,7 @@
     "sanad": [
       {
         "name_ar": "الرسول محمد ﷺ",
-        "name_translit": "al-Rasūl Muḥammad ﷺ",
+        "name_translit": "Nabi Muhammad ﷺ",
         "id": 64
       },
       {
@@ -3788,8 +3788,8 @@
         "id": 842
       },
       {
-        "name_ar": "يكريماه",
-        "name_translit": "Ikrimah",
+        "name_ar": "عكرمة مولى ابن عباس",
+        "name_translit": "'Ikrimah Mawlá Ibn 'Abbās",
         "id": 1056
       },
       {
@@ -3838,7 +3838,7 @@
     "sanad": [
       {
         "name_ar": "الرسول محمد ﷺ",
-        "name_translit": "al-Rasūl Muḥammad ﷺ",
+        "name_translit": "Nabi Muhammad ﷺ",
         "id": 64
       },
       {
@@ -3911,8 +3911,8 @@
         "id": 12420
       },
       {
-        "name_ar": "موسادداد",
-        "name_translit": "Musaddad",
+        "name_ar": "مسدد بن مسرهد",
+        "name_translit": "Musaddad bin Musarhad",
         "id": 2758
       },
       {
@@ -3976,7 +3976,7 @@
     "sanad": [
       {
         "name_ar": "الرسول محمد ﷺ",
-        "name_translit": "al-Rasūl Muḥammad ﷺ",
+        "name_translit": "Nabi Muhammad ﷺ",
         "id": 64
       },
       {
@@ -4045,7 +4045,7 @@
     "sanad": [
       {
         "name_ar": "الرسول محمد ﷺ",
-        "name_translit": "al-Rasūl Muḥammad ﷺ",
+        "name_translit": "Nabi Muhammad ﷺ",
         "id": 64
       },
       {
@@ -4118,8 +4118,8 @@
     ],
     "sanad": [
       {
-        "name_ar": "رسول الله صلى الله عليه وسلم",
-        "name_translit": "Rasūl Allāh ṣallá Allāh ʻalayhi wa-sallam",
+        "name_ar": "الرسول محمد ﷺ",
+        "name_translit": "Nabi Muhammad ﷺ",
         "id": 10584
       },
       {
@@ -4188,7 +4188,7 @@
     "sanad": [
       {
         "name_ar": "الرسول محمد ﷺ",
-        "name_translit": "al-Rasūl Muḥammad ﷺ",
+        "name_translit": "Nabi Muhammad ﷺ",
         "id": 64
       },
       {
@@ -4197,8 +4197,8 @@
         "id": 366
       },
       {
-        "name_ar": "نافع",
-        "name_translit": "Nāfiʻ",
+        "name_ar": "نافع مولى ابن عمر",
+        "name_translit": "Nāfi‘ Mawlá Ibn ‘Umar",
         "id": 10899
       },
       {
@@ -4281,8 +4281,8 @@
         "id": 11502
       },
       {
-        "name_ar": "عائشة",
-        "name_translit": "ʻĀʼishah",
+        "name_ar": "عائشة بنت أبي بكر",
+        "name_translit": "‘Ā’isyah bint Abī Bakr",
         "id": 10506
       }
     ],
@@ -4326,7 +4326,7 @@
     "sanad": [
       {
         "name_ar": "الرسول محمد ﷺ",
-        "name_translit": "al-Rasūl Muḥammad ﷺ",
+        "name_translit": "Nabi Muhammad ﷺ",
         "id": 64
       },
       {
@@ -4400,11 +4400,11 @@
     "sanad": [
       {
         "name_ar": "الرسول محمد ﷺ",
-        "name_translit": "al-Rasūl Muḥammad ﷺ",
+        "name_translit": "Nabi Muhammad ﷺ",
         "id": 64
       },
       {
-        "name_ar": "وممو سالاماه",
+        "name_ar": "أم سلمة",
         "name_translit": "Umm Salamah",
         "id": 858
       },
@@ -4473,8 +4473,8 @@
     ],
     "sanad": [
       {
-        "name_ar": "رسول الله صلى الله عليه وسلم",
-        "name_translit": "Rasūl Allāh ṣallá Allāh ʻalayhi wa-sallam",
+        "name_ar": "الرسول محمد ﷺ",
+        "name_translit": "Nabi Muhammad ﷺ",
         "id": 10584
       },
       {
@@ -4543,7 +4543,7 @@
     "sanad": [
       {
         "name_ar": "الرسول محمد ﷺ",
-        "name_translit": "al-Rasūl Muḥammad ﷺ",
+        "name_translit": "Nabi Muhammad ﷺ",
         "id": 64
       },
       {
@@ -4641,8 +4641,8 @@
         "id": 13245
       },
       {
-        "name_ar": "يكريماه",
-        "name_translit": "Ikrimah",
+        "name_ar": "عكرمة مولى ابن عباس",
+        "name_translit": "'Ikrimah Mawlá Ibn 'Abbās",
         "id": 1056
       },
       {
@@ -4701,12 +4701,12 @@
     "sanad": [
       {
         "name_ar": "الرسول محمد ﷺ",
-        "name_translit": "al-Rasūl Muḥammad ﷺ",
+        "name_translit": "Nabi Muhammad ﷺ",
         "id": 64
       },
       {
-        "name_ar": "عائشة",
-        "name_translit": "ʻĀʼishah",
+        "name_ar": "عائشة بنت أبي بكر",
+        "name_translit": "‘Ā’isyah bint Abī Bakr",
         "id": 10506
       },
       {
@@ -4775,7 +4775,7 @@
     "sanad": [
       {
         "name_ar": "الرسول محمد ﷺ",
-        "name_translit": "al-Rasūl Muḥammad ﷺ",
+        "name_translit": "Nabi Muhammad ﷺ",
         "id": 64
       },
       {
@@ -4789,7 +4789,7 @@
         "id": 10489
       },
       {
-        "name_ar": "يبراهيم",
+        "name_ar": "إبراهيم",
         "name_translit": "Ibrahim",
         "id": 473
       },
@@ -4849,7 +4849,7 @@
     "sanad": [
       {
         "name_ar": "الرسول محمد ﷺ",
-        "name_translit": "al-Rasūl Muḥammad ﷺ",
+        "name_translit": "Nabi Muhammad ﷺ",
         "id": 64
       },
       {
@@ -4922,8 +4922,8 @@
     ],
     "sanad": [
       {
-        "name_ar": "النبي محمد",
-        "name_translit": "al-Nabī Muḥammad",
+        "name_ar": "الرسول محمد ﷺ",
+        "name_translit": "Nabi Muhammad ﷺ",
         "id": 10471
       },
       {
@@ -4942,8 +4942,8 @@
         "id": 152
       },
       {
-        "name_ar": "نافع",
-        "name_translit": "Nāfiʻ",
+        "name_ar": "نافع مولى ابن عمر",
+        "name_translit": "Nāfi‘ Mawlá Ibn ‘Umar",
         "id": 10899
       },
       {
@@ -4992,7 +4992,7 @@
     "sanad": [
       {
         "name_ar": "الرسول محمد ﷺ",
-        "name_translit": "al-Rasūl Muḥammad ﷺ",
+        "name_translit": "Nabi Muhammad ﷺ",
         "id": 64
       },
       {
@@ -5006,7 +5006,7 @@
         "id": 319
       },
       {
-        "name_ar": "ابن يصاق",
+        "name_ar": "ابن إسحاق",
         "name_translit": "Ibnu Ishaq",
         "id": 2433
       },
@@ -5066,7 +5066,7 @@
     "sanad": [
       {
         "name_ar": "الرسول محمد ﷺ",
-        "name_translit": "al-Rasūl Muḥammad ﷺ",
+        "name_translit": "Nabi Muhammad ﷺ",
         "id": 64
       },
       {
@@ -5139,8 +5139,8 @@
     ],
     "sanad": [
       {
-        "name_ar": "رسول الله صلى الله عليه وسلم",
-        "name_translit": "Rasūl Allāh ṣallá Allāh ʻalayhi wa-sallam",
+        "name_ar": "الرسول محمد ﷺ",
+        "name_translit": "Nabi Muhammad ﷺ",
         "id": 10584
       },
       {
@@ -5164,13 +5164,13 @@
         "id": 10671
       },
       {
-        "name_ar": "ياهيا",
+        "name_ar": "يحيى",
         "name_translit": "Yahya",
         "id": 376
       },
       {
-        "name_ar": "أبو سالاماه",
-        "name_translit": "Abu Salamah",
+        "name_ar": "أبو سلمة بن عبد الرحمن",
+        "name_translit": "Abu Salamah bin Abdurrahman",
         "id": 380
       },
       {
@@ -5219,7 +5219,7 @@
     "sanad": [
       {
         "name_ar": "الرسول محمد ﷺ",
-        "name_translit": "al-Rasūl Muḥammad ﷺ",
+        "name_translit": "Nabi Muhammad ﷺ",
         "id": 64
       },
       {
@@ -5293,11 +5293,11 @@
     "sanad": [
       {
         "name_ar": "الرسول محمد ﷺ",
-        "name_translit": "al-Rasūl Muḥammad ﷺ",
+        "name_translit": "Nabi Muhammad ﷺ",
         "id": 64
       },
       {
-        "name_ar": "عبد ال ا'لا بن هامماد",
+        "name_ar": "عبد ال ا'لا بن حماد",
         "name_translit": "Abdul A'la bin Hammad",
         "id": 4606
       },
@@ -5312,8 +5312,8 @@
         "id": 13843
       },
       {
-        "name_ar": "ورواه",
-        "name_translit": "Urwah",
+        "name_ar": "عروة بن الزبير",
+        "name_translit": "'Urwah bin az-Zubair",
         "id": 507
       },
       {
@@ -5322,7 +5322,7 @@
         "id": 3274
       },
       {
-        "name_ar": "ماروان بن ال هاكام",
+        "name_ar": "ماروان بن ال الحكم",
         "name_translit": "Marwan bin Al Hakam",
         "id": 1186
       }
@@ -5367,7 +5367,7 @@
     "sanad": [
       {
         "name_ar": "الرسول محمد ﷺ",
-        "name_translit": "al-Rasūl Muḥammad ﷺ",
+        "name_translit": "Nabi Muhammad ﷺ",
         "id": 64
       },
       {
@@ -5396,7 +5396,7 @@
         "id": 14887
       },
       {
-        "name_ar": "يبراهيم",
+        "name_ar": "إبراهيم",
         "name_translit": "Ibrahim",
         "id": 473
       },
@@ -5406,8 +5406,8 @@
         "id": 472
       },
       {
-        "name_ar": "عائشة",
-        "name_translit": "ʻĀʼishah",
+        "name_ar": "عائشة بنت أبي بكر",
+        "name_translit": "‘Ā’isyah bint Abī Bakr",
         "id": 10506
       }
     ],
@@ -5451,7 +5451,7 @@
     "sanad": [
       {
         "name_ar": "الرسول محمد ﷺ",
-        "name_translit": "al-Rasūl Muḥammad ﷺ",
+        "name_translit": "Nabi Muhammad ﷺ",
         "id": 64
       },
       {
@@ -5465,12 +5465,12 @@
         "id": 14888
       },
       {
-        "name_ar": "ساليم بن ابدوللاه",
+        "name_ar": "سالم بن عبد الله",
         "name_translit": "Salim bin Abdullah",
         "id": 1389
       },
       {
-        "name_ar": "اياهنيا",
+        "name_ar": "أبوه",
         "name_translit": "Ayahnya",
         "id": 407
       }
@@ -5515,7 +5515,7 @@
     "sanad": [
       {
         "name_ar": "الرسول محمد ﷺ",
-        "name_translit": "al-Rasūl Muḥammad ﷺ",
+        "name_translit": "Nabi Muhammad ﷺ",
         "id": 64
       },
       {
@@ -5583,13 +5583,13 @@
         "id": 11515
       },
       {
-        "name_ar": "عائشة",
-        "name_translit": "ʻĀʼishah",
+        "name_ar": "عائشة بنت أبي بكر",
+        "name_translit": "‘Ā’isyah bint Abī Bakr",
         "id": 10506
       },
       {
-        "name_ar": "ورواه",
-        "name_translit": "Urwah",
+        "name_ar": "عروة بن الزبير",
+        "name_translit": "'Urwah bin az-Zubair",
         "id": 507
       },
       {
@@ -5662,8 +5662,8 @@
         "id": 11287
       },
       {
-        "name_ar": "موسادداد",
-        "name_translit": "Musaddad",
+        "name_ar": "مسدد بن مسرهد",
+        "name_translit": "Musaddad bin Musarhad",
         "id": 2758
       },
       {
@@ -5682,7 +5682,7 @@
         "id": 11502
       },
       {
-        "name_ar": "يبراهيم",
+        "name_ar": "إبراهيم",
         "name_translit": "Ibrahim",
         "id": 473
       },
@@ -5732,7 +5732,7 @@
     "sanad": [
       {
         "name_ar": "الرسول محمد ﷺ",
-        "name_translit": "al-Rasūl Muḥammad ﷺ",
+        "name_translit": "Nabi Muhammad ﷺ",
         "id": 64
       },
       {
@@ -5741,8 +5741,8 @@
         "id": 13293
       },
       {
-        "name_ar": "مالك",
-        "name_translit": "Mālik",
+        "name_ar": "مالك بن أنس",
+        "name_translit": "Mālik bin Anas",
         "id": 10547
       },
       {
@@ -5801,7 +5801,7 @@
     "sanad": [
       {
         "name_ar": "الرسول محمد ﷺ",
-        "name_translit": "al-Rasūl Muḥammad ﷺ",
+        "name_translit": "Nabi Muhammad ﷺ",
         "id": 64
       },
       {
@@ -5869,8 +5869,8 @@
     ],
     "sanad": [
       {
-        "name_ar": "رسول الله صلى الله عليه وسلم",
-        "name_translit": "Rasūl Allāh ṣallá Allāh ʻalayhi wa-sallam",
+        "name_ar": "الرسول محمد ﷺ",
+        "name_translit": "Nabi Muhammad ﷺ",
         "id": 10584
       },
       {
@@ -5939,27 +5939,27 @@
     "sanad": [
       {
         "name_ar": "الرسول محمد ﷺ",
-        "name_translit": "al-Rasūl Muḥammad ﷺ",
+        "name_translit": "Nabi Muhammad ﷺ",
         "id": 64
       },
       {
-        "name_ar": "سولايمان بن هارب",
+        "name_ar": "سليمان بن حرب",
         "name_translit": "Sulaiman bin Harb",
         "id": 1000
       },
       {
-        "name_ar": "موسادداد",
-        "name_translit": "Musaddad",
+        "name_ar": "مسدد بن مسرهد",
+        "name_translit": "Musaddad bin Musarhad",
         "id": 2758
       },
       {
-        "name_ar": "هامماد",
+        "name_ar": "حماد",
         "name_translit": "Hammad",
         "id": 530
       },
       {
-        "name_ar": "موسادداد",
-        "name_translit": "Musaddad",
+        "name_ar": "مسدد بن مسرهد",
+        "name_translit": "Musaddad bin Musarhad",
         "id": 2758
       },
       {
@@ -5973,7 +5973,7 @@
         "id": 2530
       },
       {
-        "name_ar": "موسا بن سالاماه",
+        "name_ar": "موسى بن سلمة",
         "name_translit": "Musa bin Salamah",
         "id": 2369
       },
@@ -6023,7 +6023,7 @@
     "sanad": [
       {
         "name_ar": "الرسول محمد ﷺ",
-        "name_translit": "al-Rasūl Muḥammad ﷺ",
+        "name_translit": "Nabi Muhammad ﷺ",
         "id": 64
       },
       {
@@ -6107,7 +6107,7 @@
     "sanad": [
       {
         "name_ar": "الرسول محمد ﷺ",
-        "name_translit": "al-Rasūl Muḥammad ﷺ",
+        "name_translit": "Nabi Muhammad ﷺ",
         "id": 64
       },
       {
@@ -6141,8 +6141,8 @@
         "id": 12894
       },
       {
-        "name_ar": "موسادداد",
-        "name_translit": "Musaddad",
+        "name_ar": "مسدد بن مسرهد",
+        "name_translit": "Musaddad bin Musarhad",
         "id": 2758
       }
     ],
@@ -6259,8 +6259,8 @@
     ],
     "sanad": [
       {
-        "name_ar": "النبي محمد",
-        "name_translit": "al-Nabī Muḥammad",
+        "name_ar": "الرسول محمد ﷺ",
+        "name_translit": "Nabi Muhammad ﷺ",
         "id": 10471
       },
       {
@@ -6334,7 +6334,7 @@
     "sanad": [
       {
         "name_ar": "الرسول محمد ﷺ",
-        "name_translit": "al-Rasūl Muḥammad ﷺ",
+        "name_translit": "Nabi Muhammad ﷺ",
         "id": 64
       },
       {
@@ -6348,8 +6348,8 @@
         "id": 14897
       },
       {
-        "name_ar": "يونوس",
-        "name_translit": "Yunus",
+        "name_ar": "يونس بن يزيد الأيلي",
+        "name_translit": "Yunus bin Yazid al-Ayli",
         "id": 413
       },
       {
@@ -6477,7 +6477,7 @@
     "sanad": [
       {
         "name_ar": "الرسول محمد ﷺ",
-        "name_translit": "al-Rasūl Muḥammad ﷺ",
+        "name_translit": "Nabi Muhammad ﷺ",
         "id": 64
       },
       {
@@ -6556,7 +6556,7 @@
     "sanad": [
       {
         "name_ar": "الرسول محمد ﷺ",
-        "name_translit": "al-Rasūl Muḥammad ﷺ",
+        "name_translit": "Nabi Muhammad ﷺ",
         "id": 64
       },
       {
@@ -6625,7 +6625,7 @@
     "sanad": [
       {
         "name_ar": "الرسول محمد ﷺ",
-        "name_translit": "al-Rasūl Muḥammad ﷺ",
+        "name_translit": "Nabi Muhammad ﷺ",
         "id": 64
       },
       {
@@ -6644,8 +6644,8 @@
         "id": 12424
       },
       {
-        "name_ar": "مالك",
-        "name_translit": "Mālik",
+        "name_ar": "مالك بن أنس",
+        "name_translit": "Mālik bin Anas",
         "id": 10547
       },
       {
@@ -6694,7 +6694,7 @@
     "sanad": [
       {
         "name_ar": "الرسول محمد ﷺ",
-        "name_translit": "al-Rasūl Muḥammad ﷺ",
+        "name_translit": "Nabi Muhammad ﷺ",
         "id": 64
       },
       {
@@ -6762,8 +6762,8 @@
     ],
     "sanad": [
       {
-        "name_ar": "النبي محمد",
-        "name_translit": "al-Nabī Muḥammad",
+        "name_ar": "الرسول محمد ﷺ",
+        "name_translit": "Nabi Muhammad ﷺ",
         "id": 10471
       },
       {
@@ -6782,7 +6782,7 @@
         "id": 12626
       },
       {
-        "name_ar": "الهاسان",
+        "name_ar": "الحسن",
         "name_translit": "Al-Hasan",
         "id": 10126
       },
@@ -6832,7 +6832,7 @@
     "sanad": [
       {
         "name_ar": "الرسول محمد ﷺ",
-        "name_translit": "al-Rasūl Muḥammad ﷺ",
+        "name_translit": "Nabi Muhammad ﷺ",
         "id": 64
       },
       {
@@ -6911,7 +6911,7 @@
     "sanad": [
       {
         "name_ar": "الرسول محمد ﷺ",
-        "name_translit": "al-Rasūl Muḥammad ﷺ",
+        "name_translit": "Nabi Muhammad ﷺ",
         "id": 64
       },
       {
@@ -6920,8 +6920,8 @@
         "id": 4244
       },
       {
-        "name_ar": "يكريماه",
-        "name_translit": "Ikrimah",
+        "name_ar": "عكرمة مولى ابن عباس",
+        "name_translit": "'Ikrimah Mawlá Ibn 'Abbās",
         "id": 1056
       },
       {
@@ -6980,7 +6980,7 @@
     "sanad": [
       {
         "name_ar": "الرسول محمد ﷺ",
-        "name_translit": "al-Rasūl Muḥammad ﷺ",
+        "name_translit": "Nabi Muhammad ﷺ",
         "id": 64
       },
       {
@@ -7049,7 +7049,7 @@
     "sanad": [
       {
         "name_ar": "الرسول محمد ﷺ",
-        "name_translit": "al-Rasūl Muḥammad ﷺ",
+        "name_translit": "Nabi Muhammad ﷺ",
         "id": 64
       },
       {
@@ -7177,7 +7177,7 @@
     "sanad": [
       {
         "name_ar": "الرسول محمد ﷺ",
-        "name_translit": "al-Rasūl Muḥammad ﷺ",
+        "name_translit": "Nabi Muhammad ﷺ",
         "id": 64
       },
       {
@@ -7196,7 +7196,7 @@
         "id": 12029
       },
       {
-        "name_ar": "هامماد",
+        "name_ar": "حماد",
         "name_translit": "Hammad",
         "id": 530
       },
@@ -7246,12 +7246,12 @@
     "sanad": [
       {
         "name_ar": "الرسول محمد ﷺ",
-        "name_translit": "al-Rasūl Muḥammad ﷺ",
+        "name_translit": "Nabi Muhammad ﷺ",
         "id": 64
       },
       {
-        "name_ar": "عائشة",
-        "name_translit": "ʻĀʼishah",
+        "name_ar": "عائشة بنت أبي بكر",
+        "name_translit": "‘Ā’isyah bint Abī Bakr",
         "id": 10506
       },
       {
@@ -7320,7 +7320,7 @@
     "sanad": [
       {
         "name_ar": "الرسول محمد ﷺ",
-        "name_translit": "al-Rasūl Muḥammad ﷺ",
+        "name_translit": "Nabi Muhammad ﷺ",
         "id": 64
       },
       {
@@ -7384,7 +7384,7 @@
     "sanad": [
       {
         "name_ar": "الرسول محمد ﷺ",
-        "name_translit": "al-Rasūl Muḥammad ﷺ",
+        "name_translit": "Nabi Muhammad ﷺ",
         "id": 64
       },
       {
@@ -7453,7 +7453,7 @@
     "sanad": [
       {
         "name_ar": "الرسول محمد ﷺ",
-        "name_translit": "al-Rasūl Muḥammad ﷺ",
+        "name_translit": "Nabi Muhammad ﷺ",
         "id": 64
       },
       {
@@ -7522,7 +7522,7 @@
     "sanad": [
       {
         "name_ar": "الرسول محمد ﷺ",
-        "name_translit": "al-Rasūl Muḥammad ﷺ",
+        "name_translit": "Nabi Muhammad ﷺ",
         "id": 64
       },
       {
@@ -7596,7 +7596,7 @@
     "sanad": [
       {
         "name_ar": "الرسول محمد ﷺ",
-        "name_translit": "al-Rasūl Muḥammad ﷺ",
+        "name_translit": "Nabi Muhammad ﷺ",
         "id": 64
       },
       {
@@ -7670,7 +7670,7 @@
     "sanad": [
       {
         "name_ar": "الرسول محمد ﷺ",
-        "name_translit": "al-Rasūl Muḥammad ﷺ",
+        "name_translit": "Nabi Muhammad ﷺ",
         "id": 64
       },
       {
@@ -7744,7 +7744,7 @@
     "sanad": [
       {
         "name_ar": "الرسول محمد ﷺ",
-        "name_translit": "al-Rasūl Muḥammad ﷺ",
+        "name_translit": "Nabi Muhammad ﷺ",
         "id": 64
       },
       {
@@ -7813,7 +7813,7 @@
     "sanad": [
       {
         "name_ar": "الرسول محمد ﷺ",
-        "name_translit": "al-Rasūl Muḥammad ﷺ",
+        "name_translit": "Nabi Muhammad ﷺ",
         "id": 64
       },
       {
@@ -7822,13 +7822,13 @@
         "id": 13112
       },
       {
-        "name_ar": "أبو يصاق",
-        "name_translit": "Abu Ishaq",
+        "name_ar": "أبو إسحاق السبيعي",
+        "name_translit": "Abu Ishaq as-Sabi'i",
         "id": 501
       },
       {
-        "name_ar": "يونوس",
-        "name_translit": "Yunus",
+        "name_ar": "يونس بن يزيد الأيلي",
+        "name_translit": "Yunus bin Yazid al-Ayli",
         "id": 413
       },
       {
@@ -7882,7 +7882,7 @@
     "sanad": [
       {
         "name_ar": "الرسول محمد ﷺ",
-        "name_translit": "al-Rasūl Muḥammad ﷺ",
+        "name_translit": "Nabi Muhammad ﷺ",
         "id": 64
       },
       {
@@ -7956,7 +7956,7 @@
     "sanad": [
       {
         "name_ar": "الرسول محمد ﷺ",
-        "name_translit": "al-Rasūl Muḥammad ﷺ",
+        "name_translit": "Nabi Muhammad ﷺ",
         "id": 64
       },
       {
@@ -8029,8 +8029,8 @@
     ],
     "sanad": [
       {
-        "name_ar": "رسول الله صلى الله عليه وسلم",
-        "name_translit": "Rasūl Allāh ṣallá Allāh ʻalayhi wa-sallam",
+        "name_ar": "الرسول محمد ﷺ",
+        "name_translit": "Nabi Muhammad ﷺ",
         "id": 10584
       },
       {
@@ -8044,8 +8044,8 @@
         "id": 18
       },
       {
-        "name_ar": "يكريماه",
-        "name_translit": "Ikrimah",
+        "name_ar": "عكرمة مولى ابن عباس",
+        "name_translit": "'Ikrimah Mawlá Ibn 'Abbās",
         "id": 1056
       },
       {
@@ -8109,7 +8109,7 @@
     "sanad": [
       {
         "name_ar": "الرسول محمد ﷺ",
-        "name_translit": "al-Rasūl Muḥammad ﷺ",
+        "name_translit": "Nabi Muhammad ﷺ",
         "id": 64
       },
       {
@@ -8118,12 +8118,12 @@
         "id": 13775
       },
       {
-        "name_ar": "شو'ايب بن يصاق",
+        "name_ar": "شو'ايب بن إسحاق",
         "name_translit": "Syu'aib bin Ishaq",
         "id": 2873
       },
       {
-        "name_ar": "ابن جورايج",
+        "name_ar": "ابن جريج",
         "name_translit": "Ibnu Juraij",
         "id": 470
       },
@@ -8133,17 +8133,17 @@
         "id": 2851
       },
       {
-        "name_ar": "ياهيا",
+        "name_ar": "يحيى",
         "name_translit": "Yahya",
         "id": 376
       },
       {
-        "name_ar": "ابن جورايج",
+        "name_ar": "ابن جريج",
         "name_translit": "Ibnu Juraij",
         "id": 470
       },
       {
-        "name_ar": "ال هاسان بن موسليم",
+        "name_ar": "ال حسن بن موسليم",
         "name_translit": "Al Hasan bin Muslim",
         "id": 3116
       },
@@ -8158,7 +8158,7 @@
         "id": 13844
       },
       {
-        "name_ar": "مو'اوياه بن أبو سوفيان",
+        "name_ar": "معاوية بن أبو سفيان",
         "name_translit": "Mu'awiyah bin Abu Sufyan",
         "id": 1008
       }
@@ -8203,7 +8203,7 @@
     "sanad": [
       {
         "name_ar": "الرسول محمد ﷺ",
-        "name_translit": "al-Rasūl Muḥammad ﷺ",
+        "name_translit": "Nabi Muhammad ﷺ",
         "id": 64
       },
       {
@@ -8292,7 +8292,7 @@
     "sanad": [
       {
         "name_ar": "الرسول محمد ﷺ",
-        "name_translit": "al-Rasūl Muḥammad ﷺ",
+        "name_translit": "Nabi Muhammad ﷺ",
         "id": 64
       },
       {
@@ -8360,8 +8360,8 @@
     ],
     "sanad": [
       {
-        "name_ar": "النبي محمد",
-        "name_translit": "al-Nabī Muḥammad",
+        "name_ar": "الرسول محمد ﷺ",
+        "name_translit": "Nabi Muhammad ﷺ",
         "id": 10471
       },
       {
@@ -8375,8 +8375,8 @@
         "id": 366
       },
       {
-        "name_ar": "نافع",
-        "name_translit": "Nāfiʻ",
+        "name_ar": "نافع مولى ابن عمر",
+        "name_translit": "Nāfi‘ Mawlá Ibn ‘Umar",
         "id": 10899
       },
       {
@@ -8430,7 +8430,7 @@
     "sanad": [
       {
         "name_ar": "الرسول محمد ﷺ",
-        "name_translit": "al-Rasūl Muḥammad ﷺ",
+        "name_translit": "Nabi Muhammad ﷺ",
         "id": 64
       },
       {
@@ -8504,7 +8504,7 @@
     "sanad": [
       {
         "name_ar": "الرسول محمد ﷺ",
-        "name_translit": "al-Rasūl Muḥammad ﷺ",
+        "name_translit": "Nabi Muhammad ﷺ",
         "id": 64
       },
       {
@@ -8573,7 +8573,7 @@
     "sanad": [
       {
         "name_ar": "الرسول محمد ﷺ",
-        "name_translit": "al-Rasūl Muḥammad ﷺ",
+        "name_translit": "Nabi Muhammad ﷺ",
         "id": 64
       },
       {
@@ -8642,7 +8642,7 @@
     "sanad": [
       {
         "name_ar": "الرسول محمد ﷺ",
-        "name_translit": "al-Rasūl Muḥammad ﷺ",
+        "name_translit": "Nabi Muhammad ﷺ",
         "id": 64
       },
       {
@@ -8716,7 +8716,7 @@
     "sanad": [
       {
         "name_ar": "الرسول محمد ﷺ",
-        "name_translit": "al-Rasūl Muḥammad ﷺ",
+        "name_translit": "Nabi Muhammad ﷺ",
         "id": 64
       },
       {
@@ -8725,17 +8725,17 @@
         "id": 14911
       },
       {
-        "name_ar": "هانناد بن اس ساري",
+        "name_ar": "هناد بن اس ساري",
         "name_translit": "Hannad bin As Sari",
         "id": 784
       },
       {
-        "name_ar": "يصاق",
-        "name_translit": "Ishaq",
+        "name_ar": "إسحاق بن راهويه",
+        "name_translit": "Ishaq bin Rahawaih",
         "id": 2549
       },
       {
-        "name_ar": "ابداه بن سولايمان",
+        "name_ar": "ابداه بن سليمان",
         "name_translit": "Abdah bin Sulaiman",
         "id": 1074
       },
@@ -8745,7 +8745,7 @@
         "id": 1073
       },
       {
-        "name_ar": "قاتاداه",
+        "name_ar": "قتادة",
         "name_translit": "Qatadah",
         "id": 478
       },
@@ -8755,7 +8755,7 @@
         "id": 2536
       },
       {
-        "name_ar": "سا'يد بن جوباير",
+        "name_ar": "سعيد بن جبير",
         "name_translit": "Sa'id bin Jubair",
         "id": 1176
       },
@@ -8805,7 +8805,7 @@
     "sanad": [
       {
         "name_ar": "الرسول محمد ﷺ",
-        "name_translit": "al-Rasūl Muḥammad ﷺ",
+        "name_translit": "Nabi Muhammad ﷺ",
         "id": 64
       },
       {
@@ -8814,8 +8814,8 @@
         "id": 366
       },
       {
-        "name_ar": "نافع",
-        "name_translit": "Nāfiʻ",
+        "name_ar": "نافع مولى ابن عمر",
+        "name_translit": "Nāfi‘ Mawlá Ibn ‘Umar",
         "id": 10899
       },
       {
@@ -8869,7 +8869,7 @@
     "sanad": [
       {
         "name_ar": "الرسول محمد ﷺ",
-        "name_translit": "al-Rasūl Muḥammad ﷺ",
+        "name_translit": "Nabi Muhammad ﷺ",
         "id": 64
       },
       {
@@ -8943,7 +8943,7 @@
     "sanad": [
       {
         "name_ar": "الرسول محمد ﷺ",
-        "name_translit": "al-Rasūl Muḥammad ﷺ",
+        "name_translit": "Nabi Muhammad ﷺ",
         "id": 64
       },
       {
@@ -9017,7 +9017,7 @@
     "sanad": [
       {
         "name_ar": "الرسول محمد ﷺ",
-        "name_translit": "al-Rasūl Muḥammad ﷺ",
+        "name_translit": "Nabi Muhammad ﷺ",
         "id": 64
       },
       {
@@ -9095,8 +9095,8 @@
         "id": 10733
       },
       {
-        "name_ar": "موسادداد",
-        "name_translit": "Musaddad",
+        "name_ar": "مسدد بن مسرهد",
+        "name_translit": "Musaddad bin Musarhad",
         "id": 2758
       },
       {
@@ -9160,7 +9160,7 @@
     "sanad": [
       {
         "name_ar": "الرسول محمد ﷺ",
-        "name_translit": "al-Rasūl Muḥammad ﷺ",
+        "name_translit": "Nabi Muhammad ﷺ",
         "id": 64
       },
       {
@@ -9239,7 +9239,7 @@
     "sanad": [
       {
         "name_ar": "الرسول محمد ﷺ",
-        "name_translit": "al-Rasūl Muḥammad ﷺ",
+        "name_translit": "Nabi Muhammad ﷺ",
         "id": 64
       },
       {
@@ -9308,12 +9308,12 @@
     "sanad": [
       {
         "name_ar": "الرسول محمد ﷺ",
-        "name_translit": "al-Rasūl Muḥammad ﷺ",
+        "name_translit": "Nabi Muhammad ﷺ",
         "id": 64
       },
       {
-        "name_ar": "موسادداد",
-        "name_translit": "Musaddad",
+        "name_ar": "مسدد بن مسرهد",
+        "name_translit": "Musaddad bin Musarhad",
         "id": 2758
       },
       {
@@ -9381,8 +9381,8 @@
     ],
     "sanad": [
       {
-        "name_ar": "النبي محمد",
-        "name_translit": "al-Nabī Muḥammad",
+        "name_ar": "الرسول محمد ﷺ",
+        "name_translit": "Nabi Muhammad ﷺ",
         "id": 10471
       },
       {
@@ -9396,8 +9396,8 @@
         "id": 14921
       },
       {
-        "name_ar": "نافع",
-        "name_translit": "Nāfiʻ",
+        "name_ar": "نافع مولى ابن عمر",
+        "name_translit": "Nāfi‘ Mawlá Ibn ‘Umar",
         "id": 10899
       },
       {
@@ -9446,7 +9446,7 @@
     "sanad": [
       {
         "name_ar": "الرسول محمد ﷺ",
-        "name_translit": "al-Rasūl Muḥammad ﷺ",
+        "name_translit": "Nabi Muhammad ﷺ",
         "id": 64
       },
       {
@@ -9520,7 +9520,7 @@
     "sanad": [
       {
         "name_ar": "الرسول محمد ﷺ",
-        "name_translit": "al-Rasūl Muḥammad ﷺ",
+        "name_translit": "Nabi Muhammad ﷺ",
         "id": 64
       },
       {
@@ -9529,7 +9529,7 @@
         "id": 111
       },
       {
-        "name_ar": "هامماد",
+        "name_ar": "حماد",
         "name_translit": "Hammad",
         "id": 530
       },
@@ -9539,8 +9539,8 @@
         "id": 518
       },
       {
-        "name_ar": "نافع",
-        "name_translit": "Nāfiʻ",
+        "name_ar": "نافع مولى ابن عمر",
+        "name_translit": "Nāfi‘ Mawlá Ibn ‘Umar",
         "id": 10899
       },
       {
@@ -9589,7 +9589,7 @@
     "sanad": [
       {
         "name_ar": "الرسول محمد ﷺ",
-        "name_translit": "al-Rasūl Muḥammad ﷺ",
+        "name_translit": "Nabi Muhammad ﷺ",
         "id": 64
       },
       {
@@ -9658,7 +9658,7 @@
     "sanad": [
       {
         "name_ar": "الرسول محمد ﷺ",
-        "name_translit": "al-Rasūl Muḥammad ﷺ",
+        "name_translit": "Nabi Muhammad ﷺ",
         "id": 64
       },
       {
@@ -9667,8 +9667,8 @@
         "id": 14923
       },
       {
-        "name_ar": "أبو وساماه",
-        "name_translit": "Abu Usamah",
+        "name_ar": "أبو أسامة حماد بن أسامة",
+        "name_translit": "Abu Usamah Hammad bin Usamah",
         "id": 527
       },
       {
@@ -9727,7 +9727,7 @@
     "sanad": [
       {
         "name_ar": "الرسول محمد ﷺ",
-        "name_translit": "al-Rasūl Muḥammad ﷺ",
+        "name_translit": "Nabi Muhammad ﷺ",
         "id": 64
       },
       {
@@ -9805,8 +9805,8 @@
     ],
     "sanad": [
       {
-        "name_ar": "رسول الله صلى الله عليه وسلم",
-        "name_translit": "Rasūl Allāh ṣallá Allāh ʻalayhi wa-sallam",
+        "name_ar": "الرسول محمد ﷺ",
+        "name_translit": "Nabi Muhammad ﷺ",
         "id": 10584
       },
       {
@@ -9825,8 +9825,8 @@
         "id": 10483
       },
       {
-        "name_ar": "أبو يصاق",
-        "name_translit": "Abu Ishaq",
+        "name_ar": "أبو إسحاق السبيعي",
+        "name_translit": "Abu Ishaq as-Sabi'i",
         "id": 501
       },
       {
@@ -9875,12 +9875,12 @@
     "sanad": [
       {
         "name_ar": "الرسول محمد ﷺ",
-        "name_translit": "al-Rasūl Muḥammad ﷺ",
+        "name_translit": "Nabi Muhammad ﷺ",
         "id": 64
       },
       {
-        "name_ar": "عائشة",
-        "name_translit": "ʻĀʼishah",
+        "name_ar": "عائشة بنت أبي بكر",
+        "name_translit": "‘Ā’isyah bint Abī Bakr",
         "id": 10506
       },
       {
@@ -9944,7 +9944,7 @@
     "sanad": [
       {
         "name_ar": "الرسول محمد ﷺ",
-        "name_translit": "al-Rasūl Muḥammad ﷺ",
+        "name_translit": "Nabi Muhammad ﷺ",
         "id": 64
       },
       {
@@ -9958,12 +9958,12 @@
         "id": 1024
       },
       {
-        "name_ar": "زايد بن أبو ونايساه",
+        "name_ar": "زيد بن أبو ونايساه",
         "name_translit": "Zaid bin Abu Unaisah",
         "id": 1023
       },
       {
-        "name_ar": "ياهيا بن هوصاين",
+        "name_ar": "يحيى بن هوصاين",
         "name_translit": "Yahya bin Hushain",
         "id": 3988
       },
@@ -10013,7 +10013,7 @@
     "sanad": [
       {
         "name_ar": "الرسول محمد ﷺ",
-        "name_translit": "al-Rasūl Muḥammad ﷺ",
+        "name_translit": "Nabi Muhammad ﷺ",
         "id": 64
       },
       {
@@ -10086,8 +10086,8 @@
     ],
     "sanad": [
       {
-        "name_ar": "رسول الله صلى الله عليه وسلم",
-        "name_translit": "Rasūl Allāh ṣallá Allāh ʻalayhi wa-sallam",
+        "name_ar": "الرسول محمد ﷺ",
+        "name_translit": "Nabi Muhammad ﷺ",
         "id": 10584
       },
       {
@@ -10106,8 +10106,8 @@
         "id": 10484
       },
       {
-        "name_ar": "يكريماه",
-        "name_translit": "Ikrimah",
+        "name_ar": "عكرمة مولى ابن عباس",
+        "name_translit": "'Ikrimah Mawlá Ibn 'Abbās",
         "id": 1056
       },
       {
@@ -10156,7 +10156,7 @@
     "sanad": [
       {
         "name_ar": "الرسول محمد ﷺ",
-        "name_translit": "al-Rasūl Muḥammad ﷺ",
+        "name_translit": "Nabi Muhammad ﷺ",
         "id": 64
       },
       {
@@ -10224,8 +10224,8 @@
     ],
     "sanad": [
       {
-        "name_ar": "رسول الله صلى الله عليه وسلم",
-        "name_translit": "Rasūl Allāh ṣallá Allāh ʻalayhi wa-sallam",
+        "name_ar": "الرسول محمد ﷺ",
+        "name_translit": "Nabi Muhammad ﷺ",
         "id": 10584
       },
       {
@@ -10299,7 +10299,7 @@
     "sanad": [
       {
         "name_ar": "الرسول محمد ﷺ",
-        "name_translit": "al-Rasūl Muḥammad ﷺ",
+        "name_translit": "Nabi Muhammad ﷺ",
         "id": 64
       },
       {
@@ -10328,8 +10328,8 @@
         "id": 10621
       },
       {
-        "name_ar": "مالك",
-        "name_translit": "Mālik",
+        "name_ar": "مالك بن أنس",
+        "name_translit": "Mālik bin Anas",
         "id": 10547
       },
       {
@@ -10378,7 +10378,7 @@
     "sanad": [
       {
         "name_ar": "الرسول محمد ﷺ",
-        "name_translit": "al-Rasūl Muḥammad ﷺ",
+        "name_translit": "Nabi Muhammad ﷺ",
         "id": 64
       },
       {
@@ -10387,13 +10387,13 @@
         "id": 13293
       },
       {
-        "name_ar": "مالك",
-        "name_translit": "Mālik",
+        "name_ar": "مالك بن أنس",
+        "name_translit": "Mālik bin Anas",
         "id": 10547
       },
       {
-        "name_ar": "نافع",
-        "name_translit": "Nāfiʻ",
+        "name_ar": "نافع مولى ابن عمر",
+        "name_translit": "Nāfi‘ Mawlá Ibn ‘Umar",
         "id": 10899
       },
       {
@@ -10442,7 +10442,7 @@
     "sanad": [
       {
         "name_ar": "الرسول محمد ﷺ",
-        "name_translit": "al-Rasūl Muḥammad ﷺ",
+        "name_translit": "Nabi Muhammad ﷺ",
         "id": 64
       },
       {
@@ -10466,7 +10466,7 @@
         "id": 14931
       },
       {
-        "name_ar": "هامماد",
+        "name_ar": "حماد",
         "name_translit": "Hammad",
         "id": 530
       },
@@ -10516,12 +10516,12 @@
     "sanad": [
       {
         "name_ar": "الرسول محمد ﷺ",
-        "name_translit": "al-Rasūl Muḥammad ﷺ",
+        "name_translit": "Nabi Muhammad ﷺ",
         "id": 64
       },
       {
-        "name_ar": "موسادداد",
-        "name_translit": "Musaddad",
+        "name_ar": "مسدد بن مسرهد",
+        "name_translit": "Musaddad bin Musarhad",
         "id": 2758
       },
       {
@@ -10535,8 +10535,8 @@
         "id": 518
       },
       {
-        "name_ar": "يكريماه",
-        "name_translit": "Ikrimah",
+        "name_ar": "عكرمة مولى ابن عباس",
+        "name_translit": "'Ikrimah Mawlá Ibn 'Abbās",
         "id": 1056
       },
       {
@@ -10614,8 +10614,8 @@
     ],
     "sanad": [
       {
-        "name_ar": "النبي محمد",
-        "name_translit": "al-Nabī Muḥammad",
+        "name_ar": "الرسول محمد ﷺ",
+        "name_translit": "Nabi Muhammad ﷺ",
         "id": 10471
       },
       {
@@ -10684,7 +10684,7 @@
     "sanad": [
       {
         "name_ar": "الرسول محمد ﷺ",
-        "name_translit": "al-Rasūl Muḥammad ﷺ",
+        "name_translit": "Nabi Muhammad ﷺ",
         "id": 64
       },
       {
@@ -10827,11 +10827,11 @@
     "sanad": [
       {
         "name_ar": "الرسول محمد ﷺ",
-        "name_translit": "al-Rasūl Muḥammad ﷺ",
+        "name_translit": "Nabi Muhammad ﷺ",
         "id": 64
       },
       {
-        "name_ar": "سولايمان بن كاثير",
+        "name_ar": "سليمان بن كثير",
         "name_translit": "Sulaiman bin Katsir",
         "id": 3774
       },
@@ -10846,12 +10846,12 @@
         "id": 14934
       },
       {
-        "name_ar": "اياهنيا",
+        "name_ar": "أبوه",
         "name_translit": "Ayahnya",
         "id": 407
       },
       {
-        "name_ar": "الي بن أبو طاليب",
+        "name_ar": "علي بن أبو طاليب",
         "name_translit": "Ali bin Abu Thalib",
         "id": 617
       }
@@ -10896,7 +10896,7 @@
     "sanad": [
       {
         "name_ar": "الرسول محمد ﷺ",
-        "name_translit": "al-Rasūl Muḥammad ﷺ",
+        "name_translit": "Nabi Muhammad ﷺ",
         "id": 64
       },
       {
@@ -11039,7 +11039,7 @@
     "sanad": [
       {
         "name_ar": "الرسول محمد ﷺ",
-        "name_translit": "al-Rasūl Muḥammad ﷺ",
+        "name_translit": "Nabi Muhammad ﷺ",
         "id": 64
       },
       {
@@ -11107,8 +11107,8 @@
     ],
     "sanad": [
       {
-        "name_ar": "النبي محمد",
-        "name_translit": "al-Nabī Muḥammad",
+        "name_ar": "الرسول محمد ﷺ",
+        "name_translit": "Nabi Muhammad ﷺ",
         "id": 10471
       },
       {
@@ -11127,7 +11127,7 @@
         "id": 14938
       },
       {
-        "name_ar": "هامماد",
+        "name_ar": "حماد",
         "name_translit": "Hammad",
         "id": 530
       },
@@ -11177,7 +11177,7 @@
     "sanad": [
       {
         "name_ar": "الرسول محمد ﷺ",
-        "name_translit": "al-Rasūl Muḥammad ﷺ",
+        "name_translit": "Nabi Muhammad ﷺ",
         "id": 64
       },
       {
@@ -11201,8 +11201,8 @@
         "id": 11448
       },
       {
-        "name_ar": "موسادداد",
-        "name_translit": "Musaddad",
+        "name_ar": "مسدد بن مسرهد",
+        "name_translit": "Musaddad bin Musarhad",
         "id": 2758
       }
     ],
@@ -11246,7 +11246,7 @@
     "sanad": [
       {
         "name_ar": "الرسول محمد ﷺ",
-        "name_translit": "al-Rasūl Muḥammad ﷺ",
+        "name_translit": "Nabi Muhammad ﷺ",
         "id": 64
       },
       {
@@ -11255,7 +11255,7 @@
         "id": 111
       },
       {
-        "name_ar": "هامماد",
+        "name_ar": "حماد",
         "name_translit": "Hammad",
         "id": 530
       },
@@ -11314,8 +11314,8 @@
     ],
     "sanad": [
       {
-        "name_ar": "الرسول محمد صلى الله عليه وسلم",
-        "name_translit": "al-Rasūl Muḥammad ṣallá Allāh ʻalayhi wa-sallam",
+        "name_ar": "الرسول محمد ﷺ",
+        "name_translit": "Nabi Muhammad ﷺ",
         "id": 1
       },
       {
@@ -11389,7 +11389,7 @@
     "sanad": [
       {
         "name_ar": "الرسول محمد ﷺ",
-        "name_translit": "al-Rasūl Muḥammad ﷺ",
+        "name_translit": "Nabi Muhammad ﷺ",
         "id": 64
       },
       {
@@ -11398,7 +11398,7 @@
         "id": 111
       },
       {
-        "name_ar": "هامماد",
+        "name_ar": "حماد",
         "name_translit": "Hammad",
         "id": 530
       },
@@ -11463,7 +11463,7 @@
     "sanad": [
       {
         "name_ar": "الرسول محمد ﷺ",
-        "name_translit": "al-Rasūl Muḥammad ﷺ",
+        "name_translit": "Nabi Muhammad ﷺ",
         "id": 64
       },
       {
@@ -11542,7 +11542,7 @@
     "sanad": [
       {
         "name_ar": "الرسول محمد ﷺ",
-        "name_translit": "al-Rasūl Muḥammad ﷺ",
+        "name_translit": "Nabi Muhammad ﷺ",
         "id": 64
       },
       {
@@ -11556,8 +11556,8 @@
         "id": 16
       },
       {
-        "name_ar": "نافع",
-        "name_translit": "Nāfiʻ",
+        "name_ar": "نافع مولى ابن عمر",
+        "name_translit": "Nāfi‘ Mawlá Ibn ‘Umar",
         "id": 10899
       },
       {
@@ -11611,7 +11611,7 @@
     "sanad": [
       {
         "name_ar": "الرسول محمد ﷺ",
-        "name_translit": "al-Rasūl Muḥammad ﷺ",
+        "name_translit": "Nabi Muhammad ﷺ",
         "id": 64
       },
       {
@@ -11699,12 +11699,12 @@
         "id": 12420
       },
       {
-        "name_ar": "موسادداد",
-        "name_translit": "Musaddad",
+        "name_ar": "مسدد بن مسرهد",
+        "name_translit": "Musaddad bin Musarhad",
         "id": 2758
       },
       {
-        "name_ar": "ياهيا",
+        "name_ar": "يحيى",
         "name_translit": "Yahya",
         "id": 376
       },
@@ -11769,7 +11769,7 @@
     "sanad": [
       {
         "name_ar": "الرسول محمد ﷺ",
-        "name_translit": "al-Rasūl Muḥammad ﷺ",
+        "name_translit": "Nabi Muhammad ﷺ",
         "id": 64
       },
       {
@@ -11842,8 +11842,8 @@
     ],
     "sanad": [
       {
-        "name_ar": "النبي محمد",
-        "name_translit": "al-Nabī Muḥammad",
+        "name_ar": "الرسول محمد ﷺ",
+        "name_translit": "Nabi Muhammad ﷺ",
         "id": 10471
       },
       {
@@ -11862,8 +11862,8 @@
         "id": 518
       },
       {
-        "name_ar": "نافع",
-        "name_translit": "Nāfiʻ",
+        "name_ar": "نافع مولى ابن عمر",
+        "name_translit": "Nāfi‘ Mawlá Ibn ‘Umar",
         "id": 10899
       },
       {
@@ -11912,7 +11912,7 @@
     "sanad": [
       {
         "name_ar": "الرسول محمد ﷺ",
-        "name_translit": "al-Rasūl Muḥammad ﷺ",
+        "name_translit": "Nabi Muhammad ﷺ",
         "id": 64
       },
       {
@@ -11926,13 +11926,13 @@
         "id": 2723
       },
       {
-        "name_ar": "مالك",
-        "name_translit": "Mālik",
+        "name_ar": "مالك بن أنس",
+        "name_translit": "Mālik bin Anas",
         "id": 10547
       },
       {
-        "name_ar": "موسادداد",
-        "name_translit": "Musaddad",
+        "name_ar": "مسدد بن مسرهد",
+        "name_translit": "Musaddad bin Musarhad",
         "id": 2758
       },
       {
@@ -11941,7 +11941,7 @@
         "id": 14946
       },
       {
-        "name_ar": "ياهيا",
+        "name_ar": "يحيى",
         "name_translit": "Yahya",
         "id": 376
       },
@@ -11951,8 +11951,8 @@
         "id": 378
       },
       {
-        "name_ar": "أبو وساماه",
-        "name_translit": "Abu Usamah",
+        "name_ar": "أبو أسامة حماد بن أسامة",
+        "name_translit": "Abu Usamah Hammad bin Usamah",
         "id": 527
       },
       {
@@ -11961,8 +11961,8 @@
         "id": 819
       },
       {
-        "name_ar": "نافع",
-        "name_translit": "Nāfiʻ",
+        "name_ar": "نافع مولى ابن عمر",
+        "name_translit": "Nāfi‘ Mawlá Ibn ‘Umar",
         "id": 10899
       },
       {
@@ -12010,8 +12010,8 @@
     ],
     "sanad": [
       {
-        "name_ar": "النبي محمد",
-        "name_translit": "al-Nabī Muḥammad",
+        "name_ar": "الرسول محمد ﷺ",
+        "name_translit": "Nabi Muhammad ﷺ",
         "id": 10471
       },
       {
@@ -12020,8 +12020,8 @@
         "id": 366
       },
       {
-        "name_ar": "نافع",
-        "name_translit": "Nāfiʻ",
+        "name_ar": "نافع مولى ابن عمر",
+        "name_translit": "Nāfi‘ Mawlá Ibn ‘Umar",
         "id": 10899
       },
       {
@@ -12030,8 +12030,8 @@
         "id": 10640
       },
       {
-        "name_ar": "أبو وساماه",
-        "name_translit": "Abu Usamah",
+        "name_ar": "أبو أسامة حماد بن أسامة",
+        "name_translit": "Abu Usamah Hammad bin Usamah",
         "id": 527
       },
       {
@@ -12080,7 +12080,7 @@
     "sanad": [
       {
         "name_ar": "الرسول محمد ﷺ",
-        "name_translit": "al-Rasūl Muḥammad ﷺ",
+        "name_translit": "Nabi Muhammad ﷺ",
         "id": 64
       },
       {
@@ -12089,8 +12089,8 @@
         "id": 10581
       },
       {
-        "name_ar": "أبو وساماه",
-        "name_translit": "Abu Usamah",
+        "name_ar": "أبو أسامة حماد بن أسامة",
+        "name_translit": "Abu Usamah Hammad bin Usamah",
         "id": 527
       },
       {
@@ -12149,7 +12149,7 @@
     "sanad": [
       {
         "name_ar": "الرسول محمد ﷺ",
-        "name_translit": "al-Rasūl Muḥammad ﷺ",
+        "name_translit": "Nabi Muhammad ﷺ",
         "id": 64
       },
       {
@@ -12218,7 +12218,7 @@
     "sanad": [
       {
         "name_ar": "الرسول محمد ﷺ",
-        "name_translit": "al-Rasūl Muḥammad ﷺ",
+        "name_translit": "Nabi Muhammad ﷺ",
         "id": 64
       },
       {
@@ -12291,8 +12291,8 @@
     ],
     "sanad": [
       {
-        "name_ar": "النبي محمد",
-        "name_translit": "al-Nabī Muḥammad",
+        "name_ar": "الرسول محمد ﷺ",
+        "name_translit": "Nabi Muhammad ﷺ",
         "id": 10471
       },
       {
@@ -12361,7 +12361,7 @@
     "sanad": [
       {
         "name_ar": "الرسول محمد ﷺ",
-        "name_translit": "al-Rasūl Muḥammad ﷺ",
+        "name_translit": "Nabi Muhammad ﷺ",
         "id": 64
       },
       {
@@ -12380,7 +12380,7 @@
         "id": 14950
       },
       {
-        "name_ar": "سولايمان بن ال موغيراه",
+        "name_ar": "سليمان بن ال المغيرة",
         "name_translit": "Sulaiman bin Al Mughirah",
         "id": 1655
       },
@@ -12395,8 +12395,8 @@
         "id": 1424
       },
       {
-        "name_ar": "أَبُو هُرَيْرَةَ",
-        "name_translit": "Abū Hurairah",
+        "name_ar": "أبو هريرة",
+        "name_translit": "Abū Hurayrah ad-Dausī",
         "id": 202
       }
     ],
@@ -12440,7 +12440,7 @@
     "sanad": [
       {
         "name_ar": "الرسول محمد ﷺ",
-        "name_translit": "al-Rasūl Muḥammad ﷺ",
+        "name_translit": "Nabi Muhammad ﷺ",
         "id": 64
       },
       {
@@ -12459,7 +12459,7 @@
         "id": 10442
       },
       {
-        "name_ar": "يبراهيم",
+        "name_ar": "إبراهيم",
         "name_translit": "Ibrahim",
         "id": 473
       },
@@ -12514,7 +12514,7 @@
     "sanad": [
       {
         "name_ar": "الرسول محمد ﷺ",
-        "name_translit": "al-Rasūl Muḥammad ﷺ",
+        "name_translit": "Nabi Muhammad ﷺ",
         "id": 64
       },
       {
@@ -12583,7 +12583,7 @@
     "sanad": [
       {
         "name_ar": "الرسول محمد ﷺ",
-        "name_translit": "al-Rasūl Muḥammad ﷺ",
+        "name_translit": "Nabi Muhammad ﷺ",
         "id": 64
       },
       {
@@ -12592,7 +12592,7 @@
         "id": 7329
       },
       {
-        "name_ar": "ساليم",
+        "name_ar": "سالم",
         "name_translit": "Salim",
         "id": 934
       },
@@ -12657,7 +12657,7 @@
     "sanad": [
       {
         "name_ar": "الرسول محمد ﷺ",
-        "name_translit": "al-Rasūl Muḥammad ﷺ",
+        "name_translit": "Nabi Muhammad ﷺ",
         "id": 64
       },
       {
@@ -12666,8 +12666,8 @@
         "id": 366
       },
       {
-        "name_ar": "نافع",
-        "name_translit": "Nāfiʻ",
+        "name_ar": "نافع مولى ابن عمر",
+        "name_translit": "Nāfi‘ Mawlá Ibn ‘Umar",
         "id": 10899
       },
       {
@@ -12676,13 +12676,13 @@
         "id": 14744
       },
       {
-        "name_ar": "ياهيا",
+        "name_ar": "يحيى",
         "name_translit": "Yahya",
         "id": 376
       },
       {
-        "name_ar": "موسادداد",
-        "name_translit": "Musaddad",
+        "name_ar": "مسدد بن مسرهد",
+        "name_translit": "Musaddad bin Musarhad",
         "id": 2758
       }
     ],
@@ -12726,7 +12726,7 @@
     "sanad": [
       {
         "name_ar": "الرسول محمد ﷺ",
-        "name_translit": "al-Rasūl Muḥammad ﷺ",
+        "name_translit": "Nabi Muhammad ﷺ",
         "id": 64
       },
       {
@@ -12745,13 +12745,13 @@
         "id": 10548
       },
       {
-        "name_ar": "يونوس",
-        "name_translit": "Yunus",
+        "name_ar": "يونس بن يزيد الأيلي",
+        "name_translit": "Yunus bin Yazid al-Ayli",
         "id": 413
       },
       {
-        "name_ar": "ابن واهب",
-        "name_translit": "Ibn Wahb",
+        "name_ar": "عبد الله بن وهب",
+        "name_translit": "Abdullah bin Wahb",
         "id": 7327
       },
       {
@@ -12800,7 +12800,7 @@
     "sanad": [
       {
         "name_ar": "الرسول محمد ﷺ",
-        "name_translit": "al-Rasūl Muḥammad ﷺ",
+        "name_translit": "Nabi Muhammad ﷺ",
         "id": 64
       },
       {
@@ -12943,7 +12943,7 @@
     "sanad": [
       {
         "name_ar": "الرسول محمد ﷺ",
-        "name_translit": "al-Rasūl Muḥammad ﷺ",
+        "name_translit": "Nabi Muhammad ﷺ",
         "id": 64
       },
       {
@@ -12952,7 +12952,7 @@
         "id": 12946
       },
       {
-        "name_ar": "ياهيا",
+        "name_ar": "يحيى",
         "name_translit": "Yahya",
         "id": 376
       },
@@ -13011,8 +13011,8 @@
     ],
     "sanad": [
       {
-        "name_ar": "رسول الله صلى الله عليه وسلم",
-        "name_translit": "Rasūl Allāh ṣallá Allāh ʻalayhi wa-sallam",
+        "name_ar": "الرسول محمد ﷺ",
+        "name_translit": "Nabi Muhammad ﷺ",
         "id": 10584
       },
       {
@@ -13021,8 +13021,8 @@
         "id": 4244
       },
       {
-        "name_ar": "يكريماه",
-        "name_translit": "Ikrimah",
+        "name_ar": "عكرمة مولى ابن عباس",
+        "name_translit": "'Ikrimah Mawlá Ibn 'Abbās",
         "id": 1056
       },
       {
@@ -13036,8 +13036,8 @@
         "id": 12181
       },
       {
-        "name_ar": "موسادداد",
-        "name_translit": "Musaddad",
+        "name_ar": "مسدد بن مسرهد",
+        "name_translit": "Musaddad bin Musarhad",
         "id": 2758
       }
     ],
@@ -13081,7 +13081,7 @@
     "sanad": [
       {
         "name_ar": "الرسول محمد ﷺ",
-        "name_translit": "al-Rasūl Muḥammad ﷺ",
+        "name_translit": "Nabi Muhammad ﷺ",
         "id": 64
       },
       {
@@ -13090,8 +13090,8 @@
         "id": 13293
       },
       {
-        "name_ar": "مالك",
-        "name_translit": "Mālik",
+        "name_ar": "مالك بن أنس",
+        "name_translit": "Mālik bin Anas",
         "id": 10547
       },
       {
@@ -13110,7 +13110,7 @@
         "id": 13282
       },
       {
-        "name_ar": "وممو سالاماه",
+        "name_ar": "أم سلمة",
         "name_translit": "Umm Salamah",
         "id": 858
       }
@@ -13223,8 +13223,8 @@
     ],
     "sanad": [
       {
-        "name_ar": "رسول الله صلى الله عليه وسلم",
-        "name_translit": "Rasūl Allāh ṣallá Allāh ʻalayhi wa-sallam",
+        "name_ar": "الرسول محمد ﷺ",
+        "name_translit": "Nabi Muhammad ﷺ",
         "id": 10584
       },
       {
@@ -13243,7 +13243,7 @@
         "id": 14959
       },
       {
-        "name_ar": "هامماد",
+        "name_ar": "حماد",
         "name_translit": "Hammad",
         "id": 530
       },
@@ -13293,7 +13293,7 @@
     "sanad": [
       {
         "name_ar": "الرسول محمد ﷺ",
-        "name_translit": "al-Rasūl Muḥammad ﷺ",
+        "name_translit": "Nabi Muhammad ﷺ",
         "id": 64
       },
       {
@@ -13312,7 +13312,7 @@
         "id": 14961
       },
       {
-        "name_ar": "هامماد",
+        "name_ar": "حماد",
         "name_translit": "Hammad",
         "id": 530
       },
@@ -13362,7 +13362,7 @@
     "sanad": [
       {
         "name_ar": "الرسول محمد ﷺ",
-        "name_translit": "al-Rasūl Muḥammad ﷺ",
+        "name_translit": "Nabi Muhammad ﷺ",
         "id": 64
       },
       {
@@ -13431,7 +13431,7 @@
     "sanad": [
       {
         "name_ar": "الرسول محمد ﷺ",
-        "name_translit": "al-Rasūl Muḥammad ﷺ",
+        "name_translit": "Nabi Muhammad ﷺ",
         "id": 64
       },
       {
@@ -13505,7 +13505,7 @@
     "sanad": [
       {
         "name_ar": "الرسول محمد ﷺ",
-        "name_translit": "al-Rasūl Muḥammad ﷺ",
+        "name_translit": "Nabi Muhammad ﷺ",
         "id": 64
       },
       {
@@ -13529,8 +13529,8 @@
         "id": 10437
       },
       {
-        "name_ar": "موسادداد",
-        "name_translit": "Musaddad",
+        "name_ar": "مسدد بن مسرهد",
+        "name_translit": "Musaddad bin Musarhad",
         "id": 2758
       }
     ],
@@ -13574,7 +13574,7 @@
     "sanad": [
       {
         "name_ar": "الرسول محمد ﷺ",
-        "name_translit": "al-Rasūl Muḥammad ﷺ",
+        "name_translit": "Nabi Muhammad ﷺ",
         "id": 64
       },
       {
@@ -13642,8 +13642,8 @@
     ],
     "sanad": [
       {
-        "name_ar": "رسول الله صلى الله عليه وسلم",
-        "name_translit": "Rasūl Allāh ṣallá Allāh ʻalayhi wa-sallam",
+        "name_ar": "الرسول محمد ﷺ",
+        "name_translit": "Nabi Muhammad ﷺ",
         "id": 10584
       },
       {
@@ -13652,7 +13652,7 @@
         "id": 111
       },
       {
-        "name_ar": "هامماد",
+        "name_ar": "حماد",
         "name_translit": "Hammad",
         "id": 530
       },
@@ -13712,7 +13712,7 @@
     "sanad": [
       {
         "name_ar": "الرسول محمد ﷺ",
-        "name_translit": "al-Rasūl Muḥammad ﷺ",
+        "name_translit": "Nabi Muhammad ﷺ",
         "id": 64
       },
       {
@@ -13731,8 +13731,8 @@
         "id": 10640
       },
       {
-        "name_ar": "نافع",
-        "name_translit": "Nāfiʻ",
+        "name_ar": "نافع مولى ابن عمر",
+        "name_translit": "Nāfi‘ Mawlá Ibn ‘Umar",
         "id": 10899
       },
       {
@@ -13781,7 +13781,7 @@
     "sanad": [
       {
         "name_ar": "الرسول محمد ﷺ",
-        "name_translit": "al-Rasūl Muḥammad ﷺ",
+        "name_translit": "Nabi Muhammad ﷺ",
         "id": 64
       },
       {
@@ -13810,8 +13810,8 @@
         "id": 10437
       },
       {
-        "name_ar": "موسادداد",
-        "name_translit": "Musaddad",
+        "name_ar": "مسدد بن مسرهد",
+        "name_translit": "Musaddad bin Musarhad",
         "id": 2758
       }
     ],
@@ -13855,7 +13855,7 @@
     "sanad": [
       {
         "name_ar": "الرسول محمد ﷺ",
-        "name_translit": "al-Rasūl Muḥammad ﷺ",
+        "name_translit": "Nabi Muhammad ﷺ",
         "id": 64
       },
       {
@@ -13874,8 +13874,8 @@
         "id": 11015
       },
       {
-        "name_ar": "نافع",
-        "name_translit": "Nāfiʻ",
+        "name_ar": "نافع مولى ابن عمر",
+        "name_translit": "Nāfi‘ Mawlá Ibn ‘Umar",
         "id": 10899
       },
       {
@@ -14007,7 +14007,7 @@
         "id": 12946
       },
       {
-        "name_ar": "ياهيا",
+        "name_ar": "يحيى",
         "name_translit": "Yahya",
         "id": 376
       },
@@ -14067,12 +14067,12 @@
     "sanad": [
       {
         "name_ar": "الرسول محمد ﷺ",
-        "name_translit": "al-Rasūl Muḥammad ﷺ",
+        "name_translit": "Nabi Muhammad ﷺ",
         "id": 64
       },
       {
-        "name_ar": "عائشة",
-        "name_translit": "ʻĀʼishah",
+        "name_ar": "عائشة بنت أبي بكر",
+        "name_translit": "‘Ā’isyah bint Abī Bakr",
         "id": 10506
       },
       {
@@ -14135,13 +14135,13 @@
     ],
     "sanad": [
       {
-        "name_ar": "النبي محمد",
-        "name_translit": "al-Nabī Muḥammad",
+        "name_ar": "الرسول محمد ﷺ",
+        "name_translit": "Nabi Muhammad ﷺ",
         "id": 10471
       },
       {
-        "name_ar": "عائشة",
-        "name_translit": "ʻĀʼishah",
+        "name_ar": "عائشة بنت أبي بكر",
+        "name_translit": "‘Ā’isyah bint Abī Bakr",
         "id": 10506
       },
       {
@@ -14210,7 +14210,7 @@
     "sanad": [
       {
         "name_ar": "الرسول محمد ﷺ",
-        "name_translit": "al-Rasūl Muḥammad ﷺ",
+        "name_translit": "Nabi Muhammad ﷺ",
         "id": 64
       },
       {
@@ -14279,12 +14279,12 @@
     "sanad": [
       {
         "name_ar": "الرسول محمد ﷺ",
-        "name_translit": "al-Rasūl Muḥammad ﷺ",
+        "name_translit": "Nabi Muhammad ﷺ",
         "id": 64
       },
       {
-        "name_ar": "موسادداد",
-        "name_translit": "Musaddad",
+        "name_ar": "مسدد بن مسرهد",
+        "name_translit": "Musaddad bin Musarhad",
         "id": 2758
       },
       {
@@ -14348,7 +14348,7 @@
     "sanad": [
       {
         "name_ar": "الرسول محمد ﷺ",
-        "name_translit": "al-Rasūl Muḥammad ﷺ",
+        "name_translit": "Nabi Muhammad ﷺ",
         "id": 64
       },
       {
@@ -14357,7 +14357,7 @@
         "id": 14975
       },
       {
-        "name_ar": "ياهيا بن سا'يد",
+        "name_ar": "يحيى بن سعيد",
         "name_translit": "Yahya bin Sa'id",
         "id": 435
       },
@@ -14367,7 +14367,7 @@
         "id": 14976
       },
       {
-        "name_ar": "اياهنيا",
+        "name_ar": "أبوه",
         "name_translit": "Ayahnya",
         "id": 407
       }
@@ -14411,8 +14411,8 @@
     ],
     "sanad": [
       {
-        "name_ar": "النبي محمد",
-        "name_translit": "al-Nabī Muḥammad",
+        "name_ar": "الرسول محمد ﷺ",
+        "name_translit": "Nabi Muhammad ﷺ",
         "id": 10471
       },
       {
@@ -14491,7 +14491,7 @@
     "sanad": [
       {
         "name_ar": "الرسول محمد ﷺ",
-        "name_translit": "al-Rasūl Muḥammad ﷺ",
+        "name_translit": "Nabi Muhammad ﷺ",
         "id": 64
       },
       {
@@ -14510,8 +14510,8 @@
         "id": 12181
       },
       {
-        "name_ar": "موسادداد",
-        "name_translit": "Musaddad",
+        "name_ar": "مسدد بن مسرهد",
+        "name_translit": "Musaddad bin Musarhad",
         "id": 2758
       }
     ],
@@ -14555,7 +14555,7 @@
     "sanad": [
       {
         "name_ar": "الرسول محمد ﷺ",
-        "name_translit": "al-Rasūl Muḥammad ﷺ",
+        "name_translit": "Nabi Muhammad ﷺ",
         "id": 64
       },
       {
@@ -14629,7 +14629,7 @@
     "sanad": [
       {
         "name_ar": "الرسول محمد ﷺ",
-        "name_translit": "al-Rasūl Muḥammad ﷺ",
+        "name_translit": "Nabi Muhammad ﷺ",
         "id": 64
       },
       {
@@ -14713,7 +14713,7 @@
     "sanad": [
       {
         "name_ar": "الرسول محمد ﷺ",
-        "name_translit": "al-Rasūl Muḥammad ﷺ",
+        "name_translit": "Nabi Muhammad ﷺ",
         "id": 64
       },
       {
@@ -14787,7 +14787,7 @@
     "sanad": [
       {
         "name_ar": "الرسول محمد ﷺ",
-        "name_translit": "al-Rasūl Muḥammad ﷺ",
+        "name_translit": "Nabi Muhammad ﷺ",
         "id": 64
       },
       {
@@ -14796,7 +14796,7 @@
         "id": 2352
       },
       {
-        "name_ar": "ياهيا بن سا'يد",
+        "name_ar": "يحيى بن سعيد",
         "name_translit": "Yahya bin Sa'id",
         "id": 435
       },
@@ -14806,7 +14806,7 @@
         "id": 2980
       },
       {
-        "name_ar": "اياهكو",
+        "name_ar": "أبي",
         "name_translit": "Ayahku",
         "id": 397
       },
@@ -14816,8 +14816,8 @@
         "id": 3946
       },
       {
-        "name_ar": "موسادداد",
-        "name_translit": "Musaddad",
+        "name_ar": "مسدد بن مسرهد",
+        "name_translit": "Musaddad bin Musarhad",
         "id": 2758
       },
       {
@@ -14831,12 +14831,12 @@
         "id": 2980
       },
       {
-        "name_ar": "يا'قوب بن يبراهيم",
+        "name_ar": "يا'قوب بن إبراهيم",
         "name_translit": "Ya'qub bin Ibrahim",
         "id": 449
       },
       {
-        "name_ar": "ياهيا بن سا'يد ال قاططان",
+        "name_ar": "يحيى بن سعيد ال القطان",
         "name_translit": "Yahya bin Sa'id Al Qaththan",
         "id": 1921
       },
@@ -14846,7 +14846,7 @@
         "id": 2980
       },
       {
-        "name_ar": "اياهكو",
+        "name_ar": "أبي",
         "name_translit": "Ayahku",
         "id": 397
       },
@@ -14896,12 +14896,12 @@
     "sanad": [
       {
         "name_ar": "الرسول محمد ﷺ",
-        "name_translit": "al-Rasūl Muḥammad ﷺ",
+        "name_translit": "Nabi Muhammad ﷺ",
         "id": 64
       },
       {
-        "name_ar": "عائشة",
-        "name_translit": "ʻĀʼishah",
+        "name_ar": "عائشة بنت أبي بكر",
+        "name_translit": "‘Ā’isyah bint Abī Bakr",
         "id": 10506
       },
       {
@@ -14964,8 +14964,8 @@
     ],
     "sanad": [
       {
-        "name_ar": "رسول الله صلى الله عليه وسلم",
-        "name_translit": "Rasūl Allāh ṣallá Allāh ʻalayhi wa-sallam",
+        "name_ar": "الرسول محمد ﷺ",
+        "name_translit": "Nabi Muhammad ﷺ",
         "id": 10584
       },
       {
@@ -15043,8 +15043,8 @@
     ],
     "sanad": [
       {
-        "name_ar": "رسول الله صلى الله عليه وسلم",
-        "name_translit": "Rasūl Allāh ṣallá Allāh ʻalayhi wa-sallam",
+        "name_ar": "الرسول محمد ﷺ",
+        "name_translit": "Nabi Muhammad ﷺ",
         "id": 10584
       },
       {
@@ -15113,7 +15113,7 @@
     "sanad": [
       {
         "name_ar": "الرسول محمد ﷺ",
-        "name_translit": "al-Rasūl Muḥammad ﷺ",
+        "name_translit": "Nabi Muhammad ﷺ",
         "id": 64
       },
       {
@@ -15122,8 +15122,8 @@
         "id": 366
       },
       {
-        "name_ar": "نافع",
-        "name_translit": "Nāfiʻ",
+        "name_ar": "نافع مولى ابن عمر",
+        "name_translit": "Nāfi‘ Mawlá Ibn ‘Umar",
         "id": 10899
       },
       {
@@ -15187,7 +15187,7 @@
     "sanad": [
       {
         "name_ar": "الرسول محمد ﷺ",
-        "name_translit": "al-Rasūl Muḥammad ﷺ",
+        "name_translit": "Nabi Muhammad ﷺ",
         "id": 64
       },
       {
@@ -15256,7 +15256,7 @@
     "sanad": [
       {
         "name_ar": "الرسول محمد ﷺ",
-        "name_translit": "al-Rasūl Muḥammad ﷺ",
+        "name_translit": "Nabi Muhammad ﷺ",
         "id": 64
       },
       {
@@ -15399,11 +15399,11 @@
     "sanad": [
       {
         "name_ar": "الرسول محمد ﷺ",
-        "name_translit": "al-Rasūl Muḥammad ﷺ",
+        "name_translit": "Nabi Muhammad ﷺ",
         "id": 64
       },
       {
-        "name_ar": "هانناد بن اس ساري",
+        "name_ar": "هناد بن اس ساري",
         "name_translit": "Hannad bin As Sari",
         "id": 784
       },
@@ -15518,7 +15518,7 @@
     "sanad": [
       {
         "name_ar": "الرسول محمد ﷺ",
-        "name_translit": "al-Rasūl Muḥammad ﷺ",
+        "name_translit": "Nabi Muhammad ﷺ",
         "id": 64
       },
       {
@@ -15592,7 +15592,7 @@
     "sanad": [
       {
         "name_ar": "الرسول محمد ﷺ",
-        "name_translit": "al-Rasūl Muḥammad ﷺ",
+        "name_translit": "Nabi Muhammad ﷺ",
         "id": 64
       },
       {
@@ -15606,7 +15606,7 @@
         "id": 439
       },
       {
-        "name_ar": "واهب بن بايان",
+        "name_ar": "وهب بن بايان",
         "name_translit": "Wahb bin Bayan",
         "id": 2326
       },
@@ -15616,7 +15616,7 @@
         "id": 531
       },
       {
-        "name_ar": "سولايمان ال ا'ماش",
+        "name_ar": "سليمان ال ا'ماش",
         "name_translit": "Sulaiman Al A'masy",
         "id": 1177
       },
@@ -15636,7 +15636,7 @@
         "id": 13844
       },
       {
-        "name_ar": "واهب",
+        "name_ar": "وهب",
         "name_translit": "Wahb",
         "id": 2612
       }
@@ -15759,8 +15759,8 @@
     ],
     "sanad": [
       {
-        "name_ar": "رسول الله صلى الله عليه وسلم",
-        "name_translit": "Rasūl Allāh ṣallá Allāh ʻalayhi wa-sallam",
+        "name_ar": "الرسول محمد ﷺ",
+        "name_translit": "Nabi Muhammad ﷺ",
         "id": 10584
       },
       {
@@ -15829,7 +15829,7 @@
     "sanad": [
       {
         "name_ar": "الرسول محمد ﷺ",
-        "name_translit": "al-Rasūl Muḥammad ﷺ",
+        "name_translit": "Nabi Muhammad ﷺ",
         "id": 64
       },
       {
@@ -15907,8 +15907,8 @@
     ],
     "sanad": [
       {
-        "name_ar": "رسول الله صلى الله عليه وسلم",
-        "name_translit": "Rasūl Allāh ṣallá Allāh ʻalayhi wa-sallam",
+        "name_ar": "الرسول محمد ﷺ",
+        "name_translit": "Nabi Muhammad ﷺ",
         "id": 10584
       },
       {
@@ -15977,17 +15977,17 @@
     "sanad": [
       {
         "name_ar": "الرسول محمد ﷺ",
-        "name_translit": "al-Rasūl Muḥammad ﷺ",
+        "name_translit": "Nabi Muhammad ﷺ",
         "id": 64
       },
       {
-        "name_ar": "'ابدوللاه بن ماسلاماه",
+        "name_ar": "'ابدوللاه بن مسلمة",
         "name_translit": "'Abdullah bin Maslamah",
         "id": 3138
       },
       {
-        "name_ar": "مالك",
-        "name_translit": "Mālik",
+        "name_ar": "مالك بن أنس",
+        "name_translit": "Mālik bin Anas",
         "id": 10547
       },
       {
@@ -15996,7 +15996,7 @@
         "id": 13280
       },
       {
-        "name_ar": "ساليم بن ابدوللاه",
+        "name_ar": "سالم بن عبد الله",
         "name_translit": "Salim bin Abdullah",
         "id": 1389
       },
@@ -16106,7 +16106,7 @@
     "sanad": [
       {
         "name_ar": "الرسول محمد ﷺ",
-        "name_translit": "al-Rasūl Muḥammad ﷺ",
+        "name_translit": "Nabi Muhammad ﷺ",
         "id": 64
       },
       {
@@ -16120,8 +16120,8 @@
         "id": 14998
       },
       {
-        "name_ar": "أبو يصاق",
-        "name_translit": "Abu Ishaq",
+        "name_ar": "أبو إسحاق السبيعي",
+        "name_translit": "Abu Ishaq as-Sabi'i",
         "id": 501
       },
       {
@@ -16175,7 +16175,7 @@
     "sanad": [
       {
         "name_ar": "الرسول محمد ﷺ",
-        "name_translit": "al-Rasūl Muḥammad ﷺ",
+        "name_translit": "Nabi Muhammad ﷺ",
         "id": 64
       },
       {
@@ -16184,8 +16184,8 @@
         "id": 14999
       },
       {
-        "name_ar": "أبو وساماه",
-        "name_translit": "Abu Usamah",
+        "name_ar": "أبو أسامة حماد بن أسامة",
+        "name_translit": "Abu Usamah Hammad bin Usamah",
         "id": 527
       },
       {
@@ -16194,8 +16194,8 @@
         "id": 10827
       },
       {
-        "name_ar": "أبو يصاق",
-        "name_translit": "Abu Ishaq",
+        "name_ar": "أبو إسحاق السبيعي",
+        "name_translit": "Abu Ishaq as-Sabi'i",
         "id": 501
       },
       {
@@ -16253,12 +16253,12 @@
         "id": 12420
       },
       {
-        "name_ar": "موسادداد",
-        "name_translit": "Musaddad",
+        "name_ar": "مسدد بن مسرهد",
+        "name_translit": "Musaddad bin Musarhad",
         "id": 2758
       },
       {
-        "name_ar": "ياهيا",
+        "name_ar": "يحيى",
         "name_translit": "Yahya",
         "id": 376
       },
@@ -16323,12 +16323,12 @@
     "sanad": [
       {
         "name_ar": "الرسول محمد ﷺ",
-        "name_translit": "al-Rasūl Muḥammad ﷺ",
+        "name_translit": "Nabi Muhammad ﷺ",
         "id": 64
       },
       {
-        "name_ar": "موسادداد",
-        "name_translit": "Musaddad",
+        "name_ar": "مسدد بن مسرهد",
+        "name_translit": "Musaddad bin Musarhad",
         "id": 2758
       },
       {
@@ -16342,13 +16342,13 @@
         "id": 2432
       },
       {
-        "name_ar": "اياهنيا",
+        "name_ar": "أبوه",
         "name_translit": "Ayahnya",
         "id": 407
       },
       {
         "name_ar": "عبد الله بن عمر",
-        "name_translit": "‘Abd Allāh ibn ‘Umar",
+        "name_translit": "'Abd Allāh ibn 'Umar",
         "id": 6165
       },
       {
@@ -16406,8 +16406,8 @@
         "id": 11515
       },
       {
-        "name_ar": "موسادداد",
-        "name_translit": "Musaddad",
+        "name_ar": "مسدد بن مسرهد",
+        "name_translit": "Musaddad bin Musarhad",
         "id": 2758
       },
       {
@@ -16486,7 +16486,7 @@
     "sanad": [
       {
         "name_ar": "الرسول محمد ﷺ",
-        "name_translit": "al-Rasūl Muḥammad ﷺ",
+        "name_translit": "Nabi Muhammad ﷺ",
         "id": 64
       },
       {
@@ -16569,13 +16569,13 @@
     ],
     "sanad": [
       {
-        "name_ar": "النبي محمد",
-        "name_translit": "al-Nabī Muḥammad",
+        "name_ar": "الرسول محمد ﷺ",
+        "name_translit": "Nabi Muhammad ﷺ",
         "id": 10471
       },
       {
-        "name_ar": "موسادداد",
-        "name_translit": "Musaddad",
+        "name_ar": "مسدد بن مسرهد",
+        "name_translit": "Musaddad bin Musarhad",
         "id": 2758
       },
       {
@@ -16638,8 +16638,8 @@
     ],
     "sanad": [
       {
-        "name_ar": "رسول الله صلى الله عليه وسلم",
-        "name_translit": "Rasūl Allāh ṣallá Allāh ʻalayhi wa-sallam",
+        "name_ar": "الرسول محمد ﷺ",
+        "name_translit": "Nabi Muhammad ﷺ",
         "id": 10584
       },
       {
@@ -16648,8 +16648,8 @@
         "id": 12880
       },
       {
-        "name_ar": "أبو وساماه",
-        "name_translit": "Abu Usamah",
+        "name_ar": "أبو أسامة حماد بن أسامة",
+        "name_translit": "Abu Usamah Hammad bin Usamah",
         "id": 527
       },
       {
@@ -16708,7 +16708,7 @@
     "sanad": [
       {
         "name_ar": "الرسول محمد ﷺ",
-        "name_translit": "al-Rasūl Muḥammad ﷺ",
+        "name_translit": "Nabi Muhammad ﷺ",
         "id": 64
       },
       {
@@ -16777,7 +16777,7 @@
     "sanad": [
       {
         "name_ar": "الرسول محمد ﷺ",
-        "name_translit": "al-Rasūl Muḥammad ﷺ",
+        "name_translit": "Nabi Muhammad ﷺ",
         "id": 64
       },
       {
@@ -16841,7 +16841,7 @@
     "sanad": [
       {
         "name_ar": "الرسول محمد ﷺ",
-        "name_translit": "al-Rasūl Muḥammad ﷺ",
+        "name_translit": "Nabi Muhammad ﷺ",
         "id": 64
       },
       {
@@ -16910,7 +16910,7 @@
     "sanad": [
       {
         "name_ar": "الرسول محمد ﷺ",
-        "name_translit": "al-Rasūl Muḥammad ﷺ",
+        "name_translit": "Nabi Muhammad ﷺ",
         "id": 64
       },
       {
@@ -16984,7 +16984,7 @@
     "sanad": [
       {
         "name_ar": "الرسول محمد ﷺ",
-        "name_translit": "al-Rasūl Muḥammad ﷺ",
+        "name_translit": "Nabi Muhammad ﷺ",
         "id": 64
       },
       {
@@ -17013,8 +17013,8 @@
         "id": 10
       },
       {
-        "name_ar": "عائشة",
-        "name_translit": "ʻĀʼishah",
+        "name_ar": "عائشة بنت أبي بكر",
+        "name_translit": "‘Ā’isyah bint Abī Bakr",
         "id": 10506
       }
     ],
@@ -17058,7 +17058,7 @@
     "sanad": [
       {
         "name_ar": "الرسول محمد ﷺ",
-        "name_translit": "al-Rasūl Muḥammad ﷺ",
+        "name_translit": "Nabi Muhammad ﷺ",
         "id": 64
       },
       {
@@ -17082,7 +17082,7 @@
         "id": 10663
       },
       {
-        "name_ar": "ياهيا",
+        "name_ar": "يحيى",
         "name_translit": "Yahya",
         "id": 376
       },
@@ -17131,8 +17131,8 @@
     ],
     "sanad": [
       {
-        "name_ar": "رسول الله صلى الله عليه وسلم",
-        "name_translit": "Rasūl Allāh ṣallá Allāh ʻalayhi wa-sallam",
+        "name_ar": "الرسول محمد ﷺ",
+        "name_translit": "Nabi Muhammad ﷺ",
         "id": 10584
       },
       {
@@ -17265,7 +17265,7 @@
     "sanad": [
       {
         "name_ar": "الرسول محمد ﷺ",
-        "name_translit": "al-Rasūl Muḥammad ﷺ",
+        "name_translit": "Nabi Muhammad ﷺ",
         "id": 64
       },
       {
@@ -17339,7 +17339,7 @@
     "sanad": [
       {
         "name_ar": "الرسول محمد ﷺ",
-        "name_translit": "al-Rasūl Muḥammad ﷺ",
+        "name_translit": "Nabi Muhammad ﷺ",
         "id": 64
       },
       {
@@ -17363,8 +17363,8 @@
         "id": 10827
       },
       {
-        "name_ar": "موسادداد",
-        "name_translit": "Musaddad",
+        "name_ar": "مسدد بن مسرهد",
+        "name_translit": "Musaddad bin Musarhad",
         "id": 2758
       }
     ],
@@ -17408,7 +17408,7 @@
     "sanad": [
       {
         "name_ar": "الرسول محمد ﷺ",
-        "name_translit": "al-Rasūl Muḥammad ﷺ",
+        "name_translit": "Nabi Muhammad ﷺ",
         "id": 64
       },
       {
@@ -17476,12 +17476,12 @@
         "id": 12420
       },
       {
-        "name_ar": "موسادداد",
-        "name_translit": "Musaddad",
+        "name_ar": "مسدد بن مسرهد",
+        "name_translit": "Musaddad bin Musarhad",
         "id": 2758
       },
       {
-        "name_ar": "ياهيا",
+        "name_ar": "يحيى",
         "name_translit": "Yahya",
         "id": 376
       },
@@ -17541,7 +17541,7 @@
     "sanad": [
       {
         "name_ar": "الرسول محمد ﷺ",
-        "name_translit": "al-Rasūl Muḥammad ﷺ",
+        "name_translit": "Nabi Muhammad ﷺ",
         "id": 64
       },
       {
@@ -17615,7 +17615,7 @@
     "sanad": [
       {
         "name_ar": "الرسول محمد ﷺ",
-        "name_translit": "al-Rasūl Muḥammad ﷺ",
+        "name_translit": "Nabi Muhammad ﷺ",
         "id": 64
       },
       {
@@ -17624,7 +17624,7 @@
         "id": 484
       },
       {
-        "name_ar": "يبراهيم بن نافي'",
+        "name_ar": "إبراهيم بن نافي'",
         "name_translit": "Ibrahim bin Nafi'",
         "id": 953
       },
@@ -17634,7 +17634,7 @@
         "id": 1396
       },
       {
-        "name_ar": "اياهنيا",
+        "name_ar": "أبوه",
         "name_translit": "Ayahnya",
         "id": 407
       },
@@ -17683,8 +17683,8 @@
     ],
     "sanad": [
       {
-        "name_ar": "رسول الله صلى الله عليه وسلم",
-        "name_translit": "Rasūl Allāh ṣallá Allāh ʻalayhi wa-sallam",
+        "name_ar": "الرسول محمد ﷺ",
+        "name_translit": "Nabi Muhammad ﷺ",
         "id": 10584
       },
       {
@@ -17748,7 +17748,7 @@
     "sanad": [
       {
         "name_ar": "الرسول محمد ﷺ",
-        "name_translit": "al-Rasūl Muḥammad ﷺ",
+        "name_translit": "Nabi Muhammad ﷺ",
         "id": 64
       },
       {
@@ -17762,8 +17762,8 @@
         "id": 15021
       },
       {
-        "name_ar": "يكريماه",
-        "name_translit": "Ikrimah",
+        "name_ar": "عكرمة مولى ابن عباس",
+        "name_translit": "'Ikrimah Mawlá Ibn 'Abbās",
         "id": 1056
       },
       {
@@ -17812,7 +17812,7 @@
     "sanad": [
       {
         "name_ar": "الرسول محمد ﷺ",
-        "name_translit": "al-Rasūl Muḥammad ﷺ",
+        "name_translit": "Nabi Muhammad ﷺ",
         "id": 64
       },
       {
@@ -17881,7 +17881,7 @@
     "sanad": [
       {
         "name_ar": "الرسول محمد ﷺ",
-        "name_translit": "al-Rasūl Muḥammad ﷺ",
+        "name_translit": "Nabi Muhammad ﷺ",
         "id": 64
       },
       {
@@ -17945,7 +17945,7 @@
     "sanad": [
       {
         "name_ar": "الرسول محمد ﷺ",
-        "name_translit": "al-Rasūl Muḥammad ﷺ",
+        "name_translit": "Nabi Muhammad ﷺ",
         "id": 64
       },
       {
@@ -17969,8 +17969,8 @@
         "id": 11448
       },
       {
-        "name_ar": "موسادداد",
-        "name_translit": "Musaddad",
+        "name_ar": "مسدد بن مسرهد",
+        "name_translit": "Musaddad bin Musarhad",
         "id": 2758
       }
     ],
@@ -18014,7 +18014,7 @@
     "sanad": [
       {
         "name_ar": "الرسول محمد ﷺ",
-        "name_translit": "al-Rasūl Muḥammad ﷺ",
+        "name_translit": "Nabi Muhammad ﷺ",
         "id": 64
       },
       {
@@ -18038,7 +18038,7 @@
         "id": 10663
       },
       {
-        "name_ar": "ياهيا",
+        "name_ar": "يحيى",
         "name_translit": "Yahya",
         "id": 376
       },
@@ -18088,7 +18088,7 @@
     "sanad": [
       {
         "name_ar": "الرسول محمد ﷺ",
-        "name_translit": "al-Rasūl Muḥammad ﷺ",
+        "name_translit": "Nabi Muhammad ﷺ",
         "id": 64
       },
       {
@@ -18102,8 +18102,8 @@
         "id": 10500
       },
       {
-        "name_ar": "أبو وساماه",
-        "name_translit": "Abu Usamah",
+        "name_ar": "أبو أسامة حماد بن أسامة",
+        "name_translit": "Abu Usamah Hammad bin Usamah",
         "id": 527
       },
       {
@@ -18112,8 +18112,8 @@
         "id": 164
       },
       {
-        "name_ar": "نافع",
-        "name_translit": "Nāfiʻ",
+        "name_ar": "نافع مولى ابن عمر",
+        "name_translit": "Nāfi‘ Mawlá Ibn ‘Umar",
         "id": 10899
       },
       {
@@ -18162,7 +18162,7 @@
     "sanad": [
       {
         "name_ar": "الرسول محمد ﷺ",
-        "name_translit": "al-Rasūl Muḥammad ﷺ",
+        "name_translit": "Nabi Muhammad ﷺ",
         "id": 64
       },
       {
@@ -18196,8 +18196,8 @@
         "id": 10850
       },
       {
-        "name_ar": "موسادداد",
-        "name_translit": "Musaddad",
+        "name_ar": "مسدد بن مسرهد",
+        "name_translit": "Musaddad bin Musarhad",
         "id": 2758
       }
     ],
@@ -18241,7 +18241,7 @@
     "sanad": [
       {
         "name_ar": "الرسول محمد ﷺ",
-        "name_translit": "al-Rasūl Muḥammad ﷺ",
+        "name_translit": "Nabi Muhammad ﷺ",
         "id": 64
       },
       {
@@ -18250,17 +18250,17 @@
         "id": 14292
       },
       {
-        "name_ar": "زوهاير",
+        "name_ar": "زهير",
         "name_translit": "Zuhair",
         "id": 502
       },
       {
-        "name_ar": "أبو يصاق",
-        "name_translit": "Abu Ishaq",
+        "name_ar": "أبو إسحاق السبيعي",
+        "name_translit": "Abu Ishaq as-Sabi'i",
         "id": 501
       },
       {
-        "name_ar": "هاريثاه بن واهب ال خوزا'ي",
+        "name_ar": "هاريثاه بن وهب ال خوزا'ي",
         "name_translit": "Haritsah bin Wahb Al Khuza'i",
         "id": 2370
       }
@@ -18305,7 +18305,7 @@
     "sanad": [
       {
         "name_ar": "الرسول محمد ﷺ",
-        "name_translit": "al-Rasūl Muḥammad ﷺ",
+        "name_translit": "Nabi Muhammad ﷺ",
         "id": 64
       },
       {
@@ -18374,7 +18374,7 @@
     "sanad": [
       {
         "name_ar": "الرسول محمد ﷺ",
-        "name_translit": "al-Rasūl Muḥammad ﷺ",
+        "name_translit": "Nabi Muhammad ﷺ",
         "id": 64
       },
       {
@@ -18383,7 +18383,7 @@
         "id": 15034
       },
       {
-        "name_ar": "واهب بن بايان",
+        "name_ar": "وهب بن بايان",
         "name_translit": "Wahb bin Bayan",
         "id": 2326
       },
@@ -18398,7 +18398,7 @@
         "id": 4551
       },
       {
-        "name_ar": "سولايمان بن امر بن ال اهواص",
+        "name_ar": "سليمان بن امر بن ال اهواص",
         "name_translit": "Sulaiman bin Amr bin Al Ahwash",
         "id": 8229
       },
@@ -18467,8 +18467,8 @@
         "id": 7329
       },
       {
-        "name_ar": "نافع",
-        "name_translit": "Nāfiʻ",
+        "name_ar": "نافع مولى ابن عمر",
+        "name_translit": "Nāfi‘ Mawlá Ibn ‘Umar",
         "id": 10899
       },
       {
@@ -18522,7 +18522,7 @@
     "sanad": [
       {
         "name_ar": "الرسول محمد ﷺ",
-        "name_translit": "al-Rasūl Muḥammad ﷺ",
+        "name_translit": "Nabi Muhammad ﷺ",
         "id": 64
       },
       {
@@ -18591,7 +18591,7 @@
     "sanad": [
       {
         "name_ar": "الرسول محمد ﷺ",
-        "name_translit": "al-Rasūl Muḥammad ﷺ",
+        "name_translit": "Nabi Muhammad ﷺ",
         "id": 64
       },
       {
@@ -18660,12 +18660,12 @@
     "sanad": [
       {
         "name_ar": "الرسول محمد ﷺ",
-        "name_translit": "al-Rasūl Muḥammad ﷺ",
+        "name_translit": "Nabi Muhammad ﷺ",
         "id": 64
       },
       {
-        "name_ar": "عائشة",
-        "name_translit": "ʻĀʼishah",
+        "name_ar": "عائشة بنت أبي بكر",
+        "name_translit": "‘Ā’isyah bint Abī Bakr",
         "id": 10506
       },
       {
@@ -18739,7 +18739,7 @@
     "sanad": [
       {
         "name_ar": "الرسول محمد ﷺ",
-        "name_translit": "al-Rasūl Muḥammad ﷺ",
+        "name_translit": "Nabi Muhammad ﷺ",
         "id": 64
       },
       {
@@ -18753,7 +18753,7 @@
         "id": 11626
       },
       {
-        "name_ar": "يبراهيم",
+        "name_ar": "إبراهيم",
         "name_translit": "Ibrahim",
         "id": 473
       },
@@ -18818,12 +18818,12 @@
     "sanad": [
       {
         "name_ar": "الرسول محمد ﷺ",
-        "name_translit": "al-Rasūl Muḥammad ﷺ",
+        "name_translit": "Nabi Muhammad ﷺ",
         "id": 64
       },
       {
-        "name_ar": "موسادداد",
-        "name_translit": "Musaddad",
+        "name_ar": "مسدد بن مسرهد",
+        "name_translit": "Musaddad bin Musarhad",
         "id": 2758
       },
       {
@@ -18897,7 +18897,7 @@
     "sanad": [
       {
         "name_ar": "الرسول محمد ﷺ",
-        "name_translit": "al-Rasūl Muḥammad ﷺ",
+        "name_translit": "Nabi Muhammad ﷺ",
         "id": 64
       },
       {
@@ -18971,12 +18971,12 @@
     "sanad": [
       {
         "name_ar": "الرسول محمد ﷺ",
-        "name_translit": "al-Rasūl Muḥammad ﷺ",
+        "name_translit": "Nabi Muhammad ﷺ",
         "id": 64
       },
       {
-        "name_ar": "عائشة",
-        "name_translit": "ʻĀʼishah",
+        "name_ar": "عائشة بنت أبي بكر",
+        "name_translit": "‘Ā’isyah bint Abī Bakr",
         "id": 10506
       },
       {
@@ -19000,8 +19000,8 @@
         "id": 10496
       },
       {
-        "name_ar": "موسادداد",
-        "name_translit": "Musaddad",
+        "name_ar": "مسدد بن مسرهد",
+        "name_translit": "Musaddad bin Musarhad",
         "id": 2758
       }
     ],
@@ -19054,8 +19054,8 @@
         "id": 366
       },
       {
-        "name_ar": "نافع",
-        "name_translit": "Nāfiʻ",
+        "name_ar": "نافع مولى ابن عمر",
+        "name_translit": "Nāfi‘ Mawlá Ibn ‘Umar",
         "id": 10899
       },
       {
@@ -19109,7 +19109,7 @@
     "sanad": [
       {
         "name_ar": "الرسول محمد ﷺ",
-        "name_translit": "al-Rasūl Muḥammad ﷺ",
+        "name_translit": "Nabi Muhammad ﷺ",
         "id": 64
       },
       {
@@ -19128,8 +19128,8 @@
         "id": 11015
       },
       {
-        "name_ar": "نافع",
-        "name_translit": "Nāfiʻ",
+        "name_ar": "نافع مولى ابن عمر",
+        "name_translit": "Nāfi‘ Mawlá Ibn ‘Umar",
         "id": 10899
       },
       {
@@ -19178,7 +19178,7 @@
     "sanad": [
       {
         "name_ar": "الرسول محمد ﷺ",
-        "name_translit": "al-Rasūl Muḥammad ﷺ",
+        "name_translit": "Nabi Muhammad ﷺ",
         "id": 64
       },
       {
@@ -19247,7 +19247,7 @@
     "sanad": [
       {
         "name_ar": "الرسول محمد ﷺ",
-        "name_translit": "al-Rasūl Muḥammad ﷺ",
+        "name_translit": "Nabi Muhammad ﷺ",
         "id": 64
       },
       {
@@ -19256,8 +19256,8 @@
         "id": 18
       },
       {
-        "name_ar": "يكريماه",
-        "name_translit": "Ikrimah",
+        "name_ar": "عكرمة مولى ابن عباس",
+        "name_translit": "'Ikrimah Mawlá Ibn 'Abbās",
         "id": 1056
       },
       {
@@ -19316,7 +19316,7 @@
     "sanad": [
       {
         "name_ar": "الرسول محمد ﷺ",
-        "name_translit": "al-Rasūl Muḥammad ﷺ",
+        "name_translit": "Nabi Muhammad ﷺ",
         "id": 64
       },
       {
@@ -19390,7 +19390,7 @@
     "sanad": [
       {
         "name_ar": "الرسول محمد ﷺ",
-        "name_translit": "al-Rasūl Muḥammad ﷺ",
+        "name_translit": "Nabi Muhammad ﷺ",
         "id": 64
       },
       {
@@ -19543,7 +19543,7 @@
     "sanad": [
       {
         "name_ar": "الرسول محمد ﷺ",
-        "name_translit": "al-Rasūl Muḥammad ﷺ",
+        "name_translit": "Nabi Muhammad ﷺ",
         "id": 64
       },
       {
@@ -19622,7 +19622,7 @@
     "sanad": [
       {
         "name_ar": "الرسول محمد ﷺ",
-        "name_translit": "al-Rasūl Muḥammad ﷺ",
+        "name_translit": "Nabi Muhammad ﷺ",
         "id": 64
       },
       {
@@ -19691,7 +19691,7 @@
     "sanad": [
       {
         "name_ar": "الرسول محمد ﷺ",
-        "name_translit": "al-Rasūl Muḥammad ﷺ",
+        "name_translit": "Nabi Muhammad ﷺ",
         "id": 64
       },
       {
@@ -19765,12 +19765,12 @@
     "sanad": [
       {
         "name_ar": "الرسول محمد ﷺ",
-        "name_translit": "al-Rasūl Muḥammad ﷺ",
+        "name_translit": "Nabi Muhammad ﷺ",
         "id": 64
       },
       {
-        "name_ar": "موسادداد",
-        "name_translit": "Musaddad",
+        "name_ar": "مسدد بن مسرهد",
+        "name_translit": "Musaddad bin Musarhad",
         "id": 2758
       },
       {
@@ -19784,7 +19784,7 @@
         "id": 1452
       },
       {
-        "name_ar": "باكر بن ابدوللاه",
+        "name_ar": "باكر بن عبد الله",
         "name_translit": "Bakr bin Abdullah",
         "id": 4558
       },
@@ -19834,12 +19834,12 @@
     "sanad": [
       {
         "name_ar": "الرسول محمد ﷺ",
-        "name_translit": "al-Rasūl Muḥammad ﷺ",
+        "name_translit": "Nabi Muhammad ﷺ",
         "id": 64
       },
       {
-        "name_ar": "عائشة",
-        "name_translit": "ʻĀʼishah",
+        "name_ar": "عائشة بنت أبي بكر",
+        "name_translit": "‘Ā’isyah bint Abī Bakr",
         "id": 10506
       },
       {
@@ -19917,8 +19917,8 @@
         "id": 10811
       },
       {
-        "name_ar": "أبو يصاق",
-        "name_translit": "Abu Ishaq",
+        "name_ar": "أبو إسحاق السبيعي",
+        "name_translit": "Abu Ishaq as-Sabi'i",
         "id": 501
       },
       {
@@ -19972,7 +19972,7 @@
     "sanad": [
       {
         "name_ar": "الرسول محمد ﷺ",
-        "name_translit": "al-Rasūl Muḥammad ﷺ",
+        "name_translit": "Nabi Muhammad ﷺ",
         "id": 64
       },
       {
@@ -19996,8 +19996,8 @@
         "id": 10557
       },
       {
-        "name_ar": "يكريماه",
-        "name_translit": "Ikrimah",
+        "name_ar": "عكرمة مولى ابن عباس",
+        "name_translit": "'Ikrimah Mawlá Ibn 'Abbās",
         "id": 1056
       },
       {
@@ -20046,7 +20046,7 @@
     "sanad": [
       {
         "name_ar": "الرسول محمد ﷺ",
-        "name_translit": "al-Rasūl Muḥammad ﷺ",
+        "name_translit": "Nabi Muhammad ﷺ",
         "id": 64
       },
       {
@@ -20119,8 +20119,8 @@
     ],
     "sanad": [
       {
-        "name_ar": "رسول الله صلى الله عليه وسلم",
-        "name_translit": "Rasūl Allāh ṣallá Allāh ʻalayhi wa-sallam",
+        "name_ar": "الرسول محمد ﷺ",
+        "name_translit": "Nabi Muhammad ﷺ",
         "id": 10584
       },
       {
@@ -20193,8 +20193,8 @@
     ],
     "sanad": [
       {
-        "name_ar": "النبي محمد",
-        "name_translit": "al-Nabī Muḥammad",
+        "name_ar": "الرسول محمد ﷺ",
+        "name_translit": "Nabi Muhammad ﷺ",
         "id": 10471
       },
       {
@@ -20263,7 +20263,7 @@
     "sanad": [
       {
         "name_ar": "الرسول محمد ﷺ",
-        "name_translit": "al-Rasūl Muḥammad ﷺ",
+        "name_translit": "Nabi Muhammad ﷺ",
         "id": 64
       },
       {
@@ -20342,7 +20342,7 @@
     "sanad": [
       {
         "name_ar": "الرسول محمد ﷺ",
-        "name_translit": "al-Rasūl Muḥammad ﷺ",
+        "name_translit": "Nabi Muhammad ﷺ",
         "id": 64
       },
       {
@@ -20351,8 +20351,8 @@
         "id": 366
       },
       {
-        "name_ar": "نافع",
-        "name_translit": "Nāfiʻ",
+        "name_ar": "نافع مولى ابن عمر",
+        "name_translit": "Nāfi‘ Mawlá Ibn ‘Umar",
         "id": 10899
       },
       {
@@ -20411,7 +20411,7 @@
     "sanad": [
       {
         "name_ar": "الرسول محمد ﷺ",
-        "name_translit": "al-Rasūl Muḥammad ﷺ",
+        "name_translit": "Nabi Muhammad ﷺ",
         "id": 64
       },
       {
@@ -20420,7 +20420,7 @@
         "id": 2352
       },
       {
-        "name_ar": "ياهيا بن ما'ين",
+        "name_ar": "يحيى بن ما'ين",
         "name_translit": "Yahya bin Ma'in",
         "id": 1267
       },
@@ -20430,22 +20430,22 @@
         "id": 843
       },
       {
-        "name_ar": "أبو 'وبايداه بن ابدوللاه بن زام'اه",
+        "name_ar": "أبو 'وبايداه بن عبد الله بن زام'اه",
         "name_translit": "Abu 'Ubaidah bin Abdullah bin Zam'ah",
         "id": 3649
       },
       {
-        "name_ar": "اياهنيا",
+        "name_ar": "أبوه",
         "name_translit": "Ayahnya",
         "id": 407
       },
       {
-        "name_ar": "يبونيا زايناب بنت أبو سالاماه",
+        "name_ar": "يبونيا زايناب بنت أبو سلمة",
         "name_translit": "Ibunya Zainab binti Abu Salamah",
         "id": 12595
       },
       {
-        "name_ar": "وممو سالاماه",
+        "name_ar": "أم سلمة",
         "name_translit": "Umm Salamah",
         "id": 858
       }
@@ -20490,12 +20490,12 @@
     "sanad": [
       {
         "name_ar": "الرسول محمد ﷺ",
-        "name_translit": "al-Rasūl Muḥammad ﷺ",
+        "name_translit": "Nabi Muhammad ﷺ",
         "id": 64
       },
       {
-        "name_ar": "عائشة",
-        "name_translit": "ʻĀʼishah",
+        "name_ar": "عائشة بنت أبي بكر",
+        "name_translit": "‘Ā’isyah bint Abī Bakr",
         "id": 10506
       },
       {
@@ -20573,8 +20573,8 @@
         "id": 13519
       },
       {
-        "name_ar": "ابن واهب",
-        "name_translit": "Ibn Wahb",
+        "name_ar": "عبد الله بن وهب",
+        "name_translit": "Abdullah bin Wahb",
         "id": 7327
       },
       {
@@ -20633,7 +20633,7 @@
     "sanad": [
       {
         "name_ar": "الرسول محمد ﷺ",
-        "name_translit": "al-Rasūl Muḥammad ﷺ",
+        "name_translit": "Nabi Muhammad ﷺ",
         "id": 64
       },
       {
@@ -20702,7 +20702,7 @@
     "sanad": [
       {
         "name_ar": "الرسول محمد ﷺ",
-        "name_translit": "al-Rasūl Muḥammad ﷺ",
+        "name_translit": "Nabi Muhammad ﷺ",
         "id": 64
       },
       {
@@ -20771,7 +20771,7 @@
     "sanad": [
       {
         "name_ar": "الرسول محمد ﷺ",
-        "name_translit": "al-Rasūl Muḥammad ﷺ",
+        "name_translit": "Nabi Muhammad ﷺ",
         "id": 64
       },
       {
@@ -20795,7 +20795,7 @@
         "id": 2287
       },
       {
-        "name_ar": "ال هاريث بن ابدوللاه بن اوس",
+        "name_ar": "ال هاريث بن عبد الله بن اوس",
         "name_translit": "Al Harits bin Abdullah bin Aus",
         "id": 8074
       }
@@ -20839,17 +20839,17 @@
     ],
     "sanad": [
       {
-        "name_ar": "رسول الله صلى الله عليه وسلم",
-        "name_translit": "Rasūl Allāh ṣallá Allāh ʻalayhi wa-sallam",
+        "name_ar": "الرسول محمد ﷺ",
+        "name_translit": "Nabi Muhammad ﷺ",
         "id": 10584
       },
       {
-        "name_ar": "عائشة",
-        "name_translit": "ʻĀʼishah",
+        "name_ar": "عائشة بنت أبي بكر",
+        "name_translit": "‘Ā’isyah bint Abī Bakr",
         "id": 10506
       },
       {
-        "name_ar": "القاسيم",
+        "name_ar": "القاسم",
         "name_translit": "Al-Qasim",
         "id": 1461
       },
@@ -20908,17 +20908,17 @@
     ],
     "sanad": [
       {
-        "name_ar": "النبي محمد",
-        "name_translit": "al-Nabī Muḥammad",
+        "name_ar": "الرسول محمد ﷺ",
+        "name_translit": "Nabi Muhammad ﷺ",
         "id": 10471
       },
       {
-        "name_ar": "عائشة",
-        "name_translit": "ʻĀʼishah",
+        "name_ar": "عائشة بنت أبي بكر",
+        "name_translit": "‘Ā’isyah bint Abī Bakr",
         "id": 10506
       },
       {
-        "name_ar": "القاسيم",
+        "name_ar": "القاسم",
         "name_translit": "Al-Qasim",
         "id": 1461
       },
@@ -20977,8 +20977,8 @@
     ],
     "sanad": [
       {
-        "name_ar": "رسول الله صلى الله عليه وسلم",
-        "name_translit": "Rasūl Allāh ṣallá Allāh ʻalayhi wa-sallam",
+        "name_ar": "الرسول محمد ﷺ",
+        "name_translit": "Nabi Muhammad ﷺ",
         "id": 10584
       },
       {
@@ -21052,7 +21052,7 @@
     "sanad": [
       {
         "name_ar": "الرسول محمد ﷺ",
-        "name_translit": "al-Rasūl Muḥammad ﷺ",
+        "name_translit": "Nabi Muhammad ﷺ",
         "id": 64
       },
       {
@@ -21121,7 +21121,7 @@
     "sanad": [
       {
         "name_ar": "الرسول محمد ﷺ",
-        "name_translit": "al-Rasūl Muḥammad ﷺ",
+        "name_translit": "Nabi Muhammad ﷺ",
         "id": 64
       },
       {
@@ -21155,8 +21155,8 @@
         "id": 11058
       },
       {
-        "name_ar": "موسادداد",
-        "name_translit": "Musaddad",
+        "name_ar": "مسدد بن مسرهد",
+        "name_translit": "Musaddad bin Musarhad",
         "id": 2758
       }
     ],
@@ -21200,7 +21200,7 @@
     "sanad": [
       {
         "name_ar": "الرسول محمد ﷺ",
-        "name_translit": "al-Rasūl Muḥammad ﷺ",
+        "name_translit": "Nabi Muhammad ﷺ",
         "id": 64
       },
       {
@@ -21288,7 +21288,7 @@
         "id": 15063
       },
       {
-        "name_ar": "هامماد",
+        "name_ar": "حماد",
         "name_translit": "Hammad",
         "id": 530
       },
@@ -21308,8 +21308,8 @@
         "id": 518
       },
       {
-        "name_ar": "نافع",
-        "name_translit": "Nāfiʻ",
+        "name_ar": "نافع مولى ابن عمر",
+        "name_translit": "Nāfi‘ Mawlá Ibn ‘Umar",
         "id": 10899
       },
       {
@@ -21357,8 +21357,8 @@
     ],
     "sanad": [
       {
-        "name_ar": "النبي محمد",
-        "name_translit": "al-Nabī Muḥammad",
+        "name_ar": "الرسول محمد ﷺ",
+        "name_translit": "Nabi Muhammad ﷺ",
         "id": 10471
       },
       {
@@ -21377,8 +21377,8 @@
         "id": 10836
       },
       {
-        "name_ar": "نافع",
-        "name_translit": "Nāfiʻ",
+        "name_ar": "نافع مولى ابن عمر",
+        "name_translit": "Nāfi‘ Mawlá Ibn ‘Umar",
         "id": 10899
       },
       {
@@ -21442,7 +21442,7 @@
     "sanad": [
       {
         "name_ar": "الرسول محمد ﷺ",
-        "name_translit": "al-Rasūl Muḥammad ﷺ",
+        "name_translit": "Nabi Muhammad ﷺ",
         "id": 64
       },
       {
@@ -21461,8 +21461,8 @@
         "id": 10548
       },
       {
-        "name_ar": "مالك",
-        "name_translit": "Mālik",
+        "name_ar": "مالك بن أنس",
+        "name_translit": "Mālik bin Anas",
         "id": 10547
       },
       {
@@ -21511,7 +21511,7 @@
     "sanad": [
       {
         "name_ar": "الرسول محمد ﷺ",
-        "name_translit": "al-Rasūl Muḥammad ﷺ",
+        "name_translit": "Nabi Muhammad ﷺ",
         "id": 64
       },
       {
@@ -21580,7 +21580,7 @@
     "sanad": [
       {
         "name_ar": "الرسول محمد ﷺ",
-        "name_translit": "al-Rasūl Muḥammad ﷺ",
+        "name_translit": "Nabi Muhammad ﷺ",
         "id": 64
       },
       {
@@ -21649,7 +21649,7 @@
     "sanad": [
       {
         "name_ar": "الرسول محمد ﷺ",
-        "name_translit": "al-Rasūl Muḥammad ﷺ",
+        "name_translit": "Nabi Muhammad ﷺ",
         "id": 64
       },
       {
@@ -21673,8 +21673,8 @@
         "id": 10429
       },
       {
-        "name_ar": "أبو سالاماه",
-        "name_translit": "Abu Salamah",
+        "name_ar": "أبو سلمة بن عبد الرحمن",
+        "name_translit": "Abu Salamah bin Abdurrahman",
         "id": 380
       },
       {
@@ -21723,7 +21723,7 @@
     "sanad": [
       {
         "name_ar": "الرسول محمد ﷺ",
-        "name_translit": "al-Rasūl Muḥammad ﷺ",
+        "name_translit": "Nabi Muhammad ﷺ",
         "id": 64
       },
       {
@@ -21802,11 +21802,11 @@
     "sanad": [
       {
         "name_ar": "الرسول محمد ﷺ",
-        "name_translit": "al-Rasūl Muḥammad ﷺ",
+        "name_translit": "Nabi Muhammad ﷺ",
         "id": 64
       },
       {
-        "name_ar": "ال هاسان بن 'الي",
+        "name_ar": "ال حسن بن 'الي",
         "name_translit": "Al Hasan bin 'Ali",
         "id": 2564
       },
@@ -21876,7 +21876,7 @@
     "sanad": [
       {
         "name_ar": "الرسول محمد ﷺ",
-        "name_translit": "al-Rasūl Muḥammad ﷺ",
+        "name_translit": "Nabi Muhammad ﷺ",
         "id": 64
       },
       {
@@ -21949,8 +21949,8 @@
     ],
     "sanad": [
       {
-        "name_ar": "رسول الله صلى الله عليه وسلم",
-        "name_translit": "Rasūl Allāh ṣallá Allāh ʻalayhi wa-sallam",
+        "name_ar": "الرسول محمد ﷺ",
+        "name_translit": "Nabi Muhammad ﷺ",
         "id": 10584
       },
       {
@@ -22033,13 +22033,13 @@
         "id": 13293
       },
       {
-        "name_ar": "مالك",
-        "name_translit": "Mālik",
+        "name_ar": "مالك بن أنس",
+        "name_translit": "Mālik bin Anas",
         "id": 10547
       },
       {
-        "name_ar": "نافع",
-        "name_translit": "Nāfiʻ",
+        "name_ar": "نافع مولى ابن عمر",
+        "name_translit": "Nāfi‘ Mawlá Ibn ‘Umar",
         "id": 10899
       },
       {
@@ -22162,7 +22162,7 @@
     "sanad": [
       {
         "name_ar": "الرسول محمد ﷺ",
-        "name_translit": "al-Rasūl Muḥammad ﷺ",
+        "name_translit": "Nabi Muhammad ﷺ",
         "id": 64
       },
       {
@@ -22171,8 +22171,8 @@
         "id": 18
       },
       {
-        "name_ar": "يكريماه",
-        "name_translit": "Ikrimah",
+        "name_ar": "عكرمة مولى ابن عباس",
+        "name_translit": "'Ikrimah Mawlá Ibn 'Abbās",
         "id": 1056
       },
       {
@@ -22231,7 +22231,7 @@
     "sanad": [
       {
         "name_ar": "الرسول محمد ﷺ",
-        "name_translit": "al-Rasūl Muḥammad ﷺ",
+        "name_translit": "Nabi Muhammad ﷺ",
         "id": 64
       },
       {
@@ -22304,8 +22304,8 @@
         "id": 12829
       },
       {
-        "name_ar": "موسادداد",
-        "name_translit": "Musaddad",
+        "name_ar": "مسدد بن مسرهد",
+        "name_translit": "Musaddad bin Musarhad",
         "id": 2758
       },
       {
@@ -22369,7 +22369,7 @@
     "sanad": [
       {
         "name_ar": "الرسول محمد ﷺ",
-        "name_translit": "al-Rasūl Muḥammad ﷺ",
+        "name_translit": "Nabi Muhammad ﷺ",
         "id": 64
       },
       {
@@ -22378,13 +22378,13 @@
         "id": 13981
       },
       {
-        "name_ar": "سا'يد بن مانصور",
+        "name_ar": "سعيد بن منصور",
         "name_translit": "Sa'id bin Manshur",
         "id": 5159
       },
       {
-        "name_ar": "موسادداد",
-        "name_translit": "Musaddad",
+        "name_ar": "مسدد بن مسرهد",
+        "name_translit": "Musaddad bin Musarhad",
         "id": 2758
       },
       {
@@ -22413,7 +22413,7 @@
         "id": 15084
       },
       {
-        "name_ar": "وثمان",
+        "name_ar": "عثمان",
         "name_translit": "Utsman",
         "id": 1397
       }
@@ -22458,7 +22458,7 @@
     "sanad": [
       {
         "name_ar": "الرسول محمد ﷺ",
-        "name_translit": "al-Rasūl Muḥammad ﷺ",
+        "name_translit": "Nabi Muhammad ﷺ",
         "id": 64
       },
       {
@@ -22537,7 +22537,7 @@
     "sanad": [
       {
         "name_ar": "الرسول محمد ﷺ",
-        "name_translit": "al-Rasūl Muḥammad ﷺ",
+        "name_translit": "Nabi Muhammad ﷺ",
         "id": 64
       },
       {
@@ -22610,8 +22610,8 @@
     ],
     "sanad": [
       {
-        "name_ar": "النبي محمد",
-        "name_translit": "al-Nabī Muḥammad",
+        "name_ar": "الرسول محمد ﷺ",
+        "name_translit": "Nabi Muhammad ﷺ",
         "id": 10471
       },
       {
@@ -22635,8 +22635,8 @@
         "id": 10439
       },
       {
-        "name_ar": "موسادداد",
-        "name_translit": "Musaddad",
+        "name_ar": "مسدد بن مسرهد",
+        "name_translit": "Musaddad bin Musarhad",
         "id": 2758
       }
     ],
@@ -22680,7 +22680,7 @@
     "sanad": [
       {
         "name_ar": "الرسول محمد ﷺ",
-        "name_translit": "al-Rasūl Muḥammad ﷺ",
+        "name_translit": "Nabi Muhammad ﷺ",
         "id": 64
       },
       {
@@ -22754,7 +22754,7 @@
     "sanad": [
       {
         "name_ar": "الرسول محمد ﷺ",
-        "name_translit": "al-Rasūl Muḥammad ﷺ",
+        "name_translit": "Nabi Muhammad ﷺ",
         "id": 64
       },
       {
@@ -22823,12 +22823,12 @@
     "sanad": [
       {
         "name_ar": "الرسول محمد ﷺ",
-        "name_translit": "al-Rasūl Muḥammad ﷺ",
+        "name_translit": "Nabi Muhammad ﷺ",
         "id": 64
       },
       {
-        "name_ar": "أبو سالاماه",
-        "name_translit": "Abu Salamah",
+        "name_ar": "أبو سلمة بن عبد الرحمن",
+        "name_translit": "Abu Salamah bin Abdurrahman",
         "id": 380
       },
       {
@@ -22891,8 +22891,8 @@
     ],
     "sanad": [
       {
-        "name_ar": "الرسول محمد صلى الله عليه وسلم",
-        "name_translit": "al-Rasūl Muḥammad ṣallá Allāh ʻalayhi wa-sallam",
+        "name_ar": "الرسول محمد ﷺ",
+        "name_translit": "Nabi Muhammad ﷺ",
         "id": 1
       },
       {
@@ -22966,7 +22966,7 @@
     "sanad": [
       {
         "name_ar": "الرسول محمد ﷺ",
-        "name_translit": "al-Rasūl Muḥammad ﷺ",
+        "name_translit": "Nabi Muhammad ﷺ",
         "id": 64
       },
       {
@@ -23035,16 +23035,16 @@
     "sanad": [
       {
         "name_ar": "الرسول محمد ﷺ",
-        "name_translit": "al-Rasūl Muḥammad ﷺ",
+        "name_translit": "Nabi Muhammad ﷺ",
         "id": 64
       },
       {
-        "name_ar": "موسادداد",
-        "name_translit": "Musaddad",
+        "name_ar": "مسدد بن مسرهد",
+        "name_translit": "Musaddad bin Musarhad",
         "id": 2758
       },
       {
-        "name_ar": "ياهيا",
+        "name_ar": "يحيى",
         "name_translit": "Yahya",
         "id": 376
       },
@@ -23064,8 +23064,8 @@
         "id": 819
       },
       {
-        "name_ar": "نافع",
-        "name_translit": "Nāfiʻ",
+        "name_ar": "نافع مولى ابن عمر",
+        "name_translit": "Nāfi‘ Mawlá Ibn ‘Umar",
         "id": 10899
       },
       {
@@ -23114,7 +23114,7 @@
     "sanad": [
       {
         "name_ar": "الرسول محمد ﷺ",
-        "name_translit": "al-Rasūl Muḥammad ﷺ",
+        "name_translit": "Nabi Muhammad ﷺ",
         "id": 64
       },
       {
@@ -23188,7 +23188,7 @@
     "sanad": [
       {
         "name_ar": "الرسول محمد ﷺ",
-        "name_translit": "al-Rasūl Muḥammad ﷺ",
+        "name_translit": "Nabi Muhammad ﷺ",
         "id": 64
       },
       {
@@ -23257,7 +23257,7 @@
     "sanad": [
       {
         "name_ar": "الرسول محمد ﷺ",
-        "name_translit": "al-Rasūl Muḥammad ﷺ",
+        "name_translit": "Nabi Muhammad ﷺ",
         "id": 64
       },
       {
@@ -23330,8 +23330,8 @@
     ],
     "sanad": [
       {
-        "name_ar": "رسول الله صلى الله عليه وسلم",
-        "name_translit": "Rasūl Allāh ṣallá Allāh ʻalayhi wa-sallam",
+        "name_ar": "الرسول محمد ﷺ",
+        "name_translit": "Nabi Muhammad ﷺ",
         "id": 10584
       },
       {
@@ -23340,13 +23340,13 @@
         "id": 13293
       },
       {
-        "name_ar": "مالك",
-        "name_translit": "Mālik",
+        "name_ar": "مالك بن أنس",
+        "name_translit": "Mālik bin Anas",
         "id": 10547
       },
       {
-        "name_ar": "نافع",
-        "name_translit": "Nāfiʻ",
+        "name_ar": "نافع مولى ابن عمر",
+        "name_translit": "Nāfi‘ Mawlá Ibn ‘Umar",
         "id": 10899
       },
       {
@@ -23395,7 +23395,7 @@
     "sanad": [
       {
         "name_ar": "الرسول محمد ﷺ",
-        "name_translit": "al-Rasūl Muḥammad ﷺ",
+        "name_translit": "Nabi Muhammad ﷺ",
         "id": 64
       },
       {
@@ -23409,8 +23409,8 @@
         "id": 13293
       },
       {
-        "name_ar": "مالك",
-        "name_translit": "Mālik",
+        "name_ar": "مالك بن أنس",
+        "name_translit": "Mālik bin Anas",
         "id": 10547
       }
     ],
@@ -23454,7 +23454,7 @@
     "sanad": [
       {
         "name_ar": "الرسول محمد ﷺ",
-        "name_translit": "al-Rasūl Muḥammad ﷺ",
+        "name_translit": "Nabi Muhammad ﷺ",
         "id": 64
       },
       {
@@ -23463,12 +23463,12 @@
         "id": 10680
       },
       {
-        "name_ar": "القاماه",
+        "name_ar": "علقمة",
         "name_translit": "AlQamah",
         "id": 1553
       },
       {
-        "name_ar": "يبراهيم",
+        "name_ar": "إبراهيم",
         "name_translit": "Ibrahim",
         "id": 473
       },
@@ -23557,8 +23557,8 @@
         "id": 10444
       },
       {
-        "name_ar": "موسادداد",
-        "name_translit": "Musaddad",
+        "name_ar": "مسدد بن مسرهد",
+        "name_translit": "Musaddad bin Musarhad",
         "id": 2758
       }
     ],
@@ -23602,7 +23602,7 @@
     "sanad": [
       {
         "name_ar": "الرسول محمد ﷺ",
-        "name_translit": "al-Rasūl Muḥammad ﷺ",
+        "name_translit": "Nabi Muhammad ﷺ",
         "id": 64
       },
       {
@@ -23670,8 +23670,8 @@
     ],
     "sanad": [
       {
-        "name_ar": "النبي محمد",
-        "name_translit": "al-Nabī Muḥammad",
+        "name_ar": "الرسول محمد ﷺ",
+        "name_translit": "Nabi Muhammad ﷺ",
         "id": 10471
       },
       {
@@ -23700,8 +23700,8 @@
         "id": 15109
       },
       {
-        "name_ar": "يكريماه",
-        "name_translit": "Ikrimah",
+        "name_ar": "عكرمة مولى ابن عباس",
+        "name_translit": "'Ikrimah Mawlá Ibn 'Abbās",
         "id": 1056
       },
       {
@@ -23750,7 +23750,7 @@
     "sanad": [
       {
         "name_ar": "الرسول محمد ﷺ",
-        "name_translit": "al-Rasūl Muḥammad ﷺ",
+        "name_translit": "Nabi Muhammad ﷺ",
         "id": 64
       },
       {
@@ -23824,7 +23824,7 @@
     "sanad": [
       {
         "name_ar": "الرسول محمد ﷺ",
-        "name_translit": "al-Rasūl Muḥammad ﷺ",
+        "name_translit": "Nabi Muhammad ﷺ",
         "id": 64
       },
       {
@@ -23833,7 +23833,7 @@
         "id": 15113
       },
       {
-        "name_ar": "ياهيا",
+        "name_ar": "يحيى",
         "name_translit": "Yahya",
         "id": 376
       },
@@ -23903,7 +23903,7 @@
     "sanad": [
       {
         "name_ar": "الرسول محمد ﷺ",
-        "name_translit": "al-Rasūl Muḥammad ﷺ",
+        "name_translit": "Nabi Muhammad ﷺ",
         "id": 64
       },
       {
@@ -23932,8 +23932,8 @@
         "id": 11448
       },
       {
-        "name_ar": "موسادداد",
-        "name_translit": "Musaddad",
+        "name_ar": "مسدد بن مسرهد",
+        "name_translit": "Musaddad bin Musarhad",
         "id": 2758
       },
       {
@@ -24056,7 +24056,7 @@
     "sanad": [
       {
         "name_ar": "الرسول محمد ﷺ",
-        "name_translit": "al-Rasūl Muḥammad ﷺ",
+        "name_translit": "Nabi Muhammad ﷺ",
         "id": 64
       },
       {
@@ -24134,8 +24134,8 @@
         "id": 12974
       },
       {
-        "name_ar": "مالك",
-        "name_translit": "Mālik",
+        "name_ar": "مالك بن أنس",
+        "name_translit": "Mālik bin Anas",
         "id": 10547
       },
       {
@@ -24149,8 +24149,8 @@
         "id": 12674
       },
       {
-        "name_ar": "ورواه",
-        "name_translit": "Urwah",
+        "name_ar": "عروة بن الزبير",
+        "name_translit": "'Urwah bin az-Zubair",
         "id": 507
       }
     ],
@@ -24194,7 +24194,7 @@
     "sanad": [
       {
         "name_ar": "الرسول محمد ﷺ",
-        "name_translit": "al-Rasūl Muḥammad ﷺ",
+        "name_translit": "Nabi Muhammad ﷺ",
         "id": 64
       },
       {
@@ -24203,7 +24203,7 @@
         "id": 11480
       },
       {
-        "name_ar": "وممو سالاماه",
+        "name_ar": "أم سلمة",
         "name_translit": "Umm Salamah",
         "id": 858
       },
@@ -24273,17 +24273,17 @@
     "sanad": [
       {
         "name_ar": "الرسول محمد ﷺ",
-        "name_translit": "al-Rasūl Muḥammad ﷺ",
+        "name_translit": "Nabi Muhammad ﷺ",
         "id": 64
       },
       {
-        "name_ar": "عائشة",
-        "name_translit": "ʻĀʼishah",
+        "name_ar": "عائشة بنت أبي بكر",
+        "name_translit": "‘Ā’isyah bint Abī Bakr",
         "id": 10506
       },
       {
-        "name_ar": "ورواه",
-        "name_translit": "Urwah",
+        "name_ar": "عروة بن الزبير",
+        "name_translit": "'Urwah bin az-Zubair",
         "id": 507
       },
       {
@@ -24342,7 +24342,7 @@
     "sanad": [
       {
         "name_ar": "الرسول محمد ﷺ",
-        "name_translit": "al-Rasūl Muḥammad ﷺ",
+        "name_translit": "Nabi Muhammad ﷺ",
         "id": 64
       },
       {
@@ -24351,8 +24351,8 @@
         "id": 4911
       },
       {
-        "name_ar": "شو.باه",
-        "name_translit": "Syu.bah",
+        "name_ar": "شعبة بن الحجاج",
+        "name_translit": "Syu'bah bin al-Hajjaj",
         "id": 5322
       },
       {
@@ -24366,7 +24366,7 @@
         "id": 2432
       },
       {
-        "name_ar": "اياهنيا",
+        "name_ar": "أبوه",
         "name_translit": "Ayahnya",
         "id": 407
       },
@@ -24421,7 +24421,7 @@
     "sanad": [
       {
         "name_ar": "الرسول محمد ﷺ",
-        "name_translit": "al-Rasūl Muḥammad ﷺ",
+        "name_translit": "Nabi Muhammad ﷺ",
         "id": 64
       },
       {
@@ -24430,17 +24430,17 @@
         "id": 15118
       },
       {
-        "name_ar": "سولايمان بن ال موغيراه",
+        "name_ar": "سليمان بن ال المغيرة",
         "name_translit": "Sulaiman bin Al Mughirah",
         "id": 1655
       },
       {
-        "name_ar": "أبو موسا",
+        "name_ar": "أبو موسى",
         "name_translit": "Abū Mūsā al-Ash'arī",
         "id": 387
       },
       {
-        "name_ar": "اياهنيا",
+        "name_ar": "أبوه",
         "name_translit": "Ayahnya",
         "id": 407
       },
@@ -24450,7 +24450,7 @@
         "id": 15119
       },
       {
-        "name_ar": "ابن ماس'ود",
+        "name_ar": "ابن مسعود",
         "name_translit": "Ibnu Mas'ud",
         "id": 1464
       },
@@ -24460,7 +24460,7 @@
         "id": 10431
       },
       {
-        "name_ar": "سولايمان بن ال موغيراه",
+        "name_ar": "سليمان بن ال المغيرة",
         "name_translit": "Sulaiman bin Al Mughirah",
         "id": 1655
       },
@@ -24470,12 +24470,12 @@
         "id": 15120
       },
       {
-        "name_ar": "اياهنيا",
+        "name_ar": "أبوه",
         "name_translit": "Ayahnya",
         "id": 407
       },
       {
-        "name_ar": "ابن ماس'ود",
+        "name_ar": "ابن مسعود",
         "name_translit": "Ibnu Mas'ud",
         "id": 1464
       }
@@ -24524,7 +24524,7 @@
         "id": 13279
       },
       {
-        "name_ar": "وممو سالاماه",
+        "name_ar": "أم سلمة",
         "name_translit": "Umm Salamah",
         "id": 858
       },
@@ -24539,8 +24539,8 @@
         "id": 10548
       },
       {
-        "name_ar": "يونوس",
-        "name_translit": "Yunus",
+        "name_ar": "يونس بن يزيد الأيلي",
+        "name_translit": "Yunus bin Yazid al-Ayli",
         "id": 413
       },
       {
@@ -24594,12 +24594,12 @@
     "sanad": [
       {
         "name_ar": "الرسول محمد ﷺ",
-        "name_translit": "al-Rasūl Muḥammad ﷺ",
+        "name_translit": "Nabi Muhammad ﷺ",
         "id": 64
       },
       {
-        "name_ar": "عائشة",
-        "name_translit": "ʻĀʼishah",
+        "name_ar": "عائشة بنت أبي بكر",
+        "name_translit": "‘Ā’isyah bint Abī Bakr",
         "id": 10506
       },
       {
@@ -24613,8 +24613,8 @@
         "id": 14915
       },
       {
-        "name_ar": "مالك",
-        "name_translit": "Mālik",
+        "name_ar": "مالك بن أنس",
+        "name_translit": "Mālik bin Anas",
         "id": 10547
       },
       {
@@ -24737,12 +24737,12 @@
     "sanad": [
       {
         "name_ar": "الرسول محمد ﷺ",
-        "name_translit": "al-Rasūl Muḥammad ﷺ",
+        "name_translit": "Nabi Muhammad ﷺ",
         "id": 64
       },
       {
-        "name_ar": "أبو مو'اوياه",
-        "name_translit": "Abu Mu'awiyah",
+        "name_ar": "أبو معاوية الضرير",
+        "name_translit": "Abu Mu'awiyah adh-Dharir",
         "id": 373
       },
       {
@@ -24756,12 +24756,12 @@
         "id": 683
       },
       {
-        "name_ar": "هيشام بن 'ورواه",
+        "name_ar": "هشام بن عروة",
         "name_translit": "Hisyam bin 'Urwah",
         "id": 547
       },
       {
-        "name_ar": "اياهنيا",
+        "name_ar": "أبوه",
         "name_translit": "Ayahnya",
         "id": 407
       },
@@ -24771,7 +24771,7 @@
         "id": 471
       },
       {
-        "name_ar": "اياهنيا",
+        "name_ar": "أبوه",
         "name_translit": "Ayahnya",
         "id": 407
       }
@@ -24816,7 +24816,7 @@
     "sanad": [
       {
         "name_ar": "الرسول محمد ﷺ",
-        "name_translit": "al-Rasūl Muḥammad ﷺ",
+        "name_translit": "Nabi Muhammad ﷺ",
         "id": 64
       },
       {
@@ -24884,8 +24884,8 @@
     ],
     "sanad": [
       {
-        "name_ar": "رسول الله صلى الله عليه وسلم",
-        "name_translit": "Rasūl Allāh ṣallá Allāh ʻalayhi wa-sallam",
+        "name_ar": "الرسول محمد ﷺ",
+        "name_translit": "Nabi Muhammad ﷺ",
         "id": 10584
       },
       {
@@ -24904,8 +24904,8 @@
         "id": 10548
       },
       {
-        "name_ar": "يونوس",
-        "name_translit": "Yunus",
+        "name_ar": "يونس بن يزيد الأيلي",
+        "name_translit": "Yunus bin Yazid al-Ayli",
         "id": 413
       },
       {
@@ -24958,8 +24958,8 @@
     ],
     "sanad": [
       {
-        "name_ar": "النبي محمد",
-        "name_translit": "al-Nabī Muḥammad",
+        "name_ar": "الرسول محمد ﷺ",
+        "name_translit": "Nabi Muhammad ﷺ",
         "id": 10471
       },
       {
@@ -24978,8 +24978,8 @@
         "id": 13245
       },
       {
-        "name_ar": "يكريماه",
-        "name_translit": "Ikrimah",
+        "name_ar": "عكرمة مولى ابن عباس",
+        "name_translit": "'Ikrimah Mawlá Ibn 'Abbās",
         "id": 1056
       },
       {
@@ -25042,13 +25042,13 @@
         "id": 10548
       },
       {
-        "name_ar": "يونوس",
-        "name_translit": "Yunus",
+        "name_ar": "يونس بن يزيد الأيلي",
+        "name_translit": "Yunus bin Yazid al-Ayli",
         "id": 413
       },
       {
-        "name_ar": "ابن واهب",
-        "name_translit": "Ibn Wahb",
+        "name_ar": "عبد الله بن وهب",
+        "name_translit": "Abdullah bin Wahb",
         "id": 7327
       },
       {
@@ -25097,7 +25097,7 @@
     "sanad": [
       {
         "name_ar": "الرسول محمد ﷺ",
-        "name_translit": "al-Rasūl Muḥammad ﷺ",
+        "name_translit": "Nabi Muhammad ﷺ",
         "id": 64
       },
       {
@@ -25176,7 +25176,7 @@
     "sanad": [
       {
         "name_ar": "الرسول محمد ﷺ",
-        "name_translit": "al-Rasūl Muḥammad ﷺ",
+        "name_translit": "Nabi Muhammad ﷺ",
         "id": 64
       },
       {
@@ -25245,7 +25245,7 @@
     "sanad": [
       {
         "name_ar": "الرسول محمد ﷺ",
-        "name_translit": "al-Rasūl Muḥammad ﷺ",
+        "name_translit": "Nabi Muhammad ﷺ",
         "id": 64
       },
       {
@@ -25393,7 +25393,7 @@
     "sanad": [
       {
         "name_ar": "الرسول محمد ﷺ",
-        "name_translit": "al-Rasūl Muḥammad ﷺ",
+        "name_translit": "Nabi Muhammad ﷺ",
         "id": 64
       },
       {
@@ -25402,8 +25402,8 @@
         "id": 366
       },
       {
-        "name_ar": "نافع",
-        "name_translit": "Nāfiʻ",
+        "name_ar": "نافع مولى ابن عمر",
+        "name_translit": "Nāfi‘ Mawlá Ibn ‘Umar",
         "id": 10899
       },
       {
@@ -25472,7 +25472,7 @@
     "sanad": [
       {
         "name_ar": "الرسول محمد ﷺ",
-        "name_translit": "al-Rasūl Muḥammad ﷺ",
+        "name_translit": "Nabi Muhammad ﷺ",
         "id": 64
       },
       {
@@ -25540,8 +25540,8 @@
     ],
     "sanad": [
       {
-        "name_ar": "النبي محمد",
-        "name_translit": "al-Nabī Muḥammad",
+        "name_ar": "الرسول محمد ﷺ",
+        "name_translit": "Nabi Muhammad ﷺ",
         "id": 10471
       },
       {
@@ -25615,7 +25615,7 @@
     "sanad": [
       {
         "name_ar": "الرسول محمد ﷺ",
-        "name_translit": "al-Rasūl Muḥammad ﷺ",
+        "name_translit": "Nabi Muhammad ﷺ",
         "id": 64
       },
       {
@@ -25634,7 +25634,7 @@
         "id": 10431
       },
       {
-        "name_ar": "ال هاسان بن صاليه",
+        "name_ar": "ال حسن بن صاليه",
         "name_translit": "Al Hasan bin Shalih",
         "id": 3658
       },
@@ -25683,8 +25683,8 @@
     ],
     "sanad": [
       {
-        "name_ar": "النبي محمد",
-        "name_translit": "al-Nabī Muḥammad",
+        "name_ar": "الرسول محمد ﷺ",
+        "name_translit": "Nabi Muhammad ﷺ",
         "id": 10471
       },
       {
@@ -25693,8 +25693,8 @@
         "id": 7329
       },
       {
-        "name_ar": "نافع",
-        "name_translit": "Nāfiʻ",
+        "name_ar": "نافع مولى ابن عمر",
+        "name_translit": "Nāfi‘ Mawlá Ibn ‘Umar",
         "id": 10899
       },
       {
@@ -25753,7 +25753,7 @@
     "sanad": [
       {
         "name_ar": "الرسول محمد ﷺ",
-        "name_translit": "al-Rasūl Muḥammad ﷺ",
+        "name_translit": "Nabi Muhammad ﷺ",
         "id": 64
       },
       {
@@ -25822,7 +25822,7 @@
     "sanad": [
       {
         "name_ar": "الرسول محمد ﷺ",
-        "name_translit": "al-Rasūl Muḥammad ﷺ",
+        "name_translit": "Nabi Muhammad ﷺ",
         "id": 64
       },
       {
@@ -25841,8 +25841,8 @@
         "id": 10640
       },
       {
-        "name_ar": "نافع",
-        "name_translit": "Nāfiʻ",
+        "name_ar": "نافع مولى ابن عمر",
+        "name_translit": "Nāfi‘ Mawlá Ibn ‘Umar",
         "id": 10899
       },
       {
@@ -25895,8 +25895,8 @@
         "id": 12420
       },
       {
-        "name_ar": "موسادداد",
-        "name_translit": "Musaddad",
+        "name_ar": "مسدد بن مسرهد",
+        "name_translit": "Musaddad bin Musarhad",
         "id": 2758
       },
       {
@@ -25965,12 +25965,12 @@
     "sanad": [
       {
         "name_ar": "الرسول محمد ﷺ",
-        "name_translit": "al-Rasūl Muḥammad ﷺ",
+        "name_translit": "Nabi Muhammad ﷺ",
         "id": 64
       },
       {
-        "name_ar": "عائشة",
-        "name_translit": "ʻĀʼishah",
+        "name_ar": "عائشة بنت أبي بكر",
+        "name_translit": "‘Ā’isyah bint Abī Bakr",
         "id": 10506
       },
       {
@@ -26043,8 +26043,8 @@
     ],
     "sanad": [
       {
-        "name_ar": "النبي محمد",
-        "name_translit": "al-Nabī Muḥammad",
+        "name_ar": "الرسول محمد ﷺ",
+        "name_translit": "Nabi Muhammad ﷺ",
         "id": 10471
       },
       {
@@ -26058,8 +26058,8 @@
         "id": 13644
       },
       {
-        "name_ar": "يونوس",
-        "name_translit": "Yunus",
+        "name_ar": "يونس بن يزيد الأيلي",
+        "name_translit": "Yunus bin Yazid al-Ayli",
         "id": 413
       },
       {
@@ -26068,12 +26068,12 @@
         "id": 12887
       },
       {
-        "name_ar": "أبو يصاق",
-        "name_translit": "Abu Ishaq",
+        "name_ar": "أبو إسحاق السبيعي",
+        "name_translit": "Abu Ishaq as-Sabi'i",
         "id": 501
       },
       {
-        "name_ar": "أبو بورداه",
+        "name_ar": "أبو بردة",
         "name_translit": "Abu Burdah",
         "id": 388
       },
@@ -26123,7 +26123,7 @@
     "sanad": [
       {
         "name_ar": "الرسول محمد ﷺ",
-        "name_translit": "al-Rasūl Muḥammad ﷺ",
+        "name_translit": "Nabi Muhammad ﷺ",
         "id": 64
       },
       {
@@ -26197,7 +26197,7 @@
     "sanad": [
       {
         "name_ar": "الرسول محمد ﷺ",
-        "name_translit": "al-Rasūl Muḥammad ﷺ",
+        "name_translit": "Nabi Muhammad ﷺ",
         "id": 64
       },
       {
@@ -26206,7 +26206,7 @@
         "id": 15110
       },
       {
-        "name_ar": "الهاسان",
+        "name_ar": "الحسن",
         "name_translit": "Al-Hasan",
         "id": 10126
       },
@@ -26266,17 +26266,17 @@
     "sanad": [
       {
         "name_ar": "الرسول محمد ﷺ",
-        "name_translit": "al-Rasūl Muḥammad ﷺ",
+        "name_translit": "Nabi Muhammad ﷺ",
         "id": 64
       },
       {
-        "name_ar": "موسليم بن يبراهيم",
+        "name_ar": "موسليم بن إبراهيم",
         "name_translit": "Muslim bin Ibrahim",
         "id": 2966
       },
       {
-        "name_ar": "هيشام",
-        "name_translit": "Hisyam",
+        "name_ar": "هشام بن عروة",
+        "name_translit": "Hisyam bin 'Urwah",
         "id": 456
       },
       {
@@ -26285,22 +26285,22 @@
         "id": 685
       },
       {
-        "name_ar": "موسا بن يسما'يل",
+        "name_ar": "موسى بن يسما'يل",
         "name_translit": "Musa bin Isma'il",
         "id": 4837
       },
       {
-        "name_ar": "هامماد",
+        "name_ar": "حماد",
         "name_translit": "Hammad",
         "id": 530
       },
       {
-        "name_ar": "قاتاداه",
+        "name_ar": "قتادة",
         "name_translit": "Qatadah",
         "id": 478
       },
       {
-        "name_ar": "ال هاسان",
+        "name_ar": "الحسن",
         "name_translit": "Al Hasan",
         "id": 482
       },
@@ -26350,7 +26350,7 @@
     "sanad": [
       {
         "name_ar": "الرسول محمد ﷺ",
-        "name_translit": "al-Rasūl Muḥammad ﷺ",
+        "name_translit": "Nabi Muhammad ﷺ",
         "id": 64
       },
       {
@@ -26359,8 +26359,8 @@
         "id": 18
       },
       {
-        "name_ar": "يكريماه",
-        "name_translit": "Ikrimah",
+        "name_ar": "عكرمة مولى ابن عباس",
+        "name_translit": "'Ikrimah Mawlá Ibn 'Abbās",
         "id": 1056
       },
       {
@@ -26419,7 +26419,7 @@
     "sanad": [
       {
         "name_ar": "الرسول محمد ﷺ",
-        "name_translit": "al-Rasūl Muḥammad ﷺ",
+        "name_translit": "Nabi Muhammad ﷺ",
         "id": 64
       },
       {
@@ -26428,8 +26428,8 @@
         "id": 4244
       },
       {
-        "name_ar": "يكريماه",
-        "name_translit": "Ikrimah",
+        "name_ar": "عكرمة مولى ابن عباس",
+        "name_translit": "'Ikrimah Mawlá Ibn 'Abbās",
         "id": 1056
       },
       {
@@ -26492,8 +26492,8 @@
     ],
     "sanad": [
       {
-        "name_ar": "النبي محمد",
-        "name_translit": "al-Nabī Muḥammad",
+        "name_ar": "الرسول محمد ﷺ",
+        "name_translit": "Nabi Muhammad ﷺ",
         "id": 10471
       },
       {
@@ -26502,12 +26502,12 @@
         "id": 41
       },
       {
-        "name_ar": "أبو سالاماه",
-        "name_translit": "Abu Salamah",
+        "name_ar": "أبو سلمة بن عبد الرحمن",
+        "name_translit": "Abu Salamah bin Abdurrahman",
         "id": 380
       },
       {
-        "name_ar": "ياهيا",
+        "name_ar": "يحيى",
         "name_translit": "Yahya",
         "id": 376
       },
@@ -26562,7 +26562,7 @@
     "sanad": [
       {
         "name_ar": "الرسول محمد ﷺ",
-        "name_translit": "al-Rasūl Muḥammad ﷺ",
+        "name_translit": "Nabi Muhammad ﷺ",
         "id": 64
       },
       {
@@ -26571,8 +26571,8 @@
         "id": 41
       },
       {
-        "name_ar": "أبو سالاماه",
-        "name_translit": "Abu Salamah",
+        "name_ar": "أبو سلمة بن عبد الرحمن",
+        "name_translit": "Abu Salamah bin Abdurrahman",
         "id": 380
       },
       {
@@ -26641,7 +26641,7 @@
     "sanad": [
       {
         "name_ar": "الرسول محمد ﷺ",
-        "name_translit": "al-Rasūl Muḥammad ﷺ",
+        "name_translit": "Nabi Muhammad ﷺ",
         "id": 64
       },
       {
@@ -26715,7 +26715,7 @@
     "sanad": [
       {
         "name_ar": "الرسول محمد ﷺ",
-        "name_translit": "al-Rasūl Muḥammad ﷺ",
+        "name_translit": "Nabi Muhammad ﷺ",
         "id": 64
       },
       {
@@ -26739,8 +26739,8 @@
         "id": 518
       },
       {
-        "name_ar": "يكريماه",
-        "name_translit": "Ikrimah",
+        "name_ar": "عكرمة مولى ابن عباس",
+        "name_translit": "'Ikrimah Mawlá Ibn 'Abbās",
         "id": 1056
       },
       {
@@ -26789,7 +26789,7 @@
     "sanad": [
       {
         "name_ar": "الرسول محمد ﷺ",
-        "name_translit": "al-Rasūl Muḥammad ﷺ",
+        "name_translit": "Nabi Muhammad ﷺ",
         "id": 64
       },
       {
@@ -26863,7 +26863,7 @@
     "sanad": [
       {
         "name_ar": "الرسول محمد ﷺ",
-        "name_translit": "al-Rasūl Muḥammad ﷺ",
+        "name_translit": "Nabi Muhammad ﷺ",
         "id": 64
       },
       {
@@ -26937,7 +26937,7 @@
     "sanad": [
       {
         "name_ar": "الرسول محمد ﷺ",
-        "name_translit": "al-Rasūl Muḥammad ﷺ",
+        "name_translit": "Nabi Muhammad ﷺ",
         "id": 64
       },
       {
@@ -27015,8 +27015,8 @@
     ],
     "sanad": [
       {
-        "name_ar": "النبي محمد",
-        "name_translit": "al-Nabī Muḥammad",
+        "name_ar": "الرسول محمد ﷺ",
+        "name_translit": "Nabi Muhammad ﷺ",
         "id": 10471
       },
       {
@@ -27025,7 +27025,7 @@
         "id": 15141
       },
       {
-        "name_ar": "هامماد",
+        "name_ar": "حماد",
         "name_translit": "Hammad",
         "id": 530
       },
@@ -27035,8 +27035,8 @@
         "id": 11490
       },
       {
-        "name_ar": "أبو سالاماه",
-        "name_translit": "Abu Salamah",
+        "name_ar": "أبو سلمة بن عبد الرحمن",
+        "name_translit": "Abu Salamah bin Abdurrahman",
         "id": 380
       },
       {
@@ -27085,7 +27085,7 @@
     "sanad": [
       {
         "name_ar": "الرسول محمد ﷺ",
-        "name_translit": "al-Rasūl Muḥammad ﷺ",
+        "name_translit": "Nabi Muhammad ﷺ",
         "id": 64
       },
       {
@@ -27158,8 +27158,8 @@
     ],
     "sanad": [
       {
-        "name_ar": "النبي محمد",
-        "name_translit": "al-Nabī Muḥammad",
+        "name_ar": "الرسول محمد ﷺ",
+        "name_translit": "Nabi Muhammad ﷺ",
         "id": 10471
       },
       {
@@ -27183,13 +27183,13 @@
         "id": 11489
       },
       {
-        "name_ar": "أبو سالاماه",
-        "name_translit": "Abu Salamah",
+        "name_ar": "أبو سلمة بن عبد الرحمن",
+        "name_translit": "Abu Salamah bin Abdurrahman",
         "id": 380
       },
       {
-        "name_ar": "عائشة",
-        "name_translit": "ʻĀʼishah",
+        "name_ar": "عائشة بنت أبي بكر",
+        "name_translit": "‘Ā’isyah bint Abī Bakr",
         "id": 10506
       }
     ],
@@ -27233,7 +27233,7 @@
     "sanad": [
       {
         "name_ar": "الرسول محمد ﷺ",
-        "name_translit": "al-Rasūl Muḥammad ﷺ",
+        "name_translit": "Nabi Muhammad ﷺ",
         "id": 64
       },
       {
@@ -27307,7 +27307,7 @@
     "sanad": [
       {
         "name_ar": "الرسول محمد ﷺ",
-        "name_translit": "al-Rasūl Muḥammad ﷺ",
+        "name_translit": "Nabi Muhammad ﷺ",
         "id": 64
       },
       {
@@ -27386,7 +27386,7 @@
     "sanad": [
       {
         "name_ar": "الرسول محمد ﷺ",
-        "name_translit": "al-Rasūl Muḥammad ﷺ",
+        "name_translit": "Nabi Muhammad ﷺ",
         "id": 64
       },
       {
@@ -27405,8 +27405,8 @@
         "id": 10497
       },
       {
-        "name_ar": "يونوس",
-        "name_translit": "Yunus",
+        "name_ar": "يونس بن يزيد الأيلي",
+        "name_translit": "Yunus bin Yazid al-Ayli",
         "id": 413
       },
       {
@@ -27455,7 +27455,7 @@
     "sanad": [
       {
         "name_ar": "الرسول محمد ﷺ",
-        "name_translit": "al-Rasūl Muḥammad ﷺ",
+        "name_translit": "Nabi Muhammad ﷺ",
         "id": 64
       },
       {
@@ -27464,7 +27464,7 @@
         "id": 111
       },
       {
-        "name_ar": "هامماد",
+        "name_ar": "حماد",
         "name_translit": "Hammad",
         "id": 530
       },
@@ -27524,7 +27524,7 @@
     "sanad": [
       {
         "name_ar": "الرسول محمد ﷺ",
-        "name_translit": "al-Rasūl Muḥammad ﷺ",
+        "name_translit": "Nabi Muhammad ﷺ",
         "id": 64
       },
       {
@@ -27593,7 +27593,7 @@
     "sanad": [
       {
         "name_ar": "الرسول محمد ﷺ",
-        "name_translit": "al-Rasūl Muḥammad ﷺ",
+        "name_translit": "Nabi Muhammad ﷺ",
         "id": 64
       },
       {
@@ -27741,7 +27741,7 @@
     "sanad": [
       {
         "name_ar": "الرسول محمد ﷺ",
-        "name_translit": "al-Rasūl Muḥammad ﷺ",
+        "name_translit": "Nabi Muhammad ﷺ",
         "id": 64
       },
       {
@@ -27760,12 +27760,12 @@
         "id": 15157
       },
       {
-        "name_ar": "زايد بن أبو ونايساه",
+        "name_ar": "زيد بن أبو ونايساه",
         "name_translit": "Zaid bin Abu Unaisah",
         "id": 1023
       },
       {
-        "name_ar": "يازيد بن أبو هابيب",
+        "name_ar": "يازيد بن أبو حبيب",
         "name_translit": "Yazid bin Abu Habib",
         "id": 907
       },
@@ -27775,7 +27775,7 @@
         "id": 15158
       },
       {
-        "name_ar": "وقباه بن امير",
+        "name_ar": "عقبة بن امير",
         "name_translit": "Uqbah bin Amir",
         "id": 1362
       },
@@ -27825,7 +27825,7 @@
     "sanad": [
       {
         "name_ar": "الرسول محمد ﷺ",
-        "name_translit": "al-Rasūl Muḥammad ﷺ",
+        "name_translit": "Nabi Muhammad ﷺ",
         "id": 64
       },
       {
@@ -27839,8 +27839,8 @@
         "id": 10439
       },
       {
-        "name_ar": "أبو يصاق",
-        "name_translit": "Abu Ishaq",
+        "name_ar": "أبو إسحاق السبيعي",
+        "name_translit": "Abu Ishaq as-Sabi'i",
         "id": 501
       },
       {
@@ -27869,8 +27869,8 @@
         "id": 12887
       },
       {
-        "name_ar": "أبو يصاق",
-        "name_translit": "Abu Ishaq",
+        "name_ar": "أبو إسحاق السبيعي",
+        "name_translit": "Abu Ishaq as-Sabi'i",
         "id": 501
       },
       {
@@ -27929,7 +27929,7 @@
     "sanad": [
       {
         "name_ar": "الرسول محمد ﷺ",
-        "name_translit": "al-Rasūl Muḥammad ﷺ",
+        "name_translit": "Nabi Muhammad ﷺ",
         "id": 64
       },
       {
@@ -28003,7 +28003,7 @@
     "sanad": [
       {
         "name_ar": "الرسول محمد ﷺ",
-        "name_translit": "al-Rasūl Muḥammad ﷺ",
+        "name_translit": "Nabi Muhammad ﷺ",
         "id": 64
       },
       {
@@ -28077,11 +28077,11 @@
     "sanad": [
       {
         "name_ar": "الرسول محمد ﷺ",
-        "name_translit": "al-Rasūl Muḥammad ﷺ",
+        "name_translit": "Nabi Muhammad ﷺ",
         "id": 64
       },
       {
-        "name_ar": "وممو سالاماه",
+        "name_ar": "أم سلمة",
         "name_translit": "Umm Salamah",
         "id": 858
       },
@@ -28155,8 +28155,8 @@
     ],
     "sanad": [
       {
-        "name_ar": "رسول الله صلى الله عليه وسلم",
-        "name_translit": "Rasūl Allāh ṣallá Allāh ʻalayhi wa-sallam",
+        "name_ar": "الرسول محمد ﷺ",
+        "name_translit": "Nabi Muhammad ﷺ",
         "id": 10584
       },
       {
@@ -28225,7 +28225,7 @@
     "sanad": [
       {
         "name_ar": "الرسول محمد ﷺ",
-        "name_translit": "al-Rasūl Muḥammad ﷺ",
+        "name_translit": "Nabi Muhammad ﷺ",
         "id": 64
       },
       {
@@ -28299,7 +28299,7 @@
     "sanad": [
       {
         "name_ar": "الرسول محمد ﷺ",
-        "name_translit": "al-Rasūl Muḥammad ﷺ",
+        "name_translit": "Nabi Muhammad ﷺ",
         "id": 64
       },
       {
@@ -28308,8 +28308,8 @@
         "id": 4244
       },
       {
-        "name_ar": "يكريماه",
-        "name_translit": "Ikrimah",
+        "name_ar": "عكرمة مولى ابن عباس",
+        "name_translit": "'Ikrimah Mawlá Ibn 'Abbās",
         "id": 1056
       },
       {
@@ -28442,7 +28442,7 @@
     "sanad": [
       {
         "name_ar": "الرسول محمد ﷺ",
-        "name_translit": "al-Rasūl Muḥammad ﷺ",
+        "name_translit": "Nabi Muhammad ﷺ",
         "id": 64
       },
       {
@@ -28471,8 +28471,8 @@
         "id": 14511
       },
       {
-        "name_ar": "عائشة",
-        "name_translit": "ʻĀʼishah",
+        "name_ar": "عائشة بنت أبي بكر",
+        "name_translit": "‘Ā’isyah bint Abī Bakr",
         "id": 10506
       }
     ],
@@ -28516,7 +28516,7 @@
     "sanad": [
       {
         "name_ar": "الرسول محمد ﷺ",
-        "name_translit": "al-Rasūl Muḥammad ﷺ",
+        "name_translit": "Nabi Muhammad ﷺ",
         "id": 64
       },
       {
@@ -28590,7 +28590,7 @@
     "sanad": [
       {
         "name_ar": "الرسول محمد ﷺ",
-        "name_translit": "al-Rasūl Muḥammad ﷺ",
+        "name_translit": "Nabi Muhammad ﷺ",
         "id": 64
       },
       {
@@ -28659,7 +28659,7 @@
     "sanad": [
       {
         "name_ar": "الرسول محمد ﷺ",
-        "name_translit": "al-Rasūl Muḥammad ﷺ",
+        "name_translit": "Nabi Muhammad ﷺ",
         "id": 64
       },
       {
@@ -28668,7 +28668,7 @@
         "id": 14997
       },
       {
-        "name_ar": "ال هاسان بن 'الي",
+        "name_ar": "ال حسن بن 'الي",
         "name_translit": "Al Hasan bin 'Ali",
         "id": 2564
       },
@@ -28678,7 +28678,7 @@
         "id": 1776
       },
       {
-        "name_ar": "ابن جورايج",
+        "name_ar": "ابن جريج",
         "name_translit": "Ibnu Juraij",
         "id": 470
       },
@@ -28688,7 +28688,7 @@
         "id": 543
       },
       {
-        "name_ar": "سا'يد بن ال موساياب",
+        "name_ar": "سعيد بن ال المسيب",
         "name_translit": "Sa'id bin Al Musayyab",
         "id": 1552
       },
@@ -28698,17 +28698,17 @@
         "id": 15169
       },
       {
-        "name_ar": "قاتاداه",
+        "name_ar": "قتادة",
         "name_translit": "Qatadah",
         "id": 478
       },
       {
-        "name_ar": "سايد بن يازيد",
+        "name_ar": "سعيد بن يازيد",
         "name_translit": "Said bin Yazid",
         "id": 948
       },
       {
-        "name_ar": "ابن ال موساياب",
+        "name_ar": "ابن ال المسيب",
         "name_translit": "Ibnu Al Musayyab",
         "id": 1266
       },
@@ -28723,7 +28723,7 @@
         "id": 15170
       },
       {
-        "name_ar": "سا'يد بن ال موساياب",
+        "name_ar": "سعيد بن ال المسيب",
         "name_translit": "Sa'id bin Al Musayyab",
         "id": 1552
       },
@@ -28733,7 +28733,7 @@
         "id": 887
       },
       {
-        "name_ar": "سا'يد بن ال موساياب",
+        "name_ar": "سعيد بن ال المسيب",
         "name_translit": "Sa'id bin Al Musayyab",
         "id": 1552
       },
@@ -28753,7 +28753,7 @@
         "id": 2338
       },
       {
-        "name_ar": "ياهيا",
+        "name_ar": "يحيى",
         "name_translit": "Yahya",
         "id": 376
       },
@@ -28763,7 +28763,7 @@
         "id": 15170
       },
       {
-        "name_ar": "سا'يد بن ال موساياب",
+        "name_ar": "سعيد بن ال المسيب",
         "name_translit": "Sa'id bin Al Musayyab",
         "id": 1552
       },
@@ -28812,8 +28812,8 @@
     ],
     "sanad": [
       {
-        "name_ar": "النبي محمد",
-        "name_translit": "al-Nabī Muḥammad",
+        "name_ar": "الرسول محمد ﷺ",
+        "name_translit": "Nabi Muhammad ﷺ",
         "id": 10471
       },
       {
@@ -28887,12 +28887,12 @@
     "sanad": [
       {
         "name_ar": "الرسول محمد ﷺ",
-        "name_translit": "al-Rasūl Muḥammad ﷺ",
+        "name_translit": "Nabi Muhammad ﷺ",
         "id": 64
       },
       {
-        "name_ar": "عائشة",
-        "name_translit": "ʻĀʼishah",
+        "name_ar": "عائشة بنت أبي بكر",
+        "name_translit": "‘Ā’isyah bint Abī Bakr",
         "id": 10506
       },
       {
@@ -28911,7 +28911,7 @@
         "id": 518
       },
       {
-        "name_ar": "هامماد",
+        "name_ar": "حماد",
         "name_translit": "Hammad",
         "id": 530
       },
@@ -28961,7 +28961,7 @@
     "sanad": [
       {
         "name_ar": "الرسول محمد ﷺ",
-        "name_translit": "al-Rasūl Muḥammad ﷺ",
+        "name_translit": "Nabi Muhammad ﷺ",
         "id": 64
       },
       {
@@ -28985,8 +28985,8 @@
         "id": 10
       },
       {
-        "name_ar": "عائشة",
-        "name_translit": "ʻĀʼishah",
+        "name_ar": "عائشة بنت أبي بكر",
+        "name_translit": "‘Ā’isyah bint Abī Bakr",
         "id": 10506
       }
     ],
@@ -29030,12 +29030,12 @@
     "sanad": [
       {
         "name_ar": "الرسول محمد ﷺ",
-        "name_translit": "al-Rasūl Muḥammad ﷺ",
+        "name_translit": "Nabi Muhammad ﷺ",
         "id": 64
       },
       {
-        "name_ar": "عائشة",
-        "name_translit": "ʻĀʼishah",
+        "name_ar": "عائشة بنت أبي بكر",
+        "name_translit": "‘Ā’isyah bint Abī Bakr",
         "id": 10506
       },
       {
@@ -29103,13 +29103,13 @@
     ],
     "sanad": [
       {
-        "name_ar": "رسول الله صلى الله عليه وسلم",
-        "name_translit": "Rasūl Allāh ṣallá Allāh ʻalayhi wa-sallam",
+        "name_ar": "الرسول محمد ﷺ",
+        "name_translit": "Nabi Muhammad ﷺ",
         "id": 10584
       },
       {
-        "name_ar": "موسادداد",
-        "name_translit": "Musaddad",
+        "name_ar": "مسدد بن مسرهد",
+        "name_translit": "Musaddad bin Musarhad",
         "id": 2758
       },
       {
@@ -29128,8 +29128,8 @@
         "id": 15173
       },
       {
-        "name_ar": "عائشة",
-        "name_translit": "ʻĀʼishah",
+        "name_ar": "عائشة بنت أبي بكر",
+        "name_translit": "‘Ā’isyah bint Abī Bakr",
         "id": 10506
       }
     ],
@@ -29311,7 +29311,7 @@
     "sanad": [
       {
         "name_ar": "الرسول محمد ﷺ",
-        "name_translit": "al-Rasūl Muḥammad ﷺ",
+        "name_translit": "Nabi Muhammad ﷺ",
         "id": 64
       },
       {
@@ -29384,8 +29384,8 @@
     ],
     "sanad": [
       {
-        "name_ar": "النبي محمد",
-        "name_translit": "al-Nabī Muḥammad",
+        "name_ar": "الرسول محمد ﷺ",
+        "name_translit": "Nabi Muhammad ﷺ",
         "id": 10471
       },
       {
@@ -29454,7 +29454,7 @@
     "sanad": [
       {
         "name_ar": "الرسول محمد ﷺ",
-        "name_translit": "al-Rasūl Muḥammad ﷺ",
+        "name_translit": "Nabi Muhammad ﷺ",
         "id": 64
       },
       {
@@ -29523,7 +29523,7 @@
     "sanad": [
       {
         "name_ar": "الرسول محمد ﷺ",
-        "name_translit": "al-Rasūl Muḥammad ﷺ",
+        "name_translit": "Nabi Muhammad ﷺ",
         "id": 64
       },
       {
@@ -29597,7 +29597,7 @@
     "sanad": [
       {
         "name_ar": "الرسول محمد ﷺ",
-        "name_translit": "al-Rasūl Muḥammad ﷺ",
+        "name_translit": "Nabi Muhammad ﷺ",
         "id": 64
       },
       {
@@ -29611,7 +29611,7 @@
         "id": 15181
       },
       {
-        "name_ar": "سوفيان بن هوساين",
+        "name_ar": "سفيان بن هوساين",
         "name_translit": "Sufyan bin Husain",
         "id": 4230
       },
@@ -29626,7 +29626,7 @@
         "id": 15183
       },
       {
-        "name_ar": "اياهنيا",
+        "name_ar": "أبوه",
         "name_translit": "Ayahnya",
         "id": 407
       },
@@ -29676,7 +29676,7 @@
     "sanad": [
       {
         "name_ar": "الرسول محمد ﷺ",
-        "name_translit": "al-Rasūl Muḥammad ﷺ",
+        "name_translit": "Nabi Muhammad ﷺ",
         "id": 64
       },
       {
@@ -29685,7 +29685,7 @@
         "id": 111
       },
       {
-        "name_ar": "هامماد",
+        "name_ar": "حماد",
         "name_translit": "Hammad",
         "id": 530
       },
@@ -29745,7 +29745,7 @@
     "sanad": [
       {
         "name_ar": "الرسول محمد ﷺ",
-        "name_translit": "al-Rasūl Muḥammad ﷺ",
+        "name_translit": "Nabi Muhammad ﷺ",
         "id": 64
       },
       {
@@ -29819,12 +29819,12 @@
     "sanad": [
       {
         "name_ar": "الرسول محمد ﷺ",
-        "name_translit": "al-Rasūl Muḥammad ﷺ",
+        "name_translit": "Nabi Muhammad ﷺ",
         "id": 64
       },
       {
-        "name_ar": "زوهاير بن هارب",
-        "name_translit": "Zuhair bin Harb",
+        "name_ar": "زهير بن حرب",
+        "name_translit": "Zuhair bin Harb (Abu Khaitsamah)",
         "id": 370
       },
       {
@@ -29898,7 +29898,7 @@
     "sanad": [
       {
         "name_ar": "الرسول محمد ﷺ",
-        "name_translit": "al-Rasūl Muḥammad ﷺ",
+        "name_translit": "Nabi Muhammad ﷺ",
         "id": 64
       },
       {
@@ -29971,8 +29971,8 @@
     ],
     "sanad": [
       {
-        "name_ar": "رسول الله صلى الله عليه وسلم",
-        "name_translit": "Rasūl Allāh ṣallá Allāh ʻalayhi wa-sallam",
+        "name_ar": "الرسول محمد ﷺ",
+        "name_translit": "Nabi Muhammad ﷺ",
         "id": 10584
       },
       {
@@ -30045,8 +30045,8 @@
         "id": 12420
       },
       {
-        "name_ar": "موسادداد",
-        "name_translit": "Musaddad",
+        "name_ar": "مسدد بن مسرهد",
+        "name_translit": "Musaddad bin Musarhad",
         "id": 2758
       },
       {
@@ -30109,8 +30109,8 @@
     ],
     "sanad": [
       {
-        "name_ar": "النبي محمد",
-        "name_translit": "al-Nabī Muḥammad",
+        "name_ar": "الرسول محمد ﷺ",
+        "name_translit": "Nabi Muhammad ﷺ",
         "id": 10471
       },
       {
@@ -30173,8 +30173,8 @@
     ],
     "sanad": [
       {
-        "name_ar": "النبي محمد",
-        "name_translit": "al-Nabī Muḥammad",
+        "name_ar": "الرسول محمد ﷺ",
+        "name_translit": "Nabi Muhammad ﷺ",
         "id": 10471
       },
       {
@@ -30253,7 +30253,7 @@
     "sanad": [
       {
         "name_ar": "الرسول محمد ﷺ",
-        "name_translit": "al-Rasūl Muḥammad ﷺ",
+        "name_translit": "Nabi Muhammad ﷺ",
         "id": 64
       },
       {
@@ -30411,7 +30411,7 @@
     "sanad": [
       {
         "name_ar": "الرسول محمد ﷺ",
-        "name_translit": "al-Rasūl Muḥammad ﷺ",
+        "name_translit": "Nabi Muhammad ﷺ",
         "id": 64
       },
       {
@@ -30638,7 +30638,7 @@
     "sanad": [
       {
         "name_ar": "الرسول محمد ﷺ",
-        "name_translit": "al-Rasūl Muḥammad ﷺ",
+        "name_translit": "Nabi Muhammad ﷺ",
         "id": 64
       },
       {
@@ -30712,7 +30712,7 @@
     "sanad": [
       {
         "name_ar": "الرسول محمد ﷺ",
-        "name_translit": "al-Rasūl Muḥammad ﷺ",
+        "name_translit": "Nabi Muhammad ﷺ",
         "id": 64
       },
       {
@@ -30786,7 +30786,7 @@
     "sanad": [
       {
         "name_ar": "الرسول محمد ﷺ",
-        "name_translit": "al-Rasūl Muḥammad ﷺ",
+        "name_translit": "Nabi Muhammad ﷺ",
         "id": 64
       },
       {
@@ -30855,7 +30855,7 @@
     "sanad": [
       {
         "name_ar": "الرسول محمد ﷺ",
-        "name_translit": "al-Rasūl Muḥammad ﷺ",
+        "name_translit": "Nabi Muhammad ﷺ",
         "id": 64
       },
       {
@@ -30919,7 +30919,7 @@
     "sanad": [
       {
         "name_ar": "الرسول محمد ﷺ",
-        "name_translit": "al-Rasūl Muḥammad ﷺ",
+        "name_translit": "Nabi Muhammad ﷺ",
         "id": 64
       },
       {
@@ -30933,7 +30933,7 @@
         "id": 11745
       },
       {
-        "name_ar": "هامماد",
+        "name_ar": "حماد",
         "name_translit": "Hammad",
         "id": 530
       },
@@ -30983,7 +30983,7 @@
     "sanad": [
       {
         "name_ar": "الرسول محمد ﷺ",
-        "name_translit": "al-Rasūl Muḥammad ﷺ",
+        "name_translit": "Nabi Muhammad ﷺ",
         "id": 64
       },
       {
@@ -31052,7 +31052,7 @@
     "sanad": [
       {
         "name_ar": "الرسول محمد ﷺ",
-        "name_translit": "al-Rasūl Muḥammad ﷺ",
+        "name_translit": "Nabi Muhammad ﷺ",
         "id": 64
       },
       {
@@ -31061,8 +31061,8 @@
         "id": 12916
       },
       {
-        "name_ar": "موسادداد",
-        "name_translit": "Musaddad",
+        "name_ar": "مسدد بن مسرهد",
+        "name_translit": "Musaddad bin Musarhad",
         "id": 2758
       },
       {
@@ -31126,7 +31126,7 @@
     "sanad": [
       {
         "name_ar": "الرسول محمد ﷺ",
-        "name_translit": "al-Rasūl Muḥammad ﷺ",
+        "name_translit": "Nabi Muhammad ﷺ",
         "id": 64
       },
       {
@@ -31160,13 +31160,13 @@
         "id": 10483
       },
       {
-        "name_ar": "ياهيا",
+        "name_ar": "يحيى",
         "name_translit": "Yahya",
         "id": 376
       },
       {
-        "name_ar": "موسادداد",
-        "name_translit": "Musaddad",
+        "name_ar": "مسدد بن مسرهد",
+        "name_translit": "Musaddad bin Musarhad",
         "id": 2758
       }
     ],
@@ -31210,7 +31210,7 @@
     "sanad": [
       {
         "name_ar": "الرسول محمد ﷺ",
-        "name_translit": "al-Rasūl Muḥammad ﷺ",
+        "name_translit": "Nabi Muhammad ﷺ",
         "id": 64
       },
       {
@@ -31284,7 +31284,7 @@
     "sanad": [
       {
         "name_ar": "الرسول محمد ﷺ",
-        "name_translit": "al-Rasūl Muḥammad ﷺ",
+        "name_translit": "Nabi Muhammad ﷺ",
         "id": 64
       },
       {
@@ -31358,7 +31358,7 @@
     "sanad": [
       {
         "name_ar": "الرسول محمد ﷺ",
-        "name_translit": "al-Rasūl Muḥammad ﷺ",
+        "name_translit": "Nabi Muhammad ﷺ",
         "id": 64
       },
       {
@@ -31372,7 +31372,7 @@
         "id": 1672
       },
       {
-        "name_ar": "ياهيا",
+        "name_ar": "يحيى",
         "name_translit": "Yahya",
         "id": 376
       },
@@ -31432,7 +31432,7 @@
     "sanad": [
       {
         "name_ar": "الرسول محمد ﷺ",
-        "name_translit": "al-Rasūl Muḥammad ﷺ",
+        "name_translit": "Nabi Muhammad ﷺ",
         "id": 64
       },
       {
@@ -31506,7 +31506,7 @@
     "sanad": [
       {
         "name_ar": "الرسول محمد ﷺ",
-        "name_translit": "al-Rasūl Muḥammad ﷺ",
+        "name_translit": "Nabi Muhammad ﷺ",
         "id": 64
       },
       {
@@ -31575,12 +31575,12 @@
     "sanad": [
       {
         "name_ar": "الرسول محمد ﷺ",
-        "name_translit": "al-Rasūl Muḥammad ﷺ",
+        "name_translit": "Nabi Muhammad ﷺ",
         "id": 64
       },
       {
-        "name_ar": "موسادداد",
-        "name_translit": "Musaddad",
+        "name_ar": "مسدد بن مسرهد",
+        "name_translit": "Musaddad bin Musarhad",
         "id": 2758
       },
       {
@@ -31599,17 +31599,17 @@
         "id": 4212
       },
       {
-        "name_ar": "يسمايل",
+        "name_ar": "إسماعيل",
         "name_translit": "Ismail",
         "id": 437
       },
       {
-        "name_ar": "موسا",
+        "name_ar": "موسى",
         "name_translit": "Musa",
         "id": 2875
       },
       {
-        "name_ar": "هامماد",
+        "name_ar": "حماد",
         "name_translit": "Hammad",
         "id": 530
       },
@@ -31629,12 +31629,12 @@
         "id": 15208
       },
       {
-        "name_ar": "أَبُو هُرَيْرَةَ",
-        "name_translit": "Abū Hurairah",
+        "name_ar": "أبو هريرة",
+        "name_translit": "Abū Hurayrah ad-Dausī",
         "id": 202
       },
       {
-        "name_ar": "هامماد",
+        "name_ar": "حماد",
         "name_translit": "Hammad",
         "id": 530
       },
@@ -31694,7 +31694,7 @@
     "sanad": [
       {
         "name_ar": "الرسول محمد ﷺ",
-        "name_translit": "al-Rasūl Muḥammad ﷺ",
+        "name_translit": "Nabi Muhammad ﷺ",
         "id": 64
       },
       {
@@ -31708,8 +31708,8 @@
         "id": 13119
       },
       {
-        "name_ar": "يكريماه",
-        "name_translit": "Ikrimah",
+        "name_ar": "عكرمة مولى ابن عباس",
+        "name_translit": "'Ikrimah Mawlá Ibn 'Abbās",
         "id": 1056
       },
       {
@@ -31792,8 +31792,8 @@
         "id": 11694
       },
       {
-        "name_ar": "مالك",
-        "name_translit": "Mālik",
+        "name_ar": "مالك بن أنس",
+        "name_translit": "Mālik bin Anas",
         "id": 10547
       },
       {
@@ -31841,8 +31841,8 @@
     ],
     "sanad": [
       {
-        "name_ar": "رسول الله صلى الله عليه وسلم",
-        "name_translit": "Rasūl Allāh ṣallá Allāh ʻalayhi wa-sallam",
+        "name_ar": "الرسول محمد ﷺ",
+        "name_translit": "Nabi Muhammad ﷺ",
         "id": 10584
       },
       {
@@ -31900,8 +31900,8 @@
     ],
     "sanad": [
       {
-        "name_ar": "النبي محمد",
-        "name_translit": "al-Nabī Muḥammad",
+        "name_ar": "الرسول محمد ﷺ",
+        "name_translit": "Nabi Muhammad ﷺ",
         "id": 10471
       },
       {
@@ -31970,7 +31970,7 @@
     "sanad": [
       {
         "name_ar": "الرسول محمد ﷺ",
-        "name_translit": "al-Rasūl Muḥammad ﷺ",
+        "name_translit": "Nabi Muhammad ﷺ",
         "id": 64
       },
       {
@@ -31979,13 +31979,13 @@
         "id": 13703
       },
       {
-        "name_ar": "مالك",
-        "name_translit": "Mālik",
+        "name_ar": "مالك بن أنس",
+        "name_translit": "Mālik bin Anas",
         "id": 10547
       },
       {
-        "name_ar": "نافع",
-        "name_translit": "Nāfiʻ",
+        "name_ar": "نافع مولى ابن عمر",
+        "name_translit": "Nāfi‘ Mawlá Ibn ‘Umar",
         "id": 10899
       },
       {
@@ -32033,8 +32033,8 @@
     ],
     "sanad": [
       {
-        "name_ar": "النبي محمد",
-        "name_translit": "al-Nabī Muḥammad",
+        "name_ar": "الرسول محمد ﷺ",
+        "name_translit": "Nabi Muhammad ﷺ",
         "id": 10471
       },
       {
@@ -32058,7 +32058,7 @@
         "id": 12609
       },
       {
-        "name_ar": "ساليم",
+        "name_ar": "سالم",
         "name_translit": "Salim",
         "id": 934
       },
@@ -32108,7 +32108,7 @@
     "sanad": [
       {
         "name_ar": "الرسول محمد ﷺ",
-        "name_translit": "al-Rasūl Muḥammad ﷺ",
+        "name_translit": "Nabi Muhammad ﷺ",
         "id": 64
       },
       {
@@ -32182,7 +32182,7 @@
     "sanad": [
       {
         "name_ar": "الرسول محمد ﷺ",
-        "name_translit": "al-Rasūl Muḥammad ﷺ",
+        "name_translit": "Nabi Muhammad ﷺ",
         "id": 64
       },
       {
@@ -32260,8 +32260,8 @@
     ],
     "sanad": [
       {
-        "name_ar": "النبي محمد",
-        "name_translit": "al-Nabī Muḥammad",
+        "name_ar": "الرسول محمد ﷺ",
+        "name_translit": "Nabi Muhammad ﷺ",
         "id": 10471
       },
       {
@@ -32334,8 +32334,8 @@
     ],
     "sanad": [
       {
-        "name_ar": "رسول الله صلى الله عليه وسلم",
-        "name_translit": "Rasūl Allāh ṣallá Allāh ʻalayhi wa-sallam",
+        "name_ar": "الرسول محمد ﷺ",
+        "name_translit": "Nabi Muhammad ﷺ",
         "id": 10584
       },
       {
@@ -32409,7 +32409,7 @@
     "sanad": [
       {
         "name_ar": "الرسول محمد ﷺ",
-        "name_translit": "al-Rasūl Muḥammad ﷺ",
+        "name_translit": "Nabi Muhammad ﷺ",
         "id": 64
       },
       {
@@ -32478,7 +32478,7 @@
     "sanad": [
       {
         "name_ar": "الرسول محمد ﷺ",
-        "name_translit": "al-Rasūl Muḥammad ﷺ",
+        "name_translit": "Nabi Muhammad ﷺ",
         "id": 64
       },
       {
@@ -32557,12 +32557,12 @@
     "sanad": [
       {
         "name_ar": "الرسول محمد ﷺ",
-        "name_translit": "al-Rasūl Muḥammad ﷺ",
+        "name_translit": "Nabi Muhammad ﷺ",
         "id": 64
       },
       {
-        "name_ar": "عائشة",
-        "name_translit": "ʻĀʼishah",
+        "name_ar": "عائشة بنت أبي بكر",
+        "name_translit": "‘Ā’isyah bint Abī Bakr",
         "id": 10506
       },
       {
@@ -32631,7 +32631,7 @@
     "sanad": [
       {
         "name_ar": "الرسول محمد ﷺ",
-        "name_translit": "al-Rasūl Muḥammad ﷺ",
+        "name_translit": "Nabi Muhammad ﷺ",
         "id": 64
       },
       {
@@ -32715,7 +32715,7 @@
     "sanad": [
       {
         "name_ar": "الرسول محمد ﷺ",
-        "name_translit": "al-Rasūl Muḥammad ﷺ",
+        "name_translit": "Nabi Muhammad ﷺ",
         "id": 64
       },
       {
@@ -32794,7 +32794,7 @@
     "sanad": [
       {
         "name_ar": "الرسول محمد ﷺ",
-        "name_translit": "al-Rasūl Muḥammad ﷺ",
+        "name_translit": "Nabi Muhammad ﷺ",
         "id": 64
       },
       {
@@ -32868,7 +32868,7 @@
     "sanad": [
       {
         "name_ar": "الرسول محمد ﷺ",
-        "name_translit": "al-Rasūl Muḥammad ﷺ",
+        "name_translit": "Nabi Muhammad ﷺ",
         "id": 64
       },
       {
@@ -32877,8 +32877,8 @@
         "id": 4244
       },
       {
-        "name_ar": "يكريماه",
-        "name_translit": "Ikrimah",
+        "name_ar": "عكرمة مولى ابن عباس",
+        "name_translit": "'Ikrimah Mawlá Ibn 'Abbās",
         "id": 1056
       },
       {
@@ -32942,7 +32942,7 @@
     "sanad": [
       {
         "name_ar": "الرسول محمد ﷺ",
-        "name_translit": "al-Rasūl Muḥammad ﷺ",
+        "name_translit": "Nabi Muhammad ﷺ",
         "id": 64
       },
       {
@@ -32951,8 +32951,8 @@
         "id": 4244
       },
       {
-        "name_ar": "يكريماه",
-        "name_translit": "Ikrimah",
+        "name_ar": "عكرمة مولى ابن عباس",
+        "name_translit": "'Ikrimah Mawlá Ibn 'Abbās",
         "id": 1056
       },
       {
@@ -33016,7 +33016,7 @@
     "sanad": [
       {
         "name_ar": "الرسول محمد ﷺ",
-        "name_translit": "al-Rasūl Muḥammad ﷺ",
+        "name_translit": "Nabi Muhammad ﷺ",
         "id": 64
       },
       {
@@ -33090,7 +33090,7 @@
     "sanad": [
       {
         "name_ar": "الرسول محمد ﷺ",
-        "name_translit": "al-Rasūl Muḥammad ﷺ",
+        "name_translit": "Nabi Muhammad ﷺ",
         "id": 64
       },
       {
@@ -33189,7 +33189,7 @@
     "sanad": [
       {
         "name_ar": "الرسول محمد ﷺ",
-        "name_translit": "al-Rasūl Muḥammad ﷺ",
+        "name_translit": "Nabi Muhammad ﷺ",
         "id": 64
       },
       {
@@ -33273,7 +33273,7 @@
     "sanad": [
       {
         "name_ar": "الرسول محمد ﷺ",
-        "name_translit": "al-Rasūl Muḥammad ﷺ",
+        "name_translit": "Nabi Muhammad ﷺ",
         "id": 64
       },
       {
@@ -33352,7 +33352,7 @@
     "sanad": [
       {
         "name_ar": "الرسول محمد ﷺ",
-        "name_translit": "al-Rasūl Muḥammad ﷺ",
+        "name_translit": "Nabi Muhammad ﷺ",
         "id": 64
       },
       {
@@ -33426,7 +33426,7 @@
     "sanad": [
       {
         "name_ar": "الرسول محمد ﷺ",
-        "name_translit": "al-Rasūl Muḥammad ﷺ",
+        "name_translit": "Nabi Muhammad ﷺ",
         "id": 64
       },
       {
@@ -33450,8 +33450,8 @@
         "id": 10548
       },
       {
-        "name_ar": "يونوس",
-        "name_translit": "Yunus",
+        "name_ar": "يونس بن يزيد الأيلي",
+        "name_translit": "Yunus bin Yazid al-Ayli",
         "id": 413
       },
       {
@@ -33514,8 +33514,8 @@
         "id": 12420
       },
       {
-        "name_ar": "موسادداد",
-        "name_translit": "Musaddad",
+        "name_ar": "مسدد بن مسرهد",
+        "name_translit": "Musaddad bin Musarhad",
         "id": 2758
       },
       {
@@ -33583,8 +33583,8 @@
     ],
     "sanad": [
       {
-        "name_ar": "النبي محمد",
-        "name_translit": "al-Nabī Muḥammad",
+        "name_ar": "الرسول محمد ﷺ",
+        "name_translit": "Nabi Muhammad ﷺ",
         "id": 10471
       },
       {
@@ -33618,8 +33618,8 @@
         "id": 15235
       },
       {
-        "name_ar": "أبو سالاماه",
-        "name_translit": "Abu Salamah",
+        "name_ar": "أبو سلمة بن عبد الرحمن",
+        "name_translit": "Abu Salamah bin Abdurrahman",
         "id": 380
       },
       {
@@ -33668,7 +33668,7 @@
     "sanad": [
       {
         "name_ar": "الرسول محمد ﷺ",
-        "name_translit": "al-Rasūl Muḥammad ﷺ",
+        "name_translit": "Nabi Muhammad ﷺ",
         "id": 64
       },
       {
@@ -33697,7 +33697,7 @@
         "id": 15239
       },
       {
-        "name_ar": "'ابدوللاه بن از زوباير",
+        "name_ar": "'ابدوللاه بن از الزبير",
         "name_translit": "'Abdullah bin Az Zubair",
         "id": 2171
       },
@@ -33757,7 +33757,7 @@
     "sanad": [
       {
         "name_ar": "الرسول محمد ﷺ",
-        "name_translit": "al-Rasūl Muḥammad ﷺ",
+        "name_translit": "Nabi Muhammad ﷺ",
         "id": 64
       },
       {
@@ -33830,8 +33830,8 @@
     ],
     "sanad": [
       {
-        "name_ar": "النبي محمد",
-        "name_translit": "al-Nabī Muḥammad",
+        "name_ar": "الرسول محمد ﷺ",
+        "name_translit": "Nabi Muhammad ﷺ",
         "id": 10471
       },
       {
@@ -33900,16 +33900,16 @@
     "sanad": [
       {
         "name_ar": "الرسول محمد ﷺ",
-        "name_translit": "al-Rasūl Muḥammad ﷺ",
+        "name_translit": "Nabi Muhammad ﷺ",
         "id": 64
       },
       {
-        "name_ar": "موسا بن يسما'يل",
+        "name_ar": "موسى بن يسما'يل",
         "name_translit": "Musa bin Isma'il",
         "id": 4837
       },
       {
-        "name_ar": "هامماد",
+        "name_ar": "حماد",
         "name_translit": "Hammad",
         "id": 530
       },
@@ -33979,7 +33979,7 @@
     "sanad": [
       {
         "name_ar": "الرسول محمد ﷺ",
-        "name_translit": "al-Rasūl Muḥammad ﷺ",
+        "name_translit": "Nabi Muhammad ﷺ",
         "id": 64
       },
       {
@@ -34053,7 +34053,7 @@
     "sanad": [
       {
         "name_ar": "الرسول محمد ﷺ",
-        "name_translit": "al-Rasūl Muḥammad ﷺ",
+        "name_translit": "Nabi Muhammad ﷺ",
         "id": 64
       },
       {
@@ -34122,7 +34122,7 @@
     "sanad": [
       {
         "name_ar": "الرسول محمد ﷺ",
-        "name_translit": "al-Rasūl Muḥammad ﷺ",
+        "name_translit": "Nabi Muhammad ﷺ",
         "id": 64
       },
       {
@@ -34136,7 +34136,7 @@
         "id": 683
       },
       {
-        "name_ar": "سولايمان بن ياسار",
+        "name_ar": "سليمان بن ياسار",
         "name_translit": "Sulaiman bin Yasar",
         "id": 797
       },
@@ -34196,7 +34196,7 @@
     "sanad": [
       {
         "name_ar": "الرسول محمد ﷺ",
-        "name_translit": "al-Rasūl Muḥammad ﷺ",
+        "name_translit": "Nabi Muhammad ﷺ",
         "id": 64
       },
       {
@@ -34275,7 +34275,7 @@
     "sanad": [
       {
         "name_ar": "الرسول محمد ﷺ",
-        "name_translit": "al-Rasūl Muḥammad ﷺ",
+        "name_translit": "Nabi Muhammad ﷺ",
         "id": 64
       },
       {
@@ -34284,8 +34284,8 @@
         "id": 13981
       },
       {
-        "name_ar": "ابن واهب",
-        "name_translit": "Ibnu Wahb",
+        "name_ar": "عبد الله بن وهب",
+        "name_translit": "Abdullah bin Wahb",
         "id": 420
       },
       {
@@ -34299,12 +34299,12 @@
         "id": 582
       },
       {
-        "name_ar": "بوكاير بن ال اشاجج",
+        "name_ar": "بكير بن ال اشاجج",
         "name_translit": "Bukair bin Al Asyajj",
         "id": 4249
       },
       {
-        "name_ar": "سولايمان بن ياسار",
+        "name_ar": "سليمان بن ياسار",
         "name_translit": "Sulaiman bin Yasar",
         "id": 797
       }
@@ -34349,7 +34349,7 @@
     "sanad": [
       {
         "name_ar": "الرسول محمد ﷺ",
-        "name_translit": "al-Rasūl Muḥammad ﷺ",
+        "name_translit": "Nabi Muhammad ﷺ",
         "id": 64
       },
       {
@@ -34423,21 +34423,21 @@
     "sanad": [
       {
         "name_ar": "الرسول محمد ﷺ",
-        "name_translit": "al-Rasūl Muḥammad ﷺ",
+        "name_translit": "Nabi Muhammad ﷺ",
         "id": 64
       },
       {
-        "name_ar": "موسا بن يسما'يل",
+        "name_ar": "موسى بن يسما'يل",
         "name_translit": "Musa bin Isma'il",
         "id": 4837
       },
       {
-        "name_ar": "هامماد",
+        "name_ar": "حماد",
         "name_translit": "Hammad",
         "id": 530
       },
       {
-        "name_ar": "هيشام بن 'ورواه",
+        "name_ar": "هشام بن عروة",
         "name_translit": "Hisyam bin 'Urwah",
         "id": 547
       },
@@ -34447,18 +34447,18 @@
         "id": 552
       },
       {
-        "name_ar": "هامماد بن سالاماه",
+        "name_ar": "حماد بن سلمة",
         "name_translit": "Hammad bin Salamah",
         "id": 999
       },
       {
-        "name_ar": "هيشام بن 'ورواه",
+        "name_ar": "هشام بن عروة",
         "name_translit": "Hisyam bin 'Urwah",
         "id": 547
       },
       {
-        "name_ar": "ورواه",
-        "name_translit": "Urwah",
+        "name_ar": "عروة بن الزبير",
+        "name_translit": "'Urwah bin az-Zubair",
         "id": 507
       },
       {
@@ -34507,7 +34507,7 @@
     "sanad": [
       {
         "name_ar": "الرسول محمد ﷺ",
-        "name_translit": "al-Rasūl Muḥammad ﷺ",
+        "name_translit": "Nabi Muhammad ﷺ",
         "id": 64
       },
       {
@@ -34526,8 +34526,8 @@
         "id": 13684
       },
       {
-        "name_ar": "يكريماه",
-        "name_translit": "Ikrimah",
+        "name_ar": "عكرمة مولى ابن عباس",
+        "name_translit": "'Ikrimah Mawlá Ibn 'Abbās",
         "id": 1056
       }
     ],
@@ -34571,7 +34571,7 @@
     "sanad": [
       {
         "name_ar": "الرسول محمد ﷺ",
-        "name_translit": "al-Rasūl Muḥammad ﷺ",
+        "name_translit": "Nabi Muhammad ﷺ",
         "id": 64
       },
       {
@@ -34585,13 +34585,13 @@
         "id": 714
       },
       {
-        "name_ar": "ال هاكام بن ابان",
+        "name_ar": "ال الحكم بن ابان",
         "name_translit": "Al Hakam bin Aban",
         "id": 3206
       },
       {
-        "name_ar": "يكريماه",
-        "name_translit": "Ikrimah",
+        "name_ar": "عكرمة مولى ابن عباس",
+        "name_translit": "'Ikrimah Mawlá Ibn 'Abbās",
         "id": 1056
       },
       {
@@ -34600,18 +34600,18 @@
         "id": 733
       },
       {
-        "name_ar": "يسمايل",
+        "name_ar": "إسماعيل",
         "name_translit": "Ismail",
         "id": 437
       },
       {
-        "name_ar": "ال هاكام بن ابان",
+        "name_ar": "ال الحكم بن ابان",
         "name_translit": "Al Hakam bin Aban",
         "id": 3206
       },
       {
-        "name_ar": "يكريماه",
-        "name_translit": "Ikrimah",
+        "name_ar": "عكرمة مولى ابن عباس",
+        "name_translit": "'Ikrimah Mawlá Ibn 'Abbās",
         "id": 1056
       },
       {
@@ -34640,8 +34640,8 @@
         "id": 949
       },
       {
-        "name_ar": "يكريماه",
-        "name_translit": "Ikrimah",
+        "name_ar": "عكرمة مولى ابن عباس",
+        "name_translit": "'Ikrimah Mawlá Ibn 'Abbās",
         "id": 1056
       },
       {
@@ -34650,13 +34650,13 @@
         "id": 417
       },
       {
-        "name_ar": "ال هاكام بن ابان",
+        "name_ar": "ال الحكم بن ابان",
         "name_translit": "Al Hakam bin Aban",
         "id": 3206
       },
       {
-        "name_ar": "يكريماه",
-        "name_translit": "Ikrimah",
+        "name_ar": "عكرمة مولى ابن عباس",
+        "name_translit": "'Ikrimah Mawlá Ibn 'Abbās",
         "id": 1056
       },
       {
@@ -34665,23 +34665,23 @@
         "id": 637
       },
       {
-        "name_ar": "ال فاضل بن موسا",
+        "name_ar": "ال فاضل بن موسى",
         "name_translit": "Al Fadhl bin Musa",
         "id": 1407
       },
       {
-        "name_ar": "ما'مار",
-        "name_translit": "Ma'mar",
+        "name_ar": "معمر بن راشد",
+        "name_translit": "Ma'mar bin Rasyid",
         "id": 416
       },
       {
-        "name_ar": "ال هاكام بن ابان",
+        "name_ar": "ال الحكم بن ابان",
         "name_translit": "Al Hakam bin Aban",
         "id": 3206
       },
       {
-        "name_ar": "يكريماه",
-        "name_translit": "Ikrimah",
+        "name_ar": "عكرمة مولى ابن عباس",
+        "name_translit": "'Ikrimah Mawlá Ibn 'Abbās",
         "id": 1056
       },
       {
@@ -34730,7 +34730,7 @@
     "sanad": [
       {
         "name_ar": "الرسول محمد ﷺ",
-        "name_translit": "al-Rasūl Muḥammad ﷺ",
+        "name_translit": "Nabi Muhammad ﷺ",
         "id": 64
       },
       {
@@ -34739,7 +34739,7 @@
         "id": 91
       },
       {
-        "name_ar": "هامماد",
+        "name_ar": "حماد",
         "name_translit": "Hammad",
         "id": 530
       },
@@ -34804,7 +34804,7 @@
     "sanad": [
       {
         "name_ar": "الرسول محمد ﷺ",
-        "name_translit": "al-Rasūl Muḥammad ﷺ",
+        "name_translit": "Nabi Muhammad ﷺ",
         "id": 64
       },
       {
@@ -34873,7 +34873,7 @@
     "sanad": [
       {
         "name_ar": "الرسول محمد ﷺ",
-        "name_translit": "al-Rasūl Muḥammad ﷺ",
+        "name_translit": "Nabi Muhammad ﷺ",
         "id": 64
       },
       {
@@ -34937,7 +34937,7 @@
     "sanad": [
       {
         "name_ar": "الرسول محمد ﷺ",
-        "name_translit": "al-Rasūl Muḥammad ﷺ",
+        "name_translit": "Nabi Muhammad ﷺ",
         "id": 64
       },
       {
@@ -34946,8 +34946,8 @@
         "id": 4244
       },
       {
-        "name_ar": "يكريماه",
-        "name_translit": "Ikrimah",
+        "name_ar": "عكرمة مولى ابن عباس",
+        "name_translit": "'Ikrimah Mawlá Ibn 'Abbās",
         "id": 1056
       },
       {
@@ -35016,7 +35016,7 @@
     "sanad": [
       {
         "name_ar": "الرسول محمد ﷺ",
-        "name_translit": "al-Rasūl Muḥammad ﷺ",
+        "name_translit": "Nabi Muhammad ﷺ",
         "id": 64
       },
       {
@@ -35025,13 +35025,13 @@
         "id": 7329
       },
       {
-        "name_ar": "نافع",
-        "name_translit": "Nāfiʻ",
+        "name_ar": "نافع مولى ابن عمر",
+        "name_translit": "Nāfi‘ Mawlá Ibn ‘Umar",
         "id": 10899
       },
       {
-        "name_ar": "مالك",
-        "name_translit": "Mālik",
+        "name_ar": "مالك بن أنس",
+        "name_translit": "Mālik bin Anas",
         "id": 10547
       },
       {
@@ -35080,7 +35080,7 @@
     "sanad": [
       {
         "name_ar": "الرسول محمد ﷺ",
-        "name_translit": "al-Rasūl Muḥammad ﷺ",
+        "name_translit": "Nabi Muhammad ﷺ",
         "id": 64
       },
       {
@@ -35089,8 +35089,8 @@
         "id": 18
       },
       {
-        "name_ar": "يكريماه",
-        "name_translit": "Ikrimah",
+        "name_ar": "عكرمة مولى ابن عباس",
+        "name_translit": "'Ikrimah Mawlá Ibn 'Abbās",
         "id": 1056
       },
       {
@@ -35148,8 +35148,8 @@
     ],
     "sanad": [
       {
-        "name_ar": "النبي محمد",
-        "name_translit": "al-Nabī Muḥammad",
+        "name_ar": "الرسول محمد ﷺ",
+        "name_translit": "Nabi Muhammad ﷺ",
         "id": 10471
       },
       {
@@ -35158,8 +35158,8 @@
         "id": 18
       },
       {
-        "name_ar": "يكريماه",
-        "name_translit": "Ikrimah",
+        "name_ar": "عكرمة مولى ابن عباس",
+        "name_translit": "'Ikrimah Mawlá Ibn 'Abbās",
         "id": 1056
       },
       {
@@ -35223,12 +35223,12 @@
     "sanad": [
       {
         "name_ar": "الرسول محمد ﷺ",
-        "name_translit": "al-Rasūl Muḥammad ﷺ",
+        "name_translit": "Nabi Muhammad ﷺ",
         "id": 64
       },
       {
-        "name_ar": "عائشة",
-        "name_translit": "ʻĀʼishah",
+        "name_ar": "عائشة بنت أبي بكر",
+        "name_translit": "‘Ā’isyah bint Abī Bakr",
         "id": 10506
       },
       {
@@ -35292,7 +35292,7 @@
     "sanad": [
       {
         "name_ar": "الرسول محمد ﷺ",
-        "name_translit": "al-Rasūl Muḥammad ﷺ",
+        "name_translit": "Nabi Muhammad ﷺ",
         "id": 64
       },
       {
@@ -35331,8 +35331,8 @@
         "id": 11502
       },
       {
-        "name_ar": "عائشة",
-        "name_translit": "ʻĀʼishah",
+        "name_ar": "عائشة بنت أبي بكر",
+        "name_translit": "‘Ā’isyah bint Abī Bakr",
         "id": 10506
       }
     ],
@@ -35376,12 +35376,12 @@
     "sanad": [
       {
         "name_ar": "الرسول محمد ﷺ",
-        "name_translit": "al-Rasūl Muḥammad ﷺ",
+        "name_translit": "Nabi Muhammad ﷺ",
         "id": 64
       },
       {
-        "name_ar": "عائشة",
-        "name_translit": "ʻĀʼishah",
+        "name_ar": "عائشة بنت أبي بكر",
+        "name_translit": "‘Ā’isyah bint Abī Bakr",
         "id": 10506
       },
       {
@@ -35390,7 +35390,7 @@
         "id": 1110
       },
       {
-        "name_ar": "يبراهيم",
+        "name_ar": "إبراهيم",
         "name_translit": "Ibrahim",
         "id": 473
       },
@@ -35450,7 +35450,7 @@
     "sanad": [
       {
         "name_ar": "الرسول محمد ﷺ",
-        "name_translit": "al-Rasūl Muḥammad ﷺ",
+        "name_translit": "Nabi Muhammad ﷺ",
         "id": 64
       },
       {
@@ -35474,12 +35474,12 @@
         "id": 132
       },
       {
-        "name_ar": "هيشام بن 'ورواه",
+        "name_ar": "هشام بن عروة",
         "name_translit": "Hisyam bin 'Urwah",
         "id": 547
       },
       {
-        "name_ar": "اياهنيا",
+        "name_ar": "أبوه",
         "name_translit": "Ayahnya",
         "id": 407
       },
@@ -35603,7 +35603,7 @@
     "sanad": [
       {
         "name_ar": "الرسول محمد ﷺ",
-        "name_translit": "al-Rasūl Muḥammad ﷺ",
+        "name_translit": "Nabi Muhammad ﷺ",
         "id": 64
       },
       {
@@ -35612,8 +35612,8 @@
         "id": 18
       },
       {
-        "name_ar": "يكريماه",
-        "name_translit": "Ikrimah",
+        "name_ar": "عكرمة مولى ابن عباس",
+        "name_translit": "'Ikrimah Mawlá Ibn 'Abbās",
         "id": 1056
       },
       {
@@ -35677,7 +35677,7 @@
     "sanad": [
       {
         "name_ar": "الرسول محمد ﷺ",
-        "name_translit": "al-Rasūl Muḥammad ﷺ",
+        "name_translit": "Nabi Muhammad ﷺ",
         "id": 64
       },
       {
@@ -35686,8 +35686,8 @@
         "id": 4244
       },
       {
-        "name_ar": "يكريماه",
-        "name_translit": "Ikrimah",
+        "name_ar": "عكرمة مولى ابن عباس",
+        "name_translit": "'Ikrimah Mawlá Ibn 'Abbās",
         "id": 1056
       },
       {
@@ -35751,7 +35751,7 @@
     "sanad": [
       {
         "name_ar": "الرسول محمد ﷺ",
-        "name_translit": "al-Rasūl Muḥammad ﷺ",
+        "name_translit": "Nabi Muhammad ﷺ",
         "id": 64
       },
       {
@@ -35760,7 +35760,7 @@
         "id": 15265
       },
       {
-        "name_ar": "ال هاسان بن 'الي",
+        "name_ar": "ال حسن بن 'الي",
         "name_translit": "Al Hasan bin 'Ali",
         "id": 2564
       },
@@ -35770,7 +35770,7 @@
         "id": 399
       },
       {
-        "name_ar": "ابن يصاق",
+        "name_ar": "ابن إسحاق",
         "name_translit": "Ibnu Ishaq",
         "id": 2433
       },
@@ -35780,8 +35780,8 @@
         "id": 4183
       },
       {
-        "name_ar": "يكريماه",
-        "name_translit": "Ikrimah",
+        "name_ar": "عكرمة مولى ابن عباس",
+        "name_translit": "'Ikrimah Mawlá Ibn 'Abbās",
         "id": 1056
       },
       {
@@ -35830,12 +35830,12 @@
     "sanad": [
       {
         "name_ar": "الرسول محمد ﷺ",
-        "name_translit": "al-Rasūl Muḥammad ﷺ",
+        "name_translit": "Nabi Muhammad ﷺ",
         "id": 64
       },
       {
-        "name_ar": "موسادداد",
-        "name_translit": "Musaddad",
+        "name_ar": "مسدد بن مسرهد",
+        "name_translit": "Musaddad bin Musarhad",
         "id": 2758
       },
       {
@@ -35844,7 +35844,7 @@
         "id": 667
       },
       {
-        "name_ar": "واهب بن باقياه",
+        "name_ar": "وهب بن باقياه",
         "name_translit": "Wahb bin Baqiyyah",
         "id": 3008
       },
@@ -35954,7 +35954,7 @@
     "sanad": [
       {
         "name_ar": "الرسول محمد ﷺ",
-        "name_translit": "al-Rasūl Muḥammad ﷺ",
+        "name_translit": "Nabi Muhammad ﷺ",
         "id": 64
       },
       {
@@ -36038,7 +36038,7 @@
     "sanad": [
       {
         "name_ar": "الرسول محمد ﷺ",
-        "name_translit": "al-Rasūl Muḥammad ﷺ",
+        "name_translit": "Nabi Muhammad ﷺ",
         "id": 64
       },
       {
@@ -36107,7 +36107,7 @@
     "sanad": [
       {
         "name_ar": "الرسول محمد ﷺ",
-        "name_translit": "al-Rasūl Muḥammad ﷺ",
+        "name_translit": "Nabi Muhammad ﷺ",
         "id": 64
       },
       {
@@ -36171,7 +36171,7 @@
     "sanad": [
       {
         "name_ar": "الرسول محمد ﷺ",
-        "name_translit": "al-Rasūl Muḥammad ﷺ",
+        "name_translit": "Nabi Muhammad ﷺ",
         "id": 64
       },
       {
@@ -36235,7 +36235,7 @@
     "sanad": [
       {
         "name_ar": "الرسول محمد ﷺ",
-        "name_translit": "al-Rasūl Muḥammad ﷺ",
+        "name_translit": "Nabi Muhammad ﷺ",
         "id": 64
       },
       {
@@ -36254,8 +36254,8 @@
         "id": 6
       },
       {
-        "name_ar": "موسادداد",
-        "name_translit": "Musaddad",
+        "name_ar": "مسدد بن مسرهد",
+        "name_translit": "Musaddad bin Musarhad",
         "id": 2758
       },
       {
@@ -36314,7 +36314,7 @@
     "sanad": [
       {
         "name_ar": "الرسول محمد ﷺ",
-        "name_translit": "al-Rasūl Muḥammad ﷺ",
+        "name_translit": "Nabi Muhammad ﷺ",
         "id": 64
       },
       {
@@ -36323,12 +36323,12 @@
         "id": 10680
       },
       {
-        "name_ar": "القاماه",
+        "name_ar": "علقمة",
         "name_translit": "AlQamah",
         "id": 1553
       },
       {
-        "name_ar": "يبراهيم",
+        "name_ar": "إبراهيم",
         "name_translit": "Ibrahim",
         "id": 473
       },
@@ -36388,7 +36388,7 @@
     "sanad": [
       {
         "name_ar": "الرسول محمد ﷺ",
-        "name_translit": "al-Rasūl Muḥammad ﷺ",
+        "name_translit": "Nabi Muhammad ﷺ",
         "id": 64
       },
       {
@@ -36397,8 +36397,8 @@
         "id": 4244
       },
       {
-        "name_ar": "يكريماه",
-        "name_translit": "Ikrimah",
+        "name_ar": "عكرمة مولى ابن عباس",
+        "name_translit": "'Ikrimah Mawlá Ibn 'Abbās",
         "id": 1056
       },
       {
@@ -36457,7 +36457,7 @@
     "sanad": [
       {
         "name_ar": "الرسول محمد ﷺ",
-        "name_translit": "al-Rasūl Muḥammad ﷺ",
+        "name_translit": "Nabi Muhammad ﷺ",
         "id": 64
       },
       {
@@ -36526,7 +36526,7 @@
     "sanad": [
       {
         "name_ar": "الرسول محمد ﷺ",
-        "name_translit": "al-Rasūl Muḥammad ﷺ",
+        "name_translit": "Nabi Muhammad ﷺ",
         "id": 64
       },
       {
@@ -36535,8 +36535,8 @@
         "id": 4244
       },
       {
-        "name_ar": "يكريماه",
-        "name_translit": "Ikrimah",
+        "name_ar": "عكرمة مولى ابن عباس",
+        "name_translit": "'Ikrimah Mawlá Ibn 'Abbās",
         "id": 1056
       },
       {
@@ -36664,7 +36664,7 @@
     "sanad": [
       {
         "name_ar": "الرسول محمد ﷺ",
-        "name_translit": "al-Rasūl Muḥammad ﷺ",
+        "name_translit": "Nabi Muhammad ﷺ",
         "id": 64
       },
       {
@@ -36733,7 +36733,7 @@
     "sanad": [
       {
         "name_ar": "الرسول محمد ﷺ",
-        "name_translit": "al-Rasūl Muḥammad ﷺ",
+        "name_translit": "Nabi Muhammad ﷺ",
         "id": 64
       },
       {
@@ -36742,13 +36742,13 @@
         "id": 13293
       },
       {
-        "name_ar": "مالك",
-        "name_translit": "Mālik",
+        "name_ar": "مالك بن أنس",
+        "name_translit": "Mālik bin Anas",
         "id": 10547
       },
       {
-        "name_ar": "نافع",
-        "name_translit": "Nāfiʻ",
+        "name_ar": "نافع مولى ابن عمر",
+        "name_translit": "Nāfi‘ Mawlá Ibn ‘Umar",
         "id": 10899
       },
       {
@@ -36797,7 +36797,7 @@
     "sanad": [
       {
         "name_ar": "الرسول محمد ﷺ",
-        "name_translit": "al-Rasūl Muḥammad ﷺ",
+        "name_translit": "Nabi Muhammad ﷺ",
         "id": 64
       },
       {
@@ -36866,7 +36866,7 @@
     "sanad": [
       {
         "name_ar": "الرسول محمد ﷺ",
-        "name_translit": "al-Rasūl Muḥammad ﷺ",
+        "name_translit": "Nabi Muhammad ﷺ",
         "id": 64
       },
       {

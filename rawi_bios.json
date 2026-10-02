@@ -32,23 +32,13 @@
   },
   "'Abd Allāh ibn 'Umar": {
     "nama": "'Abd Allāh ibn 'Umar",
-    "sebutan": "Abu 'Abdurrahman 'Abd Allāh ibn 'Umar ibn al-Khaṭṭāb al-Qurasyi al-'Adawi",
-    "generasi": "Sahabat",
-    "guru": [
-      "Nabi Muhammad ﷺ",
-      "Abu Bakr al-Ṣiddīq",
-      "Umar ibn al-Khaṭṭāb",
-      "Uthmān ibn 'Affān"
-    ],
-    "murid": [
-      "Nāfi' maulā Ibn 'Umar",
-      "Sālim ibn 'Abd Allāh ibn 'Umar",
-      "Ibn Shihāb al-Zuhrī",
-      "Mujāhid ibn Jabr"
-    ],
-    "wafat": "73 H/692 M, sebagian pendapat 74 H",
-    "penilaian": "Sahabat; seluruh sahabat dinilai adil oleh Ahl al-Sunnah, dan ia termasuk perawi yang sangat tsiqah serta banyak berfatwa",
-    "peran": "Salah satu perawi hadis terbanyak (al-mukthirūn); riwayatnya banyak dimuat dalam al-Kutub al-Sittah dan menjadi sandaran utama dalam banyak bab fiqih"
+    "nama_ar": "عبد الله بن عمر",
+    "sebutan": "عبد الله بن عمر بن الخطاب (Kunyah: أبو عبد الرحمن) — Nasab: القرشي العدوي المكي ثم المدني",
+    "generasi": "Thabaqat: أحد المكثرين من الصحابة والعبادلة",
+    "wafat": "72 H (مكة)",
+    "penilaian": "Ibnu Hajar (Taqrībut Tahdhīb): أحد المكثرين من الصحابة والعبادلة ، وكان من أشد الناس اتباعا للأثر | Adz-Dzahabi (al-Kāsyif): شهد الأحزاب والحديبية",
+    "peran": "Perawi Hadis",
+    "harf_id": 3807
   },
   "'Abd Allāh ibn 'Abbās": {
     "nama": "'Abd Allāh ibn 'Abbās",
@@ -72,23 +62,13 @@
   },
   "Syu'bah bin al-Hajjaj": {
     "nama": "Syu'bah bin al-Hajjaj",
-    "sebutan": "Abu Bistam, Syu'bah bin al-Hajjaj bin al-Warid al-Azdi al-Wasiti",
-    "generasi": "Tabi'ut Tabi'in (bukan Tabi'in, karena ia tidak bertemu Sahabat)",
-    "guru": [
-      "Qatadah bin Di'amah",
-      "Amr bin Dinar",
-      "Al-Hakam bin 'Utaibah",
-      "Manshur bin al-Mu'tamir"
-    ],
-    "murid": [
-      "Yahya al-Qaththan",
-      "Abdurrahman bin Mahdi",
-      "Waki' bin al-Jarrah",
-      "Sufyan bin 'Uyainah"
-    ],
-    "wafat": "160 H / 776 M",
-    "penilaian": "Tsiqah tsabit, hafiz; disebut 'Amirul Mukminin fil-Hadits' oleh para ulama rijal",
-    "peran": "Tokoh utama kodifikasi hadis, sangat ketat dalam seleksi perawi, termasuk salah satu perawi pokok dalam kitab-kitab hadis"
+    "nama_ar": "شعبة بن الحجاج",
+    "sebutan": "شعبة بن الحجاج بن الورد (Kunyah: أبو بسطام) — Nasab: الحافظ العتكي الأزدي مولاهم البجلي الواسطي الأصل ثم البصري",
+    "generasi": "Thabaqat ke-7 (Kibār Atbā' at-Tābi'īn / Tabi'ut Tabi'in Senior)",
+    "wafat": "160 H (البصرة)",
+    "penilaian": "Ibnu Hajar (Taqrībut Tahdhīb): ثقة حافظ , متقن — Tsiqah (Sangat Terpercaya & Kredibel) | Adz-Dzahabi (al-Kāsyif): أمير المؤمنين في الحديث , ثبت حجة ويخطئ في الأسماء قليلا",
+    "peran": "Perawi Hadis",
+    "harf_id": 2779
   },
   "Sufyan ats-Tsauri": {
     "nama": "Sufyan ats-Tsauri",
@@ -356,7 +336,7 @@
     "harf_id": 2779
   },
   "شعبة بن الحجاج": {
-    "nama": "Shu'bah bin al-Hajjāj",
+    "nama": "Syu'bah bin al-Hajjaj",
     "nama_ar": "شعبة بن الحجاج",
     "sebutan": "شعبة بن الحجاج بن الورد (Kunyah: أبو بسطام) — Nasab: الحافظ العتكي الأزدي مولاهم البجلي الواسطي الأصل ثم البصري",
     "generasi": "Thabaqat ke-7 (Kibār Atbā' at-Tābi'īn / Tabi'ut Tabi'in Senior)",
@@ -366,7 +346,7 @@
     "harf_id": 2779
   },
   "شعبة بن الحجاج بن الورد": {
-    "nama": "Shu'bah bin al-Hajjāj",
+    "nama": "Syu'bah bin al-Hajjaj",
     "nama_ar": "شعبة بن الحجاج",
     "sebutan": "شعبة بن الحجاج بن الورد (Kunyah: أبو بسطام) — Nasab: الحافظ العتكي الأزدي مولاهم البجلي الواسطي الأصل ثم البصري",
     "generasi": "Thabaqat ke-7 (Kibār Atbā' at-Tābi'īn / Tabi'ut Tabi'in Senior)",
@@ -416,8 +396,8 @@
     "harf_id": 5361
   },
   "مالك بن أنس": {
-    "nama": "Māliku bin Anasin",
-    "nama_ar": "مَالِكُ بْنُ أَنَسٍ",
+    "nama": "Mālik bin Anas",
+    "nama_ar": "مالك بن أنس",
     "sebutan": "مالك بن أنس بن مالك بن أبي عامر بن عمرو بن الحارث بن غيمان بن خثيل بن عمرو بن الحارث (Kunyah: أبو عبد الله) — Nasab: الأصبحي الحميري المدني التيمي اليمني",
     "generasi": "Thabaqat ke-7 (Kibār Atbā' at-Tābi'īn / Tabi'ut Tabi'in Senior)",
     "wafat": "178 H (المدينة)",
@@ -426,8 +406,8 @@
     "harf_id": 5361
   },
   "مالك بن أنس بن مالك بن أبي عامر بن عمرو بن الحارث بن غيمان بن خثيل بن عمرو بن الحارث": {
-    "nama": "Māliku bin Anasin",
-    "nama_ar": "مَالِكُ بْنُ أَنَسٍ",
+    "nama": "Mālik bin Anas",
+    "nama_ar": "مالك بن أنس",
     "sebutan": "مالك بن أنس بن مالك بن أبي عامر بن عمرو بن الحارث بن غيمان بن خثيل بن عمرو بن الحارث (Kunyah: أبو عبد الله) — Nasab: الأصبحي الحميري المدني التيمي اليمني",
     "generasi": "Thabaqat ke-7 (Kibār Atbā' at-Tābi'īn / Tabi'ut Tabi'in Senior)",
     "wafat": "178 H (المدينة)",
@@ -456,8 +436,8 @@
     "harf_id": 6509
   },
   "نافع مولى ابن عمر": {
-    "nama": "Nāfiʻun Mawlá Abni ʻUmara",
-    "nama_ar": "نَافِعٌ مَوْلَى ابْنِ عُمَرَ",
+    "nama": "Nāfi‘ Mawlá Ibn ‘Umar",
+    "nama_ar": "نافع مولى ابن عمر",
     "sebutan": "نافع (Kunyah: أبو عبد الله) — Nasab: المدني القرشي العدوي وقيل المغربي الأصل وقيل النيسابوري",
     "generasi": "Thabaqat ke-3 (Awsāṭ at-Tābi'īn / Tabi'in Pertengahan)",
     "wafat": "116 H (مصر)",
@@ -466,8 +446,8 @@
     "harf_id": 6509
   },
   "نافع": {
-    "nama": "Nāfiʻun Mawlá Abni ʻUmara",
-    "nama_ar": "نَافِعٌ مَوْلَى ابْنِ عُمَرَ",
+    "nama": "Nāfi‘ Mawlá Ibn ‘Umar",
+    "nama_ar": "نافع مولى ابن عمر",
     "sebutan": "نافع (Kunyah: أبو عبد الله) — Nasab: المدني القرشي العدوي وقيل المغربي الأصل وقيل النيسابوري",
     "generasi": "Thabaqat ke-3 (Awsāṭ at-Tābi'īn / Tabi'in Pertengahan)",
     "wafat": "116 H (مصر)",
@@ -496,8 +476,8 @@
     "harf_id": 5187
   },
   "قتيبة بن سعيد": {
-    "nama": "Qtaybatu bin Saʻīdin",
-    "nama_ar": "قتَيْبَةُ بْنُ سَعِيدٍ",
+    "nama": "Qutaibah bin Sa'id",
+    "nama_ar": "قتيبة بن سعيد",
     "sebutan": "قتيبة بن سعيد بن جميل بن طريف بن عبد الله ويقال اسمه يحيى وقيل علي (Kunyah: أبو رجاء) — Nasab: الثقفي مولاهم البغلاني البلخي الجوال",
     "generasi": "Thabaqat ke-10 (Murid Tabi'ut Tabi'in Senior)",
     "wafat": "240 H",
@@ -506,8 +486,8 @@
     "harf_id": 5187
   },
   "قتيبة بن سعيد بن جميل بن طريف بن عبد الله ويقال اسمه يحيى وقيل علي": {
-    "nama": "Qtaybatu bin Saʻīdin",
-    "nama_ar": "قتَيْبَةُ بْنُ سَعِيدٍ",
+    "nama": "Qutaibah bin Sa'id",
+    "nama_ar": "قتيبة بن سعيد",
     "sebutan": "قتيبة بن سعيد بن جميل بن طريف بن عبد الله ويقال اسمه يحيى وقيل علي (Kunyah: أبو رجاء) — Nasab: الثقفي مولاهم البغلاني البلخي الجوال",
     "generasi": "Thabaqat ke-10 (Murid Tabi'ut Tabi'in Senior)",
     "wafat": "240 H",
@@ -576,8 +556,8 @@
     "harf_id": 5917
   },
   "الزهري": {
-    "nama": "al-Zuhrī",
-    "nama_ar": "الزُّهْرِيُّ",
+    "nama": "Ibn Syihāb al-Zuhrī",
+    "nama_ar": "ابن شهاب الزهري",
     "sebutan": "محمد بن مسلم بن عبيد الله بن عبد الله بن شهاب بن عبد الله بن الحارث بن زهرة بن كلاب بن مرة بن كعب بن لؤي بن غالب (Kunyah: أبو بكر) — Nasab: الحافظ القرشي الزهري المدني",
     "generasi": "Thabaqat ke-4 (Tabi'in yang berguru pada Shahabat Junior)",
     "wafat": "123 H (بشغب في ناحية الشام)",
@@ -586,8 +566,8 @@
     "harf_id": 5917
   },
   "محمد بن مسلم بن عبيد الله بن عبد الله بن شهاب بن عبد الله بن الحارث بن زهرة بن كلاب بن مرة بن كعب بن لؤي بن غالب": {
-    "nama": "al-Zuhrī",
-    "nama_ar": "الزُّهْرِيُّ",
+    "nama": "Ibn Syihāb al-Zuhrī",
+    "nama_ar": "ابن شهاب الزهري",
     "sebutan": "محمد بن مسلم بن عبيد الله بن عبد الله بن شهاب بن عبد الله بن الحارث بن زهرة بن كلاب بن مرة بن كعب بن لؤي بن غالب (Kunyah: أبو بكر) — Nasab: الحافظ القرشي الزهري المدني",
     "generasi": "Thabaqat ke-4 (Tabi'in yang berguru pada Shahabat Junior)",
     "wafat": "123 H (بشغب في ناحية الشام)",
@@ -656,8 +636,8 @@
     "harf_id": 4361
   },
   "عروة بن الزبير": {
-    "nama": "ʻUrwata bin Alzuubayri",
-    "nama_ar": "عُرْوَةَ بْنِ الزُّبَيْرِ",
+    "nama": "Urwah bin Zubair",
+    "nama_ar": "عروة بن الزبير",
     "sebutan": "عروة بن الزبير بن العوام بن خويلد بن أسد بن عبد العزي بن قصي (Kunyah: أبو عبدالله) — Nasab: الأسدي المدني القرشي",
     "generasi": "Thabaqat ke-3 (Awsāṭ at-Tābi'īn / Tabi'in Pertengahan)",
     "wafat": "91 H (مجاج في ناحية الفرع)",
@@ -666,8 +646,8 @@
     "harf_id": 4361
   },
   "عروة بن الزبير بن العوام بن خويلد بن أسد بن عبد العزي بن قصي": {
-    "nama": "ʻUrwata bin Alzuubayri",
-    "nama_ar": "عُرْوَةَ بْنِ الزُّبَيْرِ",
+    "nama": "Urwah bin Zubair",
+    "nama_ar": "عروة بن الزبير",
     "sebutan": "عروة بن الزبير بن العوام بن خويلد بن أسد بن عبد العزي بن قصي (Kunyah: أبو عبدالله) — Nasab: الأسدي المدني القرشي",
     "generasi": "Thabaqat ke-3 (Awsāṭ at-Tābi'īn / Tabi'in Pertengahan)",
     "wafat": "91 H (مجاج في ناحية الفرع)",
@@ -916,8 +896,8 @@
     "harf_id": 2313
   },
   "أبو سعيد الخدري": {
-    "nama": "Abū Saʻīdin Alkhudrī",
-    "nama_ar": "أَبُو سَعِيدٍ الْخُدْرِيّ",
+    "nama": "Abu Sa'id al-Khudri",
+    "nama_ar": "أبو سعيد الخدري",
     "sebutan": "سعد بن مالك بن سنان بن عبيد بن ثعلبة بن عبيد بن الأبجر خدرة بن عوف بن الحارث بن الخزرج بن حارثة بن ثعلبة بن عمرو بن عامر (Kunyah: أبو سعيد) — Nasab: الأنصاري الخدري الخزرجي",
     "generasi": "Thabaqat: له ولأبيه صحبة",
     "wafat": "63 H (المدينة)",
@@ -926,8 +906,8 @@
     "harf_id": 2313
   },
   "سعد بن مالك بن سنان بن عبيد بن ثعلبة بن عبيد بن الأبجر خدرة بن عوف بن الحارث بن الخزرج بن حارثة بن ثعلبة بن عمرو بن عامر": {
-    "nama": "Abū Saʻīdin Alkhudrī",
-    "nama_ar": "أَبُو سَعِيدٍ الْخُدْرِيّ",
+    "nama": "Abu Sa'id al-Khudri",
+    "nama_ar": "أبو سعيد الخدري",
     "sebutan": "سعد بن مالك بن سنان بن عبيد بن ثعلبة بن عبيد بن الأبجر خدرة بن عوف بن الحارث بن الخزرج بن حارثة بن ثعلبة بن عمرو بن عامر (Kunyah: أبو سعيد) — Nasab: الأنصاري الخدري الخزرجي",
     "generasi": "Thabaqat: له ولأبيه صحبة",
     "wafat": "63 H (المدينة)",
@@ -956,8 +936,8 @@
     "harf_id": 4035
   },
   "ابن جريج": {
-    "nama": "Abni Jurayjin",
-    "nama_ar": "ابْنِ جُرَيْجٍ",
+    "nama": "Ibn Juraij",
+    "nama_ar": "ابن جريج",
     "sebutan": "عبد الملك بن عبد العزيز بن جريج (Kunyah: أبو الوليد وأبو خالد) — Nasab: الأموي مولاهم المكي الرومي الأصل القرشي مولاهم",
     "generasi": "Thabaqat ke-6 (Semasa dengan Tabi'in Termuda namun tidak jumpa Shahabat)",
     "wafat": "149 H (بئر ميمون بمكة)",
@@ -966,8 +946,8 @@
     "harf_id": 4035
   },
   "عبد الملك بن عبد العزيز بن جريج": {
-    "nama": "Abni Jurayjin",
-    "nama_ar": "ابْنِ جُرَيْجٍ",
+    "nama": "Ibn Juraij",
+    "nama_ar": "ابن جريج",
     "sebutan": "عبد الملك بن عبد العزيز بن جريج (Kunyah: أبو الوليد وأبو خالد) — Nasab: الأموي مولاهم المكي الرومي الأصل القرشي مولاهم",
     "generasi": "Thabaqat ke-6 (Semasa dengan Tabi'in Termuda namun tidak jumpa Shahabat)",
     "wafat": "149 H (بئر ميمون بمكة)",
@@ -1156,7 +1136,7 @@
     "harf_id": 5348
   },
   "الليث بن سعد": {
-    "nama": "al-Layth ibn Sa‘d",
+    "nama": "Al-Laits bin Sa'ad",
     "nama_ar": "الليث بن سعد",
     "sebutan": "الليث بن سعد بن عبد الرحمن (Kunyah: أبو الحارث) — Nasab: الحافظ الأصبهاني الأصل المصري الفهمي مولاهم",
     "generasi": "Thabaqat ke-7 (Kibār Atbā' at-Tābi'īn / Tabi'ut Tabi'in Senior)",
@@ -1166,7 +1146,7 @@
     "harf_id": 5348
   },
   "الليث بن سعد بن عبد الرحمن": {
-    "nama": "al-Layth ibn Sa‘d",
+    "nama": "Al-Laits bin Sa'ad",
     "nama_ar": "الليث بن سعد",
     "sebutan": "الليث بن سعد بن عبد الرحمن (Kunyah: أبو الحارث) — Nasab: الحافظ الأصبهاني الأصل المصري الفهمي مولاهم",
     "generasi": "Thabaqat ke-7 (Kibār Atbā' at-Tābi'īn / Tabi'ut Tabi'in Senior)",
@@ -1306,7 +1286,7 @@
     "harf_id": 2436
   },
   "سعيد بن المسيب": {
-    "nama": "Saʿīd bin al-Musayyab",
+    "nama": "Sa'id bin Musayab",
     "nama_ar": "سعيد بن المسيب",
     "sebutan": "سعيد بن المسيب بن حزن بن أبي وهب بن عمرو بن عائذ بن عمران بن مخزوم (Kunyah: أبو محمد) — Nasab: القرشي المخزومي المدني",
     "generasi": "Thabaqat ke-2 (Kibār at-Tābi'īn / Tabi'in Senior)",
@@ -1316,7 +1296,7 @@
     "harf_id": 2436
   },
   "سعيد بن المسيب بن حزن بن أبي وهب بن عمرو بن عائذ بن عمران بن مخزوم": {
-    "nama": "Saʿīd bin al-Musayyab",
+    "nama": "Sa'id bin Musayab",
     "nama_ar": "سعيد بن المسيب",
     "sebutan": "سعيد بن المسيب بن حزن بن أبي وهب بن عمرو بن عائذ بن عمران بن مخزوم (Kunyah: أبو محمد) — Nasab: القرشي المخزومي المدني",
     "generasi": "Thabaqat ke-2 (Kibār at-Tābi'īn / Tabi'in Senior)",
@@ -1506,8 +1486,8 @@
     "harf_id": 1620
   },
   "حماد بن سلمة": {
-    "nama": "Ḥamaaādi bin Salamata",
-    "nama_ar": "حَمَّادِ بْنِ سَلَمَةَ",
+    "nama": "Hammad bin Salamah",
+    "nama_ar": "حماد بن سلمة",
     "sebutan": "حماد بن سلمة بن دينار (Kunyah: أبو سلمة) — Nasab: البصري الخزاز التميمى ويقال القرشي مولاهم وقد قيل إنه حميري السلمى مولى بني ربيعة بن مالك بن حنظلة",
     "generasi": "Thabaqat ke-8 (Awsāṭ Atbā' at-Tābi'īn / Tabi'ut Tabi'in Pertengahan)",
     "wafat": "167 H (البصرة.)",
@@ -1516,8 +1496,8 @@
     "harf_id": 1620
   },
   "حماد بن سلمة بن دينار": {
-    "nama": "Ḥamaaādi bin Salamata",
-    "nama_ar": "حَمَّادِ بْنِ سَلَمَةَ",
+    "nama": "Hammad bin Salamah",
+    "nama_ar": "حماد بن سلمة",
     "sebutan": "حماد بن سلمة بن دينار (Kunyah: أبو سلمة) — Nasab: البصري الخزاز التميمى ويقال القرشي مولاهم وقد قيل إنه حميري السلمى مولى بني ربيعة بن مالك بن حنظلة",
     "generasi": "Thabaqat ke-8 (Awsāṭ Atbā' at-Tābi'īn / Tabi'ut Tabi'in Pertengahan)",
     "wafat": "167 H (البصرة.)",
@@ -1646,7 +1626,7 @@
     "harf_id": 1619
   },
   "حماد بن زيد": {
-    "nama": "Ḥammād ibn Zayd",
+    "nama": "Hammad bin Zaid",
     "nama_ar": "حماد بن زيد",
     "sebutan": "حماد بن زيد بن درهم (Kunyah: أبو إسماعيل) — Nasab: الأزدي الجهضمي البصري الأزرق",
     "generasi": "Thabaqat ke-8 (Awsāṭ Atbā' at-Tābi'īn / Tabi'ut Tabi'in Pertengahan)",
@@ -1656,7 +1636,7 @@
     "harf_id": 1619
   },
   "حماد بن زيد بن درهم": {
-    "nama": "Ḥammād ibn Zayd",
+    "nama": "Hammad bin Zaid",
     "nama_ar": "حماد بن زيد",
     "sebutan": "حماد بن زيد بن درهم (Kunyah: أبو إسماعيل) — Nasab: الأزدي الجهضمي البصري الأزرق",
     "generasi": "Thabaqat ke-8 (Awsāṭ Atbā' at-Tābi'īn / Tabi'ut Tabi'in Pertengahan)",
@@ -2146,8 +2126,8 @@
     "harf_id": 2102
   },
   "زهير بن حرب بن شداد": {
-    "nama": "Zuhair ibn Ḥarb",
-    "nama_ar": "زُهَيْرُ بْنُ حَرْبٍ",
+    "nama": "Zuhair bin Harb (Abu Khaitsamah)",
+    "nama_ar": "زهير بن حرب",
     "sebutan": "زهير بن حرب بن شداد (Kunyah: أبو خيثمة) — Nasab: الحرشي مولاهم النسائي البغدادي",
     "generasi": "Thabaqat ke-10 (Murid Tabi'ut Tabi'in Senior)",
     "wafat": "234 H (بغداد)",
@@ -2156,8 +2136,8 @@
     "harf_id": 2102
   },
   "زهير بن حرب": {
-    "nama": "Zuhair ibn Ḥarb",
-    "nama_ar": "زُهَيْرُ بْنُ حَرْبٍ",
+    "nama": "Zuhair bin Harb (Abu Khaitsamah)",
+    "nama_ar": "زهير بن حرب",
     "sebutan": "زهير بن حرب بن شداد (Kunyah: أبو خيثمة) — Nasab: الحرشي مولاهم النسائي البغدادي",
     "generasi": "Thabaqat ke-10 (Murid Tabi'ut Tabi'in Senior)",
     "wafat": "234 H (بغداد)",
@@ -2226,8 +2206,8 @@
     "harf_id": 3745
   },
   "أبو سلمة بن عبد الرحمن": {
-    "nama": "Abū Salamata bin ʻAbdi Alraaḥmani",
-    "nama_ar": "أَبُو سَلَمَةَ بْنُ عَبْدِ الرَّحْمَنِ",
+    "nama": "Abu Salamah bin Abdurrahman",
+    "nama_ar": "أبو سلمة بن عبد الرحمن",
     "sebutan": "أبو سلمة بن عبد الرحمن بن عوف بن عبد عوف بن الحارث بن زهرة بن كلاب بن مرة بن كعب بن لؤي بن غالب قيل اسمه عبد الله وقيل إسماعيل وقيل اسمه وكنيته واحد (Kunyah: أبو سلمة) — Nasab: القرشي الزهري المدني",
     "generasi": "Thabaqat ke-3 (Awsāṭ at-Tābi'īn / Tabi'in Pertengahan)",
     "wafat": "94 H (المدينة)",
@@ -2236,8 +2216,8 @@
     "harf_id": 3745
   },
   "أبو سلمة بن عبد الرحمن بن عوف بن عبد عوف بن الحارث بن زهرة بن كلاب بن مرة بن كعب بن لؤي بن غالب قيل اسمه عبد الله وقيل إسماعيل وقيل اسمه وكنيته واحد": {
-    "nama": "Abū Salamata bin ʻAbdi Alraaḥmani",
-    "nama_ar": "أَبُو سَلَمَةَ بْنُ عَبْدِ الرَّحْمَنِ",
+    "nama": "Abu Salamah bin Abdurrahman",
+    "nama_ar": "أبو سلمة بن عبد الرحمن",
     "sebutan": "أبو سلمة بن عبد الرحمن بن عوف بن عبد عوف بن الحارث بن زهرة بن كلاب بن مرة بن كعب بن لؤي بن غالب قيل اسمه عبد الله وقيل إسماعيل وقيل اسمه وكنيته واحد (Kunyah: أبو سلمة) — Nasab: القرشي الزهري المدني",
     "generasi": "Thabaqat ke-3 (Awsāṭ at-Tābi'īn / Tabi'in Pertengahan)",
     "wafat": "94 H (المدينة)",
@@ -2386,8 +2366,8 @@
     "harf_id": 6085
   },
   "مسدد بن مسرهد": {
-    "nama": "Musadaadu bin Musarhad",
-    "nama_ar": "مُسَدَّدُ بْنُ مُسَرْهَد",
+    "nama": "Musaddad bin Musarhad",
+    "nama_ar": "مسدد بن مسرهد",
     "sebutan": "مسدد بن مسرهد بن مسربل بن مستورد ويقال اسمه عبد الملك بن عبد العزيز (Kunyah: أبو الحسن) — Nasab: الحافظ الأسدي الأزدي البصري",
     "generasi": "Thabaqat ke-10 (Murid Tabi'ut Tabi'in Senior)",
     "wafat": "228 H (البصرة)",
@@ -2396,8 +2376,8 @@
     "harf_id": 6085
   },
   "مسدد بن مسرهد بن مسربل بن مستورد ويقال اسمه عبد الملك بن عبد العزيز": {
-    "nama": "Musadaadu bin Musarhad",
-    "nama_ar": "مُسَدَّدُ بْنُ مُسَرْهَد",
+    "nama": "Musaddad bin Musarhad",
+    "nama_ar": "مسدد بن مسرهد",
     "sebutan": "مسدد بن مسرهد بن مسربل بن مستورد ويقال اسمه عبد الملك بن عبد العزيز (Kunyah: أبو الحسن) — Nasab: الحافظ الأسدي الأزدي البصري",
     "generasi": "Thabaqat ke-10 (Murid Tabi'ut Tabi'in Senior)",
     "wafat": "228 H (البصرة)",
@@ -2566,8 +2546,8 @@
     "harf_id": 597
   },
   "إسحاق بن منصور": {
-    "nama": "Isḥāq bin Manṣūrin Alsaalūlīuu",
-    "nama_ar": "إِسْحَاقُ بْنُ مَنْصُورٍ السَّلُولِيُّ",
+    "nama": "Ishaq bin Manshur",
+    "nama_ar": "إسحاق بن منصور",
     "sebutan": "إسحاق بن منصور (Kunyah: أبو عبد الرحمن) — Nasab: السلولي مولاهم الكوفي",
     "generasi": "Thabaqat ke-9 (Ṣighār Atbā' at-Tābi'īn / Tabi'ut Tabi'in Termuda)",
     "wafat": "204 H",
@@ -2576,8 +2556,8 @@
     "harf_id": 597
   },
   "إسحاق بن منصور السلولي": {
-    "nama": "Isḥāq bin Manṣūrin Alsaalūlīuu",
-    "nama_ar": "إِسْحَاقُ بْنُ مَنْصُورٍ السَّلُولِيُّ",
+    "nama": "Ishaq bin Manshur",
+    "nama_ar": "إسحاق بن منصور",
     "sebutan": "إسحاق بن منصور (Kunyah: أبو عبد الرحمن) — Nasab: السلولي مولاهم الكوفي",
     "generasi": "Thabaqat ke-9 (Ṣighār Atbā' at-Tābi'īn / Tabi'ut Tabi'in Termuda)",
     "wafat": "204 H",
@@ -2936,7 +2916,7 @@
     "harf_id": 4851
   },
   "أبو إسحاق السبيعي": {
-    "nama": "Abū Isḥāq as-Sabīʿī",
+    "nama": "Abu Ishaq as-Sabi'i",
     "nama_ar": "أبو إسحاق السبيعي",
     "sebutan": "عمرو بن عبد الله بن عبيد ويقال عمرو بن عبد الله بن علي ويقال عمرو بن عبد الله بن أبي شعيرة ذو يحمد (Kunyah: أبو إسحاق) — Nasab: السبيعي الهمداني الكوفي",
     "generasi": "Thabaqat ke-3 (Awsāṭ at-Tābi'īn / Tabi'in Pertengahan)",
@@ -2946,7 +2926,7 @@
     "harf_id": 4851
   },
   "عمرو بن عبد الله بن عبيد ويقال عمرو بن عبد الله بن علي ويقال عمرو بن عبد الله بن أبي شعيرة ذو يحمد": {
-    "nama": "Abū Isḥāq as-Sabīʿī",
+    "nama": "Abu Ishaq as-Sabi'i",
     "nama_ar": "أبو إسحاق السبيعي",
     "sebutan": "عمرو بن عبد الله بن عبيد ويقال عمرو بن عبد الله بن علي ويقال عمرو بن عبد الله بن أبي شعيرة ذو يحمد (Kunyah: أبو إسحاق) — Nasab: السبيعي الهمداني الكوفي",
     "generasi": "Thabaqat ke-3 (Awsāṭ at-Tābi'īn / Tabi'in Pertengahan)",
@@ -3736,8 +3716,8 @@
     "harf_id": 2439
   },
   "سعيد بن منصور": {
-    "nama": "Saʻīdu bin Manṣūrin",
-    "nama_ar": "سَعِيدُ بْنُ مَنْصُورٍ",
+    "nama": "Sa'id bin Manshur",
+    "nama_ar": "سعيد بن منصور",
     "sebutan": "سعيد بن منصور بن شعبة (Kunyah: أبو عثمان) — Nasab: الحافظ الخراساني المروزي المكي ويقال الطالقاني",
     "generasi": "Thabaqat ke-10 (Murid Tabi'ut Tabi'in Senior)",
     "wafat": "226 H (قال ابن يونس : مات بمصر . وقال البخاري في « تاريخه » : مات بمكة)",
@@ -3746,8 +3726,8 @@
     "harf_id": 2439
   },
   "سعيد بن منصور بن شعبة": {
-    "nama": "Saʻīdu bin Manṣūrin",
-    "nama_ar": "سَعِيدُ بْنُ مَنْصُورٍ",
+    "nama": "Sa'id bin Manshur",
+    "nama_ar": "سعيد بن منصور",
     "sebutan": "سعيد بن منصور بن شعبة (Kunyah: أبو عثمان) — Nasab: الحافظ الخراساني المروزي المكي ويقال الطالقاني",
     "generasi": "Thabaqat ke-10 (Murid Tabi'ut Tabi'in Senior)",
     "wafat": "226 H (قال ابن يونس : مات بمصر . وقال البخاري في « تاريخه » : مات بمكة)",
@@ -4236,8 +4216,8 @@
     "harf_id": 6361
   },
   "منصور بن المعتمر": {
-    "nama": "Manṣūru bin Almuʻtamiri",
-    "nama_ar": "مَنْصُورُ بْنُ الْمُعْتَمِرِ",
+    "nama": "Manshur bin al-Mu'tamir",
+    "nama_ar": "منصور بن المعتمر",
     "sebutan": "منصور بن المعتمر بن عبد الله بن ربيعة ويقال ابن المعتمر بن عتاب بن عبد الله بن ربيعة ويقال ابن المعتمر بن عتاب بن فرقد (Kunyah: أبو عتاب وقيل أبو بكر) — Nasab: السلمي الكوفي",
     "generasi": "Thabaqat: من طبقة الأعمش",
     "wafat": "132 H (الكوفة)",
@@ -4246,8 +4226,8 @@
     "harf_id": 6361
   },
   "منصور بن المعتمر بن عبد الله بن ربيعة ويقال ابن المعتمر بن عتاب بن عبد الله بن ربيعة ويقال ابن المعتمر بن عتاب بن فرقد": {
-    "nama": "Manṣūru bin Almuʻtamiri",
-    "nama_ar": "مَنْصُورُ بْنُ الْمُعْتَمِرِ",
+    "nama": "Manshur bin al-Mu'tamir",
+    "nama_ar": "منصور بن المعتمر",
     "sebutan": "منصور بن المعتمر بن عبد الله بن ربيعة ويقال ابن المعتمر بن عتاب بن عبد الله بن ربيعة ويقال ابن المعتمر بن عتاب بن فرقد (Kunyah: أبو عتاب وقيل أبو بكر) — Nasab: السلمي الكوفي",
     "generasi": "Thabaqat: من طبقة الأعمش",
     "wafat": "132 H (الكوفة)",
@@ -4276,8 +4256,8 @@
     "harf_id": 6437
   },
   "موسى بن عقبة": {
-    "nama": "Mūsá bin ʻUqbata",
-    "nama_ar": "مُوسَى بْنُ عُقْبَةَ",
+    "nama": "Musa bin 'Uqbah",
+    "nama_ar": "موسى بن عقبة",
     "sebutan": "موسى بن عقبة بن أبي عياش (Kunyah: أبو محمد) — Nasab: الأسدي مولاهم القرشي المطرقي المدني الزبيري مولاهم",
     "generasi": "Thabaqat ke-5 (Ṣighār at-Tābi'īn / Tabi'in Termuda)",
     "wafat": "141 H",
@@ -4286,8 +4266,8 @@
     "harf_id": 6437
   },
   "موسى بن عقبة بن أبي عياش": {
-    "nama": "Mūsá bin ʻUqbata",
-    "nama_ar": "مُوسَى بْنُ عُقْبَةَ",
+    "nama": "Musa bin 'Uqbah",
+    "nama_ar": "موسى بن عقبة",
     "sebutan": "موسى بن عقبة بن أبي عياش (Kunyah: أبو محمد) — Nasab: الأسدي مولاهم القرشي المطرقي المدني الزبيري مولاهم",
     "generasi": "Thabaqat ke-5 (Ṣighār at-Tābi'īn / Tabi'in Termuda)",
     "wafat": "141 H",
@@ -5036,8 +5016,8 @@
     "harf_id": 6695
   },
   "هشام بن سعد": {
-    "nama": "Hishāmu bin Saʻdin",
-    "nama_ar": "هِشَامُ بْنُ سَعْدٍ",
+    "nama": "Hisyam bin Sa'ad",
+    "nama_ar": "هشام بن سعد",
     "sebutan": "هشام بن سعد (Kunyah: أبو عباد ويقال أبو سعيد) — Nasab: المدني الكوفي القرشي مولاهم المخزومي مولاهم اللهبي مولاهم",
     "generasi": "Thabaqat ke-7 (Kibār Atbā' at-Tābi'īn / Tabi'ut Tabi'in Senior)",
     "wafat": "159 H (المدينة)",
@@ -5046,8 +5026,8 @@
     "harf_id": 6695
   },
   "هشام بن سعد المخزومي": {
-    "nama": "Hishāmu bin Saʻdin",
-    "nama_ar": "هِشَامُ بْنُ سَعْدٍ",
+    "nama": "Hisyam bin Sa'ad",
+    "nama_ar": "هشام بن سعد",
     "sebutan": "هشام بن سعد (Kunyah: أبو عباد ويقال أبو سعيد) — Nasab: المدني الكوفي القرشي مولاهم المخزومي مولاهم اللهبي مولاهم",
     "generasi": "Thabaqat ke-7 (Kibār Atbā' at-Tābi'īn / Tabi'ut Tabi'in Senior)",
     "wafat": "159 H (المدينة)",
@@ -5116,7 +5096,7 @@
     "harf_id": 6904
   },
   "يحيى بن حبيب الحارثي": {
-    "nama": "Yahya bin Habib bin 'Arabiy",
+    "nama": "Yahya bin Habib Al-Haritsi",
     "nama_ar": "يحيى بن حبيب الحارثي",
     "sebutan": "يحيى بن حبيب بن عربي (Kunyah: أبو زكريا) — Nasab: الحارثي وقيل الشيباني البصري",
     "generasi": "Thabaqat ke-10 (Murid Tabi'ut Tabi'in Senior)",
@@ -5126,7 +5106,7 @@
     "harf_id": 6904
   },
   "يحيى بن حبيب بن عربي": {
-    "nama": "Yahya bin Habib bin 'Arabiy",
+    "nama": "Yahya bin Habib Al-Haritsi",
     "nama_ar": "يحيى بن حبيب الحارثي",
     "sebutan": "يحيى بن حبيب بن عربي (Kunyah: أبو زكريا) — Nasab: الحارثي وقيل الشيباني البصري",
     "generasi": "Thabaqat ke-10 (Murid Tabi'ut Tabi'in Senior)",
@@ -6976,8 +6956,8 @@
     "harf_id": 2636
   },
   "سليمان بن المغيرة": {
-    "nama": "Sulaymānu bin Almughīrati",
-    "nama_ar": "سُلَيْمَانُ بْنُ الْمُغِيرَةِ",
+    "nama": "Sulaiman bin Mughirah",
+    "nama_ar": "سليمان بن المغيرة",
     "sebutan": "سليمان بن المغيرة (Kunyah: أبو سعيد وكناه ابن سعد أبو سعد) — Nasab: القيسي مولاهم البصرى",
     "generasi": "Thabaqat ke-7 (Kibār Atbā' at-Tābi'īn / Tabi'ut Tabi'in Senior)",
     "wafat": "165 H (البصرة)",
@@ -6986,8 +6966,8 @@
     "harf_id": 2636
   },
   "سليمان بن المغيرة القيسي": {
-    "nama": "Sulaymānu bin Almughīrati",
-    "nama_ar": "سُلَيْمَانُ بْنُ الْمُغِيرَةِ",
+    "nama": "Sulaiman bin Mughirah",
+    "nama_ar": "سليمان بن المغيرة",
     "sebutan": "سليمان بن المغيرة (Kunyah: أبو سعيد وكناه ابن سعد أبو سعد) — Nasab: القيسي مولاهم البصرى",
     "generasi": "Thabaqat ke-7 (Kibār Atbā' at-Tābi'īn / Tabi'ut Tabi'in Senior)",
     "wafat": "165 H (البصرة)",
@@ -7666,8 +7646,8 @@
     "harf_id": 7234
   },
   "يونس بن بكير": {
-    "nama": "Yūnusu bin Bakīrin",
-    "nama_ar": "يُونُسُ بْنُ بَكِيرٍ",
+    "nama": "Yunus bin Bukair",
+    "nama_ar": "يونس بن بكير",
     "sebutan": "يونس بن بكير بن واصل (Kunyah: أبو بكر ويقال أبو بكير) — Nasab: الحافظ الشيباني الكوفي الجمال",
     "generasi": "Thabaqat ke-9 (Ṣighār Atbā' at-Tābi'īn / Tabi'ut Tabi'in Termuda)",
     "wafat": "199 H",
@@ -7676,8 +7656,8 @@
     "harf_id": 7234
   },
   "يونس بن بكير بن واصل": {
-    "nama": "Yūnusu bin Bakīrin",
-    "nama_ar": "يُونُسُ بْنُ بَكِيرٍ",
+    "nama": "Yunus bin Bukair",
+    "nama_ar": "يونس بن بكير",
     "sebutan": "يونس بن بكير بن واصل (Kunyah: أبو بكر ويقال أبو بكير) — Nasab: الحافظ الشيباني الكوفي الجمال",
     "generasi": "Thabaqat ke-9 (Ṣighār Atbā' at-Tābi'īn / Tabi'ut Tabi'in Termuda)",
     "wafat": "199 H",
@@ -9826,8 +9806,8 @@
     "harf_id": 4458
   },
   "عكرمة": {
-    "nama": "ʻIkrimatu Mawlá Abni ʻAbaaāsin",
-    "nama_ar": "عِكْرِمَةُ مَوْلَى ابْنِ عَبَّاسٍ",
+    "nama": "'Ikrimah Mawlá Ibn 'Abbās",
+    "nama_ar": "عكرمة مولى ابن عباس",
     "sebutan": "عكرمة (Kunyah: أبو عبد الله) — Nasab: الحافظ البربري الأصل ثم المدني القرشي مولاهم الهاشمي مكي",
     "generasi": "Thabaqat ke-3 (Awsāṭ at-Tābi'īn / Tabi'in Pertengahan)",
     "wafat": "104 H (المدينة)",
@@ -9836,8 +9816,8 @@
     "harf_id": 4458
   },
   "عكرمة مولى ابن عباس": {
-    "nama": "ʻIkrimatu Mawlá Abni ʻAbaaāsin",
-    "nama_ar": "عِكْرِمَةُ مَوْلَى ابْنِ عَبَّاسٍ",
+    "nama": "'Ikrimah Mawlá Ibn 'Abbās",
+    "nama_ar": "عكرمة مولى ابن عباس",
     "sebutan": "عكرمة (Kunyah: أبو عبد الله) — Nasab: الحافظ البربري الأصل ثم المدني القرشي مولاهم الهاشمي مكي",
     "generasi": "Thabaqat ke-3 (Awsāṭ at-Tābi'īn / Tabi'in Pertengahan)",
     "wafat": "104 H (المدينة)",
@@ -9866,8 +9846,8 @@
     "harf_id": 2208
   },
   "زيد بن وهب": {
-    "nama": "Zayd ibn Wahb al-Juhanī",
-    "nama_ar": "زيد بن وهب الجهني",
+    "nama": "Zaid bin Wahb",
+    "nama_ar": "زيد بن وهب",
     "sebutan": "زيد بن وهب (Kunyah: أبو سليمان) — Nasab: الجهني الكوفي الهمداني جاهلي",
     "generasi": "Thabaqat ke-2 (Kibār at-Tābi'īn / Tabi'in Senior)",
     "wafat": "96 H (الكوفة)",
@@ -9876,8 +9856,8 @@
     "harf_id": 2208
   },
   "زيد بن وهب الجهني": {
-    "nama": "Zayd ibn Wahb al-Juhanī",
-    "nama_ar": "زيد بن وهب الجهني",
+    "nama": "Zaid bin Wahb",
+    "nama_ar": "زيد بن وهب",
     "sebutan": "زيد بن وهب (Kunyah: أبو سليمان) — Nasab: الجهني الكوفي الهمداني جاهلي",
     "generasi": "Thabaqat ke-2 (Kibār at-Tābi'īn / Tabi'in Senior)",
     "wafat": "96 H (الكوفة)",
@@ -12936,7 +12916,7 @@
     "harf_id": 15106
   },
   "ابن كثير": {
-    "nama": "Ibn Kathīr",
+    "nama": "Ibnu Katsir",
     "nama_ar": "ابن كثير",
     "sebutan": "إسماعيل بن عمر بن كثير بن ضوء بن كثير (Kunyah: أبو الفداء) — Nasab: القيسي البصروي",
     "generasi": "",
@@ -12946,7 +12926,7 @@
     "harf_id": 15106
   },
   "إسماعيل بن عمر بن كثير بن ضوء بن كثير": {
-    "nama": "Ibn Kathīr",
+    "nama": "Ibnu Katsir",
     "nama_ar": "ابن كثير",
     "sebutan": "إسماعيل بن عمر بن كثير بن ضوء بن كثير (Kunyah: أبو الفداء) — Nasab: القيسي البصروي",
     "generasi": "",
@@ -14036,7 +14016,7 @@
     "harf_id": 5277
   },
   "كثير بن زيد": {
-    "nama": "Kathīr ibn Zayd",
+    "nama": "Katsir bin Zaid",
     "nama_ar": "كثير بن زيد",
     "sebutan": "كثير بن زيد (Kunyah: أبو محمد) — Nasab: المدني الأسلمي مولاهم ثم السهمي مولاهم",
     "generasi": "Thabaqat ke-7 (Kibār Atbā' at-Tābi'īn / Tabi'ut Tabi'in Senior)",
@@ -14046,7 +14026,7 @@
     "harf_id": 5277
   },
   "كثير بن زيد السهمي": {
-    "nama": "Kathīr ibn Zayd",
+    "nama": "Katsir bin Zaid",
     "nama_ar": "كثير بن زيد",
     "sebutan": "كثير بن زيد (Kunyah: أبو محمد) — Nasab: المدني الأسلمي مولاهم ثم السهمي مولاهم",
     "generasi": "Thabaqat ke-7 (Kibār Atbā' at-Tābi'īn / Tabi'ut Tabi'in Senior)",
@@ -14836,7 +14816,7 @@
     "harf_id": 5577
   },
   "أبو معاوية الضرير": {
-    "nama": "Abū Muʻāwiyah al-Ḍarīr",
+    "nama": "Abu Mu'awiyah adh-Dharir",
     "nama_ar": "أبو معاوية الضرير",
     "sebutan": "محمد بن خازم (Kunyah: أبو معاوية) — Nasab: التميمي السعدي مولاهم الضرير الكوفي الحافظ",
     "generasi": "Thabaqat ke-9 (Ṣighār Atbā' at-Tābi'īn / Tabi'ut Tabi'in Termuda)",
@@ -14846,7 +14826,7 @@
     "harf_id": 5577
   },
   "محمد بن خازم": {
-    "nama": "Abū Muʻāwiyah al-Ḍarīr",
+    "nama": "Abu Mu'awiyah adh-Dharir",
     "nama_ar": "أبو معاوية الضرير",
     "sebutan": "محمد بن خازم (Kunyah: أبو معاوية) — Nasab: التميمي السعدي مولاهم الضرير الكوفي الحافظ",
     "generasi": "Thabaqat ke-9 (Ṣighār Atbā' at-Tābi'īn / Tabi'ut Tabi'in Termuda)",
@@ -15446,7 +15426,7 @@
     "harf_id": 5295
   },
   "كثير بن هشام": {
-    "nama": "Kathīr ibn Hishām",
+    "nama": "Katsir bin Hisyam",
     "nama_ar": "كثير بن هشام",
     "sebutan": "كثير بن هشام (Kunyah: أبو سهل) — Nasab: الكلابي الرقي",
     "generasi": "Thabaqat ke-9 (Ṣighār Atbā' at-Tābi'īn / Tabi'ut Tabi'in Termuda)",
@@ -15456,7 +15436,7 @@
     "harf_id": 5295
   },
   "كثير بن هشام الكلابي": {
-    "nama": "Kathīr ibn Hishām",
+    "nama": "Katsir bin Hisyam",
     "nama_ar": "كثير بن هشام",
     "sebutan": "كثير بن هشام (Kunyah: أبو سهل) — Nasab: الكلابي الرقي",
     "generasi": "Thabaqat ke-9 (Ṣighār Atbā' at-Tābi'īn / Tabi'ut Tabi'in Termuda)",
@@ -15746,8 +15726,8 @@
     "harf_id": 1288
   },
   "حبيب بن سالم": {
-    "nama": "Ḥabību bin Sālimin",
-    "nama_ar": "حَبِيبُ بْنُ سَالِمٍ",
+    "nama": "Habib bin Salim",
+    "nama_ar": "حبيب بن سالم",
     "sebutan": "حبيب بن سالم — Nasab: الأنصاري الكوفي",
     "generasi": "Thabaqat ke-3 (Awsāṭ at-Tābi'īn / Tabi'in Pertengahan)",
     "wafat": "101 H",
@@ -15756,8 +15736,8 @@
     "harf_id": 1288
   },
   "حبيب بن سالم الأنصاري مولى النعمان بن بشير": {
-    "nama": "Ḥabību bin Sālimin",
-    "nama_ar": "حَبِيبُ بْنُ سَالِمٍ",
+    "nama": "Habib bin Salim",
+    "nama_ar": "حبيب بن سالم",
     "sebutan": "حبيب بن سالم — Nasab: الأنصاري الكوفي",
     "generasi": "Thabaqat ke-3 (Awsāṭ at-Tābi'īn / Tabi'in Pertengahan)",
     "wafat": "101 H",
@@ -16196,8 +16176,8 @@
     "harf_id": 5411
   },
   "مجاهد بن موسى": {
-    "nama": "Mujāhidu bin Mūsá",
-    "nama_ar": "مُجَاهِدُ بْنُ مُوسَى",
+    "nama": "Mujahid bin Musa",
+    "nama_ar": "مجاهد بن موسى",
     "sebutan": "مجاهد بن موسى بن فروخ (Kunyah: أبو علي) — Nasab: الخوارزمي الختلي الخراساني الأصل البغدادي وقال ابن حبان المخرمي",
     "generasi": "Thabaqat ke-10 (Murid Tabi'ut Tabi'in Senior)",
     "wafat": "244 H (بغداد)",
@@ -16206,8 +16186,8 @@
     "harf_id": 5411
   },
   "مجاهد بن موسى بن فروخ": {
-    "nama": "Mujāhidu bin Mūsá",
-    "nama_ar": "مُجَاهِدُ بْنُ مُوسَى",
+    "nama": "Mujahid bin Musa",
+    "nama_ar": "مجاهد بن موسى",
     "sebutan": "مجاهد بن موسى بن فروخ (Kunyah: أبو علي) — Nasab: الخوارزمي الختلي الخراساني الأصل البغدادي وقال ابن حبان المخرمي",
     "generasi": "Thabaqat ke-10 (Murid Tabi'ut Tabi'in Senior)",
     "wafat": "244 H (بغداد)",
@@ -17976,8 +17956,8 @@
     "harf_id": 6414
   },
   "موسى بن داود": {
-    "nama": "Mūsá bin Dāwuda",
-    "nama_ar": "مُوسَى بْنُ دَاوُدَ",
+    "nama": "Musa bin Daud",
+    "nama_ar": "موسى بن داود",
     "sebutan": "موسى بن داود (Kunyah: أبو عبد الله) — Nasab: الضبي الخلقاني القاضي الطرسوسي الكوفي المصيصي البغدادي",
     "generasi": "Thabaqat ke-9 (Ṣighār Atbā' at-Tābi'īn / Tabi'ut Tabi'in Termuda)",
     "wafat": "216 H (طرسوس ، أو : المصيصة)",
@@ -17986,8 +17966,8 @@
     "harf_id": 6414
   },
   "موسى بن داود الخلقاني": {
-    "nama": "Mūsá bin Dāwuda",
-    "nama_ar": "مُوسَى بْنُ دَاوُدَ",
+    "nama": "Musa bin Daud",
+    "nama_ar": "موسى بن داود",
     "sebutan": "موسى بن داود (Kunyah: أبو عبد الله) — Nasab: الضبي الخلقاني القاضي الطرسوسي الكوفي المصيصي البغدادي",
     "generasi": "Thabaqat ke-9 (Ṣighār Atbā' at-Tābi'īn / Tabi'ut Tabi'in Termuda)",
     "wafat": "216 H (طرسوس ، أو : المصيصة)",
@@ -18056,7 +18036,7 @@
     "harf_id": 2630
   },
   "سليمان بن كثير": {
-    "nama": "Sulaymān ibn Kathīr",
+    "nama": "Sulaiman bin Katsir",
     "nama_ar": "سليمان بن كثير",
     "sebutan": "سليمان بن كثير (Kunyah: أبو داود ويقال أبو محمد) — Nasab: العبدي البصري الواسطي الأصل القافلاني",
     "generasi": "Thabaqat ke-7 (Kibār Atbā' at-Tābi'īn / Tabi'ut Tabi'in Senior)",
@@ -18066,7 +18046,7 @@
     "harf_id": 2630
   },
   "سليمان بن كثير الأصيد": {
-    "nama": "Sulaymān ibn Kathīr",
+    "nama": "Sulaiman bin Katsir",
     "nama_ar": "سليمان بن كثير",
     "sebutan": "سليمان بن كثير (Kunyah: أبو داود ويقال أبو محمد) — Nasab: العبدي البصري الواسطي الأصل القافلاني",
     "generasi": "Thabaqat ke-7 (Kibār Atbā' at-Tābi'īn / Tabi'ut Tabi'in Senior)",
@@ -18976,8 +18956,8 @@
     "harf_id": 2033
   },
   "روح بن القاسم": {
-    "nama": "Rawḥu bin Alqāsimi",
-    "nama_ar": "رَوْحُ بْنُ الْقَاسِمِ",
+    "nama": "Rauh bin Qasim",
+    "nama_ar": "روح بن القاسم",
     "sebutan": "روح بن القاسم (Kunyah: أبو غياث) — Nasab: التميمي العنبري البصري",
     "generasi": "Thabaqat ke-6 (Semasa dengan Tabi'in Termuda namun tidak jumpa Shahabat)",
     "wafat": "141 H",
@@ -18986,8 +18966,8 @@
     "harf_id": 2033
   },
   "روح بن القاسم العنبري": {
-    "nama": "Rawḥu bin Alqāsimi",
-    "nama_ar": "رَوْحُ بْنُ الْقَاسِمِ",
+    "nama": "Rauh bin Qasim",
+    "nama_ar": "روح بن القاسم",
     "sebutan": "روح بن القاسم (Kunyah: أبو غياث) — Nasab: التميمي العنبري البصري",
     "generasi": "Thabaqat ke-6 (Semasa dengan Tabi'in Termuda namun tidak jumpa Shahabat)",
     "wafat": "141 H",
@@ -23506,8 +23486,8 @@
     "harf_id": 1079
   },
   "ثور بن زيد الديلي": {
-    "nama": "Thawru bin Zaydin",
-    "nama_ar": "ثَوْرُ بْنُ زَيْدٍ",
+    "nama": "Tsaur bin Zaid",
+    "nama_ar": "ثور بن زيد",
     "sebutan": "ثور بن زيد — Nasab: الديلي مولاهم المدني",
     "generasi": "Thabaqat ke-6 (Semasa dengan Tabi'in Termuda namun tidak jumpa Shahabat)",
     "wafat": "135 H",
@@ -23516,8 +23496,8 @@
     "harf_id": 1079
   },
   "ثور بن زيد": {
-    "nama": "Thawru bin Zaydin",
-    "nama_ar": "ثَوْرُ بْنُ زَيْدٍ",
+    "nama": "Tsaur bin Zaid",
+    "nama_ar": "ثور بن زيد",
     "sebutan": "ثور بن زيد — Nasab: الديلي مولاهم المدني",
     "generasi": "Thabaqat ke-6 (Semasa dengan Tabi'in Termuda namun tidak jumpa Shahabat)",
     "wafat": "135 H",
@@ -27336,7 +27316,7 @@
     "harf_id": 6280
   },
   "معمر بن سليمان": {
-    "nama": "Muʻammar ibn Sulaymān",
+    "nama": "Ma'mar bin Sulaiman",
     "nama_ar": "معمر بن سليمان",
     "sebutan": "معمر بن سليمان (Kunyah: أبو عبد الله) — Nasab: الرقي النخعي مولاهم الحراني",
     "generasi": "Thabaqat ke-9 (Ṣighār Atbā' at-Tābi'īn / Tabi'ut Tabi'in Termuda)",
@@ -27346,7 +27326,7 @@
     "harf_id": 6280
   },
   "معمر بن سليمان النخعي": {
-    "nama": "Muʻammar ibn Sulaymān",
+    "nama": "Ma'mar bin Sulaiman",
     "nama_ar": "معمر بن سليمان",
     "sebutan": "معمر بن سليمان (Kunyah: أبو عبد الله) — Nasab: الرقي النخعي مولاهم الحراني",
     "generasi": "Thabaqat ke-9 (Ṣighār Atbā' at-Tābi'īn / Tabi'ut Tabi'in Termuda)",
@@ -29986,8 +29966,8 @@
     "harf_id": 6696
   },
   "هشام بن سعيد الطالقاني": {
-    "nama": "Hishāmu bin Saʻīdin",
-    "nama_ar": "هِشَامُ بْنُ سَعِيدٍ",
+    "nama": "Hisyam bin Sa'id",
+    "nama_ar": "هشام بن سعيد",
     "sebutan": "هشام بن سعيد (Kunyah: أبو أحمد) — Nasab: الطالقاني البزاز",
     "generasi": "Thabaqat ke-9 (Ṣighār Atbā' at-Tābi'īn / Tabi'ut Tabi'in Termuda)",
     "wafat": "211 H (بغداد)",
@@ -29996,8 +29976,8 @@
     "harf_id": 6696
   },
   "هشام بن سعيد": {
-    "nama": "Hishāmu bin Saʻīdin",
-    "nama_ar": "هِشَامُ بْنُ سَعِيدٍ",
+    "nama": "Hisyam bin Sa'id",
+    "nama_ar": "هشام بن سعيد",
     "sebutan": "هشام بن سعيد (Kunyah: أبو أحمد) — Nasab: الطالقاني البزاز",
     "generasi": "Thabaqat ke-9 (Ṣighār Atbā' at-Tābi'īn / Tabi'ut Tabi'in Termuda)",
     "wafat": "211 H (بغداد)",
@@ -30426,8 +30406,8 @@
     "harf_id": 7235
   },
   "يونس بن جبير": {
-    "nama": "Yūnusu bin Jubayrin",
-    "nama_ar": "يُونُسُ بْنُ جُبَيْرٍ",
+    "nama": "Yunus bin Jubair",
+    "nama_ar": "يونس بن جبير",
     "sebutan": "يونس بن جبير (Kunyah: أبو غلاب) — Nasab: الباهلي البصري الكلابي",
     "generasi": "Thabaqat ke-3 (Awsāṭ at-Tābi'īn / Tabi'in Pertengahan)",
     "wafat": "90 H",
@@ -30436,8 +30416,8 @@
     "harf_id": 7235
   },
   "يونس بن جبير الباهلي": {
-    "nama": "Yūnusu bin Jubayrin",
-    "nama_ar": "يُونُسُ بْنُ جُبَيْرٍ",
+    "nama": "Yunus bin Jubair",
+    "nama_ar": "يونس بن جبير",
     "sebutan": "يونس بن جبير (Kunyah: أبو غلاب) — Nasab: الباهلي البصري الكلابي",
     "generasi": "Thabaqat ke-3 (Awsāṭ at-Tābi'īn / Tabi'in Pertengahan)",
     "wafat": "90 H",
@@ -30546,7 +30526,7 @@
     "harf_id": 6354
   },
   "منصور بن زاذان": {
-    "nama": "Manṣūr ibn Zādhān",
+    "nama": "Manshur bin Zadzan",
     "nama_ar": "منصور بن زاذان",
     "sebutan": "منصور بن زاذان (Kunyah: أبو المغيرة) — Nasab: الثقفي مولاهم الواسطي العابد",
     "generasi": "Thabaqat ke-6 (Semasa dengan Tabi'in Termuda namun tidak jumpa Shahabat)",
@@ -30556,7 +30536,7 @@
     "harf_id": 6354
   },
   "منصور بن زاذان الثقفي": {
-    "nama": "Manṣūr ibn Zādhān",
+    "nama": "Manshur bin Zadzan",
     "nama_ar": "منصور بن زاذان",
     "sebutan": "منصور بن زاذان (Kunyah: أبو المغيرة) — Nasab: الثقفي مولاهم الواسطي العابد",
     "generasi": "Thabaqat ke-6 (Semasa dengan Tabi'in Termuda namun tidak jumpa Shahabat)",
@@ -31526,7 +31506,7 @@
     "harf_id": 2466
   },
   "سفيان بن حبيب": {
-    "nama": "Sufyān ibn Ḥabīb",
+    "nama": "Sufyan bin Habib",
     "nama_ar": "سفيان بن حبيب",
     "sebutan": "سفيان بن حبيب (Kunyah: أبو محمد ويقال أبو معاوية ويقال أبو حبيب) — Nasab: البصري البزاز أو البزار",
     "generasi": "Thabaqat ke-9 (Ṣighār Atbā' at-Tābi'īn / Tabi'ut Tabi'in Termuda)",
@@ -31536,7 +31516,7 @@
     "harf_id": 2466
   },
   "سفيان بن حبيب البصري": {
-    "nama": "Sufyān ibn Ḥabīb",
+    "nama": "Sufyan bin Habib",
     "nama_ar": "سفيان بن حبيب",
     "sebutan": "سفيان بن حبيب (Kunyah: أبو محمد ويقال أبو معاوية ويقال أبو حبيب) — Nasab: البصري البزاز أو البزار",
     "generasi": "Thabaqat ke-9 (Ṣighār Atbā' at-Tābi'īn / Tabi'ut Tabi'in Termuda)",
@@ -38176,7 +38156,7 @@
     "harf_id": 2377
   },
   "سعيد بن سلمة": {
-    "nama": "Saʻīd ibn Salamah",
+    "nama": "Sa'id bin Salamah",
     "nama_ar": "سعيد بن سلمة",
     "sebutan": "سعيد بن سلمة — Nasab: المخزومي المدني من آل بن الأزرق",
     "generasi": "Thabaqat ke-6 (Semasa dengan Tabi'in Termuda namun tidak jumpa Shahabat)",
@@ -38186,7 +38166,7 @@
     "harf_id": 2377
   },
   "سعيد بن سلمة المخزومي": {
-    "nama": "Saʻīd ibn Salamah",
+    "nama": "Sa'id bin Salamah",
     "nama_ar": "سعيد بن سلمة",
     "sebutan": "سعيد بن سلمة — Nasab: المخزومي المدني من آل بن الأزرق",
     "generasi": "Thabaqat ke-6 (Semasa dengan Tabi'in Termuda namun tidak jumpa Shahabat)",
@@ -39496,8 +39476,8 @@
     "harf_id": 2586
   },
   "سليمان بن حبيب المحاربي": {
-    "nama": "Sulaymān ibn Ḥabīb al-Muḥāribī",
-    "nama_ar": "سليمان بن حبيب المحاربي",
+    "nama": "Sulaiman bin Habib",
+    "nama_ar": "سليمان بن حبيب",
     "sebutan": "سليمان بن حبيب (Kunyah: أبو أيوب ويقال أبو بكر ويقال أبو ثابت) — Nasab: المحاربي الداراني الدمشقي القاضي",
     "generasi": "Thabaqat ke-3 (Awsāṭ at-Tābi'īn / Tabi'in Pertengahan)",
     "wafat": "125 H (الشام،)",
@@ -39506,8 +39486,8 @@
     "harf_id": 2586
   },
   "سليمان بن حبيب": {
-    "nama": "Sulaymān ibn Ḥabīb al-Muḥāribī",
-    "nama_ar": "سليمان بن حبيب المحاربي",
+    "nama": "Sulaiman bin Habib",
+    "nama_ar": "سليمان بن حبيب",
     "sebutan": "سليمان بن حبيب (Kunyah: أبو أيوب ويقال أبو بكر ويقال أبو ثابت) — Nasab: المحاربي الداراني الدمشقي القاضي",
     "generasi": "Thabaqat ke-3 (Awsāṭ at-Tābi'īn / Tabi'in Pertengahan)",
     "wafat": "125 H (الشام،)",
@@ -39996,7 +39976,7 @@
     "harf_id": 3674
   },
   "عبد الله بن سالم": {
-    "nama": "ʻAbd Allāh ibn Sālim",
+    "nama": "Abdullah bin Salim",
     "nama_ar": "عبد الله بن سالم",
     "sebutan": "عبد الله بن سالم (Kunyah: أبو يوسف) — Nasab: الأشعري الوحاظي اليحصبي الحمصي ويقال الكلاعي ونسبه البخاري زبيديا",
     "generasi": "Thabaqat ke-7 (Kibār Atbā' at-Tābi'īn / Tabi'ut Tabi'in Senior)",
@@ -40006,7 +39986,7 @@
     "harf_id": 3674
   },
   "عبد الله بن سالم الوحاظي": {
-    "nama": "ʻAbd Allāh ibn Sālim",
+    "nama": "Abdullah bin Salim",
     "nama_ar": "عبد الله بن سالم",
     "sebutan": "عبد الله بن سالم (Kunyah: أبو يوسف) — Nasab: الأشعري الوحاظي اليحصبي الحمصي ويقال الكلاعي ونسبه البخاري زبيديا",
     "generasi": "Thabaqat ke-7 (Kibār Atbā' at-Tābi'īn / Tabi'ut Tabi'in Senior)",
@@ -45496,7 +45476,7 @@
     "harf_id": 4114
   },
   "عبيد بن الحسن": {
-    "nama": "ʻUbayd ibn al-Ḥasan",
+    "nama": "Ubaid bin Al-Hasan",
     "nama_ar": "عبيد بن الحسن",
     "sebutan": "عبيد بن الحسن (Kunyah: أبو الحسن) — Nasab: المزني ويقال الثعلبي الكوفي",
     "generasi": "Thabaqat ke-5 (Ṣighār at-Tābi'īn / Tabi'in Termuda)",
@@ -45506,7 +45486,7 @@
     "harf_id": 4114
   },
   "عبيد بن الحسن المزني": {
-    "nama": "ʻUbayd ibn al-Ḥasan",
+    "nama": "Ubaid bin Al-Hasan",
     "nama_ar": "عبيد بن الحسن",
     "sebutan": "عبيد بن الحسن (Kunyah: أبو الحسن) — Nasab: المزني ويقال الثعلبي الكوفي",
     "generasi": "Thabaqat ke-5 (Ṣighār at-Tābi'īn / Tabi'in Termuda)",
@@ -46926,7 +46906,7 @@
     "harf_id": 5369
   },
   "مالك بن دينار": {
-    "nama": "Mālik ibn Dīnār",
+    "nama": "Malik bin Dinar",
     "nama_ar": "مالك بن دينار",
     "sebutan": "مالك بن دينار (Kunyah: أبو يحيى) — Nasab: الزاهد البصري الناجي مولاهم السامي مولاهم",
     "generasi": "Thabaqat ke-5 (Ṣighār at-Tābi'īn / Tabi'in Termuda)",
@@ -46936,7 +46916,7 @@
     "harf_id": 5369
   },
   "مالك بن دينار الناجي": {
-    "nama": "Mālik ibn Dīnār",
+    "nama": "Malik bin Dinar",
     "nama_ar": "مالك بن دينار",
     "sebutan": "مالك بن دينار (Kunyah: أبو يحيى) — Nasab: الزاهد البصري الناجي مولاهم السامي مولاهم",
     "generasi": "Thabaqat ke-5 (Ṣighār at-Tābi'īn / Tabi'in Termuda)",
@@ -47786,8 +47766,8 @@
     "harf_id": 18809
   },
   "سعد بن مالك": {
-    "nama": "Saʻdu bin Mālikin",
-    "nama_ar": "سَعْدُ بْنُ مَالِكٍ",
+    "nama": "Sa'ad bin Malik",
+    "nama_ar": "سعد بن مالك",
     "sebutan": "سعد بن مالك — Nasab: الأعرج اليماني",
     "generasi": "",
     "wafat": "Tidak diketahui pasti",
@@ -47796,8 +47776,8 @@
     "harf_id": 18809
   },
   "سعد بن مالك الأعرج": {
-    "nama": "Saʻdu bin Mālikin",
-    "nama_ar": "سَعْدُ بْنُ مَالِكٍ",
+    "nama": "Sa'ad bin Malik",
+    "nama_ar": "سعد بن مالك",
     "sebutan": "سعد بن مالك — Nasab: الأعرج اليماني",
     "generasi": "",
     "wafat": "Tidak diketahui pasti",
@@ -51036,8 +51016,8 @@
     "harf_id": 3976
   },
   "عبد الله بن وهب المصري": {
-    "nama": "ʻAbd Allāh ibn Wahb al-Miṣrī",
-    "nama_ar": "عبد الله بن وهب المصري",
+    "nama": "Abdullah bin Wahb",
+    "nama_ar": "عبد الله بن وهب",
     "sebutan": "عبد الله بن وهب بن مسلم (Kunyah: أبو محمد) — Nasab: القرشي مولاهم المصري الفهري مولاهم الحافظ",
     "generasi": "Thabaqat ke-9 (Ṣighār Atbā' at-Tābi'īn / Tabi'ut Tabi'in Termuda)",
     "wafat": "197 H (مصر)",
@@ -51046,8 +51026,8 @@
     "harf_id": 3976
   },
   "عبد الله بن وهب بن مسلم": {
-    "nama": "ʻAbd Allāh ibn Wahb al-Miṣrī",
-    "nama_ar": "عبد الله بن وهب المصري",
+    "nama": "Abdullah bin Wahb",
+    "nama_ar": "عبد الله بن وهب",
     "sebutan": "عبد الله بن وهب بن مسلم (Kunyah: أبو محمد) — Nasab: القرشي مولاهم المصري الفهري مولاهم الحافظ",
     "generasi": "Thabaqat ke-9 (Ṣighār Atbā' at-Tābi'īn / Tabi'ut Tabi'in Termuda)",
     "wafat": "197 H (مصر)",
@@ -53736,8 +53716,8 @@
     "harf_id": 5156
   },
   "القاسم بن مالك المزني": {
-    "nama": "Alqāsimu bin Mālikin Almuzanīuu",
-    "nama_ar": "الْقَاسِمُ بْنُ مَالِكٍ الْمُزَنِيُّ",
+    "nama": "Alqasim bin Malik",
+    "nama_ar": "القاسم بن مالك",
     "sebutan": "القاسم بن مالك (Kunyah: أبو جعفر) — Nasab: المزني الكوفي",
     "generasi": "Thabaqat ke-8 (Awsāṭ Atbā' at-Tābi'īn / Tabi'ut Tabi'in Pertengahan)",
     "wafat": "190 H",
@@ -53746,8 +53726,8 @@
     "harf_id": 5156
   },
   "القاسم بن مالك": {
-    "nama": "Alqāsimu bin Mālikin Almuzanīuu",
-    "nama_ar": "الْقَاسِمُ بْنُ مَالِكٍ الْمُزَنِيُّ",
+    "nama": "Alqasim bin Malik",
+    "nama_ar": "القاسم بن مالك",
     "sebutan": "القاسم بن مالك (Kunyah: أبو جعفر) — Nasab: المزني الكوفي",
     "generasi": "Thabaqat ke-8 (Awsāṭ Atbā' at-Tābi'īn / Tabi'ut Tabi'in Pertengahan)",
     "wafat": "190 H",
@@ -61626,7 +61606,7 @@
     "harf_id": 14878
   },
   "موسى بن علي": {
-    "nama": "Mūsá ibn ʻAlī",
+    "nama": "Musa bin Ali",
     "nama_ar": "موسى بن علي",
     "sebutan": "موسى بن علي (Kunyah: أبو عيسى) — Nasab: الختلي",
     "generasi": "",
@@ -61636,7 +61616,7 @@
     "harf_id": 14878
   },
   "الختلي موسى بن علي": {
-    "nama": "Mūsá ibn ʻAlī",
+    "nama": "Musa bin Ali",
     "nama_ar": "موسى بن علي",
     "sebutan": "موسى بن علي (Kunyah: أبو عيسى) — Nasab: الختلي",
     "generasi": "",
@@ -79536,7 +79516,7 @@
     "harf_id": 5275
   },
   "كثير بن زاذان": {
-    "nama": "Kathīr ibn Zādhān",
+    "nama": "Katsir bin Zadzan",
     "nama_ar": "كثير بن زاذان",
     "sebutan": "كثير بن زاذان — Nasab: النخعي الكوفي",
     "generasi": "Thabaqat ke-7 (Kibār Atbā' at-Tābi'īn / Tabi'ut Tabi'in Senior)",
@@ -79546,7 +79526,7 @@
     "harf_id": 5275
   },
   "كثير بن زاذان النخعي": {
-    "nama": "Kathīr ibn Zādhān",
+    "nama": "Katsir bin Zadzan",
     "nama_ar": "كثير بن زاذان",
     "sebutan": "كثير بن زاذان — Nasab: النخعي الكوفي",
     "generasi": "Thabaqat ke-7 (Kibār Atbā' at-Tābi'īn / Tabi'ut Tabi'in Senior)",
@@ -95556,7 +95536,7 @@
     "harf_id": 6450
   },
   "موسى بن مسعود": {
-    "nama": "Mūsá ibn Masʻūd",
+    "nama": "Musa bin Mas'ud",
     "nama_ar": "موسى بن مسعود",
     "sebutan": "موسى بن مسعود (Kunyah: أبو حذيفة) — Nasab: النهدي مولاهم البصري",
     "generasi": "Thabaqat ke-9 (Ṣighār Atbā' at-Tābi'īn / Tabi'ut Tabi'in Termuda)",
@@ -95566,7 +95546,7 @@
     "harf_id": 6450
   },
   "موسى بن مسعود النهدي": {
-    "nama": "Mūsá ibn Masʻūd",
+    "nama": "Musa bin Mas'ud",
     "nama_ar": "موسى بن مسعود",
     "sebutan": "موسى بن مسعود (Kunyah: أبو حذيفة) — Nasab: النهدي مولاهم البصري",
     "generasi": "Thabaqat ke-9 (Ṣighār Atbā' at-Tābi'īn / Tabi'ut Tabi'in Termuda)",
@@ -95826,7 +95806,7 @@
     "harf_id": 3998
   },
   "عبد الله بن يونس": {
-    "nama": "ʻAbd Allāh ibn Yūnus",
+    "nama": "Abdullah bin Yunus",
     "nama_ar": "عبد الله بن يونس",
     "sebutan": "عبد الله بن يونس — Nasab: الحجازي",
     "generasi": "Thabaqat ke-6 (Semasa dengan Tabi'in Termuda namun tidak jumpa Shahabat)",
@@ -95836,7 +95816,7 @@
     "harf_id": 3998
   },
   "عبد الله بن يونس الحجازي": {
-    "nama": "ʻAbd Allāh ibn Yūnus",
+    "nama": "Abdullah bin Yunus",
     "nama_ar": "عبد الله بن يونس",
     "sebutan": "عبد الله بن يونس — Nasab: الحجازي",
     "generasi": "Thabaqat ke-6 (Semasa dengan Tabi'in Termuda namun tidak jumpa Shahabat)",
@@ -97766,7 +97746,7 @@
     "harf_id": 2198
   },
   "زيد بن عقبة الفزاري": {
-    "nama": "Zayd ibn ʻUqbah",
+    "nama": "Zaid bin 'Uqbah",
     "nama_ar": "زيد بن عقبة",
     "sebutan": "زيد بن عقبة — Nasab: الفزاري الكوفي",
     "generasi": "Thabaqat ke-3 (Awsāṭ at-Tābi'īn / Tabi'in Pertengahan)",
@@ -97776,7 +97756,7 @@
     "harf_id": 2198
   },
   "زيد بن عقبة": {
-    "nama": "Zayd ibn ʻUqbah",
+    "nama": "Zaid bin 'Uqbah",
     "nama_ar": "زيد بن عقبة",
     "sebutan": "زيد بن عقبة — Nasab: الفزاري الكوفي",
     "generasi": "Thabaqat ke-3 (Awsāṭ at-Tābi'īn / Tabi'in Pertengahan)",
@@ -101976,7 +101956,7 @@
     "harf_id": 13797
   },
   "موسى بن إبراهيم": {
-    "nama": "Mūsá ibn Ibrāhīm",
+    "nama": "Musa bin Ibrahim",
     "nama_ar": "موسى بن إبراهيم",
     "sebutan": "موسى بن إبراهيم (Kunyah: أبو عمران) — Nasab: المروزي",
     "generasi": "",
@@ -101986,7 +101966,7 @@
     "harf_id": 13797
   },
   "موسى بن إبراهيم المروزي": {
-    "nama": "Mūsá ibn Ibrāhīm",
+    "nama": "Musa bin Ibrahim",
     "nama_ar": "موسى بن إبراهيم",
     "sebutan": "موسى بن إبراهيم (Kunyah: أبو عمران) — Nasab: المروزي",
     "generasi": "",
@@ -103856,7 +103836,7 @@
     "harf_id": 5276
   },
   "كثير بن زياد": {
-    "nama": "Kathīr ibn Ziyād",
+    "nama": "Katsir bin Ziyad",
     "nama_ar": "كثير بن زياد",
     "sebutan": "كثير بن زياد (Kunyah: أبو سهل) — Nasab: البرساني الأزدي العتكي البصري الأصل",
     "generasi": "Thabaqat ke-6 (Semasa dengan Tabi'in Termuda namun tidak jumpa Shahabat)",
@@ -103866,7 +103846,7 @@
     "harf_id": 5276
   },
   "كثير بن زياد البرساني": {
-    "nama": "Kathīr ibn Ziyād",
+    "nama": "Katsir bin Ziyad",
     "nama_ar": "كثير بن زياد",
     "sebutan": "كثير بن زياد (Kunyah: أبو سهل) — Nasab: البرساني الأزدي العتكي البصري الأصل",
     "generasi": "Thabaqat ke-6 (Semasa dengan Tabi'in Termuda namun tidak jumpa Shahabat)",
@@ -105116,8 +105096,8 @@
     "harf_id": 18487
   },
   "معمر بن عبد الله": {
-    "nama": "Maʻmaru bin ʻAbdi Allaahi",
-    "nama_ar": "مَعْمَرُ بْنُ عَبْدِ اللَّهِ",
+    "nama": "Ma'mar bin Abdullah",
+    "nama_ar": "معمر بن عبد الله",
     "sebutan": "معمر بن عبد الله — Nasab: الأنصاري",
     "generasi": "",
     "wafat": "Tidak diketahui pasti",
@@ -105126,8 +105106,8 @@
     "harf_id": 18487
   },
   "معمر بن عبد الله الأنصاري": {
-    "nama": "Maʻmaru bin ʻAbdi Allaahi",
-    "nama_ar": "مَعْمَرُ بْنُ عَبْدِ اللَّهِ",
+    "nama": "Ma'mar bin Abdullah",
+    "nama_ar": "معمر بن عبد الله",
     "sebutan": "معمر بن عبد الله — Nasab: الأنصاري",
     "generasi": "",
     "wafat": "Tidak diketahui pasti",
@@ -106196,7 +106176,7 @@
     "harf_id": 2525
   },
   "سلمة بن سليمان": {
-    "nama": "Salamah ibn Sulaymān",
+    "nama": "Salamah bin Sulaiman",
     "nama_ar": "سلمة بن سليمان",
     "sebutan": "سلمة بن سليمان (Kunyah: أبو سليمان يقال أبو أيوب) — Nasab: المروزي المؤدب",
     "generasi": "Thabaqat ke-10 (Murid Tabi'ut Tabi'in Senior)",
@@ -106206,7 +106186,7 @@
     "harf_id": 2525
   },
   "سلمة بن سليمان المروزي": {
-    "nama": "Salamah ibn Sulaymān",
+    "nama": "Salamah bin Sulaiman",
     "nama_ar": "سلمة بن سليمان",
     "sebutan": "سلمة بن سليمان (Kunyah: أبو سليمان يقال أبو أيوب) — Nasab: المروزي المؤدب",
     "generasi": "Thabaqat ke-10 (Murid Tabi'ut Tabi'in Senior)",
@@ -107716,7 +107696,7 @@
     "harf_id": 2480
   },
   "سفيان بن موسى": {
-    "nama": "Sufyān ibn Mūsá",
+    "nama": "Sufyan bin Musa",
     "nama_ar": "سفيان بن موسى",
     "sebutan": "سفيان بن موسى — Nasab: البصري",
     "generasi": "Thabaqat ke-8 (Awsāṭ Atbā' at-Tābi'īn / Tabi'ut Tabi'in Pertengahan)",
@@ -107726,7 +107706,7 @@
     "harf_id": 2480
   },
   "سفيان بن موسى البصري": {
-    "nama": "Sufyān ibn Mūsá",
+    "nama": "Sufyan bin Musa",
     "nama_ar": "سفيان بن موسى",
     "sebutan": "سفيان بن موسى — Nasab: البصري",
     "generasi": "Thabaqat ke-8 (Awsāṭ Atbā' at-Tābi'īn / Tabi'ut Tabi'in Pertengahan)",
@@ -108066,7 +108046,7 @@
     "harf_id": 46
   },
   "إبراهيم بن دينار": {
-    "nama": "Ibrāhīm ibn Dīnār",
+    "nama": "Ibrahim bin Dinar",
     "nama_ar": "إبراهيم بن دينار",
     "sebutan": "إبراهيم بن دينار (Kunyah: أبو إسحاق) — Nasab: البغدادي التمار",
     "generasi": "Thabaqat ke-10 (Murid Tabi'ut Tabi'in Senior)",
@@ -108076,7 +108056,7 @@
     "harf_id": 46
   },
   "إبراهيم بن دينار التمار": {
-    "nama": "Ibrāhīm ibn Dīnār",
+    "nama": "Ibrahim bin Dinar",
     "nama_ar": "إبراهيم بن دينار",
     "sebutan": "إبراهيم بن دينار (Kunyah: أبو إسحاق) — Nasab: البغدادي التمار",
     "generasi": "Thabaqat ke-10 (Murid Tabi'ut Tabi'in Senior)",
@@ -108316,7 +108296,7 @@
     "harf_id": 13837
   },
   "يحيى بن عبد الله": {
-    "nama": "Yaḥyá ibn ʻAbd Allāh",
+    "nama": "Yahya bin Abdullah",
     "nama_ar": "يحيى بن عبد الله",
     "sebutan": "يحيى بن عبد الله — Nasab: المصري",
     "generasi": "",
@@ -108326,7 +108306,7 @@
     "harf_id": 13837
   },
   "يحيى بن عبد الله المصري": {
-    "nama": "Yaḥyá ibn ʻAbd Allāh",
+    "nama": "Yahya bin Abdullah",
     "nama_ar": "يحيى بن عبد الله",
     "sebutan": "يحيى بن عبد الله — Nasab: المصري",
     "generasi": "",
@@ -108546,8 +108526,8 @@
     "harf_id": 3698
   },
   "عبد الله بن سليمان النوفلي": {
-    "nama": "Abdullah bin Sulaiman An Naufali",
-    "nama_ar": "عبد الله بن سليمان النوفلي",
+    "nama": "Abdullah bin Sulaiman",
+    "nama_ar": "عبد الله بن سليمان",
     "sebutan": "عبد الله بن سليمان — Nasab: النوفلي القاضي",
     "generasi": "Thabaqat ke-7 (Kibār Atbā' at-Tābi'īn / Tabi'ut Tabi'in Senior)",
     "wafat": "161 H (صنعاء)",
@@ -108556,8 +108536,8 @@
     "harf_id": 3698
   },
   "عبد الله بن سليمان": {
-    "nama": "Abdullah bin Sulaiman An Naufali",
-    "nama_ar": "عبد الله بن سليمان النوفلي",
+    "nama": "Abdullah bin Sulaiman",
+    "nama_ar": "عبد الله بن سليمان",
     "sebutan": "عبد الله بن سليمان — Nasab: النوفلي القاضي",
     "generasi": "Thabaqat ke-7 (Kibār Atbā' at-Tābi'īn / Tabi'ut Tabi'in Senior)",
     "wafat": "161 H (صنعاء)",
@@ -113234,5 +113214,1915 @@
     "penilaian": "Ibnu Hajar (Taqrībut Tahdhīb): ثقة ثبت — Tsiqah Tsabat (Puncak Kredibilitas & Kokoh Hafalannya) | Adz-Dzahabi (al-Kāsyif): ثقة ثبت",
     "peran": "Perawi Hadis",
     "harf_id": 6401
+  },
+  "al-Rasūl Muḥammad ﷺ": {
+    "nama": "Nabi Muhammad ﷺ",
+    "nama_ar": "الرسول محمد ﷺ",
+    "sebutan": "Khatamun Nabiyyin wa Sayyidul Mursalin ﷺ (Penutup Para Nabi & Rasul)",
+    "generasi": "Rasulullah ﷺ (Puncak Sanad & Sumber Wahyu)",
+    "wafat": "11 H (Madinah Munawwarah)",
+    "penilaian": "Ma'shūm (Terjaga Mutlak dari Kesalahan & Dosa dalam Risalah)",
+    "peran": "Pemberi Sabda & Teladan Utama (Al-Matbu')",
+    "harf_id": 0
+  },
+  "al-Rasūl Muḥammad": {
+    "nama": "Nabi Muhammad ﷺ",
+    "nama_ar": "الرسول محمد ﷺ",
+    "sebutan": "Khatamun Nabiyyin wa Sayyidul Mursalin ﷺ (Penutup Para Nabi & Rasul)",
+    "generasi": "Rasulullah ﷺ (Puncak Sanad & Sumber Wahyu)",
+    "wafat": "11 H (Madinah Munawwarah)",
+    "penilaian": "Ma'shūm (Terjaga Mutlak dari Kesalahan & Dosa dalam Risalah)",
+    "peran": "Pemberi Sabda & Teladan Utama (Al-Matbu')",
+    "harf_id": 0
+  },
+  "al-Nabī Muḥammad": {
+    "nama": "Nabi Muhammad ﷺ",
+    "nama_ar": "الرسول محمد ﷺ",
+    "sebutan": "Khatamun Nabiyyin wa Sayyidul Mursalin ﷺ (Penutup Para Nabi & Rasul)",
+    "generasi": "Rasulullah ﷺ (Puncak Sanad & Sumber Wahyu)",
+    "wafat": "11 H (Madinah Munawwarah)",
+    "penilaian": "Ma'shūm (Terjaga Mutlak dari Kesalahan & Dosa dalam Risalah)",
+    "peran": "Pemberi Sabda & Teladan Utama (Al-Matbu')",
+    "harf_id": 0
+  },
+  "Rasūl Allāh": {
+    "nama": "Nabi Muhammad ﷺ",
+    "nama_ar": "الرسول محمد ﷺ",
+    "sebutan": "Khatamun Nabiyyin wa Sayyidul Mursalin ﷺ (Penutup Para Nabi & Rasul)",
+    "generasi": "Rasulullah ﷺ (Puncak Sanad & Sumber Wahyu)",
+    "wafat": "11 H (Madinah Munawwarah)",
+    "penilaian": "Ma'shūm (Terjaga Mutlak dari Kesalahan & Dosa dalam Risalah)",
+    "peran": "Pemberi Sabda & Teladan Utama (Al-Matbu')",
+    "harf_id": 0
+  },
+  "Nabi Muhammad": {
+    "nama": "Nabi Muhammad ﷺ",
+    "nama_ar": "الرسول محمد ﷺ",
+    "sebutan": "Khatamun Nabiyyin wa Sayyidul Mursalin ﷺ (Penutup Para Nabi & Rasul)",
+    "generasi": "Rasulullah ﷺ (Puncak Sanad & Sumber Wahyu)",
+    "wafat": "11 H (Madinah Munawwarah)",
+    "penilaian": "Ma'shūm (Terjaga Mutlak dari Kesalahan & Dosa dalam Risalah)",
+    "peran": "Pemberi Sabda & Teladan Utama (Al-Matbu')",
+    "harf_id": 0
+  },
+  "Nabi Muhammad ﷺ": {
+    "nama": "Nabi Muhammad ﷺ",
+    "nama_ar": "الرسول محمد ﷺ",
+    "sebutan": "Khatamun Nabiyyin wa Sayyidul Mursalin ﷺ (Penutup Para Nabi & Rasul)",
+    "generasi": "Rasulullah ﷺ (Puncak Sanad & Sumber Wahyu)",
+    "wafat": "11 H (Madinah Munawwarah)",
+    "penilaian": "Ma'shūm (Terjaga Mutlak dari Kesalahan & Dosa dalam Risalah)",
+    "peran": "Pemberi Sabda & Teladan Utama (Al-Matbu')",
+    "harf_id": 0
+  },
+  "Muhammad SAW": {
+    "nama": "Nabi Muhammad ﷺ",
+    "nama_ar": "الرسول محمد ﷺ",
+    "sebutan": "Khatamun Nabiyyin wa Sayyidul Mursalin ﷺ (Penutup Para Nabi & Rasul)",
+    "generasi": "Rasulullah ﷺ (Puncak Sanad & Sumber Wahyu)",
+    "wafat": "11 H (Madinah Munawwarah)",
+    "penilaian": "Ma'shūm (Terjaga Mutlak dari Kesalahan & Dosa dalam Risalah)",
+    "peran": "Pemberi Sabda & Teladan Utama (Al-Matbu')",
+    "harf_id": 0
+  },
+  "الرسول محمد ﷺ": {
+    "nama": "Nabi Muhammad ﷺ",
+    "nama_ar": "الرسول محمد ﷺ",
+    "sebutan": "Khatamun Nabiyyin wa Sayyidul Mursalin ﷺ (Penutup Para Nabi & Rasul)",
+    "generasi": "Rasulullah ﷺ (Puncak Sanad & Sumber Wahyu)",
+    "wafat": "11 H (Madinah Munawwarah)",
+    "penilaian": "Ma'shūm (Terjaga Mutlak dari Kesalahan & Dosa dalam Risalah)",
+    "peran": "Pemberi Sabda & Teladan Utama (Al-Matbu')",
+    "harf_id": 0
+  },
+  "رسول الله ﷺ": {
+    "nama": "Nabi Muhammad ﷺ",
+    "nama_ar": "الرسول محمد ﷺ",
+    "sebutan": "Khatamun Nabiyyin wa Sayyidul Mursalin ﷺ (Penutup Para Nabi & Rasul)",
+    "generasi": "Rasulullah ﷺ (Puncak Sanad & Sumber Wahyu)",
+    "wafat": "11 H (Madinah Munawwarah)",
+    "penilaian": "Ma'shūm (Terjaga Mutlak dari Kesalahan & Dosa dalam Risalah)",
+    "peran": "Pemberi Sabda & Teladan Utama (Al-Matbu')",
+    "harf_id": 0
+  },
+  "al-Rasūl Muḥammad ṣallá Allāh ʻalayhi wa-sallam": {
+    "nama": "Nabi Muhammad ﷺ",
+    "nama_ar": "الرسول محمد ﷺ",
+    "sebutan": "Khatamun Nabiyyin wa Sayyidul Mursalin ﷺ (Penutup Para Nabi & Rasul)",
+    "generasi": "Rasulullah ﷺ (Puncak Sanad & Sumber Wahyu)",
+    "wafat": "11 H (Madinah Munawwarah)",
+    "penilaian": "Ma'shūm (Terjaga Mutlak dari Kesalahan & Dosa dalam Risalah)",
+    "peran": "Pemberi Sabda & Teladan Utama (Al-Matbu')",
+    "harf_id": 0
+  },
+  "Musaddad bin Musarhad": {
+    "nama": "Musaddad bin Musarhad",
+    "nama_ar": "مسدد بن مسرهد",
+    "sebutan": "مسدد بن مسرهد بن مسربل بن مستورد ويقال اسمه عبد الملك بن عبد العزيز (Kunyah: أبو الحسن) — Nasab: الحافظ الأسدي الأزدي البصري",
+    "generasi": "Thabaqat ke-10 (Murid Tabi'ut Tabi'in Senior)",
+    "wafat": "228 H (البصرة)",
+    "penilaian": "Ibnu Hajar (Taqrībut Tahdhīb): ثقة حافظ — Tsiqah Hafizh (Terpercaya & Penghafal Ulung) | Adz-Dzahabi (al-Kāsyif): الحافظ",
+    "peran": "Perawi Hadis",
+    "harf_id": 6085
+  },
+  "Abu Salamah bin Abdurrahman": {
+    "nama": "Abu Salamah bin Abdurrahman",
+    "nama_ar": "أبو سلمة بن عبد الرحمن",
+    "sebutan": "أبو سلمة بن عبد الرحمن بن عوف بن عبد عوف بن الحارث بن زهرة بن كلاب بن مرة بن كعب بن لؤي بن غالب قيل اسمه عبد الله وقيل إسماعيل وقيل اسمه وكنيته واحد (Kunyah: أبو سلمة) — Nasab: القرشي الزهري المدني",
+    "generasi": "Thabaqat ke-3 (Awsāṭ at-Tābi'īn / Tabi'in Pertengahan)",
+    "wafat": "94 H (المدينة)",
+    "penilaian": "Ibnu Hajar (Taqrībut Tahdhīb): ثقة ، مكثر — Tsiqah (Sangat Terpercaya & Kredibel)",
+    "peran": "Perawi Hadis",
+    "harf_id": 3745
+  },
+  "Ma'mar bin Rasyid": {
+    "nama": "Ma'mar bin Rasyid",
+    "nama_ar": "معمر بن راشد",
+    "sebutan": "معمر بن راشد (Kunyah: أبو عروة) — Nasab: الأزدي مولاهم الحداني مولاهم البصري المهلبي",
+    "generasi": "Thabaqat ke-7 (Kibār Atbā' at-Tābi'īn / Tabi'ut Tabi'in Senior)",
+    "wafat": "150 H (اليمن ، صنعاء)",
+    "penilaian": "Ibnu Hajar (Taqrībut Tahdhīb): ثقة ثبت فاضل ، إلا أن في روايته عن ثابت والأعمش وعاصم بن أبي النجود ، وهشام بن عروة شيئا ، وكذا فيما حدث به بالبصرة — Tsiqah (Sangat Terpercaya & Kredibel) | Adz-Dzahabi (al-Kāsyif): وقال أحمد : لا تضم معمرا إلى أحد إلا وجدته يتقدمه ، كان من أطلب أهل زمانه للعلم",
+    "peran": "Perawi Hadis",
+    "harf_id": 6279
+  },
+  "معمر بن راشد": {
+    "nama": "Ma'mar bin Rasyid",
+    "nama_ar": "معمر بن راشد",
+    "sebutan": "معمر بن راشد (Kunyah: أبو عروة) — Nasab: الأزدي مولاهم الحداني مولاهم البصري المهلبي",
+    "generasi": "Thabaqat ke-7 (Kibār Atbā' at-Tābi'īn / Tabi'ut Tabi'in Senior)",
+    "wafat": "150 H (اليمن ، صنعاء)",
+    "penilaian": "Ibnu Hajar (Taqrībut Tahdhīb): ثقة ثبت فاضل ، إلا أن في روايته عن ثابت والأعمش وعاصم بن أبي النجود ، وهشام بن عروة شيئا ، وكذا فيما حدث به بالبصرة — Tsiqah (Sangat Terpercaya & Kredibel) | Adz-Dzahabi (al-Kāsyif): وقال أحمد : لا تضم معمرا إلى أحد إلا وجدته يتقدمه ، كان من أطلب أهل زمانه للعلم",
+    "peran": "Perawi Hadis",
+    "harf_id": 6279
+  },
+  "Yunus bin Yazid al-Ayli": {
+    "nama": "Yunus bin Yazid al-Ayli",
+    "nama_ar": "يونس بن يزيد الأيلي",
+    "sebutan": "يونس بن يزيد بن أبي النجاد ويقال يونس بن يزيد بن مشكان بن أبي النجاد (Kunyah: أبو يزيد) — Nasab: القرشي الأيلي الأموي مولاهم",
+    "generasi": "Thabaqat ke-7 (Kibār Atbā' at-Tābi'īn / Tabi'ut Tabi'in Senior)",
+    "wafat": "152 H (صعيد مصر)",
+    "penilaian": "Ibnu Hajar (Taqrībut Tahdhīb): ثقة ، إلا أن في روايته عن الزهري وهما  قليلا ، وفي غير الزهري خطأ — Tsiqah (Sangat Terpercaya & Kredibel) | Adz-Dzahabi (al-Kāsyif): أحد الأثبات",
+    "peran": "Perawi Hadis",
+    "harf_id": 7248
+  },
+  "يونس بن يزيد الأيلي": {
+    "nama": "Yunus bin Yazid al-Ayli",
+    "nama_ar": "يونس بن يزيد الأيلي",
+    "sebutan": "يونس بن يزيد بن أبي النجاد ويقال يونس بن يزيد بن مشكان بن أبي النجاد (Kunyah: أبو يزيد) — Nasab: القرشي الأيلي الأموي مولاهم",
+    "generasi": "Thabaqat ke-7 (Kibār Atbā' at-Tābi'īn / Tabi'ut Tabi'in Senior)",
+    "wafat": "152 H (صعيد مصر)",
+    "penilaian": "Ibnu Hajar (Taqrībut Tahdhīb): ثقة ، إلا أن في روايته عن الزهري وهما  قليلا ، وفي غير الزهري خطأ — Tsiqah (Sangat Terpercaya & Kredibel) | Adz-Dzahabi (al-Kāsyif): أحد الأثبات",
+    "peran": "Perawi Hadis",
+    "harf_id": 7248
+  },
+  "يونس بن يزيد بن أبي النجاد ويقال يونس بن يزيد بن مشكان بن أبي النجاد": {
+    "nama": "Yunus bin Yazid al-Ayli",
+    "nama_ar": "يونس بن يزيد الأيلي",
+    "sebutan": "يونس بن يزيد بن أبي النجاد ويقال يونس بن يزيد بن مشكان بن أبي النجاد (Kunyah: أبو يزيد) — Nasab: القرشي الأيلي الأموي مولاهم",
+    "generasi": "Thabaqat ke-7 (Kibār Atbā' at-Tābi'īn / Tabi'ut Tabi'in Senior)",
+    "wafat": "152 H (صعيد مصر)",
+    "penilaian": "Ibnu Hajar (Taqrībut Tahdhīb): ثقة ، إلا أن في روايته عن الزهري وهما  قليلا ، وفي غير الزهري خطأ — Tsiqah (Sangat Terpercaya & Kredibel) | Adz-Dzahabi (al-Kāsyif): أحد الأثبات",
+    "peran": "Perawi Hadis",
+    "harf_id": 7248
+  },
+  "يونس بن يزيدالأيلي": {
+    "nama": "Yunus bin Yazid al-Ayli",
+    "nama_ar": "يونس بن يزيد الأيلي",
+    "sebutan": "يونس بن يزيد بن أبي النجاد ويقال يونس بن يزيد بن مشكان بن أبي النجاد (Kunyah: أبو يزيد) — Nasab: القرشي الأيلي الأموي مولاهم",
+    "generasi": "Thabaqat ke-7 (Kibār Atbā' at-Tābi'īn / Tabi'ut Tabi'in Senior)",
+    "wafat": "152 H (صعيد مصر)",
+    "penilaian": "Ibnu Hajar (Taqrībut Tahdhīb): ثقة ، إلا أن في روايته عن الزهري وهما  قليلا ، وفي غير الزهري خطأ — Tsiqah (Sangat Terpercaya & Kredibel) | Adz-Dzahabi (al-Kāsyif): أحد الأثبات",
+    "peran": "Perawi Hadis",
+    "harf_id": 7248
+  },
+  "al-Laits bin Sa'ad": {
+    "nama": "al-Laits bin Sa'ad",
+    "nama_ar": "الليث بن سعد",
+    "sebutan": "الليث بن سعد بن عبد الرحمن (Kunyah: أبو الحارث) — Nasab: الحافظ الأصبهاني الأصل المصري الفهمي مولاهم",
+    "generasi": "Thabaqat ke-7 (Kibār Atbā' at-Tābi'īn / Tabi'ut Tabi'in Senior)",
+    "wafat": "175 H (مصر)",
+    "penilaian": "Ibnu Hajar (Taqrībut Tahdhīb): ثقة ثبت ، فقيه إمام مشهور — Tsiqah (Sangat Terpercaya & Kredibel) | Adz-Dzahabi (al-Kāsyif): ثبت من نظراء مالك ، قيل : كان مغله في العام ثمانين ألف دينار ، فما وجبت عليه زكاة",
+    "peran": "Perawi Hadis",
+    "harf_id": 5348
+  },
+  "Abu Ishaq as-Sabi'i": {
+    "nama": "Abu Ishaq as-Sabi'i",
+    "nama_ar": "أبو إسحاق السبيعي",
+    "sebutan": "عمرو بن عبد الله بن عبيد ويقال عمرو بن عبد الله بن علي ويقال عمرو بن عبد الله بن أبي شعيرة ذو يحمد (Kunyah: أبو إسحاق) — Nasab: السبيعي الهمداني الكوفي",
+    "generasi": "Thabaqat ke-3 (Awsāṭ at-Tābi'īn / Tabi'in Pertengahan)",
+    "wafat": "126 H (الكوفة)",
+    "penilaian": "Ibnu Hajar (Taqrībut Tahdhīb): ثقة مكثر عابد ,  اختلط بآخره — Tsiqah (Sangat Terpercaya & Kredibel) | Adz-Dzahabi (al-Kāsyif): هو كالزهري في الكثرة ، وكان صواما قواما",
+    "peran": "Perawi Hadis",
+    "harf_id": 4851
+  },
+  "Ibnu Juraij": {
+    "nama": "Ibnu Juraij",
+    "nama_ar": "ابن جريج",
+    "sebutan": "عبد الملك بن عبد العزيز بن جريج (Kunyah: أبو الوليد وأبو خالد) — Nasab: الأموي مولاهم المكي الرومي الأصل القرشي مولاهم",
+    "generasi": "Thabaqat ke-6 (Semasa dengan Tabi'in Termuda namun tidak jumpa Shahabat)",
+    "wafat": "149 H (بئر ميمون بمكة)",
+    "penilaian": "Ibnu Hajar (Taqrībut Tahdhīb): ثقة فقيه فاضل ، وكان يدلس ويرسل — Tsiqah (Sangat Terpercaya & Kredibel) | Adz-Dzahabi (al-Kāsyif): الفقيه ، أحد الأعلام ، قال ابن عيينة : سمعته يقول : ما دون العلم تدويني أحد ، وكان يبيح المتعة ويفعلها",
+    "peran": "Perawi Hadis",
+    "harf_id": 4035
+  },
+  "Hisyam bin 'Urwah": {
+    "nama": "Hisyam bin 'Urwah",
+    "nama_ar": "هشام بن عروة",
+    "sebutan": "هشام بن عروة بن الزبير بن العوام (Kunyah: أبو المنذر وقيل أبو عبد الله وقيل أبو بكر) — Nasab: الأسدي القرشي المدني المكي",
+    "generasi": "Thabaqat ke-5 (Ṣighār at-Tābi'īn / Tabi'in Termuda)",
+    "wafat": "145 H (بغداد ، أو : الكوفة)",
+    "penilaian": "Ibnu Hajar (Taqrībut Tahdhīb): ثقة فقيه ربما دلس — Tsiqah (Sangat Terpercaya & Kredibel) | Adz-Dzahabi (al-Kāsyif): أحد الأعلام ، قال أبو حاتم : ثقة إمام في الحديث",
+    "peran": "Perawi Hadis",
+    "harf_id": 6702
+  },
+  "هشام بن عروة": {
+    "nama": "Hisyam bin 'Urwah",
+    "nama_ar": "هشام بن عروة",
+    "sebutan": "هشام بن عروة بن الزبير بن العوام (Kunyah: أبو المنذر وقيل أبو عبد الله وقيل أبو بكر) — Nasab: الأسدي القرشي المدني المكي",
+    "generasi": "Thabaqat ke-5 (Ṣighār at-Tābi'īn / Tabi'in Termuda)",
+    "wafat": "145 H (بغداد ، أو : الكوفة)",
+    "penilaian": "Ibnu Hajar (Taqrībut Tahdhīb): ثقة فقيه ربما دلس — Tsiqah (Sangat Terpercaya & Kredibel) | Adz-Dzahabi (al-Kāsyif): أحد الأعلام ، قال أبو حاتم : ثقة إمام في الحديث",
+    "peran": "Perawi Hadis",
+    "harf_id": 6702
+  },
+  "هشام بن عروة بن الزبير بن العوام": {
+    "nama": "Hisyam bin 'Urwah",
+    "nama_ar": "هشام بن عروة",
+    "sebutan": "هشام بن عروة بن الزبير بن العوام (Kunyah: أبو المنذر وقيل أبو عبد الله وقيل أبو بكر) — Nasab: الأسدي القرشي المدني المكي",
+    "generasi": "Thabaqat ke-5 (Ṣighār at-Tābi'īn / Tabi'in Termuda)",
+    "wafat": "145 H (بغداد ، أو : الكوفة)",
+    "penilaian": "Ibnu Hajar (Taqrībut Tahdhīb): ثقة فقيه ربما دلس — Tsiqah (Sangat Terpercaya & Kredibel) | Adz-Dzahabi (al-Kāsyif): أحد الأعلام ، قال أبو حاتم : ثقة إمام في الحديث",
+    "peran": "Perawi Hadis",
+    "harf_id": 6702
+  },
+  "هشام بن عروة بن الزبير": {
+    "nama": "Hisyam bin 'Urwah",
+    "nama_ar": "هشام بن عروة",
+    "sebutan": "هشام بن عروة بن الزبير بن العوام (Kunyah: أبو المنذر وقيل أبو عبد الله وقيل أبو بكر) — Nasab: الأسدي القرشي المدني المكي",
+    "generasi": "Thabaqat ke-5 (Ṣighār at-Tābi'īn / Tabi'in Termuda)",
+    "wafat": "145 H (بغداد ، أو : الكوفة)",
+    "penilaian": "Ibnu Hajar (Taqrībut Tahdhīb): ثقة فقيه ربما دلس — Tsiqah (Sangat Terpercaya & Kredibel) | Adz-Dzahabi (al-Kāsyif): أحد الأعلام ، قال أبو حاتم : ثقة إمام في الحديث",
+    "peran": "Perawi Hadis",
+    "harf_id": 6702
+  },
+  "Ishaq bin Rahawaih": {
+    "nama": "Ishaq bin Rahawaih",
+    "nama_ar": "إسحاق بن راهويه",
+    "sebutan": "إسحاق بن إبراهيم بن مخلد بن إبراهيم بن مطر وقال ابن حزم ابن عبد الله بن مطر بن عبيد الله بن غالب بن الوارث بن عبيد الله بن عطية بن مرة بن كعب بن همام بن أسد بن مرة بن عمرو بن حنظلة بن مالك بن زيد مناة بن تميم (Kunyah: أبو يعقوب أبو محمد) — Nasab: الحافظ الحنظلي المروزي",
+    "generasi": "",
+    "wafat": "237 H (نيسابور)",
+    "penilaian": "Ibnu Hajar (Taqrībut Tahdhīb): ثقة حافظ مجتهد — Tsiqah (Sangat Terpercaya & Kredibel) | Adz-Dzahabi (al-Kāsyif): الإمام ، عالم خراسان",
+    "peran": "Perawi Hadis",
+    "harf_id": 549
+  },
+  "إسحاق بن راهويه": {
+    "nama": "Ishaq bin Rahawaih",
+    "nama_ar": "إسحاق بن راهويه",
+    "sebutan": "إسحاق بن إبراهيم بن مخلد بن إبراهيم بن مطر وقال ابن حزم ابن عبد الله بن مطر بن عبيد الله بن غالب بن الوارث بن عبيد الله بن عطية بن مرة بن كعب بن همام بن أسد بن مرة بن عمرو بن حنظلة بن مالك بن زيد مناة بن تميم (Kunyah: أبو يعقوب أبو محمد) — Nasab: الحافظ الحنظلي المروزي",
+    "generasi": "",
+    "wafat": "237 H (نيسابور)",
+    "penilaian": "Ibnu Hajar (Taqrībut Tahdhīb): ثقة حافظ مجتهد — Tsiqah (Sangat Terpercaya & Kredibel) | Adz-Dzahabi (al-Kāsyif): الإمام ، عالم خراسان",
+    "peran": "Perawi Hadis",
+    "harf_id": 549
+  },
+  "إسحاق بن إبراهيم بن مخلد بن إبراهيم بن مطر وقال ابن حزم ابن عبد الله بن مطر بن عبيد الله بن غالب بن الوارث بن عبيد الله بن عطية بن مرة بن كعب بن همام بن أسد بن مرة بن عمرو بن حنظلة بن مالك بن زيد مناة بن تميم": {
+    "nama": "Ishaq bin Rahawaih",
+    "nama_ar": "إسحاق بن راهويه",
+    "sebutan": "إسحاق بن إبراهيم بن مخلد بن إبراهيم بن مطر وقال ابن حزم ابن عبد الله بن مطر بن عبيد الله بن غالب بن الوارث بن عبيد الله بن عطية بن مرة بن كعب بن همام بن أسد بن مرة بن عمرو بن حنظلة بن مالك بن زيد مناة بن تميم (Kunyah: أبو يعقوب أبو محمد) — Nasab: الحافظ الحنظلي المروزي",
+    "generasi": "",
+    "wafat": "237 H (نيسابور)",
+    "penilaian": "Ibnu Hajar (Taqrībut Tahdhīb): ثقة حافظ مجتهد — Tsiqah (Sangat Terpercaya & Kredibel) | Adz-Dzahabi (al-Kāsyif): الإمام ، عالم خراسان",
+    "peran": "Perawi Hadis",
+    "harf_id": 549
+  },
+  "إسحاق ابن راهويه": {
+    "nama": "Ishaq bin Rahawaih",
+    "nama_ar": "إسحاق بن راهويه",
+    "sebutan": "إسحاق بن إبراهيم بن مخلد بن إبراهيم بن مطر وقال ابن حزم ابن عبد الله بن مطر بن عبيد الله بن غالب بن الوارث بن عبيد الله بن عطية بن مرة بن كعب بن همام بن أسد بن مرة بن عمرو بن حنظلة بن مالك بن زيد مناة بن تميم (Kunyah: أبو يعقوب أبو محمد) — Nasab: الحافظ الحنظلي المروزي",
+    "generasi": "",
+    "wafat": "237 H (نيسابور)",
+    "penilaian": "Ibnu Hajar (Taqrībut Tahdhīb): ثقة حافظ مجتهد — Tsiqah (Sangat Terpercaya & Kredibel) | Adz-Dzahabi (al-Kāsyif): الإمام ، عالم خراسان",
+    "peran": "Perawi Hadis",
+    "harf_id": 549
+  },
+  "Manshur bin al-Mu'tamir": {
+    "nama": "Manshur bin al-Mu'tamir",
+    "nama_ar": "منصور بن المعتمر",
+    "sebutan": "منصور بن المعتمر بن عبد الله بن ربيعة ويقال ابن المعتمر بن عتاب بن عبد الله بن ربيعة ويقال ابن المعتمر بن عتاب بن فرقد (Kunyah: أبو عتاب وقيل أبو بكر) — Nasab: السلمي الكوفي",
+    "generasi": "Thabaqat: من طبقة الأعمش",
+    "wafat": "132 H (الكوفة)",
+    "penilaian": "Ibnu Hajar (Taqrībut Tahdhīb): ثقة ثبت ، وكان لا يدلس — Tsiqah (Sangat Terpercaya & Kredibel) | Adz-Dzahabi (al-Kāsyif): من أئمة الكوفة ، قال : ما كتبت حديثا قط ، ومناقبه جمة",
+    "peran": "Perawi Hadis",
+    "harf_id": 6361
+  },
+  "Abu Usamah Hammad bin Usamah": {
+    "nama": "Abu Usamah Hammad bin Usamah",
+    "nama_ar": "أبو أسامة حماد بن أسامة",
+    "sebutan": "حماد بن أسامة بن زيد (Kunyah: أبو أسامة) — Nasab: القرشي مولاهم الهاشمي مولاهم الكوفي",
+    "generasi": "Thabaqat ke-9 (Ṣighār Atbā' at-Tābi'īn / Tabi'ut Tabi'in Termuda)",
+    "wafat": "200 H (الكوفة)",
+    "penilaian": "Ibnu Hajar (Taqrībut Tahdhīb): ثقة ثبت ، ربما دلس ، وكان بآخره يحدث من كتب غيره — Tsiqah (Sangat Terpercaya & Kredibel) | Adz-Dzahabi (al-Kāsyif): حجة عالم أخباري",
+    "peran": "Perawi Hadis",
+    "harf_id": 1611
+  },
+  "أبو أسامة حماد بن أسامة": {
+    "nama": "Abu Usamah Hammad bin Usamah",
+    "nama_ar": "أبو أسامة حماد بن أسامة",
+    "sebutan": "حماد بن أسامة بن زيد (Kunyah: أبو أسامة) — Nasab: القرشي مولاهم الهاشمي مولاهم الكوفي",
+    "generasi": "Thabaqat ke-9 (Ṣighār Atbā' at-Tābi'īn / Tabi'ut Tabi'in Termuda)",
+    "wafat": "200 H (الكوفة)",
+    "penilaian": "Ibnu Hajar (Taqrībut Tahdhīb): ثقة ثبت ، ربما دلس ، وكان بآخره يحدث من كتب غيره — Tsiqah (Sangat Terpercaya & Kredibel) | Adz-Dzahabi (al-Kāsyif): حجة عالم أخباري",
+    "peran": "Perawi Hadis",
+    "harf_id": 1611
+  },
+  "حماد بن أسامة بن زيد": {
+    "nama": "Abu Usamah Hammad bin Usamah",
+    "nama_ar": "أبو أسامة حماد بن أسامة",
+    "sebutan": "حماد بن أسامة بن زيد (Kunyah: أبو أسامة) — Nasab: القرشي مولاهم الهاشمي مولاهم الكوفي",
+    "generasi": "Thabaqat ke-9 (Ṣighār Atbā' at-Tābi'īn / Tabi'ut Tabi'in Termuda)",
+    "wafat": "200 H (الكوفة)",
+    "penilaian": "Ibnu Hajar (Taqrībut Tahdhīb): ثقة ثبت ، ربما دلس ، وكان بآخره يحدث من كتب غيره — Tsiqah (Sangat Terpercaya & Kredibel) | Adz-Dzahabi (al-Kāsyif): حجة عالم أخباري",
+    "peran": "Perawi Hadis",
+    "harf_id": 1611
+  },
+  "حماد بن أسامة القرشي": {
+    "nama": "Abu Usamah Hammad bin Usamah",
+    "nama_ar": "أبو أسامة حماد بن أسامة",
+    "sebutan": "حماد بن أسامة بن زيد (Kunyah: أبو أسامة) — Nasab: القرشي مولاهم الهاشمي مولاهم الكوفي",
+    "generasi": "Thabaqat ke-9 (Ṣighār Atbā' at-Tābi'īn / Tabi'ut Tabi'in Termuda)",
+    "wafat": "200 H (الكوفة)",
+    "penilaian": "Ibnu Hajar (Taqrībut Tahdhīb): ثقة ثبت ، ربما دلس ، وكان بآخره يحدث من كتب غيره — Tsiqah (Sangat Terpercaya & Kredibel) | Adz-Dzahabi (al-Kāsyif): حجة عالم أخباري",
+    "peran": "Perawi Hadis",
+    "harf_id": 1611
+  },
+  "Abdullah bin Wahb": {
+    "nama": "Abdullah bin Wahb",
+    "nama_ar": "عبد الله بن وهب",
+    "sebutan": "عبد الله بن وهب بن مسلم (Kunyah: أبو محمد) — Nasab: القرشي مولاهم المصري الفهري مولاهم الحافظ",
+    "generasi": "Thabaqat ke-9 (Ṣighār Atbā' at-Tābi'īn / Tabi'ut Tabi'in Termuda)",
+    "wafat": "197 H (مصر)",
+    "penilaian": "Ibnu Hajar (Taqrībut Tahdhīb): ثقة حافظ ، عابد — Tsiqah (Sangat Terpercaya & Kredibel) | Adz-Dzahabi (al-Kāsyif): أحد الأعلام",
+    "peran": "Perawi Hadis",
+    "harf_id": 3976
+  },
+  "عبد الله بن وهب": {
+    "nama": "Abdullah bin Wahb",
+    "nama_ar": "عبد الله بن وهب",
+    "sebutan": "عبد الله بن وهب بن مسلم (Kunyah: أبو محمد) — Nasab: القرشي مولاهم المصري الفهري مولاهم الحافظ",
+    "generasi": "Thabaqat ke-9 (Ṣighār Atbā' at-Tābi'īn / Tabi'ut Tabi'in Termuda)",
+    "wafat": "197 H (مصر)",
+    "penilaian": "Ibnu Hajar (Taqrībut Tahdhīb): ثقة حافظ ، عابد — Tsiqah (Sangat Terpercaya & Kredibel) | Adz-Dzahabi (al-Kāsyif): أحد الأعلام",
+    "peran": "Perawi Hadis",
+    "harf_id": 3976
+  },
+  "Abu Mu'awiyah adh-Dharir": {
+    "nama": "Abu Mu'awiyah adh-Dharir",
+    "nama_ar": "أبو معاوية الضرير",
+    "sebutan": "محمد بن خازم (Kunyah: أبو معاوية) — Nasab: التميمي السعدي مولاهم الضرير الكوفي الحافظ",
+    "generasi": "Thabaqat ke-9 (Ṣighār Atbā' at-Tābi'īn / Tabi'ut Tabi'in Termuda)",
+    "wafat": "194 H",
+    "penilaian": "Ibnu Hajar (Taqrībut Tahdhīb): ثقة ، أحفظ الناس لحديث الأعمش ، وقد يهم في حديث غيره — Tsiqah (Sangat Terpercaya & Kredibel) | Adz-Dzahabi (al-Kāsyif): ثبت في الأعمش وكان مرجئا",
+    "peran": "Perawi Hadis",
+    "harf_id": 5577
+  },
+  "Abu Sa'id al-Khudri": {
+    "nama": "Abu Sa'id al-Khudri",
+    "nama_ar": "أبو سعيد الخدري",
+    "sebutan": "سعد بن مالك بن سنان بن عبيد بن ثعلبة بن عبيد بن الأبجر خدرة بن عوف بن الحارث بن الخزرج بن حارثة بن ثعلبة بن عمرو بن عامر (Kunyah: أبو سعيد) — Nasab: الأنصاري الخدري الخزرجي",
+    "generasi": "Thabaqat: له ولأبيه صحبة",
+    "wafat": "63 H (المدينة)",
+    "penilaian": "Ibnu Hajar (Taqrībut Tahdhīb): له ولأبيه صحبة | Adz-Dzahabi (al-Kāsyif): من أصحاب الشجرة ، فقيه نبيل",
+    "peran": "Perawi Hadis",
+    "harf_id": 2313
+  },
+  "Zuhair bin Harb (Abu Khaitsamah)": {
+    "nama": "Zuhair bin Harb (Abu Khaitsamah)",
+    "nama_ar": "زهير بن حرب",
+    "sebutan": "زهير بن حرب بن شداد (Kunyah: أبو خيثمة) — Nasab: الحرشي مولاهم النسائي البغدادي",
+    "generasi": "Thabaqat ke-10 (Murid Tabi'ut Tabi'in Senior)",
+    "wafat": "234 H (بغداد)",
+    "penilaian": "Ibnu Hajar (Taqrībut Tahdhīb): ثقة ثبت — Tsiqah Tsabat (Puncak Kredibilitas & Kokoh Hafalannya) | Adz-Dzahabi (al-Kāsyif): قال يعقوب بن شيبة : هو أثبت من أبي بكر بن أبي شيبة",
+    "peran": "Perawi Hadis",
+    "harf_id": 2102
+  },
+  "Sa'id bin Jubair": {
+    "nama": "Sa'id bin Jubair",
+    "nama_ar": "سعيد بن جبير",
+    "sebutan": "سعيد بن جبير بن هشام (Kunyah: أبو محمد ويقال أبو عبد الله) — Nasab: الحافظ الشهيد المقرئ الأسدي مولاهم الوالبي الكوفي التميمي",
+    "generasi": "Thabaqat ke-3 (Awsāṭ at-Tābi'īn / Tabi'in Pertengahan)",
+    "wafat": "95 H (أصبهان ، قرية سنبلان ، الكوفة)",
+    "penilaian": "Ibnu Hajar (Taqrībut Tahdhīb): ثقة ثبت فقيه ، وروايته عن عائشة وأبي موسى ونحوهما مرسلة — Tsiqah (Sangat Terpercaya & Kredibel) | Adz-Dzahabi (al-Kāsyif): أحد الأعلام",
+    "peran": "Perawi Hadis",
+    "harf_id": 2343
+  },
+  "سعيد بن جبير": {
+    "nama": "Sa'id bin Jubair",
+    "nama_ar": "سعيد بن جبير",
+    "sebutan": "سعيد بن جبير بن هشام (Kunyah: أبو محمد ويقال أبو عبد الله) — Nasab: الحافظ الشهيد المقرئ الأسدي مولاهم الوالبي الكوفي التميمي",
+    "generasi": "Thabaqat ke-3 (Awsāṭ at-Tābi'īn / Tabi'in Pertengahan)",
+    "wafat": "95 H (أصبهان ، قرية سنبلان ، الكوفة)",
+    "penilaian": "Ibnu Hajar (Taqrībut Tahdhīb): ثقة ثبت فقيه ، وروايته عن عائشة وأبي موسى ونحوهما مرسلة — Tsiqah (Sangat Terpercaya & Kredibel) | Adz-Dzahabi (al-Kāsyif): أحد الأعلام",
+    "peran": "Perawi Hadis",
+    "harf_id": 2343
+  },
+  "سعيد بن جبير بن هشام": {
+    "nama": "Sa'id bin Jubair",
+    "nama_ar": "سعيد بن جبير",
+    "sebutan": "سعيد بن جبير بن هشام (Kunyah: أبو محمد ويقال أبو عبد الله) — Nasab: الحافظ الشهيد المقرئ الأسدي مولاهم الوالبي الكوفي التميمي",
+    "generasi": "Thabaqat ke-3 (Awsāṭ at-Tābi'īn / Tabi'in Pertengahan)",
+    "wafat": "95 H (أصبهان ، قرية سنبلان ، الكوفة)",
+    "penilaian": "Ibnu Hajar (Taqrībut Tahdhīb): ثقة ثبت فقيه ، وروايته عن عائشة وأبي موسى ونحوهما مرسلة — Tsiqah (Sangat Terpercaya & Kredibel) | Adz-Dzahabi (al-Kāsyif): أحد الأعلام",
+    "peran": "Perawi Hadis",
+    "harf_id": 2343
+  },
+  "سعيد بن جبير الأسدي": {
+    "nama": "Sa'id bin Jubair",
+    "nama_ar": "سعيد بن جبير",
+    "sebutan": "سعيد بن جبير بن هشام (Kunyah: أبو محمد ويقال أبو عبد الله) — Nasab: الحافظ الشهيد المقرئ الأسدي مولاهم الوالبي الكوفي التميمي",
+    "generasi": "Thabaqat ke-3 (Awsāṭ at-Tābi'īn / Tabi'in Pertengahan)",
+    "wafat": "95 H (أصبهان ، قرية سنبلان ، الكوفة)",
+    "penilaian": "Ibnu Hajar (Taqrībut Tahdhīb): ثقة ثبت فقيه ، وروايته عن عائشة وأبي موسى ونحوهما مرسلة — Tsiqah (Sangat Terpercaya & Kredibel) | Adz-Dzahabi (al-Kāsyif): أحد الأعلام",
+    "peran": "Perawi Hadis",
+    "harf_id": 2343
+  },
+  "Hammad bin Salamah": {
+    "nama": "Hammad bin Salamah",
+    "nama_ar": "حماد بن سلمة",
+    "sebutan": "حماد بن سلمة بن دينار (Kunyah: أبو سلمة) — Nasab: البصري الخزاز التميمى ويقال القرشي مولاهم وقد قيل إنه حميري السلمى مولى بني ربيعة بن مالك بن حنظلة",
+    "generasi": "Thabaqat ke-8 (Awsāṭ Atbā' at-Tābi'īn / Tabi'ut Tabi'in Pertengahan)",
+    "wafat": "167 H (البصرة.)",
+    "penilaian": "Ibnu Hajar (Taqrībut Tahdhīb): ثقه عابد ، أثبت الناس في ثابت ، وتغير حفظه بآخره | Adz-Dzahabi (al-Kāsyif): أحد الأعلام ، ثقة صدوق يغلط ، وليس في قوة مالك",
+    "peran": "Perawi Hadis",
+    "harf_id": 1620
+  },
+  "Hammad bin Zaid": {
+    "nama": "Hammad bin Zaid",
+    "nama_ar": "حماد بن زيد",
+    "sebutan": "حماد بن زيد بن درهم (Kunyah: أبو إسماعيل) — Nasab: الأزدي الجهضمي البصري الأزرق",
+    "generasi": "Thabaqat ke-8 (Awsāṭ Atbā' at-Tābi'īn / Tabi'ut Tabi'in Pertengahan)",
+    "wafat": "177 H (البصرة)",
+    "penilaian": "Ibnu Hajar (Taqrībut Tahdhīb): ثقة ثبت ، فقيه — Tsiqah (Sangat Terpercaya & Kredibel) | Adz-Dzahabi (al-Kāsyif): أحد الأعلام أضر ، وكان يحفظ حديثه كالماء ، قال ابن مهدي : ما رأيت أحدا لم يكتب أحفظ منه ، وما رأيت بالبصرة أفقه منه ، ولم أر أعلم بالسنة منه",
+    "peran": "Perawi Hadis",
+    "harf_id": 1619
+  },
+  "Abū Hurayrah ad-Dausī": {
+    "nama": "Abū Hurayrah ad-Dausī",
+    "nama_ar": "أبو هريرة",
+    "sebutan": "عبد الرحمن بن صخر وقيل عبد الرحمن بن غنم وقيل عبد الله بن عائذ وقيل عبد الله بن عامر وقيل عبد الله بن عمرو وقيل سكين بن وذمة وقيل سكين بن هانئ وقيل سكين بن مل وقيل سكين بن صخر وقيل عامر بن عبد شمس وقيل عامر بن عمير وقيل برير بن عشرقة وقيل عبد نهم وقيل عبد شمس وقيل غنم وقيل عبيد بن غنم وقيل عمرو بن غنم وقيل عمرو بن عامر وقيل سعيد بن الحارث وقيل غير ذلك وقال هشام بن محمد الكلبي اسمه عمير بن عامر بن ذي الشري بن طريف بن عيان بن أبي صعب بن هنية بن سعد بن ثعلبة بن سليم بن فهم بن غنم بن دوس بن عدثان بن عبد الله بن زهران بن كعب بن الحارث بن كعب بن عبد الله بن مالك بن نصر بن الأزد وهكذا قال خليفة بن خياط في نسبه إلا أنه قال عتاب بدل عيان ويقال كان اسمه في الجاهلية عبد شمس فسماه رسول الله صلى الله عليه وسلم عبد الله (Kunyah: أبو هريرة ويقال كانت كنيته في الجاهلية أبو الأسود) — Nasab: الدوسي اليماني",
+    "generasi": "Shahabat Nabi ﷺ (Generasi Utama)",
+    "wafat": "57 H (العقيق)",
+    "penilaian": "Ibnu Hajar (Taqrībut Tahdhīb): الصحابي الجليل ، حافظ الصحابة — Shahabat Nabi ﷺ (Kulluhum 'Udul / Seluruhnya Adil & Kredibel Mutlak) | Adz-Dzahabi (al-Kāsyif): كان حافظا متثبتا ذكيا مفتيا ، صاحب صيام وقيام ، قال عكرمة : كان يسبح في اليوم اثني عشر ألف تسبيحة",
+    "peran": "Perawi Hadis",
+    "harf_id": 3320
+  },
+  "أبو هريرة": {
+    "nama": "Abū Hurayrah ad-Dausī",
+    "nama_ar": "أبو هريرة",
+    "sebutan": "عبد الرحمن بن صخر وقيل عبد الرحمن بن غنم وقيل عبد الله بن عائذ وقيل عبد الله بن عامر وقيل عبد الله بن عمرو وقيل سكين بن وذمة وقيل سكين بن هانئ وقيل سكين بن مل وقيل سكين بن صخر وقيل عامر بن عبد شمس وقيل عامر بن عمير وقيل برير بن عشرقة وقيل عبد نهم وقيل عبد شمس وقيل غنم وقيل عبيد بن غنم وقيل عمرو بن غنم وقيل عمرو بن عامر وقيل سعيد بن الحارث وقيل غير ذلك وقال هشام بن محمد الكلبي اسمه عمير بن عامر بن ذي الشري بن طريف بن عيان بن أبي صعب بن هنية بن سعد بن ثعلبة بن سليم بن فهم بن غنم بن دوس بن عدثان بن عبد الله بن زهران بن كعب بن الحارث بن كعب بن عبد الله بن مالك بن نصر بن الأزد وهكذا قال خليفة بن خياط في نسبه إلا أنه قال عتاب بدل عيان ويقال كان اسمه في الجاهلية عبد شمس فسماه رسول الله صلى الله عليه وسلم عبد الله (Kunyah: أبو هريرة ويقال كانت كنيته في الجاهلية أبو الأسود) — Nasab: الدوسي اليماني",
+    "generasi": "Shahabat Nabi ﷺ (Generasi Utama)",
+    "wafat": "57 H (العقيق)",
+    "penilaian": "Ibnu Hajar (Taqrībut Tahdhīb): الصحابي الجليل ، حافظ الصحابة — Shahabat Nabi ﷺ (Kulluhum 'Udul / Seluruhnya Adil & Kredibel Mutlak) | Adz-Dzahabi (al-Kāsyif): كان حافظا متثبتا ذكيا مفتيا ، صاحب صيام وقيام ، قال عكرمة : كان يسبح في اليوم اثني عشر ألف تسبيحة",
+    "peran": "Perawi Hadis",
+    "harf_id": 3320
+  },
+  "عبد الرحمن بن صخر وقيل عبد الرحمن بن غنم وقيل عبد الله بن عائذ وقيل عبد الله بن عامر وقيل عبد الله بن عمرو وقيل سكين بن وذمة وقيل سكين بن هانئ وقيل سكين بن مل وقيل سكين بن صخر وقيل عامر بن عبد شمس وقيل عامر بن عمير وقيل برير بن عشرقة وقيل عبد نهم وقيل عبد شمس وقيل غنم وقيل عبيد بن غنم وقيل عمرو بن غنم وقيل عمرو بن عامر وقيل سعيد بن الحارث وقيل غير ذلك وقال هشام بن محمد الكلبي اسمه عمير بن عامر بن ذي الشري بن طريف بن عيان بن أبي صعب بن هنية بن سعد بن ثعلبة بن سليم بن فهم بن غنم بن دوس بن عدثان بن عبد الله بن زهران بن كعب بن الحارث بن كعب بن عبد الله بن مالك بن نصر بن الأزد وهكذا قال خليفة بن خياط في نسبه إلا أنه قال عتاب بدل عيان ويقال كان اسمه في الجاهلية عبد شمس فسماه رسول الله صلى الله عليه وسلم عبد الله": {
+    "nama": "Abū Hurayrah ad-Dausī",
+    "nama_ar": "أبو هريرة",
+    "sebutan": "عبد الرحمن بن صخر وقيل عبد الرحمن بن غنم وقيل عبد الله بن عائذ وقيل عبد الله بن عامر وقيل عبد الله بن عمرو وقيل سكين بن وذمة وقيل سكين بن هانئ وقيل سكين بن مل وقيل سكين بن صخر وقيل عامر بن عبد شمس وقيل عامر بن عمير وقيل برير بن عشرقة وقيل عبد نهم وقيل عبد شمس وقيل غنم وقيل عبيد بن غنم وقيل عمرو بن غنم وقيل عمرو بن عامر وقيل سعيد بن الحارث وقيل غير ذلك وقال هشام بن محمد الكلبي اسمه عمير بن عامر بن ذي الشري بن طريف بن عيان بن أبي صعب بن هنية بن سعد بن ثعلبة بن سليم بن فهم بن غنم بن دوس بن عدثان بن عبد الله بن زهران بن كعب بن الحارث بن كعب بن عبد الله بن مالك بن نصر بن الأزد وهكذا قال خليفة بن خياط في نسبه إلا أنه قال عتاب بدل عيان ويقال كان اسمه في الجاهلية عبد شمس فسماه رسول الله صلى الله عليه وسلم عبد الله (Kunyah: أبو هريرة ويقال كانت كنيته في الجاهلية أبو الأسود) — Nasab: الدوسي اليماني",
+    "generasi": "Shahabat Nabi ﷺ (Generasi Utama)",
+    "wafat": "57 H (العقيق)",
+    "penilaian": "Ibnu Hajar (Taqrībut Tahdhīb): الصحابي الجليل ، حافظ الصحابة — Shahabat Nabi ﷺ (Kulluhum 'Udul / Seluruhnya Adil & Kredibel Mutlak) | Adz-Dzahabi (al-Kāsyif): كان حافظا متثبتا ذكيا مفتيا ، صاحب صيام وقيام ، قال عكرمة : كان يسبح في اليوم اثني عشر ألف تسبيحة",
+    "peran": "Perawi Hadis",
+    "harf_id": 3320
+  },
+  "أبو هريرة الدوسي": {
+    "nama": "Abū Hurayrah ad-Dausī",
+    "nama_ar": "أبو هريرة",
+    "sebutan": "عبد الرحمن بن صخر وقيل عبد الرحمن بن غنم وقيل عبد الله بن عائذ وقيل عبد الله بن عامر وقيل عبد الله بن عمرو وقيل سكين بن وذمة وقيل سكين بن هانئ وقيل سكين بن مل وقيل سكين بن صخر وقيل عامر بن عبد شمس وقيل عامر بن عمير وقيل برير بن عشرقة وقيل عبد نهم وقيل عبد شمس وقيل غنم وقيل عبيد بن غنم وقيل عمرو بن غنم وقيل عمرو بن عامر وقيل سعيد بن الحارث وقيل غير ذلك وقال هشام بن محمد الكلبي اسمه عمير بن عامر بن ذي الشري بن طريف بن عيان بن أبي صعب بن هنية بن سعد بن ثعلبة بن سليم بن فهم بن غنم بن دوس بن عدثان بن عبد الله بن زهران بن كعب بن الحارث بن كعب بن عبد الله بن مالك بن نصر بن الأزد وهكذا قال خليفة بن خياط في نسبه إلا أنه قال عتاب بدل عيان ويقال كان اسمه في الجاهلية عبد شمس فسماه رسول الله صلى الله عليه وسلم عبد الله (Kunyah: أبو هريرة ويقال كانت كنيته في الجاهلية أبو الأسود) — Nasab: الدوسي اليماني",
+    "generasi": "Shahabat Nabi ﷺ (Generasi Utama)",
+    "wafat": "57 H (العقيق)",
+    "penilaian": "Ibnu Hajar (Taqrībut Tahdhīb): الصحابي الجليل ، حافظ الصحابة — Shahabat Nabi ﷺ (Kulluhum 'Udul / Seluruhnya Adil & Kredibel Mutlak) | Adz-Dzahabi (al-Kāsyif): كان حافظا متثبتا ذكيا مفتيا ، صاحب صيام وقيام ، قال عكرمة : كان يسبح في اليوم اثني عشر ألف تسبيحة",
+    "peran": "Perawi Hadis",
+    "harf_id": 3320
+  },
+  "Ibn Syihāb al-Zuhrī": {
+    "nama": "Ibn Syihāb al-Zuhrī",
+    "nama_ar": "ابن شهاب الزهري",
+    "sebutan": "محمد بن مسلم بن عبيد الله بن عبد الله بن شهاب بن عبد الله بن الحارث بن زهرة بن كلاب بن مرة بن كعب بن لؤي بن غالب (Kunyah: أبو بكر) — Nasab: الحافظ القرشي الزهري المدني",
+    "generasi": "Thabaqat ke-4 (Tabi'in yang berguru pada Shahabat Junior)",
+    "wafat": "123 H (بشغب في ناحية الشام)",
+    "penilaian": "Ibnu Hajar (Taqrībut Tahdhīb): الفقيه الحافظ ، متفق على جلالته وإتقانه وثبته | Adz-Dzahabi (al-Kāsyif): أحد الأعلام",
+    "peran": "Perawi Hadis",
+    "harf_id": 5917
+  },
+  "ابن شهاب الزهري": {
+    "nama": "Ibn Syihāb al-Zuhrī",
+    "nama_ar": "ابن شهاب الزهري",
+    "sebutan": "محمد بن مسلم بن عبيد الله بن عبد الله بن شهاب بن عبد الله بن الحارث بن زهرة بن كلاب بن مرة بن كعب بن لؤي بن غالب (Kunyah: أبو بكر) — Nasab: الحافظ القرشي الزهري المدني",
+    "generasi": "Thabaqat ke-4 (Tabi'in yang berguru pada Shahabat Junior)",
+    "wafat": "123 H (بشغب في ناحية الشام)",
+    "penilaian": "Ibnu Hajar (Taqrībut Tahdhīb): الفقيه الحافظ ، متفق على جلالته وإتقانه وثبته | Adz-Dzahabi (al-Kāsyif): أحد الأعلام",
+    "peran": "Perawi Hadis",
+    "harf_id": 5917
+  },
+  "‘Ā’isyah bint Abī Bakr": {
+    "nama": "‘Ā’isyah bint Abī Bakr",
+    "nama_ar": "عائشة بنت أبي بكر",
+    "sebutan": "عائشة بنت أبي بكر الصديق (Kunyah: أم عبد الله) — Nasab: التيمية القرشية المكية النبوِية من بني غنم بن مالك بن كنانة",
+    "generasi": "Thabaqat: أم المؤمنين",
+    "wafat": "57 H (البقيع)",
+    "penilaian": "Ibnu Hajar (Taqrībut Tahdhīb): أم المؤمنين ، أفقه النساء مطلقا | Adz-Dzahabi (al-Kāsyif): أم المؤمنين ، وهي أفقه نساء الأمة ، ومناقبها جمة",
+    "peran": "Perawi Hadis",
+    "harf_id": 3026
+  },
+  "عائشة بنت أبي بكر": {
+    "nama": "‘Ā’isyah bint Abī Bakr",
+    "nama_ar": "عائشة بنت أبي بكر",
+    "sebutan": "عائشة بنت أبي بكر الصديق (Kunyah: أم عبد الله) — Nasab: التيمية القرشية المكية النبوِية من بني غنم بن مالك بن كنانة",
+    "generasi": "Thabaqat: أم المؤمنين",
+    "wafat": "57 H (البقيع)",
+    "penilaian": "Ibnu Hajar (Taqrībut Tahdhīb): أم المؤمنين ، أفقه النساء مطلقا | Adz-Dzahabi (al-Kāsyif): أم المؤمنين ، وهي أفقه نساء الأمة ، ومناقبها جمة",
+    "peran": "Perawi Hadis",
+    "harf_id": 3026
+  },
+  "عائشة بنت أبي بكر الصديق": {
+    "nama": "‘Ā’isyah bint Abī Bakr",
+    "nama_ar": "عائشة بنت أبي بكر",
+    "sebutan": "عائشة بنت أبي بكر الصديق (Kunyah: أم عبد الله) — Nasab: التيمية القرشية المكية النبوِية من بني غنم بن مالك بن كنانة",
+    "generasi": "Thabaqat: أم المؤمنين",
+    "wafat": "57 H (البقيع)",
+    "penilaian": "Ibnu Hajar (Taqrībut Tahdhīb): أم المؤمنين ، أفقه النساء مطلقا | Adz-Dzahabi (al-Kāsyif): أم المؤمنين ، وهي أفقه نساء الأمة ، ومناقبها جمة",
+    "peran": "Perawi Hadis",
+    "harf_id": 3026
+  },
+  "عبد الله بن عمر": {
+    "nama": "'Abd Allāh ibn 'Umar",
+    "nama_ar": "عبد الله بن عمر",
+    "sebutan": "عبد الله بن عمر بن الخطاب (Kunyah: أبو عبد الرحمن) — Nasab: القرشي العدوي المكي ثم المدني",
+    "generasi": "Thabaqat: أحد المكثرين من الصحابة والعبادلة",
+    "wafat": "72 H (مكة)",
+    "penilaian": "Ibnu Hajar (Taqrībut Tahdhīb): أحد المكثرين من الصحابة والعبادلة ، وكان من أشد الناس اتباعا للأثر | Adz-Dzahabi (al-Kāsyif): شهد الأحزاب والحديبية",
+    "peran": "Perawi Hadis",
+    "harf_id": 3807
+  },
+  "عبد الله بن عمر بن الخطاب": {
+    "nama": "'Abd Allāh ibn 'Umar",
+    "nama_ar": "عبد الله بن عمر",
+    "sebutan": "عبد الله بن عمر بن الخطاب (Kunyah: أبو عبد الرحمن) — Nasab: القرشي العدوي المكي ثم المدني",
+    "generasi": "Thabaqat: أحد المكثرين من الصحابة والعبادلة",
+    "wafat": "72 H (مكة)",
+    "penilaian": "Ibnu Hajar (Taqrībut Tahdhīb): أحد المكثرين من الصحابة والعبادلة ، وكان من أشد الناس اتباعا للأثر | Adz-Dzahabi (al-Kāsyif): شهد الأحزاب والحديبية",
+    "peran": "Perawi Hadis",
+    "harf_id": 3807
+  },
+  "Mālik bin Anas": {
+    "nama": "Mālik bin Anas",
+    "nama_ar": "مالك بن أنس",
+    "sebutan": "مالك بن أنس بن مالك بن أبي عامر بن عمرو بن الحارث بن غيمان بن خثيل بن عمرو بن الحارث (Kunyah: أبو عبد الله) — Nasab: الأصبحي الحميري المدني التيمي اليمني",
+    "generasi": "Thabaqat ke-7 (Kibār Atbā' at-Tābi'īn / Tabi'ut Tabi'in Senior)",
+    "wafat": "178 H (المدينة)",
+    "penilaian": "Ibnu Hajar (Taqrībut Tahdhīb): الفقيه ، إمام دار الهجرة ، رأس المتقنين ، وكبير المتثبتين | Adz-Dzahabi (al-Kāsyif): الإمام",
+    "peran": "Perawi Hadis",
+    "harf_id": 5361
+  },
+  "'Urwah bin az-Zubair": {
+    "nama": "'Urwah bin az-Zubair",
+    "nama_ar": "عروة بن الزبير",
+    "sebutan": "عروة بن الزبير بن العوام بن خويلد بن أسد بن عبد العزي بن قصي (Kunyah: أبو عبدالله) — Nasab: الأسدي المدني القرشي",
+    "generasi": "Thabaqat ke-3 (Awsāṭ at-Tābi'īn / Tabi'in Pertengahan)",
+    "wafat": "91 H (مجاج في ناحية الفرع)",
+    "penilaian": "Ibnu Hajar (Taqrībut Tahdhīb): ثقة فقيه مشهور — Tsiqah (Sangat Terpercaya & Kredibel) | Adz-Dzahabi (al-Kāsyif): قال ابن سعد : كان فقيها عالما كثير الحديث ثبتا مأمونا",
+    "peran": "Perawi Hadis",
+    "harf_id": 4361
+  },
+  "'Ikrimah Mawlá Ibn 'Abbās": {
+    "nama": "'Ikrimah Mawlá Ibn 'Abbās",
+    "nama_ar": "عكرمة مولى ابن عباس",
+    "sebutan": "عكرمة (Kunyah: أبو عبد الله) — Nasab: الحافظ البربري الأصل ثم المدني القرشي مولاهم الهاشمي مكي",
+    "generasi": "Thabaqat ke-3 (Awsāṭ at-Tābi'īn / Tabi'in Pertengahan)",
+    "wafat": "104 H (المدينة)",
+    "penilaian": "Ibnu Hajar (Taqrībut Tahdhīb): ثقة ثبت عالم بالتفسير ، لم يثبت تكذيبه عن ابن عمر ، ولا تثبت عنه بدعة — Tsiqah (Sangat Terpercaya & Kredibel) | Adz-Dzahabi (al-Kāsyif): ثبت لكنه إباضي ، يرى السيف",
+    "peran": "Perawi Hadis",
+    "harf_id": 4458
+  },
+  "Abu Burdah": {
+    "nama": "Abu Burdah",
+    "nama_ar": "أبو بردة",
+    "sebutan": "أبو بردة (Kunyah: أبو بردة) — Nasab: الظفري الأنصاري الأوسي الكوفي",
+    "generasi": "",
+    "wafat": "Tidak diketahui pasti (مصر)",
+    "penilaian": "",
+    "peran": "Perawi Hadis",
+    "harf_id": 8370
+  },
+  "أبو بردة": {
+    "nama": "Abu Burdah",
+    "nama_ar": "أبو بردة",
+    "sebutan": "أبو بردة (Kunyah: أبو بردة) — Nasab: الظفري الأنصاري الأوسي الكوفي",
+    "generasi": "",
+    "wafat": "Tidak diketahui pasti (مصر)",
+    "penilaian": "",
+    "peran": "Perawi Hadis",
+    "harf_id": 8370
+  },
+  "أبو بردة الظفري": {
+    "nama": "Abu Burdah",
+    "nama_ar": "أبو بردة",
+    "sebutan": "أبو بردة (Kunyah: أبو بردة) — Nasab: الظفري الأنصاري الأوسي الكوفي",
+    "generasi": "",
+    "wafat": "Tidak diketahui pasti (مصر)",
+    "penilaian": "",
+    "peran": "Perawi Hadis",
+    "harf_id": 8370
+  },
+  "Sa'id bin Musayyab": {
+    "nama": "Sa'id bin Musayyab",
+    "nama_ar": "سعيد بن المسيب",
+    "sebutan": "سعيد بن المسيب بن حزن بن أبي وهب بن عمرو بن عائذ بن عمران بن مخزوم (Kunyah: أبو محمد) — Nasab: القرشي المخزومي المدني",
+    "generasi": "Thabaqat ke-2 (Kibār at-Tābi'īn / Tabi'in Senior)",
+    "wafat": "87 H (المدينة)",
+    "penilaian": "Ibnu Hajar (Taqrībut Tahdhīb): أحد العلماء الأثبات الفقهاء الكبار | Adz-Dzahabi (al-Kāsyif): الإمام ، أحد الأعلام ، وسيد التابعين ، ثقة ، حجة ، فقيه ، رفيع الذكر ، رأس في العلم والعمل",
+    "peran": "Perawi Hadis",
+    "harf_id": 2436
+  },
+  "Abu Zubair": {
+    "nama": "Abu Zubair",
+    "nama_ar": "أبو الزبير",
+    "sebutan": "أبو الزبير (Kunyah: أبو الزبير)",
+    "generasi": "",
+    "wafat": "Tidak diketahui pasti (بيت المقدس)",
+    "penilaian": "",
+    "peran": "Perawi Hadis",
+    "harf_id": 17886
+  },
+  "أبو الزبير": {
+    "nama": "Abu Zubair",
+    "nama_ar": "أبو الزبير",
+    "sebutan": "أبو الزبير (Kunyah: أبو الزبير)",
+    "generasi": "",
+    "wafat": "Tidak diketahui pasti (بيت المقدس)",
+    "penilaian": "",
+    "peran": "Perawi Hadis",
+    "harf_id": 17886
+  },
+  "أبو الزبير مؤذن بيت المقدس": {
+    "nama": "Abu Zubair",
+    "nama_ar": "أبو الزبير",
+    "sebutan": "أبو الزبير (Kunyah: أبو الزبير)",
+    "generasi": "",
+    "wafat": "Tidak diketahui pasti (بيت المقدس)",
+    "penilaian": "",
+    "peran": "Perawi Hadis",
+    "harf_id": 17886
+  },
+  "Al Hasan": {
+    "nama": "Al Hasan",
+    "nama_ar": "الحسن",
+    "sebutan": "الحسن (Kunyah: أبو مسافر)",
+    "generasi": "",
+    "wafat": "Tidak diketahui pasti",
+    "penilaian": "",
+    "peran": "Perawi Hadis",
+    "harf_id": 18702
+  },
+  "الحسن": {
+    "nama": "Al-Hasan",
+    "nama_ar": "الحسن",
+    "sebutan": "الحسن (Kunyah: أبو مسافر)",
+    "generasi": "",
+    "wafat": "Tidak diketahui pasti",
+    "penilaian": "",
+    "peran": "Perawi Hadis",
+    "harf_id": 18702
+  },
+  "الحسن أبو مسافر": {
+    "nama": "Al-Hasan",
+    "nama_ar": "الحسن",
+    "sebutan": "الحسن (Kunyah: أبو مسافر)",
+    "generasi": "",
+    "wafat": "Tidak diketahui pasti",
+    "penilaian": "",
+    "peran": "Perawi Hadis",
+    "harf_id": 18702
+  },
+  "Hammad": {
+    "nama": "Hammad",
+    "nama_ar": "حماد",
+    "sebutan": "حماد — Nasab: الأموي مولاهم",
+    "generasi": "",
+    "wafat": "Tidak diketahui pasti",
+    "penilaian": "",
+    "peran": "Perawi Hadis",
+    "harf_id": 17105
+  },
+  "حماد": {
+    "nama": "Hammad",
+    "nama_ar": "حماد",
+    "sebutan": "حماد — Nasab: الأموي مولاهم",
+    "generasi": "",
+    "wafat": "Tidak diketahui pasti",
+    "penilaian": "",
+    "peran": "Perawi Hadis",
+    "harf_id": 17105
+  },
+  "حماد مولى بني أمية": {
+    "nama": "Hammad",
+    "nama_ar": "حماد",
+    "sebutan": "حماد — Nasab: الأموي مولاهم",
+    "generasi": "",
+    "wafat": "Tidak diketahui pasti",
+    "penilaian": "",
+    "peran": "Perawi Hadis",
+    "harf_id": 17105
+  },
+  "Sa'id bin Salamah": {
+    "nama": "Sa'id bin Salamah",
+    "nama_ar": "سعيد بن سلمة",
+    "sebutan": "سعيد بن سلمة — Nasab: المخزومي المدني من آل بن الأزرق",
+    "generasi": "Thabaqat ke-6 (Semasa dengan Tabi'in Termuda namun tidak jumpa Shahabat)",
+    "wafat": "Tidak diketahui pasti",
+    "penilaian": "Ibnu Hajar (Taqrībut Tahdhīb): وثقه النسائي | Adz-Dzahabi (al-Kāsyif): وثقه النسائي",
+    "peran": "Perawi Hadis",
+    "harf_id": 2377
+  },
+  "Ziyad bin Sa'ad": {
+    "nama": "Ziyad bin Sa'ad",
+    "nama_ar": "زياد بن سعد",
+    "sebutan": "زياد بن سعد — Nasab: المدني الأنصاري",
+    "generasi": "",
+    "wafat": "Tidak diketahui pasti",
+    "penilaian": "",
+    "peran": "Perawi Hadis",
+    "harf_id": 21580
+  },
+  "زياد بن سعد": {
+    "nama": "Ziyad bin Sa'ad",
+    "nama_ar": "زياد بن سعد",
+    "sebutan": "زياد بن سعد — Nasab: المدني الأنصاري",
+    "generasi": "",
+    "wafat": "Tidak diketahui pasti",
+    "penilaian": "",
+    "peran": "Perawi Hadis",
+    "harf_id": 21580
+  },
+  "زياد بن سعد الأنصاري": {
+    "nama": "Ziyad bin Sa'ad",
+    "nama_ar": "زياد بن سعد",
+    "sebutan": "زياد بن سعد — Nasab: المدني الأنصاري",
+    "generasi": "",
+    "wafat": "Tidak diketahui pasti",
+    "penilaian": "",
+    "peran": "Perawi Hadis",
+    "harf_id": 21580
+  },
+  "Sulaiman bin Manshur": {
+    "nama": "Sulaiman bin Manshur",
+    "nama_ar": "سليمان بن منصور",
+    "sebutan": "سليمان بن منصور (Kunyah: أبو الحسن ويقال أبو هلال) — Nasab: البلخي البزاز الجرمى الذهبى",
+    "generasi": "Thabaqat ke-10 (Murid Tabi'ut Tabi'in Senior)",
+    "wafat": "240 H",
+    "penilaian": "Ibnu Hajar (Taqrībut Tahdhīb): لا بأس به — La Ba’sa Bihi (Tidak mengapa / Kategori Terpercaya) | Adz-Dzahabi (al-Kāsyif): صدق",
+    "peran": "Perawi Hadis",
+    "harf_id": 2637
+  },
+  "سليمان بن منصور": {
+    "nama": "Sulaiman bin Manshur",
+    "nama_ar": "سليمان بن منصور",
+    "sebutan": "سليمان بن منصور (Kunyah: أبو الحسن ويقال أبو هلال) — Nasab: البلخي البزاز الجرمى الذهبى",
+    "generasi": "Thabaqat ke-10 (Murid Tabi'ut Tabi'in Senior)",
+    "wafat": "240 H",
+    "penilaian": "Ibnu Hajar (Taqrībut Tahdhīb): لا بأس به — La Ba’sa Bihi (Tidak mengapa / Kategori Terpercaya) | Adz-Dzahabi (al-Kāsyif): صدق",
+    "peran": "Perawi Hadis",
+    "harf_id": 2637
+  },
+  "زرغندة سليمان بن منصور البلخي": {
+    "nama": "Sulaiman bin Manshur",
+    "nama_ar": "سليمان بن منصور",
+    "sebutan": "سليمان بن منصور (Kunyah: أبو الحسن ويقال أبو هلال) — Nasab: البلخي البزاز الجرمى الذهبى",
+    "generasi": "Thabaqat ke-10 (Murid Tabi'ut Tabi'in Senior)",
+    "wafat": "240 H",
+    "penilaian": "Ibnu Hajar (Taqrībut Tahdhīb): لا بأس به — La Ba’sa Bihi (Tidak mengapa / Kategori Terpercaya) | Adz-Dzahabi (al-Kāsyif): صدق",
+    "peran": "Perawi Hadis",
+    "harf_id": 2637
+  },
+  "Ishaq bin Manshur": {
+    "nama": "Ishaq bin Manshur",
+    "nama_ar": "إسحاق بن منصور",
+    "sebutan": "إسحاق بن منصور (Kunyah: أبو عبد الرحمن) — Nasab: السلولي مولاهم الكوفي",
+    "generasi": "Thabaqat ke-9 (Ṣighār Atbā' at-Tābi'īn / Tabi'ut Tabi'in Termuda)",
+    "wafat": "204 H",
+    "penilaian": "Ibnu Hajar (Taqrībut Tahdhīb): صدوق تكلم فيه للتشيع — Shaduq (Jujur, Derajat Hasan)",
+    "peran": "Perawi Hadis",
+    "harf_id": 597
+  },
+  "Syaibah": {
+    "nama": "Syaibah",
+    "nama_ar": "شيبة",
+    "sebutan": "شيبة — Nasab: الخضري المحاربي الحضرمي",
+    "generasi": "Thabaqat ke-6 (Semasa dengan Tabi'in Termuda namun tidak jumpa Shahabat)",
+    "wafat": "Tidak diketahui pasti",
+    "penilaian": "Ibnu Hajar (Taqrībut Tahdhīb): مقبول — Maqbul (Diterima riwayatnya bila ada riwayat penguat) | Adz-Dzahabi (al-Kāsyif): وثق",
+    "peran": "Perawi Hadis",
+    "harf_id": 2823
+  },
+  "شيبة": {
+    "nama": "Syaibah",
+    "nama_ar": "شيبة",
+    "sebutan": "شيبة — Nasab: الخضري المحاربي الحضرمي",
+    "generasi": "Thabaqat ke-6 (Semasa dengan Tabi'in Termuda namun tidak jumpa Shahabat)",
+    "wafat": "Tidak diketahui pasti",
+    "penilaian": "Ibnu Hajar (Taqrībut Tahdhīb): مقبول — Maqbul (Diterima riwayatnya bila ada riwayat penguat) | Adz-Dzahabi (al-Kāsyif): وثق",
+    "peran": "Perawi Hadis",
+    "harf_id": 2823
+  },
+  "شيبة المحاربي": {
+    "nama": "Syaibah",
+    "nama_ar": "شيبة",
+    "sebutan": "شيبة — Nasab: الخضري المحاربي الحضرمي",
+    "generasi": "Thabaqat ke-6 (Semasa dengan Tabi'in Termuda namun tidak jumpa Shahabat)",
+    "wafat": "Tidak diketahui pasti",
+    "penilaian": "Ibnu Hajar (Taqrībut Tahdhīb): مقبول — Maqbul (Diterima riwayatnya bila ada riwayat penguat) | Adz-Dzahabi (al-Kāsyif): وثق",
+    "peran": "Perawi Hadis",
+    "harf_id": 2823
+  },
+  "Mujahid bin Musa": {
+    "nama": "Mujahid bin Musa",
+    "nama_ar": "مجاهد بن موسى",
+    "sebutan": "مجاهد بن موسى بن فروخ (Kunyah: أبو علي) — Nasab: الخوارزمي الختلي الخراساني الأصل البغدادي وقال ابن حبان المخرمي",
+    "generasi": "Thabaqat ke-10 (Murid Tabi'ut Tabi'in Senior)",
+    "wafat": "244 H (بغداد)",
+    "penilaian": "Ibnu Hajar (Taqrībut Tahdhīb): ثقة — Tsiqah (Sangat Terpercaya & Kredibel)",
+    "peran": "Perawi Hadis",
+    "harf_id": 5411
+  },
+  "Usamah bin Zaid": {
+    "nama": "Usamah bin Zaid",
+    "nama_ar": "أسامة بن زيد",
+    "sebutan": "أسامة بن زيد (Kunyah: أبو زيد) — Nasab: الليثي مولاهم المدني",
+    "generasi": "Thabaqat ke-7 (Kibār Atbā' at-Tābi'īn / Tabi'ut Tabi'in Senior)",
+    "wafat": "153 H",
+    "penilaian": "Ibnu Hajar (Taqrībut Tahdhīb): صدوق يهم — Shaduq Yahim (Jujur, terkadang timbul keraguan hafalan) | Adz-Dzahabi (al-Kāsyif): قال النسائي وغيره : ليس بالقوي",
+    "peran": "Perawi Hadis",
+    "harf_id": 537
+  },
+  "أسامة بن زيد": {
+    "nama": "Usamah bin Zaid",
+    "nama_ar": "أسامة بن زيد",
+    "sebutan": "أسامة بن زيد (Kunyah: أبو زيد) — Nasab: الليثي مولاهم المدني",
+    "generasi": "Thabaqat ke-7 (Kibār Atbā' at-Tābi'īn / Tabi'ut Tabi'in Senior)",
+    "wafat": "153 H",
+    "penilaian": "Ibnu Hajar (Taqrībut Tahdhīb): صدوق يهم — Shaduq Yahim (Jujur, terkadang timbul keraguan hafalan) | Adz-Dzahabi (al-Kāsyif): قال النسائي وغيره : ليس بالقوي",
+    "peran": "Perawi Hadis",
+    "harf_id": 537
+  },
+  "أسامة بن زيد الليثي المدني": {
+    "nama": "Usamah bin Zaid",
+    "nama_ar": "أسامة بن زيد",
+    "sebutan": "أسامة بن زيد (Kunyah: أبو زيد) — Nasab: الليثي مولاهم المدني",
+    "generasi": "Thabaqat ke-7 (Kibār Atbā' at-Tābi'īn / Tabi'ut Tabi'in Senior)",
+    "wafat": "153 H",
+    "penilaian": "Ibnu Hajar (Taqrībut Tahdhīb): صدوق يهم — Shaduq Yahim (Jujur, terkadang timbul keraguan hafalan) | Adz-Dzahabi (al-Kāsyif): قال النسائي وغيره : ليس بالقوي",
+    "peran": "Perawi Hadis",
+    "harf_id": 537
+  },
+  "Musa bin 'Uqbah": {
+    "nama": "Musa bin 'Uqbah",
+    "nama_ar": "موسى بن عقبة",
+    "sebutan": "موسى بن عقبة بن أبي عياش (Kunyah: أبو محمد) — Nasab: الأسدي مولاهم القرشي المطرقي المدني الزبيري مولاهم",
+    "generasi": "Thabaqat ke-5 (Ṣighār at-Tābi'īn / Tabi'in Termuda)",
+    "wafat": "141 H",
+    "penilaian": "Ibnu Hajar (Taqrībut Tahdhīb): ثقة فقيه ، إمام في المغازي — Tsiqah (Sangat Terpercaya & Kredibel) | Adz-Dzahabi (al-Kāsyif): ثقة مفت",
+    "peran": "Perawi Hadis",
+    "harf_id": 6437
+  },
+  "Urwah bin Zubair": {
+    "nama": "Urwah bin Zubair",
+    "nama_ar": "عروة بن الزبير",
+    "sebutan": "عروة بن الزبير بن العوام بن خويلد بن أسد بن عبد العزي بن قصي (Kunyah: أبو عبدالله) — Nasab: الأسدي المدني القرشي",
+    "generasi": "Thabaqat ke-3 (Awsāṭ at-Tābi'īn / Tabi'in Pertengahan)",
+    "wafat": "91 H (مجاج في ناحية الفرع)",
+    "penilaian": "Ibnu Hajar (Taqrībut Tahdhīb): ثقة فقيه مشهور — Tsiqah (Sangat Terpercaya & Kredibel) | Adz-Dzahabi (al-Kāsyif): قال ابن سعد : كان فقيها عالما كثير الحديث ثبتا مأمونا",
+    "peran": "Perawi Hadis",
+    "harf_id": 4361
+  },
+  "Ubaidullah bin Sa'id": {
+    "nama": "Ubaidullah bin Sa'id",
+    "nama_ar": "عبيد الله بن سعيد",
+    "sebutan": "عبيد الله بن سعيد — Nasab: الثقفي الكوفي",
+    "generasi": "Thabaqat ke-6 (Semasa dengan Tabi'in Termuda namun tidak jumpa Shahabat)",
+    "wafat": "Tidak diketahui pasti",
+    "penilaian": "Ibnu Hajar (Taqrībut Tahdhīb): مجهول — Majhul (Tidak dikenal jati dirinya)",
+    "peran": "Perawi Hadis",
+    "harf_id": 4167
+  },
+  "عبيد الله بن سعيد": {
+    "nama": "Ubaidullah bin Sa'id",
+    "nama_ar": "عبيد الله بن سعيد",
+    "sebutan": "عبيد الله بن سعيد — Nasab: الثقفي الكوفي",
+    "generasi": "Thabaqat ke-6 (Semasa dengan Tabi'in Termuda namun tidak jumpa Shahabat)",
+    "wafat": "Tidak diketahui pasti",
+    "penilaian": "Ibnu Hajar (Taqrībut Tahdhīb): مجهول — Majhul (Tidak dikenal jati dirinya)",
+    "peran": "Perawi Hadis",
+    "harf_id": 4167
+  },
+  "عبيد الله بن سعيد الثقفي": {
+    "nama": "Ubaidullah bin Sa'id",
+    "nama_ar": "عبيد الله بن سعيد",
+    "sebutan": "عبيد الله بن سعيد — Nasab: الثقفي الكوفي",
+    "generasi": "Thabaqat ke-6 (Semasa dengan Tabi'in Termuda namun tidak jumpa Shahabat)",
+    "wafat": "Tidak diketahui pasti",
+    "penilaian": "Ibnu Hajar (Taqrībut Tahdhīb): مجهول — Majhul (Tidak dikenal jati dirinya)",
+    "peran": "Perawi Hadis",
+    "harf_id": 4167
+  },
+  "Abdullah bin Yusuf": {
+    "nama": "Abdullah bin Yusuf",
+    "nama_ar": "عبد الله بن يوسف",
+    "sebutan": "عبد الله بن يوسف (Kunyah: أبو محمد) — Nasab: التنيسي الكلاعي المصري الدمشقي الأصل الحافظ",
+    "generasi": "Thabaqat ke-10 (Murid Tabi'ut Tabi'in Senior)",
+    "wafat": "218 H (مصر)",
+    "penilaian": "Ibnu Hajar (Taqrībut Tahdhīb): ثقة متقن ، من أثبت الناس في الموطأ — Tsiqah (Sangat Terpercaya & Kredibel) | Adz-Dzahabi (al-Kāsyif): قال ابن معين : ما بقي في الموطأ أوثق من ابن يوسف",
+    "peran": "Perawi Hadis",
+    "harf_id": 3997
+  },
+  "عبد الله بن يوسف": {
+    "nama": "Abdullah bin Yuusf",
+    "nama_ar": "عبد الله بن يوسف",
+    "sebutan": "عبد الله بن يوسف (Kunyah: أبو محمد) — Nasab: التنيسي الكلاعي المصري الدمشقي الأصل الحافظ",
+    "generasi": "Thabaqat ke-10 (Murid Tabi'ut Tabi'in Senior)",
+    "wafat": "218 H (مصر)",
+    "penilaian": "Ibnu Hajar (Taqrībut Tahdhīb): ثقة متقن ، من أثبت الناس في الموطأ — Tsiqah (Sangat Terpercaya & Kredibel) | Adz-Dzahabi (al-Kāsyif): قال ابن معين : ما بقي في الموطأ أوثق من ابن يوسف",
+    "peran": "Perawi Hadis",
+    "harf_id": 3997
+  },
+  "عبد الله بن يوسف التنيسي": {
+    "nama": "Abdullah bin Yuusf",
+    "nama_ar": "عبد الله بن يوسف",
+    "sebutan": "عبد الله بن يوسف (Kunyah: أبو محمد) — Nasab: التنيسي الكلاعي المصري الدمشقي الأصل الحافظ",
+    "generasi": "Thabaqat ke-10 (Murid Tabi'ut Tabi'in Senior)",
+    "wafat": "218 H (مصر)",
+    "penilaian": "Ibnu Hajar (Taqrībut Tahdhīb): ثقة متقن ، من أثبت الناس في الموطأ — Tsiqah (Sangat Terpercaya & Kredibel) | Adz-Dzahabi (al-Kāsyif): قال ابن معين : ما بقي في الموطأ أوثق من ابن يوسف",
+    "peran": "Perawi Hadis",
+    "harf_id": 3997
+  },
+  "Sufyan bin Habib": {
+    "nama": "Sufyan bin Habib",
+    "nama_ar": "سفيان بن حبيب",
+    "sebutan": "سفيان بن حبيب (Kunyah: أبو محمد ويقال أبو معاوية ويقال أبو حبيب) — Nasab: البصري البزاز أو البزار",
+    "generasi": "Thabaqat ke-9 (Ṣighār Atbā' at-Tābi'īn / Tabi'ut Tabi'in Termuda)",
+    "wafat": "182 H",
+    "penilaian": "Ibnu Hajar (Taqrībut Tahdhīb): ثقة — Tsiqah (Sangat Terpercaya & Kredibel) | Adz-Dzahabi (al-Kāsyif): ثبت ، عالم بسعيد بن أبي عروبة",
+    "peran": "Perawi Hadis",
+    "harf_id": 2466
+  },
+  "Abu Malik": {
+    "nama": "Abu Malik",
+    "nama_ar": "أبو مالك",
+    "sebutan": "أبو مالك (Kunyah: أبو مالك) — Nasab: الأسلمي",
+    "generasi": "",
+    "wafat": "Tidak diketahui pasti",
+    "penilaian": "",
+    "peran": "Perawi Hadis",
+    "harf_id": 8874
+  },
+  "أبو مالك": {
+    "nama": "Abu Malik",
+    "nama_ar": "أبو مالك",
+    "sebutan": "أبو مالك (Kunyah: أبو مالك) — Nasab: الأسلمي",
+    "generasi": "",
+    "wafat": "Tidak diketahui pasti",
+    "penilaian": "",
+    "peran": "Perawi Hadis",
+    "harf_id": 8874
+  },
+  "أبو مالك الأسلمي": {
+    "nama": "Abu Malik",
+    "nama_ar": "أبو مالك",
+    "sebutan": "أبو مالك (Kunyah: أبو مالك) — Nasab: الأسلمي",
+    "generasi": "",
+    "wafat": "Tidak diketahui pasti",
+    "penilaian": "",
+    "peran": "Perawi Hadis",
+    "harf_id": 8874
+  },
+  "Al-Laits bin Sa'ad": {
+    "nama": "Al-Laits bin Sa'ad",
+    "nama_ar": "الليث بن سعد",
+    "sebutan": "الليث بن سعد بن عبد الرحمن (Kunyah: أبو الحارث) — Nasab: الحافظ الأصبهاني الأصل المصري الفهمي مولاهم",
+    "generasi": "Thabaqat ke-7 (Kibār Atbā' at-Tābi'īn / Tabi'ut Tabi'in Senior)",
+    "wafat": "175 H (مصر)",
+    "penilaian": "Ibnu Hajar (Taqrībut Tahdhīb): ثقة ثبت ، فقيه إمام مشهور — Tsiqah (Sangat Terpercaya & Kredibel) | Adz-Dzahabi (al-Kāsyif): ثبت من نظراء مالك ، قيل : كان مغله في العام ثمانين ألف دينار ، فما وجبت عليه زكاة",
+    "peran": "Perawi Hadis",
+    "harf_id": 5348
+  },
+  "Abu Jubair": {
+    "nama": "Abu Jubair",
+    "nama_ar": "أبو جبير",
+    "sebutan": "أبو جبير (Kunyah: أبو جبير) — Nasab: الغفارى",
+    "generasi": "Thabaqat ke-3 (Awsāṭ at-Tābi'īn / Tabi'in Pertengahan)",
+    "wafat": "Tidak diketahui pasti",
+    "penilaian": "Ibnu Hajar (Taqrībut Tahdhīb): مقبول — Maqbul (Diterima riwayatnya bila ada riwayat penguat)",
+    "peran": "Perawi Hadis",
+    "harf_id": 242
+  },
+  "أبو جبير": {
+    "nama": "Abu Jubair",
+    "nama_ar": "أبو جبير",
+    "sebutan": "أبو جبير (Kunyah: أبو جبير) — Nasab: الغفارى",
+    "generasi": "Thabaqat ke-3 (Awsāṭ at-Tābi'īn / Tabi'in Pertengahan)",
+    "wafat": "Tidak diketahui pasti",
+    "penilaian": "Ibnu Hajar (Taqrībut Tahdhīb): مقبول — Maqbul (Diterima riwayatnya bila ada riwayat penguat)",
+    "peran": "Perawi Hadis",
+    "harf_id": 242
+  },
+  "أبو جبير الغفارى": {
+    "nama": "Abu Jubair",
+    "nama_ar": "أبو جبير",
+    "sebutan": "أبو جبير (Kunyah: أبو جبير) — Nasab: الغفارى",
+    "generasi": "Thabaqat ke-3 (Awsāṭ at-Tābi'īn / Tabi'in Pertengahan)",
+    "wafat": "Tidak diketahui pasti",
+    "penilaian": "Ibnu Hajar (Taqrībut Tahdhīb): مقبول — Maqbul (Diterima riwayatnya bila ada riwayat penguat)",
+    "peran": "Perawi Hadis",
+    "harf_id": 242
+  },
+  "Utsman bin Abdullah": {
+    "nama": "Utsman bin Abdullah",
+    "nama_ar": "عثمان بن عبد الله",
+    "sebutan": "عثمان بن عبد الله — Nasab: العبدي",
+    "generasi": "",
+    "wafat": "Tidak diketahui pasti",
+    "penilaian": "",
+    "peran": "Perawi Hadis",
+    "harf_id": 12950
+  },
+  "عثمان بن عبد الله": {
+    "nama": "Utsman bin Abdullah",
+    "nama_ar": "عثمان بن عبد الله",
+    "sebutan": "عثمان بن عبد الله — Nasab: العبدي",
+    "generasi": "",
+    "wafat": "Tidak diketahui pasti",
+    "penilaian": "",
+    "peran": "Perawi Hadis",
+    "harf_id": 12950
+  },
+  "عثمان بن عبد الله العبدي": {
+    "nama": "Utsman bin Abdullah",
+    "nama_ar": "عثمان بن عبد الله",
+    "sebutan": "عثمان بن عبد الله — Nasab: العبدي",
+    "generasi": "",
+    "wafat": "Tidak diketahui pasti",
+    "penilaian": "",
+    "peran": "Perawi Hadis",
+    "harf_id": 12950
+  },
+  "Manshur bin Zadzan": {
+    "nama": "Manshur bin Zadzan",
+    "nama_ar": "منصور بن زاذان",
+    "sebutan": "منصور بن زاذان (Kunyah: أبو المغيرة) — Nasab: الثقفي مولاهم الواسطي العابد",
+    "generasi": "Thabaqat ke-6 (Semasa dengan Tabi'in Termuda namun tidak jumpa Shahabat)",
+    "wafat": "127 H (المبارك : قرية من قرى واسط)",
+    "penilaian": "Ibnu Hajar (Taqrībut Tahdhīb): ثقة ثبت عابد — Tsiqah (Sangat Terpercaya & Kredibel) | Adz-Dzahabi (al-Kāsyif): ثقة كبير الشأن ، سريع القراءة جدا",
+    "peran": "Perawi Hadis",
+    "harf_id": 6354
+  },
+  "Abu Mas'ud": {
+    "nama": "Abu Mas'ud",
+    "nama_ar": "أبو مسعود",
+    "sebutan": "أبو مسعود (Kunyah: أبو مسعود) — Nasab: الأنصاري الزرقي",
+    "generasi": "Thabaqat ke-3 (Awsāṭ at-Tābi'īn / Tabi'in Pertengahan)",
+    "wafat": "Tidak diketahui pasti",
+    "penilaian": "Ibnu Hajar (Taqrībut Tahdhīb): مجهول — Majhul (Tidak dikenal jati dirinya)",
+    "peran": "Perawi Hadis",
+    "harf_id": 6095
+  },
+  "أبو مسعود": {
+    "nama": "Abu Mas'ud",
+    "nama_ar": "أبو مسعود",
+    "sebutan": "أبو مسعود (Kunyah: أبو مسعود) — Nasab: الأنصاري الزرقي",
+    "generasi": "Thabaqat ke-3 (Awsāṭ at-Tābi'īn / Tabi'in Pertengahan)",
+    "wafat": "Tidak diketahui pasti",
+    "penilaian": "Ibnu Hajar (Taqrībut Tahdhīb): مجهول — Majhul (Tidak dikenal jati dirinya)",
+    "peran": "Perawi Hadis",
+    "harf_id": 6095
+  },
+  "أبو مسعود الأنصاري الزرقي": {
+    "nama": "Abu Mas'ud",
+    "nama_ar": "أبو مسعود",
+    "sebutan": "أبو مسعود (Kunyah: أبو مسعود) — Nasab: الأنصاري الزرقي",
+    "generasi": "Thabaqat ke-3 (Awsāṭ at-Tābi'īn / Tabi'in Pertengahan)",
+    "wafat": "Tidak diketahui pasti",
+    "penilaian": "Ibnu Hajar (Taqrībut Tahdhīb): مجهول — Majhul (Tidak dikenal jati dirinya)",
+    "peran": "Perawi Hadis",
+    "harf_id": 6095
+  },
+  "Habib bin Salim": {
+    "nama": "Habib bin Salim",
+    "nama_ar": "حبيب بن سالم",
+    "sebutan": "حبيب بن سالم — Nasab: الأنصاري الكوفي",
+    "generasi": "Thabaqat ke-3 (Awsāṭ at-Tābi'īn / Tabi'in Pertengahan)",
+    "wafat": "101 H",
+    "penilaian": "Ibnu Hajar (Taqrībut Tahdhīb): لا بأس به — La Ba’sa Bihi (Tidak mengapa / Kategori Terpercaya) | Adz-Dzahabi (al-Kāsyif): وثقه أبو حاتم ، وقال البخاري : فيه نظر",
+    "peran": "Perawi Hadis",
+    "harf_id": 1288
+  },
+  "Ibrahim bin Harun": {
+    "nama": "Ibrahim bin Harun",
+    "nama_ar": "إبراهيم بن هارون",
+    "sebutan": "إبراهيم بن هارون — Nasab: البلخي العابد",
+    "generasi": "Thabaqat ke-11 (Murid Tabi'ut Tabi'in Pertengahan - Era Al-Bukhari & Muslim)",
+    "wafat": "241 H",
+    "penilaian": "Ibnu Hajar (Taqrībut Tahdhīb): صدوق — Shaduq (Jujur, Derajat Hasan) | Adz-Dzahabi (al-Kāsyif): ثقة",
+    "peran": "Perawi Hadis",
+    "harf_id": 124
+  },
+  "إبراهيم بن هارون": {
+    "nama": "Ibrahim bin Harun",
+    "nama_ar": "إبراهيم بن هارون",
+    "sebutan": "إبراهيم بن هارون — Nasab: البلخي العابد",
+    "generasi": "Thabaqat ke-11 (Murid Tabi'ut Tabi'in Pertengahan - Era Al-Bukhari & Muslim)",
+    "wafat": "241 H",
+    "penilaian": "Ibnu Hajar (Taqrībut Tahdhīb): صدوق — Shaduq (Jujur, Derajat Hasan) | Adz-Dzahabi (al-Kāsyif): ثقة",
+    "peran": "Perawi Hadis",
+    "harf_id": 124
+  },
+  "إبراهيم بن هارون البلخي": {
+    "nama": "Ibrahim bin Harun",
+    "nama_ar": "إبراهيم بن هارون",
+    "sebutan": "إبراهيم بن هارون — Nasab: البلخي العابد",
+    "generasi": "Thabaqat ke-11 (Murid Tabi'ut Tabi'in Pertengahan - Era Al-Bukhari & Muslim)",
+    "wafat": "241 H",
+    "penilaian": "Ibnu Hajar (Taqrībut Tahdhīb): صدوق — Shaduq (Jujur, Derajat Hasan) | Adz-Dzahabi (al-Kāsyif): ثقة",
+    "peran": "Perawi Hadis",
+    "harf_id": 124
+  },
+  "Musa bin Ali": {
+    "nama": "Musa bin Ali",
+    "nama_ar": "موسى بن علي",
+    "sebutan": "موسى بن علي (Kunyah: أبو عيسى) — Nasab: الختلي",
+    "generasi": "",
+    "wafat": "301 H",
+    "penilaian": "",
+    "peran": "Perawi Hadis",
+    "harf_id": 14878
+  },
+  "Sa'id bin Al-Musayyab": {
+    "nama": "Sa'id bin Al-Musayyab",
+    "nama_ar": "سعيد بن المسيب",
+    "sebutan": "سعيد بن المسيب بن حزن بن أبي وهب بن عمرو بن عائذ بن عمران بن مخزوم (Kunyah: أبو محمد) — Nasab: القرشي المخزومي المدني",
+    "generasi": "Thabaqat ke-2 (Kibār at-Tābi'īn / Tabi'in Senior)",
+    "wafat": "87 H (المدينة)",
+    "penilaian": "Ibnu Hajar (Taqrībut Tahdhīb): أحد العلماء الأثبات الفقهاء الكبار | Adz-Dzahabi (al-Kāsyif): الإمام ، أحد الأعلام ، وسيد التابعين ، ثقة ، حجة ، فقيه ، رفيع الذكر ، رأس في العلم والعمل",
+    "peran": "Perawi Hadis",
+    "harf_id": 2436
+  },
+  "Musa bin Ibrahim": {
+    "nama": "Musa bin Ibrahim",
+    "nama_ar": "موسى بن إبراهيم",
+    "sebutan": "موسى بن إبراهيم (Kunyah: أبو عمران) — Nasab: المروزي",
+    "generasi": "",
+    "wafat": "221 H (سكن بغداد)",
+    "penilaian": "",
+    "peran": "Perawi Hadis",
+    "harf_id": 13797
+  },
+  "Yunus bin Jubair": {
+    "nama": "Yunus bin Jubair",
+    "nama_ar": "يونس بن جبير",
+    "sebutan": "يونس بن جبير (Kunyah: أبو غلاب) — Nasab: الباهلي البصري الكلابي",
+    "generasi": "Thabaqat ke-3 (Awsāṭ at-Tābi'īn / Tabi'in Pertengahan)",
+    "wafat": "90 H",
+    "penilaian": "Ibnu Hajar (Taqrībut Tahdhīb): ثقة — Tsiqah (Sangat Terpercaya & Kredibel) | Adz-Dzahabi (al-Kāsyif): ثقة",
+    "peran": "Perawi Hadis",
+    "harf_id": 7235
+  },
+  "Musa bin Dawud": {
+    "nama": "Musa bin Dawud",
+    "nama_ar": "موسى بن داود",
+    "sebutan": "موسى بن داود (Kunyah: أبو عبد الله) — Nasab: الضبي الخلقاني القاضي الطرسوسي الكوفي المصيصي البغدادي",
+    "generasi": "Thabaqat ke-9 (Ṣighār Atbā' at-Tābi'īn / Tabi'ut Tabi'in Termuda)",
+    "wafat": "216 H (طرسوس ، أو : المصيصة)",
+    "penilaian": "Ibnu Hajar (Taqrībut Tahdhīb): صدوق فقيه زاهد له أوهام — Shaduq (Jujur, Derajat Hasan) | Adz-Dzahabi (al-Kāsyif): ثقة زاهد مصنف",
+    "peran": "Perawi Hadis",
+    "harf_id": 6414
+  },
+  "Tsaur bin Zaid": {
+    "nama": "Tsaur bin Zaid",
+    "nama_ar": "ثور بن زيد",
+    "sebutan": "ثور بن زيد — Nasab: الديلي مولاهم المدني",
+    "generasi": "Thabaqat ke-6 (Semasa dengan Tabi'in Termuda namun tidak jumpa Shahabat)",
+    "wafat": "135 H",
+    "penilaian": "Ibnu Hajar (Taqrībut Tahdhīb): ثقة — Tsiqah (Sangat Terpercaya & Kredibel) | Adz-Dzahabi (al-Kāsyif): ثقة",
+    "peran": "Perawi Hadis",
+    "harf_id": 1079
+  },
+  "Zaid bin Wahb": {
+    "nama": "Zaid bin Wahb",
+    "nama_ar": "زيد بن وهب",
+    "sebutan": "زيد بن وهب (Kunyah: أبو سليمان) — Nasab: الجهني الكوفي الهمداني جاهلي",
+    "generasi": "Thabaqat ke-2 (Kibār at-Tābi'īn / Tabi'in Senior)",
+    "wafat": "96 H (الكوفة)",
+    "penilaian": "Ibnu Hajar (Taqrībut Tahdhīb): مخضرم ثقة جليل ، لم يصب من قال في حديثه خلل — Tsiqah (Sangat Terpercaya & Kredibel)",
+    "peran": "Perawi Hadis",
+    "harf_id": 2208
+  },
+  "Abdullah bin Zubair": {
+    "nama": "Abdullah bin Zubair",
+    "nama_ar": "عبد الله بن الزبير",
+    "sebutan": "عبد الله بن الزبير بن العوام بن خويلد بن أسد (Kunyah: أبو بكر ويقال له أبو خبيب) — Nasab: القرشى الأسدى المدني المكي",
+    "generasi": "Thabaqat: كان أول مولود في الإسلام بالمدينة من المهاجرين",
+    "wafat": "72 H (مكة)",
+    "penilaian": "Ibnu Hajar (Taqrībut Tahdhīb): كان أول مولود في الإسلام بالمدينة من المهاجرين",
+    "peran": "Perawi Hadis",
+    "harf_id": 3655
+  },
+  "عبد الله بن الزبير": {
+    "nama": "Abdullah bin Zubair",
+    "nama_ar": "عبد الله بن الزبير",
+    "sebutan": "عبد الله بن الزبير بن العوام بن خويلد بن أسد (Kunyah: أبو بكر ويقال له أبو خبيب) — Nasab: القرشى الأسدى المدني المكي",
+    "generasi": "Thabaqat: كان أول مولود في الإسلام بالمدينة من المهاجرين",
+    "wafat": "72 H (مكة)",
+    "penilaian": "Ibnu Hajar (Taqrībut Tahdhīb): كان أول مولود في الإسلام بالمدينة من المهاجرين",
+    "peran": "Perawi Hadis",
+    "harf_id": 3655
+  },
+  "عبد الله بن الزبير بن العوام بن خويلد بن أسد": {
+    "nama": "Abdullah bin Zubair",
+    "nama_ar": "عبد الله بن الزبير",
+    "sebutan": "عبد الله بن الزبير بن العوام بن خويلد بن أسد (Kunyah: أبو بكر ويقال له أبو خبيب) — Nasab: القرشى الأسدى المدني المكي",
+    "generasi": "Thabaqat: كان أول مولود في الإسلام بالمدينة من المهاجرين",
+    "wafat": "72 H (مكة)",
+    "penilaian": "Ibnu Hajar (Taqrībut Tahdhīb): كان أول مولود في الإسلام بالمدينة من المهاجرين",
+    "peran": "Perawi Hadis",
+    "harf_id": 3655
+  },
+  "Zaid bin 'Uqbah": {
+    "nama": "Zaid bin 'Uqbah",
+    "nama_ar": "زيد بن عقبة",
+    "sebutan": "زيد بن عقبة — Nasab: الفزاري الكوفي",
+    "generasi": "Thabaqat ke-3 (Awsāṭ at-Tābi'īn / Tabi'in Pertengahan)",
+    "wafat": "81 H",
+    "penilaian": "Ibnu Hajar (Taqrībut Tahdhīb): ثقة — Tsiqah (Sangat Terpercaya & Kredibel) | Adz-Dzahabi (al-Kāsyif): وثق",
+    "peran": "Perawi Hadis",
+    "harf_id": 2198
+  },
+  "Musa bin Sa'id": {
+    "nama": "Musa bin Sa'id",
+    "nama_ar": "موسى بن سعيد",
+    "sebutan": "موسى بن سعيد — Nasab: البصري",
+    "generasi": "",
+    "wafat": "Tidak diketahui pasti",
+    "penilaian": "",
+    "peran": "Perawi Hadis",
+    "harf_id": 21911
+  },
+  "موسى بن سعيد": {
+    "nama": "Musa bin Sa'id",
+    "nama_ar": "موسى بن سعيد",
+    "sebutan": "موسى بن سعيد — Nasab: البصري",
+    "generasi": "",
+    "wafat": "Tidak diketahui pasti",
+    "penilaian": "",
+    "peran": "Perawi Hadis",
+    "harf_id": 21911
+  },
+  "موسى بن سعيد البصري": {
+    "nama": "Musa bin Sa'id",
+    "nama_ar": "موسى بن سعيد",
+    "sebutan": "موسى بن سعيد — Nasab: البصري",
+    "generasi": "",
+    "wafat": "Tidak diketahui pasti",
+    "penilaian": "",
+    "peran": "Perawi Hadis",
+    "harf_id": 21911
+  },
+  "Malik bin Dinar": {
+    "nama": "Malik bin Dinar",
+    "nama_ar": "مالك بن دينار",
+    "sebutan": "مالك بن دينار (Kunyah: أبو يحيى) — Nasab: الزاهد البصري الناجي مولاهم السامي مولاهم",
+    "generasi": "Thabaqat ke-5 (Ṣighār at-Tābi'īn / Tabi'in Termuda)",
+    "wafat": "123 H",
+    "penilaian": "Ibnu Hajar (Taqrībut Tahdhīb): صدوق عابد — Shaduq (Jujur, Derajat Hasan) | Adz-Dzahabi (al-Kāsyif): وثقه النسائي",
+    "peran": "Perawi Hadis",
+    "harf_id": 5369
+  },
+  "Musa bin Daud": {
+    "nama": "Musa bin Daud",
+    "nama_ar": "موسى بن داود",
+    "sebutan": "موسى بن داود (Kunyah: أبو عبد الله) — Nasab: الضبي الخلقاني القاضي الطرسوسي الكوفي المصيصي البغدادي",
+    "generasi": "Thabaqat ke-9 (Ṣighār Atbā' at-Tābi'īn / Tabi'ut Tabi'in Termuda)",
+    "wafat": "216 H (طرسوس ، أو : المصيصة)",
+    "penilaian": "Ibnu Hajar (Taqrībut Tahdhīb): صدوق فقيه زاهد له أوهام — Shaduq (Jujur, Derajat Hasan) | Adz-Dzahabi (al-Kāsyif): ثقة زاهد مصنف",
+    "peran": "Perawi Hadis",
+    "harf_id": 6414
+  },
+  "Salamah bin Sulaiman": {
+    "nama": "Salamah bin Sulaiman",
+    "nama_ar": "سلمة بن سليمان",
+    "sebutan": "سلمة بن سليمان (Kunyah: أبو سليمان يقال أبو أيوب) — Nasab: المروزي المؤدب",
+    "generasi": "Thabaqat ke-10 (Murid Tabi'ut Tabi'in Senior)",
+    "wafat": "196 H (سكة كاد)",
+    "penilaian": "Ibnu Hajar (Taqrībut Tahdhīb): ثقة حافظ — Tsiqah Hafizh (Terpercaya & Penghafal Ulung) | Adz-Dzahabi (al-Kāsyif): ثقة ، حافظ ، روى من حفظه عشرة آلاف",
+    "peran": "Perawi Hadis",
+    "harf_id": 2525
+  },
+  "Manshur bin Salamah": {
+    "nama": "Manshur bin Salamah",
+    "nama_ar": "منصور بن سلمة",
+    "sebutan": "منصور بن سلمة — Nasab: الهذلي المدني ويقال الليثي",
+    "generasi": "Thabaqat ke-7 (Kibār Atbā' at-Tābi'īn / Tabi'ut Tabi'in Senior)",
+    "wafat": "Tidak diketahui pasti",
+    "penilaian": "Ibnu Hajar (Taqrībut Tahdhīb): مقبول — Maqbul (Diterima riwayatnya bila ada riwayat penguat)",
+    "peran": "Perawi Hadis",
+    "harf_id": 11021
+  },
+  "منصور بن سلمة": {
+    "nama": "Manshur bin Salamah",
+    "nama_ar": "منصور بن سلمة",
+    "sebutan": "منصور بن سلمة — Nasab: الهذلي المدني ويقال الليثي",
+    "generasi": "Thabaqat ke-7 (Kibār Atbā' at-Tābi'īn / Tabi'ut Tabi'in Senior)",
+    "wafat": "Tidak diketahui pasti",
+    "penilaian": "Ibnu Hajar (Taqrībut Tahdhīb): مقبول — Maqbul (Diterima riwayatnya bila ada riwayat penguat)",
+    "peran": "Perawi Hadis",
+    "harf_id": 11021
+  },
+  "منصور بن سلمة الهذلي": {
+    "nama": "Manshur bin Salamah",
+    "nama_ar": "منصور بن سلمة",
+    "sebutan": "منصور بن سلمة — Nasab: الهذلي المدني ويقال الليثي",
+    "generasi": "Thabaqat ke-7 (Kibār Atbā' at-Tābi'īn / Tabi'ut Tabi'in Senior)",
+    "wafat": "Tidak diketahui pasti",
+    "penilaian": "Ibnu Hajar (Taqrībut Tahdhīb): مقبول — Maqbul (Diterima riwayatnya bila ada riwayat penguat)",
+    "peran": "Perawi Hadis",
+    "harf_id": 11021
+  },
+  "Abdullah bin Yunus": {
+    "nama": "Abdullah bin Yunus",
+    "nama_ar": "عبد الله بن يونس",
+    "sebutan": "عبد الله بن يونس — Nasab: الحجازي",
+    "generasi": "Thabaqat ke-6 (Semasa dengan Tabi'in Termuda namun tidak jumpa Shahabat)",
+    "wafat": "Tidak diketahui pasti",
+    "penilaian": "Ibnu Hajar (Taqrībut Tahdhīb): مجهول الحال / مقبول — Maqbul (Diterima riwayatnya bila ada riwayat penguat)",
+    "peran": "Perawi Hadis",
+    "harf_id": 3998
+  },
+  "Sulaiman bin Katsir": {
+    "nama": "Sulaiman bin Katsir",
+    "nama_ar": "سليمان بن كثير",
+    "sebutan": "سليمان بن كثير (Kunyah: أبو داود ويقال أبو محمد) — Nasab: العبدي البصري الواسطي الأصل القافلاني",
+    "generasi": "Thabaqat ke-7 (Kibār Atbā' at-Tābi'īn / Tabi'ut Tabi'in Senior)",
+    "wafat": "133 H (سكن البصرة)",
+    "penilaian": "Ibnu Hajar (Taqrībut Tahdhīb): لا بأس به في غير الزهري — La Ba’sa Bihi (Tidak mengapa / Kategori Terpercaya) | Adz-Dzahabi (al-Kāsyif): صويلح",
+    "peran": "Perawi Hadis",
+    "harf_id": 2630
+  },
+  "Ma'mar bin Sulaiman": {
+    "nama": "Ma'mar bin Sulaiman",
+    "nama_ar": "معمر بن سليمان",
+    "sebutan": "معمر بن سليمان (Kunyah: أبو عبد الله) — Nasab: الرقي النخعي مولاهم الحراني",
+    "generasi": "Thabaqat ke-9 (Ṣighār Atbā' at-Tābi'īn / Tabi'ut Tabi'in Termuda)",
+    "wafat": "191 H",
+    "penilaian": "Ibnu Hajar (Taqrībut Tahdhīb): ثقة فاضل — Tsiqah Fadhil (Terpercaya & Berkeutamaan Tinggi) | Adz-Dzahabi (al-Kāsyif): ثقة وقور صالح",
+    "peran": "Perawi Hadis",
+    "harf_id": 6280
+  },
+  "Abdullah bin Sulaiman": {
+    "nama": "Abdullah bin Sulaiman",
+    "nama_ar": "عبد الله بن سليمان",
+    "sebutan": "عبد الله بن سليمان — Nasab: النوفلي القاضي",
+    "generasi": "Thabaqat ke-7 (Kibār Atbā' at-Tābi'īn / Tabi'ut Tabi'in Senior)",
+    "wafat": "161 H (صنعاء)",
+    "penilaian": "Ibnu Hajar (Taqrībut Tahdhīb): مقبول — Maqbul (Diterima riwayatnya bila ada riwayat penguat)",
+    "peran": "Perawi Hadis",
+    "harf_id": 3698
+  },
+  "Sulaiman bin Mughirah": {
+    "nama": "Sulaiman bin Mughirah",
+    "nama_ar": "سليمان بن المغيرة",
+    "sebutan": "سليمان بن المغيرة (Kunyah: أبو سعيد وكناه ابن سعد أبو سعد) — Nasab: القيسي مولاهم البصرى",
+    "generasi": "Thabaqat ke-7 (Kibār Atbā' at-Tābi'īn / Tabi'ut Tabi'in Senior)",
+    "wafat": "165 H (البصرة)",
+    "penilaian": "Ibnu Hajar (Taqrībut Tahdhīb): ثقة ثقة ـ قاله يحيى بن معين — Tsiqah (Sangat Terpercaya & Kredibel) | Adz-Dzahabi (al-Kāsyif): جليل ، قال شعبة : هو سيد أهل البصرة ، وقال أحمد : ثبت ثبت",
+    "peran": "Perawi Hadis",
+    "harf_id": 2636
+  },
+  "Sulaiman bin Ali": {
+    "nama": "Sulaiman bin Ali",
+    "nama_ar": "سليمان بن علي",
+    "sebutan": "سليمان بن علي (Kunyah: أبو عكاشة) — Nasab: الربعي الأزدي البصري",
+    "generasi": "Thabaqat ke-5 (Ṣighār at-Tābi'īn / Tabi'in Termuda)",
+    "wafat": "141 H",
+    "penilaian": "Ibnu Hajar (Taqrībut Tahdhīb): ثقة — Tsiqah (Sangat Terpercaya & Kredibel) | Adz-Dzahabi (al-Kāsyif): ثقة",
+    "peran": "Perawi Hadis",
+    "harf_id": 2624
+  },
+  "سليمان بن علي": {
+    "nama": "Sulaiman bin Ali",
+    "nama_ar": "سليمان بن علي",
+    "sebutan": "سليمان بن علي (Kunyah: أبو عكاشة) — Nasab: الربعي الأزدي البصري",
+    "generasi": "Thabaqat ke-5 (Ṣighār at-Tābi'īn / Tabi'in Termuda)",
+    "wafat": "141 H",
+    "penilaian": "Ibnu Hajar (Taqrībut Tahdhīb): ثقة — Tsiqah (Sangat Terpercaya & Kredibel) | Adz-Dzahabi (al-Kāsyif): ثقة",
+    "peran": "Perawi Hadis",
+    "harf_id": 2624
+  },
+  "سليمان بن علي الربعي": {
+    "nama": "Sulaiman bin Ali",
+    "nama_ar": "سليمان بن علي",
+    "sebutan": "سليمان بن علي (Kunyah: أبو عكاشة) — Nasab: الربعي الأزدي البصري",
+    "generasi": "Thabaqat ke-5 (Ṣighār at-Tābi'īn / Tabi'in Termuda)",
+    "wafat": "141 H",
+    "penilaian": "Ibnu Hajar (Taqrībut Tahdhīb): ثقة — Tsiqah (Sangat Terpercaya & Kredibel) | Adz-Dzahabi (al-Kāsyif): ثقة",
+    "peran": "Perawi Hadis",
+    "harf_id": 2624
+  },
+  "Ibn Juraij": {
+    "nama": "Ibn Juraij",
+    "nama_ar": "ابن جريج",
+    "sebutan": "عبد الملك بن عبد العزيز بن جريج (Kunyah: أبو الوليد وأبو خالد) — Nasab: الأموي مولاهم المكي الرومي الأصل القرشي مولاهم",
+    "generasi": "Thabaqat ke-6 (Semasa dengan Tabi'in Termuda namun tidak jumpa Shahabat)",
+    "wafat": "149 H (بئر ميمون بمكة)",
+    "penilaian": "Ibnu Hajar (Taqrībut Tahdhīb): ثقة فقيه فاضل ، وكان يدلس ويرسل — Tsiqah (Sangat Terpercaya & Kredibel) | Adz-Dzahabi (al-Kāsyif): الفقيه ، أحد الأعلام ، قال ابن عيينة : سمعته يقول : ما دون العلم تدويني أحد ، وكان يبيح المتعة ويفعلها",
+    "peran": "Perawi Hadis",
+    "harf_id": 4035
+  },
+  "Dawud bin Manshur": {
+    "nama": "Dawud bin Manshur",
+    "nama_ar": "داود بن منصور",
+    "sebutan": "داود بن منصور (Kunyah: أبو سليمان) — Nasab: النسائي الأصل الثغري القاضي",
+    "generasi": "Thabaqat ke-9 (Ṣighār Atbā' at-Tābi'īn / Tabi'ut Tabi'in Termuda)",
+    "wafat": "223 H (بغداد ، ثم المصيصة)",
+    "penilaian": "Ibnu Hajar (Taqrībut Tahdhīb): صدوق يهم — Shaduq Yahim (Jujur, terkadang timbul keraguan hafalan) | Adz-Dzahabi (al-Kāsyif): وثقه النسائي",
+    "peran": "Perawi Hadis",
+    "harf_id": 1880
+  },
+  "داود بن منصور": {
+    "nama": "Dawud bin Manshur",
+    "nama_ar": "داود بن منصور",
+    "sebutan": "داود بن منصور (Kunyah: أبو سليمان) — Nasab: النسائي الأصل الثغري القاضي",
+    "generasi": "Thabaqat ke-9 (Ṣighār Atbā' at-Tābi'īn / Tabi'ut Tabi'in Termuda)",
+    "wafat": "223 H (بغداد ، ثم المصيصة)",
+    "penilaian": "Ibnu Hajar (Taqrībut Tahdhīb): صدوق يهم — Shaduq Yahim (Jujur, terkadang timbul keraguan hafalan) | Adz-Dzahabi (al-Kāsyif): وثقه النسائي",
+    "peran": "Perawi Hadis",
+    "harf_id": 1880
+  },
+  "داود بن منصور الثغري": {
+    "nama": "Dawud bin Manshur",
+    "nama_ar": "داود بن منصور",
+    "sebutan": "داود بن منصور (Kunyah: أبو سليمان) — Nasab: النسائي الأصل الثغري القاضي",
+    "generasi": "Thabaqat ke-9 (Ṣighār Atbā' at-Tābi'īn / Tabi'ut Tabi'in Termuda)",
+    "wafat": "223 H (بغداد ، ثم المصيصة)",
+    "penilaian": "Ibnu Hajar (Taqrībut Tahdhīb): صدوق يهم — Shaduq Yahim (Jujur, terkadang timbul keraguan hafalan) | Adz-Dzahabi (al-Kāsyif): وثقه النسائي",
+    "peran": "Perawi Hadis",
+    "harf_id": 1880
+  },
+  "Harun bin Ibrahim": {
+    "nama": "Harun bin Ibrahim",
+    "nama_ar": "هارون بن إبراهيم",
+    "sebutan": "هارون بن إبراهيم (Kunyah: أبو محمد) — Nasab: الأهوازي البصري",
+    "generasi": "Thabaqat ke-7 (Kibār Atbā' at-Tābi'īn / Tabi'ut Tabi'in Senior)",
+    "wafat": "151 H",
+    "penilaian": "Ibnu Hajar (Taqrībut Tahdhīb): ثقة — Tsiqah (Sangat Terpercaya & Kredibel) | Adz-Dzahabi (al-Kāsyif): ثقة",
+    "peran": "Perawi Hadis",
+    "harf_id": 6628
+  },
+  "هارون بن إبراهيم": {
+    "nama": "Harun bin Ibrahim",
+    "nama_ar": "هارون بن إبراهيم",
+    "sebutan": "هارون بن إبراهيم (Kunyah: أبو محمد) — Nasab: الأهوازي البصري",
+    "generasi": "Thabaqat ke-7 (Kibār Atbā' at-Tābi'īn / Tabi'ut Tabi'in Senior)",
+    "wafat": "151 H",
+    "penilaian": "Ibnu Hajar (Taqrībut Tahdhīb): ثقة — Tsiqah (Sangat Terpercaya & Kredibel) | Adz-Dzahabi (al-Kāsyif): ثقة",
+    "peran": "Perawi Hadis",
+    "harf_id": 6628
+  },
+  "هارون بن إبراهيم الأهوازي": {
+    "nama": "Harun bin Ibrahim",
+    "nama_ar": "هارون بن إبراهيم",
+    "sebutan": "هارون بن إبراهيم (Kunyah: أبو محمد) — Nasab: الأهوازي البصري",
+    "generasi": "Thabaqat ke-7 (Kibār Atbā' at-Tābi'īn / Tabi'ut Tabi'in Senior)",
+    "wafat": "151 H",
+    "penilaian": "Ibnu Hajar (Taqrībut Tahdhīb): ثقة — Tsiqah (Sangat Terpercaya & Kredibel) | Adz-Dzahabi (al-Kāsyif): ثقة",
+    "peran": "Perawi Hadis",
+    "harf_id": 6628
+  },
+  "Ali bin Abdullah": {
+    "nama": "Ali bin Abdullah",
+    "nama_ar": "علي بن عبد الله",
+    "sebutan": "علي بن عبد الله (Kunyah: أبو حميدة) — Nasab: الطاعني",
+    "generasi": "",
+    "wafat": "Tidak diketahui pasti",
+    "penilaian": "",
+    "peran": "Perawi Hadis",
+    "harf_id": 19451
+  },
+  "علي بن عبد الله": {
+    "nama": "Ali bin Abdullah",
+    "nama_ar": "علي بن عبد الله",
+    "sebutan": "علي بن عبد الله (Kunyah: أبو حميدة) — Nasab: الطاعني",
+    "generasi": "",
+    "wafat": "Tidak diketahui pasti",
+    "penilaian": "",
+    "peran": "Perawi Hadis",
+    "harf_id": 19451
+  },
+  "علي بن عبد الله الطاعني": {
+    "nama": "Ali bin Abdullah",
+    "nama_ar": "علي بن عبد الله",
+    "sebutan": "علي بن عبد الله (Kunyah: أبو حميدة) — Nasab: الطاعني",
+    "generasi": "",
+    "wafat": "Tidak diketahui pasti",
+    "penilaian": "",
+    "peran": "Perawi Hadis",
+    "harf_id": 19451
+  },
+  "Sa'id bin Manshur": {
+    "nama": "Sa'id bin Manshur",
+    "nama_ar": "سعيد بن منصور",
+    "sebutan": "سعيد بن منصور بن شعبة (Kunyah: أبو عثمان) — Nasab: الحافظ الخراساني المروزي المكي ويقال الطالقاني",
+    "generasi": "Thabaqat ke-10 (Murid Tabi'ut Tabi'in Senior)",
+    "wafat": "226 H (قال ابن يونس : مات بمصر . وقال البخاري في « تاريخه » : مات بمكة)",
+    "penilaian": "Ibnu Hajar (Taqrībut Tahdhīb): ثقة مصنف — Tsiqah (Sangat Terpercaya & Kredibel) | Adz-Dzahabi (al-Kāsyif): الحافظ",
+    "peran": "Perawi Hadis",
+    "harf_id": 2439
+  },
+  "Yunus bin Bukair": {
+    "nama": "Yunus bin Bukair",
+    "nama_ar": "يونس بن بكير",
+    "sebutan": "يونس بن بكير بن واصل (Kunyah: أبو بكر ويقال أبو بكير) — Nasab: الحافظ الشيباني الكوفي الجمال",
+    "generasi": "Thabaqat ke-9 (Ṣighār Atbā' at-Tābi'īn / Tabi'ut Tabi'in Termuda)",
+    "wafat": "199 H",
+    "penilaian": "Ibnu Hajar (Taqrībut Tahdhīb): صدوق يخطئ — Shaduq Yukhti’ (Jujur, namun terkadang keliru hafalannya) | Adz-Dzahabi (al-Kāsyif): الحافظ ، قال ابن معين : صدوق ، وقال أبو داود :   ليس بحجة  يوصل كلام ابن إسحاق بالأحاديث",
+    "peran": "Perawi Hadis",
+    "harf_id": 7234
+  },
+  "Musa bin Mas'ud": {
+    "nama": "Musa bin Mas'ud",
+    "nama_ar": "موسى بن مسعود",
+    "sebutan": "موسى بن مسعود (Kunyah: أبو حذيفة) — Nasab: النهدي مولاهم البصري",
+    "generasi": "Thabaqat ke-9 (Ṣighār Atbā' at-Tābi'īn / Tabi'ut Tabi'in Termuda)",
+    "wafat": "220 H (البصرة)",
+    "penilaian": "Ibnu Hajar (Taqrībut Tahdhīb): صدوق سيئ الحفظ ، وكان يصحف — Shaduq (Jujur, Derajat Hasan) | Adz-Dzahabi (al-Kāsyif): صدوق يصحف",
+    "peran": "Perawi Hadis",
+    "harf_id": 6450
+  },
+  "Sulaiman bin Habib": {
+    "nama": "Sulaiman bin Habib",
+    "nama_ar": "سليمان بن حبيب",
+    "sebutan": "سليمان بن حبيب (Kunyah: أبو أيوب ويقال أبو بكر ويقال أبو ثابت) — Nasab: المحاربي الداراني الدمشقي القاضي",
+    "generasi": "Thabaqat ke-3 (Awsāṭ at-Tābi'īn / Tabi'in Pertengahan)",
+    "wafat": "125 H (الشام،)",
+    "penilaian": "Ibnu Hajar (Taqrībut Tahdhīb): ثقة — Tsiqah (Sangat Terpercaya & Kredibel) | Adz-Dzahabi (al-Kāsyif): ثقة",
+    "peran": "Perawi Hadis",
+    "harf_id": 2586
+  },
+  "Ali bin Ibrahim": {
+    "nama": "Ali bin Ibrahim",
+    "nama_ar": "علي بن إبراهيم",
+    "sebutan": "علي بن إبراهيم — Nasab: البناني المروزي البيروذي",
+    "generasi": "",
+    "wafat": "Tidak diketahui pasti",
+    "penilaian": "",
+    "peran": "Perawi Hadis",
+    "harf_id": 21236
+  },
+  "علي بن إبراهيم": {
+    "nama": "Ali bin Ibrahim",
+    "nama_ar": "علي بن إبراهيم",
+    "sebutan": "علي بن إبراهيم — Nasab: البناني المروزي البيروذي",
+    "generasi": "",
+    "wafat": "Tidak diketahui pasti",
+    "penilaian": "",
+    "peran": "Perawi Hadis",
+    "harf_id": 21236
+  },
+  "علي بن إبراهيم البيروذي": {
+    "nama": "Ali bin Ibrahim",
+    "nama_ar": "علي بن إبراهيم",
+    "sebutan": "علي بن إبراهيم — Nasab: البناني المروزي البيروذي",
+    "generasi": "",
+    "wafat": "Tidak diketahui pasti",
+    "penilaian": "",
+    "peran": "Perawi Hadis",
+    "harf_id": 21236
+  },
+  "Ibnu Katsir": {
+    "nama": "Ibnu Katsir",
+    "nama_ar": "ابن كثير",
+    "sebutan": "إسماعيل بن عمر بن كثير بن ضوء بن كثير (Kunyah: أبو الفداء) — Nasab: القيسي البصروي",
+    "generasi": "",
+    "wafat": "774 H (دمشق)",
+    "penilaian": "",
+    "peran": "Perawi Hadis",
+    "harf_id": 15106
+  },
+  "Abdullah bin Salim": {
+    "nama": "Abdullah bin Salim",
+    "nama_ar": "عبد الله بن سالم",
+    "sebutan": "عبد الله بن سالم (Kunyah: أبو يوسف) — Nasab: الأشعري الوحاظي اليحصبي الحمصي ويقال الكلاعي ونسبه البخاري زبيديا",
+    "generasi": "Thabaqat ke-7 (Kibār Atbā' at-Tābi'īn / Tabi'ut Tabi'in Senior)",
+    "wafat": "179 H (الشام)",
+    "penilaian": "Ibnu Hajar (Taqrībut Tahdhīb): ثقة — Tsiqah (Sangat Terpercaya & Kredibel) | Adz-Dzahabi (al-Kāsyif): صدوق ، فيه نصب",
+    "peran": "Perawi Hadis",
+    "harf_id": 3674
+  },
+  "Zaid bin Abdullah": {
+    "nama": "Zaid bin Abdullah",
+    "nama_ar": "زيد بن عبد الله",
+    "sebutan": "زيد بن عبد الله — Nasab: الأنصاري",
+    "generasi": "",
+    "wafat": "Tidak diketahui pasti",
+    "penilaian": "",
+    "peran": "Perawi Hadis",
+    "harf_id": 15186
+  },
+  "زيد بن عبد الله": {
+    "nama": "Zaid bin Abdullah",
+    "nama_ar": "زيد بن عبد الله",
+    "sebutan": "زيد بن عبد الله — Nasab: الأنصاري",
+    "generasi": "",
+    "wafat": "Tidak diketahui pasti",
+    "penilaian": "",
+    "peran": "Perawi Hadis",
+    "harf_id": 15186
+  },
+  "زيد بن عبد الله الأنصاري": {
+    "nama": "Zaid bin Abdullah",
+    "nama_ar": "زيد بن عبد الله",
+    "sebutan": "زيد بن عبد الله — Nasab: الأنصاري",
+    "generasi": "",
+    "wafat": "Tidak diketahui pasti",
+    "penilaian": "",
+    "peran": "Perawi Hadis",
+    "harf_id": 15186
+  },
+  "Abdullah bin Yuusf": {
+    "nama": "Abdullah bin Yuusf",
+    "nama_ar": "عبد الله بن يوسف",
+    "sebutan": "عبد الله بن يوسف (Kunyah: أبو محمد) — Nasab: التنيسي الكلاعي المصري الدمشقي الأصل الحافظ",
+    "generasi": "Thabaqat ke-10 (Murid Tabi'ut Tabi'in Senior)",
+    "wafat": "218 H (مصر)",
+    "penilaian": "Ibnu Hajar (Taqrībut Tahdhīb): ثقة متقن ، من أثبت الناس في الموطأ — Tsiqah (Sangat Terpercaya & Kredibel) | Adz-Dzahabi (al-Kāsyif): قال ابن معين : ما بقي في الموطأ أوثق من ابن يوسف",
+    "peran": "Perawi Hadis",
+    "harf_id": 3997
+  },
+  "Alqasim bin Malik": {
+    "nama": "Alqasim bin Malik",
+    "nama_ar": "القاسم بن مالك",
+    "sebutan": "القاسم بن مالك (Kunyah: أبو جعفر) — Nasab: المزني الكوفي",
+    "generasi": "Thabaqat ke-8 (Awsāṭ Atbā' at-Tābi'īn / Tabi'ut Tabi'in Pertengahan)",
+    "wafat": "190 H",
+    "penilaian": "Ibnu Hajar (Taqrībut Tahdhīb): صدوق فيه لين — Shaduq (Jujur, Derajat Hasan)",
+    "peran": "Perawi Hadis",
+    "harf_id": 5156
+  },
+  "Katsir bin Ziyad": {
+    "nama": "Katsir bin Ziyad",
+    "nama_ar": "كثير بن زياد",
+    "sebutan": "كثير بن زياد (Kunyah: أبو سهل) — Nasab: البرساني الأزدي العتكي البصري الأصل",
+    "generasi": "Thabaqat ke-6 (Semasa dengan Tabi'in Termuda namun tidak jumpa Shahabat)",
+    "wafat": "121 H (بلخ)",
+    "penilaian": "Ibnu Hajar (Taqrībut Tahdhīb): ثقة — Tsiqah (Sangat Terpercaya & Kredibel) | Adz-Dzahabi (al-Kāsyif): وثقوه",
+    "peran": "Perawi Hadis",
+    "harf_id": 5276
+  },
+  "Katsir bin Hisyam": {
+    "nama": "Katsir bin Hisyam",
+    "nama_ar": "كثير بن هشام",
+    "sebutan": "كثير بن هشام (Kunyah: أبو سهل) — Nasab: الكلابي الرقي",
+    "generasi": "Thabaqat ke-9 (Ṣighār Atbā' at-Tābi'īn / Tabi'ut Tabi'in Termuda)",
+    "wafat": "207 H (فم الصلح)",
+    "penilaian": "Ibnu Hajar (Taqrībut Tahdhīb): ثقة — Tsiqah (Sangat Terpercaya & Kredibel) | Adz-Dzahabi (al-Kāsyif): وثقه جماعة ، وقال أبو حاتم : يكتب حديثه",
+    "peran": "Perawi Hadis",
+    "harf_id": 5295
+  },
+  "Hisyam bin Sa'ad": {
+    "nama": "Hisyam bin Sa'ad",
+    "nama_ar": "هشام بن سعد",
+    "sebutan": "هشام بن سعد (Kunyah: أبو عباد ويقال أبو سعيد) — Nasab: المدني الكوفي القرشي مولاهم المخزومي مولاهم اللهبي مولاهم",
+    "generasi": "Thabaqat ke-7 (Kibār Atbā' at-Tābi'īn / Tabi'ut Tabi'in Senior)",
+    "wafat": "159 H (المدينة)",
+    "penilaian": "Ibnu Hajar (Taqrībut Tahdhīb): صدوق له أوهام ورمي بالتشيع — Shaduq (Jujur, Derajat Hasan) | Adz-Dzahabi (al-Kāsyif): قال أبو حاتم : لا يحتج به ، وقال أحمد : لم يكن بالحافظ ، قلت : حسن الحديث",
+    "peran": "Perawi Hadis",
+    "harf_id": 6695
+  },
+  "Sa'ad bin Malik": {
+    "nama": "Sa'ad bin Malik",
+    "nama_ar": "سعد بن مالك",
+    "sebutan": "سعد بن مالك — Nasab: الأعرج اليماني",
+    "generasi": "",
+    "wafat": "Tidak diketahui pasti",
+    "penilaian": "",
+    "peran": "Perawi Hadis",
+    "harf_id": 18809
+  },
+  "Hisyam bin Sa'id": {
+    "nama": "Hisyam bin Sa'id",
+    "nama_ar": "هشام بن سعيد",
+    "sebutan": "هشام بن سعيد (Kunyah: أبو أحمد) — Nasab: الطالقاني البزاز",
+    "generasi": "Thabaqat ke-9 (Ṣighār Atbā' at-Tābi'īn / Tabi'ut Tabi'in Termuda)",
+    "wafat": "211 H (بغداد)",
+    "penilaian": "Ibnu Hajar (Taqrībut Tahdhīb): صدوق — Shaduq (Jujur, Derajat Hasan) | Adz-Dzahabi (al-Kāsyif): ثقة عابد",
+    "peran": "Perawi Hadis",
+    "harf_id": 6696
+  },
+  "Dawud bin Ali": {
+    "nama": "Dawud bin Ali",
+    "nama_ar": "داود بن علي",
+    "sebutan": "داود بن علي (Kunyah: أبو سليمان) — Nasab: الأصبهاني الأصل الظاهري العراقي",
+    "generasi": "",
+    "wafat": "270 H (بغداد)",
+    "penilaian": "",
+    "peran": "Perawi Hadis",
+    "harf_id": 21658
+  },
+  "داود بن علي": {
+    "nama": "Dawud bin Ali",
+    "nama_ar": "داود بن علي",
+    "sebutan": "داود بن علي (Kunyah: أبو سليمان) — Nasab: الأصبهاني الأصل الظاهري العراقي",
+    "generasi": "",
+    "wafat": "270 H (بغداد)",
+    "penilaian": "",
+    "peran": "Perawi Hadis",
+    "harf_id": 21658
+  },
+  "داود بن علي الظاهري": {
+    "nama": "Dawud bin Ali",
+    "nama_ar": "داود بن علي",
+    "sebutan": "داود بن علي (Kunyah: أبو سليمان) — Nasab: الأصبهاني الأصل الظاهري العراقي",
+    "generasi": "",
+    "wafat": "270 H (بغداد)",
+    "penilaian": "",
+    "peran": "Perawi Hadis",
+    "harf_id": 21658
+  },
+  "Katsir bin Zaid": {
+    "nama": "Katsir bin Zaid",
+    "nama_ar": "كثير بن زيد",
+    "sebutan": "كثير بن زيد (Kunyah: أبو محمد) — Nasab: المدني الأسلمي مولاهم ثم السهمي مولاهم",
+    "generasi": "Thabaqat ke-7 (Kibār Atbā' at-Tābi'īn / Tabi'ut Tabi'in Senior)",
+    "wafat": "158 H",
+    "penilaian": "Ibnu Hajar (Taqrībut Tahdhīb): صدوق يخطئ — Shaduq Yukhti’ (Jujur, namun terkadang keliru hafalannya) | Adz-Dzahabi (al-Kāsyif): قال أبو زرعة : صدوق فيه لين",
+    "peran": "Perawi Hadis",
+    "harf_id": 5277
+  },
+  "Ali bin Ubaidullah": {
+    "nama": "Ali bin Ubaidullah",
+    "nama_ar": "علي بن عبيد الله",
+    "sebutan": "علي بن عبيد الله — Nasab: الأنصاري المدني الساعدي",
+    "generasi": "Thabaqat ke-5 (Ṣighār at-Tābi'īn / Tabi'in Termuda)",
+    "wafat": "Tidak diketahui pasti",
+    "penilaian": "Ibnu Hajar (Taqrībut Tahdhīb): مقبول — Maqbul (Diterima riwayatnya bila ada riwayat penguat) | Adz-Dzahabi (al-Kāsyif): وثق",
+    "peran": "Perawi Hadis",
+    "harf_id": 4566
+  },
+  "علي بن عبيد الله": {
+    "nama": "Ali bin Ubaidullah",
+    "nama_ar": "علي بن عبيد الله",
+    "sebutan": "علي بن عبيد الله — Nasab: الأنصاري المدني الساعدي",
+    "generasi": "Thabaqat ke-5 (Ṣighār at-Tābi'īn / Tabi'in Termuda)",
+    "wafat": "Tidak diketahui pasti",
+    "penilaian": "Ibnu Hajar (Taqrībut Tahdhīb): مقبول — Maqbul (Diterima riwayatnya bila ada riwayat penguat) | Adz-Dzahabi (al-Kāsyif): وثق",
+    "peran": "Perawi Hadis",
+    "harf_id": 4566
+  },
+  "علي بن عبيد الله الساعدي": {
+    "nama": "Ali bin Ubaidullah",
+    "nama_ar": "علي بن عبيد الله",
+    "sebutan": "علي بن عبيد الله — Nasab: الأنصاري المدني الساعدي",
+    "generasi": "Thabaqat ke-5 (Ṣighār at-Tābi'īn / Tabi'in Termuda)",
+    "wafat": "Tidak diketahui pasti",
+    "penilaian": "Ibnu Hajar (Taqrībut Tahdhīb): مقبول — Maqbul (Diterima riwayatnya bila ada riwayat penguat) | Adz-Dzahabi (al-Kāsyif): وثق",
+    "peran": "Perawi Hadis",
+    "harf_id": 4566
+  },
+  "Katsir bin Zadzan": {
+    "nama": "Katsir bin Zadzan",
+    "nama_ar": "كثير بن زاذان",
+    "sebutan": "كثير بن زاذان — Nasab: النخعي الكوفي",
+    "generasi": "Thabaqat ke-7 (Kibār Atbā' at-Tābi'īn / Tabi'ut Tabi'in Senior)",
+    "wafat": "Tidak diketahui pasti",
+    "penilaian": "Ibnu Hajar (Taqrībut Tahdhīb): مجهول — Majhul (Tidak dikenal jati dirinya) | Adz-Dzahabi (al-Kāsyif): لا يثبت حديثه",
+    "peran": "Perawi Hadis",
+    "harf_id": 5275
+  },
+  "Sa'id bin Musayab": {
+    "nama": "Sa'id bin Musayab",
+    "nama_ar": "سعيد بن المسيب",
+    "sebutan": "سعيد بن المسيب بن حزن بن أبي وهب بن عمرو بن عائذ بن عمران بن مخزوم (Kunyah: أبو محمد) — Nasab: القرشي المخزومي المدني",
+    "generasi": "Thabaqat ke-2 (Kibār at-Tābi'īn / Tabi'in Senior)",
+    "wafat": "87 H (المدينة)",
+    "penilaian": "Ibnu Hajar (Taqrībut Tahdhīb): أحد العلماء الأثبات الفقهاء الكبار | Adz-Dzahabi (al-Kāsyif): الإمام ، أحد الأعلام ، وسيد التابعين ، ثقة ، حجة ، فقيه ، رفيع الذكر ، رأس في العلم والعمل",
+    "peran": "Perawi Hadis",
+    "harf_id": 2436
+  },
+  "Yahya bin Habib Al-Haritsi": {
+    "nama": "Yahya bin Habib Al-Haritsi",
+    "nama_ar": "يحيى بن حبيب الحارثي",
+    "sebutan": "يحيى بن حبيب بن عربي (Kunyah: أبو زكريا) — Nasab: الحارثي وقيل الشيباني البصري",
+    "generasi": "Thabaqat ke-10 (Murid Tabi'ut Tabi'in Senior)",
+    "wafat": "248 H (البصرة)",
+    "penilaian": "Ibnu Hajar (Taqrībut Tahdhīb): ثقة — Tsiqah (Sangat Terpercaya & Kredibel) | Adz-Dzahabi (al-Kāsyif): حجة نبيل",
+    "peran": "Perawi Hadis",
+    "harf_id": 6904
+  },
+  "Ibrahim bin Dinar": {
+    "nama": "Ibrahim bin Dinar",
+    "nama_ar": "إبراهيم بن دينار",
+    "sebutan": "إبراهيم بن دينار (Kunyah: أبو إسحاق) — Nasab: البغدادي التمار",
+    "generasi": "Thabaqat ke-10 (Murid Tabi'ut Tabi'in Senior)",
+    "wafat": "232 H",
+    "penilaian": "Ibnu Hajar (Taqrībut Tahdhīb): ثقة — Tsiqah (Sangat Terpercaya & Kredibel) | Adz-Dzahabi (al-Kāsyif): ثقة ثبت",
+    "peran": "Perawi Hadis",
+    "harf_id": 46
+  },
+  "Al-Hasan": {
+    "nama": "Al-Hasan",
+    "nama_ar": "الحسن",
+    "sebutan": "الحسن (Kunyah: أبو مسافر)",
+    "generasi": "",
+    "wafat": "Tidak diketahui pasti",
+    "penilaian": "",
+    "peran": "Perawi Hadis",
+    "harf_id": 18702
+  },
+  "Yahya bin Abdullah": {
+    "nama": "Yahya bin Abdullah",
+    "nama_ar": "يحيى بن عبد الله",
+    "sebutan": "يحيى بن عبد الله — Nasab: المصري",
+    "generasi": "",
+    "wafat": "Tidak diketahui pasti",
+    "penilaian": "",
+    "peran": "Perawi Hadis",
+    "harf_id": 13837
+  },
+  "Ubaid bin Al-Hasan": {
+    "nama": "Ubaid bin Al-Hasan",
+    "nama_ar": "عبيد بن الحسن",
+    "sebutan": "عبيد بن الحسن (Kunyah: أبو الحسن) — Nasab: المزني ويقال الثعلبي الكوفي",
+    "generasi": "Thabaqat ke-5 (Ṣighār at-Tābi'īn / Tabi'in Termuda)",
+    "wafat": "121 H",
+    "penilaian": "Ibnu Hajar (Taqrībut Tahdhīb): ثقة — Tsiqah (Sangat Terpercaya & Kredibel) | Adz-Dzahabi (al-Kāsyif): صدوق",
+    "peran": "Perawi Hadis",
+    "harf_id": 4114
+  },
+  "Sufyan bin Musa": {
+    "nama": "Sufyan bin Musa",
+    "nama_ar": "سفيان بن موسى",
+    "sebutan": "سفيان بن موسى — Nasab: البصري",
+    "generasi": "Thabaqat ke-8 (Awsāṭ Atbā' at-Tābi'īn / Tabi'ut Tabi'in Pertengahan)",
+    "wafat": "181 H",
+    "penilaian": "Ibnu Hajar (Taqrībut Tahdhīb): صدوق — Shaduq (Jujur, Derajat Hasan) | Adz-Dzahabi (al-Kāsyif): صالح",
+    "peran": "Perawi Hadis",
+    "harf_id": 2480
+  },
+  "Rauh bin Qasim": {
+    "nama": "Rauh bin Qasim",
+    "nama_ar": "روح بن القاسم",
+    "sebutan": "روح بن القاسم (Kunyah: أبو غياث) — Nasab: التميمي العنبري البصري",
+    "generasi": "Thabaqat ke-6 (Semasa dengan Tabi'in Termuda namun tidak jumpa Shahabat)",
+    "wafat": "141 H",
+    "penilaian": "Ibnu Hajar (Taqrībut Tahdhīb): ثقة حافظ — Tsiqah Hafizh (Terpercaya & Penghafal Ulung) | Adz-Dzahabi (al-Kāsyif): ثقة ثبت",
+    "peran": "Perawi Hadis",
+    "harf_id": 2033
+  },
+  "Ma'mar bin Abdullah": {
+    "nama": "Ma'mar bin Abdullah",
+    "nama_ar": "معمر بن عبد الله",
+    "sebutan": "معمر بن عبد الله — Nasab: الأنصاري",
+    "generasi": "",
+    "wafat": "Tidak diketahui pasti",
+    "penilaian": "",
+    "peran": "Perawi Hadis",
+    "harf_id": 18487
+  },
+  "Yusuf bin Abdullah": {
+    "nama": "Yusuf bin Abdullah",
+    "nama_ar": "يوسف بن عبد الله",
+    "sebutan": "يوسف بن عبد الله (Kunyah: أبو يعقوب) — Nasab: الخوارزمي الرحال",
+    "generasi": "",
+    "wafat": "271 H (فلسطين)",
+    "penilaian": "",
+    "peran": "Perawi Hadis",
+    "harf_id": 13633
+  },
+  "يوسف بن عبد الله": {
+    "nama": "Yusuf bin Abdullah",
+    "nama_ar": "يوسف بن عبد الله",
+    "sebutan": "يوسف بن عبد الله (Kunyah: أبو يعقوب) — Nasab: الخوارزمي الرحال",
+    "generasi": "",
+    "wafat": "271 H (فلسطين)",
+    "penilaian": "",
+    "peran": "Perawi Hadis",
+    "harf_id": 13633
+  },
+  "يوسف بن عبد الله الخوارزمي": {
+    "nama": "Yusuf bin Abdullah",
+    "nama_ar": "يوسف بن عبد الله",
+    "sebutan": "يوسف بن عبد الله (Kunyah: أبو يعقوب) — Nasab: الخوارزمي الرحال",
+    "generasi": "",
+    "wafat": "271 H (فلسطين)",
+    "penilaian": "",
+    "peran": "Perawi Hadis",
+    "harf_id": 13633
   }
 }
