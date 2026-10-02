@@ -39,6 +39,66 @@ def norm_id(s):
         t = t.replace(a, b)
     return ' '.join(t.split())
 
+def norm_ar(s):
+    if not s:
+        return ''
+    out = []
+    for ch in str(s).strip():
+        o = ord(ch)
+        if 0x64B <= o <= 0x652:
+            continue
+        if ch in 'أإآ':
+            ch = 'ا'
+        elif ch == 'ى':
+            ch = 'ي'
+        elif ch == 'ة':
+            ch = 'ه'
+        out.append(ch.lower())
+    return ''.join(out)
+
+def extract_smart_translation_snippet(tr, max_len=480):
+    if not tr:
+        return ''
+    tr_norm = norm_id(tr)
+    if len(tr_norm) <= max_len:
+        return tr_norm
+    patterns = [
+        r'(?:bersabda|berkata|mengatakan)\s*:\s*',
+        r'nabi\s+(?:saw|shallallahu.*?wasallam)?\s*:\s*',
+        r'rasulullah\s+(?:saw|shallallahu.*?wasallam)?\s*:\s*'
+    ]
+    best_pos = -1
+    for p in patterns:
+        for m in re.finditer(p, tr_norm, re.IGNORECASE):
+            if m.end() > best_pos:
+                best_pos = m.end()
+    if best_pos > 120:
+        isnad_lead = tr_norm[:100]
+        matan_content = tr_norm[best_pos:best_pos + 360]
+        return isnad_lead + ' ... ' + matan_content
+    return tr_norm[:max_len]
+
+def extract_smart_arabic_snippet(ar, max_len=240):
+    if not ar:
+        return ''
+    clean = ' '.join(norm_ar(ar).split())
+    if len(clean) <= max_len:
+        return clean
+    patterns = [
+        r'(?:قال|سمعت|يقول)\s*(?:رسول الله|النبي)?\s*(?:صلي الله عليه وسلم)?\s*(?:يقول|قال)?\s*:\s*',
+        r'رسول الله\s*صلي الله عليه وسلم\s*:\s*'
+    ]
+    best_pos = -1
+    for p in patterns:
+        for m in re.finditer(p, clean):
+            if m.end() > best_pos:
+                best_pos = m.end()
+    if best_pos > 50:
+        lead = clean[:50]
+        matan = clean[best_pos:best_pos + 180]
+        return lead + ' ... ' + matan
+    return clean[:max_len]
+
 def sync_to_web(apply=False):
     if not os.path.exists(DB_PATH):
         print(f"[Error] Database master tidak ditemukan di {DB_PATH}")
@@ -165,12 +225,18 @@ def sync_to_web(apply=False):
         for item in slim_data:
             hid = item.get('i')
             m = master_map.get(hid)
-            if not m or not m.get('terjemah'):
+            if not m:
                 continue
-            norm_snippet = norm_id(m['terjemah'])[:100]
-            if item.get('t') != norm_snippet:
-                item['t'] = norm_snippet
-                slim_modified += 1
+            if m.get('terjemah'):
+                smart_tr = extract_smart_translation_snippet(m['terjemah'])
+                if item.get('t') != smart_tr:
+                    item['t'] = smart_tr
+                    slim_modified += 1
+            if m.get('matan_ar'):
+                smart_ar = extract_smart_arabic_snippet(m['matan_ar'])
+                if item.get('a') != smart_ar:
+                    item['a'] = smart_ar
+                    slim_modified += 1
 
         print(f"\n🔍 Indeks Pencarian Instan (hadis_search_index_slim.json):")
         print(f"   - Entri pencarian yang disegarkan : {slim_modified} hadis")
@@ -179,6 +245,13 @@ def sync_to_web(apply=False):
             with open(SLIM_INDEX_PATH, 'w', encoding='utf-8') as f:
                 json.dump(slim_data, f, ensure_ascii=False, separators=(',', ':'))
             print("   ✅ hadis_search_index_slim.json berhasil diperbarui.")
+            # Sinkronkan juga hadis_search_index_slim.js
+            slim_js_path = os.path.join(ROOT, 'hadis_search_index_slim.js')
+            with open(slim_js_path, 'w', encoding='utf-8') as f:
+                f.write("var DYNAMIC_HADIS_INDEX = ")
+                json.dump(slim_data, f, ensure_ascii=False, separators=(',', ':'))
+                f.write(";\nif (typeof window !== 'undefined') window.DYNAMIC_HADIS_INDEX = DYNAMIC_HADIS_INDEX;\n")
+            print("   ✅ hadis_search_index_slim.js berhasil diperbarui.")
 
     if apply:
         # Re-run build_fts_index.py

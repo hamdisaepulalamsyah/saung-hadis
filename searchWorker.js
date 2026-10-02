@@ -162,6 +162,8 @@ self.addEventListener('message', (event) => {
           matchQ = true;
         } else if (h.arabic && normalizeArabic(h.arabic).includes(normQ)) {
           matchQ = true;
+        } else if (FTS_STORE && FTS_STORE[h.id] && FTS_STORE[h.id][0] && FTS_STORE[h.id][0].includes(normQ)) {
+          matchQ = true;
         }
       }
 
@@ -174,6 +176,8 @@ self.addEventListener('message', (event) => {
         } else if (h._normRawiAwal && h._normRawiAwal.includes(normIdQ)) {
           matchQ = true;
         } else if (h._normSources && h._normSources.some(s => s.includes(normIdQ))) {
+          matchQ = true;
+        } else if (FTS_STORE && FTS_STORE[h.id] && FTS_STORE[h.id][1] && FTS_STORE[h.id][1].includes(normIdQ)) {
           matchQ = true;
         }
       }

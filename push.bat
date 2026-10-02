@@ -4,7 +4,7 @@ echo   MENGUNGGAH PEMBARUAN SAUNG HADIS KE GITHUB (ONLINE)
 echo ======================================================
 echo.
 echo Menambahkan file kode dan aset baru...
-git add index.html index.css app.js searchWorker.js sw.js rawi_bios.js status.json hadis_search_index_slim.json chunks/chunk_*.json chunks/chunk_*.js pipeline/apply_sanitasi_mubhamat.py pipeline/apply_top100_enrichment.py pipeline/sync_db_to_web.py AGENTS.md
+git add index.html index.css app.js searchWorker.js sw.js rawi_bios.js status.json hadis_search_index_slim.json hadis_search_index_slim.js hadis_search_fts.js chunks/chunk_*.json chunks/chunk_*.js pipeline/sync_db_to_web.py pipeline/regenerate_search_indices.py AGENTS.md
 
 echo.
 echo Membuat commit perubahan...

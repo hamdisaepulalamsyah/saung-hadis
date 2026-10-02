@@ -3221,6 +3221,8 @@ function runSearchMainThread(q) {
               matchQ = true;
             } else if (h.arabic && normalizeArabic(h.arabic).includes(normQ)) {
               matchQ = true;
+            } else if (typeof HADIS_FTS !== 'undefined' && HADIS_FTS && HADIS_FTS[h.id] && HADIS_FTS[h.id][0] && HADIS_FTS[h.id][0].includes(normQ)) {
+              matchQ = true;
             }
           }
 
@@ -3233,6 +3235,8 @@ function runSearchMainThread(q) {
             } else if (h._normRawiAwal && h._normRawiAwal.includes(normIdQ)) {
               matchQ = true;
             } else if (h._normSources && h._normSources.some(s => s.includes(normIdQ))) {
+              matchQ = true;
+            } else if (typeof HADIS_FTS !== 'undefined' && HADIS_FTS && HADIS_FTS[h.id] && HADIS_FTS[h.id][1] && HADIS_FTS[h.id][1].includes(normIdQ)) {
               matchQ = true;
             }
           }
@@ -6134,6 +6138,8 @@ function escapeJsString(str) {
 function selectBook(bookName) {
   selectedBookName = bookName;
   bookSearchQuery = "";
+  // Inisialisasi daftar nomor hadis terfilter agar langsung siap di tab nomor
+  filterBookHadiths('', true);
   renderJelajah();
   const kode = kitabKodeDari(bookName);
   if (kode) pushRoute('/kitab/' + kode);
@@ -6270,6 +6276,28 @@ async function renderBookBabView(query = "") {
   const babEntries = BAB_DB[kode];
   const qClean = (query || '').toLowerCase().trim();
   const qNormAr = normalizeArabic(qClean);
+  const normIdQ = normalizeIndonesian(qClean);
+
+  const JELAJAH_KW_MAP = {
+    'sholat': 'صلاة', 'shalat': 'صلاة', 'solat': 'صلاة',
+    'wudhu': 'وضوء', 'wudu': 'وضوء', 'bersuci': 'طهارة', 'thaharah': 'طهارة',
+    'puasa': 'صوم', 'shaum': 'صوم', 'ramadhan': 'رمضان', 'ramadan': 'رمضان',
+    'zakat': 'زكاة', 'sedekah': 'صدقة',
+    'haji': 'حج', 'umrah': 'عمرة', 'umroh': 'عمرة',
+    'iman': 'إيمان', 'tauhid': 'توحيد',
+    'ilmu': 'علم',
+    'nikah': 'نكاح', 'talak': 'طلاق',
+    'jihad': 'جهاد',
+    'jenazah': 'جنائز',
+    'adab': 'أدب', 'akhlak': 'أدب',
+    'doa': 'دعاء', 'dzikir': 'ذكر',
+    'tafsir': 'تفسير',
+    'jual beli': 'بيوع', 'dagang': 'بيوع', 'riba': 'ربا',
+    'makanan': 'أطعمة', 'minuman': 'أشربة',
+    'pakaian': 'لباس',
+    'mimpi': 'تعبير',
+    'fitnah': 'فتن'
+  };
 
   const tree = new Map();
   let matchCount = 0;
@@ -6287,11 +6315,36 @@ async function renderBookBabView(query = "") {
     const kBab = info.kitab_bab || 'Lainnya';
     const bName = info.bab || 'Umum';
 
+    const hItem = noToHadithMap[no] || noToHadithMap[String(parseInt(no, 10))];
+    const hadithId = hItem ? hItem.id : (SOURCE_LOOKUP[buildSourceKey(kode, no)] || null);
+
     if (qClean) {
-      const matchNo = no.includes(qClean);
-      const matchKitab = kBab.toLowerCase().includes(qClean) || normalizeArabic(kBab).includes(qNormAr);
-      const matchBab = bName.toLowerCase().includes(qClean) || normalizeArabic(bName).includes(qNormAr);
-      if (!matchNo && !matchKitab && !matchBab) continue;
+      let match = no.includes(qClean)
+        || kBab.toLowerCase().includes(qClean) || normalizeArabic(kBab).includes(qNormAr)
+        || bName.toLowerCase().includes(qClean) || normalizeArabic(bName).includes(qNormAr);
+
+      if (!match) {
+        for (const [kw, arKw] of Object.entries(JELAJAH_KW_MAP)) {
+          if (qClean.includes(kw)) {
+            const normArKw = normalizeArabic(arKw);
+            if (normalizeArabic(kBab).includes(normArKw) || normalizeArabic(bName).includes(normArKw)) {
+              match = true;
+              break;
+            }
+          }
+        }
+      }
+
+      if (!match && hItem && hItem.hadis) {
+        const hObj = hItem.hadis;
+        if ((hObj._normTerjemah && hObj._normTerjemah.includes(normIdQ)) ||
+            (hObj.terjemah && normalizeIndonesian(hObj.terjemah).includes(normIdQ)) ||
+            (hObj._normArabic && hObj._normArabic.includes(qNormAr))) {
+          match = true;
+        }
+      }
+
+      if (!match) continue;
     }
 
     matchCount++;
@@ -6299,8 +6352,6 @@ async function renderBookBabView(query = "") {
     const bMap = tree.get(kBab);
     if (!bMap.has(bName)) bMap.set(bName, []);
 
-    const hItem = noToHadithMap[no] || noToHadithMap[String(parseInt(no, 10))];
-    const hadithId = hItem ? hItem.id : (SOURCE_LOOKUP[buildSourceKey(kode, no)] || null);
     bMap.get(bName).push({ no, id: hadithId });
   }
 
@@ -6373,8 +6424,8 @@ async function renderBookBabView(query = "") {
       cleanArTitle = mBab[2].trim();
     }
 
-    // Bila sedang mencari, otomatis buka card yang cocok; jika tidak, tutup secara default agar rapi
-    const shouldOpen = isSearching;
+    // Bila sedang mencari, otomatis buka card yang cocok; bila pertama kali buka, buka bab pertama
+    const shouldOpen = isSearching || (cardIdx === 1);
 
     html += `
       <div class="bab-kitab-card ${shouldOpen ? 'expanded' : ''}">
@@ -6456,8 +6507,17 @@ function filterBookHadiths(value, forceUpdate = false) {
   currentBookFilteredList = list.filter(item => {
     if (!query) return true;
     if (item.no.toString().includes(query)) return true;
-    if (item.hadis && item.hadis._normTerjemah && item.hadis._normTerjemah.includes(normQuery)) return true;
-    if (item.hadis && item.hadis._normArabic && item.hadis._normArabic.includes(normArQuery)) return true;
+    if (item.hadis) {
+      if (item.hadis._normTerjemah && item.hadis._normTerjemah.includes(normQuery)) return true;
+      if (item.hadis.terjemah && normalizeIndonesian(item.hadis.terjemah).includes(normQuery)) return true;
+      if (item.hadis._normArabic && item.hadis._normArabic.includes(normArQuery)) return true;
+      if (item.hadis.arabic && normalizeArabic(item.hadis.arabic).includes(normArQuery)) return true;
+    }
+    if (typeof HADIS_FTS !== 'undefined' && HADIS_FTS && HADIS_FTS[item.id]) {
+      const fts = HADIS_FTS[item.id];
+      if (fts[0] && fts[0].includes(normArQuery)) return true;
+      if (fts[1] && fts[1].includes(normQuery)) return true;
+    }
     return false;
   });
   
@@ -8669,7 +8729,7 @@ function groupHadithsByBook() {
 // INDEXEDDB DATABASE CACHING & PROGRESSIVE LOADING LOGIC
 // ==========================================================================
 const DB_NAME = 'saung_hadis_offline_db';
-const DB_VERSION = 2;
+const DB_VERSION = 3;
 const STORE_NAME = 'hadis_store';
 
 function openIndexedDB() {
@@ -8690,7 +8750,8 @@ function openIndexedDB() {
             const tx = e.target.transaction;
             const store = tx.objectStore(STORE_NAME);
             store.delete('hadis_data_string');
-            console.log('Old hadis_data_string cleared on DB upgrade.');
+            store.delete('hadis_index_string');
+            console.log('Old hadis cache cleared on DB upgrade to v3.');
           } catch(ignore) {}
         }
       };
@@ -8713,7 +8774,19 @@ function getDatabaseFromIndexedDB() {
         const val = e.target.result;
         if (val && typeof val === 'string') {
           try {
-            resolve(JSON.parse(val));
+            const parsed = JSON.parse(val);
+            // Validasi: jika sampel hadis pertama masih versi terpotong (< 150 char atau tanpa kata niat)
+            // abaikan cache dan paksa muat dari file hadis_search_index_slim.json baru
+            if (Array.isArray(parsed) && parsed.length > 0) {
+              const h1 = parsed.find(x => x.i === 1 || x.id === 1);
+              const sampleT = h1 ? (h1.t || h1.terjemah || '') : '';
+              if (sampleT.length < 150 || !sampleT.toLowerCase().includes('niat')) {
+                console.log("[IndexedDB] Cache lama terdeteksi (snippet terpotong). Muat ulang versi mutakhir...");
+                resolve(null);
+                return;
+              }
+            }
+            resolve(parsed);
           } catch (err) {
             reject(err);
           }
