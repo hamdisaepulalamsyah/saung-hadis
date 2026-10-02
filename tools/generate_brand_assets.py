@@ -1,8 +1,7 @@
 import os
 
-# Create directories
+# Create directory
 os.makedirs('brand', exist_ok=True)
-os.makedirs('public/brand', exist_ok=True)
 
 # 1. Master Paths
 ROOF_LEFT = "496,204 80,498 232,498 481,316"
@@ -102,9 +101,9 @@ assets = {
     'favicon.svg': create_favicon_svg()
 }
 
-# Write files to brand/ and public/brand/
+# Write files to brand/
 for filename, content in assets.items():
-    for folder in ['brand', 'public/brand']:
+    for folder in ['brand']:
         filepath = os.path.join(folder, filename)
         with open(filepath, 'w', encoding='utf-8') as f:
             f.write(content)

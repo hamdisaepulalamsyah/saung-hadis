@@ -4,7 +4,7 @@ echo   MENGUNGGAH PEMBARUAN SAUNG HADIS KE GITHUB (ONLINE)
 echo ======================================================
 echo.
 echo Menambahkan file kode dan aset baru...
-git add index.html index.css tokens.css manifest.json app.js searchWorker.js sw.js rawi_bios.js status.json hadis_search_index_slim.json hadis_search_index_slim.js hadis_search_fts.js chunks/chunk_*.json chunks/chunk_*.js pipeline/sync_db_to_web.py pipeline/regenerate_search_indices.py AGENTS.md brand/ public/ tools/generate_brand_assets.py push.bat
+git add index.html index.css tokens.css manifest.json app.js searchWorker.js sw.js rawi_bios.js status.json hadis_search_index_slim.json hadis_search_index_slim.js hadis_search_fts.js chunks/chunk_*.json chunks/chunk_*.js pipeline/sync_db_to_web.py pipeline/regenerate_search_indices.py AGENTS.md brand/ tools/generate_brand_assets.py push.bat
 
 echo.
 echo Membuat commit perubahan...
