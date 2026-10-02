@@ -4101,6 +4101,13 @@ function buildCard(h, q = "") {
               <path d="M19 21l-7-5-7 5V5a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2z"></path>
             </svg>
           </button>
+          <button class="bookmark-btn" onclick="openHadithCardModal('${h.id}', event)" title="Bagikan Kartu Kutipan Gambar" aria-label="Bagikan Kartu Kutipan Gambar">
+            <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+              <rect x="3" y="3" width="18" height="18" rx="2" ry="2"></rect>
+              <circle cx="8.5" cy="8.5" r="1.5"></circle>
+              <polyline points="21 15 16 10 5 21"></polyline>
+            </svg>
+          </button>
           <button class="bookmark-btn" onclick="copyHadithText('${h.id}', event)" title="Salin Matan & Terjemah" aria-label="Salin Matan & Terjemah">
             <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
               <rect x="9" y="9" width="13" height="13" rx="2" ry="2"></rect>
@@ -4883,6 +4890,14 @@ function buildCardDetailContent(h, q = "") {
           <button class="tahqiq-btn-action quick-copy-btn" onclick="copyHadithText('${h.id}', event)" title="Salin Matan &amp; Terjemah">
             <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="9" width="13" height="13" rx="2" ry="2"></rect><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path></svg>
             <span>Salin</span>
+          </button>
+          <button class="tahqiq-btn-action" onclick="openHadithCardModal('${h.id}', event)" title="Bagikan Kartu Kutipan Gambar" aria-label="Bagikan Kartu Kutipan Gambar">
+            <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+              <rect x="3" y="3" width="18" height="18" rx="2" ry="2"></rect>
+              <circle cx="8.5" cy="8.5" r="1.5"></circle>
+              <polyline points="21 15 16 10 5 21"></polyline>
+            </svg>
+            <span>Kartu</span>
           </button>
           <button class="tahqiq-btn-action cite-btn" onclick="openCitationSheet('${h.id}')" title="Ekspor Sitasi Ilmiah (Footnote PTKIN, APA 7th, Turabian)" aria-label="Ekspor Sitasi Ilmiah">
             <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 21c3 0 7-1 7-8V5c0-1.25-.756-2.017-2-2H4c-1.25 0-2 .75-2 1.972V11c0 1.25.75 2 2 2 1 0 1 0 1 1v1c0 1-1 2-2 2s-1 .008-1 1.031V20c0 1 0 1 1 1z"></path><path d="M15 21c3 0 7-1 7-8V5c0-1.25-.757-2.017-2-2h-4c-1.25 0-2 .75-2 1.972V11c0 1.25.75 2 2 2h.75c0 2.25.25 4-2.75 4v3c0 1 0 1 1 1z"></path></svg>
@@ -8148,6 +8163,18 @@ function openHadithActionSheet(hadithId) {
         </div>
       </button>
 
+      <button class="action-sheet-item" onclick="closeBottomSheet(); openHadithCardModal('${h.id}');">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <rect x="3" y="3" width="18" height="18" rx="2" ry="2"></rect>
+          <circle cx="8.5" cy="8.5" r="1.5"></circle>
+          <polyline points="21 15 16 10 5 21"></polyline>
+        </svg>
+        <div>
+          <div>Bagikan Kartu Kutipan Gambar</div>
+          <div class="action-sheet-item-desc">Buat kartu visual estetik untuk WhatsApp / IG Story</div>
+        </div>
+      </button>
+
       <button class="action-sheet-item" onclick="closeBottomSheet(); openCitationSheet('${h.id}');">
         <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M16 4h2a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2h2"></path><rect x="8" y="2" width="8" height="4" rx="1" ry="1"></rect></svg>
         <div>
@@ -10404,26 +10431,38 @@ function renderPerpustakaanGrid() {
   grid.innerHTML = cardsHtml;
 }
 
-let currentReaderMode = null; // 'flipbook' atau 'pdfstream'
+let currentReaderMode = 'pdfnative'; // 'pdfnative' atau 'flipbook'
 
-function getDirectPdfUrl(itemOrUrl) {
+function extractPdfSlug(itemOrUrl) {
   if (!itemOrUrl) return '';
-  if (typeof itemOrUrl === 'string') {
-    if (itemOrUrl.includes('/pdf/')) return itemOrUrl;
-    if (itemOrUrl.includes('/flip/')) {
-      const slug = itemOrUrl.split('/').pop();
-      return `https://perpustakaanislamdigital.com/pdf/${slug}.pdf`;
+  const raw = (typeof itemOrUrl === 'string') 
+    ? itemOrUrl 
+    : (itemOrUrl.url_download || itemOrUrl.url_baca || '');
+  if (!raw) return '';
+  const clean = raw.split('?')[0].split('#')[0];
+  const parts = clean.split('/');
+  const last = parts.pop() || '';
+  return last.replace(/\.pdf$/i, '');
+}
+
+function getDirectPdfUrl(itemOrUrl, customFilename = '', isView = false) {
+  const slug = extractPdfSlug(itemOrUrl);
+  if (!slug) {
+    if (typeof itemOrUrl === 'object' && itemOrUrl) {
+      return itemOrUrl.url_download || itemOrUrl.url_baca || '';
     }
-    return itemOrUrl;
+    return String(itemOrUrl || '');
   }
-  if (itemOrUrl.url_download && itemOrUrl.url_download.includes('/pdf/')) {
-    return itemOrUrl.url_download;
-  }
-  if (itemOrUrl.url_baca && itemOrUrl.url_baca.includes('/flip/')) {
-    const slug = itemOrUrl.url_baca.split('/').pop();
-    return `https://perpustakaanislamdigital.com/pdf/${slug}.pdf`;
-  }
-  return itemOrUrl.url_download || '';
+  const cleanName = (customFilename || 'Kitab_Turats').replace(/[^\w\s\u0600-\u06FF.-]/g, '').trim().replace(/\s+/g, '_');
+  const filenameParam = cleanName.endsWith('.pdf') ? cleanName : `${cleanName}.pdf`;
+  const viewParam = isView ? '&view=1' : '';
+  return `/api/unduh?file=${encodeURIComponent(slug)}&nama=${encodeURIComponent(filenameParam)}${viewParam}`;
+}
+
+function getOriginalExternalUrl(itemOrUrl) {
+  if (!itemOrUrl) return '';
+  if (typeof itemOrUrl === 'string') return itemOrUrl;
+  return itemOrUrl.url_baca || itemOrUrl.url_download || '';
 }
 
 function updateReaderFrame() {
@@ -10461,32 +10500,33 @@ function updateReaderFrame() {
     if (jilidSelectWrap) jilidSelectWrap.style.display = 'none';
   }
 
-  const flipUrl = activeJilidObj.url_baca || '';
-  const directPdfUrl = getDirectPdfUrl(activeJilidObj);
-  const streamUrl = `https://docs.google.com/viewer?url=${encodeURIComponent(directPdfUrl)}&embedded=true`;
   const safeTitle = (book.judul_id || 'Kitab').replace(/[^\w\s-]/g, '').trim().replace(/\s+/g, '_');
   const pdfFilename = `${safeTitle}_Jilid_${currentReaderJilid}.pdf`;
+  const directDlUrl = getDirectPdfUrl(activeJilidObj, pdfFilename, false);
+  const directViewUrl = getDirectPdfUrl(activeJilidObj, pdfFilename, true);
+  const origFlipUrl = activeJilidObj.url_baca || '';
 
   if (directDownload) {
-    directDownload.href = directPdfUrl;
+    directDownload.href = directDlUrl;
     directDownload.setAttribute('download', pdfFilename);
   }
   if (externalLink) {
-    externalLink.href = currentReaderMode === 'pdfstream' ? directPdfUrl : (flipUrl || directPdfUrl);
+    externalLink.href = directViewUrl;
   }
   if (fallbackTab) {
-    fallbackTab.href = currentReaderMode === 'pdfstream' ? directPdfUrl : (flipUrl || directPdfUrl);
+    fallbackTab.href = directViewUrl;
   }
   if (fallbackDl) {
-    fallbackDl.href = directPdfUrl;
+    fallbackDl.href = directDlUrl;
     fallbackDl.setAttribute('download', pdfFilename);
   }
 
   if (modeLabel) {
-    modeLabel.textContent = currentReaderMode === 'pdfstream' ? 'Mode Flipbook' : 'Mode PDF Stream';
+    modeLabel.textContent = currentReaderMode === 'pdfnative' ? 'Mode Flipbook' : 'Mode PDF Cepat';
   }
 
-  const targetSrc = currentReaderMode === 'pdfstream' ? streamUrl : flipUrl;
+  // Pilih target embed: PDF native viewer same-origin atau flipbook asli
+  const targetSrc = (currentReaderMode === 'pdfnative') ? directViewUrl : (origFlipUrl || directViewUrl);
   if (iframe) {
     if (loading) loading.style.display = 'flex';
     iframe.src = targetSrc;
@@ -10494,7 +10534,7 @@ function updateReaderFrame() {
 }
 
 function toggleReaderMode() {
-  currentReaderMode = currentReaderMode === 'flipbook' ? 'pdfstream' : 'flipbook';
+  currentReaderMode = currentReaderMode === 'pdfnative' ? 'flipbook' : 'pdfnative';
   updateReaderFrame();
 }
 
@@ -10505,11 +10545,7 @@ function bukaReaderKitab(bookId, jilidNomor = 1) {
 
   currentReaderBook = book;
   currentReaderJilid = parseInt(jilidNomor, 10) || 1;
-
-  // Di mobile layar <= 640px, default ke PDF stream yang lebih ringan dan stabil
-  if (!currentReaderMode) {
-    currentReaderMode = (window.innerWidth <= 640) ? 'pdfstream' : 'flipbook';
-  }
+  currentReaderMode = 'pdfnative'; // Default stabil dan bebas hambatan cross-site
 
   updateReaderFrame();
 
@@ -10550,17 +10586,17 @@ function bukaDownloadKitab(bookId) {
   const safeBookTitle = (book.judul_id || 'Kitab').replace(/[^\w\s-]/g, '').trim().replace(/\s+/g, '_');
 
   if (jilidList.length === 1 && jilidList[0]) {
-    const directUrl = getDirectPdfUrl(jilidList[0]);
-    // Unduh langsung berkas PDF tanpa redirect
+    const pdfFilename = `${safeBookTitle}.pdf`;
+    const directDlUrl = getDirectPdfUrl(jilidList[0], pdfFilename, false);
+    
+    // Unduh langsung berkas PDF melalui proxy same-origin ber-Content-Disposition attachment
     const link = document.createElement('a');
-    link.href = directUrl;
-    link.download = `${safeBookTitle}.pdf`;
-    link.target = '_blank';
-    link.rel = 'noopener noreferrer';
+    link.href = directDlUrl;
+    link.download = pdfFilename;
     document.body.appendChild(link);
     link.click();
     document.body.removeChild(link);
-    showToast(`Mengunduh berkas ${book.judul_id}…`);
+    showToast(`Memulai pengunduhan naskah ${book.judul_id}…`);
     return;
   }
 
@@ -10576,16 +10612,17 @@ function bukaDownloadKitab(bookId) {
   }
 
   listEl.innerHTML = jilidList.map(j => {
-    const directUrl = getDirectPdfUrl(j);
     const safeLabel = (j.label || `Jilid_${j.jilid}`).replace(/[^\w\s-]/g, '').trim().replace(/\s+/g, '_');
     const dlFilename = `${safeBookTitle}_${safeLabel}.pdf`;
+    const directDlUrl = getDirectPdfUrl(j, dlFilename, false);
+
     return `
       <div class="download-item-row">
         <div class="download-item-info">
           <span class="download-item-label">${escapeHtml(j.label)}</span>
           <span class="download-item-size">${escapeHtml(j.size || 'Format PDF')} · Naskah Resmi Bebas Login</span>
         </div>
-        <a href="${escapeHtml(directUrl)}" download="${escapeHtml(dlFilename)}" target="_blank" rel="noopener noreferrer" class="btn-download-jilid" onclick="showToast('Mengunduh ${escapeJsString(j.label)}…');">
+        <a href="${escapeHtml(directDlUrl)}" download="${escapeHtml(dlFilename)}" class="btn-download-jilid" onclick="showToast('Mengunduh ${escapeJsString(j.label)}…');">
           <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path><polyline points="7 10 12 15 17 10"></polyline><line x1="12" y1="15" x2="12" y2="3"></line></svg>
           <span>Unduh PDF Langsung</span>
         </a>
@@ -10605,6 +10642,375 @@ function tutupDownloadKitab() {
     modal.style.setProperty('display', 'none', 'important');
   }
   document.body.style.overflow = '';
+}
+
+// ==========================================================================
+// GENERATOR KARTU KUTIPAN HADIS ESTETIK (v189)
+// ==========================================================================
+let currentCardHadith = null;
+let currentCardRatio = '1:1';     // '1:1' atau '9:16'
+let currentCardTheme = 'dark';    // 'dark' atau 'parchment'
+
+function openHadithCardModal(hadithId, event) {
+  if (event) {
+    event.stopPropagation();
+    event.preventDefault();
+  }
+  const h = findHadith(hadithId);
+  if (!h) {
+    showToast('Hadis tidak ditemukan.');
+    return;
+  }
+  currentCardHadith = h;
+  currentCardRatio = '1:1';
+  currentCardTheme = 'dark';
+
+  updateCardOptionsUI();
+  updateCardPreviewDOM();
+
+  const modal = document.getElementById('hadis-card-modal');
+  if (modal) {
+    modal.classList.add('active');
+    modal.style.setProperty('display', 'flex', 'important');
+    document.body.style.overflow = 'hidden';
+  }
+}
+
+function closeHadithCardModal() {
+  const modal = document.getElementById('hadis-card-modal');
+  if (modal) {
+    modal.classList.remove('active');
+    modal.style.setProperty('display', 'none', 'important');
+  }
+  document.body.style.overflow = '';
+}
+
+function setCardRatio(ratio) {
+  currentCardRatio = ratio;
+  updateCardOptionsUI();
+  updateCardPreviewDOM();
+}
+
+function setCardTheme(theme) {
+  currentCardTheme = theme;
+  updateCardOptionsUI();
+  updateCardPreviewDOM();
+}
+
+function updateCardOptionsUI() {
+  const btn11 = document.getElementById('btn-ratio-1-1');
+  const btn916 = document.getElementById('btn-ratio-9-16');
+  if (btn11) btn11.classList.toggle('active', currentCardRatio === '1:1');
+  if (btn916) btn916.classList.toggle('active', currentCardRatio === '9:16');
+
+  const btnDark = document.getElementById('btn-theme-dark');
+  const btnParchment = document.getElementById('btn-theme-parchment');
+  if (btnDark) btnDark.classList.toggle('active', currentCardTheme === 'dark');
+  if (btnParchment) btnParchment.classList.toggle('active', currentCardTheme === 'parchment');
+
+  const container = document.getElementById('hadis-card-preview-container');
+  if (container) {
+    container.className = `hadis-card-preview-container ratio-${currentCardRatio.replace(':', '-')} theme-${currentCardTheme}`;
+  }
+}
+
+function updateCardPreviewDOM() {
+  if (!currentCardHadith) return;
+  const h = currentCardHadith;
+  const titleEl = document.getElementById('hadis-card-modal-title');
+  const kitabEl = document.getElementById('hcard-kitab');
+  const gradeEl = document.getElementById('hcard-grade');
+  const arabicEl = document.getElementById('hcard-arabic');
+  const transEl = document.getElementById('hcard-trans');
+  const rawiEl = document.getElementById('hcard-rawi');
+
+  const bookName = (h.sources && h.sources[0]) || 'Kitab Hadis';
+  if (titleEl) titleEl.textContent = `Kutipan ${bookName}`;
+  if (kitabEl) kitabEl.textContent = bookName;
+  if (gradeEl) {
+    const gradeLabel = getBadgeTranslitLabel(h.status, true);
+    gradeEl.textContent = gradeLabel || 'Ṣaḥīḥ';
+  }
+
+  // Teks Arab
+  if (arabicEl) {
+    arabicEl.textContent = (h.arabic || '').trim();
+  }
+
+  // Terjemah
+  if (transEl) {
+    transEl.textContent = `“${(h.terjemah || '').trim()}”`;
+  }
+
+  // Rawi
+  if (rawiEl) {
+    rawiEl.textContent = h.rawi_awal ? `Perawi: ${h.rawi_awal}` : 'Kutub at-Turāts';
+  }
+}
+
+// Canvas High-Res Drawing Engine (1080p)
+function renderHadithCardCanvas() {
+  if (!currentCardHadith) return null;
+  const h = currentCardHadith;
+  const canvas = document.getElementById('hadis-export-canvas') || document.createElement('canvas');
+  
+  const isSquare = currentCardRatio === '1:1';
+  const width = 1080;
+  const height = isSquare ? 1080 : 1920;
+  
+  canvas.width = width;
+  canvas.height = height;
+  const ctx = canvas.getContext('2d');
+  if (!ctx) return null;
+
+  const isDark = currentCardTheme === 'dark';
+
+  // 1. Latar Belakang
+  if (isDark) {
+    const bgGrad = ctx.createLinearGradient(0, 0, width, height);
+    bgGrad.addColorStop(0, '#0a0c0e');
+    bgGrad.addColorStop(0.5, '#121519');
+    bgGrad.addColorStop(1, '#080a0c');
+    ctx.fillStyle = bgGrad;
+  } else {
+    const bgGrad = ctx.createLinearGradient(0, 0, width, height);
+    bgGrad.addColorStop(0, '#fdfbf7');
+    bgGrad.addColorStop(0.5, '#f7f2e7');
+    bgGrad.addColorStop(1, '#eee6d3');
+    ctx.fillStyle = bgGrad;
+  }
+  ctx.fillRect(0, 0, width, height);
+
+  // 2. Bingkai Elegan Turats (Double Border)
+  ctx.strokeStyle = isDark ? 'rgba(212, 175, 55, 0.45)' : 'rgba(168, 124, 60, 0.45)';
+  ctx.lineWidth = 4;
+  ctx.strokeRect(36, 36, width - 72, height - 72);
+
+  ctx.strokeStyle = isDark ? 'rgba(212, 175, 55, 0.2)' : 'rgba(168, 124, 60, 0.2)';
+  ctx.lineWidth = 1.5;
+  ctx.strokeRect(48, 48, width - 96, height - 96);
+
+  // Ornamen Sudut
+  ctx.fillStyle = isDark ? '#d4af37' : '#a87c3c';
+  [[48, 48], [width - 48, 48], [48, height - 48], [width - 48, height - 48]].forEach(([cx, cy]) => {
+    ctx.beginPath();
+    ctx.arc(cx, cy, 4, 0, Math.PI * 2);
+    ctx.fill();
+  });
+
+  // 3. Header: Nama Kitab & Badge
+  const bookName = (h.sources && h.sources[0]) || 'Kitab Turats Hadis';
+  ctx.textAlign = 'left';
+  ctx.fillStyle = isDark ? '#d4af37' : '#8c6020';
+  ctx.font = '700 28px "Plus Jakarta Sans", sans-serif';
+  ctx.fillText(bookName, 80, 110);
+
+  // Badge Derajat
+  const gradeLabel = (getBadgeTranslitLabel(h.status, true) || 'Ṣaḥīḥ').toUpperCase();
+  ctx.font = '700 20px "Plus Jakarta Sans", sans-serif';
+  const badgeWidth = ctx.measureText(gradeLabel).width + 32;
+  const badgeX = width - 80 - badgeWidth;
+  const badgeY = 86;
+  ctx.fillStyle = isDark ? 'rgba(212, 175, 55, 0.15)' : 'rgba(140, 96, 32, 0.12)';
+  roundRect(ctx, badgeX, badgeY, badgeWidth, 34, 6);
+  ctx.fill();
+  ctx.strokeStyle = isDark ? '#d4af37' : '#8c6020';
+  ctx.lineWidth = 1.5;
+  roundRect(ctx, badgeX, badgeY, badgeWidth, 34, 6);
+  ctx.stroke();
+
+  ctx.fillStyle = isDark ? '#f5d061' : '#784e12';
+  ctx.fillText(gradeLabel, badgeX + 16, badgeY + 24);
+
+  // Garis Pemisah Atas
+  ctx.strokeStyle = isDark ? 'rgba(212, 175, 55, 0.25)' : 'rgba(168, 124, 60, 0.25)';
+  ctx.beginPath();
+  ctx.moveTo(80, 145);
+  ctx.lineTo(width - 80, 145);
+  ctx.stroke();
+
+  // 4. Matan Arab Nabawi (RTL)
+  ctx.textAlign = 'center';
+  ctx.fillStyle = isDark ? '#ffffff' : '#18181b';
+  const arFontSize = isSquare ? 38 : 42;
+  ctx.font = `${arFontSize}px "Amiri", "Scheherazade New", serif`;
+  const arLineHeight = arFontSize * 1.85;
+  const maxTextWidth = width - 160;
+
+  let startY = isSquare ? 230 : 380;
+  const arLines = wrapTextLines(ctx, (h.arabic || '').trim(), maxTextWidth);
+  const maxArLines = isSquare ? 6 : 10;
+  const displayedAr = arLines.slice(0, maxArLines);
+  if (arLines.length > maxArLines) {
+    displayedAr[displayedAr.length - 1] += '...';
+  }
+
+  displayedAr.forEach((line, idx) => {
+    ctx.fillText(line, width / 2, startY + (idx * arLineHeight));
+  });
+
+  // Hiasan Pemisah Tengah (Bintang Kaligrafi)
+  const sepY = startY + (displayedAr.length * arLineHeight) + 30;
+  ctx.fillStyle = isDark ? '#d4af37' : '#a87c3c';
+  ctx.font = '22px serif';
+  ctx.fillText('❖  ❖  ❖', width / 2, sepY);
+
+  // 5. Terjemahan Bahasa Indonesia
+  ctx.textAlign = 'center';
+  ctx.fillStyle = isDark ? '#d1d5db' : '#44403c';
+  const trFontSize = isSquare ? 24 : 27;
+  ctx.font = `italic 500 ${trFontSize}px "Plus Jakarta Sans", sans-serif`;
+  const trLineHeight = trFontSize * 1.6;
+  const trLines = wrapTextLines(ctx, `“${(h.terjemah || '').trim()}”`, maxTextWidth);
+  const maxTrLines = isSquare ? 5 : 8;
+  const displayedTr = trLines.slice(0, maxTrLines);
+  if (trLines.length > maxTrLines) {
+    displayedTr[displayedTr.length - 1] = displayedTr[displayedTr.length - 1].replace(/[.,”"]+$/, '') + '...”';
+  }
+
+  const trStartY = sepY + 45;
+  displayedTr.forEach((line, idx) => {
+    ctx.fillText(line, width / 2, trStartY + (idx * trLineHeight));
+  });
+
+  // 6. Footer: Perawi Awal & Watermark Saung Hadis
+  const footerY = height - 100;
+  ctx.strokeStyle = isDark ? 'rgba(212, 175, 55, 0.25)' : 'rgba(168, 124, 60, 0.25)';
+  ctx.beginPath();
+  ctx.moveTo(80, footerY - 25);
+  ctx.lineTo(width - 80, footerY - 25);
+  ctx.stroke();
+
+  // Perawi
+  ctx.textAlign = 'left';
+  ctx.fillStyle = isDark ? '#9ca3af' : '#78716c';
+  ctx.font = '500 20px "Plus Jakarta Sans", sans-serif';
+  const rawiTxt = h.rawi_awal ? `Perawi: ${h.rawi_awal}` : 'Kutub at-Turāts';
+  ctx.fillText(rawiTxt, 80, footerY + 12);
+
+  // Branding Saung Hadis
+  ctx.textAlign = 'right';
+  ctx.fillStyle = isDark ? '#d4af37' : '#8c6020';
+  ctx.font = '700 22px "Plus Jakarta Sans", sans-serif';
+  ctx.fillText('Saung Hadis', width - 80, footerY + 2);
+
+  ctx.fillStyle = isDark ? '#71717a' : '#a8a29e';
+  ctx.font = '500 16px "Plus Jakarta Sans", sans-serif';
+  ctx.fillText('saung-hadis.vercel.app', width - 80, footerY + 24);
+
+  return canvas;
+}
+
+function roundRect(ctx, x, y, width, height, radius) {
+  ctx.beginPath();
+  ctx.moveTo(x + radius, y);
+  ctx.lineTo(x + width - radius, y);
+  ctx.quadraticCurveTo(x + width, y, x + width, y + radius);
+  ctx.lineTo(x + width, y + height - radius);
+  ctx.quadraticCurveTo(x + width, y + height, x + width - radius, y + height);
+  ctx.lineTo(x + radius, y + height);
+  ctx.quadraticCurveTo(x, y + height, x, y + height - radius);
+  ctx.lineTo(x, y + radius);
+  ctx.quadraticCurveTo(x, y, x + radius, y);
+  ctx.closePath();
+}
+
+function wrapTextLines(ctx, text, maxWidth) {
+  const words = text.split(/\s+/);
+  const lines = [];
+  let currentLine = '';
+
+  for (let i = 0; i < words.length; i++) {
+    const word = words[i];
+    const testLine = currentLine ? `${currentLine} ${word}` : word;
+    const testWidth = ctx.measureText(testLine).width;
+    if (testWidth <= maxWidth) {
+      currentLine = testLine;
+    } else {
+      if (currentLine) lines.push(currentLine);
+      currentLine = word;
+    }
+  }
+  if (currentLine) lines.push(currentLine);
+  return lines;
+}
+
+// Aksi Unduh Gambar PNG
+function exportHadithCardPng() {
+  const canvas = renderHadithCardCanvas();
+  if (!canvas) return;
+
+  const h = currentCardHadith || {};
+  const bookName = ((h.sources && h.sources[0]) || 'Hadis').replace(/[^\w\s-]/g, '').trim().replace(/\s+/g, '_');
+  const filename = `SaungHadis_${bookName}_${h.id || 'kutipan'}.png`;
+
+  canvas.toBlob((blob) => {
+    if (!blob) return;
+    const url = URL.createObjectURL(blob);
+    const a = document.createElement('a');
+    a.href = url;
+    a.download = filename;
+    document.body.appendChild(a);
+    a.click();
+    document.body.removeChild(a);
+    setTimeout(() => URL.revokeObjectURL(url), 10000);
+    showToast('Kartu kutipan hadis berhasil diunduh!');
+  }, 'image/png');
+}
+
+// Aksi Salin Gambar ke Clipboard
+async function copyHadithCardImage() {
+  const canvas = renderHadithCardCanvas();
+  if (!canvas) return;
+
+  if (typeof ClipboardItem === 'undefined' || !navigator.clipboard || !navigator.clipboard.write) {
+    showToast('Peramban antum belum mendukung salin gambar langsung. Silakan gunakan tombol Unduh PNG.');
+    return;
+  }
+
+  canvas.toBlob(async (blob) => {
+    if (!blob) return;
+    try {
+      await navigator.clipboard.write([
+        new ClipboardItem({ 'image/png': blob })
+      ]);
+      showToast('Gambar kartu berhasil disalin ke clipboard!');
+    } catch (err) {
+      console.warn('Gagal salin gambar:', err);
+      showToast('Gagal menyalin gambar langsung. Silakan gunakan tombol Unduh PNG.');
+    }
+  }, 'image/png');
+}
+
+// Aksi Bagikan via Web Share API
+async function shareHadithCardNative() {
+  const canvas = renderHadithCardCanvas();
+  if (!canvas) return;
+
+  const h = currentCardHadith || {};
+  const bookName = (h.sources && h.sources[0]) || 'Hadis Nabawi';
+  const title = `Kutipan ${bookName} — Saung Hadis`;
+
+  canvas.toBlob(async (blob) => {
+    if (!blob) return;
+    const file = new File([blob], `SaungHadis_${h.id || 'kutipan'}.png`, { type: 'image/png' });
+    if (navigator.canShare && navigator.canShare({ files: [file] })) {
+      try {
+        await navigator.share({
+          files: [file],
+          title: title,
+          text: `Kutipan ${bookName} via Saung Hadis (saung-hadis.vercel.app)`
+        });
+        showToast('Berhasil membagikan kartu hadis!');
+      } catch (err) {
+        if (err.name !== 'AbortError') {
+          console.warn('Web Share failed:', err);
+        }
+      }
+    } else {
+      exportHadithCardPng();
+    }
+  }, 'image/png');
 }
 
 

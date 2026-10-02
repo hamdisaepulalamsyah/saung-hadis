@@ -6806,4 +6806,332 @@ html.light-theme .maktabah-home-banner {
 .btn-download-jilid:hover {
   opacity: 0.9;
 }
+
+/* ==========================================================================
+   GENERATOR KARTU KUTIPAN HADIS ESTETIK (v189)
+   ========================================================================== */
+.hadis-card-dialog {
+  max-width: 520px !important;
+  width: 94vw !important;
+}
+
+.hadis-card-options-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 12px;
+  margin: 14px 0 16px;
+  flex-wrap: wrap;
+}
+
+.hadis-card-option-group {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.card-opt-label {
+  font-size: 11.5px;
+  font-weight: 700;
+  color: var(--studio-muted);
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+}
+
+.card-opt-pills {
+  display: inline-flex;
+  background: var(--studio-bg);
+  border: 1px solid var(--studio-border);
+  border-radius: var(--radius-sm, 6px);
+  padding: 2px;
+  gap: 2px;
+}
+
+.card-pill {
+  background: transparent;
+  border: none;
+  color: var(--studio-secondary);
+  font-size: 11.5px;
+  font-weight: 600;
+  padding: 4px 10px;
+  border-radius: 4px;
+  cursor: pointer;
+  transition: all 0.15s ease;
+}
+
+.card-pill.active {
+  background: var(--studio-surface);
+  color: var(--studio-accent);
+  font-weight: 700;
+  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.1);
+}
+
+.hadis-card-preview-wrap {
+  background: var(--studio-deck);
+  border: 1px solid var(--studio-border);
+  border-radius: var(--radius-lg, 12px);
+  padding: 16px;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  max-height: 52vh;
+  overflow-y: auto;
+}
+
+.hadis-card-preview-container {
+  width: 100%;
+  max-width: 380px;
+  transition: all 0.25s ease;
+  border-radius: 12px;
+  box-shadow: 0 10px 25px -5px rgba(0, 0, 0, 0.35);
+  box-sizing: border-box;
+  overflow: hidden;
+  position: relative;
+}
+
+.hadis-card-preview-container.ratio-1-1 {
+  aspect-ratio: 1 / 1;
+}
+
+.hadis-card-preview-container.ratio-9-16 {
+  aspect-ratio: 9 / 16;
+  max-width: 300px;
+}
+
+/* Tema Dark Turats */
+.hadis-card-preview-container.theme-dark {
+  background: #0d0f12;
+  border: 1px solid rgba(217, 169, 78, 0.3);
+  color: #f4f4f5;
+}
+
+.hadis-card-preview-container.theme-dark .hcard-header {
+  border-bottom: 1px solid rgba(217, 169, 78, 0.2);
+}
+
+.hadis-card-preview-container.theme-dark .hcard-kitab {
+  color: #d4af37;
+}
+
+.hadis-card-preview-container.theme-dark .hcard-grade {
+  background: rgba(212, 175, 55, 0.15);
+  color: #f3cf65;
+  border: 1px solid rgba(212, 175, 55, 0.3);
+}
+
+.hadis-card-preview-container.theme-dark .hcard-arabic {
+  color: #ffffff;
+}
+
+.hadis-card-preview-container.theme-dark .hcard-trans {
+  color: #d1d5db;
+}
+
+.hadis-card-preview-container.theme-dark .hcard-footer {
+  border-top: 1px solid rgba(217, 169, 78, 0.2);
+}
+
+.hadis-card-preview-container.theme-dark .hcard-rawi {
+  color: #9ca3af;
+}
+
+.hadis-card-preview-container.theme-dark .hcard-brand-title {
+  color: #d4af37;
+}
+
+.hadis-card-preview-container.theme-dark .hcard-brand-sub {
+  color: #71717a;
+}
+
+/* Tema Mushaf Cream / Parchment */
+.hadis-card-preview-container.theme-parchment {
+  background: #fcf9f2;
+  border: 1px solid #e2d9c5;
+  color: #1c1917;
+}
+
+.hadis-card-preview-container.theme-parchment .hcard-header {
+  border-bottom: 1px solid #ebd9b8;
+}
+
+.hadis-card-preview-container.theme-parchment .hcard-kitab {
+  color: #8c6020;
+}
+
+.hadis-card-preview-container.theme-parchment .hcard-grade {
+  background: #f4ebd6;
+  color: #784e12;
+  border: 1px solid #dfcaa3;
+}
+
+.hadis-card-preview-container.theme-parchment .hcard-arabic {
+  color: #18181b;
+}
+
+.hadis-card-preview-container.theme-parchment .hcard-trans {
+  color: #44403c;
+}
+
+.hadis-card-preview-container.theme-parchment .hcard-footer {
+  border-top: 1px solid #ebd9b8;
+}
+
+.hadis-card-preview-container.theme-parchment .hcard-rawi {
+  color: #78716c;
+}
+
+.hadis-card-preview-container.theme-parchment .hcard-brand-title {
+  color: #8c6020;
+}
+
+.hadis-card-preview-container.theme-parchment .hcard-brand-sub {
+  color: #a8a29e;
+}
+
+/* Isi Dalam Kartu */
+.hcard-inner {
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  padding: 18px 20px;
+  box-sizing: border-box;
+  text-align: center;
+}
+
+.hcard-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding-bottom: 10px;
+}
+
+.hcard-kitab {
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 0.02em;
+}
+
+.hcard-grade {
+  font-size: 10px;
+  font-weight: 700;
+  padding: 2px 8px;
+  border-radius: 4px;
+}
+
+.hcard-arabic {
+  font-size: 18px;
+  line-height: 2;
+  margin: 12px 0 8px;
+  direction: rtl;
+  text-align: center;
+  max-height: 38%;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  display: -webkit-box;
+  -webkit-line-clamp: 4;
+  -webkit-box-orient: vertical;
+}
+
+.hcard-trans {
+  font-size: 11.5px;
+  line-height: 1.55;
+  font-style: italic;
+  max-height: 30%;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  display: -webkit-box;
+  -webkit-line-clamp: 3;
+  -webkit-box-orient: vertical;
+}
+
+.hcard-footer {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-end;
+  padding-top: 10px;
+  font-size: 10px;
+}
+
+.hcard-rawi {
+  text-align: left;
+  max-width: 60%;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.hcard-branding {
+  text-align: right;
+  display: flex;
+  flex-direction: column;
+  gap: 1px;
+}
+
+.hcard-brand-title {
+  font-weight: 700;
+  letter-spacing: 0.03em;
+}
+
+.hcard-brand-sub {
+  font-size: 8.5px;
+}
+
+.hadis-card-actions-row {
+  display: flex;
+  gap: 8px;
+  margin-top: 14px;
+  flex-wrap: wrap;
+}
+
+.btn-card-action {
+  flex: 1;
+  min-height: 40px;
+  padding: 0 12px;
+  border-radius: var(--radius-md, 8px);
+  font-size: 12px;
+  font-weight: 700;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  cursor: pointer;
+  transition: all 0.15s ease;
+  white-space: nowrap;
+}
+
+.btn-card-primary {
+  background: var(--studio-accent);
+  color: var(--studio-bg);
+  border: 1px solid var(--studio-accent);
+}
+
+.btn-card-primary:hover {
+  opacity: 0.9;
+}
+
+.btn-card-secondary {
+  background: var(--studio-surface);
+  color: var(--studio-primary);
+  border: 1px solid var(--studio-border);
+}
+
+.btn-card-secondary:hover {
+  border-color: var(--studio-accent);
+}
+
+@media (max-width: 480px) {
+  .hadis-card-options-row {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 8px;
+  }
+  .hadis-card-actions-row {
+    flex-direction: column;
+  }
+  .btn-card-action {
+    width: 100%;
+  }
+}
+
 
