@@ -2458,17 +2458,21 @@ function gambarPohonTasyjir(pohon, langMode = null) {
   return `
     <div class="tasyjir-wrap" data-tasyjir-id="${wrapId}">
       <div class="tasyjir-zoom">
-        <button type="button" class="tasyjir-zoom-btn" onclick="zoomTasyjir(-1,this)" title="Perkecil" aria-label="Perkecil pohon">&#8722;</button>
-        <span class="tasyjir-zoom-val" id="tasyjir-zoom-val">100%</span>
-        <button type="button" class="tasyjir-zoom-btn" onclick="zoomTasyjir(1,this)" title="Perbesar" aria-label="Perbesar pohon">+</button>
-        <button type="button" class="tasyjir-zoom-btn tasyjir-zoom-reset" onclick="zoomTasyjir(0,this)" title="Kembalikan ukuran" aria-label="Kembalikan ukuran pohon">&#8635;</button>
-        <button type="button" class="tasyjir-zoom-btn tasyjir-lang-toggle" onclick="toggleTasyjirLang(this)" title="Ganti bahasa tampilan: Latin / Arab (Klik untuk bertukar)" aria-label="Ganti bahasa nama sanad">
-          <span class="tasyjir-lang-indicator">${isAr ? '🇸🇦 Arab' : '🔤 Latin'}</span>
-        </button>
-        <button type="button" class="tasyjir-zoom-btn tasyjir-fullscreen-btn" onclick="toggleTasyjirFullscreen(this)" title="Mode Layar Penuh" aria-label="Mode Layar Penuh">
-          <svg class="tasyjir-fs-icon-open" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M8 3H5a2 2 0 0 0-2 2v3m18 0V5a2 2 0 0 0-2-2h-3m0 18h3a2 2 0 0 0 2-2v-3M3 16v3a2 2 0 0 0 2 2h3"/></svg>
-          <svg class="tasyjir-fs-icon-close" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" style="display:none;"><path d="M8 3v3a2 2 0 0 1-2 2H3m18 0h-3a2 2 0 0 1-2-2V3m0 18v-3a2 2 0 0 1 2-2h3M3 16h3a2 2 0 0 1 2 2v3"/></svg>
-        </button>
+        <div class="tasyjir-zoom-controls">
+          <button type="button" class="tasyjir-zoom-btn" onclick="zoomTasyjir(-1,this)" title="Perkecil" aria-label="Perkecil pohon">&#8722;</button>
+          <span class="tasyjir-zoom-val" id="tasyjir-zoom-val">100%</span>
+          <button type="button" class="tasyjir-zoom-btn" onclick="zoomTasyjir(1,this)" title="Perbesar" aria-label="Perbesar pohon">+</button>
+          <button type="button" class="tasyjir-zoom-btn tasyjir-zoom-reset" onclick="zoomTasyjir(0,this)" title="Kembalikan ukuran" aria-label="Kembalikan ukuran pohon">&#8635;</button>
+        </div>
+        <div class="tasyjir-action-controls">
+          <button type="button" class="tasyjir-zoom-btn tasyjir-lang-toggle" onclick="toggleTasyjirLang(this)" title="Ganti bahasa tampilan: Latin / Arab (Klik untuk bertukar)" aria-label="Ganti bahasa nama sanad">
+            <span class="tasyjir-lang-indicator">${isAr ? '🇸🇦 Arab' : '🔤 Latin'}</span>
+          </button>
+          <button type="button" class="tasyjir-zoom-btn tasyjir-fullscreen-btn" onclick="toggleTasyjirFullscreen(this)" title="Mode Layar Penuh" aria-label="Mode Layar Penuh">
+            <svg class="tasyjir-fs-icon-open" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M8 3H5a2 2 0 0 0-2 2v3m18 0V5a2 2 0 0 0-2-2h-3m0 18h3a2 2 0 0 0 2-2v-3M3 16v3a2 2 0 0 0 2 2h3"/></svg>
+            <svg class="tasyjir-fs-icon-close" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" style="display:none;"><path d="M8 3v3a2 2 0 0 1-2 2H3m18 0h-3a2 2 0 0 1-2-2V3m0 18v-3a2 2 0 0 1 2-2h3M3 16h3a2 2 0 0 1 2 2v3"/></svg>
+          </button>
+        </div>
       </div>
       <div class="tasyjir-scroll">
         <div class="tasyjir-scale" id="tasyjir-scale" data-w="${W}" data-h="${H}" style="width:${W}px; height:${H}px;">
@@ -10363,15 +10367,34 @@ function renderPerpustakaanGrid() {
   grid.innerHTML = cardsHtml;
 }
 
-function bukaReaderKitab(bookId, jilidNomor = 1) {
-  if (!PERPUSTAKAAN_DATA) return;
-  const book = PERPUSTAKAAN_DATA.find(b => b.id === bookId);
-  if (!book) return;
+let currentReaderMode = null; // 'flipbook' atau 'pdfstream'
 
-  currentReaderBook = book;
-  currentReaderJilid = parseInt(jilidNomor, 10) || 1;
+function getDirectPdfUrl(itemOrUrl) {
+  if (!itemOrUrl) return '';
+  if (typeof itemOrUrl === 'string') {
+    if (itemOrUrl.includes('/pdf/')) return itemOrUrl;
+    if (itemOrUrl.includes('/flip/')) {
+      const slug = itemOrUrl.split('/').pop();
+      return `https://perpustakaanislamdigital.com/pdf/${slug}.pdf`;
+    }
+    return itemOrUrl;
+  }
+  if (itemOrUrl.url_download && itemOrUrl.url_download.includes('/pdf/')) {
+    return itemOrUrl.url_download;
+  }
+  if (itemOrUrl.url_baca && itemOrUrl.url_baca.includes('/flip/')) {
+    const slug = itemOrUrl.url_baca.split('/').pop();
+    return `https://perpustakaanislamdigital.com/pdf/${slug}.pdf`;
+  }
+  return itemOrUrl.url_download || '';
+}
 
-  const modal = document.getElementById('kitab-reader-modal');
+function updateReaderFrame() {
+  if (!currentReaderBook) return;
+  const book = currentReaderBook;
+  const jilidList = book.daftar_jilid || [];
+  const activeJilidObj = jilidList.find(j => j.jilid === currentReaderJilid) || jilidList[0] || {};
+
   const titleEl = document.getElementById('reader-title');
   const authorEl = document.getElementById('reader-author');
   const kickerEl = document.getElementById('reader-kicker');
@@ -10379,17 +10402,17 @@ function bukaReaderKitab(bookId, jilidNomor = 1) {
   const jilidSelect = document.getElementById('reader-jilid-select');
   const directDownload = document.getElementById('reader-direct-download');
   const externalLink = document.getElementById('reader-external-link');
+  const fallbackTab = document.getElementById('reader-fallback-tab');
+  const fallbackDl = document.getElementById('reader-fallback-dl');
   const iframe = document.getElementById('reader-iframe');
   const loading = document.getElementById('reader-loading');
-
-  if (!modal || !iframe) return;
+  const modeLabel = document.getElementById('reader-mode-label');
 
   if (titleEl) titleEl.textContent = book.judul_id + (book.judul_ar ? ` (${book.judul_ar})` : '');
   if (authorEl) authorEl.textContent = `${book.muallif_id || ''} · ${book.tahqiq || ''}`;
   if (kickerEl) kickerEl.textContent = `${book.kategori_label || 'Kitab Turats'} · ${book.jilid_total} Jilid`;
 
   // Populate Jilid Selector
-  const jilidList = book.daftar_jilid || [];
   if (jilidList.length > 1) {
     if (jilidSelectWrap) jilidSelectWrap.style.display = 'flex';
     if (jilidSelect) {
@@ -10401,31 +10424,70 @@ function bukaReaderKitab(bookId, jilidNomor = 1) {
     if (jilidSelectWrap) jilidSelectWrap.style.display = 'none';
   }
 
-  // Current volume object
-  const activeJilidObj = jilidList.find(j => j.jilid === currentReaderJilid) || jilidList[0] || {};
-  const bacaUrl = activeJilidObj.url_baca || `https://archive.org/embed/${book.archive_id || ''}`;
-  const downloadUrl = activeJilidObj.url_download || (activeJilidObj.url_baca ? activeJilidObj.url_baca.replace('/embed/', '/download/') : '#');
+  const flipUrl = activeJilidObj.url_baca || '';
+  const directPdfUrl = getDirectPdfUrl(activeJilidObj);
+  const streamUrl = `https://docs.google.com/viewer?url=${encodeURIComponent(directPdfUrl)}&embedded=true`;
+  const safeTitle = (book.judul_id || 'Kitab').replace(/[^\w\s-]/g, '').trim().replace(/\s+/g, '_');
+  const pdfFilename = `${safeTitle}_Jilid_${currentReaderJilid}.pdf`;
 
   if (directDownload) {
-    directDownload.href = downloadUrl;
+    directDownload.href = directPdfUrl;
+    directDownload.setAttribute('download', pdfFilename);
   }
   if (externalLink) {
-    externalLink.href = bacaUrl;
+    externalLink.href = currentReaderMode === 'pdfstream' ? directPdfUrl : (flipUrl || directPdfUrl);
+  }
+  if (fallbackTab) {
+    fallbackTab.href = currentReaderMode === 'pdfstream' ? directPdfUrl : (flipUrl || directPdfUrl);
+  }
+  if (fallbackDl) {
+    fallbackDl.href = directPdfUrl;
+    fallbackDl.setAttribute('download', pdfFilename);
   }
 
-  // Load iframe
-  if (loading) loading.style.display = 'flex';
-  iframe.src = bacaUrl;
+  if (modeLabel) {
+    modeLabel.textContent = currentReaderMode === 'pdfstream' ? 'Mode Flipbook' : 'Mode PDF Stream';
+  }
 
-  modal.classList.add('active');
-  modal.style.setProperty('display', 'flex', 'important');
-  document.body.style.overflow = 'hidden';
+  const targetSrc = currentReaderMode === 'pdfstream' ? streamUrl : flipUrl;
+  if (iframe) {
+    if (loading) loading.style.display = 'flex';
+    iframe.src = targetSrc;
+  }
+}
+
+function toggleReaderMode() {
+  currentReaderMode = currentReaderMode === 'flipbook' ? 'pdfstream' : 'flipbook';
+  updateReaderFrame();
+}
+
+function bukaReaderKitab(bookId, jilidNomor = 1) {
+  if (!PERPUSTAKAAN_DATA) return;
+  const book = PERPUSTAKAAN_DATA.find(b => b.id === bookId);
+  if (!book) return;
+
+  currentReaderBook = book;
+  currentReaderJilid = parseInt(jilidNomor, 10) || 1;
+
+  // Di mobile layar <= 640px, default ke PDF stream yang lebih ringan dan stabil
+  if (!currentReaderMode) {
+    currentReaderMode = (window.innerWidth <= 640) ? 'pdfstream' : 'flipbook';
+  }
+
+  updateReaderFrame();
+
+  const modal = document.getElementById('kitab-reader-modal');
+  if (modal) {
+    modal.classList.add('active');
+    modal.style.setProperty('display', 'flex', 'important');
+    document.body.style.overflow = 'hidden';
+  }
 }
 
 function gantiJilidReaderSelect(jilidVal) {
   if (!currentReaderBook) return;
-  const num = parseInt(jilidVal, 10);
-  bukaReaderKitab(currentReaderBook.id, num);
+  currentReaderJilid = parseInt(jilidVal, 10) || 1;
+  updateReaderFrame();
 }
 
 function tutupReaderKitab() {
@@ -10448,8 +10510,19 @@ function bukaDownloadKitab(bookId) {
   if (!book) return;
 
   const jilidList = book.daftar_jilid || [];
-  if (jilidList.length === 1 && jilidList[0].url_download) {
-    window.open(jilidList[0].url_download, '_blank', 'noopener,noreferrer');
+  const safeBookTitle = (book.judul_id || 'Kitab').replace(/[^\w\s-]/g, '').trim().replace(/\s+/g, '_');
+
+  if (jilidList.length === 1 && jilidList[0]) {
+    const directUrl = getDirectPdfUrl(jilidList[0]);
+    // Unduh langsung berkas PDF tanpa redirect
+    const link = document.createElement('a');
+    link.href = directUrl;
+    link.download = `${safeBookTitle}.pdf`;
+    link.target = '_blank';
+    link.rel = 'noopener noreferrer';
+    document.body.appendChild(link);
+    link.click();
+    document.body.removeChild(link);
     showToast(`Mengunduh berkas ${book.judul_id}…`);
     return;
   }
@@ -10466,15 +10539,18 @@ function bukaDownloadKitab(bookId) {
   }
 
   listEl.innerHTML = jilidList.map(j => {
+    const directUrl = getDirectPdfUrl(j);
+    const safeLabel = (j.label || `Jilid_${j.jilid}`).replace(/[^\w\s-]/g, '').trim().replace(/\s+/g, '_');
+    const dlFilename = `${safeBookTitle}_${safeLabel}.pdf`;
     return `
       <div class="download-item-row">
         <div class="download-item-info">
           <span class="download-item-label">${escapeHtml(j.label)}</span>
-          <span class="download-item-size">${escapeHtml(j.size || 'Format PDF')} · Naskah Resmi</span>
+          <span class="download-item-size">${escapeHtml(j.size || 'Format PDF')} · Naskah Resmi Bebas Login</span>
         </div>
-        <a href="${escapeHtml(j.url_download || '#')}" target="_blank" rel="noopener noreferrer" class="btn-download-jilid" onclick="showToast('Mengunduh ${escapeJsString(j.label)}…');">
+        <a href="${escapeHtml(directUrl)}" download="${escapeHtml(dlFilename)}" target="_blank" rel="noopener noreferrer" class="btn-download-jilid" onclick="showToast('Mengunduh ${escapeJsString(j.label)}…');">
           <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path><polyline points="7 10 12 15 17 10"></polyline><line x1="12" y1="15" x2="12" y2="3"></line></svg>
-          <span>Unduh PDF</span>
+          <span>Unduh PDF Langsung</span>
         </a>
       </div>
     `;

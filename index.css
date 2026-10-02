@@ -1574,24 +1574,40 @@ html.light-theme .sticky-search-container {
 .tasyjir-zoom {
   display: flex;
   align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-bottom: 10px;
+  width: 100%;
+}
+.tasyjir-zoom-controls {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+}
+.tasyjir-action-controls {
+  display: inline-flex;
+  align-items: center;
   gap: 6px;
-  margin-bottom: 8px;
 }
 .tasyjir-zoom-btn {
-  min-width: 40px;
-  min-height: 40px;
+  min-width: 38px;
+  min-height: 38px;
+  height: 38px;
   padding: 0 8px;
   border: 1px solid var(--studio-border);
   border-radius: var(--radius-sm);
   background: var(--studio-surface);
   color: var(--studio-primary);
-  font-size: 16px;
+  font-size: 15px;
   font-weight: 700;
   line-height: 1;
   cursor: pointer;
   display: inline-flex;
   align-items: center;
   justify-content: center;
+  transition: all 0.15s ease;
+  box-sizing: border-box;
 }
 .tasyjir-zoom-btn:hover {
   border-color: var(--studio-accent);
@@ -1602,16 +1618,12 @@ html.light-theme .sticky-search-container {
   outline-offset: 1px;
 }
 .tasyjir-zoom-reset { font-size: 14px; }
-.tasyjir-fullscreen-btn {
-  margin-left: 6px;
-}
 .tasyjir-lang-toggle {
-  min-width: 68px;
+  min-width: 82px;
   padding: 0 10px;
   font-size: 12px;
   font-weight: 700;
   letter-spacing: 0.02em;
-  margin-left: 6px;
   background: var(--studio-surface);
   border: 1px solid var(--studio-border);
   color: var(--studio-primary);
@@ -1619,6 +1631,10 @@ html.light-theme .sticky-search-container {
   border-radius: var(--radius-sm);
   transition: all 0.15s ease;
   user-select: none;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 4px;
 }
 .tasyjir-lang-toggle:hover {
   border-color: var(--studio-accent);
@@ -1626,9 +1642,9 @@ html.light-theme .sticky-search-container {
   background: var(--studio-deck);
 }
 .tasyjir-zoom-val {
-  min-width: 46px;
+  min-width: 44px;
   text-align: center;
-  font-size: 11.5px;
+  font-size: 12px;
   font-weight: 700;
   color: var(--studio-muted);
   font-variant-numeric: tabular-nums;
@@ -3735,8 +3751,12 @@ html.light-theme .sticky-search-container {
     gap: 4px;
   }
 
+  .card-detail {
+    padding: 12px;
+  }
+
   .tahqiq-hero-well {
-    padding: var(--space-4);
+    padding: 12px;
   }
 
   .tahqiq-hero-header {
@@ -5348,10 +5368,119 @@ html.anim-js .orb-node.orb-enter-css {
 
   /* Card meta lebih rapat */
   .card-meta { gap: 6px; }
-  .rawi-card-meta { gap: 6px; }
+  .rawi-card-meta { gap: 6px; flex-wrap: wrap; }
 
   /* Bottom sheet action item lebih compact */
   .action-sheet-item { padding: 10px; min-height: 44px; }
+
+  /* Pencegahan Teks & Elemen Keluar dari Card/Frame di Layar Mobile (< 480px) */
+  .card-detail {
+    padding: 12px;
+  }
+  .tahqiq-hero-well {
+    padding: 12px;
+    margin-bottom: 12px;
+  }
+  .tahqiq-hero-header {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 8px;
+  }
+  .tahqiq-hero-actions {
+    width: 100%;
+    justify-content: flex-start;
+    flex-wrap: wrap;
+    gap: 6px;
+  }
+  .tahqiq-hero-source-pill {
+    max-width: 100%;
+    overflow-wrap: anywhere;
+    word-break: normal;
+  }
+  .result-card, .kitab-card, .rawi-card {
+    max-width: 100%;
+    overflow-wrap: anywhere;
+    word-break: normal;
+    box-sizing: border-box;
+  }
+  .rawi-card-name {
+    overflow-wrap: anywhere;
+    word-break: normal;
+  }
+  .sanad-jalur-penunjuk, .sanad-jalur-penunjuk-v2 {
+    padding: 10px 12px;
+  }
+  .sanad-jalur-penunjuk-info {
+    flex: 1 1 100%;
+    min-width: 0;
+  }
+  .sanad-jalur-penunjuk-info > div {
+    min-width: 0;
+    overflow-wrap: anywhere;
+  }
+  .sanad-jalur-penunjuk-btn {
+    width: 100%;
+    margin-top: 6px;
+  }
+  .download-item-row {
+    flex-direction: column;
+    align-items: stretch;
+    gap: 8px;
+  }
+  .btn-download-jilid {
+    width: 100%;
+    justify-content: center;
+  }
+  .orb-penilai {
+    white-space: normal;
+    overflow-wrap: anywhere;
+  }
+  .kitab-card-actions {
+    flex-wrap: wrap;
+    gap: 6px;
+  }
+  .kitab-btn-baca, .kitab-btn-unduh {
+    min-width: 120px;
+    padding: 6px 8px;
+  }
+  .kitab-title-id, .kitab-title-ar, .kitab-author, .kitab-desc, .kitab-tahqiq-box {
+    overflow-wrap: anywhere;
+    word-break: normal;
+  }
+  .kitab-download-dialog {
+    max-width: calc(100vw - 24px) !important;
+    margin: auto !important;
+  }
+
+  /* Toolbar Tasyjir Zoom & Bahasa di Layar HP (< 480px) */
+  .tasyjir-zoom {
+    gap: 6px;
+    margin-bottom: 8px;
+    justify-content: space-between;
+  }
+  .tasyjir-zoom-controls {
+    gap: 3px;
+  }
+  .tasyjir-action-controls {
+    gap: 4px;
+  }
+  .tasyjir-zoom-btn {
+    min-width: 34px;
+    min-height: 34px;
+    height: 34px;
+    font-size: 13px;
+    padding: 0 6px;
+  }
+  .tasyjir-lang-toggle {
+    min-width: 74px;
+    height: 34px;
+    padding: 0 8px;
+    font-size: 11.5px;
+  }
+  .tasyjir-zoom-val {
+    min-width: 38px;
+    font-size: 11px;
+  }
 }
 
 
@@ -6273,6 +6402,32 @@ html.light-theme .maktabah-home-banner {
     max-width: 400px;
   }
 }
+@media (max-width: 640px) {
+  .kitab-reader-bottom-row {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 8px;
+  }
+  .kitab-reader-author {
+    max-width: 100%;
+    white-space: normal;
+    word-break: break-word;
+    line-height: 1.4;
+  }
+  .kitab-reader-actions {
+    width: 100%;
+    justify-content: flex-start;
+    flex-wrap: wrap;
+    gap: 6px;
+    margin-left: 0;
+  }
+  .btn-reader-action {
+    flex: 1 1 auto;
+    justify-content: center;
+    padding: 0 8px;
+    font-size: 11px;
+  }
+}
 
 .kitab-reader-actions {
   display: flex;
@@ -6319,6 +6474,7 @@ html.light-theme .maktabah-home-banner {
   text-decoration: none;
   cursor: pointer;
   transition: all 0.2s;
+  box-sizing: border-box;
 }
 
 .btn-reader-action:hover {
@@ -6330,6 +6486,9 @@ html.light-theme .maktabah-home-banner {
   flex: 1;
   position: relative;
   background: #0d0f14;
+  display: flex;
+  flex-direction: column;
+  min-height: 0;
 }
 
 .reader-loading-spinner {
@@ -6341,13 +6500,73 @@ html.light-theme .maktabah-home-banner {
   justify-content: center;
   background: var(--studio-surface);
   z-index: 2;
+  text-align: center;
+  padding: 16px;
 }
 
 .reader-iframe {
+  flex: 1;
   width: 100%;
   height: 100%;
   border: none;
   display: block;
+  min-height: 0;
+}
+
+.kitab-reader-fallback-banner {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  flex-wrap: wrap;
+  padding: 8px 14px;
+  background: var(--studio-surface);
+  border-top: 1px solid var(--studio-border);
+  font-size: 11.5px;
+  color: var(--studio-muted);
+  flex-shrink: 0;
+}
+
+.fallback-banner-txt {
+  font-weight: 500;
+}
+
+.kitab-reader-fallback-links {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+
+.fallback-link-btn {
+  background: transparent;
+  border: none;
+  padding: 0;
+  font-size: 11.5px;
+  font-weight: 700;
+  color: var(--studio-accent);
+  cursor: pointer;
+  text-decoration: underline;
+  text-underline-offset: 2px;
+}
+
+.fallback-link-btn:hover {
+  opacity: 0.85;
+}
+
+.fallback-link-a {
+  color: var(--studio-secondary);
+  font-weight: 600;
+  text-decoration: none;
+}
+
+.fallback-link-a:hover {
+  color: var(--studio-accent);
+  text-decoration: underline;
+}
+
+.fallback-sep {
+  color: var(--studio-border);
 }
 
 /* Download Modal List */
