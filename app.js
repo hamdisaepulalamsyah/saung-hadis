@@ -2149,26 +2149,56 @@ function bangunPohonTasyjir(chainUtama, cabangList, mukhrijList) {
   }
 
   // Kunci penggabung simpul.
-  // PENTING - Rasulullah ﷺ diperlakukan KHUSUS. Namanya muncul dalam berbagai
-  // bentuk antar jalur ("al-Rasūl Muḥammad ﷺ" dari data Arab, "al-Rasul Muhammad"
-  // dari transliterasi, "Rasulullah ﷺ", dst). normalizeRawiAwal tidak membuang
-  // tanda diakritik Latin, sehingga bentuk-bentuk itu menghasilkan kunci BERBEDA
-  // dan beliau tergambar DUA KALI di pohon. Karena itu semua bentuk yang jelas
-  // merujuk kepada beliau dipetakan ke SATU kunci tetap, "nabi".
+  // PENTING - Rasulullah ﷺ diperlakukan KHUSUS sebagai puncak tunggal silsilah.
+  // Identifikasi beliau harus presisi tinggi agar tidak salah mendeteksi perawi
+  // lain yang memiliki kemiripan lafaz (mis. 'Umar ibn Nabih, al-Qa'nabi, an-Nabil,
+  // atau Aisyah Zawj an-Nabi). Nabi ﷺ HANYA berada di tingkat 0 (puncak sanad).
   const KUNCI_NABI = 'nabi';
-  const adalahNabi = (r) => {
+  const adalahNabi = (r, t) => {
     if (!r) return false;
-    if (r.status === "ma'sum") return true;
-    const s = String(r.name_translit || '') + ' ' + String(r.name_ar || '');
-    return /ras[uū]l|nab[iī]|الرسول|النبي|صلى الله عليه وسلم/i.test(s);
+    if (r.role === 'Nabi' || r.status === "ma'sum" || r.harf_id === 0) return true;
+    // Nabi ﷺ hanya bisa berada di puncak sanad (posisi awal)
+    if (typeof t === 'number' && t > 0) return false;
+    const s = (String(r.name_translit || '') + ' ' + String(r.name_ar || '')).trim();
+    if (!s) return false;
+    // Filter nama perawi yang mengandung kata mirip tapi BUKAN Nabi:
+    if (/zawj|istri|a[sṣ][hḥ][aā]b|sahabat|qa[‘']?nab|nab[iī][lh]|al-nab[iī]l/i.test(s)) return false;
+    if (/زوج|أصحاب|صحابة|قعنبي|نبيه|نبيل/i.test(s)) return false;
+    return /ras[uū]l(ullah|\s+all[aā]h)?|nab[iī]\s+mu[hḥ]ammad|al-ras[uū]l(\s+mu[hḥ]ammad)?|الرسول|النبي|صلى\s+الله\s+عليه\s+وسلم/i.test(s);
   };
-  const kunciOf = (r) => {
+
+  const kunciOf = (r, t) => {
     if (!r) return '';
-    if (adalahNabi(r)) return KUNCI_NABI;   // semua bentuk nama Nabi -> satu simpul
+    // Simpul nabi HANYA berlaku di tingkat 0 puncak silsilah
+    if (t === 0 && adalahNabi(r, 0)) return KUNCI_NABI;
     if (r.harf_id || r.harfId) return 'h_' + (r.harf_id || r.harfId);
     return normalizeRawiAwal(r.name_translit) ||
       String(r.name_translit || '').toLowerCase();
   };
+
+  // ---- 0b. Normalisasi Pangkal Sanad Setiap Jalur -----------------------------
+  // Seluruh jalur periwayatan hadis marfu' wajib berpangkal pada satu simpul
+  // Rasulullah ﷺ di tingkat 0. Jalur yang dimulai langsung dari Sahabat (mis.
+  // sebagian data Harf atau paralel) otomatis disematkan simpul Rasulullah ﷺ di depan.
+  jalur.forEach(j => {
+    if (!Array.isArray(j.chain)) j.chain = [];
+    if (!j.chain.length || !adalahNabi(j.chain[0], 0)) {
+      j.chain.unshift({
+        name_translit: 'al-Rasūl Muḥammad ﷺ',
+        name_ar: 'الرسول محمد ﷺ',
+        role: 'Nabi',
+        status: "ma'sum",
+        harf_id: 0
+      });
+    }
+    // Bersihkan simpul nabi duplikat yang tidak sengaja berada di tengah jalur
+    for (let idx = 1; idx < j.chain.length; idx++) {
+      if (adalahNabi(j.chain[idx], 0)) {
+        j.chain.splice(idx, 1);
+        idx--;
+      }
+    }
+  });
 
   // ---- 1. Simpul per tingkat ------------------------------------------------
   // Setiap tingkat = satu posisi dalam sanad. Simpul dengan kunci sama pada
@@ -2182,7 +2212,7 @@ function bangunPohonTasyjir(chainUtama, cabangList, mukhrijList) {
     const posisiDiJalur = new Map();
     j.chain.forEach((r, t) => {
       if (!r || r.__kosong__) return;   // penanda tingkat kosong: dilewati
-      const k = kunciOf(r);
+      const k = kunciOf(r, t);
       if (!k) return;
       if (posisiDiJalur.has(k)) return;
       posisiDiJalur.set(k, t);
@@ -2190,8 +2220,7 @@ function bangunPohonTasyjir(chainUtama, cabangList, mukhrijList) {
       if (!tingkatMap.has(t)) tingkatMap.set(t, new Map());
       const diTingkat = tingkatMap.get(t);
       if (!diTingkat.has(k)) {
-        // Nama tampilan Nabi diseragamkan supaya tidak berganti-ganti bentuk
-        // antar jalur (satu jalur menulis transliterasi, jalur lain Arab).
+        // Nama tampilan Nabi diseragamkan baku
         const namaLatinBersih = (k === KUNCI_NABI)
           ? 'al-Rasūl Muḥammad ﷺ'
           : cleanRawiName(r.name_translit, r.name_ar);
@@ -2229,7 +2258,7 @@ function bangunPohonTasyjir(chainUtama, cabangList, mukhrijList) {
     let sebelumnya = null;   // { tingkat, kunci }
     j.chain.forEach((r, t) => {
       if (!r || r.__kosong__) return;   // penanda tingkat kosong: dilewati
-      const k = kunciOf(r);
+      const k = kunciOf(r, t);
       if (!k) return;
       if (sebelumnya && t === sebelumnya.tingkat + 1) {
         busur.push({ dari: sebelumnya, ke: { tingkat: t, kunci: k }, jalur: j.idx, mode: j.mode });
@@ -2466,7 +2495,15 @@ function gambarPohonTasyjir(pohon, langMode = null) {
         </div>
         <div class="tasyjir-action-controls">
           <button type="button" class="tasyjir-zoom-btn tasyjir-lang-toggle" onclick="toggleTasyjirLang(this)" title="Ganti bahasa tampilan: Latin / Arab (Klik untuk bertukar)" aria-label="Ganti bahasa nama sanad">
-            <span class="tasyjir-lang-indicator">${isAr ? '🇸🇦 Arab' : '🔤 Latin'}</span>
+            <svg class="tasyjir-lang-icon" width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="m5 8 6 6"></path>
+              <path d="m4 14 6-6 2-3"></path>
+              <path d="M2 5h12"></path>
+              <path d="M7 2h1"></path>
+              <path d="m22 22-5-10-5 10"></path>
+              <path d="M14 18h6"></path>
+            </svg>
+            <span class="tasyjir-lang-indicator">${isAr ? 'عربي (Arab)' : 'Latin (A-Z)'}</span>
           </button>
           <button type="button" class="tasyjir-zoom-btn tasyjir-fullscreen-btn" onclick="toggleTasyjirFullscreen(this)" title="Mode Layar Penuh" aria-label="Mode Layar Penuh">
             <svg class="tasyjir-fs-icon-open" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M8 3H5a2 2 0 0 0-2 2v3m18 0V5a2 2 0 0 0-2-2h-3m0 18h3a2 2 0 0 0 2-2v-3M3 16v3a2 2 0 0 0 2 2h3"/></svg>
@@ -4512,19 +4549,19 @@ function buildCardDetailContent(h, q = "") {
           ? ` · <a href="${escapeHtml(d.url)}" target="_blank" rel="noopener" style="color:var(--studio-accent); text-decoration:underline;">lihat rujukan</a>`
           : '';
         return `
-          <div class="takhrij-row takhrij-dorar takhrij-ilmiah-card" style="border-left: 3px solid var(--studio-accent); background: var(--studio-surface);">
-            <div style="display:flex; justify-content:space-between; gap:8px; align-items:center; flex-wrap:wrap;">
-              <div style="display:flex; align-items:center; gap:8px;">
-                <span class="badge" style="background:var(--studio-accent); color:var(--studio-bg); font-size:10px; font-weight:700; padding:2px 8px; border-radius:var(--radius-sm);">Takhrīj Ilmiah</span>
-                <strong class="t-accent" style="font-size:14px;">${escapeHtml(d.kitab || 'Kitab')}${d.nomor ? ' · No. ' + escapeHtml(d.nomor) : ''}</strong>
+          <div class="takhrij-row takhrij-dorar takhrij-ilmiah-card">
+            <div class="takhrij-card-head">
+              <div class="takhrij-book-title-wrap">
+                <span class="badge badge-takhrij-tag">Takhrīj Ilmiah</span>
+                <strong class="takhrij-book-title">${escapeHtml(d.kitab || 'Kitab')}${d.nomor ? ' · No. ' + escapeHtml(d.nomor) : ''}</strong>
               </div>
-              ${gradeTxt ? `<span class="badge ${getBadgeClass(gradeTxt)}" style="font-size:11px; font-weight:700; padding:2px 10px;">${escapeHtml(gradeTxt)}</span>` : ''}
+              ${gradeTxt ? `<span class="badge ${getBadgeClass(gradeTxt)} takhrij-grade-badge">${escapeHtml(gradeTxt)}</span>` : ''}
             </div>
-            ${d.muhaddith ? `<div style="margin-top:6px; font-size:12px; color:var(--studio-primary);">Penilai Mu‘tamad: <strong>${formatAcademicScholarName(d.muhaddith)}</strong></div>` : ''}
-            ${d.kutipan ? `<div style="margin-top:6px; font-size:12px; line-height:1.6; color:var(--studio-secondary); font-style:italic;">&ldquo;${escapeHtml(d.kutipan)}&rdquo;</div>` : ''}
-            <div style="margin-top:6px; font-size:11px; color:var(--studio-muted); display:flex; justify-content:space-between; align-items:center;">
+            ${d.muhaddith ? `<div class="takhrij-muhaddith">Penilai Mu‘tamad: <strong>${formatAcademicScholarName(d.muhaddith)}</strong></div>` : ''}
+            ${d.kutipan ? `<div class="takhrij-kutipan">&ldquo;${escapeHtml(d.kutipan)}&rdquo;</div>` : ''}
+            <div class="takhrij-footer">
               <span>Rujukan: <strong>dorar.net (Mausū‘at al-Aḥādīts)</strong>${rujukanHtml}</span>
-              <span style="font-size:10px; opacity:0.75;">Turāts Verifikasi</span>
+              <span class="takhrij-verif-tag">Turāts Verifikasi</span>
             </div>
           </div>`;
       }).join('');
@@ -4560,19 +4597,19 @@ function buildCardDetailContent(h, q = "") {
 
         return `
           <div class="mukhrij-item clickable-mukhrij takhrij-row takhrij-hitung-card" onclick="event.stopPropagation(); openHadithFromJelajah('${ph.id}', false)">
-            <div style="display:flex; justify-content:space-between; gap:10px; align-items:center; flex-wrap:wrap;">
-              <strong style="color: var(--studio-accent); font-size: 14px;">${otherBook}${noLabel}</strong>
-              <span style="display:flex; gap:8px; align-items:center;">
-                <span class="badge" style="background:var(--studio-deck); color:var(--studio-secondary); border:1px solid var(--studio-border); font-size:10px; font-weight:700; padding:2px 8px; white-space:nowrap;" title="Hasil Hitung Otomatis: Pencocokan redaksi teks matan oleh sistem komputasi">
+            <div class="takhrij-hitung-head">
+              <strong class="takhrij-book-title">${otherBook}${noLabel}</strong>
+              <div class="takhrij-action-controls-wrap">
+                <span class="badge badge-kemiripan" title="Hasil Hitung Otomatis: Pencocokan redaksi teks matan oleh sistem komputasi">
                   ${modeLabel}
                 </span>
-                <button onclick="event.stopPropagation(); openParallelCompare('${h.id}', '${ph.id}')" style="background:transparent; border:1px solid var(--studio-border); color:var(--studio-accent); border-radius: var(--radius-sm); padding:4px 10px; font-size:12px; font-weight:600; cursor:pointer;" title="Bandingkan redaksi matan berdampingan">Banding</button>
-                <span style="font-size: 12px; font-weight: 600; color: var(--studio-accent); white-space:nowrap;">Lihat &rarr;</span>
-              </span>
+                <button type="button" class="btn-takhrij-banding" onclick="event.stopPropagation(); openParallelCompare('${h.id}', '${ph.id}')" title="Bandingkan redaksi matan berdampingan">Banding</button>
+                <span class="takhrij-link-detail">Lihat &rarr;</span>
+              </div>
             </div>
-            <div style="font-size:12px; color:var(--studio-muted); margin-top:4px; font-weight:500;">${relSubtext}</div>
-            <div class="arabic" style="margin-top:8px; font-size:16px; line-height:2.2; color: var(--studio-primary);">${(ph.arabic || "").split(" ").slice(0,10).join(" ")}...</div>
-            <div style="margin-top:6px; font-size:13px; line-height:1.65; color: var(--studio-muted);">${snippet}</div>
+            <div class="takhrij-subtext">${relSubtext}</div>
+            <div class="arabic takhrij-matan-ar">${(ph.arabic || "").split(" ").slice(0,10).join(" ")}...</div>
+            <div class="takhrij-snippet">${snippet}</div>
           </div>`;
       }).join('');
     } else {

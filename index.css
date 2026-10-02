@@ -1619,9 +1619,9 @@ html.light-theme .sticky-search-container {
 }
 .tasyjir-zoom-reset { font-size: 14px; }
 .tasyjir-lang-toggle {
-  min-width: 82px;
+  min-width: 98px;
   padding: 0 10px;
-  font-size: 12px;
+  font-size: 11.5px;
   font-weight: 700;
   letter-spacing: 0.02em;
   background: var(--studio-surface);
@@ -1634,7 +1634,11 @@ html.light-theme .sticky-search-container {
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  gap: 4px;
+  gap: 5px;
+}
+.tasyjir-lang-icon {
+  color: var(--studio-accent);
+  flex-shrink: 0;
 }
 .tasyjir-lang-toggle:hover {
   border-color: var(--studio-accent);
@@ -1893,19 +1897,156 @@ html.light-theme .sticky-search-container {
   border: 1px solid var(--studio-border);
   border-radius: var(--radius-md);
   padding: 12px 14px;
-  margin-bottom: 8px;
+  margin-bottom: 10px;
   display: block;
+  box-sizing: border-box;
+  max-width: 100%;
 }
 .takhrij-row:last-child {
   margin-bottom: 0;
 }
 .takhrij-ilmiah-card {
-  border-left: 3px solid var(--studio-accent) !important;
+  border-left: 3.5px solid var(--studio-accent) !important;
   background: var(--studio-surface) !important;
 }
 .takhrij-hitung-card {
   background: var(--studio-deck);
   border: 1px solid var(--studio-border);
+}
+
+/* Header & Komponen Takhrīj Ilmiah */
+.takhrij-card-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+.takhrij-book-title-wrap {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-wrap: wrap;
+  min-width: 0;
+}
+.badge-takhrij-tag {
+  background: var(--studio-accent);
+  color: var(--studio-bg);
+  font-size: 10px;
+  font-weight: 700;
+  padding: 2px 8px;
+  border-radius: var(--radius-sm);
+  white-space: nowrap;
+}
+.takhrij-book-title {
+  color: var(--studio-accent);
+  font-size: 14px;
+  font-weight: 700;
+  overflow-wrap: anywhere;
+}
+.takhrij-grade-badge {
+  font-size: 11px;
+  font-weight: 700;
+  padding: 2px 10px;
+  white-space: nowrap;
+}
+.takhrij-muhaddith {
+  margin-top: 6px;
+  font-size: 12px;
+  color: var(--studio-primary);
+  overflow-wrap: anywhere;
+}
+.takhrij-kutipan {
+  margin-top: 6px;
+  font-size: 12px;
+  line-height: 1.6;
+  color: var(--studio-secondary);
+  font-style: italic;
+  overflow-wrap: anywhere;
+}
+.takhrij-footer {
+  margin-top: 8px;
+  font-size: 11px;
+  color: var(--studio-muted);
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 6px;
+  flex-wrap: wrap;
+}
+.takhrij-verif-tag {
+  font-size: 10px;
+  opacity: 0.75;
+}
+
+/* Header & Komponen Takhrīj Hitung */
+.takhrij-hitung-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+.takhrij-action-controls-wrap {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  flex-wrap: wrap;
+}
+.badge-kemiripan {
+  background: var(--studio-surface);
+  color: var(--studio-secondary);
+  border: 1px solid var(--studio-border);
+  font-size: 10px;
+  font-weight: 700;
+  padding: 3px 8px;
+  white-space: nowrap;
+}
+.btn-takhrij-banding {
+  background: transparent;
+  border: 1px solid var(--studio-border);
+  color: var(--studio-accent);
+  border-radius: var(--radius-sm);
+  padding: 4px 10px;
+  min-height: 32px;
+  font-size: 11.5px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.15s ease;
+  white-space: nowrap;
+}
+.btn-takhrij-banding:hover {
+  border-color: var(--studio-accent);
+  background: var(--studio-accent-subtle);
+}
+.takhrij-link-detail {
+  font-size: 12px;
+  font-weight: 700;
+  color: var(--studio-accent);
+  white-space: nowrap;
+}
+.takhrij-subtext {
+  font-size: 11.5px;
+  color: var(--studio-muted);
+  margin-top: 4px;
+  font-weight: 500;
+  overflow-wrap: anywhere;
+}
+.takhrij-matan-ar {
+  margin-top: 8px;
+  font-size: 17px;
+  line-height: 2.2;
+  color: var(--studio-primary);
+  direction: rtl;
+  text-align: right;
+  overflow-wrap: break-word;
+}
+.takhrij-snippet {
+  margin-top: 6px;
+  font-size: 12.5px;
+  line-height: 1.6;
+  color: var(--studio-muted);
+  overflow-wrap: anywhere;
 }
 .badge-hitung-otomatis {
   background: var(--studio-deck);
@@ -5472,14 +5613,49 @@ html.anim-js .orb-node.orb-enter-css {
     padding: 0 6px;
   }
   .tasyjir-lang-toggle {
-    min-width: 74px;
+    min-width: 88px;
     height: 34px;
     padding: 0 8px;
-    font-size: 11.5px;
+    font-size: 11px;
+    gap: 4px;
   }
   .tasyjir-zoom-val {
     min-width: 38px;
     font-size: 11px;
+  }
+
+  /* Layout Takhrīj Rapi di Layar HP (< 480px) */
+  .takhrij-row {
+    padding: 10px 12px;
+  }
+  .takhrij-card-head {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 6px;
+  }
+  .takhrij-hitung-head {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 6px;
+  }
+  .takhrij-action-controls-wrap {
+    width: 100%;
+    justify-content: space-between;
+    align-items: center;
+  }
+  .takhrij-sub-header {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 6px;
+  }
+  .btn-takhrij-banding {
+    padding: 4px 8px;
+    font-size: 11px;
+    min-height: 30px;
+  }
+  .badge-kemiripan {
+    font-size: 9.5px;
+    padding: 2px 6px;
   }
 }
 
