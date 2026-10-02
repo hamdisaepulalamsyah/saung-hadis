@@ -1,6 +1,6 @@
 // ==========================================================================
-// SAUNG HADIS · HIGH-PERFORMANCE BACKGROUND SEARCH WORKER (v185)
-// Executes Arabic & Indonesian FTS without blocking the main UI thread.
+// SAUNG HADIS · HIGH-PERFORMANCE BACKGROUND SEARCH WORKER (v186)
+// Executes Arabic, Root Words & Indonesian FTS without blocking UI thread.
 // ==========================================================================
 
 let HADIS_STORE = [];
@@ -11,11 +11,146 @@ function normalizeArabic(text) {
   if (typeof text !== 'string') text = String(text);
   return text
     .trim()
-    .replace(/[\u064B-\u0652]/g, "")
-    .replace(/[أإآ]/g, "ا")
-    .replace(/ى/g, "ي")
-    .replace(/ة/g, "ه")
+    .replace(/[\u064B-\u065F\u0670\u0640]/g, "")
+    .replace(/[أإآٱ]/g, "ا")
+    .replace(/[ى]/g, "ي")
+    .replace(/[ة]/g, "ه")
+    .replace(/ء/g, "ا")
+    .replace(/ئ/g, "ي")
+    .replace(/ؤ/g, "و")
     .toLowerCase();
+}
+
+function extractArabicRoot(word) {
+  let w = normalizeArabic(word).replace(/\s+/g, '');
+  if (!w || w.length < 3) return w;
+  if (w.length === 3) return w;
+
+  // 1. Awalan Panjang
+  if (w.startsWith('يست') || w.startsWith('تست') || w.startsWith('نست') || w.startsWith('است')) {
+    w = w.slice(3);
+  } else if (w.startsWith('وال') || w.startsWith('فال') || w.startsWith('كال') || w.startsWith('بال') || w.startsWith('ولل')) {
+    w = w.slice(3);
+  } else if (w.startsWith('ال') || w.startsWith('لل')) {
+    w = w.slice(2);
+  }
+
+  // 2. Akhiran Jamak / Dhomir
+  w = w.replace(/(هما|كما|تمو|تين|تان|يين)$/, '');
+  w = w.replace(/(هم|هن|كم|كن|ها|نا|ات|ون|ين|ان|وا)$/, '');
+  w = w.replace(/(ت|ه|ي|ك)$/, (m) => (w.length > 3 ? '' : m));
+
+  if (w.length === 3) return w;
+
+  // 3. Awalan Fi'il Mudhari' / Isim (ي, ت, ن, ا, م, س)
+  if (w.length >= 4 && /^[يتنامس]/.test(w)) {
+    if (w.startsWith('م') && w.length === 5 && w[3] === 'و') {
+      return w[1] + w[2] + w[4];
+    }
+    if (w.startsWith('م') && w[1] === 'ت' && w.length === 5) {
+      return w[2] + w[3] + w[4];
+    }
+    if (w.startsWith('م') && w.length === 4) {
+      return w.slice(1);
+    }
+    w = w.slice(1);
+  }
+
+  if (w.length === 3) return w;
+
+  // 4. Pola Sisipan Wazan
+  if (w[1] === 'ا' && w.length === 4) return w[0] + w.slice(2); // fa'il (katib -> ktb)
+  if (w[2] === 'ا' && w.length === 4) return w.slice(0, 2) + w[3]; // fa'al (kitab -> ktb)
+  if (w[2] === 'ي' && w.length === 4) return w.slice(0, 2) + w[3]; // fa'il (rahim -> rhm)
+  if (w[2] === 'و' && w.length === 4) return w.slice(0, 2) + w[3]; // fa'ul (ghafur -> ghfr)
+
+  if (w.length > 3 && w.includes('ا')) w = w.replace('ا', '');
+  if (w.length > 3 && w.includes('ي')) w = w.replace('ي', '');
+
+  return w.length >= 3 ? w.slice(0, 3) : w;
+}
+
+function buildArabicRootMatcher(query) {
+  if (!query) return null;
+  // Deteksi jika diawali perintah eksplisit akar kata
+  let cleanQ = query.trim();
+  const explicitMatch = cleanQ.match(/^(?:akar|root|jadzr|جذر)\s*[:=]?\s*(.+)$/i);
+  if (explicitMatch) cleanQ = explicitMatch[1].trim();
+
+  const norm = normalizeArabic(cleanQ);
+  if (!norm || norm.length < 2) return null;
+
+  // Abaikan jika berupa frasa panjang > 1 kata kecuali jika eksplisit
+  const words = norm.split(/\s+/);
+  if (words.length > 1 && !explicitMatch) return null;
+  const targetWord = words[0];
+
+  const root = extractArabicRoot(targetWord);
+  if (!root || root.length < 2 || root.length > 4) return null;
+
+  let r1 = root[0], r2 = root[1], r3 = root[2] || root[1];
+  const stems = [];
+
+  // 1. Mudha'af / Geminate (e.g. حج, حب, رد)
+  if (root.length === 2 || r2 === r3) {
+    const d = r1;
+    const r = r2;
+    stems.push(d + r);
+    stems.push(d + r + r);
+    stems.push('[يتنا]' + d + r);
+    stems.push('[يتنا]' + d + r + r);
+    stems.push(d + 'ا' + r);
+    stems.push('م' + d + r + 'و' + r);
+    stems.push('م' + d + r);
+    stems.push('ا?' + d + 'ت' + r);
+  }
+  // 2. Ajwaf / Hollow (e.g. صوم, توب, قول, بيع)
+  else if (r2 === 'و' || r2 === 'ي' || r2 === 'ا') {
+    stems.push(r1 + 'ا' + r3);
+    stems.push(r1 + r3 + '(?:ت|نا|تم)');
+    stems.push('[يتنا]' + r1 + '[وي]' + r3);
+    stems.push('[يتنا]' + r1 + 'ا' + r3);
+    stems.push(r1 + '[وي]' + r3);
+    stems.push(r1 + '[وي]ا' + r3);
+    stems.push(r1 + 'ا[ءي]' + r3);
+    stems.push('م' + r1 + '[وي]' + r3);
+    stems.push('(?:است|[يتنا]ست)' + r1 + 'ا?' + r3);
+  }
+  // 3. Naqis / Defective (e.g. دعو, هدي, صلو)
+  else if (r3 === 'و' || r3 === 'ي' || r3 === 'ا' || r3 === 'ى') {
+    stems.push(r1 + r2 + '[اوي]');
+    stems.push('[يتنا]' + r1 + r2 + '[اوي]?');
+    stems.push(r1 + 'ا' + r2 + '[ي]?');
+    stems.push(r1 + r2 + 'و[هة]');
+    stems.push(r1 + r2 + 'ا[هة]');
+  }
+  // 4. Salim / Regular Sound (e.g. كتب, رحم, نصح, علم, صدق, صبر)
+  else {
+    stems.push(r1 + r2 + r3);
+    stems.push(r1 + r2 + r3 + '(?:ت|وا|نا|تم)');
+    stems.push('[يتنا]' + r1 + r2 + r3);
+    stems.push('ا' + r1 + r2 + r3);
+    stems.push(r1 + 'ا' + r2 + r3);
+    stems.push('م' + r1 + r2 + 'و' + r3);
+    stems.push(r1 + r2 + 'ا' + r3);
+    stems.push(r1 + r2 + 'ي' + r3);
+    stems.push(r1 + r2 + 'و' + r3);
+    stems.push('ت' + r1 + r2 + 'ي' + r3);
+    stems.push('(?:است|[يتنا]ست)' + r1 + r2 + r3);
+    stems.push('(?:ت|[يتنا]ت)' + r1 + 'ا?' + r2 + r3);
+    stems.push('(?:ا|[يتنا])' + r1 + 'ت' + r2 + r3);
+  }
+
+  const prefix = '(?:[وفبلك]|ال|لل|كال|فال|وال|بال)?';
+  const suffix = '(?:ان|ين|ون|ات|تم|وا|نا|ها|هم|هن|كم|كن|ه|ي|ك|ة)?';
+  const pattern = new RegExp('(?:^|[\\s،.؟!:;])' + prefix + '(?:' + stems.join('|') + ')' + suffix + '(?=[\\s،.؟!:;]|$)', 'i');
+
+  return {
+    root: root,
+    displayRoot: [r1, r2, r3].join(' - '),
+    regex: pattern,
+    isExplicit: !!explicitMatch
+  };
 }
 
 function normalizeIndonesian(text) {
@@ -70,10 +205,13 @@ function parseBookNumberQuery(q) {
   return null;
 }
 
-function hitungSkorRelevansi(h, isExactBookNum) {
+function hitungSkorRelevansi(h, isExactBookNum, isRootMatch) {
   var s = 0;
   if (isExactBookNum) {
     s += 50000;
+  }
+  if (isRootMatch) {
+    s += 800;
   }
   var no = null;
   var src = h.sources || [];
@@ -104,9 +242,9 @@ self.addEventListener('message', (event) => {
   }
 
   if (data.type === 'SEARCH') {
-    const { query, filter, searchId } = data;
+    const { query, filter, searchId, rootOnly } = data;
     if (!query) {
-      self.postMessage({ type: 'SEARCH_RESULTS', searchId, resultIds: [], total: 0 });
+      self.postMessage({ type: 'SEARCH_RESULTS', searchId, resultIds: [], total: 0, rootInfo: null });
       return;
     }
 
@@ -116,6 +254,7 @@ self.addEventListener('message', (event) => {
     const hasIndonesian = !hasArabic || /[a-zA-Z0-9]/.test(query);
     const activeFilter = filter || 'all';
     const bookNumQuery = parseBookNumberQuery(query);
+    const rootMatcher = buildArabicRootMatcher(query);
 
     const matchedIds = [];
     const matchedScores = [];
@@ -132,6 +271,7 @@ self.addEventListener('message', (event) => {
 
       let matchQ = false;
       let isExactBookNum = false;
+      let isRootMatch = false;
 
       // 1. Pencocokan eksak pola nomor / kitab+nomor
       if (bookNumQuery && h.sources && h.sources.length > 0) {
@@ -167,6 +307,15 @@ self.addEventListener('message', (event) => {
         }
       }
 
+      // 2b. Pencocokan Akar Kata Arab (Tasyrif / Root Words Matcher)
+      if (!matchQ && rootMatcher) {
+        const arText = h._normArabic || (h.arabic ? normalizeArabic(h.arabic) : '') || (FTS_STORE && FTS_STORE[h.id] && FTS_STORE[h.id][0] ? FTS_STORE[h.id][0] : '');
+        if (arText && rootMatcher.regex.test(arText)) {
+          matchQ = true;
+          isRootMatch = true;
+        }
+      }
+
       // 3. Pencocokan teks Indonesia
       if (!matchQ && hasIndonesian && normIdQ) {
         if (h._normTerjemah && h._normTerjemah.includes(normIdQ)) {
@@ -198,7 +347,7 @@ self.addEventListener('message', (event) => {
           if (!matchF) continue;
         }
         matchedIds.push(h.id);
-        matchedScores.push(hitungSkorRelevansi(h, isExactBookNum));
+        matchedScores.push(hitungSkorRelevansi(h, isExactBookNum, isRootMatch));
       }
     }
 
@@ -214,7 +363,12 @@ self.addEventListener('message', (event) => {
       type: 'SEARCH_RESULTS',
       searchId,
       resultIds: matchedIds,
-      total: matchedIds.length
+      total: matchedIds.length,
+      rootInfo: rootMatcher ? {
+        root: rootMatcher.root,
+        displayRoot: rootMatcher.displayRoot,
+        isExplicit: rootMatcher.isExplicit
+      } : null
     });
   }
 });

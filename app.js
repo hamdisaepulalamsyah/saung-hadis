@@ -699,6 +699,8 @@ let activePage = 'beranda';
 let activeFilter = 'all';
 let currentSearchResults = [];
 let currentSearchPage = 1;
+let currentRootInfo = null;
+let isRootSearchMode = false;
 
 // ==========================================================================
 // BACKGROUND SEARCH WORKER ORCHESTRATION (Epik 1.4)
@@ -764,7 +766,7 @@ function initSearchWorker() {
   if (typeof Worker === 'undefined') return;
   try {
     if (searchWorker) return;
-    searchWorker = new Worker(getAppRoot() + 'searchWorker.js?v=185');
+    searchWorker = new Worker(getAppRoot() + 'searchWorker.js?v=186');
     searchWorker.onmessage = function(event) {
       const data = event.data;
       if (!data) return;
@@ -792,6 +794,8 @@ function initSearchWorker() {
         if (searchFallbackTimer) { clearTimeout(searchFallbackTimer); searchFallbackTimer = 0; }
         const container = document.getElementById('results-container');
         const loadingView = document.getElementById('loading-view');
+
+        currentRootInfo = data.rootInfo || null;
 
         const results = [];
         for (let i = 0; i < data.resultIds.length; i++) {
@@ -3138,11 +3142,133 @@ function normalizeArabic(text) {
   if (typeof text !== 'string') text = String(text);
   return text
     .trim()
-    .replace(/[\u064B-\u0652]/g, "") // Remove all Arabic tashkeel (fathah, dhummah, kasrah, sukun, shaddah, tanween)
-    .replace(/[أإآ]/g, "ا")         // Normalize Alif variations to plain Alif
-    .replace(/ى/g, "ي")             // Normalize Ya/Alif Maqsura
-    .replace(/ة/g, "ه")             // Normalize Ta Marbuta to Haa
+    .replace(/[\u064B-\u065F\u0670\u0640]/g, "") // Remove all Arabic tashkeel
+    .replace(/[أإآٱ]/g, "ا")         // Normalize Alif variations to plain Alif
+    .replace(/[ى]/g, "ي")             // Normalize Ya/Alif Maqsura
+    .replace(/[ة]/g, "ه")             // Normalize Ta Marbuta to Haa
+    .replace(/ء/g, "ا")
+    .replace(/ئ/g, "ي")
+    .replace(/ؤ/g, "و")
     .toLowerCase();
+}
+
+function extractArabicRoot(word) {
+  let w = normalizeArabic(word).replace(/\s+/g, '');
+  if (!w || w.length < 3) return w;
+  if (w.length === 3) return w;
+
+  if (w.startsWith('يست') || w.startsWith('تست') || w.startsWith('نست') || w.startsWith('است')) {
+    w = w.slice(3);
+  } else if (w.startsWith('وال') || w.startsWith('فال') || w.startsWith('كال') || w.startsWith('بال') || w.startsWith('ولل')) {
+    w = w.slice(3);
+  } else if (w.startsWith('ال') || w.startsWith('لل')) {
+    w = w.slice(2);
+  }
+
+  w = w.replace(/(هما|كما|تمو|تين|تان|يين)$/, '');
+  w = w.replace(/(هم|هن|كم|كن|ها|نا|ات|ون|ين|ان|وا)$/, '');
+  w = w.replace(/(ت|ه|ي|ك)$/, (m) => (w.length > 3 ? '' : m));
+
+  if (w.length === 3) return w;
+
+  if (w.length >= 4 && /^[يتنامس]/.test(w)) {
+    if (w.startsWith('م') && w.length === 5 && w[3] === 'و') {
+      return w[1] + w[2] + w[4];
+    }
+    if (w.startsWith('م') && w[1] === 'ت' && w.length === 5) {
+      return w[2] + w[3] + w[4];
+    }
+    if (w.startsWith('م') && w.length === 4) {
+      return w.slice(1);
+    }
+    w = w.slice(1);
+  }
+
+  if (w.length === 3) return w;
+
+  if (w[1] === 'ا' && w.length === 4) return w[0] + w.slice(2);
+  if (w[2] === 'ا' && w.length === 4) return w.slice(0, 2) + w[3];
+  if (w[2] === 'ي' && w.length === 4) return w.slice(0, 2) + w[3];
+  if (w[2] === 'و' && w.length === 4) return w.slice(0, 2) + w[3];
+
+  if (w.length > 3 && w.includes('ا')) w = w.replace('ا', '');
+  if (w.length > 3 && w.includes('ي')) w = w.replace('ي', '');
+
+  return w.length >= 3 ? w.slice(0, 3) : w;
+}
+
+function buildArabicRootMatcher(query) {
+  if (!query) return null;
+  let cleanQ = query.trim();
+  const explicitMatch = cleanQ.match(/^(?:akar|root|jadzr|جذر)\s*[:=]?\s*(.+)$/i);
+  if (explicitMatch) cleanQ = explicitMatch[1].trim();
+
+  const norm = normalizeArabic(cleanQ);
+  if (!norm || norm.length < 2) return null;
+
+  const words = norm.split(/\s+/);
+  if (words.length > 1 && !explicitMatch) return null;
+  const targetWord = words[0];
+
+  const root = extractArabicRoot(targetWord);
+  if (!root || root.length < 2 || root.length > 4) return null;
+
+  let r1 = root[0], r2 = root[1], r3 = root[2] || root[1];
+  const stems = [];
+
+  if (root.length === 2 || r2 === r3) {
+    const d = r1;
+    const r = r2;
+    stems.push(d + r);
+    stems.push(d + r + r);
+    stems.push('[يتنا]' + d + r);
+    stems.push('[يتنا]' + d + r + r);
+    stems.push(d + 'ا' + r);
+    stems.push('م' + d + r + 'و' + r);
+    stems.push('م' + d + r);
+    stems.push('ا?' + d + 'ت' + r);
+  } else if (r2 === 'و' || r2 === 'ي' || r2 === 'ا') {
+    stems.push(r1 + 'ا' + r3);
+    stems.push(r1 + r3 + '(?:ت|نا|تم)');
+    stems.push('[يتنا]' + r1 + '[وي]' + r3);
+    stems.push('[يتنا]' + r1 + 'ا' + r3);
+    stems.push(r1 + '[وي]' + r3);
+    stems.push(r1 + '[وي]ا' + r3);
+    stems.push(r1 + 'ا[ءي]' + r3);
+    stems.push('م' + r1 + '[وي]' + r3);
+    stems.push('(?:است|[يتنا]ست)' + r1 + 'ا?' + r3);
+  } else if (r3 === 'و' || r3 === 'ي' || r3 === 'ا' || r3 === 'ى') {
+    stems.push(r1 + r2 + '[اوي]');
+    stems.push('[يتنا]' + r1 + r2 + '[اوي]?');
+    stems.push(r1 + 'ا' + r2 + '[ي]?');
+    stems.push(r1 + r2 + 'و[هة]');
+    stems.push(r1 + r2 + 'ا[هة]');
+  } else {
+    stems.push(r1 + r2 + r3);
+    stems.push(r1 + r2 + r3 + '(?:ت|وا|نا|تم)');
+    stems.push('[يتنا]' + r1 + r2 + r3);
+    stems.push('ا' + r1 + r2 + r3);
+    stems.push(r1 + 'ا' + r2 + r3);
+    stems.push('م' + r1 + r2 + 'و' + r3);
+    stems.push(r1 + r2 + 'ا' + r3);
+    stems.push(r1 + r2 + 'ي' + r3);
+    stems.push(r1 + r2 + 'و' + r3);
+    stems.push('ت' + r1 + r2 + 'ي' + r3);
+    stems.push('(?:است|[يتنا]ست)' + r1 + r2 + r3);
+    stems.push('(?:ت|[يتنا]ت)' + r1 + 'ا?' + r2 + r3);
+    stems.push('(?:ا|[يتنا])' + r1 + 'ت' + r2 + r3);
+  }
+
+  const prefix = '(?:[وفبلك]|ال|لل|كال|فال|وال|بال)?';
+  const suffix = '(?:ان|ين|ون|ات|تم|وا|نا|ها|هم|هن|كم|كن|ه|ي|ك|ة)?';
+  const pattern = new RegExp('(?:^|[\\s،.؟!:;])' + prefix + '(?:' + stems.join('|') + ')' + suffix + '(?=[\\s،.؟!:;]|$)', 'i');
+
+  return {
+    root: root,
+    displayRoot: [r1, r2, r3].join(' - '),
+    regex: pattern,
+    isExplicit: !!explicitMatch
+  };
 }
 
 function normalizeIndonesian(text) {
@@ -3288,6 +3414,29 @@ function setFilter(el, val) {
   const searchVal = searchEl ? searchEl.value.trim() : '';
   if (searchVal) {
     runSearch(searchVal);
+  }
+}
+
+function toggleRootSearch(event) {
+  if (event) {
+    event.preventDefault();
+    event.stopPropagation();
+  }
+  isRootSearchMode = !isRootSearchMode;
+  document.querySelectorAll('.root-trigger-btn').forEach(btn => {
+    if (isRootSearchMode) btn.classList.add('active');
+    else btn.classList.remove('active');
+  });
+
+  const searchEl = (document.getElementById('q-search') && document.getElementById('q-search').value.trim())
+    ? document.getElementById('q-search')
+    : document.getElementById('q-home');
+  const qVal = searchEl ? searchEl.value.trim() : '';
+
+  if (qVal) {
+    runSearch(qVal);
+  } else {
+    showToast(isRootSearchMode ? 'Mode Akar Kata Arab (Tasyrīf): Aktif' : 'Mode Akar Kata Arab: Nonaktif');
   }
 }
 
@@ -3467,6 +3616,12 @@ function runSearchMainThread(q) {
       const hasArabic = /[\u0600-\u06FF]/.test(q);
       const hasIndonesian = !hasArabic || /[a-zA-Z0-9]/.test(q);
       const bookNumQuery = parseBookNumberQuery(q);
+      const rootMatcher = buildArabicRootMatcher(q);
+      currentRootInfo = rootMatcher ? {
+        root: rootMatcher.root,
+        displayRoot: rootMatcher.displayRoot,
+        isExplicit: rootMatcher.isExplicit
+      } : null;
       
       const matchedScores = [];
       const filtered = [];
@@ -3475,6 +3630,7 @@ function runSearchMainThread(q) {
         const h = HADIS_DB[i];
         let matchQ = !q;
         let isExactBookNum = false;
+        let isRootMatch = false;
 
         if (q) {
           // 1. Pencocokan eksak pola nomor / kitab+nomor
@@ -3511,6 +3667,15 @@ function runSearchMainThread(q) {
             }
           }
 
+          // 2b. Pencocokan Akar Kata Arab (Tasyrif / Root Words)
+          if (!matchQ && rootMatcher) {
+            const arText = h._normArabic || (h.arabic ? normalizeArabic(h.arabic) : '') || '';
+            if (arText && rootMatcher.regex.test(arText)) {
+              matchQ = true;
+              isRootMatch = true;
+            }
+          }
+
           // 3. Pencocokan teks Indonesia
           if (!matchQ && hasIndonesian && normIdQ) {
             if (h._normTerjemah && h._normTerjemah.includes(normIdQ)) {
@@ -3544,6 +3709,7 @@ function runSearchMainThread(q) {
         if (matchQ && matchF) {
           filtered.push(h);
           var sc = isExactBookNum ? 10000 : 0;
+          if (isRootMatch) sc += 800;
           var no = null;
           var src = h.sources || [];
           for (var k = 0; k < src.length; k++) {
@@ -3675,7 +3841,11 @@ function renderResults(container) {
     return;
   }
 
-  const header = `<div class="section-label">${currentSearchResults.length} Hadis Ditemukan untuk: "${currentSearchQuery}"</div>`;
+  let rootBadgeHtml = '';
+  if (currentRootInfo && currentRootInfo.displayRoot) {
+    rootBadgeHtml = ` <span class="root-badge" title="Pencarian Berdasarkan Akar Kata (Tasyrīf / Jadzr)"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><circle cx="12" cy="5" r="3"/><path d="M12 2v13"/><path d="M12 15c-3 0-7 3-7 7"/><path d="M12 15c3 0 7 3 7 7"/></svg> Akar: ${escapeHtml(currentRootInfo.displayRoot)}</span>`;
+  }
+  const header = `<div class="section-label">${currentSearchResults.length} Hadis Ditemukan untuk: "${escapeHtml(currentSearchQuery)}"${rootBadgeHtml}</div>`;
   
   const endIdx = currentSearchPage * SEARCH_PAGE_SIZE;
   const paginatedData = currentSearchResults.slice(0, endIdx);

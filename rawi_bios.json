@@ -197072,5 +197072,365 @@
     "penilaian": "",
     "peran": "Perawi Hadis",
     "harf_id": 100020
+  },
+  "518": {
+    "name": "Ayyūb as-Sakhtiyānī",
+    "arabic": "أيوب بن أبي تميمة كيسان السختياني",
+    "bio": "أيوب بن أبي تميمة كيسان (Kunyah: أبو بكر ويقال أبو عثمان) (Laqab: الحافظ) (Nasab: الحافظ السختياني البصري العذري مولاهم الطهوي مولاهم كان مولى لعنزة وقيل كان مولى لتميم) | Thabaqat ke-5 (Ṣighār at-Tābi'īn / Tabi'in Termuda) | Wafat: 130 H | Negeri Tinggal: البصرة | Penilaian Ulama: Ibnu Hajar (Taqrībut Tahdhīb): ثقة ثبت حجة ، من كبار الفقهاء العباد — Tsiqah (Sangat Terpercaya & Kredibel) | Adz-Dzahabi (al-Kāsyif): الإمام ، وقال شعبة : ما رأيت مثله ، كان سيد الفقهاء",
+    "source": "harf_nouns_batch_c9",
+    "tabaqa": "Thabaqat ke-5 (Ṣighār at-Tābi'īn / Tabi'in Termuda)",
+    "jarh": "Ibnu Hajar (Taqrībut Tahdhīb): ثقة ثبت حجة ، من كبار الفقهاء العباد — Tsiqah (Sangat Terpercaya & Kredibel) | Adz-Dzahabi (al-Kāsyif): الإمام ، وقال شعبة : ما رأيت مثله ، كان سيد الفقهاء"
+  },
+  "513": {
+    "name": "Abū ‘Awānah al-Waḍḍāḥ ibn ‘Abdillāh",
+    "arabic": "الوضاح بن عبد الله اليشكري أبو عوانة",
+    "bio": "الوضاح بن عبد الله (Kunyah: أبو عوانة) (Nasab: اليشكري الواسطي البزاز البصري المهلبي مولاهم الجرجاني مولاهم مولى لبني المقرن ويقال الكندي) | Thabaqat ke-7 (Kibār Atbā' at-Tābi'īn / Tabi'ut Tabi'in Senior) | Wafat: 175 H | Negeri Wafat: البصرة | Negeri Tinggal: واسط ، البصرة | Penilaian Ulama: Ibnu Hajar (Taqrībut Tahdhīb): ثقة ثبت ، من السابعة — Tsiqah (Sangat Terpercaya & Kredibel) | Adz-Dzahabi (al-Kāsyif): ثقة متقن لكتابه",
+    "source": "harf_nouns_batch_c9",
+    "tabaqa": "Thabaqat ke-7 (Kibār Atbā' at-Tābi'īn / Tabi'ut Tabi'in Senior)",
+    "jarh": "Ibnu Hajar (Taqrībut Tahdhīb): ثقة ثبت ، من السابعة — Tsiqah (Sangat Terpercaya & Kredibel) | Adz-Dzahabi (al-Kāsyif): ثقة متقن لكتابه"
+  },
+  "10442": {
+    "name": "Al-A‘masy Sulaymān ibn Mihrān",
+    "arabic": "سليمان بن مهران الأعمش",
+    "bio": "سليمان بن مهران (Kunyah: أبو محمد) (Laqab: الأعمش الحافظ شيخ الإسلام) (Nasab: الحافظ الأسدي الكاهلي مولاهم الكوفي يقال إن أصله من طبرستان ويقال الدباوندي) | Thabaqat ke-5 (Ṣighār at-Tābi'īn / Tabi'in Termuda) | Wafat: 147 H | Negeri Tinggal: الكوفة | Penilaian Ulama: Ibnu Hajar (Taqrībut Tahdhīb): ثقة حافظ , عارف بالقراءات ورع  لكنه يدلس — Tsiqah (Sangat Terpercaya & Kredibel) | Adz-Dzahabi (al-Kāsyif): الحافظ ،  أحد الأعلام",
+    "source": "harf_nouns_batch_c9",
+    "tabaqa": "Thabaqat ke-5 (Ṣighār at-Tābi'īn / Tabi'in Termuda)",
+    "jarh": "Ibnu Hajar (Taqrībut Tahdhīb): ثقة حافظ , عارف بالقراءات ورع  لكنه يدلس — Tsiqah (Sangat Terpercaya & Kredibel) | Adz-Dzahabi (al-Kāsyif): الحافظ ،  أحد الأعلام"
+  },
+  "10483": {
+    "name": "Syu‘bah ibn al-Ḥajjāj",
+    "arabic": "شعبة بن الحجاج بن الورد العتكي",
+    "bio": "شعبة بن الحجاج بن الورد (Kunyah: أبو بسطام) (Laqab: الحافظ) (Nasab: الحافظ العتكي الأزدي مولاهم البجلي الواسطي الأصل ثم البصري) | Thabaqat ke-7 (Kibār Atbā' at-Tābi'īn / Tabi'ut Tabi'in Senior) | Wafat: 160 H | Negeri Wafat: البصرة | Negeri Tinggal: البصرة | Penilaian Ulama: Ibnu Hajar (Taqrībut Tahdhīb): ثقة حافظ , متقن — Tsiqah (Sangat Terpercaya & Kredibel) | Adz-Dzahabi (al-Kāsyif): أمير المؤمنين في الحديث , ثبت حجة ويخطئ في الأسماء قليلا",
+    "source": "harf_nouns_batch_c9",
+    "tabaqa": "Thabaqat ke-7 (Kibār Atbā' at-Tābi'īn / Tabi'ut Tabi'in Senior)",
+    "jarh": "Ibnu Hajar (Taqrībut Tahdhīb): ثقة حافظ , متقن — Tsiqah (Sangat Terpercaya & Kredibel) | Adz-Dzahabi (al-Kāsyif): أمير المؤمنين في الحديث , ثبت حجة ويخطئ في الأسماء قليلا"
+  },
+  "132": {
+    "name": "Mujāhid ibn Jabr al-Makkī",
+    "arabic": "مجاهد بن جبر المكي",
+    "bio": "مجاهد بن جبر ويقال ابن جبير والأول أصح (Kunyah: أبو الحجاج وقيل أبو محمد) (Nasab: المخزومي مولاهم المكي المقري القرشي) | Thabaqat ke-3 (Awsāṭ at-Tābi'īn / Tabi'in Pertengahan) | Wafat: 100 H | Negeri Wafat: مكة | Negeri Tinggal: الكوفة ، مصر | Penilaian Ulama: Ibnu Hajar (Taqrībut Tahdhīb): ثقة ، إمام في التفسير وفي العلم — Tsiqah (Sangat Terpercaya & Kredibel) | Adz-Dzahabi (al-Kāsyif): إمام في القراءة والتفسير ، حجة",
+    "source": "harf_nouns_batch_c9",
+    "tabaqa": "Thabaqat ke-3 (Awsāṭ at-Tābi'īn / Tabi'in Pertengahan)",
+    "jarh": "Ibnu Hajar (Taqrībut Tahdhīb): ثقة ، إمام في التفسير وفي العلم — Tsiqah (Sangat Terpercaya & Kredibel) | Adz-Dzahabi (al-Kāsyif): إمام في القراءة والتفسير ، حجة"
+  },
+  "245": {
+    "name": "‘Affān ibn Muslim ash-Shaffār",
+    "arabic": "عفان بن مسلم بن عبد الله الصفار",
+    "bio": "عفان بن مسلم بن عبد الله (Kunyah: أبو عثمان) (Nasab: البصري الباهلي الأنصاري الصفار) | Thabaqat ke-10 (Murid Tabi'ut Tabi'in Senior) | Wafat: 219 H | Negeri Wafat: بغداد | Negeri Tinggal: بغداد | Penilaian Ulama: Ibnu Hajar (Taqrībut Tahdhīb): ثقة ثبت — Tsiqah Tsabat (Puncak Kredibilitas & Kokoh Hafalannya) | Adz-Dzahabi (al-Kāsyif): وكان ثبتا في أحكام الجرح والتعديل",
+    "source": "harf_nouns_batch_c9",
+    "tabaqa": "Thabaqat ke-10 (Murid Tabi'ut Tabi'in Senior)",
+    "jarh": "Ibnu Hajar (Taqrībut Tahdhīb): ثقة ثبت — Tsiqah Tsabat (Puncak Kredibilitas & Kokoh Hafalannya) | Adz-Dzahabi (al-Kāsyif): وكان ثبتا في أحكام الجرح والتعديل"
+  },
+  "934": {
+    "name": "Sālim ibn ‘Abdillāh ibn ‘Umar",
+    "arabic": "سالم بن عبد الله بن عمر بن الخطاب",
+    "bio": "سالم بن عبد الله بن عمر بن الخطاب (Kunyah: أبو عمر ويقال أبو عبد الله ويقال أبو عبيد الله ويقال أبو المنذر) (Nasab: العدوي القرشي المدني) | Thabaqat ke-3 (Awsāṭ at-Tābi'īn / Tabi'in Pertengahan) | Wafat: 105 H | Negeri Wafat: المدينة | Penilaian Ulama: Ibnu Hajar (Taqrībut Tahdhīb): كان ثبتا عابدا فاضلا ، كان يشبه بأبيه في الهدي والسمت | Adz-Dzahabi (al-Kāsyif): أحد فقهاء التابعين",
+    "source": "harf_nouns_batch_c9",
+    "tabaqa": "Thabaqat ke-3 (Awsāṭ at-Tābi'īn / Tabi'in Pertengahan)",
+    "jarh": "Ibnu Hajar (Taqrībut Tahdhīb): كان ثبتا عابدا فاضلا ، كان يشبه بأبيه في الهدي والسمت | Adz-Dzahabi (al-Kāsyif): أحد فقهاء التابعين"
+  },
+  "553": {
+    "name": "Al-A‘raj ‘Abd ar-Raḥmān ibn Hurmuz",
+    "arabic": "عبد الرحمن بن هرمز الأعرج",
+    "bio": "عبد الرحمن بن هرمز (Kunyah: أبو محمد أبو داود وقيل أبو حازم) (Laqab: الأعرج) (Nasab: الأعرج المدني المطلبي مولاهم) | Thabaqat ke-3 (Awsāṭ at-Tābi'īn / Tabi'in Pertengahan) | Wafat: 110 H | Negeri Wafat: الإسكندرية | Negeri Tinggal: المدينة | Penilaian Ulama: Ibnu Hajar (Taqrībut Tahdhīb): ثقة ثبت عالم — Tsiqah (Sangat Terpercaya & Kredibel)",
+    "source": "harf_nouns_batch_c9",
+    "tabaqa": "Thabaqat ke-3 (Awsāṭ at-Tābi'īn / Tabi'in Pertengahan)",
+    "jarh": "Ibnu Hajar (Taqrībut Tahdhīb): ثقة ثبت عالم — Tsiqah (Sangat Terpercaya & Kredibel)"
+  },
+  "488": {
+    "name": "Maḥmūd ibn Ghaylān",
+    "arabic": "محمود بن غيلان العدوي",
+    "bio": "محمود بن غيلان (Kunyah: أبو أحمد وقال ابن حبان أبو محمد) (Laqab: الحافظ) (Nasab: الحافظ العدوي مولاهم المروزي) | Thabaqat ke-10 (Murid Tabi'ut Tabi'in Senior) | Wafat: 239 H | Negeri Tinggal: بغداد | Penilaian Ulama: Ibnu Hajar (Taqrībut Tahdhīb): ثقة — Tsiqah (Sangat Terpercaya & Kredibel) | Adz-Dzahabi (al-Kāsyif): الحافظ",
+    "source": "harf_nouns_batch_c9",
+    "tabaqa": "Thabaqat ke-10 (Murid Tabi'ut Tabi'in Senior)",
+    "jarh": "Ibnu Hajar (Taqrībut Tahdhīb): ثقة — Tsiqah (Sangat Terpercaya & Kredibel) | Adz-Dzahabi (al-Kāsyif): الحافظ"
+  },
+  "667": {
+    "name": "Husyaym ibn Basyīr",
+    "arabic": "هشيم بن بشير الواسطي",
+    "bio": "هشيم بن بشير بن أبي خازم القاسم بن دينار (Kunyah: أبو معاوية) (Nasab: السليمي مولاهم الواسطي البلخي الأصل قيل إنه بخاري الأصل) | Thabaqat ke-7 (Kibār Atbā' at-Tābi'īn / Tabi'ut Tabi'in Senior) | Wafat: 181 H | Negeri Wafat: بغداد | Negeri Tinggal: الكوفة ، البصرة ، بغداد | Penilaian Ulama: Ibnu Hajar (Taqrībut Tahdhīb): ثقة ثبت كثير التدليس والإرسال الخفي — Tsiqah (Sangat Terpercaya & Kredibel) | Adz-Dzahabi (al-Kāsyif): إمام ثقة مدلس",
+    "source": "harf_nouns_batch_c9",
+    "tabaqa": "Thabaqat ke-7 (Kibār Atbā' at-Tābi'īn / Tabi'ut Tabi'in Senior)",
+    "jarh": "Ibnu Hajar (Taqrībut Tahdhīb): ثقة ثبت كثير التدليس والإرسال الخفي — Tsiqah (Sangat Terpercaya & Kredibel) | Adz-Dzahabi (al-Kāsyif): إمام ثقة مدلس"
+  },
+  "2161": {
+    "name": "‘Āmir ibn Syarāḥīl asy-Sya‘bī",
+    "arabic": "عامر بن شراحيل الشعبي",
+    "bio": "عامر بن شراحيل وقيل ابن عبد الله بن شراحيل وقيل ابن شراحيل بن عبد (Kunyah: أبو عمرو) (Nasab: الشعبي الحميري الكوفي الهمداني الكباري) | Thabaqat ke-3 (Awsāṭ at-Tābi'īn / Tabi'in Pertengahan) | Wafat: 103 H | Negeri Tinggal: الكوفة | Penilaian Ulama: Ibnu Hajar (Taqrībut Tahdhīb): ثقة ، مشهور ، فقيه فاضل — Tsiqah (Sangat Terpercaya & Kredibel) | Adz-Dzahabi (al-Kāsyif): أحد الأعلام",
+    "source": "harf_nouns_batch_c9",
+    "tabaqa": "Thabaqat ke-3 (Awsāṭ at-Tābi'īn / Tabi'in Pertengahan)",
+    "jarh": "Ibnu Hajar (Taqrībut Tahdhīb): ثقة ، مشهور ، فقيه فاضل — Tsiqah (Sangat Terpercaya & Kredibel) | Adz-Dzahabi (al-Kāsyif): أحد الأعلام"
+  },
+  "426": {
+    "name": "‘Alī ibn Ḥujr as-Sa‘dī",
+    "arabic": "علي بن حجر بن إياس السعدي",
+    "bio": "علي بن حجر بن إياس بن مقاتل بن مخادش بن مشمرج بن خالد (Kunyah: أبو الحسن) (Laqab: الحافظ) (Nasab: السعدي المروزي الحافظ الزرزمي العبشمي) | Thabaqat ke-9 (Ṣighār Atbā' at-Tābi'īn / Tabi'ut Tabi'in Termuda) | Wafat: 244 H | Negeri Wafat: زرزم قرية بمرو | Negeri Tinggal: بغداد ، مرو ، قرية زرزم ، خراسان | Penilaian Ulama: Ibnu Hajar (Taqrībut Tahdhīb): ثقة حافظ — Tsiqah Hafizh (Terpercaya & Penghafal Ulung) | Adz-Dzahabi (al-Kāsyif): قال النسائي : ثقة مأمون حافظ",
+    "source": "harf_nouns_batch_c9",
+    "tabaqa": "Thabaqat ke-9 (Ṣighār Atbā' at-Tābi'īn / Tabi'ut Tabi'in Termuda)",
+    "jarh": "Ibnu Hajar (Taqrībut Tahdhīb): ثقة حافظ — Tsiqah Hafizh (Terpercaya & Penghafal Ulung) | Adz-Dzahabi (al-Kāsyif): قال النسائي : ثقة مأمون حافظ"
+  },
+  "3883": {
+    "name": "‘Abd ar-Razzāq ibn Hammām ash-Shan‘ānī",
+    "arabic": "عبد الرزاق بن همام بن نافع الصنعاني",
+    "bio": "عبد الرزاق بن همام بن نافع (Kunyah: أبو بكر) (Laqab: الحافظ) (Nasab: الحافظ اليماني الصنعاني الحميري مولاهم) | Thabaqat ke-9 (Ṣighār Atbā' at-Tābi'īn / Tabi'ut Tabi'in Termuda) | Wafat: 211 H | Negeri Wafat: اليمن | Negeri Tinggal: صنعاء | Penilaian Ulama: Ibnu Hajar (Taqrībut Tahdhīb): ثقة حافظ مصنف شهير ، عمي في آخر عمره فتغير ، وكان يتشيع — Tsiqah (Sangat Terpercaya & Kredibel) | Adz-Dzahabi (al-Kāsyif): الحافظ ، أحد الأعلام ، صنف التصانيف",
+    "source": "harf_nouns_batch_c9",
+    "tabaqa": "Thabaqat ke-9 (Ṣighār Atbā' at-Tābi'īn / Tabi'ut Tabi'in Termuda)",
+    "jarh": "Ibnu Hajar (Taqrībut Tahdhīb): ثقة حافظ مصنف شهير ، عمي في آخر عمره فتغير ، وكان يتشيع — Tsiqah (Sangat Terpercaya & Kredibel) | Adz-Dzahabi (al-Kāsyif): الحافظ ، أحد الأعلام ، صنف التصانيف"
+  },
+  "1776": {
+    "name": "‘Abd ar-Razzāq ibn Hammām ash-Shan‘ānī",
+    "arabic": "عبد الرزاق بن همام بن نافع الصنعاني",
+    "bio": "عبد الرزاق بن همام بن نافع (Kunyah: أبو بكر) (Laqab: الحافظ) (Nasab: الحافظ اليماني الصنعاني الحميري مولاهم) | Thabaqat ke-9 (Ṣighār Atbā' at-Tābi'īn / Tabi'ut Tabi'in Termuda) | Wafat: 211 H | Negeri Wafat: اليمن | Negeri Tinggal: صنعاء | Penilaian Ulama: Ibnu Hajar (Taqrībut Tahdhīb): ثقة حافظ مصنف شهير ، عمي في آخر عمره فتغير ، وكان يتشيع — Tsiqah (Sangat Terpercaya & Kredibel) | Adz-Dzahabi (al-Kāsyif): الحافظ ، أحد الأعلام ، صنف التصانيف",
+    "source": "harf_nouns_batch_c9",
+    "tabaqa": "Thabaqat ke-9 (Ṣighār Atbā' at-Tābi'īn / Tabi'ut Tabi'in Termuda)",
+    "jarh": "Ibnu Hajar (Taqrībut Tahdhīb): ثقة حافظ مصنف شهير ، عمي في آخر عمره فتغير ، وكان يتشيع — Tsiqah (Sangat Terpercaya & Kredibel) | Adz-Dzahabi (al-Kāsyif): الحافظ ، أحد الأعلام ، صنف التصانيف"
+  },
+  "10652": {
+    "name": "Qatādah ibn Di‘āmah as-Sadūsī",
+    "arabic": "قتادة بن دعامة السدوسي",
+    "bio": "قتادة بن دعامة بن قتادة بن عزيز بن عمرو ابن ربيعة بن عمرو بن الحارث بن سدوس ويقال قتادة بن دعامة ابن عكابة بن عزيز بن كريم بن عمرو بن الحارث بن سدوس بن شيبان بن ذهل بن ثعلبة بن عكابة بن صعب بن علي بن بكر ابن وائل (Kunyah: أبو الخطاب) (Laqab: الحافظ) (Nasab: السدوسي البصري عراقي الأعمى الحافظ) | Thabaqat ke-4 (Tabi'in yang berguru pada Shahabat Junior) | Wafat: 117 H | Negeri Wafat: واسط | Penilaian Ulama: Ibnu Hajar (Taqrībut Tahdhīb): ثقة ثبت — Tsiqah Tsabat (Puncak Kredibilitas & Kokoh Hafalannya) | Adz-Dzahabi (al-Kāsyif): الحافظ",
+    "source": "harf_nouns_batch_c9",
+    "tabaqa": "Thabaqat ke-4 (Tabi'in yang berguru pada Shahabat Junior)",
+    "jarh": "Ibnu Hajar (Taqrībut Tahdhīb): ثقة ثبت — Tsiqah Tsabat (Puncak Kredibilitas & Kokoh Hafalannya) | Adz-Dzahabi (al-Kāsyif): الحافظ"
+  },
+  "772": {
+    "name": "Abū Ḥāzim Salamah ibn Dīnār",
+    "arabic": "سلمة بن دينار أبو حازم الأعرج",
+    "bio": "سلمة بن دينار (Kunyah: أبو حازم) (Laqab: الأعرج) (Nasab: الأعرج التمار المدني القاص الزاهد الحكيم الأفزر أصله فارسي القاضي ويقال مولى لبني شجع) | Thabaqat ke-5 (Ṣighār at-Tābi'īn / Tabi'in Termuda) | Wafat: 132 H | Negeri Tinggal: المدينة | Penilaian Ulama: Ibnu Hajar (Taqrībut Tahdhīb): ثقة عابد — Tsiqah ‘Abid (Terpercaya & Ahli Ibadah) | Adz-Dzahabi (al-Kāsyif): أحد الأعلام ، وقال ابن خزيمة  : ثقة ، لم يكن في زمانه مثله",
+    "source": "harf_nouns_batch_c9",
+    "tabaqa": "Thabaqat ke-5 (Ṣighār at-Tābi'īn / Tabi'in Termuda)",
+    "jarh": "Ibnu Hajar (Taqrībut Tahdhīb): ثقة عابد — Tsiqah ‘Abid (Terpercaya & Ahli Ibadah) | Adz-Dzahabi (al-Kāsyif): أحد الأعلام ، وقال ابن خزيمة  : ثقة ، لم يكن في زمانه مثله"
+  },
+  "4837": {
+    "name": "Mūsá ibn Ismā‘īl at-Tabūdhakī",
+    "arabic": "موسى بن إسماعيل التبوذكي",
+    "bio": "موسى بن إسماعيل (Kunyah: أبو سلمة) (Laqab: الحافظ) (Nasab: التبوذكي المنقري مولاهم البصري الحافظ) | Thabaqat ke-9 (Ṣighār Atbā' at-Tābi'īn / Tabi'ut Tabi'in Termuda) | Wafat: 223 H | Negeri Wafat: البصرة | Penilaian Ulama: Ibnu Hajar (Taqrībut Tahdhīb): ثقة ثبت — Tsiqah Tsabat (Puncak Kredibilitas & Kokoh Hafalannya) | Adz-Dzahabi (al-Kāsyif): ثقة ثبت",
+    "source": "harf_nouns_batch_c9",
+    "tabaqa": "Thabaqat ke-9 (Ṣighār Atbā' at-Tābi'īn / Tabi'ut Tabi'in Termuda)",
+    "jarh": "Ibnu Hajar (Taqrībut Tahdhīb): ثقة ثبت — Tsiqah Tsabat (Puncak Kredibilitas & Kokoh Hafalannya) | Adz-Dzahabi (al-Kāsyif): ثقة ثبت"
+  },
+  "535": {
+    "name": "Al-Awzā‘ī ‘Abd ar-Raḥmān ibn ‘Amr",
+    "arabic": "عبد الرحمن بن عمرو بن أبي عمرو الأوزاعي",
+    "bio": "عبد الرحمن بن عمرو بن أبي عمرو يحمد (Kunyah: أبو عمرو) (Laqab: الحافظ شيخ الإسلام) (Nasab: الحافظ الزاهد الأوزاعي الشامي وقيل الهمداني) | Thabaqat ke-7 (Kibār Atbā' at-Tābi'īn / Tabi'ut Tabi'in Senior) | Wafat: 157 H | Negeri Wafat: بيروت | Negeri Tinggal: الشام  ، بيروت ، دمشق بمحلة الأوزاع خارج باب الفراديس، اليمامة ، البصرة | Penilaian Ulama: Ibnu Hajar (Taqrībut Tahdhīb): ثقة جليل — Tsiqah Jalil (Terpercaya & Tokoh Agung) | Adz-Dzahabi (al-Kāsyif): شيخ الإسلام ، الحافظ الفقيه الزاهد ،  وكان رأسا في العلم والعبادة",
+    "source": "harf_nouns_batch_c9",
+    "tabaqa": "Thabaqat ke-7 (Kibār Atbā' at-Tābi'īn / Tabi'ut Tabi'in Senior)",
+    "jarh": "Ibnu Hajar (Taqrībut Tahdhīb): ثقة جليل — Tsiqah Jalil (Terpercaya & Tokoh Agung) | Adz-Dzahabi (al-Kāsyif): شيخ الإسلام ، الحافظ الفقيه الزاهد ،  وكان رأسا في العلم والعبادة"
+  },
+  "359": {
+    "name": "Zayd ibn Aslam al-‘Adawī",
+    "arabic": "زيد بن أسلم العدوي",
+    "bio": "زيد بن أسلم (Kunyah: أبو أسامة ويقال أبو عبد الله) (Nasab: العدوي مولاهم القرشي المدني) | Thabaqat ke-3 (Awsāṭ at-Tābi'īn / Tabi'in Pertengahan) | Wafat: 135 H | Penilaian Ulama: Ibnu Hajar (Taqrībut Tahdhīb): ثقة عالم ، وكان يرسل — Tsiqah (Sangat Terpercaya & Kredibel) | Adz-Dzahabi (al-Kāsyif): الفقيه",
+    "source": "harf_nouns_batch_c9",
+    "tabaqa": "Thabaqat ke-3 (Awsāṭ at-Tābi'īn / Tabi'in Pertengahan)",
+    "jarh": "Ibnu Hajar (Taqrībut Tahdhīb): ثقة عالم ، وكان يرسل — Tsiqah (Sangat Terpercaya & Kredibel) | Adz-Dzahabi (al-Kāsyif): الفقيه"
+  },
+  "529": {
+    "name": "Tsābit ibn Aslam al-Bunānī",
+    "arabic": "ثابت بن أسلم البناني",
+    "bio": "ثابت بن أسلم (Kunyah: أبو محمد) (Nasab: البناني البصري) | Thabaqat ke-4 (Tabi'in yang berguru pada Shahabat Junior) | Wafat: 122 H | Negeri Tinggal: بنانة | Penilaian Ulama: Ibnu Hajar (Taqrībut Tahdhīb): ثقة عابد — Tsiqah ‘Abid (Terpercaya & Ahli Ibadah) | Adz-Dzahabi (al-Kāsyif): كان رأسا في العلم  والعمل",
+    "source": "harf_nouns_batch_c9",
+    "tabaqa": "Thabaqat ke-4 (Tabi'in yang berguru pada Shahabat Junior)",
+    "jarh": "Ibnu Hajar (Taqrībut Tahdhīb): ثقة عابد — Tsiqah ‘Abid (Terpercaya & Ahli Ibadah) | Adz-Dzahabi (al-Kāsyif): كان رأسا في العلم  والعمل"
+  },
+  "1053": {
+    "name": "Abū Qilābah ‘Abdullāh ibn Zayd al-Jarmī",
+    "arabic": "عبد الله بن زيد الجرمي أبو قلابة",
+    "bio": "عبد الله بن زيد بن عمرو ويقال ابن عامر بن ناتل بن مالك بن عبيد بن علقمة بن سعد بن كثير بن غالب بن عدي بن بيهس بن طرود بن قدامة بن جرم بن ربان بن حلوان بن عمران بن الحاف بن قضاعة (Kunyah: أبو قلابة) (Nasab: الجرمي البصري) | Thabaqat ke-3 (Awsāṭ at-Tābi'īn / Tabi'in Pertengahan) | Wafat: 104 H | Negeri Wafat: بدير آنا بالشام | Negeri Tinggal: داريا ، حمص | Penilaian Ulama: Ibnu Hajar (Taqrībut Tahdhīb): ثقة فاضل ، كثير الإرسال — Tsiqah (Sangat Terpercaya & Kredibel) | Adz-Dzahabi (al-Kāsyif): من أئمة التابعين",
+    "source": "harf_nouns_batch_c9",
+    "tabaqa": "Thabaqat ke-3 (Awsāṭ at-Tābi'īn / Tabi'in Pertengahan)",
+    "jarh": "Ibnu Hajar (Taqrībut Tahdhīb): ثقة فاضل ، كثير الإرسال — Tsiqah (Sangat Terpercaya & Kredibel) | Adz-Dzahabi (al-Kāsyif): من أئمة التابعين"
+  },
+  "663": {
+    "name": "Ḥumayd ibn Abī Ḥumayd ath-Thawīl",
+    "arabic": "حميد بن أبي حميد الطويل",
+    "bio": "حميد بن أبي حميد تير ويقال تيرويه ويقال زاذويه ويقال داور ويقال طرخان ويقال مهران ويقال عبد الرحمن ويقال مخلد (Kunyah: أبو عبيدة ويقال أبو عبيد) (Laqab: الطويل) (Nasab: البصري الخزاعي مولاهم الطويل ويقال السلمي ويقال الدارمي) | Thabaqat ke-5 (Ṣighār at-Tābi'īn / Tabi'in Termuda) | Wafat: 140 H | Penilaian Ulama: Ibnu Hajar (Taqrībut Tahdhīb): ثقة مدلس ، وعابه زائدة لدخوله في شيء من أمر الأمراء — Tsiqah (Sangat Terpercaya & Kredibel) | Adz-Dzahabi (al-Kāsyif): وثقوه",
+    "source": "harf_nouns_batch_c9",
+    "tabaqa": "Thabaqat ke-5 (Ṣighār at-Tābi'īn / Tabi'in Termuda)",
+    "jarh": "Ibnu Hajar (Taqrībut Tahdhīb): ثقة مدلس ، وعابه زائدة لدخوله في شيء من أمر الأمراء — Tsiqah (Sangat Terpercaya & Kredibel) | Adz-Dzahabi (al-Kāsyif): وثقوه"
+  },
+  "670": {
+    "name": "Masrūq ibn al-Ajda‘ al-Hamdānī",
+    "arabic": "مسروق بن الأجدع الهمداني",
+    "bio": "مسروق بن الأجدع بن مالك بن أمية بن عبد الله بن مر بن سلمان ويقال سلامان بن معمر بن الحارث بن سعد بن عبد الله بن وادعة بن عمرو بن عامر بن ناشج بن رافع بن مالك بن جشم بن حاشد بن جشم بن خيوان بن نوف بن همدان (Kunyah: أبو عائشة وقال علي بن عبد الله التميمي في تاريخه يكنى أبا هاشم وفي كتاب القراب أبو يزيد) (Nasab: الهمداني ثم الوادعي الكوفي العابد) | Thabaqat ke-2 (Kibār at-Tābi'īn / Tabi'in Senior) | Wafat: 62 H | Negeri Wafat: قال ابن حبان : السلسلة ، وفي كتاب الصيرفيني : بصريفين واسط | Negeri Tinggal: السلسلة ، البصرة ، الكوفة | Penilaian Ulama: Ibnu Hajar (Taqrībut Tahdhīb): ثقة فقيه عابد ، مخضرم — Tsiqah (Sangat Terpercaya & Kredibel) | Adz-Dzahabi (al-Kāsyif): أحد الأعلام",
+    "source": "harf_nouns_batch_c9",
+    "tabaqa": "Thabaqat ke-2 (Kibār at-Tābi'īn / Tabi'in Senior)",
+    "jarh": "Ibnu Hajar (Taqrībut Tahdhīb): ثقة فقيه عابد ، مخضرم — Tsiqah (Sangat Terpercaya & Kredibel) | Adz-Dzahabi (al-Kāsyif): أحد الأعلام"
+  },
+  "858": {
+    "name": "Hind bint Abī Umayyah Umm Salamah",
+    "arabic": "أم سلمة هند بنت أبي أمية رضي الله عنها",
+    "bio": "هند بنت أبي أمية حذيفة ويقال سهيل بن المغيرة بن عبد الله بن عمر بن مخزوم (Kunyah: أم سلمة) (Nasab: المخزومية القرشية) | Ummul Mu’minīn (Istri Nabi ﷺ) | Wafat: 59 H | Penilaian Ulama: Ibnu Hajar (Taqrībut Tahdhīb): أم المؤمنين — Ummul Mu’minin (Ibunda Kaum Mukminin) | Adz-Dzahabi (al-Kāsyif): أم المؤمنين",
+    "source": "harf_nouns_batch_c9",
+    "tabaqa": "Ummul Mu’minīn (Istri Nabi ﷺ)",
+    "jarh": "Ibnu Hajar (Taqrībut Tahdhīb): أم المؤمنين — Ummul Mu’minin (Ibunda Kaum Mukminin) | Adz-Dzahabi (al-Kāsyif): أم المؤمنين"
+  },
+  "1552": {
+    "name": "Sa‘īd ibn al-Musayyib",
+    "arabic": "سعيد بن المسيب بن حزن المخزومي",
+    "bio": "سعيد بن المسيب بن حزن بن أبي وهب بن عمرو بن عائذ بن عمران بن مخزوم (Kunyah: أبو محمد) (Nasab: القرشي المخزومي المدني) | Thabaqat ke-2 (Kibār at-Tābi'īn / Tabi'in Senior) | Wafat: 87 H | Negeri Tinggal: المدينة | Penilaian Ulama: Ibnu Hajar (Taqrībut Tahdhīb): أحد العلماء الأثبات الفقهاء الكبار | Adz-Dzahabi (al-Kāsyif): الإمام ، أحد الأعلام ، وسيد التابعين ، ثقة ، حجة ، فقيه ، رفيع الذكر ، رأس في العلم والعمل",
+    "source": "harf_nouns_batch_c9",
+    "tabaqa": "Thabaqat ke-2 (Kibār at-Tābi'īn / Tabi'in Senior)",
+    "jarh": "Ibnu Hajar (Taqrībut Tahdhīb): أحد العلماء الأثبات الفقهاء الكبار | Adz-Dzahabi (al-Kāsyif): الإمام ، أحد الأعلام ، وسيد التابعين ، ثقة ، حجة ، فقيه ، رفيع الذكر ، رأس في العلم والعمل"
+  },
+  "866": {
+    "name": "‘Uqayl ibn Khālid al-Aylī",
+    "arabic": "عقيل بن خالد الأيلي",
+    "bio": "عقيل بن خالد بن عقيل (Kunyah: أبو خالد) (Nasab: الأموي مولاهم الأيلي القرشي) | Thabaqat ke-6 (Semasa dengan Tabi'in Termuda namun tidak jumpa Shahabat) | Wafat: 141 H | Negeri Wafat: مصر | Negeri Tinggal: المدينة ، الشام ، مصر | Penilaian Ulama: Ibnu Hajar (Taqrībut Tahdhīb): ثقة ثبت — Tsiqah Tsabat (Puncak Kredibilitas & Kokoh Hafalannya) | Adz-Dzahabi (al-Kāsyif): حافظ صاحب كتاب",
+    "source": "harf_nouns_batch_c9",
+    "tabaqa": "Thabaqat ke-6 (Semasa dengan Tabi'in Termuda namun tidak jumpa Shahabat)",
+    "jarh": "Ibnu Hajar (Taqrībut Tahdhīb): ثقة ثبت — Tsiqah Tsabat (Puncak Kredibilitas & Kokoh Hafalannya) | Adz-Dzahabi (al-Kāsyif): حافظ صاحب كتاب"
+  },
+  "1437": {
+    "name": "Abū az-Zubayr Muḥammad ibn Muslim al-Makkī",
+    "arabic": "محمد بن مسلم بن تدرس أبو الزبير المكي",
+    "bio": "محمد بن مسلم بن تدرس (Kunyah: أبو الزبير) (Nasab: القرشي الأسدي مولاهم المكي) | Thabaqat ke-4 (Tabi'in yang berguru pada Shahabat Junior) | Wafat: 126 H | Negeri Tinggal: مكة | Penilaian Ulama: Ibnu Hajar (Taqrībut Tahdhīb): صدوق إلا أنه يدلس — Shaduq (Jujur, Derajat Hasan) | Adz-Dzahabi (al-Kāsyif): حافظ ثقة ، قال أبو حاتم : لا يحتج به ، وكان مدلسا ، واسع العلم",
+    "source": "harf_nouns_batch_c9",
+    "tabaqa": "Thabaqat ke-4 (Tabi'in yang berguru pada Shahabat Junior)",
+    "jarh": "Ibnu Hajar (Taqrībut Tahdhīb): صدوق إلا أنه يدلس — Shaduq (Jujur, Derajat Hasan) | Adz-Dzahabi (al-Kāsyif): حافظ ثقة ، قال أبو حاتم : لا يحتج به ، وكان مدلسا ، واسع العلم"
+  },
+  "458": {
+    "name": "Sulaymān ibn Bilāl al-Qurasyī",
+    "arabic": "سليمان بن بلال القرشي التيمي",
+    "bio": "سليمان بن بلال (Kunyah: أبو محمد ويقال أبو أيوب) (Nasab: القرشي مولاهم التيمي مولاهم المدني) | Thabaqat ke-8 (Awsāṭ Atbā' at-Tābi'īn / Tabi'ut Tabi'in Pertengahan) | Wafat: 172 H | Negeri Wafat: المدينة | Negeri Tinggal: المدينة | Penilaian Ulama: Ibnu Hajar (Taqrībut Tahdhīb): ثقة — Tsiqah (Sangat Terpercaya & Kredibel) | Adz-Dzahabi (al-Kāsyif): ثقة ، إمام",
+    "source": "harf_nouns_batch_c9",
+    "tabaqa": "Thabaqat ke-8 (Awsāṭ Atbā' at-Tābi'īn / Tabi'ut Tabi'in Pertengahan)",
+    "jarh": "Ibnu Hajar (Taqrībut Tahdhīb): ثقة — Tsiqah (Sangat Terpercaya & Kredibel) | Adz-Dzahabi (al-Kāsyif): ثقة ، إمام"
+  },
+  "383": {
+    "name": "Abū Wā’il Syaqīq ibn Salamah",
+    "arabic": "شقيق بن سلمة أبو وائل الأسدي",
+    "bio": "شقيق بن سلمة (Kunyah: أبو وائل) (Nasab: الأسدي الكوفي) | Thabaqat ke-2 (Kibār at-Tābi'īn / Tabi'in Senior) | Wafat: 82 H | Negeri Tinggal: الكوفة | Penilaian Ulama: Ibnu Hajar (Taqrībut Tahdhīb): ثقة — Tsiqah (Sangat Terpercaya & Kredibel) | Adz-Dzahabi (al-Kāsyif): مخضرم ، من العلماء العاملين",
+    "source": "harf_nouns_batch_c9",
+    "tabaqa": "Thabaqat ke-2 (Kibār at-Tābi'īn / Tabi'in Senior)",
+    "jarh": "Ibnu Hajar (Taqrībut Tahdhīb): ثقة — Tsiqah (Sangat Terpercaya & Kredibel) | Adz-Dzahabi (al-Kāsyif): مخضرم ، من العلماء العاملين"
+  },
+  "11058": {
+    "name": "‘Utsmān ibn Abī Syaibah",
+    "arabic": "عثمان بن محمد بن أبي شيبة",
+    "bio": "عثمان بن محمد بن أبي شيبة إبراهيم بن عثمان بن خواستي (Kunyah: أبو الحسن) (Nasab: العبسي مولاهم الكوفي) | Thabaqat ke-10 (Murid Tabi'ut Tabi'in Senior) | Wafat: 239 H | Negeri Wafat: الكوفة | Negeri Tinggal: بغداد | Penilaian Ulama: Ibnu Hajar (Taqrībut Tahdhīb): ثقة حافظ شهير ، وله أوهام  وقيل : كان لا يحفظ القرآن — Tsiqah (Sangat Terpercaya & Kredibel)",
+    "source": "harf_nouns_batch_c9",
+    "tabaqa": "Thabaqat ke-10 (Murid Tabi'ut Tabi'in Senior)",
+    "jarh": "Ibnu Hajar (Taqrībut Tahdhīb): ثقة حافظ شهير ، وله أوهام  وقيل : كان لا يحفظ القرآن — Tsiqah (Sangat Terpercaya & Kredibel)"
+  },
+  "1361": {
+    "name": "Aḥmad ibn Manī‘ al-Baghawī",
+    "arabic": "أحمد بن منيع بن عبد الرحمن البغوي",
+    "bio": "أحمد بن منيع بن عبد الرحمن (Kunyah: أبو جعفر وقال أبو حاتم وأبو زرعة أبو عبد الله) (Laqab: الأصم الحافظ) (Nasab: الحافظ الأصم المروذي الأصل البغوي ثم البغدادي) | Thabaqat ke-10 (Murid Tabi'ut Tabi'in Senior) | Wafat: 244 H | Negeri Tinggal: بغداد | Penilaian Ulama: Ibnu Hajar (Taqrībut Tahdhīb): ثقة حافظ — Tsiqah Hafizh (Terpercaya & Penghafal Ulung) | Adz-Dzahabi (al-Kāsyif): الحافظ",
+    "source": "harf_nouns_batch_c9",
+    "tabaqa": "Thabaqat ke-10 (Murid Tabi'ut Tabi'in Senior)",
+    "jarh": "Ibnu Hajar (Taqrībut Tahdhīb): ثقة حافظ — Tsiqah Hafizh (Terpercaya & Penghafal Ulung) | Adz-Dzahabi (al-Kāsyif): الحافظ"
+  },
+  "371": {
+    "name": "Dhakwān Abū Ṣāliḥ as-Sammān",
+    "arabic": "ذكوان أبو صالح السمان",
+    "bio": "ذكوان (Kunyah: أبو صالح) (Laqab: الحافظ) (Nasab: الحافظ السمان الزيات المدني الغطفاني التيمي) | Thabaqat ke-3 (Awsāṭ at-Tābi'īn / Tabi'in Pertengahan) | Wafat: 101 H | Negeri Wafat: المدينة | Negeri Tinggal: الكوفة ، المدينة | Penilaian Ulama: Ibnu Hajar (Taqrībut Tahdhīb): ثقة ثبت — Tsiqah Tsabat (Puncak Kredibilitas & Kokoh Hafalannya) | Adz-Dzahabi (al-Kāsyif): من الأئمة الثقات عند الأعمش عنه ألف حديث",
+    "source": "harf_nouns_batch_c9",
+    "tabaqa": "Thabaqat ke-3 (Awsāṭ at-Tābi'īn / Tabi'in Pertengahan)",
+    "jarh": "Ibnu Hajar (Taqrībut Tahdhīb): ثقة ثبت — Tsiqah Tsabat (Puncak Kredibilitas & Kokoh Hafalannya) | Adz-Dzahabi (al-Kāsyif): من الأئمة الثقات عند الأعمش عنه ألف حديث"
+  },
+  "213": {
+    "name": "‘Umar ibn al-Khaṭṭāb al-Fārūq",
+    "arabic": "عمر بن الخطاب بن نفيل العدوي أمير المؤمنين",
+    "bio": "عمر بن الخطاب بن نفيل بن عبد العزى بن رياح بن عبد الله بن قرط بن رزاح بن عدي بن كعب بن لؤي بن غالب (Kunyah: أبو حفص) (Laqab: الفاروق أمير المؤمنين) (Nasab: القرشي العدوي) | Shahabat Nabi ﷺ (Generasi Utama) | Wafat: 23 H | Negeri Wafat: المدينة | Penilaian Ulama: Ibnu Hajar (Taqrībut Tahdhīb): أمير المؤمنين مشهور جم المناقب — Amirul Mu’minin (Pemimpin Kaum Mukminin)",
+    "source": "harf_nouns_batch_c9",
+    "tabaqa": "Shahabat Nabi ﷺ (Generasi Utama)",
+    "jarh": "Ibnu Hajar (Taqrībut Tahdhīb): أمير المؤمنين مشهور جم المناقب — Amirul Mu’minin (Pemimpin Kaum Mukminin)"
+  },
+  "1441": {
+    "name": "Abū ‘Āṣim an-Nabīl aḍ-Ḍaḥḥāk ibn Makhlad",
+    "arabic": "الضحاك بن مخلد أبو عاصم النبيل",
+    "bio": "الضحاك بن مخلد بن الضحاك بن مسلم ابن الضحاك بن رافع بن رفيع بن الأسود بن عمرو بن رالان بن هلال بن ثعلبة بن شيبان (Kunyah: أبو عاصم) (Laqab: النبيل الحافظ) (Nasab: يقال الشيبانى مولاهم ويقال من أنفسهم البصري المكي النبيل الحافظ وقيل الذهلي مولاهم) | Thabaqat ke-9 (Ṣighār Atbā' at-Tābi'īn / Tabi'ut Tabi'in Termuda) | Wafat: 211 H | Negeri Wafat: البصرة | Negeri Tinggal: مكة ، البصرة | Penilaian Ulama: Ibnu Hajar (Taqrībut Tahdhīb): ثقة ثبت — Tsiqah Tsabat (Puncak Kredibilitas & Kokoh Hafalannya) | Adz-Dzahabi (al-Kāsyif): قال عمر بن شبة : والله ما رأيت مثله ، وقال أبو عاصم : ما دلست قط ، وما اغتبت أحدا منذ عقلت أن الغيبة حرام",
+    "source": "harf_nouns_batch_c9",
+    "tabaqa": "Thabaqat ke-9 (Ṣighār Atbā' at-Tābi'īn / Tabi'ut Tabi'in Termuda)",
+    "jarh": "Ibnu Hajar (Taqrībut Tahdhīb): ثقة ثبت — Tsiqah Tsabat (Puncak Kredibilitas & Kokoh Hafalannya) | Adz-Dzahabi (al-Kāsyif): قال عمر بن شبة : والله ما رأيت مثله ، وقال أبو عاصم : ما دلست قط ، وما اغتبت أحدا منذ عقلت أن الغيبة حرام"
+  },
+  "244": {
+    "name": "Wuhayb ibn Khālid al-Bāhilī",
+    "arabic": "وهيب بن خالد بن عجلان الباهلي",
+    "bio": "وهيب بن خالد بن عجلان (Kunyah: أبو بكر) (Nasab: الباهلي مولاهم البصري الكرابيسي) | Thabaqat ke-7 (Kibār Atbā' at-Tābi'īn / Tabi'ut Tabi'in Senior) | Wafat: 165 H | Negeri Wafat: البصرة | Penilaian Ulama: Ibnu Hajar (Taqrībut Tahdhīb): الحافظ ، ثقة ثبت ، لكنه تغير قليلا بآخره — Tsiqah (Sangat Terpercaya & Kredibel) | Adz-Dzahabi (al-Kāsyif): قال ابن مهدي : كان من أبصرهم بالحديث والرجال  وقال أبو حاتم : ثقة  يقال : لم يكن بعد شعبة أعلم بالرجال منه",
+    "source": "harf_nouns_batch_c9",
+    "tabaqa": "Thabaqat ke-7 (Kibār Atbā' at-Tābi'īn / Tabi'ut Tabi'in Senior)",
+    "jarh": "Ibnu Hajar (Taqrībut Tahdhīb): الحافظ ، ثقة ثبت ، لكنه تغير قليلا بآخره — Tsiqah (Sangat Terpercaya & Kredibel) | Adz-Dzahabi (al-Kāsyif): قال ابن مهدي : كان من أبصرهم بالحديث والرجال  وقال أبو حاتم : ثقة  يقال : لم يكن بعد شعبة أعلم بالرجال منه"
+  },
+  "435": {
+    "name": "Yaḥyá ibn Sa‘īd al-Anṣārī",
+    "arabic": "يحيى بن سعيد بن قيس الأنصاري",
+    "bio": "يحيى بن سعيد بن قيس بن عمرو بن سهل بن ثعلبة بن الحارث بن زيد بن ثعلبة بن غنم بن مالك بن النجار ويقال يحيى بن سعيد بن قيس بن قهد ولا يصح (Kunyah: أبو سعيد وقيل كنيته أبو عثمان) (Nasab: الأنصاري النجاري المدني القاضي) | Thabaqat ke-5 (Ṣighār at-Tābi'īn / Tabi'in Termuda) | Wafat: 143 H | Negeri Wafat: بالهاشمية من الأنبار بالعراق | Negeri Tinggal: المدينة ، بغداد ، الحيرة ، مصر | Penilaian Ulama: Ibnu Hajar (Taqrībut Tahdhīb): ثقة ثبت — Tsiqah Tsabat (Puncak Kredibilitas & Kokoh Hafalannya) | Adz-Dzahabi (al-Kāsyif): حافظ فقيه حجة",
+    "source": "harf_nouns_batch_c9",
+    "tabaqa": "Thabaqat ke-5 (Ṣighār at-Tābi'īn / Tabi'in Termuda)",
+    "jarh": "Ibnu Hajar (Taqrībut Tahdhīb): ثقة ثبت — Tsiqah Tsabat (Puncak Kredibilitas & Kokoh Hafalannya) | Adz-Dzahabi (al-Kāsyif): حافظ فقيه حجة"
+  },
+  "502": {
+    "name": "Zuhayr ibn Mu‘āwiyah Abū Khaytsamah",
+    "arabic": "زهير بن معاوية أبو خيثمة",
+    "bio": "زهير بن معاوية بن حديج بن الرحيل بن زهير بن خيثمة (Kunyah: أبو خيثمة) (Nasab: الجعفي الكوفي) | Thabaqat ke-7 (Kibār Atbā' at-Tābi'īn / Tabi'ut Tabi'in Senior) | Wafat: 172 H | Negeri Wafat: قال مطين : الجزيرة ، وقال ابن سعد : الحربية ،  وقال عبد القادر الرهاوي : بحران | Negeri Tinggal: الجزيرة | Penilaian Ulama: Ibnu Hajar (Taqrībut Tahdhīb): ثقة ثبت — Tsiqah Tsabat (Puncak Kredibilitas & Kokoh Hafalannya) | Adz-Dzahabi (al-Kāsyif): ثقة حجة",
+    "source": "harf_nouns_batch_c9",
+    "tabaqa": "Thabaqat ke-7 (Kibār Atbā' at-Tābi'īn / Tabi'ut Tabi'in Senior)",
+    "jarh": "Ibnu Hajar (Taqrībut Tahdhīb): ثقة ثبت — Tsiqah Tsabat (Puncak Kredibilitas & Kokoh Hafalannya) | Adz-Dzahabi (al-Kāsyif): ثقة حجة"
+  },
+  "471": {
+    "name": "Ḥajjāj ibn Muḥammad al-A‘war",
+    "arabic": "حجاج بن محمد الأعور المصيصي",
+    "bio": "حجاج بن محمد (Kunyah: أبو محمد) (Laqab: الأعور الحافظ) (Nasab: المصيصي الأعور الحافظ الترمذي الأصل الخراساني الأصل) | Thabaqat ke-9 (Ṣighār Atbā' at-Tābi'īn / Tabi'ut Tabi'in Termuda) | Wafat: 205 H | Negeri Wafat: بغداد | Negeri Tinggal: بغداد ، المصيصة | Penilaian Ulama: Ibnu Hajar (Taqrībut Tahdhīb): ثقة ثبت لكنه اختلط في آخر عمره لما قدم بغداد قبل موته — Tsiqah (Sangat Terpercaya & Kredibel) | Adz-Dzahabi (al-Kāsyif): قال أحمد : ما كان أضبطه ، وأشد تعاهده للحروف ، ورفع من أمره جدا ، وقال أبو داود : بلغني أن ابن معين كتب عنه نحوا من خمسين ألف حديث",
+    "source": "harf_nouns_batch_c9",
+    "tabaqa": "Thabaqat ke-9 (Ṣighār Atbā' at-Tābi'īn / Tabi'ut Tabi'in Termuda)",
+    "jarh": "Ibnu Hajar (Taqrībut Tahdhīb): ثقة ثبت لكنه اختلط في آخر عمره لما قدم بغداد قبل موته — Tsiqah (Sangat Terpercaya & Kredibel) | Adz-Dzahabi (al-Kāsyif): قال أحمد : ما كان أضبطه ، وأشد تعاهده للحروف ، ورفع من أمره جدا ، وقال أبو داود : بلغني أن ابن معين كتب عنه نحوا من خمسين ألف حديث"
+  },
+  "437": {
+    "name": "Ismā‘īl ibn Abī Khālid",
+    "arabic": "إسماعيل بن أبي خالد البجلي",
+    "bio": "أحمد بن الصباح وقيل أحمد بن عمر بن أبي سريج الصباح (Kunyah: أبو جعفر) (Laqab: الحافظ) (Nasab: الحافظ النهشلي الرازي المقرئ البغدادي) | Thabaqat ke-10 (Murid Tabi'ut Tabi'in Senior) | Wafat: 240 H | Negeri Wafat: الري | Negeri Tinggal: المخرم , الري | Penilaian Ulama: Ibnu Hajar (Taqrībut Tahdhīb): ثقة حافظ ، له غرائب — Tsiqah (Sangat Terpercaya & Kredibel)",
+    "source": "harf_nouns_batch_c9",
+    "tabaqa": "Thabaqat ke-10 (Murid Tabi'ut Tabi'in Senior)",
+    "jarh": "Ibnu Hajar (Taqrībut Tahdhīb): ثقة حافظ ، له غرائب — Tsiqah (Sangat Terpercaya & Kredibel)"
+  },
+  "515": {
+    "name": "Khālid al-Ḥadhdhā’",
+    "arabic": "خالد بن مهران الحذاء",
+    "bio": "خالد بن خلي (Kunyah: أبو القاسم) (Laqab: الحافظ) (Nasab: الحافظ الكلاعي الحمصي القاضي) | Thabaqat ke-10 (Murid Tabi'ut Tabi'in Senior) | Wafat: 220 H | Negeri Tinggal: حمص. | Penilaian Ulama: Ibnu Hajar (Taqrībut Tahdhīb): صدوق — Shaduq (Jujur, Derajat Hasan) | Adz-Dzahabi (al-Kāsyif): ثقة",
+    "source": "harf_nouns_batch_c9",
+    "tabaqa": "Thabaqat ke-10 (Murid Tabi'ut Tabi'in Senior)",
+    "jarh": "Ibnu Hajar (Taqrībut Tahdhīb): صدوق — Shaduq (Jujur, Derajat Hasan) | Adz-Dzahabi (al-Kāsyif): ثقة"
+  },
+  "819": {
+    "name": "‘Ubaydullāh ibn ‘Umar al-‘Umarī",
+    "arabic": "عبيد الله بن عمر بن حفص العمري",
+    "bio": "عثمان بن عاصم بن حصين ويقال عثمان بن عاصم بن زيد بن كثير بن زيد بن مرة (Kunyah: أبو حصين) (Nasab: الأسدي الكوفي) | Thabaqat ke-4 (Tabi'in yang berguru pada Shahabat Junior) | Wafat: 127 H | Negeri Tinggal: الكوفة | Penilaian Ulama: Ibnu Hajar (Taqrībut Tahdhīb): ثقة ثبت سني ، وربما دلس — Tsiqah (Sangat Terpercaya & Kredibel) | Adz-Dzahabi (al-Kāsyif): ثقة ، ثبت صاحب سنة",
+    "source": "harf_nouns_batch_c9",
+    "tabaqa": "Thabaqat ke-4 (Tabi'in yang berguru pada Shahabat Junior)",
+    "jarh": "Ibnu Hajar (Taqrībut Tahdhīb): ثقة ثبت سني ، وربما دلس — Tsiqah (Sangat Terpercaya & Kredibel) | Adz-Dzahabi (al-Kāsyif): ثقة ، ثبت صاحب سنة"
+  },
+  "473": {
+    "name": "Ibrāhīm an-Nakha‘ī",
+    "arabic": "إبراهيم بن يزيد بن قيس النخعي",
+    "bio": "أبو حميد ويقال عبد الرحمن بن سعد المقعد (Kunyah: أبو حميد) (Laqab: المقعد) (Nasab: المقعد) | Thabaqat ke-3 (Awsāṭ at-Tābi'īn / Tabi'in Pertengahan) | Penilaian Ulama: Ibnu Hajar (Taqrībut Tahdhīb): قيل : هو عبد الرحمن بن سعد المقعد وإلا فمجهول — Majhul (Tidak dikenal jati dirinya)",
+    "source": "harf_nouns_batch_c9",
+    "tabaqa": "Thabaqat ke-3 (Awsāṭ at-Tābi'īn / Tabi'in Pertengahan)",
+    "jarh": "Ibnu Hajar (Taqrībut Tahdhīb): قيل : هو عبد الرحمن بن سعد المقعد وإلا فمجهول — Majhul (Tidak dikenal jati dirinya)"
+  },
+  "786": {
+    "name": "‘Aṭā’ ibn Abī Rabāḥ",
+    "arabic": "عطاء بن أبي رباح المكي",
+    "bio": "عقبة بن خالد بن عقبة بن خالد (Kunyah: أبو مسعود) (Laqab: المجدر) (Nasab: السكوني الكوفي المجدر) | Thabaqat ke-8 (Awsāṭ Atbā' at-Tābi'īn / Tabi'ut Tabi'in Pertengahan) | Wafat: 188 H | Penilaian Ulama: Ibnu Hajar (Taqrībut Tahdhīb): صدوق صاحب حديث — Shaduq (Jujur, Derajat Hasan) | Adz-Dzahabi (al-Kāsyif): الحافظ",
+    "source": "harf_nouns_batch_c9",
+    "tabaqa": "Thabaqat ke-8 (Awsāṭ Atbā' at-Tābi'īn / Tabi'ut Tabi'in Pertengahan)",
+    "jarh": "Ibnu Hajar (Taqrībut Tahdhīb): صدوق صاحب حديث — Shaduq (Jujur, Derajat Hasan) | Adz-Dzahabi (al-Kāsyif): الحافظ"
+  },
+  "787": {
+    "name": "‘Amr ibn Dīnār al-Makkī",
+    "arabic": "عمرو بن دينار المكي",
+    "bio": "عمرو بن عبد الله بن وهب (Kunyah: أبو معاوية ويقال أبو سليمان) (Nasab: النخعي الكوفي) | Thabaqat ke-6 (Semasa dengan Tabi'in Termuda namun tidak jumpa Shahabat) | Wafat: 150 H | Penilaian Ulama: Ibnu Hajar (Taqrībut Tahdhīb): ثقة — Tsiqah (Sangat Terpercaya & Kredibel) | Adz-Dzahabi (al-Kāsyif): صدوق",
+    "source": "harf_nouns_batch_c9",
+    "tabaqa": "Thabaqat ke-6 (Semasa dengan Tabi'in Termuda namun tidak jumpa Shahabat)",
+    "jarh": "Ibnu Hajar (Taqrībut Tahdhīb): ثقة — Tsiqah (Sangat Terpercaya & Kredibel) | Adz-Dzahabi (al-Kāsyif): صدوق"
+  },
+  "399": {
+    "name": "Yazīd ibn Zuray‘ al-Baṣrī",
+    "arabic": "يزيد بن زريع البصري",
+    "bio": "يزيد بن عياض بن جعدبة وقد ينسب لجده (Kunyah: أبو الحكم) (Nasab: الليثي المدني حجازي) | Thabaqat ke-6 (Semasa dengan Tabi'in Termuda namun tidak jumpa Shahabat) | Wafat: 161 H | Negeri Wafat: البصرة | Negeri Tinggal: البصرة | Penilaian Ulama: Ibnu Hajar (Taqrībut Tahdhīb): كذبه مالك وغيره | Adz-Dzahabi (al-Kāsyif): ترك",
+    "source": "harf_nouns_batch_c9",
+    "tabaqa": "Thabaqat ke-6 (Semasa dengan Tabi'in Termuda namun tidak jumpa Shahabat)",
+    "jarh": "Ibnu Hajar (Taqrībut Tahdhīb): كذبه مالك وغيره | Adz-Dzahabi (al-Kāsyif): ترك"
   }
 }
