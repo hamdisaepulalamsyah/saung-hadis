@@ -151,8 +151,8 @@
   </script>
   
   <!-- v146: berkas ini sebenarnya JPEG (1024x1024), bukan PNG — type diselaraskan. -->
-  <link rel="icon" type="image/jpeg" href="icon_512.png">
-  <link rel="shortcut icon" href="icon_512.png">
+  <link rel="icon" type="image/jpeg" href="/icon_512.png">
+  <link rel="shortcut icon" href="/icon_512.png">
 
   <!-- KRITIKAL CSS (v130): gaya minimum agar layar awal (latar + header)
        tampil SEKETIKA tanpa menunggu tokens.css/index.css selesai diunduh.
@@ -178,18 +178,18 @@
     .hadis-text.arabic, .arabic { font-family: 'Amiri', 'Scheherazade New', serif; }
   </style>
 
-  <link rel="stylesheet" href="tokens.css?v=184">
-  <link rel="stylesheet" href="index.css?v=184">
+  <link rel="stylesheet" href="/tokens.css?v=185">
+  <link rel="stylesheet" href="/index.css?v=185">
   
   <!-- PWA & Apple Web App support -->
-  <link rel="manifest" href="manifest.json">
+  <link rel="manifest" href="/manifest.json">
   <meta name="mobile-web-app-capable" content="yes">
   <meta name="apple-mobile-web-app-capable" content="yes">
   <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
   <meta name="apple-mobile-web-app-title" content="Saung Hadis">
-  <link rel="apple-touch-icon" href="icon_512.png">
+  <link rel="apple-touch-icon" href="/icon_512.png">
   <meta name="theme-color" content="#0e1015">
-  <meta name="version" content="v184">
+  <meta name="version" content="v185">
   <!-- Optimasi (v126): lucide DIHAPUS (0 pemakaian, tadinya blocking dari CDN).
        Pragma/Expires cache-buster juga dihapus - Vercel sudah atur via header. -->
 </head>
@@ -223,8 +223,8 @@
 <div class="bg-grid" aria-hidden="true"></div>
 <div class="bg-glow" aria-hidden="true"></div>
 
-<!-- Database Loading Screen Overlay (Modern Corner Widget) -->
-<div id="db-loading-overlay" style="display: none;">
+<!-- Database Loading Screen Overlay (Permanently hidden per request) -->
+<div id="db-loading-overlay" style="display: none !important;" aria-hidden="true">
   <div id="db-loading-icon-box" style="width: 40px; height: 40px; border-radius: 10px; display: flex; align-items: center; justify-content: center; flex-shrink: 0; position: relative;">
     <div class="db-spinner" style="position: absolute; width: 100%; height: 100%; border: 2.5px solid transparent; border-top-color: currentColor; border-radius: 50%; animation: db-spin 1s linear infinite;"></div>
     <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" style="z-index: 1;">
@@ -582,6 +582,7 @@
 
     <div id="perpustakaan-grid" class="perpustakaan-grid">
       <!-- Diinjeksi dinamis oleh JavaScript -->
+    </div>
   </div>
 </div>
 
@@ -762,15 +763,15 @@
       
       <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 12px; margin-top: 14px;">
         <div style="background: var(--studio-surface); border: 1px solid var(--studio-border); border-radius: 8px; padding: 14px 16px;">
-          <h3 style="font-size: 13.5px; font-weight: 700; color: var(--studio-primary); margin: 0 0 6px 0;">1. Integritas Naskah Turats</h4>
+          <h3 style="font-size: 13.5px; font-weight: 700; color: var(--studio-primary); margin: 0 0 6px 0;">1. Integritas Naskah Turats</h3>
           <p style="font-size: 12px; color: var(--studio-muted); line-height: 1.6; margin: 0;">Seluruh naskah teks Arab dan terjemahan bersumber 100% dari korpus digital kitab induk mu'tamad (Kutubut Tis'ah) yang telah melalui proses tahqiq ulama.</p>
         </div>
         <div style="background: var(--studio-surface); border: 1px solid var(--studio-border); border-radius: 8px; padding: 14px 16px;">
-          <h3 style="font-size: 13.5px; font-weight: 700; color: var(--studio-primary); margin: 0 0 6px 0;">2. Perlindungan dari Halusinasi AI</h4>
+          <h3 style="font-size: 13.5px; font-weight: 700; color: var(--studio-primary); margin: 0 0 6px 0;">2. Perlindungan dari Halusinasi AI</h3>
           <p style="font-size: 12px; color: var(--studio-muted); line-height: 1.6; margin: 0;">Teknologi komputasi (Web Worker, FTS, IndexedDB) hanya difungsikan sebagai mesin indeks &amp; pencarian cepat tanpa mengubah karakter orisinal hadis.</p>
         </div>
         <div style="background: var(--studio-surface); border: 1px solid var(--studio-border); border-radius: 8px; padding: 14px 16px;">
-          <h3 style="font-size: 13.5px; font-weight: 700; color: var(--studio-primary); margin: 0 0 6px 0;">3. Mekanisme Pelaporan Transparan</h4>
+          <h3 style="font-size: 13.5px; font-weight: 700; color: var(--studio-primary); margin: 0 0 6px 0;">3. Mekanisme Pelaporan Transparan</h3>
           <p style="font-size: 12px; color: var(--studio-muted); line-height: 1.6; margin: 0;">Tersedia opsi <em>"Laporkan Koreksi / Typo"</em> pada setiap hadis guna memfasilitasi audit tashif/tahrif publik bersama para asatidz dan penuntut ilmu.</p>
         </div>
       </div>
@@ -817,10 +818,10 @@
   </div>
 </footer>
 
-<script src="anim.js?v=185" defer></script>
-<script src="saranEjaan.js?v=185" defer></script>
-<script src="perpustakaan_db.js?v=185" defer></script>
-<script src="app.js?v=185" defer></script>
+<script src="/anim.js?v=185" defer></script>
+<script src="/saranEjaan.js?v=185" defer></script>
+<script src="/perpustakaan_db.js?v=185" defer></script>
+<script src="/app.js?v=185" defer></script>
 
 <!-- Mobile Bottom Navigation (Streamlined 5 Core Tabs) -->
 <nav class="mobile-bottom-nav">
