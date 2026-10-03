@@ -41,24 +41,17 @@
     "harf_id": 3807
   },
   "'Abd Allāh ibn 'Abbās": {
-    "nama": "'Abd Allāh ibn 'Abbās",
-    "sebutan": "'Abd Allāh ibn 'Abbās ibn 'Abd al-Muṭṭalib al-Hāshimī, Abū al-'Abbās; dijuluki al-Bahr dan al-Hibr",
-    "generasi": "Sahabat",
-    "guru": [
-      "Rasulullah ﷺ",
-      "'Umar ibn al-Khaṭṭāb",
-      "'Alī ibn Abī Ṭālib",
-      "Ubayy ibn Ka'b"
-    ],
-    "murid": [
-      "'Ikrimah maulā Ibn 'Abbās",
-      "Mujāhid ibn Jabr",
-      "Sa'īd ibn Jubayr",
-      "Ṭāwūs ibn Kaysān"
-    ],
-    "wafat": "68 H (687 M) di Thā'if; sebagian pendapat menyebut 69 H",
-    "penilaian": "Para ulama rijal menetapkannya sebagai sahabat yang tsiqah, termasuk ahli tafsir dan fikih; dalam pandangan Ahlus Sunnah, sahabat seluruhnya adil.",
-    "peran": "Termasuk al-muksirūn (sahabat yang banyak meriwayatkan hadis); riwayatnya tersebar luas dalam kitab-kitab hadis, antara lain Shahih al-Bukhārī dan Shahih Muslim, dan jumlah hadisnya sekitar 1.660 hadis."
+    "nama": "‘Abdullāh ibn ‘Abbās",
+    "nama_ar": "عبد الله بن عباس بن عبد المطلب",
+    "sebutan": "عبد الله بن عباس بن عبد المطلب بن هاشم القرشي الهاشمي (Kunyah: أبو العباس, Laqab: حبر الأمة وترجمان القرآن)",
+    "generasi": "Shahabat Nabi ﷺ (Al-Muktsirūn / Perawi Terbanyak)",
+    "guru": "Rasulullah ﷺ, ‘Umar ibn al-Khaṭṭāb, ‘Alī ibn Abī Ṭālib, Ubayy ibn Ka‘b",
+    "murid": "‘Ikrimah maulā Ibn ‘Abbās, Mujāhid ibn Jabr, Sa‘īd ibn Jubayr, Ṭāwūs ibn Kaysān",
+    "wafat": "68 H (الطائف)",
+    "penilaian": "Ibnu Hajar (Taqrībut Tahdhīb): صحابي جليل حبر الأمة وترجمان القرآن — Shahabat Nabi ﷺ (Kulluhum 'Udul / Seluruhnya Adil & Kredibel Mutlak) | Adz-Dzahabi (al-Kāsyif): صحابي جليل",
+    "peran": "Hibrul Ummah (Ulama Umat) dan Turjumanul Qur'an; salah satu al-'Abadilah al-Arba'ah dan perawi hadits terbanyak dari kalangan sahabat muda.",
+    "biografi": "‘Abdullāh ibn ‘Abbās raḍiyallāhu ‘anhumā adalah sepupu Rasulullah ﷺ yang didoakan secara khusus oleh Nabi: 'Ya Allah, faqihkanlah ia dalam urusan agama dan ajarkanlah kepadanya takwil'. Menjadi rujukan utama tafsir dan hadis.",
+    "harf_id": 3732
   },
   "Syu'bah bin al-Hajjaj": {
     "nama": "Syu'bah bin al-Hajjaj",
@@ -296,13 +289,16 @@
     "harf_id": 3732
   },
   "عبد الله بن عباس": {
-    "nama": "Khalid bin Walid bin Al Mughirah",
-    "nama_ar": "عبد الله بن عباس",
-    "sebutan": "عبد الله بن عباس بن عبد المطلب (Kunyah: أبو العباس) — Nasab: الهاشمي القرشي المدني",
-    "generasi": "Shahabat Nabi ﷺ (Generasi Utama)",
-    "wafat": "65 H (الطائف)",
-    "penilaian": "Ibnu Hajar (Taqrībut Tahdhīb): أحد المكثرين من الصحابة | Adz-Dzahabi (al-Kāsyif): ترجمان القرآن",
-    "peran": "Perawi Hadis",
+    "nama": "‘Abdullāh ibn ‘Abbās",
+    "nama_ar": "عبد الله بن عباس بن عبد المطلب",
+    "sebutan": "عبد الله بن عباس بن عبد المطلب بن هاشم القرشي الهاشمي (Kunyah: أبو العباس, Laqab: حبر الأمة وترجمان القرآن)",
+    "generasi": "Shahabat Nabi ﷺ (Al-Muktsirūn / Perawi Terbanyak)",
+    "guru": "Rasulullah ﷺ, ‘Umar ibn al-Khaṭṭāb, ‘Alī ibn Abī Ṭālib, Ubayy ibn Ka‘b",
+    "murid": "‘Ikrimah maulā Ibn ‘Abbās, Mujāhid ibn Jabr, Sa‘īd ibn Jubayr, Ṭāwūs ibn Kaysān",
+    "wafat": "68 H (الطائف)",
+    "penilaian": "Ibnu Hajar (Taqrībut Tahdhīb): صحابي جليل حبر الأمة وترجمان القرآن — Shahabat Nabi ﷺ (Kulluhum 'Udul / Seluruhnya Adil & Kredibel Mutlak) | Adz-Dzahabi (al-Kāsyif): صحابي جليل",
+    "peran": "Hibrul Ummah (Ulama Umat) dan Turjumanul Qur'an; salah satu al-'Abadilah al-Arba'ah dan perawi hadits terbanyak dari kalangan sahabat muda.",
+    "biografi": "‘Abdullāh ibn ‘Abbās raḍiyallāhu ‘anhumā adalah sepupu Rasulullah ﷺ yang didoakan secara khusus oleh Nabi: 'Ya Allah, faqihkanlah ia dalam urusan agama dan ajarkanlah kepadanya takwil'. Menjadi rujukan utama tafsir dan hadis.",
     "harf_id": 3732
   },
   "عبد الله بن عباس بن عبد المطلب": {
@@ -516,13 +512,16 @@
     "harf_id": 4500
   },
   "علي بن أبي طالب": {
-    "nama": "ʻAlīuu bin Abī Ṭālibin",
-    "nama_ar": "عَلِيُّ بْنُ أَبِي طَالِبٍ",
-    "sebutan": "علي بن أبي طالب عبد مناف بن عبد المطلب بن هاشم بن عبد مناف (Kunyah: أبو الحسن أبو تراب أبو الحسنين أبو القصم أبو الفرات أبو الريحانتين أبو الحسين) — Nasab: الهاشمي القرشي",
-    "generasi": "Thabaqat: أحد العشرة",
+    "nama": "‘Alī ibn Abī Ṭālib",
+    "nama_ar": "علي بن أبي طالب عبد مناف بن عبد المطلب بن هاشم بن عبد مناف",
+    "sebutan": "علي بن أبي طالب عبد مناف بن عبد المطلب القرشي الهاشمي (Kunyah: أبو الحسن وأبو تراب, Laqab: أمير المؤمنين)",
+    "generasi": "Shahabat Nabi ﷺ (Khulafā'ur Rāsyidīn)",
+    "guru": "Rasulullah ﷺ, Abū Bakr, ‘Umar",
+    "murid": "Al-Ḥasan, Al-Ḥusayn, Ibn ‘Abbās, Ibn ‘Umar, Abū Hurayrah, Kumayl ibn Ziyād",
     "wafat": "40 H (الكوفة)",
-    "penilaian": "Ibnu Hajar (Taqrībut Tahdhīb): أحد العشرة",
-    "peran": "Perawi Hadis",
+    "penilaian": "Ibnu Hajar (Taqrībut Tahdhīb): أمير المؤمنين أحد العشرة وأفضل الصحابة بعد أبي بكر وعمر وعثمان — Shahabat Nabi ﷺ (Kulluhum 'Udul / Seluruhnya Adil & Kredibel Mutlak) | Adz-Dzahabi (al-Kāsyif): صحابي جليل رابع الخلفاء الراشدين",
+    "peran": "Amirul Mukminin, Khalifah ar-Rasyid keempat, sepupu sekaligus menantu Rasulullah ﷺ (suami Fathimah az-Zahra). Dikenal dengan keberanian dan kedalaman ilmunya.",
+    "biografi": "‘Alī ibn Abī Ṭālib raḍiyallāhu ‘anhu adalah orang pertama dari kalangan anak-anak yang memeluk Islam. Nabi bersabda kepadanya: 'Engkau di sisiku berkedudukan seperti Harun di sisi Musa, hanya saja tidak ada nabi setelahku'.",
     "harf_id": 4500
   },
   "علي بن أبي طالب عبد مناف بن عبد المطلب بن هاشم بن عبد مناف": {
@@ -1996,14 +1995,17 @@
     "harf_id": 5917
   },
   "Utsman bin Affan": {
-    "nama": "Utsman bin Affan",
-    "nama_ar": "عثمان بن عفان",
-    "sebutan": "عثمان بن عفان بن أبي العاص بن أمية بن عبد شمس بن عبد مناف (Kunyah: أبو عمرو وأبو عبد الله ويقال أبو ليلى قال ابن الحذاء يكنى ايضا أبو محمد) — Nasab: القرشي الأموي ذو النورين",
-    "generasi": "Thabaqat: أحد السابقين الأولين والخلفاء الأربعة ، والعشرة المبشرة",
-    "wafat": "35 H (المدينة)",
-    "penilaian": "Ibnu Hajar (Taqrībut Tahdhīb): أحد السابقين الأولين والخلفاء الأربعة ، والعشرة المبشرة",
-    "peran": "Perawi Hadis",
-    "harf_id": 4307
+    "nama": "‘Uthmān ibn ‘Affān",
+    "nama_ar": "عثمان بن فرقد",
+    "sebutan": "عثمان بن عفان بن أبي العاص بن أمية القرشي الأموي (Kunyah: أبو عبد الله ويقال أبو عمرو, Laqab: ذو النورين)",
+    "generasi": "Shahabat Nabi ﷺ (Khulafā'ur Rāsyidīn)",
+    "guru": "Rasulullah ﷺ, Abū Bakr, ‘Umar",
+    "murid": "‘Alī ibn Abī Ṭālib, Ibn ‘Abbās, Ibn ‘Umar, Anas ibn Mālik, Abū Hurayrah",
+    "wafat": "35 H (المدينة المنورة)",
+    "penilaian": "Ibnu Hajar (Taqrībut Tahdhīb): أمير المؤمنين ذو النورين وأحد العشرة — Shahabat Nabi ﷺ (Kulluhum 'Udul / Seluruhnya Adil & Kredibel Mutlak) | Adz-Dzahabi (al-Kāsyif): صحابي جليل أحد الخلفاء الراشدين",
+    "peran": "Amirul Mukminin, Khalifah ar-Rasyid ketiga, pemilik dua cahaya (Dzun Nurain), penghimpun mushaf Al-Qur'an secara resmi (Rasm Utsmani).",
+    "biografi": "‘Uthmān ibn ‘Affān raḍiyallāhu ‘anhu adalah sahabat yang menikahi dua putri Rasulullah ﷺ (Ruqayyah dan Ummu Kultsum). Dikenal amat pemalu, dermawan tiada tara (membiayai Jaisy al-'Usrah dan membeli sumur Rumah).",
+    "harf_id": 4314
   },
   "utsman bin affan": {
     "nama": "Utsman bin Affan",
@@ -2016,14 +2018,17 @@
     "harf_id": 4307
   },
   "عثمان بن عفان": {
-    "nama": "Utsman bin 'Affan Radliallahu 'anhu",
-    "nama_ar": "عثمان بن عفان",
-    "sebutan": "عثمان بن عفان بن أبي العاص بن أمية بن عبد شمس بن عبد مناف (Kunyah: أبو عمرو وأبو عبد الله ويقال أبو ليلى قال ابن الحذاء يكنى ايضا أبو محمد) — Nasab: القرشي الأموي ذو النورين",
-    "generasi": "Thabaqat: أحد السابقين الأولين والخلفاء الأربعة ، والعشرة المبشرة",
-    "wafat": "35 H (المدينة)",
-    "penilaian": "Ibnu Hajar (Taqrībut Tahdhīb): أحد السابقين الأولين والخلفاء الأربعة ، والعشرة المبشرة",
-    "peran": "Perawi Hadis",
-    "harf_id": 4307
+    "nama": "‘Uthmān ibn ‘Affān",
+    "nama_ar": "عثمان بن فرقد",
+    "sebutan": "عثمان بن عفان بن أبي العاص بن أمية القرشي الأموي (Kunyah: أبو عبد الله ويقال أبو عمرو, Laqab: ذو النورين)",
+    "generasi": "Shahabat Nabi ﷺ (Khulafā'ur Rāsyidīn)",
+    "guru": "Rasulullah ﷺ, Abū Bakr, ‘Umar",
+    "murid": "‘Alī ibn Abī Ṭālib, Ibn ‘Abbās, Ibn ‘Umar, Anas ibn Mālik, Abū Hurayrah",
+    "wafat": "35 H (المدينة المنورة)",
+    "penilaian": "Ibnu Hajar (Taqrībut Tahdhīb): أمير المؤمنين ذو النورين وأحد العشرة — Shahabat Nabi ﷺ (Kulluhum 'Udul / Seluruhnya Adil & Kredibel Mutlak) | Adz-Dzahabi (al-Kāsyif): صحابي جليل أحد الخلفاء الراشدين",
+    "peran": "Amirul Mukminin, Khalifah ar-Rasyid ketiga, pemilik dua cahaya (Dzun Nurain), penghimpun mushaf Al-Qur'an secara resmi (Rasm Utsmani).",
+    "biografi": "‘Uthmān ibn ‘Affān raḍiyallāhu ‘anhu adalah sahabat yang menikahi dua putri Rasulullah ﷺ (Ruqayyah dan Ummu Kultsum). Dikenal amat pemalu, dermawan tiada tara (membiayai Jaisy al-'Usrah dan membeli sumur Rumah).",
+    "harf_id": 4314
   },
   "عثمان بن عفان بن أبي العاص بن أمية بن عبد شمس بن عبد مناف": {
     "nama": "Utsman bin 'Affan Radliallahu 'anhu",
@@ -3937,12 +3942,15 @@
   },
   "‘Alī ibn Abī Ṭālib": {
     "nama": "‘Alī ibn Abī Ṭālib",
-    "nama_ar": "علي بن أبي طالب",
-    "sebutan": "علي بن أبي طالب عبد مناف بن عبد المطلب بن هاشم بن عبد مناف (Kunyah: أبو الحسن أبو تراب أبو الحسنين أبو القصم أبو الفرات أبو الريحانتين أبو الحسين) — Nasab: الهاشمي القرشي",
-    "generasi": "Thabaqat: أحد العشرة",
+    "nama_ar": "علي بن أبي طالب عبد مناف بن عبد المطلب بن هاشم بن عبد مناف",
+    "sebutan": "علي بن أبي طالب عبد مناف بن عبد المطلب القرشي الهاشمي (Kunyah: أبو الحسن وأبو تراب, Laqab: أمير المؤمنين)",
+    "generasi": "Shahabat Nabi ﷺ (Khulafā'ur Rāsyidīn)",
+    "guru": "Rasulullah ﷺ, Abū Bakr, ‘Umar",
+    "murid": "Al-Ḥasan, Al-Ḥusayn, Ibn ‘Abbās, Ibn ‘Umar, Abū Hurayrah, Kumayl ibn Ziyād",
     "wafat": "40 H (الكوفة)",
-    "penilaian": "Ibnu Hajar (Taqrībut Tahdhīb): أحد العشرة",
-    "peran": "Perawi Hadis",
+    "penilaian": "Ibnu Hajar (Taqrībut Tahdhīb): أمير المؤمنين أحد العشرة وأفضل الصحابة بعد أبي بكر وعمر وعثمان — Shahabat Nabi ﷺ (Kulluhum 'Udul / Seluruhnya Adil & Kredibel Mutlak) | Adz-Dzahabi (al-Kāsyif): صحابي جليل رابع الخلفاء الراشدين",
+    "peran": "Amirul Mukminin, Khalifah ar-Rasyid keempat, sepupu sekaligus menantu Rasulullah ﷺ (suami Fathimah az-Zahra). Dikenal dengan keberanian dan kedalaman ilmunya.",
+    "biografi": "‘Alī ibn Abī Ṭālib raḍiyallāhu ‘anhu adalah orang pertama dari kalangan anak-anak yang memeluk Islam. Nabi bersabda kepadanya: 'Engkau di sisiku berkedudukan seperti Harun di sisi Musa, hanya saja tidak ada nabi setelahku'.",
     "harf_id": 4500
   },
   "ali bin abi thalib": {
@@ -7166,13 +7174,16 @@
     "harf_id": 3783
   },
   "أبو بكر الصديق": {
-    "nama": "Abū Bakr al-Ṣiddīq",
-    "nama_ar": "أبو بكر الصديق",
-    "sebutan": "عبد الله بن أبي قحافة عثمان بن عامر بن عمرو بن كعب بن سعد بن تيم بن مرة وقيل اسمه عتيق (Kunyah: أبو بكر) — Nasab: التيمي القرشي الصديقي",
-    "generasi": "Thabaqat: خليفة رسول الله صلى الله عليه وسلم",
-    "wafat": "13 H (مكة ، ثم المدينة)",
-    "penilaian": "Ibnu Hajar (Taqrībut Tahdhīb): خليفة رسول الله صلى الله عليه وسلم | Adz-Dzahabi (al-Kāsyif): صحابي",
-    "peran": "Perawi Hadis",
+    "nama": "Abū Bakr aṣ-Ṣiddīq",
+    "nama_ar": "عبد الله بن أبي قحافة عثمان بن عامر بن عمرو بن كعب بن سعد بن تيم بن مرة وقيل اسمه عتيق",
+    "sebutan": "عبد الله بن أبي قحافة عثمان بن عامر بن عمرو التيمي القرشي (Kunyah: أبو بكر, Laqab: الصديق)",
+    "generasi": "Shahabat Nabi ﷺ (Sayyidul Khulafā'ur Rāsyidīn)",
+    "guru": "Rasulullah ﷺ",
+    "murid": "‘Umar ibn al-Khaṭṭāb, ‘Uthmān ibn ‘Affān, ‘Alī ibn Abī Ṭālib, ‘Ā'ishah, Ibn ‘Umar",
+    "wafat": "13 H (المدينة المنورة)",
+    "penilaian": "Ibnu Hajar (Taqrībut Tahdhīb): خليفة رسول الله صلى الله عليه وسلم وأفضل الصحابة أجمعين — Shahabat Nabi ﷺ (Kulluhum 'Udul / Seluruhnya Adil & Kredibel Mutlak) | Adz-Dzahabi (al-Kāsyif): صحابي جليل أفضل الأمة بعد نبيها",
+    "peran": "Khalifah Pertama Rasulullah ﷺ, manusia terbaik setelah para Nabi dan Rasul, ash-Shiddiq yang senantiasa membenarkan wahyu.",
+    "biografi": "Abū Bakr aṣ-Ṣiddīq raḍiyallāhu ‘anhu adalah sahabat terdekat dan terkasih bagi Rasulullah ﷺ, orang dewasa pertama yang memeluk Islam, dan menemani beliau dalam peristiwa hijrah di Gua Tsur.",
     "harf_id": 3783
   },
   "عبد الله بن أبي قحافة عثمان بن عامر بن عمرو بن كعب بن سعد بن تيم بن مرة وقيل اسمه عتيق": {
@@ -179472,14 +179483,17 @@
     "harf_id": 4675
   },
   "عمر بن الخطاب": {
-    "nama": "Abdullah bin As Suddi",
-    "nama_ar": "عمر بن الخطاب",
-    "sebutan": "عمر بن الخطاب (Kunyah: أبو حفص) — Nasab: السجستاني القشيري الحافظ",
-    "generasi": "Thabaqat ke-11 (Murid Tabi'ut Tabi'in Pertengahan - Era Al-Bukhari & Muslim)",
-    "wafat": "264 H (كرمان)",
-    "penilaian": "Ibnu Hajar (Taqrībut Tahdhīb): صدوق — Shaduq (Jujur, Derajat Hasan) | Adz-Dzahabi (al-Kāsyif): الحافظ",
-    "peran": "Perawi Hadis",
-    "harf_id": 4675
+    "nama": "‘Umar ibn al-Khaṭṭāb",
+    "nama_ar": "عمر بن الخطاب بن نفيل بن عبد العزى بن رياح بن عبد الله بن قرط بن رزاح بن عدي بن كعب بن لؤي بن غالب",
+    "sebutan": "عمر بن الخطاب بن نفيل بن عبد العزى القرشي العدوي (Kunyah: أبو حفص, Laqab: الفاروق أمير المؤمنين)",
+    "generasi": "Shahabat Nabi ﷺ (Khulafā'ur Rāsyidīn)",
+    "guru": "Rasulullah ﷺ, Abū Bakr aṣ-Ṣiddīq",
+    "murid": "‘Abdullāh ibn ‘Umar, Ibn ‘Abbās, ‘Alī ibn Abī Ṭālib, ‘Uthmān ibn ‘Affān, Abū Hurayrah",
+    "wafat": "23 H (المدينة المنورة)",
+    "penilaian": "Ibnu Hajar (Taqrībut Tahdhīb): أمير المؤمنين مشهور جم المناقب — Shahabat Nabi ﷺ (Kulluhum 'Udul / Seluruhnya Adil & Kredibel Mutlak) | Adz-Dzahabi (al-Kāsyif): صحابي جليل أحد الخلفاء الراشدين",
+    "peran": "Amirul Mukminin, Khalifah ar-Rasyid kedua; sahabat terdekat Rasulullah ﷺ yang paling tegas menegakkan kebenaran al-Haq.",
+    "biografi": "‘Umar ibn al-Khaṭṭāb al-Fārūq raḍiyallāhu ‘anhu adalah Khalifah kedua umat Islam, salah satu dari sepuluh sahabat yang dijamin masuk surga. Di bawah kepemimpinannya, wilayah Islam meluas dengan pesat dan keadilan ditegakkan dengan penuh ketegasan.",
+    "harf_id": 4677
   },
   "Ibnu As Suddi": {
     "nama": "Ibnu As Suddi",
@@ -197742,5 +197756,135 @@
     "source": "harf_nouns_batch_c10",
     "tabaqa": "Thabaqat ke-10 (Kibār Ākhidzīna ‘an Atbā‘ at-Tābi‘īn - Era Al-Bukhari)",
     "jarh": "Ibnu Hajar (Taqrībut Tahdhīb): ثقة متقن ، من أثبت الناس في الموطأ — Tsiqah (Sangat Terpercaya & Kredibel) | Adz-Dzahabi (al-Kāsyif): قال ابن معين : ما بقي في الموطأ أوثق من ابن يوسف"
+  },
+  "‘Umar ibn al-Khaṭṭāb": {
+    "nama": "‘Umar ibn al-Khaṭṭāb",
+    "nama_ar": "عمر بن الخطاب بن نفيل بن عبد العزى بن رياح بن عبد الله بن قرط بن رزاح بن عدي بن كعب بن لؤي بن غالب",
+    "sebutan": "عمر بن الخطاب بن نفيل بن عبد العزى القرشي العدوي (Kunyah: أبو حفص, Laqab: الفاروق أمير المؤمنين)",
+    "generasi": "Shahabat Nabi ﷺ (Khulafā'ur Rāsyidīn)",
+    "guru": "Rasulullah ﷺ, Abū Bakr aṣ-Ṣiddīq",
+    "murid": "‘Abdullāh ibn ‘Umar, Ibn ‘Abbās, ‘Alī ibn Abī Ṭālib, ‘Uthmān ibn ‘Affān, Abū Hurayrah",
+    "wafat": "23 H (المدينة المنورة)",
+    "penilaian": "Ibnu Hajar (Taqrībut Tahdhīb): أمير المؤمنين مشهور جم المناقب — Shahabat Nabi ﷺ (Kulluhum 'Udul / Seluruhnya Adil & Kredibel Mutlak) | Adz-Dzahabi (al-Kāsyif): صحابي جليل أحد الخلفاء الراشدين",
+    "peran": "Amirul Mukminin, Khalifah ar-Rasyid kedua; sahabat terdekat Rasulullah ﷺ yang paling tegas menegakkan kebenaran al-Haq.",
+    "biografi": "‘Umar ibn al-Khaṭṭāb al-Fārūq raḍiyallāhu ‘anhu adalah Khalifah kedua umat Islam, salah satu dari sepuluh sahabat yang dijamin masuk surga. Di bawah kepemimpinannya, wilayah Islam meluas dengan pesat dan keadilan ditegakkan dengan penuh ketegasan.",
+    "harf_id": 4677
+  },
+  "Umar ibn al-Khattab": {
+    "nama": "‘Umar ibn al-Khaṭṭāb",
+    "nama_ar": "عمر بن الخطاب بن نفيل بن عبد العزى بن رياح بن عبد الله بن قرط بن رزاح بن عدي بن كعب بن لؤي بن غالب",
+    "sebutan": "عمر بن الخطاب بن نفيل بن عبد العزى القرشي العدوي (Kunyah: أبو حفص, Laqab: الفاروق أمير المؤمنين)",
+    "generasi": "Shahabat Nabi ﷺ (Khulafā'ur Rāsyidīn)",
+    "guru": "Rasulullah ﷺ, Abū Bakr aṣ-Ṣiddīq",
+    "murid": "‘Abdullāh ibn ‘Umar, Ibn ‘Abbās, ‘Alī ibn Abī Ṭālib, ‘Uthmān ibn ‘Affān, Abū Hurayrah",
+    "wafat": "23 H (المدينة المنورة)",
+    "penilaian": "Ibnu Hajar (Taqrībut Tahdhīb): أمير المؤمنين مشهور جم المناقب — Shahabat Nabi ﷺ (Kulluhum 'Udul / Seluruhnya Adil & Kredibel Mutlak) | Adz-Dzahabi (al-Kāsyif): صحابي جليل أحد الخلفاء الراشدين",
+    "peran": "Amirul Mukminin, Khalifah ar-Rasyid kedua; sahabat terdekat Rasulullah ﷺ yang paling tegas menegakkan kebenaran al-Haq.",
+    "biografi": "‘Umar ibn al-Khaṭṭāb al-Fārūq raḍiyallāhu ‘anhu adalah Khalifah kedua umat Islam, salah satu dari sepuluh sahabat yang dijamin masuk surga. Di bawah kepemimpinannya, wilayah Islam meluas dengan pesat dan keadilan ditegakkan dengan penuh ketegasan.",
+    "harf_id": 4677
+  },
+  "Umar bin Khattab": {
+    "nama": "‘Umar ibn al-Khaṭṭāb",
+    "nama_ar": "عمر بن الخطاب بن نفيل بن عبد العزى بن رياح بن عبد الله بن قرط بن رزاح بن عدي بن كعب بن لؤي بن غالب",
+    "sebutan": "عمر بن الخطاب بن نفيل بن عبد العزى القرشي العدوي (Kunyah: أبو حفص, Laqab: الفاروق أمير المؤمنين)",
+    "generasi": "Shahabat Nabi ﷺ (Khulafā'ur Rāsyidīn)",
+    "guru": "Rasulullah ﷺ, Abū Bakr aṣ-Ṣiddīq",
+    "murid": "‘Abdullāh ibn ‘Umar, Ibn ‘Abbās, ‘Alī ibn Abī Ṭālib, ‘Uthmān ibn ‘Affān, Abū Hurayrah",
+    "wafat": "23 H (المدينة المنورة)",
+    "penilaian": "Ibnu Hajar (Taqrībut Tahdhīb): أمير المؤمنين مشهور جم المناقب — Shahabat Nabi ﷺ (Kulluhum 'Udul / Seluruhnya Adil & Kredibel Mutlak) | Adz-Dzahabi (al-Kāsyif): صحابي جليل أحد الخلفاء الراشدين",
+    "peran": "Amirul Mukminin, Khalifah ar-Rasyid kedua; sahabat terdekat Rasulullah ﷺ yang paling tegas menegakkan kebenaran al-Haq.",
+    "biografi": "‘Umar ibn al-Khaṭṭāb al-Fārūq raḍiyallāhu ‘anhu adalah Khalifah kedua umat Islam, salah satu dari sepuluh sahabat yang dijamin masuk surga. Di bawah kepemimpinannya, wilayah Islam meluas dengan pesat dan keadilan ditegakkan dengan penuh ketegasan.",
+    "harf_id": 4677
+  },
+  "‘Abdullāh ibn ‘Abbās": {
+    "nama": "‘Abdullāh ibn ‘Abbās",
+    "nama_ar": "عبد الله بن عباس بن عبد المطلب",
+    "sebutan": "عبد الله بن عباس بن عبد المطلب بن هاشم القرشي الهاشمي (Kunyah: أبو العباس, Laqab: حبر الأمة وترجمان القرآن)",
+    "generasi": "Shahabat Nabi ﷺ (Al-Muktsirūn / Perawi Terbanyak)",
+    "guru": "Rasulullah ﷺ, ‘Umar ibn al-Khaṭṭāb, ‘Alī ibn Abī Ṭālib, Ubayy ibn Ka‘b",
+    "murid": "‘Ikrimah maulā Ibn ‘Abbās, Mujāhid ibn Jabr, Sa‘īd ibn Jubayr, Ṭāwūs ibn Kaysān",
+    "wafat": "68 H (الطائف)",
+    "penilaian": "Ibnu Hajar (Taqrībut Tahdhīb): صحابي جليل حبر الأمة وترجمان القرآن — Shahabat Nabi ﷺ (Kulluhum 'Udul / Seluruhnya Adil & Kredibel Mutlak) | Adz-Dzahabi (al-Kāsyif): صحابي جليل",
+    "peran": "Hibrul Ummah (Ulama Umat) dan Turjumanul Qur'an; salah satu al-'Abadilah al-Arba'ah dan perawi hadits terbanyak dari kalangan sahabat muda.",
+    "biografi": "‘Abdullāh ibn ‘Abbās raḍiyallāhu ‘anhumā adalah sepupu Rasulullah ﷺ yang didoakan secara khusus oleh Nabi: 'Ya Allah, faqihkanlah ia dalam urusan agama dan ajarkanlah kepadanya takwil'. Menjadi rujukan utama tafsir dan hadis.",
+    "harf_id": 3732
+  },
+  "Abdullah bin Abbas": {
+    "nama": "‘Abdullāh ibn ‘Abbās",
+    "nama_ar": "عبد الله بن عباس بن عبد المطلب",
+    "sebutan": "عبد الله بن عباس بن عبد المطلب بن هاشم القرشي الهاشمي (Kunyah: أبو العباس, Laqab: حبر الأمة وترجمان القرآن)",
+    "generasi": "Shahabat Nabi ﷺ (Al-Muktsirūn / Perawi Terbanyak)",
+    "guru": "Rasulullah ﷺ, ‘Umar ibn al-Khaṭṭāb, ‘Alī ibn Abī Ṭālib, Ubayy ibn Ka‘b",
+    "murid": "‘Ikrimah maulā Ibn ‘Abbās, Mujāhid ibn Jabr, Sa‘īd ibn Jubayr, Ṭāwūs ibn Kaysān",
+    "wafat": "68 H (الطائف)",
+    "penilaian": "Ibnu Hajar (Taqrībut Tahdhīb): صحابي جليل حبر الأمة وترجمان القرآن — Shahabat Nabi ﷺ (Kulluhum 'Udul / Seluruhnya Adil & Kredibel Mutlak) | Adz-Dzahabi (al-Kāsyif): صحابي جليل",
+    "peran": "Hibrul Ummah (Ulama Umat) dan Turjumanul Qur'an; salah satu al-'Abadilah al-Arba'ah dan perawi hadits terbanyak dari kalangan sahabat muda.",
+    "biografi": "‘Abdullāh ibn ‘Abbās raḍiyallāhu ‘anhumā adalah sepupu Rasulullah ﷺ yang didoakan secara khusus oleh Nabi: 'Ya Allah, faqihkanlah ia dalam urusan agama dan ajarkanlah kepadanya takwil'. Menjadi rujukan utama tafsir dan hadis.",
+    "harf_id": 3732
+  },
+  "Abū Bakr aṣ-Ṣiddīq": {
+    "nama": "Abū Bakr aṣ-Ṣiddīq",
+    "nama_ar": "عبد الله بن أبي قحافة عثمان بن عامر بن عمرو بن كعب بن سعد بن تيم بن مرة وقيل اسمه عتيق",
+    "sebutan": "عبد الله بن أبي قحافة عثمان بن عامر بن عمرو التيمي القرشي (Kunyah: أبو بكر, Laqab: الصديق)",
+    "generasi": "Shahabat Nabi ﷺ (Sayyidul Khulafā'ur Rāsyidīn)",
+    "guru": "Rasulullah ﷺ",
+    "murid": "‘Umar ibn al-Khaṭṭāb, ‘Uthmān ibn ‘Affān, ‘Alī ibn Abī Ṭālib, ‘Ā'ishah, Ibn ‘Umar",
+    "wafat": "13 H (المدينة المنورة)",
+    "penilaian": "Ibnu Hajar (Taqrībut Tahdhīb): خليفة رسول الله صلى الله عليه وسلم وأفضل الصحابة أجمعين — Shahabat Nabi ﷺ (Kulluhum 'Udul / Seluruhnya Adil & Kredibel Mutlak) | Adz-Dzahabi (al-Kāsyif): صحابي جليل أفضل الأمة بعد نبيها",
+    "peran": "Khalifah Pertama Rasulullah ﷺ, manusia terbaik setelah para Nabi dan Rasul, ash-Shiddiq yang senantiasa membenarkan wahyu.",
+    "biografi": "Abū Bakr aṣ-Ṣiddīq raḍiyallāhu ‘anhu adalah sahabat terdekat dan terkasih bagi Rasulullah ﷺ, orang dewasa pertama yang memeluk Islam, dan menemani beliau dalam peristiwa hijrah di Gua Tsur.",
+    "harf_id": 3783
+  },
+  "Abu Bakar ash-Shiddiq": {
+    "nama": "Abū Bakr aṣ-Ṣiddīq",
+    "nama_ar": "عبد الله بن أبي قحافة عثمان بن عامر بن عمرو بن كعب بن سعد بن تيم بن مرة وقيل اسمه عتيق",
+    "sebutan": "عبد الله بن أبي قحافة عثمان بن عامر بن عمرو التيمي القرشي (Kunyah: أبو بكر, Laqab: الصديق)",
+    "generasi": "Shahabat Nabi ﷺ (Sayyidul Khulafā'ur Rāsyidīn)",
+    "guru": "Rasulullah ﷺ",
+    "murid": "‘Umar ibn al-Khaṭṭāb, ‘Uthmān ibn ‘Affān, ‘Alī ibn Abī Ṭālib, ‘Ā'ishah, Ibn ‘Umar",
+    "wafat": "13 H (المدينة المنورة)",
+    "penilaian": "Ibnu Hajar (Taqrībut Tahdhīb): خليفة رسول الله صلى الله عليه وسلم وأفضل الصحابة أجمعين — Shahabat Nabi ﷺ (Kulluhum 'Udul / Seluruhnya Adil & Kredibel Mutlak) | Adz-Dzahabi (al-Kāsyif): صحابي جليل أفضل الأمة بعد نبيها",
+    "peran": "Khalifah Pertama Rasulullah ﷺ, manusia terbaik setelah para Nabi dan Rasul, ash-Shiddiq yang senantiasa membenarkan wahyu.",
+    "biografi": "Abū Bakr aṣ-Ṣiddīq raḍiyallāhu ‘anhu adalah sahabat terdekat dan terkasih bagi Rasulullah ﷺ, orang dewasa pertama yang memeluk Islam, dan menemani beliau dalam peristiwa hijrah di Gua Tsur.",
+    "harf_id": 3783
+  },
+  "Abu Bakr": {
+    "nama": "Abū Bakr aṣ-Ṣiddīq",
+    "nama_ar": "عبد الله بن أبي قحافة عثمان بن عامر بن عمرو بن كعب بن سعد بن تيم بن مرة وقيل اسمه عتيق",
+    "sebutan": "عبد الله بن أبي قحافة عثمان بن عامر بن عمرو التيمي القرشي (Kunyah: أبو بكر, Laqab: الصديق)",
+    "generasi": "Shahabat Nabi ﷺ (Sayyidul Khulafā'ur Rāsyidīn)",
+    "guru": "Rasulullah ﷺ",
+    "murid": "‘Umar ibn al-Khaṭṭāb, ‘Uthmān ibn ‘Affān, ‘Alī ibn Abī Ṭālib, ‘Ā'ishah, Ibn ‘Umar",
+    "wafat": "13 H (المدينة المنورة)",
+    "penilaian": "Ibnu Hajar (Taqrībut Tahdhīb): خليفة رسول الله صلى الله عليه وسلم وأفضل الصحابة أجمعين — Shahabat Nabi ﷺ (Kulluhum 'Udul / Seluruhnya Adil & Kredibel Mutlak) | Adz-Dzahabi (al-Kāsyif): صحابي جليل أفضل الأمة بعد نبيها",
+    "peran": "Khalifah Pertama Rasulullah ﷺ, manusia terbaik setelah para Nabi dan Rasul, ash-Shiddiq yang senantiasa membenarkan wahyu.",
+    "biografi": "Abū Bakr aṣ-Ṣiddīq raḍiyallāhu ‘anhu adalah sahabat terdekat dan terkasih bagi Rasulullah ﷺ, orang dewasa pertama yang memeluk Islam, dan menemani beliau dalam peristiwa hijrah di Gua Tsur.",
+    "harf_id": 3783
+  },
+  "‘Uthmān ibn ‘Affān": {
+    "nama": "‘Uthmān ibn ‘Affān",
+    "nama_ar": "عثمان بن فرقد",
+    "sebutan": "عثمان بن عفان بن أبي العاص بن أمية القرشي الأموي (Kunyah: أبو عبد الله ويقال أبو عمرو, Laqab: ذو النورين)",
+    "generasi": "Shahabat Nabi ﷺ (Khulafā'ur Rāsyidīn)",
+    "guru": "Rasulullah ﷺ, Abū Bakr, ‘Umar",
+    "murid": "‘Alī ibn Abī Ṭālib, Ibn ‘Abbās, Ibn ‘Umar, Anas ibn Mālik, Abū Hurayrah",
+    "wafat": "35 H (المدينة المنورة)",
+    "penilaian": "Ibnu Hajar (Taqrībut Tahdhīb): أمير المؤمنين ذو النورين وأحد العشرة — Shahabat Nabi ﷺ (Kulluhum 'Udul / Seluruhnya Adil & Kredibel Mutlak) | Adz-Dzahabi (al-Kāsyif): صحابي جليل أحد الخلفاء الراشدين",
+    "peran": "Amirul Mukminin, Khalifah ar-Rasyid ketiga, pemilik dua cahaya (Dzun Nurain), penghimpun mushaf Al-Qur'an secara resmi (Rasm Utsmani).",
+    "biografi": "‘Uthmān ibn ‘Affān raḍiyallāhu ‘anhu adalah sahabat yang menikahi dua putri Rasulullah ﷺ (Ruqayyah dan Ummu Kultsum). Dikenal amat pemalu, dermawan tiada tara (membiayai Jaisy al-'Usrah dan membeli sumur Rumah).",
+    "harf_id": 4314
+  },
+  "Ali bin Abi Thalib": {
+    "nama": "‘Alī ibn Abī Ṭālib",
+    "nama_ar": "علي بن أبي طالب عبد مناف بن عبد المطلب بن هاشم بن عبد مناف",
+    "sebutan": "علي بن أبي طالب عبد مناف بن عبد المطلب القرشي الهاشمي (Kunyah: أبو الحسن وأبو تراب, Laqab: أمير المؤمنين)",
+    "generasi": "Shahabat Nabi ﷺ (Khulafā'ur Rāsyidīn)",
+    "guru": "Rasulullah ﷺ, Abū Bakr, ‘Umar",
+    "murid": "Al-Ḥasan, Al-Ḥusayn, Ibn ‘Abbās, Ibn ‘Umar, Abū Hurayrah, Kumayl ibn Ziyād",
+    "wafat": "40 H (الكوفة)",
+    "penilaian": "Ibnu Hajar (Taqrībut Tahdhīb): أمير المؤمنين أحد العشرة وأفضل الصحابة بعد أبي بكر وعمر وعثمان — Shahabat Nabi ﷺ (Kulluhum 'Udul / Seluruhnya Adil & Kredibel Mutlak) | Adz-Dzahabi (al-Kāsyif): صحابي جليل رابع الخلفاء الراشدين",
+    "peran": "Amirul Mukminin, Khalifah ar-Rasyid keempat, sepupu sekaligus menantu Rasulullah ﷺ (suami Fathimah az-Zahra). Dikenal dengan keberanian dan kedalaman ilmunya.",
+    "biografi": "‘Alī ibn Abī Ṭālib raḍiyallāhu ‘anhu adalah orang pertama dari kalangan anak-anak yang memeluk Islam. Nabi bersabda kepadanya: 'Engkau di sisiku berkedudukan seperti Harun di sisi Musa, hanya saja tidak ada nabi setelahku'.",
+    "harf_id": 4500
   }
 }
