@@ -562,7 +562,6 @@ html.light-theme .logo-mark {
   margin-bottom: 12px;
   line-height: 1.28;
   transition: opacity 0.35s ease, transform 0.35s ease;
-  cursor: pointer;
   user-select: none;
 }
 

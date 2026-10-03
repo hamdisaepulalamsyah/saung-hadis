@@ -9965,20 +9965,16 @@ function initDynamicHeroTitle() {
     }, 350);
   }
 
-  // Interaktivitas: tap / klik langsung untuk mengganti sapaan
-  el.addEventListener('click', nextGreeting);
-  el.title = 'Sentuh untuk sapaan lain';
-
-  // Rotasi otomatis tiap 8 detik (hanya saat halaman beranda aktif)
+  // Rotasi 100% otomatis berkala (3.5 detik) tanpa perlu klik
   let rotationTimer = null;
   function startRotation() {
     if (rotationTimer) return;
     rotationTimer = setInterval(() => {
       if (document.hidden) return;
       const beranda = document.getElementById('pg-beranda');
-      if (!beranda || !beranda.classList.contains('active')) return;
+      if (beranda && beranda.style.display === 'none') return;
       nextGreeting();
-    }, 8000);
+    }, 3500);
   }
 
   function stopRotation() {
