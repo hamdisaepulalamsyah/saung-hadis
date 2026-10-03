@@ -171,8 +171,14 @@ async function runMobileAudit() {
         '--disable-gpu',
         '--disable-dev-shm-usage',
         '--disable-software-rasterizer',
+        '--disable-extensions',
+        '--disable-background-networking',
+        '--disable-default-apps',
+        '--disable-sync',
+        '--disable-translate',
         '--mute-audio',
-        '--no-first-run'
+        '--no-first-run',
+        '--js-flags=--max-old-space-size=256'
       ]
     });
 

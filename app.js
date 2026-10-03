@@ -4330,7 +4330,7 @@ function potongDiBatasKata(teks, maks) {
   return (spasi > maks * 0.5 ? potong.slice(0, spasi) : potong).replace(/[,;:.\s]+$/, '') + '…';
 }
 
-function buildCard(h, q = "") {
+function buildCard(h, q = "", isDetailView = false) {
   h.terjemah = h.terjemah || '';
   h.arabic = h.arabic || '';
   
@@ -4370,6 +4370,17 @@ function buildCard(h, q = "") {
       Memuat silsilah sanad & detail hadis...
     </div>
   `;
+
+  // Pada tampilan detail tunggal, render kartu penuh terpadu (tanpa kartu ringkasan duplikat di atasnya)
+  if (isDetailView) {
+    return `
+      <div class="result-card result-card-detail-view" data-id="${h.id}">
+        <div class="card-detail" style="display: block; border-top: none;" data-loaded="${hasDetails}">
+          ${detailHtml}
+        </div>
+      </div>
+    `;
+  }
 
   return `
     <div class="result-card" data-id="${h.id}">
@@ -4432,11 +4443,11 @@ function cleanFawaidText(s) {
   text = text.replace(/\[(?:Model|Pekerja|Worker):?[^\]]*\]/gi, '');
   
   // 3. Bersihkan kata pembuka percakapan bot AI
-  text = text.replace(/^(?:Berikut\s+(?:adalah|ini\s+adalah)|Saya\s+akan|Tentu(?:kan)?|Here\s+is|Sure,?)[\s\S]*?(?=(?:##|\d+[\.\)]|[\*\-•]|\n\n))/i, '').trim();
-  text = text.replace(/^(?:Berikut\s+(?:adalah|ini\s+adalah)|Saya\s+akan|Tentu)[^\n:]*[:\n]/i, '').trim();
+  text = text.replace(/^(?:Berikut\s+(?:adalah|ini\s+adalah)|Saya\s+akan|Tentu\s*(?:saja|,\s*berikut)|Here\s+is|Sure,?\s*here)[\s\S]*?(?=(?:##|\d+[\.\)]|[\*\-•]|\n\n))/i, '').trim();
+  text = text.replace(/^(?:Berikut\s+(?:adalah|ini\s+adalah)|Saya\s+akan|Tentu\s*(?:saja|,\s*berikut))[^\n:]*[:\n]/i, '').trim();
 
   // 4. Bersihkan emoji residual yang mungkin tersisa dari bot AI (misal 🌐, ⚖️, 🧬, 📚, 📖, 🕵️)
-  text = text.replace(/[\U00010000-\U0010ffff\u2600-\u26ff\u2700-\u27bf]/g, '').trim();
+  text = text.replace(/\p{Extended_Pictographic}/gu, '').trim();
 
   return text;
 }
@@ -5180,6 +5191,7 @@ function buildCardDetailContent(h, q = "") {
     <div class="tahqiq-hero-well">
       <div class="tahqiq-hero-header">
         <div class="tahqiq-hero-badge-group">
+          ${getBadgeWithTooltip(h.status, false)}
           <span class="tahqiq-hero-source-pill">
             <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"></path><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"></path></svg>
             ${escapeHtml(bookDisplayName)}${hadithNoDisplay ? ' · No. ' + escapeHtml(hadithNoDisplay) : ''}
@@ -5188,6 +5200,12 @@ function buildCardDetailContent(h, q = "") {
         </div>
         <div class="tahqiq-hero-actions">
           ${buildArabFontPresetControl()}
+          <button class="tahqiq-btn-action bookmark-btn ${bookmarked ? 'active bookmarked-pop' : ''}" data-id="${h.id}" onclick="toggleBookmark('${h.id}', event)" title="${bookmarked ? 'Hapus dari Daftar Kajian' : 'Simpan ke Daftar Kajian'}" aria-label="Simpan ke Daftar Kajian">
+            <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M19 21l-7-5-7 5V5a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2z"></path>
+            </svg>
+            <span class="desktop-only-text">${bookmarked ? 'Tersimpan' : 'Simpan'}</span>
+          </button>
           <button class="tahqiq-btn-action quick-copy-btn" onclick="copyHadithText('${h.id}', event)" title="Salin Matan &amp; Terjemah">
             <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="9" width="13" height="13" rx="2" ry="2"></rect><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path></svg>
             <span>Salin</span>
@@ -5461,12 +5479,14 @@ async function toggleCard(headerEl) {
   const isOpen = det.classList.contains('open');
   
   if (isOpen) {
+    card.classList.remove('is-expanded');
     det.classList.remove('open');
-    tog.classList.remove('open');
+    if (tog) tog.classList.remove('open');
     det.style.display = 'none';
   } else {
+    card.classList.add('is-expanded');
     det.classList.add('open');
-    tog.classList.add('open');
+    if (tog) tog.classList.add('open');
     det.style.display = 'block';
     
     // Load details dynamically if not already loaded
@@ -5972,11 +5992,15 @@ function toggleBookmark(id, event) {
       btn.classList.add('active');
       btn.setAttribute('title', 'Hapus dari Daftar Kajian');
       btn.setAttribute('aria-label', 'Hapus dari Daftar Kajian');
+      const txt = btn.querySelector('.desktop-only-text');
+      if (txt) txt.textContent = 'Tersimpan';
       if (typeof window.animateBookmarkPop === 'function') window.animateBookmarkPop(btn);
     } else {
       btn.classList.remove('active');
       btn.setAttribute('title', 'Simpan ke Daftar Kajian');
       btn.setAttribute('aria-label', 'Simpan ke Daftar Kajian');
+      const txt = btn.querySelector('.desktop-only-text');
+      if (txt) txt.textContent = 'Simpan';
     }
   });
 
@@ -7638,9 +7662,9 @@ async function openHadithFromJelajah(id, skipPush = false) {
 
   const header = `<div class="section-label">Menampilkan Detail Hadis Pilihan</div>`;
 
-  // Render card template dengan data LENGKAP secara instan
+  // Render card template dengan data LENGKAP secara instan (tampilan detail tunggal terpadu)
   try {
-    const cardHtml = buildCard(hadis);
+    const cardHtml = buildCard(hadis, "", true);
     container.innerHTML = backBtnHtml + header + cardHtml;
     resolveTransliterationPlaceholders();
   } catch (cardErr) {
@@ -7658,10 +7682,10 @@ async function openHadithFromJelajah(id, skipPush = false) {
   if (card) {
     const det = card.querySelector('.card-detail');
     const tog = card.querySelector('.card-toggle');
-    if (det && tog) {
+    if (det) {
       det.style.display = 'block';
       det.classList.add('open');
-      tog.classList.add('open');
+      if (tog) tog.classList.add('open');
       const firstPanel = det.querySelector('.tab-panel.active') || det.querySelector('.tab-panel-sanad') || det.querySelector('.tab-panel');
       if (firstPanel) firstPanel.style.display = 'block';
       const firstBtn = det.querySelector('.tab-btn.active') || det.querySelector('.tab-btn');

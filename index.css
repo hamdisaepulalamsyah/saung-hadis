@@ -1241,6 +1241,148 @@ html.light-theme .kutub-card.kutub-compact .kutub-count {
   }
 }
 
+/* Tampilan Desktop / Laptop untuk Carousel & Seksi 9 Kitab Induk */
+.kctrl-side-btn {
+  display: none;
+}
+
+.hint-desktop {
+  display: none;
+}
+
+.hint-touch {
+  display: inline;
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .hint-desktop {
+    display: inline;
+  }
+  .hint-touch {
+    display: none;
+  }
+}
+
+@media (min-width: 768px) {
+  .section-header-wrap.kutub-header-flex {
+    max-width: 880px;
+    margin-left: auto;
+    margin-right: auto;
+    margin-bottom: 20px;
+  }
+
+  .kutub-carousel-wrap {
+    max-width: 880px;
+    margin: 0 auto;
+  }
+
+  .kutub-grid {
+    max-width: 880px;
+    margin-left: auto;
+    margin-right: auto;
+  }
+
+  .kshowcase-card {
+    padding: 26px 34px;
+    min-height: 220px;
+  }
+
+  .kcard-body-wrap {
+    display: grid;
+    grid-template-columns: 1fr auto;
+    grid-template-areas: 
+      "latin arabic"
+      "author arabic";
+    align-items: center;
+    gap: 8px 32px;
+    margin-bottom: 20px;
+  }
+
+  .kcard-ar-title {
+    grid-area: arabic;
+    font-size: 38px;
+    line-height: 1.25;
+    margin-bottom: 0;
+    text-align: right;
+    letter-spacing: 0;
+    filter: drop-shadow(0 2px 10px rgba(217, 119, 6, 0.22));
+  }
+
+  .kcard-title {
+    grid-area: latin;
+    font-size: 24px;
+    font-weight: 800;
+    margin-bottom: 4px;
+    letter-spacing: -0.02em;
+  }
+
+  .kcard-author-line {
+    grid-area: author;
+    font-size: 14px;
+  }
+
+  .kcard-footer-row {
+    padding-top: 16px;
+  }
+
+  .kcard-desc {
+    font-size: 13.5px;
+    line-height: 1.5;
+    max-width: 75%;
+  }
+
+  .kcard-open-btn {
+    padding: 8px 18px;
+    font-size: 13px;
+    border-radius: var(--radius-md);
+  }
+
+  .kctrl-capsule-item {
+    height: 8px;
+    width: 8px;
+  }
+
+  .kctrl-capsule-item.active {
+    width: 28px;
+  }
+}
+
+@media (min-width: 960px) {
+  .kctrl-side-btn {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    position: absolute;
+    top: 50%;
+    transform: translateY(-50%);
+    width: 44px;
+    height: 44px;
+    border-radius: var(--radius-full);
+    background: var(--studio-surface);
+    border: 1px solid var(--studio-border);
+    color: var(--studio-muted);
+    box-shadow: 0 4px 16px rgba(0, 0, 0, 0.25);
+    cursor: pointer;
+    z-index: 10;
+    transition: all var(--dur-fast) ease;
+  }
+
+  .kctrl-side-btn:hover {
+    color: var(--studio-accent);
+    border-color: var(--studio-accent);
+    background: var(--studio-hover);
+    transform: translateY(-50%) scale(1.08);
+  }
+
+  .kctrl-side-prev {
+    left: -22px;
+  }
+
+  .kctrl-side-next {
+    right: -22px;
+  }
+}
+
 .kutub-card {
   position: relative;
   /* Default nilai untuk custom props yang di-set JS (Fase 7 v117) */
@@ -1462,6 +1604,34 @@ html.light-theme .kutub-card.kutub-compact .kutub-count {
 
 .result-card:hover {
   border-color: var(--studio-border-hover);
+}
+
+/* Tampilan Hadis Tunggal Terpadu (Detail View Tanpa Kartu Duplikat) */
+.result-card.result-card-detail-view {
+  background: transparent !important;
+  border: none !important;
+  box-shadow: none !important;
+  clip-path: none !important;
+  margin-bottom: 0 !important;
+  content-visibility: visible !important;
+  contain-intrinsic-size: none !important;
+}
+.result-card.result-card-detail-view::after {
+  display: none !important;
+}
+.result-card.result-card-detail-view .card-detail {
+  border-top: none !important;
+  background: transparent !important;
+  padding: 0 !important;
+}
+
+/* Sembunyikan preview teks terpotong di header kartu ketika kartu diperluas */
+.result-card.is-expanded .card-header .hadis-text,
+.result-card.is-expanded .card-header .hadis-trans {
+  display: none !important;
+}
+.result-card.is-expanded .card-header {
+  padding-bottom: var(--space-3, 10px);
 }
 
 .card-header {

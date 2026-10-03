@@ -362,6 +362,10 @@
 
     <!-- 1. KUTUB CAROUSEL SHOWCASE (Auto-Scrolling Cards ala SwiftUI / Apple Card) -->
     <div class="kutub-carousel-wrap" id="kutub-carousel-wrap">
+      <button type="button" class="kctrl-side-btn kctrl-side-prev" onclick="advanceKutubCard(-1, true)" aria-label="Kitab Sebelumnya" title="Sebelumnya (←)">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="15 18 9 12 15 6"/></svg>
+      </button>
+
       <div class="kutub-carousel-viewport" id="kutub-carousel-viewport">
         <div class="kutub-carousel-track" id="kutub-carousel-track">
           
@@ -539,6 +543,10 @@
         </div>
       </div>
 
+      <button type="button" class="kctrl-side-btn kctrl-side-next" onclick="advanceKutubCard(1, true)" aria-label="Kitab Berikutnya" title="Berikutnya (→)">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="9 18 15 12 9 6"/></svg>
+      </button>
+
       <!-- Controls: Tombol Panah & 9 Kapsul Dinamis ala SwiftUI -->
       <div class="kutub-carousel-controls">
         <button type="button" class="kctrl-nav-btn kctrl-prev" onclick="advanceKutubCard(-1, true)" aria-label="Kitab Sebelumnya" title="Sebelumnya">
@@ -555,7 +563,8 @@
       </div>
 
       <div class="kutub-swipe-hint">
-        <span>Geser kiri/kanan atau ketuk kartu untuk membuka</span>
+        <span class="hint-touch">Geser kiri/kanan atau ketuk kartu untuk membuka</span>
+        <span class="hint-desktop">Gunakan tombol panah atau navigasi keyboard &larr; &rarr; untuk memilih kitab</span>
       </div>
     </div>
 
@@ -1312,7 +1321,7 @@
 <!-- Cache Synchronizer (v186) -->
 <script>
 (function() {
-  var EXPECTED_SW = "saung-hadis-cache-v196";
+  var EXPECTED_SW = "saung-hadis-cache-v197";
   var saved = localStorage.getItem("sw_version");
   if (saved !== EXPECTED_SW) {
     localStorage.setItem("sw_version", EXPECTED_SW);
