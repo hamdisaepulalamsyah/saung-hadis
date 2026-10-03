@@ -10135,21 +10135,9 @@ function initDynamicHeroTitle() {
 
   const pool = timeGreetings[timeCategory] || timeGreetings.siang;
   
-  // Pilih satu kalimat secara acak saat pengguna masuk web (tidak berputar tiap beberapa detik agar tidak pusing)
-  let currentIndex = Math.floor(Math.random() * pool.length);
+  // Pilih satu kalimat sapaan secara otomatis saat pengguna membuka web (stabil dan tidak terus-menerus berubah)
+  const currentIndex = Math.floor(Math.random() * pool.length);
   el.textContent = pool[currentIndex];
-
-  // Interaktif: pengguna dapat mengklik judul secara langsung bila ingin melihat sapaan tema lainnya
-  el.style.cursor = 'pointer';
-  el.title = 'Klik untuk mengganti tema sapaan';
-  el.onclick = () => {
-    currentIndex = (currentIndex + 1) % pool.length;
-    el.classList.add('is-changing');
-    setTimeout(() => {
-      el.textContent = pool[currentIndex];
-      el.classList.remove('is-changing');
-    }, 250);
-  };
 }
 
 // ==========================================================================
