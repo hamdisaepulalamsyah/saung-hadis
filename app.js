@@ -5902,6 +5902,7 @@ function toggleBookmark(id, event) {
       btn.classList.add('active');
       btn.setAttribute('title', 'Hapus dari Daftar Kajian');
       btn.setAttribute('aria-label', 'Hapus dari Daftar Kajian');
+      if (typeof window.animateBookmarkPop === 'function') window.animateBookmarkPop(btn);
     } else {
       btn.classList.remove('active');
       btn.setAttribute('title', 'Simpan ke Daftar Kajian');
@@ -7422,10 +7423,15 @@ function toggleHarakat() {
 
 async function copyMatanOnly(id, event) {
   if (event) event.stopPropagation();
+  const btn = event && event.currentTarget ? event.currentTarget : null;
   const h = findHadith(id);
   if (!h || !h.arabic) return;
   try {
     await navigator.clipboard.writeText(h.arabic);
+    if (btn) {
+      btn.classList.add('copy-btn-anim', 'copied');
+      setTimeout(() => btn.classList.remove('copied'), 1500);
+    }
     showToast("Teks matan Arab berhasil disalin!");
   } catch(e) {
     showToast("Gagal menyalin matan.");
@@ -7436,6 +7442,7 @@ async function copyHadithText(id, event) {
   if (event) {
     event.stopPropagation();
   }
+  const btn = event && event.currentTarget ? event.currentTarget : null;
   const h = findHadith(id);
   if (!h) return;
   
@@ -7464,6 +7471,10 @@ Saung Hadis · Digital Takhrij Encyclopedia
 saunghadis.web.id`;
 
   navigator.clipboard.writeText(textToCopy).then(() => {
+    if (btn) {
+      btn.classList.add('copy-btn-anim', 'copied');
+      setTimeout(() => btn.classList.remove('copied'), 1500);
+    }
     showToast("Matan dan Terjemah Hadis disalin!");
   }).catch(err => {
     console.error("Gagal menyalin:", err);

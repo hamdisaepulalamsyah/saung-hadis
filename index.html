@@ -185,8 +185,8 @@
     .hadis-text.arabic, .arabic { font-family: 'Amiri', 'Scheherazade New', serif; }
   </style>
 
-  <link rel="stylesheet" href="/tokens.css?v=194">
-  <link rel="stylesheet" href="/index.css?v=194">
+  <link rel="stylesheet" href="/tokens.css?v=195">
+  <link rel="stylesheet" href="/index.css?v=195">
   
   <!-- PWA & Apple Web App support -->
   <link rel="manifest" href="/manifest.json">
@@ -306,8 +306,8 @@
 <div class="page active" id="pg-beranda">
   <div class="hero">
     <h1 class="hero-title" id="hero-dynamic-title">Mau cari hadis apa hari ini?</h1>
-    <p class="hero-subtext">
-      Kajian silsilah sanad, takhrij riwayat, dan derajat hadis berdasarkan Kutubut Tis‘ah.
+    <p class="hero-subtext" id="hero-subtext-wrap">
+      <span class="hero-morph-text" id="hero-morph-text">Kajian silsilah sanad, takhrij riwayat, dan derajat hadis berdasarkan Kutubut Tis‘ah.</span>
     </p>
 
     <div class="search-wrap">
@@ -348,6 +348,7 @@
         <p class="section-desc">Katalog hadis nabawi berdasarkan rujukan turāts mu‘tamad Ahlus Sunnah.</p>
       </div>
       <div class="kutub-view-toggles" role="tablist" aria-label="Mode Tampilan Kitab">
+        <div class="kutub-sliding-pill" id="kutub-sliding-pill" aria-hidden="true"></div>
         <button type="button" class="kutub-toggle-btn active" id="btn-view-carousel" onclick="setKutubView('carousel')" role="tab" aria-selected="true" title="Mode Kartu Geser">
           <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><rect x="3" y="5" width="18" height="14" rx="3"/><line x1="7" y1="5" x2="7" y2="19"/></svg>
           <span>Sorotan</span>
@@ -1021,10 +1022,10 @@
   </div>
 </footer>
 
-<script src="/anim.js?v=194" defer></script>
+<script src="/anim.js?v=195" defer></script>
 <script src="/saranEjaan.js?v=193" defer></script>
 <script src="/perpustakaan_db.js?v=193" defer></script>
-<script src="/app.js?v=193" defer></script>
+<script src="/app.js?v=195" defer></script>
 
 <!-- Mobile Bottom Navigation (Streamlined 5 Core Tabs) -->
 <nav class="mobile-bottom-nav">
@@ -1311,7 +1312,7 @@
 <!-- Cache Synchronizer (v186) -->
 <script>
 (function() {
-  var EXPECTED_SW = "saung-hadis-cache-v194";
+  var EXPECTED_SW = "saung-hadis-cache-v195";
   var saved = localStorage.getItem("sw_version");
   if (saved !== EXPECTED_SW) {
     localStorage.setItem("sw_version", EXPECTED_SW);

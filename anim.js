@@ -256,6 +256,27 @@
   var currentX = 0;
   var isDragging = false;
 
+  function animateRollingCount(el, targetNum, suffix) {
+    if (!el || !isFinite(targetNum)) return;
+    var startNum = 0;
+    var duration = 380;
+    var startTime = null;
+
+    function step(timestamp) {
+      if (!startTime) startTime = timestamp;
+      var progress = Math.min((timestamp - startTime) / duration, 1);
+      var easeOut = 1 - Math.pow(1 - progress, 3);
+      var current = Math.round(startNum + (targetNum - startNum) * easeOut);
+      el.textContent = current.toLocaleString('id-ID') + (suffix ? ' ' + suffix : '');
+      if (progress < 1) {
+        requestAnimationFrame(step);
+      } else {
+        el.textContent = targetNum.toLocaleString('id-ID') + (suffix ? ' ' + suffix : '');
+      }
+    }
+    requestAnimationFrame(step);
+  }
+
   function updateCarousel(idx, animate) {
     if (typeof animate === 'undefined') animate = true;
     var track = document.getElementById('kutub-carousel-track');
@@ -265,6 +286,23 @@
     currentIndex = (idx + totalCards) % totalCards;
     track.style.transition = animate ? 'transform 0.42s cubic-bezier(0.2, 0.9, 0.3, 1)' : 'none';
     track.style.transform = 'translate3d(-' + (currentIndex * 100) + '%, 0, 0)';
+
+    // Motion-Primitives: Animated Sliding Number / Rolling Counter pada pill kartu aktif
+    if (animate && track.children && track.children[currentIndex]) {
+      var activeCard = track.children[currentIndex];
+      var pill = activeCard.querySelector('.kcard-count-pill');
+      if (pill) {
+        var rawText = pill.getAttribute('data-raw-count') || pill.textContent;
+        pill.setAttribute('data-raw-count', rawText);
+        var match = String(rawText).match(/([\d.]+)\s*(.*)$/);
+        if (match) {
+          var targetNum = parseInt(match[1].replace(/\./g, ''), 10);
+          if (isFinite(targetNum)) {
+            animateRollingCount(pill, targetNum, match[2]);
+          }
+        }
+      }
+    }
 
     // Update kapsul dinamis
     if (capsulesWrap) {
@@ -318,6 +356,15 @@
     startTimer();
   }
 
+  // Watermelon UI: Segmented Sliding Indicator synchronization
+  function syncSlidingPill() {
+    var pill = document.getElementById('kutub-sliding-pill');
+    var activeBtn = document.querySelector('.kutub-view-toggles .kutub-toggle-btn.active');
+    if (!pill || !activeBtn) return;
+    pill.style.transform = 'translate3d(' + activeBtn.offsetLeft + 'px, 0, 0)';
+    pill.style.width = activeBtn.offsetWidth + 'px';
+  }
+
   // Pengganti tampilan: 'carousel' (Sorotan) vs 'grid' (Semua 9)
   window.setKutubView = function(mode) {
     var carWrap = document.getElementById('kutub-carousel-wrap');
@@ -337,6 +384,7 @@
         btnGrid.classList.add('active');
         btnGrid.setAttribute('aria-selected', 'true');
       }
+      syncSlidingPill();
       stopTimer();
     } else {
       carWrap.style.display = 'block';
@@ -349,9 +397,44 @@
         btnGrid.classList.remove('active');
         btnGrid.setAttribute('aria-selected', 'false');
       }
+      syncSlidingPill();
       updateCarousel(currentIndex, false);
       startTimer();
     }
+  };
+
+  // Motion-Primitives: Text Loop / Morphing Subtitle
+  function initHeroTextLoop() {
+    var el = document.getElementById('hero-morph-text');
+    if (!el) return;
+    var phrases = [
+      'Kajian silsilah sanad, takhrij riwayat, dan derajat hadis berdasarkan Kutubut Tis‘ah.',
+      'Telusuri 62.000+ hadis dengan matan Arab otentik & terjemahan resmi.',
+      'Eksplorasi biografi rawi, jarh wa ta‘dil, dan validasi sanad berstandar turāts.'
+    ];
+    var pIdx = 0;
+    setInterval(function() {
+      if (document.hidden) return;
+      el.classList.add('morph-out');
+      setTimeout(function() {
+        pIdx = (pIdx + 1) % phrases.length;
+        el.textContent = phrases[pIdx];
+        el.classList.remove('morph-out');
+        el.classList.add('morph-in');
+        setTimeout(function() {
+          el.classList.remove('morph-in');
+        }, 340);
+      }, 320);
+    }, 4600);
+  }
+
+  // Iconly Pro: Micro-interaction animation helpers
+  window.animateBookmarkPop = function(btn) {
+    if (!btn) return;
+    btn.classList.add('bookmarked-pop');
+    setTimeout(function() {
+      btn.classList.remove('bookmarked-pop');
+    }, 400);
   };
 
   // Pasang gesture sentuh & mouse drag
@@ -399,6 +482,8 @@
         e.preventDefault();
       }
     });
+
+    window.addEventListener('resize', syncSlidingPill);
   }
 
   // Buat 9 kapsul indikator
@@ -430,6 +515,8 @@
     initCapsules();
     initEvents();
     updateCarousel(0, false);
+    syncSlidingPill();
+    initHeroTextLoop();
     startTimer();
   }
 
