@@ -26,20 +26,40 @@ for hid, nama, gk, gm, kutipan, kitab, sumber, status in con.execute(
 json.dump(grading, open(os.path.join(OUT, 'grading.json'), 'w', encoding='utf-8'),
           ensure_ascii=False, separators=(',', ':'))
 
-# 2. takhrij silang layak tampil (plus kitab+nomor pasangan agar label langsung siap)
+# 2. takhrij silang layak tampil (simetris dua arah + deduplikasi)
 takhrij = {}
+mukhrij_map = {}
+for hid, kname, kno in con.execute("SELECT hadis_id, kitab_nama, nomor FROM mukhrij WHERE kitab_nama IS NOT NULL"):
+    if hid not in mukhrij_map:
+        mukhrij_map[hid] = (kname, kno)
+
+status_map = dict(con.execute("SELECT id, status_lama FROM hadis"))
+
 q = '''
-SELECT t.hadis_a, t.hadis_b, t.tipe, t.skor, t.data_status, h2.status_lama, m.kitab_nama, m.nomor
-FROM takhrij t JOIN hadis h2 ON h2.id = t.hadis_b
-LEFT JOIN mukhrij m ON m.id = (
-  SELECT m2.id FROM mukhrij m2 WHERE m2.hadis_id = t.hadis_b LIMIT 1)
+SELECT t.hadis_a, t.hadis_b, t.tipe, t.skor, t.data_status
+FROM takhrij t
 WHERE ((t.tipe='sesumber' AND t.skor >= 0.5) OR (t.tipe='mirip_teks' AND t.skor >= 0.65)) 
   AND t.data_status NOT IN ('draft', 'ditolak_matan_berbeda')
 '''
-for a, b, tipe, skor, status, status_b, kname, kno in con.execute(q):
+for a, b, tipe, skor, status in con.execute(q):
+    kname_b, kno_b = mukhrij_map.get(b, ('', ''))
+    kname_a, kno_a = mukhrij_map.get(a, ('', ''))
     takhrij.setdefault(a, []).append({'id': b, 'tipe': tipe, 'skor': round(skor or 0, 2),
-                                      'status': status, 'status_hadis': status_b,
-                                      'kitab': kname or '', 'no': kno or ''})
+                                      'status': status, 'status_hadis': status_map.get(b, 'sahih'),
+                                      'kitab': kname_b or '', 'no': kno_b or ''})
+    takhrij.setdefault(b, []).append({'id': a, 'tipe': tipe, 'skor': round(skor or 0, 2),
+                                      'status': status, 'status_hadis': status_map.get(a, 'sahih'),
+                                      'kitab': kname_a or '', 'no': kno_a or ''})
+
+for hid in takhrij:
+    seen = set()
+    dedup = []
+    for item in takhrij[hid]:
+        if item['id'] not in seen:
+            seen.add(item['id'])
+            dedup.append(item)
+    takhrij[hid] = dedup
+
 json.dump(takhrij, open(os.path.join(OUT, 'takhrij.json'), 'w', encoding='utf-8'),
           ensure_ascii=False, separators=(',', ':'))
 

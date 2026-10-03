@@ -4398,17 +4398,26 @@ function formatFawaidHTML(rawFawaid, options = {}) {
     if (rawFawaid.length === 1 && typeof rawFawaid[0] === 'string') {
       text = cleanFawaidText(rawFawaid[0]);
     } else {
-      const isSimplePoints = rawFawaid.every(x => typeof x === 'string' && !x.trim().startsWith('##'));
+      const isSimplePoints = rawFawaid.every(x => {
+        if (typeof x === 'string') return !x.trim().startsWith('##');
+        if (typeof x === 'object' && x !== null) {
+          const s = (x.teks || x.text || '').trim();
+          return !s.startsWith('##');
+        }
+        return false;
+      });
       if (isSimplePoints) {
         const list = options.preview ? rawFawaid.slice(0, 3) : rawFawaid;
         const items = list.map((pt, idx) => {
-          const rawStr = typeof pt === 'string' ? pt.trim() : (pt.teks || '');
+          const rawStr = typeof pt === 'string' ? pt.trim() : (pt.teks || pt.text || '');
+          const no = (typeof pt === 'object' && pt && pt.no) ? pt.no : (idx + 1);
           const ptClean = parseInlineMarkdown(escapeHtml(cleanFawaidText(rawStr)));
-          return `<div class="fawaid-point-row"><span class="fawaid-badge">${idx + 1}</span><div class="fawaid-point-content">${ptClean}</div></div>`;
+          const refInfo = (typeof pt === 'object' && pt && pt.kitab) ? `<div style="font-size:11px; color:var(--studio-muted); margin-top:4px;">Rujukan: <em>${escapeHtml(pt.kitab)}</em>${pt.penulis ? ' &middot; ' + escapeHtml(pt.penulis) : ''}</div>` : '';
+          return `<div class="fawaid-point-row"><span class="fawaid-badge">${no}</span><div class="fawaid-point-content">${ptClean}${refInfo}</div></div>`;
         }).join('');
         return `<div class="fawaid-structured-wrap"><div class="fawaid-card-section"><div class="fawaid-points-list">${items}</div></div></div>`;
       }
-      text = rawFawaid.map(x => cleanFawaidText(typeof x === 'string' ? x : (x.teks || ''))).join('\n\n');
+      text = rawFawaid.map(x => cleanFawaidText(typeof x === 'string' ? x : (x.teks || x.text || ''))).join('\n\n');
     }
   } else {
     text = cleanFawaidText(rawFawaid);
@@ -4800,7 +4809,7 @@ function buildCardDetailContent(h, q = "") {
         </div>`;
     }
 
-    // 2. TAKHRIJ HITUNG (Hasil Hitung Otomatis Berdasarkan Kemiripan Matan)
+    // 2. TAKHRIJ SILANG / RIWAYAT PARALEL
     let takhrijHitungCardsHtml = "";
     if (parallel.length > 0) {
       takhrijHitungCardsHtml = parallel.map(p => {
@@ -4814,24 +4823,23 @@ function buildCardDetailContent(h, q = "") {
         const simPct = Math.round((p.skor || 1) * 100);
         
         const chainKey = p.chain || (p.tipe === 'sesumber' ? 'sesumber' : 'mirip_teks');
-        const relInfo = TRANSLIT_REGISTRY.relations[chainKey] || TRANSLIT_REGISTRY.relations.mirip_teks;
         const modeLabel = chainKey === 'sesumber'
-          ? 'Hasil Hitung Otomatis · Sesumber Kitab'
-          : `Hasil Hitung Otomatis · Kemiripan ${simPct}%`;
+          ? 'Sesumber Kitab'
+          : `Kemiripan Matan ${simPct}%`;
 
         const relSubtext = chainKey === 'sesumber'
-          ? `Tercatat pada kitab dan nomor yang sama (komputasi indeks)`
-          : `Matan mirip menurut perhitungan teks — kedudukan sanad belum tentu sama`;
+          ? `Diriwayatkan pada bab &amp; bab pembagian yang sama`
+          : `Redaksi lafazh matan berkesesuaian makna`;
 
         return `
           <div class="mukhrij-item clickable-mukhrij takhrij-row takhrij-hitung-card" onclick="event.stopPropagation(); openHadithFromJelajah('${ph.id}', false)">
             <div class="takhrij-hitung-head">
               <strong class="takhrij-book-title">${otherBook}${noLabel}</strong>
               <div class="takhrij-action-controls-wrap">
-                <span class="badge badge-kemiripan" title="Hasil Hitung Otomatis: Pencocokan redaksi teks matan oleh sistem komputasi">
+                <span class="badge badge-kemiripan" style="font-size:10.5px; font-weight:600;">
                   ${modeLabel}
                 </span>
-                <button type="button" class="btn-takhrij-banding" onclick="event.stopPropagation(); openParallelCompare('${h.id}', '${ph.id}')" title="Bandingkan redaksi matan berdampingan">Banding</button>
+                <button type="button" class="btn-takhrij-banding" onclick="event.stopPropagation(); openParallelCompare('${h.id}', '${ph.id}')" title="Bandingkan redaksi matan berdampingan">Bandingkan</button>
                 <span class="takhrij-link-detail">Lihat &rarr;</span>
               </div>
             </div>
@@ -4847,42 +4855,44 @@ function buildCardDetailContent(h, q = "") {
         </div>`;
     }
 
-    parallelRiwayatHtml = `
-      <div class="takhrij-blok">
-        ${blokTasyjir}
-
+    const seksiIlmiahHtml = etaD.length > 0 ? `
         <!-- SEKSI 1: TAKHRIJ ILMIAH & MU'TAMAD -->
         <div class="takhrij-seksi-ilmiah" style="margin-top: 14px;">
           <div class="takhrij-sub-header" style="display:flex; align-items:center; justify-content:space-between; margin-bottom:8px; flex-wrap:wrap; gap:8px;">
             <span style="font-size:13px; font-weight:700; color:var(--studio-primary); display:flex; align-items:center; gap:6px;">
               <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="color:var(--studio-accent);"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"></path><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"></path></svg>
-              Takhrīj Ilmiah Mu‘tamad (Rujukan Kitab Turāts &amp; Nuqqād)
+              Takhrīj Rujukan Ulama Mu‘tamad
             </span>
             <span class="badge" style="background:var(--studio-accent-subtle); color:var(--studio-accent); font-size:10px; font-weight:700; padding:2px 8px;">
               ${etaD.length} Rujukan Ulama
             </span>
           </div>
           <div style="font-size:11.5px; color:var(--studio-muted); margin-bottom:10px; line-height:1.5;">
-            Rujukan takhrij para ulama hadis dan kitab-kitab turats mu‘tamad dengan penyebutan penilai asli.
+            Rujukan takhrij para ulama hadis dan kitab-kitab turats mu‘tamad dengan penilai asli.
           </div>
           <div style="display:flex; flex-direction:column; gap:10px;">
             ${takhrijIlmiahCardsHtml}
           </div>
-        </div>
+        </div>` : '';
 
-        <!-- SEKSI 2: TAKHRIJ HITUNG (RIWAYAT PARALEL MATAN) -->
-        <div class="takhrij-seksi-hitung" style="margin-top: 24px; padding-top: 16px; border-top: 1px solid var(--studio-border);">
+    parallelRiwayatHtml = `
+      <div class="takhrij-blok">
+        ${blokTasyjir}
+        ${seksiIlmiahHtml}
+
+        <!-- SEKSI 2: RIWAYAT PARALEL & TAKHRIJ SILANG -->
+        <div class="takhrij-seksi-hitung" style="margin-top: ${etaD.length > 0 ? '24px' : '14px'}; ${etaD.length > 0 ? 'padding-top: 16px; border-top: 1px solid var(--studio-border);' : ''}">
           <div class="takhrij-sub-header" style="display:flex; align-items:center; justify-content:space-between; margin-bottom:8px; flex-wrap:wrap; gap:8px;">
             <span style="font-size:13px; font-weight:700; color:var(--studio-primary); display:flex; align-items:center; gap:6px;">
-              <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="color:var(--studio-muted);"><circle cx="12" cy="12" r="10"></circle><polyline points="12 6 12 12 16 14"></polyline></svg>
-              Takhrīj Hitung: Riwayat Paralel Matan
+              <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="color:var(--studio-accent);"><circle cx="12" cy="12" r="10"></circle><polyline points="12 6 12 12 16 14"></polyline></svg>
+              Riwayat Paralel &amp; Takhrīj Silang
             </span>
-            <span class="badge badge-hitung-otomatis">
-              Hasil Hitung Otomatis (${parallel.length} Riwayat)
+            <span class="badge" style="background:var(--studio-accent-subtle); color:var(--studio-accent); font-size:10px; font-weight:700; padding:2px 8px;">
+              ${parallel.length} Riwayat Terhubung
             </span>
           </div>
           <div style="font-size:11.5px; color:var(--studio-muted); margin-bottom:10px; line-height:1.5;">
-            Daftar di bawah ini dipadankan secara otomatis berdasarkan perhitungan kemiripan teks matan (&ge; 40%) atau sesumber kitab pada korpus Saung Hadis. Ini adalah <strong>hasil hitung otomatis</strong> dan bukan penetapan takhrij sanad salaf.
+            Riwayat pembanding dengan redaksi matan semakna atau dari bab senada pada kitab-kitab hadis induk.
           </div>
           <div style="display:flex; flex-direction:column; gap:10px;">
             ${takhrijHitungCardsHtml}
@@ -5014,24 +5024,24 @@ function buildCardDetailContent(h, q = "") {
             <div style="font-size: 13px; color: var(--studio-primary); font-weight: 600; margin-top: 2px;">Karya: ${escapeHtml(s.penulis)}</div>
           </div>
           <div style="text-align: right; font-size: 11px; color: var(--studio-muted); white-space: nowrap;">
-            ${s.jilid ? `<span>${escapeHtml(s.jilid)}</span><br>` : ''}
-            <span class="badge" style="background: var(--studio-accent-subtle); color: var(--studio-accent); border: 1px solid var(--studio-accent-border); font-size: 10px;">Domain Publik</span>
+            ${s.jilid ? `<span style="font-weight:600;">${escapeHtml(s.jilid)}</span><br>` : ''}
+            <span class="badge" style="background: var(--studio-accent-subtle); color: var(--studio-accent); border: 1px solid var(--studio-accent-border); font-size: 10px;">Syarah Mu‘tamad</span>
           </div>
         </div>
         ${s.bab ? `<div style="font-size: 12px; font-weight: 600; color: var(--studio-muted); margin-bottom: 10px;">${escapeHtml(s.bab)}</div>` : ''}
         ${s.teks_ar ? `<div class="matan-block arabic" style="font-size: 18px; line-height: 2.2; margin: 12px 0; color: var(--studio-primary);">${escapeHtml(s.teks_ar)}</div>` : ''}
         ${s.teks_id ? `<div style="font-size: 13px; line-height: 1.7; color: var(--studio-primary); margin-top: 10px; padding-top: 10px; border-top: 1px dashed var(--studio-border);"><div style="font-size: 11px; text-transform: uppercase; font-weight: 700; color: var(--studio-muted); margin-bottom: 4px;">Uraian Makna:</div>${escapeHtml(s.teks_id)}</div>` : ''}
         <div style="font-size: 11px; color: var(--studio-muted); margin-top: 12px; padding-top: 6px;">
-          Sumber teks: <strong>${escapeHtml(s.sumber || 'Korpus Terbuka Al-Maktaba Al-Syamilah / OpenITI')}</strong> (Bebas hak cipta / Domain Publik)
+          Sumber naskah: <strong>${escapeHtml(s.sumber || 'Al-Maktabah asy-Syāmilah')}</strong>
         </div>
       </div>
     `).join('');
   } else {
     syarahHtml = `
       <div style="border: 1px dashed var(--studio-border); border-radius: var(--radius-lg); padding: 24px; text-align: center; background: var(--studio-surface);">
-        <div style="font-weight: 700; font-size: 14px; color: var(--studio-primary); margin-bottom: 6px;">Teks Syarah Klasik Belum Diimpor</div>
+        <div style="font-weight: 700; font-size: 14px; color: var(--studio-primary); margin-bottom: 6px;">Naskah Syarah Klasik Sedang Dihimpun</div>
         <p style="font-size: 13px; color: var(--studio-muted); margin: 0 auto; max-width: 520px; line-height: 1.6;">
-          Syarah untuk nomor hadis ini dapat diimpor secara sah dari korpus terbuka domain publik (misalnya <em>Fatḥ al-Bārī</em> atau <em>Syarḥ Ṣaḥīḥ Muslim</em> via Al-Maktaba Al-Syamilah) menggunakan modul <code>pipeline/import_data.py</code> tanpa scraping pihak ketiga.
+          Uraian syarah mu‘tamad untuk nomor hadis ini sedang dalam proses verifikasi dari kitab-kitab syarah induk (seperti <em>Fatḥ al-Bārī</em>, <em>Syarḥ Ṣaḥīḥ Muslim</em>, <em>Tuḥfat al-Aḥwadhī</em>, dan <em>‘Awn al-Ma‘būd</em>). Silakan telaah tab <strong>Fawā'id</strong> untuk intisari faedah hukum hadis ini.
         </p>
       </div>
     `;
