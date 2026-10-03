@@ -9388,10 +9388,65 @@ function setTheme(theme) {
   updateThemeIcon(theme);
 }
 
-function toggleTheme() {
+function toggleTheme(event) {
   const current = document.documentElement.getAttribute('data-theme') === 'light' ? 'light' : 'dark';
   const next = current === 'light' ? 'dark' : 'light';
-  setTheme(next);
+
+  // Fallback jika browser belum mendukung View Transitions atau preferensi reduced motion aktif
+  const isReducedMotion = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  if (!document.startViewTransition || isReducedMotion) {
+    setTheme(next);
+    return;
+  }
+
+  // Ambil koordinat titik sentuh / klik tombol tema
+  let x = window.innerWidth - 32;
+  let y = 32;
+
+  const ev = event || window.event;
+  if (ev && typeof ev.clientX === 'number' && ev.clientX > 0) {
+    x = ev.clientX;
+    y = ev.clientY;
+  } else {
+    const btn = document.querySelector('.theme-toggle-btn');
+    if (btn) {
+      const rect = btn.getBoundingClientRect();
+      x = rect.left + rect.width / 2;
+      y = rect.top + rect.height / 2;
+    }
+  }
+
+  // Hitung radius lingkaran hingga ke sudut layar terjauh
+  const endRadius = Math.hypot(
+    Math.max(x, window.innerWidth - x),
+    Math.max(y, window.innerHeight - y)
+  );
+
+  try {
+    const transition = document.startViewTransition(() => {
+      setTheme(next);
+    });
+
+    transition.ready.then(() => {
+      const clipPath = [
+        `circle(0px at ${x}px ${y}px)`,
+        `circle(${endRadius}px at ${x}px ${y}px)`
+      ];
+
+      document.documentElement.animate(
+        {
+          clipPath: clipPath
+        },
+        {
+          duration: 480,
+          easing: 'cubic-bezier(0.2, 0, 0, 1)',
+          pseudoElement: '::view-transition-new(root)'
+        }
+      );
+    }).catch(() => {});
+  } catch (err) {
+    setTheme(next);
+  }
 }
 
 function updateThemeIcon(theme) {
