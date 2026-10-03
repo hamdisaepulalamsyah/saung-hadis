@@ -20,6 +20,7 @@ const puppeteer = require('puppeteer');
 const path = require('path');
 const fs = require('fs');
 const http = require('http');
+const os = require('os');
 
 const DEVICE_VIEWPORTS = {
   iphone: { width: 390, height: 844, isMobile: true, hasTouch: true, deviceScaleFactor: 2 },
@@ -97,23 +98,30 @@ function parseArgs() {
   };
 
   for (let i = 0; i < args.length; i++) {
-    if (args[i] === '--url' && args[i + 1]) {
-      options.url = args[++i];
+    let arg = args[i];
+    let val = null;
+    if (arg.includes('=')) {
+      const parts = arg.split('=');
+      arg = parts[0];
+      val = parts.slice(1).join('=');
+    }
+    if (arg === '--url') {
+      options.url = val || args[++i];
       options.local = false;
-    } else if (args[i] === '--local') {
+    } else if (arg === '--local') {
       options.local = true;
-    } else if (args[i] === '--page' && args[i + 1]) {
-      options.page = args[++i];
-    } else if (args[i] === '--device' && args[i + 1]) {
-      options.device = args[++i];
-    } else if (args[i] === '--click' && args[i + 1]) {
-      options.click = args[++i];
-    } else if (args[i] === '--output' && args[i + 1]) {
-      options.output = args[++i];
-    } else if (args[i] === '--audit') {
+    } else if (arg === '--page') {
+      options.page = val || args[++i];
+    } else if (arg === '--device') {
+      options.device = val || args[++i];
+    } else if (arg === '--click') {
+      options.click = val || args[++i];
+    } else if (arg === '--output') {
+      options.output = val || args[++i];
+    } else if (arg === '--audit') {
       options.audit = true;
-    } else if (args[i] === '--delay' && args[i + 1]) {
-      options.delay = parseInt(args[++i], 10);
+    } else if (arg === '--delay') {
+      options.delay = parseInt(val || args[++i], 10);
     }
   }
 
@@ -139,6 +147,7 @@ async function runMobileAudit() {
 
   let serverInfo = null;
   let browser = null;
+  let tempUserDataDir = null;
 
   try {
     let baseUrl = opts.url;
@@ -150,10 +159,12 @@ async function runMobileAudit() {
     }
 
     const execPath = getBrowserExecutablePath();
+    tempUserDataDir = path.join(os.tmpdir(), `saung_pup_${Date.now()}_${Math.random().toString(36).slice(2, 6)}`);
     console.log(`[MobileView] Membuka browser Chromium (${opts.device} ${vp.width}x${vp.height})...`);
     browser = await puppeteer.launch({
       headless: 'new',
       executablePath: execPath || undefined,
+      userDataDir: tempUserDataDir,
       args: [
         '--no-sandbox',
         '--disable-setuid-sandbox',
@@ -169,14 +180,28 @@ async function runMobileAudit() {
     await page.setViewport(vp);
 
     let targetUrl = baseUrl;
-    if (opts.page === 'cari') targetUrl += '#/cari';
-    else if (opts.page === 'jelajah') targetUrl += '#/jelajah';
-    else if (opts.page === 'perawi') targetUrl += '#/perawi';
-    else if (opts.page === 'metodologi') targetUrl += '#/metodologi';
-    else if (opts.page === 'hadis-1') targetUrl += '#/hadis/1';
+    if (opts.page === 'hadis-1') targetUrl += '?hadis=1';
+    else if (opts.page === 'cari') targetUrl += '?q=niat';
+    else if (opts.page === 'jelajah') targetUrl += '?kitab=bukhari';
+    else if (opts.page === 'perawi') targetUrl += '?perawi=1';
+    else if (opts.page === 'maktabah' || opts.page === 'perpustakaan') targetUrl += '?tab=perpustakaan';
 
     console.log(`[MobileView] Membuka: ${targetUrl}`);
-    await page.goto(targetUrl, { waitUntil: 'domcontentloaded', timeout: 20000 });
+    await page.goto(targetUrl, { waitUntil: 'domcontentloaded', timeout: 40000 });
+
+    // Pastikan halaman target aktif via SPA handler
+    await page.evaluate((pg) => {
+      try {
+        if (pg === 'cari') showPage('cari');
+        else if (pg === 'jelajah') { showPage('jelajah'); if (typeof selectBook === 'function') selectBook('Ṣaḥīḥ al-Bukhārī'); }
+        else if (pg === 'perawi') showPage('perawi');
+        else if (pg === 'maktabah' || pg === 'perpustakaan') showPage('perpustakaan');
+        else if (pg === 'kajian' || pg === 'favorit') showPage('favorit');
+        else if (pg === 'hadis-1') { showPage('cari'); if (typeof openHadithFromJelajah === 'function') openHadithFromJelajah('1', true); }
+      } catch (e) {
+        console.warn('SPA page eval warning:', e.message);
+      }
+    }, opts.page);
 
     if (opts.delay > 0) {
       await new Promise(r => setTimeout(r, opts.delay));
@@ -330,6 +355,9 @@ async function runMobileAudit() {
     if (browser) {
       await browser.close();
       console.log('[MobileView] Browser ditutup bersih.');
+    }
+    if (tempUserDataDir && fs.existsSync(tempUserDataDir)) {
+      try { fs.rmSync(tempUserDataDir, { recursive: true, force: true }); } catch (e) {}
     }
     if (serverInfo && serverInfo.server) {
       serverInfo.server.close();

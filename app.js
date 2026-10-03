@@ -4548,7 +4548,7 @@ function buildCardDetailContent(h, q = "") {
     penilai: u.n, grade: u.s || '', grade_teks: u.v || '', kutipan: '',
     kitab: '', sumber: 'Kutub at-Turāts wa al-Muḥadditsīn', status: 'terverifikasi'
   }));
-  const gradeChip = (g) => `<span class="badge ${getBadgeClass(g)}" style="font-size:10px; padding:2px 8px; white-space:nowrap;">${escapeHtml(getBadgeTranslitLabel(g, true))}</span>`;
+  const gradeChip = (g) => `<span class="badge ${getBadgeClass(g)}" style="font-size:11px; padding:2px 8px; white-space:nowrap;">${escapeHtml(getBadgeTranslitLabel(g, true))}</span>`;
   const GRADE_ORDER = { sahih: 0, hasan_sahih: 1, hasan: 2, dhaif: 3, maudhu: 4, lainnya: 5 };
   const graded = etaG.slice().sort((a, b) =>
     (a.status === b.status ? ((GRADE_ORDER[a.grade] ?? 9) - (GRADE_ORDER[b.grade] ?? 9)) : (a.status === 'terverifikasi' ? -1 : 1)));
@@ -5272,7 +5272,7 @@ function buildCardDetailContent(h, q = "") {
           <div style="flex: 1;">
             <div style="display: flex; justify-content: space-between; align-items: center; gap: 8px;">
               <span style="font-weight: 700; font-size: 13px; color: var(--studio-primary);">${escapeHtml(h.rawi || 'Kutub at-Turāts')}</span>
-              <span class="badge ${getBadgeClass(h.status)}" style="font-size: 10px; padding: 2px 8px;">${getBadgeTranslitLabel(h.status, true)}</span>
+              <span class="badge ${getBadgeClass(h.status)}" style="font-size: 11px; padding: 2px 8px;">${getBadgeTranslitLabel(h.status, true)}</span>
             </div>
             <div style="font-size: 12px; color: var(--studio-muted); margin-top: 4px; line-height: 1.5;">${escapeHtml(h.hukum_detail || 'Penilaian termaktub dalam naskah tahqiq kitab induk hadis.')}</div>
             <div style="font-size: 11px; color: var(--studio-muted); margin-top: 4px;">Sumber: Manuskrip &amp; Kitab Cetak Mu‘tamad</div>
@@ -8167,7 +8167,7 @@ function showRawiDetail(nameTr, nameAr, role, status, harfId = null) {
           <div class="jarh-card">
             <div class="jarh-critic">
               <span>${escapeHtml(j.p)}</span>
-              <span style="font-size: 10px; font-weight: 600; color: var(--studio-muted); background: var(--studio-deck); padding: 2px 6px; border-radius: 4px; border: 1px solid var(--studio-border);">Ulama Naqd</span>
+              <span style="font-size: 11px; font-weight: 600; color: var(--studio-muted); background: var(--studio-deck); padding: 2px 6px; border-radius: 4px; border: 1px solid var(--studio-border);">Ulama Naqd</span>
             </div>
             <div class="jarh-quote">${escapeHtml(j.s)}</div>
           </div>
