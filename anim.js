@@ -239,3 +239,204 @@
 
   scheduleLoad();
 })();
+
+// ==========================================================================
+// KUTUB SHOWCASE CAROUSEL CONTROLLER (Auto-Scrolling Cards & Gestures)
+// Diadaptasi dari konsep SwiftUI Card Carousel untuk 9 Kitab Induk
+// ==========================================================================
+(function() {
+  'use strict';
+
+  var currentIndex = 0;
+  var totalCards = 9;
+  var autoScrollTimer = null;
+  var INTERVAL_MS = 3800;
+  var isPaused = false;
+  var startX = 0;
+  var currentX = 0;
+  var isDragging = false;
+
+  function updateCarousel(idx, animate) {
+    if (typeof animate === 'undefined') animate = true;
+    var track = document.getElementById('kutub-carousel-track');
+    var capsulesWrap = document.getElementById('kctrl-capsules');
+    if (!track) return;
+
+    currentIndex = (idx + totalCards) % totalCards;
+    track.style.transition = animate ? 'transform 0.42s cubic-bezier(0.2, 0.9, 0.3, 1)' : 'none';
+    track.style.transform = 'translate3d(-' + (currentIndex * 100) + '%, 0, 0)';
+
+    // Update kapsul dinamis
+    if (capsulesWrap) {
+      var capsules = capsulesWrap.querySelectorAll('.kctrl-capsule-item');
+      capsules.forEach(function(cap, i) {
+        if (i === currentIndex) {
+          cap.classList.add('active');
+          cap.setAttribute('aria-selected', 'true');
+        } else {
+          cap.classList.remove('active');
+          cap.setAttribute('aria-selected', 'false');
+        }
+      });
+    }
+  }
+
+  window.advanceKutubCard = function(delta, manual) {
+    updateCarousel(currentIndex + delta, true);
+    if (manual) restartTimer();
+  };
+
+  window.setKutubCardIndex = function(idx) {
+    updateCarousel(idx, true);
+    restartTimer();
+  };
+
+  function startTimer() {
+    stopTimer();
+    var reduceMotion = false;
+    try {
+      reduceMotion = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    } catch (_) {}
+    if (reduceMotion) return;
+
+    autoScrollTimer = setInterval(function() {
+      if (!isPaused) {
+        updateCarousel(currentIndex + 1, true);
+      }
+    }, INTERVAL_MS);
+  }
+
+  function stopTimer() {
+    if (autoScrollTimer) {
+      clearInterval(autoScrollTimer);
+      autoScrollTimer = null;
+    }
+  }
+
+  function restartTimer() {
+    stopTimer();
+    startTimer();
+  }
+
+  // Pengganti tampilan: 'carousel' (Sorotan) vs 'grid' (Semua 9)
+  window.setKutubView = function(mode) {
+    var carWrap = document.getElementById('kutub-carousel-wrap');
+    var gridStage = document.getElementById('kutub-grid-stage');
+    var btnCar = document.getElementById('btn-view-carousel');
+    var btnGrid = document.getElementById('btn-view-grid');
+    if (!carWrap || !gridStage) return;
+
+    if (mode === 'grid') {
+      carWrap.style.display = 'none';
+      gridStage.style.display = 'grid';
+      if (btnCar) {
+        btnCar.classList.remove('active');
+        btnCar.setAttribute('aria-selected', 'false');
+      }
+      if (btnGrid) {
+        btnGrid.classList.add('active');
+        btnGrid.setAttribute('aria-selected', 'true');
+      }
+      stopTimer();
+    } else {
+      carWrap.style.display = 'block';
+      gridStage.style.display = 'none';
+      if (btnCar) {
+        btnCar.classList.add('active');
+        btnCar.setAttribute('aria-selected', 'true');
+      }
+      if (btnGrid) {
+        btnGrid.classList.remove('active');
+        btnGrid.setAttribute('aria-selected', 'false');
+      }
+      updateCarousel(currentIndex, false);
+      startTimer();
+    }
+  };
+
+  // Pasang gesture sentuh & mouse drag
+  function initEvents() {
+    var wrap = document.getElementById('kutub-carousel-wrap');
+    if (!wrap) return;
+
+    wrap.addEventListener('mouseenter', function() { isPaused = true; });
+    wrap.addEventListener('mouseleave', function() { isPaused = false; });
+
+    // Touch support (ponsel & tablet)
+    wrap.addEventListener('touchstart', function(e) {
+      isPaused = true;
+      isDragging = true;
+      startX = e.touches[0].clientX;
+      currentX = startX;
+    }, { passive: true });
+
+    wrap.addEventListener('touchmove', function(e) {
+      if (!isDragging) return;
+      currentX = e.touches[0].clientX;
+    }, { passive: true });
+
+    wrap.addEventListener('touchend', function() {
+      if (!isDragging) return;
+      isDragging = false;
+      var diff = currentX - startX;
+      if (Math.abs(diff) > 36) {
+        if (diff < 0) {
+          advanceKutubCard(1, true); // Swipe kiri -> next
+        } else {
+          advanceKutubCard(-1, true); // Swipe kanan -> prev
+        }
+      }
+      setTimeout(function() { isPaused = false; }, 1200);
+    });
+
+    // Keyboard accessibility (Panah Kiri / Kanan saat fokus di carousel)
+    wrap.addEventListener('keydown', function(e) {
+      if (e.key === 'ArrowRight') {
+        advanceKutubCard(1, true);
+        e.preventDefault();
+      } else if (e.key === 'ArrowLeft') {
+        advanceKutubCard(-1, true);
+        e.preventDefault();
+      }
+    });
+  }
+
+  // Buat 9 kapsul indikator
+  function initCapsules() {
+    var wrap = document.getElementById('kctrl-capsules');
+    if (!wrap) return;
+    wrap.innerHTML = '';
+    for (var i = 0; i < totalCards; i++) {
+      (function(idx) {
+        var cap = document.createElement('div');
+        cap.className = 'kctrl-capsule-item' + (idx === 0 ? ' active' : '');
+        cap.setAttribute('role', 'tab');
+        cap.setAttribute('tabindex', '0');
+        cap.setAttribute('aria-selected', idx === 0 ? 'true' : 'false');
+        cap.setAttribute('aria-label', 'Pilih kitab ke-' + (idx + 1));
+        cap.onclick = function() { setKutubCardIndex(idx); };
+        cap.onkeydown = function(e) {
+          if (e.key === 'Enter' || e.key === ' ') {
+            setKutubCardIndex(idx);
+            e.preventDefault();
+          }
+        };
+        wrap.appendChild(cap);
+      })(i);
+    }
+  }
+
+  function init() {
+    initCapsules();
+    initEvents();
+    updateCarousel(0, false);
+    startTimer();
+  }
+
+  if (document.readyState === 'loading') {
+    document.addEventListener('DOMContentLoaded', init);
+  } else {
+    init();
+  }
+})();
+
