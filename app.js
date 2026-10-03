@@ -2147,17 +2147,83 @@ function hitungTitikTemu(chainUtama, cabangList) {
 // Ia tidak menilai keabsahan titik temu, tidak menentukan derajat, dan tidak
 // menyimpulkan apa pun tentang hadis. Penilaian tetap milik ulama tercatat.
 // ==========================================================================
+// Kamus dan deteksi 9 Imam penyusun kitab (Mushannif / Mukharrij)
+const TASYJIR_IMAM_DEF = {
+  bukhari: { hid: 5495, nama: 'Al-Imām al-Bukhārī', nama_ar: 'الإمام البخاري', key: 'imam_bukhari' },
+  muslim: { hid: 6116, nama: 'Al-Imām Muslim', nama_ar: 'الإمام مسلم', key: 'imam_muslim' },
+  tirmidhi: { hid: 10859, nama: 'Al-Imām at-Tirmidhī', nama_ar: 'الإمام الترمذي', key: 'imam_tirmidhi' },
+  abi_dawud: { hid: 2577, nama: 'Al-Imām Abū Dāwud', nama_ar: 'الإمام أبو داود', key: 'imam_abi_dawud' },
+  an_nasai: { hid: 9712, nama: 'Al-Imām an-Nasā’ī', nama_ar: 'الإمام النسائي', key: 'imam_an_nasai' },
+  ibn_majah: { hid: 10935, nama: 'Al-Imām Ibn Mājah', nama_ar: 'الإمام ابن ماجه', key: 'imam_ibn_majah' },
+  ahmad: { hid: 484, nama: 'Al-Imām Aḥmad bin Ḥanbal', nama_ar: 'الإمام أحمد بن حنبل', key: 'imam_ahmad' },
+  malik: { hid: 5361, nama: 'Al-Imām Mālik bin Anas', nama_ar: 'الإمام مالك بن أنس', key: 'imam_malik' },
+  darimi: { hid: 3741, nama: 'Al-Imām ad-Dārimī', nama_ar: 'الإمام الدارمي', key: 'imam_darimi' }
+};
+
+const TASYJIR_HARF_TO_IMAM = {
+  5495: TASYJIR_IMAM_DEF.bukhari,
+  6116: TASYJIR_IMAM_DEF.muslim,
+  10859: TASYJIR_IMAM_DEF.tirmidhi,
+  2577: TASYJIR_IMAM_DEF.abi_dawud,
+  9712: TASYJIR_IMAM_DEF.an_nasai,
+  10935: TASYJIR_IMAM_DEF.ibn_majah,
+  484: TASYJIR_IMAM_DEF.ahmad,
+  3562: TASYJIR_IMAM_DEF.ahmad,
+  5361: TASYJIR_IMAM_DEF.malik,
+  3741: TASYJIR_IMAM_DEF.darimi
+};
+
+function normalizeTasyjirText(s) {
+  if (!s) return '';
+  return String(s)
+    .normalize('NFD')
+    .replace(/[\u0300-\u036f]/g, '')
+    .toLowerCase()
+    .replace(/[\u064B-\u065F\u0670]/g, '')
+    .replace(/^(الإمام|الامام|al-imam|imam)\s+/i, '')
+    .trim();
+}
+
+function deteksiImamTasyjir(r) {
+  if (!r) return null;
+  const hid = Number(r.harf_id || r.harfId);
+  if (hid && TASYJIR_HARF_TO_IMAM[hid]) return TASYJIR_HARF_TO_IMAM[hid];
+  
+  const arNorm = normalizeTasyjirText(r.name_ar || '');
+  const trNorm = normalizeTasyjirText(r.name_translit || '');
+  const combined = `${trNorm} ${arNorm}`;
+  
+  if (combined.includes('bukhari') || combined.includes('البخاري')) return TASYJIR_IMAM_DEF.bukhari;
+  if ((combined.includes('muslim') || combined.includes('مسلم')) && !combined.includes('zuhri') && !combined.includes('الزهري')) return TASYJIR_IMAM_DEF.muslim;
+  if (combined.includes('tirmidhi') || combined.includes('tirmidzi') || combined.includes('الترمذي')) return TASYJIR_IMAM_DEF.tirmidhi;
+  if (combined.includes('dawud') || combined.includes('daud') || combined.includes('داود') || combined.includes('السجستاني')) return TASYJIR_IMAM_DEF.abi_dawud;
+  if (combined.includes('nasai') || combined.includes('النسائي')) return TASYJIR_IMAM_DEF.an_nasai;
+  if (combined.includes('majah') || combined.includes('ماجه')) return TASYJIR_IMAM_DEF.ibn_majah;
+  if (combined.includes('ahmad bin hanbal') || combined.includes('أحمد بن حنبل') || (combined.includes('ahmad') && combined.includes('hanbal'))) return TASYJIR_IMAM_DEF.ahmad;
+  if (combined.includes('malik bin anas') || combined.includes('مالك بن أنس') || (combined.includes('malik') && combined.includes('anas'))) return TASYJIR_IMAM_DEF.malik;
+  if (combined.includes('darimi') || combined.includes('الدارمي')) return TASYJIR_IMAM_DEF.darimi;
+  
+  return null;
+}
+
 function bangunPohonTasyjir(chainUtama, cabangList, mukhrijList) {
+  // Selalu kloning simpul secara defensif agar tidak memutasi array asli sanad
   const jalur = [];
   if (Array.isArray(chainUtama) && chainUtama.length) {
-    jalur.push({ idx: 0, chain: chainUtama, label: 'Jalur utama', mode: 'utama', sim: 1 });
+    jalur.push({
+      idx: 0,
+      chain: chainUtama.map(r => ({ ...r })),
+      label: 'Jalur utama',
+      mode: 'utama',
+      sim: 1
+    });
   }
   (cabangList || []).forEach((b, i) => {
     const ch = b && b.chain;
     if (Array.isArray(ch) && ch.length) {
       jalur.push({
         idx: i + 1,
-        chain: ch,
+        chain: ch.map(r => ({ ...r })),
         label: b.label || ('Jalur ' + (i + 1)),
         mode: b.mode || 'syahid',
         sim: b.sim || 0
@@ -2166,53 +2232,14 @@ function bangunPohonTasyjir(chainUtama, cabangList, mukhrijList) {
   });
   if (jalur.length < 1) return null;
 
-  // ---- 0. Tambahkan simpul MUSHANNIF di ujung bawah ------------------------
-  // Catatan penting soal DATA: pada korpus kita, sanad hampir selalu berhenti di
-  // "Guru Mushannif" (15.024 hadis), bahkan sebagian berhenti di Sahabat
-  // (12.297 hadis). Hanya 35 hadis yang sanadnya benar-benar berakhir di Imam
-  // penyusun. Jadi nama imam TIDAK diambil dari sanad, melainkan dari data kitab
-  // (`mukhrij`) — itulah sumber yang jujur: hadis ini memang tercatat di kitab
-  // tersebut. Simpul imam ditandai tersendiri agar tidak disangka hasil sanad.
-  const mukhrijPertama = (Array.isArray(mukhrijList) && mukhrijList.length)
-    ? mukhrijList[0] : null;
-  if (mukhrijPertama) {
-    // __imam__ = penanda simpul imam; satu jalur agar tidak dianggap rawi biasa.
-    // Imam harus berada di TINGKAT PALING BAWAH, seragam untuk semua jalur.
-    // Bila dibiarkan mengikuti ujung masing-masing sanad, panjang jalur yang
-    // berbeda-beda membuat imam jatuh di tingkat berbeda (pernah terjadi: imam
-    // muncul di tiga tingkat sekaligus) — jelas keliru secara tata letak.
-    // Caranya: samakan dulu panjang seluruh jalur, baru imam ditambahkan.
-    const panjangMaks = jalur.reduce((m, j) => Math.max(m, (j.chain || []).length), 0);
-    jalur.forEach(j => {
-      if (!Array.isArray(j.chain)) j.chain = [];
-      while (j.chain.length < panjangMaks) {
-        // Tingkat kosong diisi penanda agar tidak menggeser perawi yang sudah ada.
-        j.chain.push({ name_translit: '', name_ar: '', role: '', status: '', __kosong__: true });
-      }
-      j.chain.push({
-        name_translit: mukhrijPertama.nama || 'Mushannif',
-        name_ar: mukhrijPertama.nama_ar || mukhrijPertama.author_ar || '',
-        role: 'Penyusun kitab',
-        status: '',
-        __imam__: true
-      });
-    });
-  }
-
-  // Kunci penggabung simpul.
-  // PENTING - Rasulullah ﷺ diperlakukan KHUSUS sebagai puncak tunggal silsilah.
-  // Identifikasi beliau harus presisi tinggi agar tidak salah mendeteksi perawi
-  // lain yang memiliki kemiripan lafaz (mis. 'Umar ibn Nabih, al-Qa'nabi, an-Nabil,
-  // atau Aisyah Zawj an-Nabi). Nabi ﷺ HANYA berada di tingkat 0 (puncak sanad).
+  // Kunci penggabung simpul puncak: Rasulullah ﷺ
   const KUNCI_NABI = 'nabi';
   const adalahNabi = (r, t) => {
     if (!r) return false;
     if (r.role === 'Nabi' || r.status === "ma'sum" || r.harf_id === 0) return true;
-    // Nabi ﷺ hanya bisa berada di puncak sanad (posisi awal)
     if (typeof t === 'number' && t > 0) return false;
     const s = (String(r.name_translit || '') + ' ' + String(r.name_ar || '')).trim();
     if (!s) return false;
-    // Filter nama perawi yang mengandung kata mirip tapi BUKAN Nabi:
     if (/zawj|istri|a[sṣ][hḥ][aā]b|sahabat|qa[‘']?nab|nab[iī][lh]|al-nab[iī]l/i.test(s)) return false;
     if (/زوج|أصحاب|صحابة|قعنبي|نبيه|نبيل/i.test(s)) return false;
     return /ras[uū]l(ullah|\s+all[aā]h)?|nab[iī]\s+mu[hḥ]ammad|al-ras[uū]l(\s+mu[hḥ]ammad)?|الرسول|النبي|صلى\s+الله\s+عليه\s+وسلم/i.test(s);
@@ -2220,17 +2247,14 @@ function bangunPohonTasyjir(chainUtama, cabangList, mukhrijList) {
 
   const kunciOf = (r, t) => {
     if (!r) return '';
-    // Simpul nabi HANYA berlaku di tingkat 0 puncak silsilah
     if (t === 0 && adalahNabi(r, 0)) return KUNCI_NABI;
+    if (r.__imam__ || r.__imam_key__) return r.__imam_key__ || 'imam_' + normalizeTasyjirText(r.name_translit || '');
     if (r.harf_id || r.harfId) return 'h_' + (r.harf_id || r.harfId);
     return normalizeRawiAwal(r.name_translit) ||
       String(r.name_translit || '').toLowerCase();
   };
 
-  // ---- 0b. Normalisasi Pangkal Sanad Setiap Jalur -----------------------------
-  // Seluruh jalur periwayatan hadis marfu' wajib berpangkal pada satu simpul
-  // Rasulullah ﷺ di tingkat 0. Jalur yang dimulai langsung dari Sahabat (mis.
-  // sebagian data Harf atau paralel) otomatis disematkan simpul Rasulullah ﷺ di depan.
+  // ---- 1. Normalisasi Pangkal Sanad (Tingkat 0: Rasulullah ﷺ) -------------
   jalur.forEach(j => {
     if (!Array.isArray(j.chain)) j.chain = [];
     if (!j.chain.length || !adalahNabi(j.chain[0], 0)) {
@@ -2242,27 +2266,76 @@ function bangunPohonTasyjir(chainUtama, cabangList, mukhrijList) {
         harf_id: 0
       });
     }
-    // Bersihkan simpul nabi duplikat yang tidak sengaja berada di tengah jalur
     for (let idx = 1; idx < j.chain.length; idx++) {
-      if (adalahNabi(j.chain[idx], 0)) {
+      if (adalahNabi(j.chain[idx], idx)) {
         j.chain.splice(idx, 1);
         idx--;
       }
     }
   });
 
-  // ---- 1. Simpul per tingkat ------------------------------------------------
-  // Setiap tingkat = satu posisi dalam sanad. Simpul dengan kunci sama pada
-  // tingkat sama DIGABUNG, sehingga itulah tempat beberapa jalur bertemu.
-  const tingkatMap = new Map();      // tingkat -> Map(kunci -> simpul)
+  // ---- 2. Deteksi & Harmonisasi Ujung Akhir (Mushannif / Mukharrij) --------
+  // Tidak boleh menduplikasi simpul jika data sanad sudah memuat Imam penyusun.
+  const mukhrijPertama = (Array.isArray(mukhrijList) && mukhrijList.length)
+    ? mukhrijList[0] : null;
+  const defaultImam = mukhrijPertama ? (deteksiImamTasyjir({
+    name_ar: mukhrijPertama.nama_ar || mukhrijPertama.n_ar || '',
+    name_translit: mukhrijPertama.nama || mukhrijPertama.n_translit || ''
+  }) || {
+    nama: mukhrijPertama.nama || mukhrijPertama.n_translit || 'Mushannif',
+    nama_ar: mukhrijPertama.nama_ar || mukhrijPertama.n_ar || '',
+    key: 'imam_mushannif'
+  }) : null;
+
+  jalur.forEach(j => {
+    const lastIdx = j.chain.length - 1;
+    const lastRawi = j.chain[lastIdx];
+    const imamFound = deteksiImamTasyjir(lastRawi);
+    if (imamFound) {
+      // Jalur ini SUDAH berakhir di Imam penyusun (mis. Harf hid 5495 / 9712 atau Dorar)
+      lastRawi.__imam__ = true;
+      lastRawi.__imam_key__ = imamFound.key;
+      lastRawi.role = 'Penyusun kitab';
+      lastRawi.name_translit = imamFound.nama;
+      lastRawi.name_ar = imamFound.nama_ar;
+    } else if (defaultImam) {
+      // Jalur ini berhenti di Guru Mushannif, sematkan simpul Imam penyusun
+      j.chain.push({
+        name_translit: defaultImam.nama,
+        name_ar: defaultImam.nama_ar,
+        role: 'Penyusun kitab',
+        status: '',
+        __imam__: true,
+        __imam_key__: defaultImam.key
+      });
+    }
+  });
+
+  // ---- 3. Penyelarasan Tingkat Terminal (Level Alignment) -------------------
+  // Seluruh jalur yang bermuara ke Imam penyusun HARUS bertemu di tingkat akhir
+  // yang seragam. Jalur yang lebih pendek disisipkan slot kosong (__kosong__)
+  // tepat sebelum simpul Imam agar tidak ada Imam yang menggantung di tengah silsilah.
+  const panjangMaks = jalur.reduce((m, j) => Math.max(m, (j.chain || []).length), 0);
+  jalur.forEach(j => {
+    const lastNode = j.chain[j.chain.length - 1];
+    if (lastNode && lastNode.__imam__ && j.chain.length < panjangMaks) {
+      const selisih = panjangMaks - j.chain.length;
+      const imamNode = j.chain.pop();
+      for (let s = 0; s < selisih; s++) {
+        j.chain.push({ name_translit: '', name_ar: '', role: '', status: '', __kosong__: true });
+      }
+      j.chain.push(imamNode);
+    }
+  });
+
+  // ---- 4. Pemetaan Simpul per Tingkat Generasi ------------------------------
+  const tingkatMap = new Map();
   let tingkatMaks = 0;
 
   jalur.forEach(j => {
-    // Untuk tiap jalur, catat posisi pertama kemunculan tiap rawi agar
-    // perawi yang muncul dua kali dalam satu jalur tidak dihitung dobel.
     const posisiDiJalur = new Map();
     j.chain.forEach((r, t) => {
-      if (!r || r.__kosong__) return;   // penanda tingkat kosong: dilewati
+      if (!r || r.__kosong__) return;
       const k = kunciOf(r, t);
       if (!k) return;
       if (posisiDiJalur.has(k)) return;
@@ -2271,10 +2344,9 @@ function bangunPohonTasyjir(chainUtama, cabangList, mukhrijList) {
       if (!tingkatMap.has(t)) tingkatMap.set(t, new Map());
       const diTingkat = tingkatMap.get(t);
       if (!diTingkat.has(k)) {
-        // Nama tampilan Nabi diseragamkan baku
         const namaLatinBersih = (k === KUNCI_NABI)
           ? 'al-Rasūl Muḥammad ﷺ'
-          : cleanRawiName(r.name_translit, r.name_ar);
+          : (r.__imam__ ? r.name_translit : cleanRawiName(r.name_translit, r.name_ar));
         diTingkat.set(k, {
           kunci: k,
           nama: namaLatinBersih,
@@ -2291,41 +2363,39 @@ function bangunPohonTasyjir(chainUtama, cabangList, mukhrijList) {
     });
   });
 
-  // ---- 2. Susun tingkat menjadi baris --------------------------------------
+  // ---- 5. Susun Baris Pohon ------------------------------------------------
   const tingkat = [];
   for (let t = 0; t <= tingkatMaks; t++) {
     const m = tingkatMap.get(t);
     if (!m) { tingkat.push([]); continue; }
     const simpul = Array.from(m.values());
-    // Simpul yang dipakai banyak jalur diletakkan lebih dulu supaya posisinya
-    // stabil dan cenderung berada di tengah -> mengurangi garis bersilangan.
     simpul.sort((a, b) => b.jalur.size - a.jalur.size || a.nama.length - b.nama.length);
     tingkat.push(simpul);
   }
 
-  // ---- 3. Busur antar-tingkat (inilah "cabang" yang digambar) --------------
+  // ---- 6. Busur Antar-Tingkat (Konektivitas Jalur) --------------------------
   const busur = [];
   jalur.forEach(j => {
-    let sebelumnya = null;   // { tingkat, kunci }
+    let sebelumnya = null;
     j.chain.forEach((r, t) => {
-      if (!r || r.__kosong__) return;   // penanda tingkat kosong: dilewati
+      if (!r || r.__kosong__) return;
       const k = kunciOf(r, t);
       if (!k) return;
-      if (sebelumnya && t === sebelumnya.tingkat + 1) {
+      if (sebelumnya) {
         busur.push({ dari: sebelumnya, ke: { tingkat: t, kunci: k }, jalur: j.idx, mode: j.mode });
       }
-      // Bila ada lompatan tingkat (data bolong), rantai disambung ke kemunculan
-      // berikutnya yang berurutan; ini menjaga garis tetap menggambarkan jalur.
-      if (!sebelumnya || t > sebelumnya.tingkat) sebelumnya = { tingkat: t, kunci: k };
+      sebelumnya = { tingkat: t, kunci: k };
     });
   });
 
-  // ---- 4. Ringkas -----------------------------------------------------------
+  // ---- 7. Ringkas Titik Temu (Madār as-Sanad) -------------------------------
   const titikTemu = [];
   tingkat.forEach(baris => baris.forEach(s => {
-    if (s.jalur.size >= 2 && !/ras[uū]l|nabi/i.test(s.nama) && s.status !== "ma'sum") {
+    if (s.jalur.size >= 2 && !s.imam && !/ras[uū]l|nabi/i.test(s.nama) && s.status !== "ma'sum") {
       titikTemu.push({
-        nama: s.nama, tingkat: s.tingkat, jumlahJalur: s.jalur.size,
+        nama: s.nama,
+        tingkat: s.tingkat,
+        jumlahJalur: s.jalur.size,
         jenis: s.jalur.size >= 3 ? 'utama' : 'cabang'
       });
     }
