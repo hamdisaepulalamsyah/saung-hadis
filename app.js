@@ -9908,8 +9908,98 @@ function hideLoadingOverlay(overlay) {
 // ==========================================================================
 // INPUT CONTROLLERS & KEYBOARD EVENTS
 // ==========================================================================
+// DYNAMIC HERO GREETING (Sapaan Ramah & Santun)
+// Sapaan santai, bersahabat, kontekstual waktu, berganti halus tiap 8 detik
+// atau saat disentuh/klik langsung oleh pengguna.
+// ==========================================================================
+function initDynamicHeroTitle() {
+  const el = document.getElementById('hero-dynamic-title');
+  if (!el) return;
+
+  const hour = new Date().getHours();
+  let timeCategory = 'siang';
+  if (hour >= 4 && hour < 11) timeCategory = 'pagi';
+  else if (hour >= 11 && hour < 15) timeCategory = 'siang';
+  else if (hour >= 15 && hour < 18) timeCategory = 'sore';
+  else timeCategory = 'malam';
+
+  const timeGreetings = {
+    pagi: [
+      'Mau cari hadis apa pagi ini?',
+      'Awali hari dengan hadis apa?',
+      'Mau baca hadis apa hari ini?',
+      'Lagi ingin pelajari hadis apa?'
+    ],
+    siang: [
+      'Mau cari hadis apa hari ini?',
+      'Lagi ingin pelajari hadis apa?',
+      'Mau baca hadis shahih apa?',
+      'Ingin cari hadis tentang apa?'
+    ],
+    sore: [
+      'Mau cari hadis apa sore ini?',
+      'Lagi ingin baca hadis apa?',
+      'Mau telusuri riwayat apa hari ini?',
+      'Ingin cari hadis tentang apa?'
+    ],
+    malam: [
+      'Mau baca hadis apa malam ini?',
+      'Mau cari hadis apa malam ini?',
+      'Lagi ingin tadabbur hadis apa?',
+      'Ingin cari hadis tentang apa?'
+    ]
+  };
+
+  const pool = timeGreetings[timeCategory] || timeGreetings.siang;
+  let currentIndex = 0;
+
+  // Set teks awal sesuai waktu
+  el.textContent = pool[0];
+
+  function nextGreeting() {
+    currentIndex = (currentIndex + 1) % pool.length;
+    el.classList.add('is-changing');
+    setTimeout(() => {
+      el.textContent = pool[currentIndex];
+      el.classList.remove('is-changing');
+    }, 350);
+  }
+
+  // Interaktivitas: tap / klik langsung untuk mengganti sapaan
+  el.addEventListener('click', nextGreeting);
+  el.title = 'Sentuh untuk sapaan lain';
+
+  // Rotasi otomatis tiap 8 detik (hanya saat halaman beranda aktif)
+  let rotationTimer = null;
+  function startRotation() {
+    if (rotationTimer) return;
+    rotationTimer = setInterval(() => {
+      if (document.hidden) return;
+      const beranda = document.getElementById('pg-beranda');
+      if (!beranda || !beranda.classList.contains('active')) return;
+      nextGreeting();
+    }, 8000);
+  }
+
+  function stopRotation() {
+    if (rotationTimer) {
+      clearInterval(rotationTimer);
+      rotationTimer = null;
+    }
+  }
+
+  document.addEventListener('visibilitychange', () => {
+    if (document.hidden) stopRotation();
+    else startRotation();
+  });
+
+  startRotation();
+}
+
+// ==========================================================================
 function initializeApp() {
   initTheme();
+  initDynamicHeroTitle();
   
   // Global Shortcut Command Deck (Cmd+K / Ctrl+K / Esc)
   window.addEventListener('keydown', e => {

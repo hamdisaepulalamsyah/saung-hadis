@@ -206,27 +206,30 @@ html.light-theme .moon-icon { display: block; }
   position: sticky;
   top: 0;
   z-index: 900;
-  background: rgba(14, 16, 21, 0.88);
+  background: rgba(14, 16, 21, 0.85);
   backdrop-filter: blur(14px);
   -webkit-backdrop-filter: blur(14px);
-  border-bottom: 1px solid var(--studio-border);
-  transition: background-color 0.25s, border-color 0.25s, box-shadow 0.25s;
+  border-bottom: 1px solid transparent;
+  transition: background-color 0.25s ease, border-color 0.25s ease, box-shadow 0.25s ease;
 }
 
 /* Header "terangkat" saat halaman di-scroll (Fase 7 v117) — memberi kesan
-   melayang/terpisah dari konten di bawahnya. */
+   melayang/terpisah dari konten di bawahnya hanya saat konten bergerak. */
 .header.is-scrolled {
-  box-shadow: var(--shadow-md);
-  border-bottom-color: var(--studio-border-hover);
+  box-shadow: 0 4px 20px -2px rgba(0, 0, 0, 0.35);
+  border-bottom-color: var(--studio-border);
   background: rgba(14, 16, 21, 0.95);
 }
 
 html.light-theme .header {
-  background: rgba(248, 250, 252, 0.88);
+  background: rgba(248, 250, 252, 0.85);
+  border-bottom-color: transparent;
 }
 
 html.light-theme .header.is-scrolled {
   background: rgba(248, 250, 252, 0.95);
+  border-bottom-color: var(--studio-border);
+  box-shadow: 0 4px 20px -2px rgba(0, 0, 0, 0.06);
 }
 
 /* Sorot navigasi dengan glow amber saat ditunjuk (Fase 7 v117) */
@@ -270,15 +273,21 @@ html.light-theme .header.is-scrolled {
 }
 
 .logo-mark {
-  width: 34px;
-  height: 34px;
+  width: 36px;
+  height: 36px;
   border-radius: var(--radius-md);
-  background: var(--studio-surface);
-  border: 1px solid var(--studio-border);
+  background: rgba(255, 255, 255, 0.04);
+  border: 1px solid rgba(255, 255, 255, 0.08);
   color: var(--studio-accent);
   display: flex;
   align-items: center;
   justify-content: center;
+  transition: border-color 0.2s ease, transform 0.2s ease;
+}
+
+html.light-theme .logo-mark {
+  background: rgba(0, 0, 0, 0.04);
+  border-color: rgba(0, 0, 0, 0.08);
 }
 
 .logo-name {
@@ -362,20 +371,24 @@ html.light-theme .header.is-scrolled {
   width: 44px;
   height: 44px;
   border-radius: var(--radius-md);
-  border: 1px solid var(--studio-border);
-  background: var(--studio-surface);
+  border: 1px solid transparent;
+  background: transparent;
   color: var(--studio-secondary);
   display: flex;
   align-items: center;
   justify-content: center;
   cursor: pointer;
-  transition: background-color 0.15s, border-color 0.15s, color 0.15s, box-shadow 0.15s, transform 0.15s;
+  transition: background-color 0.15s ease, border-color 0.15s ease, color 0.15s ease, transform 0.15s ease;
 }
 
 .theme-toggle-btn:hover {
   background: var(--studio-hover);
   color: var(--studio-primary);
-  border-color: var(--studio-accent);
+  border-color: var(--studio-border);
+}
+
+.theme-toggle-btn:active {
+  transform: scale(0.92);
 }
 
 /* Footer (v141) — disederhanakan atas permintaan pemilik proyek:
@@ -542,11 +555,20 @@ html.light-theme .header.is-scrolled {
 }
 
 .hero-title {
-  font-size: 2.5rem;
+  font-size: 2.35rem;
   font-weight: 800;
   letter-spacing: -0.025em;
   color: var(--studio-primary);
   margin-bottom: 12px;
+  line-height: 1.28;
+  transition: opacity 0.35s ease, transform 0.35s ease;
+  cursor: pointer;
+  user-select: none;
+}
+
+.hero-title.is-changing {
+  opacity: 0;
+  transform: translateY(-5px);
 }
 
 .hero-subtext {
@@ -3778,7 +3800,9 @@ html.light-theme .sticky-search-container {
   }
 
   .hero-title {
-    font-size: 1.85rem;
+    font-size: 1.55rem;
+    line-height: 1.32;
+    padding-inline: 4px;
   }
 
   .card-header {
