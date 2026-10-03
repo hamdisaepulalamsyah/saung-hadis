@@ -1263,7 +1263,12 @@ html.light-theme .kutub-card.kutub-compact .kutub-count {
   }
 }
 
+.kutub-header-clean {
+  margin-bottom: 16px;
+}
+
 @media (min-width: 768px) {
+  .section-header-wrap.kutub-header-clean,
   .section-header-wrap.kutub-header-flex {
     max-width: 880px;
     margin-left: auto;

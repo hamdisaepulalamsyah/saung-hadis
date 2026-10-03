@@ -342,22 +342,9 @@
   </div>
 
   <div class="main">
-    <div class="section-header-wrap kutub-header-flex">
-      <div>
-        <h2 class="section-title">Koleksi 9 Kitab Induk (Kutubut Tis‘ah)</h2>
-        <p class="section-desc">Katalog hadis nabawi berdasarkan rujukan turāts mu‘tamad Ahlus Sunnah.</p>
-      </div>
-      <div class="kutub-view-toggles" role="tablist" aria-label="Mode Tampilan Kitab">
-        <div class="kutub-sliding-pill" id="kutub-sliding-pill" aria-hidden="true"></div>
-        <button type="button" class="kutub-toggle-btn active" id="btn-view-carousel" onclick="setKutubView('carousel')" role="tab" aria-selected="true" title="Mode Kartu Geser">
-          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><rect x="3" y="5" width="18" height="14" rx="3"/><line x1="7" y1="5" x2="7" y2="19"/></svg>
-          <span>Sorotan</span>
-        </button>
-        <button type="button" class="kutub-toggle-btn" id="btn-view-grid" onclick="setKutubView('grid')" role="tab" aria-selected="false" title="Mode Daftar Semua Kitab">
-          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/><rect x="14" y="14" width="7" height="7" rx="1"/></svg>
-          <span>Semua (9)</span>
-        </button>
-      </div>
+    <div class="section-header-wrap kutub-header-clean">
+      <h2 class="section-title">Koleksi 9 Kitab Induk (Kutubut Tis‘ah)</h2>
+      <p class="section-desc">Katalog hadis nabawi berdasarkan rujukan turāts mu‘tamad Ahlus Sunnah.</p>
     </div>
 
     <!-- 1. KUTUB CAROUSEL SHOWCASE (Auto-Scrolling Cards ala SwiftUI / Apple Card) -->
@@ -565,153 +552,6 @@
       <div class="kutub-swipe-hint">
         <span class="hint-touch">Geser kiri/kanan atau ketuk kartu untuk membuka</span>
         <span class="hint-desktop">Gunakan tombol panah atau navigasi keyboard &larr; &rarr; untuk memilih kitab</span>
-      </div>
-    </div>
-
-    <!-- 2. GRID STAGE (Mode cadangan bila pengguna memilih 'Semua (9)') -->
-    <div class="kutub-grid" id="kutub-grid-stage" style="display: none;">
-      <!-- 01. Sahih Al-Bukhari -->
-      <div class="kutub-card kutub-compact" role="button" tabindex="0" aria-label="Buka kitab Ṣaḥīḥ al-Bukhārī" onclick="selectBook('Ṣaḥīḥ al-Bukhārī'); showPage('jelajah', true);" onkeydown="kutubCardKeydown(event, 'Ṣaḥīḥ al-Bukhārī')">
-        <span class="kutub-num">01</span>
-        <div class="kutub-main-info">
-          <div class="kutub-name-row">
-            <h3 class="kutub-title">Ṣaḥīḥ al-Bukhārī</h3>
-            <span class="kutub-arabic-name">صَحِيحُ البُخَارِيِّ</span>
-          </div>
-          <div class="kutub-author">Al-Imām al-Bukhārī <span class="kutub-wafat">· w. 256 H</span></div>
-        </div>
-        <div class="kutub-side-meta">
-          <span class="kutub-count">7.563 Hadis</span>
-          <svg class="kutub-chevron" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="9 18 15 12 9 6"></polyline></svg>
-        </div>
-      </div>
-
-      <!-- 02. Sahih Muslim -->
-      <div class="kutub-card kutub-compact" role="button" tabindex="0" aria-label="Buka kitab Ṣaḥīḥ Muslim" onclick="selectBook('Ṣaḥīḥ Muslim'); showPage('jelajah', true);" onkeydown="kutubCardKeydown(event, 'Ṣaḥīḥ Muslim')">
-        <span class="kutub-num">02</span>
-        <div class="kutub-main-info">
-          <div class="kutub-name-row">
-            <h3 class="kutub-title">Ṣaḥīḥ Muslim</h3>
-            <span class="kutub-arabic-name">صَحِيحُ مُسْلِمٍ</span>
-          </div>
-          <div class="kutub-author">Al-Imām Muslim an-Naisābūrī <span class="kutub-wafat">· w. 261 H</span></div>
-        </div>
-        <div class="kutub-side-meta">
-          <span class="kutub-count">7.500 Hadis</span>
-          <svg class="kutub-chevron" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="9 18 15 12 9 6"></polyline></svg>
-        </div>
-      </div>
-
-      <!-- 03. Jami' at-Tirmidhi -->
-      <div class="kutub-card kutub-compact" role="button" tabindex="0" aria-label="Buka kitab Jāmi‘ at-Tirmidhī" onclick="selectBook('Jāmi‘ at-Tirmidhī'); showPage('jelajah', true);" onkeydown="kutubCardKeydown(event, 'Jāmi‘ at-Tirmidhī')">
-        <span class="kutub-num">03</span>
-        <div class="kutub-main-info">
-          <div class="kutub-name-row">
-            <h3 class="kutub-title">Jāmi‘ at-Tirmidhī</h3>
-            <span class="kutub-arabic-name">جَامِعُ التِّرْمِذِيِّ</span>
-          </div>
-          <div class="kutub-author">Al-Imām at-Tirmidhī <span class="kutub-wafat">· w. 279 H</span></div>
-        </div>
-        <div class="kutub-side-meta">
-          <span class="kutub-count">3.956 Hadis</span>
-          <svg class="kutub-chevron" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="9 18 15 12 9 6"></polyline></svg>
-        </div>
-      </div>
-
-      <!-- 04. Sunan Abi Dawud -->
-      <div class="kutub-card kutub-compact" role="button" tabindex="0" aria-label="Buka kitab Sunan Abī Dāwud" onclick="selectBook('Sunan Abī Dāwud'); showPage('jelajah', true);" onkeydown="kutubCardKeydown(event, 'Sunan Abī Dāwud')">
-        <span class="kutub-num">04</span>
-        <div class="kutub-main-info">
-          <div class="kutub-name-row">
-            <h3 class="kutub-title">Sunan Abī Dāwud</h3>
-            <span class="kutub-arabic-name">سُنَنُ أَبِي دَاوُدَ</span>
-          </div>
-          <div class="kutub-author">Al-Imām Abū Dāwud as-Sijistānī <span class="kutub-wafat">· w. 275 H</span></div>
-        </div>
-        <div class="kutub-side-meta">
-          <span class="kutub-count">5.274 Hadis</span>
-          <svg class="kutub-chevron" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="9 18 15 12 9 6"></polyline></svg>
-        </div>
-      </div>
-
-      <!-- 05. Sunan an-Nasā'ī -->
-      <div class="kutub-card kutub-compact" role="button" tabindex="0" aria-label="Buka kitab Sunan an-Nasā’ī" onclick="selectBook('Sunan an-Nasā’ī'); showPage('jelajah', true);" onkeydown="kutubCardKeydown(event, 'Sunan an-Nasā’ī')">
-        <span class="kutub-num">05</span>
-        <div class="kutub-main-info">
-          <div class="kutub-name-row">
-            <h3 class="kutub-title">Sunan an-Nasā’ī</h3>
-            <span class="kutub-arabic-name">سُنَنُ النَّسَائِيِّ</span>
-          </div>
-          <div class="kutub-author">Al-Imām an-Nasā’ī <span class="kutub-wafat">· w. 303 H</span></div>
-        </div>
-        <div class="kutub-side-meta">
-          <span class="kutub-count">5.758 Hadis</span>
-          <svg class="kutub-chevron" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="9 18 15 12 9 6"></polyline></svg>
-        </div>
-      </div>
-
-      <!-- 06. Sunan Ibn Mājah -->
-      <div class="kutub-card kutub-compact" role="button" tabindex="0" aria-label="Buka kitab Sunan Ibn Mājah" onclick="selectBook('Sunan Ibn Mājah'); showPage('jelajah', true);" onkeydown="kutubCardKeydown(event, 'Sunan Ibn Mājah')">
-        <span class="kutub-num">06</span>
-        <div class="kutub-main-info">
-          <div class="kutub-name-row">
-            <h3 class="kutub-title">Sunan Ibn Mājah</h3>
-            <span class="kutub-arabic-name">سُنَنُ ابْنِ مَاجَهْ</span>
-          </div>
-          <div class="kutub-author">Al-Imām Ibn Mājah al-Qazwīnī <span class="kutub-wafat">· w. 273 H</span></div>
-        </div>
-        <div class="kutub-side-meta">
-          <span class="kutub-count">4.341 Hadis</span>
-          <svg class="kutub-chevron" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="9 18 15 12 9 6"></polyline></svg>
-        </div>
-      </div>
-
-      <!-- 07. Muwaṭṭa’ Mālik -->
-      <div class="kutub-card kutub-compact" role="button" tabindex="0" aria-label="Buka kitab Muwaṭṭa’ Mālik" onclick="selectBook('Muwaṭṭa’ Mālik'); showPage('jelajah', true);" onkeydown="kutubCardKeydown(event, 'Muwaṭṭa’ Mālik')">
-        <span class="kutub-num">07</span>
-        <div class="kutub-main-info">
-          <div class="kutub-name-row">
-            <h3 class="kutub-title">Muwaṭṭa’ Mālik</h3>
-            <span class="kutub-arabic-name">مُوَطَّأُ الإِمَامِ مَالِكٍ</span>
-          </div>
-          <div class="kutub-author">Al-Imām Mālik bin Anas <span class="kutub-wafat">· w. 179 H</span></div>
-        </div>
-        <div class="kutub-side-meta">
-          <span class="kutub-count">1.850 Hadis</span>
-          <svg class="kutub-chevron" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="9 18 15 12 9 6"></polyline></svg>
-        </div>
-      </div>
-
-      <!-- 08. Musnad Ahmad -->
-      <div class="kutub-card kutub-compact" role="button" tabindex="0" aria-label="Buka kitab Musnad Aḥmad" onclick="selectBook('Musnad Aḥmad'); showPage('jelajah', true);" onkeydown="kutubCardKeydown(event, 'Musnad Aḥmad')">
-        <span class="kutub-num">08</span>
-        <div class="kutub-main-info">
-          <div class="kutub-name-row">
-            <h3 class="kutub-title">Musnad Aḥmad</h3>
-            <span class="kutub-arabic-name">مُسْنَدُ الإِمَامِ أَحْمَدَ</span>
-          </div>
-          <div class="kutub-author">Al-Imām Aḥmad bin Ḥanbal <span class="kutub-wafat">· w. 241 H</span></div>
-        </div>
-        <div class="kutub-side-meta">
-          <span class="kutub-count">27.647 Hadis</span>
-          <svg class="kutub-chevron" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="9 18 15 12 9 6"></polyline></svg>
-        </div>
-      </div>
-
-      <!-- 09. Sunan ad-Darimi -->
-      <div class="kutub-card kutub-compact" role="button" tabindex="0" aria-label="Buka kitab Sunan ad-Dārimī" onclick="selectBook('Sunan ad-Dārimī'); showPage('jelajah', true);" onkeydown="kutubCardKeydown(event, 'Sunan ad-Dārimī')">
-        <span class="kutub-num">09</span>
-        <div class="kutub-main-info">
-          <div class="kutub-name-row">
-            <h3 class="kutub-title">Sunan ad-Dārimī</h3>
-            <span class="kutub-arabic-name">سُنَنُ الدَّارِمِيِّ</span>
-          </div>
-          <div class="kutub-author">Al-Imām ad-Dārimī <span class="kutub-wafat">· w. 255 H</span></div>
-        </div>
-        <div class="kutub-side-meta">
-          <span class="kutub-count">3.500 Hadis</span>
-          <svg class="kutub-chevron" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="9 18 15 12 9 6"></polyline></svg>
-        </div>
       </div>
     </div>
 
@@ -1321,7 +1161,7 @@
 <!-- Cache Synchronizer (v186) -->
 <script>
 (function() {
-  var EXPECTED_SW = "saung-hadis-cache-v197";
+  var EXPECTED_SW = "saung-hadis-cache-v198";
   var saved = localStorage.getItem("sw_version");
   if (saved !== EXPECTED_SW) {
     localStorage.setItem("sw_version", EXPECTED_SW);

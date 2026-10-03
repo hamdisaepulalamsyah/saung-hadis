@@ -403,29 +403,17 @@
     }
   };
 
-  // Motion-Primitives: Text Loop / Morphing Subtitle
+  // Motion-Primitives: Subtitle Pilihan Berstandar Turats (Stabil tanpa putaran detik)
   function initHeroTextLoop() {
     var el = document.getElementById('hero-morph-text');
     if (!el) return;
     var phrases = [
       'Kajian silsilah sanad, takhrij riwayat, dan derajat hadis berdasarkan Kutubut Tis‘ah.',
-      'Telusuri 62.000+ hadis dengan matan Arab otentik & terjemahan resmi.',
+      'Telusuri 62.000+ hadis nabawi dengan matan Arab otentik & terjemahan mu‘tamad.',
       'Eksplorasi biografi rawi, jarh wa ta‘dil, dan validasi sanad berstandar turāts.'
     ];
-    var pIdx = 0;
-    setInterval(function() {
-      if (document.hidden) return;
-      el.classList.add('morph-out');
-      setTimeout(function() {
-        pIdx = (pIdx + 1) % phrases.length;
-        el.textContent = phrases[pIdx];
-        el.classList.remove('morph-out');
-        el.classList.add('morph-in');
-        setTimeout(function() {
-          el.classList.remove('morph-in');
-        }, 340);
-      }, 320);
-    }, 4600);
+    var pIdx = Math.floor(Math.random() * phrases.length);
+    el.textContent = phrases[pIdx];
   }
 
   // Iconly Pro: Micro-interaction animation helpers

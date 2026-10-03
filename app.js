@@ -10093,73 +10093,63 @@ function initDynamicHeroTitle() {
   else if (hour >= 15 && hour < 18) timeCategory = 'sore';
   else timeCategory = 'malam';
 
+  // Kumpulan sapaan interaktif, ramah, dan terstandar turats (tanpa istilah 'tadabbur' yang khusus Al-Qur'an)
   const timeGreetings = {
     pagi: [
-      'Mau cari hadis apa pagi ini?',
-      'Awali hari dengan hadis apa?',
-      'Mau baca hadis apa hari ini?',
-      'Lagi ingin pelajari hadis apa?'
+      'Mau menelusuri hadis apa pagi ini?',
+      'Awali hari dengan mutiara sabda Nabi ﷺ apa?',
+      'Ingin mengkaji hadis shahih apa hari ini?',
+      'Sedang mencari rujukan hadis tentang apa?',
+      'Mau menelaah riwayat hadis apa pagi ini?',
+      'Apa tema sunnah yang ingin dipelajari hari ini?',
+      'Ingin memeriksa derajat hadis apa pagi ini?'
     ],
     siang: [
-      'Mau cari hadis apa hari ini?',
-      'Lagi ingin pelajari hadis apa?',
-      'Mau baca hadis shahih apa?',
-      'Ingin cari hadis tentang apa?'
+      'Mau mencari hadis apa hari ini?',
+      'Ingin menelaah riwayat hadis apa siang ini?',
+      'Lagi butuh rujukan hadis shahih tentang apa?',
+      'Mau mendalami faedah hadis nabawi apa?',
+      'Sedang meneliti tema hadis apa hari ini?',
+      'Cari derajat atau silsilah sanad hadis apa?',
+      'Ingin memeriksa keshahihan riwayat apa?'
     ],
     sore: [
-      'Mau cari hadis apa sore ini?',
-      'Lagi ingin baca hadis apa?',
-      'Mau telusuri riwayat apa hari ini?',
-      'Ingin cari hadis tentang apa?'
+      'Mau menyimak hadis apa sore ini?',
+      'Ingin mengkaji mutiara hadis apa sore ini?',
+      'Sedang mencari takhrij riwayat apa hari ini?',
+      'Mau menelusuri perawi atau sanad hadis apa?',
+      'Ada topik hadis yang sedang ingin diperiksa?',
+      'Lagi ingin mendalami sunnah tentang apa sore ini?',
+      'Mau menelaah sabda Rasulullah ﷺ apa sore ini?'
     ],
     malam: [
-      'Mau baca hadis apa malam ini?',
-      'Mau cari hadis apa malam ini?',
-      'Lagi ingin tadabbur hadis apa?',
-      'Ingin cari hadis tentang apa?'
+      'Mau mendalami hadis apa malam ini?',
+      'Ingin mengkaji riwayat nabawi apa malam ini?',
+      'Malam ini ingin menelaah hadis tentang apa?',
+      'Sedang mencari faedah atau syarah hadis apa?',
+      'Mau meneliti derajat keshahihan hadis apa?',
+      'Ada sanad riwayat yang ingin ditelusuri malam ini?',
+      'Ingin membaca mutiara hadis apa malam ini?'
     ]
   };
 
   const pool = timeGreetings[timeCategory] || timeGreetings.siang;
-  let currentIndex = 0;
+  
+  // Pilih satu kalimat secara acak saat pengguna masuk web (tidak berputar tiap beberapa detik agar tidak pusing)
+  let currentIndex = Math.floor(Math.random() * pool.length);
+  el.textContent = pool[currentIndex];
 
-  // Set teks awal sesuai waktu
-  el.textContent = pool[0];
-
-  function nextGreeting() {
+  // Interaktif: pengguna dapat mengklik judul secara langsung bila ingin melihat sapaan tema lainnya
+  el.style.cursor = 'pointer';
+  el.title = 'Klik untuk mengganti tema sapaan';
+  el.onclick = () => {
     currentIndex = (currentIndex + 1) % pool.length;
     el.classList.add('is-changing');
     setTimeout(() => {
       el.textContent = pool[currentIndex];
       el.classList.remove('is-changing');
-    }, 350);
-  }
-
-  // Rotasi 100% otomatis berkala (3.5 detik) tanpa perlu klik
-  let rotationTimer = null;
-  function startRotation() {
-    if (rotationTimer) return;
-    rotationTimer = setInterval(() => {
-      if (document.hidden) return;
-      const beranda = document.getElementById('pg-beranda');
-      if (beranda && beranda.style.display === 'none') return;
-      nextGreeting();
-    }, 3500);
-  }
-
-  function stopRotation() {
-    if (rotationTimer) {
-      clearInterval(rotationTimer);
-      rotationTimer = null;
-    }
-  }
-
-  document.addEventListener('visibilitychange', () => {
-    if (document.hidden) stopRotation();
-    else startRotation();
-  });
-
-  startRotation();
+    }, 250);
+  };
 }
 
 // ==========================================================================
