@@ -4632,6 +4632,64 @@ function formatFawaidHTML(rawFawaid, options = {}) {
   return `<div class="fawaid-structured-wrap">${htmlParts.join('')}</div>`;
 }
 
+// ==========================================================================
+// RINGKASAN ALUR SANAD 1-BARIS (HUMAN-READABLE TRANSMISSION BREADCRUMB)
+// ==========================================================================
+function buildSanadBreadcrumb(h, chain) {
+  if (!chain || !Array.isArray(chain) || chain.length === 0) {
+    if (h && Array.isArray(h.sanad) && h.sanad.length > 0) {
+      chain = h.sanad;
+    } else {
+      return '';
+    }
+  }
+
+  const items = chain.map((r, idx) => {
+    let rawName = r.name_translit || r.name || r.name_ar || 'Perawi';
+    let name = cleanRawiName(rawName, r.name_ar);
+    if (!name || name === 'null' || name === 'undefined') name = rawName || 'Perawi';
+
+    const isRasul = idx === 0 || /ras[uū]l|nab[iī]|النبي|الرسول/i.test(name);
+    const isLast = idx === chain.length - 1;
+    const harfId = r.harf_id ? String(r.harf_id) : (r.id ? String(r.id) : '');
+    const safeName = escapeJsString(name);
+    const safeAr = escapeJsString(r.name_ar || '');
+    const safeRole = escapeJsString(r.role || (isLast ? 'Penyusun Kitab' : (isRasul ? 'Nabi' : 'Perawi')));
+    const safeStatus = escapeJsString(r.status || '');
+
+    const clickAttr = harfId
+      ? `onclick="event.stopPropagation(); showRawiDetail('${safeName}', '${safeAr}', '${safeRole}', '${safeStatus}', '${harfId}')" style="cursor: pointer;" role="button" tabindex="0" title="Ketuk untuk melihat biografi &amp; Jarh wa Ta'dil ${escapeHtml(name)}"`
+      : `title="${escapeHtml(name)}"`;
+
+    return `
+      <span class="sanad-crumb-node ${isRasul ? 'crumb-rasul' : (isLast ? 'crumb-mukhrij' : '')}" ${clickAttr}>
+        ${escapeHtml(name)}
+      </span>
+    `;
+  });
+
+  if (!items.length) return '';
+
+  return `
+    <div class="sanad-breadcrumb-container">
+      <div class="sanad-breadcrumb-header">
+        <div class="sanad-breadcrumb-title">
+          <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+            <line x1="6" y1="3" x2="6" y2="15"></line><circle cx="18" cy="6" r="3"></circle><circle cx="6" cy="18" r="3"></circle><path d="M18 9a9 9 0 0 1-9 9"></path>
+          </svg>
+          <span>Alur Sanad Ringkas (Transmisi Hadis):</span>
+        </div>
+        <button type="button" class="sanad-breadcrumb-link" onclick="event.stopPropagation(); switchTab('sanad');" title="Buka bagan silsilah lengkap di tab Sanad">
+          Bagan Penuh &darr;
+        </button>
+      </div>
+      <div class="sanad-breadcrumb-trail">
+        ${items.join('<span class="sanad-crumb-arrow">&rarr;</span>')}
+      </div>
+    </div>
+  `;
+}
+
 function buildCardDetailContent(h, q = "") {
   h.terjemah = h.terjemah || '';
   h.arabic = h.arabic || '';
@@ -4876,13 +4934,13 @@ function buildCardDetailContent(h, q = "") {
       if (svgPohon) {
         const subJudul = (pohon.jumlahJalur > 1)
           ? (isHarfTasyjir
-              ? `Silsilah Turāts Asli &middot; ${pohon.jumlahJalur} jalur periwayatan &middot; Titik temu poros sanad (madār)`
+              ? `Silsilah Turāts Asli &middot; ${pohon.jumlahJalur} jalur periwayatan &middot; Titik temu poros sanad (kandidat madār)`
               : `Tasyjīr al-Ṭuruq &middot; ${pohon.jumlahJalur} jalur &middot; atas &#8594; bawah: Rasulullah ﷺ menuju penyusun kitab`)
           : `Silsilah Ittiṣāl al-Isnād &middot; Rantai transmisi vertikal dari Rasulullah ﷺ hingga penyusun kitab`;
         const catatanJujur = (pohon.jumlahJalur > 1)
           ? (isHarfTasyjir
-              ? `Pohon silsilah ini direkonstruksi dari <strong>silsilah sanad naskah turats Kutubut Tis'ah</strong> dengan titik temu periwayatan (madār as-sanad) yang saling menguatkan.`
-              : `Tasyjir ini digambar dari <strong>jalur sanad yang tersedia di korpus Saung Hadis</strong> saja. Dataset ini belum memetakan sanad per kitab, sehingga pohon ini <strong>bukan</strong> gambaran seluruh jalur periwayatan hadis di semua kitab.`)
+              ? `Pohon silsilah ini direkonstruksi dari <strong>silsilah sanad naskah turats Kutubut Tis'ah</strong> dengan titik temu periwayatan yang saling menguatkan.<br><span class="tasyjir-disclaimer-note"><em>Catatan Metodologi:</em> Simpul persimpangan (poros/cabang) dideteksi secara komputasional berdasarkan simpul perawi yang beririsan pada bundel isnad riwayat paralel (common link candidate). Ini merupakan instrumen bantu visualisasi struktur naskah data, bukan penetapan fatwa derajat autentisitas hadis oleh ulama.</span>`
+              : `Tasyjir ini digambar dari <strong>jalur sanad yang tersedia di korpus Saung Hadis</strong> saja. Dataset ini belum memetakan seluruh jalur per kitab di luar korpus.<br><span class="tasyjir-disclaimer-note"><em>Catatan Metodologi:</em> Persimpangan jalur merupakan titik temu struktural data riwayat paralel (common link candidate), bukan hukum mutlak autentisitas hadis.</span>`)
           : `Bagan ini menggambarkan <strong>mata rantai ketersambungan sanad (ittiṣāl)</strong> riwayat hadis ini secara vertikal dari Rasulullah ﷺ hingga Imam Penyusun Kitab (Mushannif). Ketuk simpul nama perawi untuk menelaah biografi dan derajat Jarḥ wa Ta‘dīl.`;
 
         blokTasyjir = `
@@ -4896,9 +4954,9 @@ function buildCardDetailContent(h, q = "") {
               ${catatanJujur}
             </div>
             <div class="tasyjir-legenda">
-              <span class="tasyjir-legenda-item"><span class="tasyjir-dot tasyjir-dot-utama"></span>Titik temu poros sanad</span>
-              <span class="tasyjir-legenda-item"><span class="tasyjir-dot tasyjir-dot-cabang"></span>Jalur cabang</span>
-              <span class="tasyjir-legenda-item"><span class="tasyjir-dot tasyjir-dot-biasa"></span>Jalur tunggal</span>
+              <span class="tasyjir-legenda-item"><span class="tasyjir-dot tasyjir-dot-utama"></span>Kandidat Titik Temu (Madār al-Isnād)</span>
+              <span class="tasyjir-legenda-item"><span class="tasyjir-dot tasyjir-dot-cabang"></span>Jalur Cabang (Ṭuruq)</span>
+              <span class="tasyjir-legenda-item"><span class="tasyjir-dot tasyjir-dot-biasa"></span>Jalur Tunggal (Ittiṣāl)</span>
             </div>
           </div>`;
       }
@@ -5324,6 +5382,7 @@ function buildCardDetailContent(h, q = "") {
           <p class="tahqiq-trans-text">${highlightedTerjemah}</p>
         `}
       </div>
+      ${buildSanadBreadcrumb(h, mainChainForTree)}
     </div>
 
     <!-- 2. SEGMENTED TABS CONTROLLER (shadcn/ui Style) -->
@@ -7521,31 +7580,49 @@ async function copyHadithText(id, event) {
   } catch (err) {
     console.warn("Failed to load details for copy:", err);
   }
-  
-  const textToCopy = `[HADIS No. ${h.id}]
-━━━━━━━━━━━━━━━━━━━━━━
-Teks Arab:
-${h.arabic}
 
-Terjemahan:
-${h.terjemah}
+  // Tentukan nama kitab & nomor hadis
+  const primaryBook = getPrimaryBookKey(h);
+  const primaryBookObj = primaryBook && TRANSLIT_REGISTRY.books[primaryBook];
+  const bookName = primaryBookObj ? primaryBookObj.translit : (h.rawi || 'Kutub at-Turāts');
+  const no = h.no || (h.sources && h.sources[0] && (h.sources[0].match(/No\.?\s*(\d+)/i) || [])[1]) || h.id;
 
-Derajat: ${getBadgeTranslitLabel(h.status)}
-Sumber: ${h.sources.join(' · ')}
-Sanad: ${h.sanad.map(r => r.name_translit).join(' → ')}
-${h.rawi_awal ? 'Rawi Awal: ' + h.rawi_awal : ''}
-${h.mukhrij && h.mukhrij.length > 0 ? 'Mukhrij: ' + h.mukhrij.map(m => (m.b_translit || '') + ' No. ' + (m.no || '?')).join(', ') : ''}
+  // Tentukan alur sanad ringkas
+  let sanadStr = '';
+  if (h.silsilahHarf && h.silsilahHarf[0]) {
+    const rawiNames = h.silsilahHarf[0].map(node => cleanRawiName(node[2], node[1])).filter(Boolean);
+    if (!rawiNames.some(n => /ras[uū]l|nab[iī]/i.test(n))) {
+      rawiNames.unshift('Rasulullah ﷺ');
+    }
+    sanadStr = rawiNames.join(' ➔ ');
+  } else if (Array.isArray(h.sanad) && h.sanad.length > 0) {
+    sanadStr = h.sanad.map(r => cleanRawiName(r.name_translit, r.name_ar)).join(' ➔ ');
+  }
 
-─────
-Saung Hadis · Digital Takhrij Encyclopedia
-saunghadis.web.id`;
+  const derajat = getBadgeTranslitLabel(h.status, true);
+  const shareOrigin = (typeof window !== 'undefined' && window.location.origin) ? window.location.origin : 'https://saung-hadis.vercel.app';
+  const shareUrl = `${shareOrigin}/#hadis-${h.id}`;
+
+  const textToCopy = `📖 *${bookName}${no ? ' No. ' + no : ''}*
+────────────────────────
+*Matan Hadis:*
+${(h.arabic || '').trim()}
+
+*Terjemahan:*
+"${(h.terjemah || '').trim()}"
+
+*Derajat Sanad:* ${derajat}
+${sanadStr ? `*Alur Sanad:* ${sanadStr}\n` : ''}*Sumber:* ${Array.isArray(h.sources) && h.sources.length ? h.sources.join(' · ') : bookName}
+────────────────────────
+Dibaca via *Saung Hadis* (Laboratorium Takhrij & Sanad Digital):
+${shareUrl}`;
 
   navigator.clipboard.writeText(textToCopy).then(() => {
     if (btn) {
       btn.classList.add('copy-btn-anim', 'copied');
       setTimeout(() => btn.classList.remove('copied'), 1500);
     }
-    showToast("Matan dan Terjemah Hadis disalin!");
+    showToast("✅ Teks Hadis & Sitasi Baku Disalin (WhatsApp-Ready)!");
   }).catch(err => {
     console.error("Gagal menyalin:", err);
     showToast("Gagal menyalin hadis.");

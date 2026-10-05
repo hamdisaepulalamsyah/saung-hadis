@@ -1979,6 +1979,113 @@ html.light-theme .kutub-card.kutub-compact .kutub-count {
 }
 
 /* --------------------------------------------------------------------------
+   SANAD BREADCRUMB 1-BARIS (HUMAN-READABLE TRANSMISSION TRAIL)
+   -------------------------------------------------------------------------- */
+.sanad-breadcrumb-container {
+  margin-top: 18px;
+  padding: 12px 14px;
+  background: var(--studio-surface);
+  border: 1px solid var(--studio-border);
+  border-radius: var(--radius-md);
+}
+
+.sanad-breadcrumb-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 8px;
+  margin-bottom: 10px;
+  flex-wrap: wrap;
+}
+
+.sanad-breadcrumb-title {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 11px;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  color: var(--studio-muted);
+}
+
+.sanad-breadcrumb-link {
+  background: transparent;
+  border: none;
+  color: var(--studio-accent);
+  font-size: 11px;
+  font-weight: 600;
+  cursor: pointer;
+  padding: 2px 6px;
+  border-radius: var(--radius-sm);
+  transition: all 0.15s ease;
+}
+
+.sanad-breadcrumb-link:hover {
+  background: var(--studio-accent-subtle);
+  text-decoration: underline;
+}
+
+.sanad-breadcrumb-trail {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  overflow-x: auto;
+  white-space: nowrap;
+  padding-bottom: 4px;
+  scrollbar-width: thin;
+}
+
+.sanad-crumb-node {
+  display: inline-flex;
+  align-items: center;
+  padding: 4px 10px;
+  background: var(--studio-deck);
+  border: 1px solid var(--studio-border);
+  border-radius: var(--radius-full);
+  font-size: 12px;
+  font-weight: 500;
+  color: var(--studio-secondary);
+  transition: all 0.15s ease;
+  user-select: none;
+}
+
+.sanad-crumb-node:hover {
+  border-color: var(--studio-accent);
+  color: var(--studio-accent);
+  background: var(--studio-surface);
+}
+
+.sanad-crumb-node.crumb-rasul {
+  background: var(--grade-shahih-bg);
+  border-color: var(--grade-shahih-border);
+  color: var(--grade-shahih-text);
+  font-weight: 700;
+}
+
+.sanad-crumb-node.crumb-mukhrij {
+  border-color: var(--studio-accent-border);
+  color: var(--studio-accent);
+  font-weight: 600;
+}
+
+.sanad-crumb-arrow {
+  color: var(--studio-muted);
+  font-size: 11px;
+  opacity: 0.7;
+}
+
+.tasyjir-disclaimer-note {
+  display: block;
+  font-size: 11px;
+  line-height: 1.55;
+  color: var(--studio-muted);
+  margin-top: 8px;
+  padding-top: 8px;
+  border-top: 1px dashed var(--studio-border);
+}
+
+/* --------------------------------------------------------------------------
    10. TABS CONTROLLER (SANAD, FAWAID, TAKHRIJ)
    -------------------------------------------------------------------------- */
 .detail-toolbar {
