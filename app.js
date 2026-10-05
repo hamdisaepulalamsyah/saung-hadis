@@ -3519,13 +3519,21 @@ function showPage(id, keepState = false) {
 }
 
 // ==========================================================================
-// GLOSARIUM MUSTHALAH HADIS INTERAKTIF
+// GLOSARIUM MUSTHALAH HADIS INTERAKTIF (MULTI-LEVEL & PROGRESSIVE LEARNING)
 // ==========================================================================
 let currentGlosCat = 'all';
+let currentGlosLevel = 'all';
 
 function setGlosariumCat(cat, btn) {
   currentGlosCat = cat || 'all';
   document.querySelectorAll('.glos-chip').forEach(c => c.classList.remove('active'));
+  if (btn) btn.classList.add('active');
+  filterGlosarium();
+}
+
+function setGlosariumLevel(lvl, btn) {
+  currentGlosLevel = lvl || 'all';
+  document.querySelectorAll('.glos-chip-level').forEach(c => c.classList.remove('active'));
   if (btn) btn.classList.add('active');
   filterGlosarium();
 }
@@ -3537,12 +3545,14 @@ function filterGlosarium() {
   
   boxes.forEach(box => {
     const cat = box.getAttribute('data-cat') || '';
+    const lvl = box.getAttribute('data-level') || '';
     const kw = (box.getAttribute('data-keywords') || '') + ' ' + (box.textContent || '').toLowerCase();
     
     const catMatch = (currentGlosCat === 'all' || cat === currentGlosCat);
+    const lvlMatch = (currentGlosLevel === 'all' || lvl === currentGlosLevel);
     const textMatch = (!q || kw.includes(q));
     
-    if (catMatch && textMatch) {
+    if (catMatch && lvlMatch && textMatch) {
       box.style.display = 'block';
     } else {
       box.style.display = 'none';
@@ -3556,6 +3566,25 @@ function openGlosarium() {
     const sec = document.getElementById('glosarium-hadis');
     if (sec) sec.scrollIntoView({ behavior: 'smooth', block: 'start' });
   }, 120);
+}
+
+function bukaIstilahGlosarium(namaIstilah) {
+  openGlosarium();
+  setTimeout(() => {
+    const input = document.getElementById('glosarium-search-input');
+    if (input) {
+      input.value = namaIstilah || '';
+      currentGlosCat = 'all';
+      currentGlosLevel = 'all';
+      document.querySelectorAll('.glos-chip').forEach(c => c.classList.remove('active'));
+      document.querySelectorAll('.glos-chip-level').forEach(c => c.classList.remove('active'));
+      const allCat = document.querySelector('.glos-chip[data-cat="all"]');
+      const allLvl = document.querySelector('.glos-chip-level[data-level="all"]');
+      if (allCat) allCat.classList.add('active');
+      if (allLvl) allLvl.classList.add('active');
+      filterGlosarium();
+    }
+  }, 220);
 }
 
 // ==========================================================================
@@ -3657,7 +3686,8 @@ function getBadgeWithTooltip(status, withArabic = false) {
   const info = TRANSLIT_REGISTRY.grades[norm] || {};
   const label = getBadgeTranslitLabel(status, withArabic);
   const def = info.definition || 'Derajat hadis menurut penilaian para ulama hadis.';
-  return `<span class="badge ${getBadgeClass(status)}" title="${escapeHtml(def)}" data-tooltip="${escapeHtml(def)}">${escapeHtml(label)}</span>`;
+  const searchTerm = norm === 'muttafaq' ? 'muttafaqun' : (norm === 'dhaif' ? 'daif' : (norm || 'shahih'));
+  return `<span class="badge ${getBadgeClass(status)}" onclick="event.stopPropagation(); bukaIstilahGlosarium('${escapeJsString(searchTerm)}')" style="cursor: pointer;" title="${escapeHtml(def)} &middot; Ketuk untuk pelajari di Glosarium" data-tooltip="${escapeHtml(def)}">${escapeHtml(label)}</span>`;
 }
 
 function getCredLabel(status) {

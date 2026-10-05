@@ -5310,6 +5310,62 @@ html.light-theme .kutub-card.kutub-compact .kutub-count {
   box-shadow: 0 2px 8px -2px rgba(217, 119, 6, 0.35);
 }
 
+.glos-chip-level {
+  padding: 4px 12px;
+  border-radius: var(--radius-full);
+  font-size: 11.5px;
+  font-weight: 600;
+  border: 1px solid var(--studio-border);
+  background: var(--studio-surface);
+  color: var(--studio-secondary);
+  cursor: pointer;
+  transition: all var(--dur-fast, 0.15s) ease;
+  user-select: none;
+}
+
+.glos-chip-level:hover {
+  border-color: var(--studio-accent);
+  color: var(--studio-accent);
+}
+
+.glos-chip-level.active {
+  background: var(--studio-deck);
+  border-color: var(--studio-accent);
+  color: var(--studio-accent);
+  box-shadow: 0 0 0 1px var(--studio-accent-border);
+  font-weight: 700;
+}
+
+.glos-level-pill {
+  font-size: 9.5px;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  padding: 2px 7px;
+  border-radius: var(--radius-sm);
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+}
+
+.glos-level-pill.lvl-pemula {
+  background: var(--grade-shahih-bg);
+  color: var(--grade-shahih-text);
+  border: 1px solid var(--grade-shahih-border);
+}
+
+.glos-level-pill.lvl-menengah {
+  background: var(--grade-hasan-bg);
+  color: var(--grade-hasan-text);
+  border: 1px solid var(--grade-hasan-border);
+}
+
+.glos-level-pill.lvl-lanjutan {
+  background: var(--studio-accent-subtle);
+  color: var(--studio-accent);
+  border: 1px solid var(--studio-accent-border);
+}
+
 .istilah-grid {
   display: grid;
   grid-template-columns: repeat(auto-fit, minmax(min(270px, 100%), 1fr));
