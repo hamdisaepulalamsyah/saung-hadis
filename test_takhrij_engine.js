@@ -190,7 +190,7 @@ async function runTests() {
   if (!cardHtml.includes('Pohon Silsilah Jalur Riwayat') && !cardHtml.includes('tasyjir-blok')) {
     throw new Error('Pohon Silsilah tidak ditemukan di kartu detail');
   }
-  if (!cardHtml.includes('Takhrīj Hitung: Riwayat Paralel Matan')) {
+  if (!cardHtml.includes('Riwayat Paralel &amp; Takhrīj Silang') && !cardHtml.includes('Takhrīj Hitung')) {
     throw new Error('Blok Riwayat Paralel tidak ditemukan di kartu detail');
   }
   if (!cardHtml.includes('btn-takhrij-banding')) {

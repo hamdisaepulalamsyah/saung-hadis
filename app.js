@@ -2294,10 +2294,10 @@ function bangunPohonTasyjir(chainUtama, cabangList, mukhrijList) {
     if (imamFound) {
       // Jalur ini SUDAH berakhir di Imam penyusun (mis. Harf hid 5495 / 9712 atau Dorar)
       lastRawi.__imam__ = true;
-      lastRawi.__imam_key__ = imamFound.key;
+      lastRawi.__imam_key__ = defaultImam ? defaultImam.key : imamFound.key;
       lastRawi.role = 'Penyusun kitab';
-      lastRawi.name_translit = imamFound.nama;
-      lastRawi.name_ar = imamFound.nama_ar;
+      lastRawi.name_translit = defaultImam ? defaultImam.nama : imamFound.nama;
+      lastRawi.name_ar = defaultImam ? defaultImam.nama_ar : imamFound.nama_ar;
     } else if (defaultImam) {
       // Jalur ini berhenti di Guru Mushannif, sematkan simpul Imam penyusun
       j.chain.push({
@@ -4490,7 +4490,8 @@ function formatFawaidHTML(rawFawaid, options = {}) {
       if (isSimplePoints) {
         const list = options.preview ? rawFawaid.slice(0, 3) : rawFawaid;
         const items = list.map((pt, idx) => {
-          const rawStr = typeof pt === 'string' ? pt.trim() : (pt.teks || pt.text || '');
+          let rawStr = typeof pt === 'string' ? pt.trim() : (pt.teks || pt.text || '');
+          rawStr = rawStr.replace(/^(?:\d+[\.\)]|[\*\-•])\s+/, '');
           const no = (typeof pt === 'object' && pt && pt.no) ? pt.no : (idx + 1);
           const ptClean = parseInlineMarkdown(escapeHtml(cleanFawaidText(rawStr)));
           const refInfo = (typeof pt === 'object' && pt && pt.kitab) ? `<div style="font-size:11px; color:var(--studio-muted); margin-top:4px;">Rujukan: <em>${escapeHtml(pt.kitab)}</em>${pt.penulis ? ' &middot; ' + escapeHtml(pt.penulis) : ''}</div>` : '';
@@ -4511,19 +4512,35 @@ function formatFawaidHTML(rawFawaid, options = {}) {
     } catch(e) {}
   }
 
-  const rawSections = text.split(/^##\s+/m);
-  const sections = [];
-  for (let raw of rawSections) {
-    raw = raw.trim();
-    if (!raw) continue;
-    sections.push(raw);
+  // Jika teks TIDAK mengandung header subbagian '##', jangan telan baris pertama sebagai judul
+  const hasSections = /^##\s+/m.test(text);
+
+  if (!hasSections) {
+    const lines = text.split(/\n+/).filter(l => l.trim());
+    const hasListMarkers = lines.some(l => /^(?:\d+[\.\)]|[\*\-•])\s+/.test(l));
+
+    if (hasListMarkers || lines.length > 1) {
+      let points = [];
+      let count = 0;
+      for (const line of lines) {
+        const cleanLine = line.replace(/^(?:\d+[\.\)]|[\*\-•])\s+/, '').trim();
+        if (!cleanLine) continue;
+        count++;
+        if (options.preview && count > 3) break;
+        const parsed = parseInlineMarkdown(escapeHtml(cleanLine));
+        points.push(`<div class="fawaid-point-row"><span class="fawaid-badge">${count}</span><div class="fawaid-point-content">${parsed}</div></div>`);
+      }
+      return `<div class="fawaid-structured-wrap"><div class="fawaid-card-section"><div class="fawaid-points-list">${points.join('')}</div></div></div>`;
+    }
+
+    const paras = text.split(/\n\n+/).filter(p => p.trim());
+    const parasHtml = (options.preview ? paras.slice(0, 2) : paras).map(p => `<p class="fawaid-para">${parseInlineMarkdown(escapeHtml(p.trim()))}</p>`).join('');
+    return `<div class="fawaid-structured-wrap"><div class="fawaid-card-section"><div class="fawaid-body-plain">${parasHtml}</div></div></div>`;
   }
 
-  if (sections.length === 0) {
-    return `<div class="fawaid-structured-wrap"><div class="fawaid-card-section"><div class="fawaid-para">${parseInlineMarkdown(escapeHtml(text))}</div></div></div>`;
-  }
-
-  const targetSections = options.preview ? sections.slice(0, 3) : sections;
+  // Jika teks memiliki header '##' (Asbab al-Wurud, Fawaid Fiqhiyyah, Tarbawiyyah)
+  const rawSections = text.split(/^##\s+/m).filter(s => s.trim());
+  const targetSections = options.preview ? rawSections.slice(0, 3) : rawSections;
   let htmlParts = [];
   for (const sec of targetSections) {
     const lines = sec.split('\n');
@@ -4549,17 +4566,19 @@ function formatFawaidHTML(rawFawaid, options = {}) {
     }
 
     let bodyHtml = '';
-    const rawItems = content.split(/^(?:(?:\d+[\.\)]|[\*\-•])\s+)/m);
-    if (rawItems.length > 1) {
+    const contentLines = content.split(/\n+/).filter(l => l.trim());
+    const hasListItems = contentLines.some(l => /^(?:\d+[\.\)]|[\*\-•])\s+/.test(l));
+
+    if (hasListItems) {
       let count = 0;
       let points = [];
-      for (let item of rawItems) {
-        item = item.trim();
-        if (!item) continue;
+      for (const cl of contentLines) {
+        const cleanLine = cl.replace(/^(?:\d+[\.\)]|[\*\-•])\s+/, '').trim();
+        if (!cleanLine) continue;
         count++;
         if (options.preview && count > 2) break;
-        const itemParsed = parseInlineMarkdown(escapeHtml(item));
-        points.push(`<div class="fawaid-point-row"><span class="fawaid-badge">${count}</span><div class="fawaid-point-content">${itemParsed}</div></div>`);
+        const parsed = parseInlineMarkdown(escapeHtml(cleanLine));
+        points.push(`<div class="fawaid-point-row"><span class="fawaid-badge">${count}</span><div class="fawaid-point-content">${parsed}</div></div>`);
       }
       bodyHtml = `<div class="fawaid-points-list">${points.join('')}</div>`;
     } else if (content) {
@@ -4769,23 +4788,31 @@ function buildCardDetailContent(h, q = "") {
 
       if (branchChains.length === 0) {
         const parallels = findParallelRiwayat(h);
+        const myBookKey = getPrimaryBookKey(h);
         for (const p of parallels) {
           if (p && p.hadith && Array.isArray(p.hadith.sanad) && p.hadith.sanad.length >= 2) {
-            const src = p.source;
-            const label = src ? `${getIndoBookName(src.n_translit, src.n_ar)} No. ${src.no}` : `Hadis #${p.hadith.id}`;
-            branchChains.push({ chain: p.hadith.sanad, label, mode: p.chain || 'syahid', sim: p.sim });
-            if (branchChains.length >= 5) break;
+            const otherBookKey = getPrimaryBookKey(p.hadith);
+            if (myBookKey && otherBookKey && myBookKey === otherBookKey) {
+              const src = p.source;
+              const label = src ? `${getIndoBookName(src.n_translit, src.n_ar)} No. ${src.no}` : `Hadis #${p.hadith.id}`;
+              branchChains.push({ chain: p.hadith.sanad, label, mode: p.chain || 'sesumber', sim: p.sim });
+              if (branchChains.length >= 4) break;
+            }
           }
         }
       }
     } else {
       const parallels = findParallelRiwayat(h);
+      const myBookKey = getPrimaryBookKey(h);
       for (const p of parallels) {
         if (p && p.hadith && Array.isArray(p.hadith.sanad) && p.hadith.sanad.length >= 2) {
-          const src = p.source;
-          const label = src ? `${getIndoBookName(src.n_translit, src.n_ar)} No. ${src.no}` : `Hadis #${p.hadith.id}`;
-          branchChains.push({ chain: p.hadith.sanad, label, mode: p.chain || 'syahid', sim: p.sim });
-          if (branchChains.length >= 5) break; // maks 5 cabang agar tetap terbaca
+          const otherBookKey = getPrimaryBookKey(p.hadith);
+          if (myBookKey && otherBookKey && myBookKey === otherBookKey) {
+            const src = p.source;
+            const label = src ? `${getIndoBookName(src.n_translit, src.n_ar)} No. ${src.no}` : `Hadis #${p.hadith.id}`;
+            branchChains.push({ chain: p.hadith.sanad, label, mode: p.chain || 'sesumber', sim: p.sim });
+            if (branchChains.length >= 4) break;
+          }
         }
       }
     }
