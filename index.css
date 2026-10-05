@@ -478,6 +478,18 @@ html.light-theme .logo-mark {
   padding-top: var(--space-4, 16px);
 }
 
+/* Container Hasil Pencarian, Detail Hadis, dan Daftar Kajian:
+   Dibatasi pada max-width 880px terpusat agar pada layar laptop / monitor lebar
+   panjang baris teks Arab & terjemahan tetap proporsional dan nyaman dibaca. */
+#results-container,
+#favorit-container,
+.results-reading-column {
+  max-width: 880px;
+  margin-left: auto;
+  margin-right: auto;
+  width: 100%;
+}
+
 .about-wrap {
   max-width: 960px;
   margin: 0 auto;
@@ -1802,6 +1814,44 @@ html.light-theme .kutub-card.kutub-compact .kutub-count {
   transform: rotate(180deg);
   color: var(--studio-accent);
 }
+
+/* Tombol Aksi Pill "Telaah →" pada Kartu Hadis */
+.card-open-btn-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  padding: 5px 12px;
+  margin-inline-start: 4px;
+  border-radius: var(--radius-full);
+  font-size: 12px;
+  font-weight: 600;
+  letter-spacing: 0.01em;
+  background: var(--studio-accent-subtle);
+  color: var(--studio-accent);
+  border: 1px solid var(--studio-accent-border);
+  transition: all var(--dur-fast, 0.15s) ease;
+  user-select: none;
+  line-height: 1;
+  cursor: pointer;
+}
+
+.card-header:hover .card-open-btn-pill,
+.card-header:focus-visible .card-open-btn-pill {
+  background: var(--studio-accent);
+  color: var(--on-accent, #ffffff);
+  border-color: var(--studio-accent);
+  box-shadow: 0 2px 8px -2px rgba(217, 119, 6, 0.35);
+}
+
+.card-open-btn-pill svg {
+  transition: transform var(--dur-fast, 0.15s) ease;
+}
+
+.card-header:hover .card-open-btn-pill svg,
+.card-header:focus-visible .card-open-btn-pill svg {
+  transform: translateX(2px);
+}
+
 
 /* --------------------------------------------------------------------------
    09. CARD DETAIL & TAHQIQ READING WELL
@@ -4525,7 +4575,7 @@ html.light-theme .kutub-card.kutub-compact .kutub-count {
   }
 
   .card-meta {
-    padding-inline-end: 135px;
+    padding-inline-end: 110px;
     gap: 6px;
   }
 
@@ -4534,6 +4584,11 @@ html.light-theme .kutub-card.kutub-compact .kutub-count {
     inset-block-start: var(--space-3);
     inset-inline-end: var(--space-3);
   }
+
+  .card-actions .hide-on-mobile-card {
+    display: none !important;
+  }
+
 
   .bookmark-btn {
     min-width: 38px;

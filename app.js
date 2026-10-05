@@ -4375,7 +4375,7 @@ function buildCard(h, q = "", isDetailView = false) {
   if (isDetailView) {
     return `
       <div class="result-card result-card-detail-view" data-id="${h.id}">
-        <div class="card-detail" style="display: block; border-top: none;" data-loaded="${hasDetails}">
+        <div class="card-detail open" style="display: block; border-top: none;" data-loaded="${hasDetails}">
           ${detailHtml}
         </div>
       </div>
@@ -4384,7 +4384,7 @@ function buildCard(h, q = "", isDetailView = false) {
 
   return `
     <div class="result-card" data-id="${h.id}">
-      <div class="card-header" onclick="toggleCard(this)">
+      <div class="card-header" onclick="openHadithFromJelajah('${h.id}')" role="button" tabindex="0">
         <div class="card-body">
           <div class="card-meta">
             ${getBadgeWithTooltip(h.status, false)}
@@ -4394,30 +4394,29 @@ function buildCard(h, q = "", isDetailView = false) {
           <div class="hadis-trans">"${highlightedShortTerjemah}"</div>
         </div>
         <div class="card-actions">
-          <button class="bookmark-btn ${bookmarkActive}" data-id="${h.id}" onclick="toggleBookmark('${h.id}', event)" title="${bookmarkLabel}" aria-label="${bookmarkLabel}">
+          <button class="bookmark-btn ${bookmarkActive}" data-id="${h.id}" onclick="event.stopPropagation(); toggleBookmark('${h.id}', event)" title="${bookmarkLabel}" aria-label="${bookmarkLabel}">
             <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
               <path d="M19 21l-7-5-7 5V5a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2z"></path>
             </svg>
           </button>
-          <button class="bookmark-btn" onclick="openHadithCardModal('${h.id}', event)" title="Bagikan Kartu Kutipan Gambar" aria-label="Bagikan Kartu Kutipan Gambar">
+          <button class="bookmark-btn hide-on-mobile-card" onclick="event.stopPropagation(); openHadithCardModal('${h.id}', event)" title="Bagikan Kartu Kutipan Gambar" aria-label="Bagikan Kartu Kutipan Gambar">
             <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
               <rect x="3" y="3" width="18" height="18" rx="2" ry="2"></rect>
               <circle cx="8.5" cy="8.5" r="1.5"></circle>
               <polyline points="21 15 16 10 5 21"></polyline>
             </svg>
           </button>
-          <button class="bookmark-btn" onclick="copyHadithText('${h.id}', event)" title="Salin Matan & Terjemah" aria-label="Salin Matan & Terjemah">
+          <button class="bookmark-btn hide-on-mobile-card" onclick="event.stopPropagation(); copyHadithText('${h.id}', event)" title="Salin Matan &amp; Terjemah" aria-label="Salin Matan &amp; Terjemah">
             <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
               <rect x="9" y="9" width="13" height="13" rx="2" ry="2"></rect>
               <path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path>
             </svg>
           </button>
-          <svg class="card-toggle" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><path d="M6 9l6 6 6-6"/></svg>
+          <span class="card-open-btn-pill" title="Buka Hadis Lengkap &amp; Silsilah Sanad">
+            <span>Telaah</span>
+            <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="9 18 15 12 9 6"/></svg>
+          </span>
         </div>
-      </div>
-      
-      <div class="card-detail" style="display: none;" data-loaded="${hasDetails}">
-        ${detailHtml}
       </div>
     </div>
   `;
@@ -5497,107 +5496,17 @@ function toggleNuqqadRows(id, btn) {  const moreBox = document.getElementById('n
 }
 
 // ==========================================================================
-// CARD DETAIL ACCORDION
+// CARD DETAIL HANDLER (Navigasi ke Tampilan Hadis Tunggal Terpadu)
 // ==========================================================================
 async function toggleCard(headerEl) {
-  const card = headerEl.closest('.result-card');
-  const det = card.querySelector('.card-detail');
-  const tog = headerEl.querySelector('.card-toggle');
-  const isOpen = det.classList.contains('open');
-  
-  if (isOpen) {
-    card.classList.remove('is-expanded');
-    det.classList.remove('open');
-    if (tog) tog.classList.remove('open');
-    det.style.display = 'none';
-  } else {
-    card.classList.add('is-expanded');
-    det.classList.add('open');
-    if (tog) tog.classList.add('open');
-    det.style.display = 'block';
-    
-    // Load details dynamically if not already loaded
-    if (det.getAttribute('data-loaded') !== 'true') {
-      const id = card.getAttribute('data-id');
-      const h = findHadith(id);
-      if (h) {
-        try {
-          // 1. Pastikan data chunk utama hadis ini tersedia (sanad, matan, ulama, hukum)
-          await ensureHadithDetails(h);
-          
-          // Re-render preview text jika diperlukan
-          const q = typeof currentSearchQuery !== 'undefined' ? currentSearchQuery : "";
-          const headerArEl = card.querySelector('.hadis-text.arabic');
-          const headerTrEl = card.querySelector('.hadis-trans');
-          if (headerArEl && h.arabic) {
-            headerArEl.innerHTML = q ? highlightArabic(h.arabic, q) : escapeHtml(h.arabic);
-          }
-          if (headerTrEl && h.terjemah) {
-            const shortText = potongDiBatasKata(h.terjemah, 130);
-            headerTrEl.innerHTML = `"${q ? highlightIndonesian(shortText, q) : escapeHtml(shortText)}"`;
-          }
-          
-          // 2. Render KONTEN UTAMA SEGERA tanpa menunggu jalur paralel/jarh
-          const content = buildCardDetailContent(h, q);
-          det.innerHTML = content;
-          det.setAttribute('data-loaded', 'true');
-          
-          // Fase 21 (v133): rantai sanad muncul bertahap
-          try {
-            if (window.SaungAnim && window.SaungAnim.enabled) window.SaungAnim.revealOrbChain(det);
-          } catch (_) {}
-          
-          // Force active tab visible
-          const firstPanel = det.querySelector('.tab-panel.active') || det.querySelector('.tab-panel-sanad') || det.querySelector('.tab-panel');
-          if (firstPanel) firstPanel.style.display = 'block';
-          const firstBtn = det.querySelector('.tab-btn.active') || det.querySelector('.tab-btn');
-          if (firstBtn) { firstBtn.classList.add('active'); firstBtn.style.fontWeight = '700'; }
-          resolveTransliterationPlaceholders();
-          renderMukhrijVerification(h, det);
-          
-          // 3. Muat data sekunder (Jalur Paralel, Silsilah Harf, Jarh wa Ta'dil) di background
-          (async () => {
-            try {
-              await ensureParallelIndexLoaded().catch(() => null);
-              await muatDetailJalurParalel(h, 8).catch(() => null);
-              await muatSilsilahHarf(h).catch(() => null);
-              await muatJarhSanadHadis(h).catch(() => null);
-              
-              const curDet = card.querySelector('.card-detail');
-              if (curDet && curDet === det && curDet.classList.contains('open') && document.body.contains(det)) {
-                const takhrijTab = det.querySelector('.tab-panel-takhrij');
-                const sanadTab = det.querySelector('.tab-panel-sanad');
-                const newContent = buildCardDetailContent(h, q);
-                const tmpDiv = document.createElement('div');
-                tmpDiv.innerHTML = newContent;
-                if (takhrijTab) {
-                  const newTakhrij = tmpDiv.querySelector('.tab-panel-takhrij');
-                  if (newTakhrij) takhrijTab.innerHTML = newTakhrij.innerHTML;
-                }
-                if (sanadTab) {
-                  const newSanad = tmpDiv.querySelector('.tab-panel-sanad');
-                  if (newSanad) sanadTab.innerHTML = newSanad.innerHTML;
-                }
-                resolveTransliterationPlaceholders();
-              }
-            } catch (bgErr) {
-              console.warn('[toggleCard] background enrichment error:', bgErr);
-            }
-          })();
-        } catch (err) {
-          det.innerHTML = `
-            <div class="api-notice" style="margin: 1.5rem auto; text-align: center; color: var(--grade-maudu-text);">
-              Gagal memuat detail: ${err.message}. Ketuk untuk coba lagi.
-            </div>
-          `;
-          det.setAttribute('data-loaded', 'false');
-        }
-      }
-
-    }
-
+  if (!headerEl) return;
+  const card = headerEl.closest ? headerEl.closest('.result-card') : null;
+  const id = card ? card.getAttribute('data-id') : null;
+  if (id) {
+    return openHadithFromJelajah(id);
   }
 }
+
 
 // ==========================================================================
 // TABS SWITCHING
@@ -6719,7 +6628,7 @@ function renderJelajah() {
 
     const staticBooksFallback = [
       { name: "Ṣaḥīḥ al-Bukhārī", count: 7563 },
-      { name: "Ṣaḥīḥ Muslim", count: 7563 },
+      { name: "Ṣaḥīḥ Muslim", count: 7500 },
       { name: "Jāmi‘ at-Tirmidhī", count: 3956 },
       { name: "Sunan Abī Dāwud", count: 5274 },
       { name: "Sunan an-Nasā’ī", count: 5758 },
