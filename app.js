@@ -2582,7 +2582,7 @@ function gambarPohonTasyjir(pohon, langMode = null) {
       const safePeran = escapeJsString(s.peran || (isImam ? 'Penyusun Kitab' : (isNabi ? 'Nabi' : 'Perawi')));
       const safeStatus = escapeJsString(s.status || '');
       const safeHarfId = s.harfId ? String(s.harfId) : '';
-      const clickAttr = `onclick="event.stopPropagation(); showRawiDetail('${safeNama}', '${safeNamaAr}', '${safePeran}', '${safeStatus}', '${safeHarfId}')" style="cursor: pointer;" role="button" tabindex="0" aria-label="${escapeHtml(judul)}"`;
+      const clickAttr = `onclick="event.stopPropagation(); showRawiDetail('${safeNama}', '${safeNamaAr}', '${safePeran}', '${safeStatus}', '${safeHarfId}')" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault(); event.stopPropagation(); showRawiDetail('${safeNama}', '${safeNamaAr}', '${safePeran}', '${safeStatus}', '${safeHarfId}');}" style="cursor: pointer;" role="button" tabindex="0" aria-label="${escapeHtml(judul)}"`;
 
       simpul += `<g class="tasyjir-node" data-temu="${isTemu ? '1' : '0'}"${isImam ? ' data-imam="1"' : ''}${isNabi ? ' data-nabi="1"' : ''} ${clickAttr}>` +
         `<title>${judul} (Ketuk untuk melihat biografi & Jarh wa Ta'dil)</title>` +
@@ -3516,6 +3516,46 @@ function showPage(id, keepState = false) {
       window.scrollTo(0, 0);
     } catch (ignore) {}
   }
+}
+
+// ==========================================================================
+// GLOSARIUM MUSTHALAH HADIS INTERAKTIF
+// ==========================================================================
+let currentGlosCat = 'all';
+
+function setGlosariumCat(cat, btn) {
+  currentGlosCat = cat || 'all';
+  document.querySelectorAll('.glos-chip').forEach(c => c.classList.remove('active'));
+  if (btn) btn.classList.add('active');
+  filterGlosarium();
+}
+
+function filterGlosarium() {
+  const input = document.getElementById('glosarium-search-input');
+  const q = input ? input.value.trim().toLowerCase() : '';
+  const boxes = document.querySelectorAll('#glosarium-grid .istilah-box');
+  
+  boxes.forEach(box => {
+    const cat = box.getAttribute('data-cat') || '';
+    const kw = (box.getAttribute('data-keywords') || '') + ' ' + (box.textContent || '').toLowerCase();
+    
+    const catMatch = (currentGlosCat === 'all' || cat === currentGlosCat);
+    const textMatch = (!q || kw.includes(q));
+    
+    if (catMatch && textMatch) {
+      box.style.display = 'block';
+    } else {
+      box.style.display = 'none';
+    }
+  });
+}
+
+function openGlosarium() {
+  showPage('tentang');
+  setTimeout(() => {
+    const sec = document.getElementById('glosarium-hadis');
+    if (sec) sec.scrollIntoView({ behavior: 'smooth', block: 'start' });
+  }, 120);
 }
 
 // ==========================================================================

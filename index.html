@@ -185,8 +185,8 @@
     .hadis-text.arabic, .arabic { font-family: 'Amiri', 'Scheherazade New', serif; }
   </style>
 
-  <link rel="stylesheet" href="/tokens.css?v=201">
-  <link rel="stylesheet" href="/index.css?v=201">
+  <link rel="stylesheet" href="/tokens.css?v=202">
+  <link rel="stylesheet" href="/index.css?v=202">
   
   <!-- PWA & Apple Web App support -->
   <link rel="manifest" href="/manifest.json">
@@ -196,7 +196,7 @@
   <meta name="apple-mobile-web-app-title" content="Saung Hadis">
   <link rel="apple-touch-icon" href="/icon_512.png">
   <meta name="theme-color" content="#0e1015">
-  <meta name="version" content="v201">
+  <meta name="version" content="v202">
   <!-- Optimasi (v126): lucide DIHAPUS (0 pemakaian, tadinya blocking dari CDN).
        Pragma/Expires cache-buster juga dihapus - Vercel sudah atur via header. -->
 </head>
@@ -821,32 +821,203 @@
       </div>
     </div>
 
-    <div class="about-section">
-      <h2>Istilah Penting Hadis</h2>
-      <div class="istilah-grid">
-        <div class="istilah-box">
-          <div class="istilah-ar"><span>صحيح</span> Ṣaḥīḥ</div>
-          <div class="istilah-desc">Hadis bersambung sanadnya, diriwayatkan oleh perawi adil dan tsiqah dari awal hingga akhir, bebas dari syadz (janggal) maupun 'illat (cacat).</div>
+    <div class="about-section glosarium-section" id="glosarium-hadis">
+      <div style="display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 12px; margin-bottom: 8px;">
+        <h2 style="margin: 0;">Glosarium Istilah Hadis &amp; Musthalah</h2>
+        <span class="badge" style="background: var(--studio-accent-subtle); color: var(--studio-accent); border: 1px solid var(--studio-accent-border); font-size: 11px; font-weight: 700; padding: 3px 10px;">
+          21 Istilah Turāts
+        </span>
+      </div>
+      <p style="color: var(--studio-muted); font-size: 13.5px; line-height: 1.6; margin-bottom: 16px;">
+        Panduan istilah teknis ilmu hadis, kaidah sanad, dan metodologi kritik periwayatan untuk memudahkan penelaahan hadis di Saung Hadis.
+      </p>
+
+      <!-- Glosarium Search & Filter Controls -->
+      <div class="glosarium-controls" style="margin-bottom: 20px;">
+        <div style="position: relative; margin-bottom: 12px;">
+          <input type="text" id="glosarium-search-input" class="search-input" placeholder="Cari istilah hadis (mis. madar, tsiqah, ittisal, marfu, mutabaah)..." oninput="filterGlosarium()" style="width: 100%; padding: 10px 14px 10px 38px; font-size: 13.5px; border-radius: var(--radius-md); border: 1px solid var(--studio-border); background: var(--studio-surface); color: var(--studio-primary);">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" style="position: absolute; left: 14px; top: 50%; transform: translateY(-50%); color: var(--studio-muted);"><circle cx="11" cy="11" r="8"></circle><line x1="21" y1="21" x2="16.65" y2="16.65"></line></svg>
         </div>
-        <div class="istilah-box">
-          <div class="istilah-ar"><span>حسن</span> Ḥasan</div>
-          <div class="istilah-desc">Hadis yang sanadnya bersambung dengan perawi adil namun kekokohan hafalannya berada sedikit di bawah derajat sahih.</div>
+        <div class="glosarium-filter-chips" style="display: flex; gap: 6px; flex-wrap: wrap;" role="tablist">
+          <button type="button" class="glos-chip active" data-cat="all" onclick="setGlosariumCat('all', this)">Semua (21)</button>
+          <button type="button" class="glos-chip" data-cat="hukum" onclick="setGlosariumCat('hukum', this)">Derajat &amp; Hukum (5)</button>
+          <button type="button" class="glos-chip" data-cat="sanad" onclick="setGlosariumCat('sanad', this)">Silsilah &amp; Sanad (7)</button>
+          <button type="button" class="glos-chip" data-cat="jarh" onclick="setGlosariumCat('jarh', this)">Jarḥ wa Ta‘dīl (4)</button>
+          <button type="button" class="glos-chip" data-cat="matan" onclick="setGlosariumCat('matan', this)">Bentuk Matan (5)</button>
         </div>
-        <div class="istilah-box">
-          <div class="istilah-ar"><span>ضعيف</span> Ḍa‘īf</div>
-          <div class="istilah-desc">Hadis yang kehilangan satu atau lebih syarat diterimanya sebagai hadis sahih maupun hasan (lemah perawi atau terputusnya sanad).</div>
+      </div>
+
+      <div class="istilah-grid" id="glosarium-grid">
+        <!-- 1. Derajat & Hukum -->
+        <div class="istilah-box" data-cat="hukum" data-keywords="shahih sahih benar otentik hukum">
+          <div class="istilah-header-row">
+            <div class="istilah-ar"><span class="arabic">صَحِيحٌ</span> Ṣaḥīḥ</div>
+            <span class="glos-badge b-hukum">Derajat</span>
+          </div>
+          <div class="istilah-desc">Hadis yang bersambung sanadnya melalui periwayatan perawi yang ‘ādil dan ḍābiṭ sempurna (tām aḍ-ḍabṭ) dari awal hingga akhir, terbebas dari kejanggalan (syudzūdz) dan cacat tersembunyi (‘illah).</div>
         </div>
-        <div class="istilah-box">
-          <div class="istilah-ar"><span>موضوع</span> Mawḍū‘</div>
-          <div class="istilah-desc">Klaim palsu atas sabda nabi yang dikarang secara sengaja. Haram menyebarluaskannya kecuali untuk menerangkan kepalsuannya.</div>
+
+        <div class="istilah-box" data-cat="hukum" data-keywords="hasan baik hukum maqbul">
+          <div class="istilah-header-row">
+            <div class="istilah-ar"><span class="arabic">حَسَنٌ</span> Ḥasan</div>
+            <span class="glos-badge b-hukum">Derajat</span>
+          </div>
+          <div class="istilah-desc">Hadis yang memenuhi seluruh syarat keshahihan namun kekuatan hafalan (ḍabṭ) perawinya berada sedikit di bawah derajat shahih; berstatus maqbūl (diterima) dan sah dijadikan dalil hukum.</div>
         </div>
-        <div class="istilah-box">
-          <div class="istilah-ar"><span>سند</span> Sanad</div>
-          <div class="istilah-desc">Rantai periwayatan atau silsilah orang-orang yang menyampaikan hadis dari nabi hingga penulis kitab hadis.</div>
+
+        <div class="istilah-box" data-cat="hukum" data-keywords="muttafaqun alayh bukhari muslim shahihain consensus ijma">
+          <div class="istilah-header-row">
+            <div class="istilah-ar"><span class="arabic">مُتَّفَقٌ عَلَيْهِ</span> Muttafaqun ‘Alayh</div>
+            <span class="glos-badge b-hukum">Derajat Tertinggi</span>
+          </div>
+          <div class="istilah-desc">Tingkat otentisitas puncak dalam khazanah sunnah; hadis yang disepakati dan diriwayatkan secara bersamaan oleh Al-Imām al-Bukhārī dan Al-Imām Muslim dalam kitab Ṣaḥīḥ mereka dari sahabat yang sama.</div>
         </div>
-        <div class="istilah-box">
-          <div class="istilah-ar"><span>متن</span> Matan</div>
-          <div class="istilah-desc">Redaksi kalimat atau isi teks hadis yang terletak di ujung akhir dari rantai periwayatan sanad.</div>
+
+        <div class="istilah-box" data-cat="hukum" data-keywords="dhaif daif lemah mardud gugur cacat">
+          <div class="istilah-header-row">
+            <div class="istilah-ar"><span class="arabic">ضَعِيفٌ</span> Ḍa‘īf</div>
+            <span class="glos-badge b-hukum">Derajat</span>
+          </div>
+          <div class="istilah-desc">Hadis yang kehilangan salah satu atau lebih syarat diterimanya hadis shahih maupun hasan, baik disebabkan oleh kelemahan kredibilitas perawi maupun keterputusan dalam rantai sanad.</div>
+        </div>
+
+        <div class="istilah-box" data-cat="hukum" data-keywords="maudhu maudu palsu bohong dusta haram">
+          <div class="istilah-header-row">
+            <div class="istilah-ar"><span class="arabic">مَوْضُوعٌ</span> Mawḍū‘</div>
+            <span class="glos-badge b-hukum">Derajat Tertolak</span>
+          </div>
+          <div class="istilah-desc">Klaim perkataan dusta yang sengaja direkayasa dan disandarkan kepada Nabi ﷺ. Ulama bersepakat haram meriwayatkannya kecuali untuk membongkar kepalsuannya kepada umat.</div>
+        </div>
+
+        <!-- 2. Silsilah & Sanad -->
+        <div class="istilah-box" data-cat="sanad" data-keywords="ittisal bersambung rantai transmisi sambung">
+          <div class="istilah-header-row">
+            <div class="istilah-ar"><span class="arabic">اِتِّصَالُ السَّنَدِ</span> Ittiṣāl as-Sanad</div>
+            <span class="glos-badge b-sanad">Silsilah</span>
+          </div>
+          <div class="istilah-desc">Ketersambungan rantai transmisi periwayatan di mana setiap perawi mendengar langsung (as-samā‘ / at-talaqqī) dari gurunya secara berurutan tanpa ada perawi yang gugur atau terlewati.</div>
+        </div>
+
+        <div class="istilah-box" data-cat="sanad" data-keywords="madar poros titik temu sanad tasyjir pusat muara">
+          <div class="istilah-header-row">
+            <div class="istilah-ar"><span class="arabic">مَدَارُ السَّنَدِ</span> Madār as-Sanad</div>
+            <span class="glos-badge b-sanad">Silsilah</span>
+          </div>
+          <div class="istilah-desc">Poros titik temu periwayatan; figur perawi kunci tempat bermuaranya berbagai cabang jalur hadis dari berbagai periwayat. Di bagan Tasyjīr Saung Hadis, ditandai sebagai simpul khusus titik temu emas/oranye.</div>
+        </div>
+
+        <div class="istilah-box" data-cat="sanad" data-keywords="tasyjir pohon bagan silsilah turuq jalur cabang visual">
+          <div class="istilah-header-row">
+            <div class="istilah-ar"><span class="arabic">تَشْجِيرُ الطُّرُقِ</span> Tasyjīr al-Ṭuruq</div>
+            <span class="glos-badge b-sanad">Visualisasi</span>
+          </div>
+          <div class="istilah-desc">Metode rekonstruksi visual silsilah sanad dalam format pohon genealogis bercabang untuk memetakan ketersambungan rantai, titik temu (madār), dan perbandingan jalur periwayatan antar-kitab.</div>
+        </div>
+
+        <div class="istilah-box" data-cat="sanad" data-keywords="takhrij sumber induk rujukan pencarian kitab">
+          <div class="istilah-header-row">
+            <div class="istilah-ar"><span class="arabic">التَّخْرِيجُ</span> At-Takhrīj</div>
+            <span class="glos-badge b-sanad">Metodologi</span>
+          </div>
+          <div class="istilah-desc">Penelusuran hadis ke sumber kitab-kitab induk primernya (Kutubut Tis‘ah), mencatat jalur sanad yang meriwayatkannya, serta menerangkan derajat keshahihannya menurut para pakar naqd.</div>
+        </div>
+
+        <div class="istilah-box" data-cat="sanad" data-keywords="mutabaah mutaba'ah penguat pendukung sahabat sama jalur">
+          <div class="istilah-header-row">
+            <div class="istilah-ar"><span class="arabic">المُتَابَعَةُ</span> Al-Mutāba‘ah</div>
+            <span class="glos-badge b-sanad">Jalur Penguat</span>
+          </div>
+          <div class="istilah-desc">Jalur periwayatan penyerta dari sahabat yang sama namun melalui jalur murid/guru lain; berfungsi memastikan perawi tidak bersendirian (tafarrud) dalam meriwayatkan lafaz hadis tersebut.</div>
+        </div>
+
+        <div class="istilah-box" data-cat="sanad" data-keywords="syahid penguat saksi sahabat berbeda semakna">
+          <div class="istilah-header-row">
+            <div class="istilah-ar"><span class="arabic">الشَّاهِدُ</span> Asy-Syāhid</div>
+            <span class="glos-badge b-sanad">Jalur Penguat</span>
+          </div>
+          <div class="istilah-desc">Hadis penguat yang membawakan makna redaksi serupa tetapi diriwayatkan melalui sahabat Nabi ﷺ yang berbeda; memperkokoh kedudukan hadis menjadi hasan lighairihi atau shahih lighairihi.</div>
+        </div>
+
+        <div class="istilah-box" data-cat="sanad" data-keywords="mukharij mushannif penulis penyusun imam bukhari muslim">
+          <div class="istilah-header-row">
+            <div class="istilah-ar"><span class="arabic">المُخَرِّجُ / المُصَنِّفُ</span> Al-Mukharij</div>
+            <span class="glos-badge b-sanad">Mushannif</span>
+          </div>
+          <div class="istilah-desc">Ulama pakar hadis penyusun kitab induk (seperti Al-Imām al-Bukhārī, Muslim, Abū Dāwud, dll.) yang menghimpun sanad dan mencatat riwayat secara langsung dalam kitab karya monumental mereka.</div>
+        </div>
+
+        <!-- 3. Jarh wa Ta'dil -->
+        <div class="istilah-box" data-cat="jarh" data-keywords="jarh tadil ta'dil kritik rawi kredibilitas biografi">
+          <div class="istilah-header-row">
+            <div class="istilah-ar"><span class="arabic">الجَرْحُ وَالتَّعْدِيلُ</span> Jarḥ wa Ta‘dīl</div>
+            <span class="glos-badge b-jarh">Kritik Rawi</span>
+          </div>
+          <div class="istilah-desc">Timbangan ilmiah para ulama hadis untuk menilai keterpercayaan integritas moral (‘adālah) dan kapasitas memori hafalan serta ketepatan catatan (ḍabṭ) setiap perawi riwayat.</div>
+        </div>
+
+        <div class="istilah-box" data-cat="jarh" data-keywords="tsiqah terpercaya kuat adil dhabit hafal">
+          <div class="istilah-header-row">
+            <div class="istilah-ar"><span class="arabic">ثِقَةٌ</span> Tsiqah</div>
+            <span class="glos-badge b-jarh">Martabat Rawi</span>
+          </div>
+          <div class="istilah-desc">Predikat pujian tertinggi bagi perawi yang memadukan kesalehan integritas kepribadian (‘adl) dan kekuatan presisi hafalan naskah (ḍābiṭ) yang sempurna; menjadi pilar hadis shahih.</div>
+        </div>
+
+        <div class="istilah-box" data-cat="jarh" data-keywords="shaduq jujur baik hasan">
+          <div class="istilah-header-row">
+            <div class="istilah-ar"><span class="arabic">صَدُوقٌ</span> Ṣadūq</div>
+            <span class="glos-badge b-jarh">Martabat Rawi</span>
+          </div>
+          <div class="istilah-desc">Perawi yang jujur, terpercaya keagamaannya, dan lurus perangainya, namun kekuatan ingatannya sedikit di bawah perawi tsiqah puncak; riwayat hadisnya melahirkan derajat hadis hasan.</div>
+        </div>
+
+        <div class="istilah-box" data-cat="jarh" data-keywords="majhul tidak dikenal anonim rawi">
+          <div class="istilah-header-row">
+            <div class="istilah-ar"><span class="arabic">مَجْهُولٌ</span> Majhūl</div>
+            <span class="glos-badge b-jarh">Martabat Rawi</span>
+          </div>
+          <div class="istilah-desc">Perawi yang tidak dikenal jati dirinya atau tidak diketahui kredibilitas keadilan dan kekokohan hafalannya oleh para imam nuqqād (terbagi menjadi majhūl al-‘ain dan majhūl al-ḥāl).</div>
+        </div>
+
+        <!-- 4. Bentuk Matan -->
+        <div class="istilah-box" data-cat="matan" data-keywords="marfu nabi rasul sabda perbuatan">
+          <div class="istilah-header-row">
+            <div class="istilah-ar"><span class="arabic">مَرْفُوعٌ</span> Marfū‘</div>
+            <span class="glos-badge b-matan">Nisbat Matan</span>
+          </div>
+          <div class="istilah-desc">Segala sabda, perbuatan, persetujuan (taqrīr), maupun sifat fisik/akhlak yang disandarkan secara langsung dan eksplisit kepada Baginda Rasulullah ﷺ.</div>
+        </div>
+
+        <div class="istilah-box" data-cat="matan" data-keywords="mauquf sahabat atsar fatwa">
+          <div class="istilah-header-row">
+            <div class="istilah-ar"><span class="arabic">مَوْقُوفٌ</span> Mauqūf</div>
+            <span class="glos-badge b-matan">Nisbat Matan</span>
+          </div>
+          <div class="istilah-desc">Riwayat perkataan atau perbuatan yang disandarkan kepada sahabat Nabi ﷺ dan berhenti pada mereka tanpa disandarkan langsung kepada Rasulullah ﷺ (disebut juga Atsar).</div>
+        </div>
+
+        <div class="istilah-box" data-cat="matan" data-keywords="maqthu tabiin tabi'in tabiut">
+          <div class="istilah-header-row">
+            <div class="istilah-ar"><span class="arabic">مَقْطُوعٌ</span> Maqṭū‘</div>
+            <span class="glos-badge b-matan">Nisbat Matan</span>
+          </div>
+          <div class="istilah-desc">Riwayat ucapan atau ketetapan yang dinisbatkan kepada generasi Tābi‘īn atau Tābi‘ut Tābi‘īn (murid para sahabat Nabi dan generasi setelahnya).</div>
+        </div>
+
+        <div class="istilah-box" data-cat="matan" data-keywords="mursal tabiin langsung nabi gugur sahabat">
+          <div class="istilah-header-row">
+            <div class="istilah-ar"><span class="arabic">مُرْسَلٌ</span> Mursal</div>
+            <span class="glos-badge b-matan">Gugur Sanad</span>
+          </div>
+          <div class="istilah-desc">Hadis di mana seorang Tābi‘ī (yang tidak pernah berjumpa Rasulullah ﷺ) langsung menyandarkan perkataan kepada Nabi ﷺ tanpa menyebutkan sahabat perantaranya.</div>
+        </div>
+
+        <div class="istilah-box" data-cat="matan" data-keywords="qudsi firman allah sabda nabi makna redaksi">
+          <div class="istilah-header-row">
+            <div class="istilah-ar"><span class="arabic">حَدِيثٌ قُدْسِيٌّ</span> Hadits Qudsī</div>
+            <span class="glos-badge b-matan">Karakter Wahyu</span>
+          </div>
+          <div class="istilah-desc">Hadis yang makna substansinya diwahyukan langsung oleh Allah ﷻ, sementara susunan redaksi lafaznya disampaikan oleh Rasulullah ﷺ (bukan Al-Qur'an dan tidak dibaca dalam shalat).</div>
         </div>
       </div>
     </div>
@@ -874,7 +1045,7 @@
 <script src="/anim.js?v=200" defer></script>
 <script src="/saranEjaan.js?v=200" defer></script>
 <script src="/perpustakaan_db.js?v=200" defer></script>
-<script src="/app.js?v=201" defer></script>
+<script src="/app.js?v=202" defer></script>
 
 <!-- Mobile Bottom Navigation (Streamlined 5 Core Tabs) -->
 <nav class="mobile-bottom-nav">
@@ -1161,7 +1332,7 @@
 <!-- Cache Synchronizer (v186) -->
 <script>
 (function() {
-  var EXPECTED_SW = "saung-hadis-cache-v201";
+  var EXPECTED_SW = "saung-hadis-cache-v202";
   var saved = localStorage.getItem("sw_version");
   if (saved !== EXPECTED_SW) {
     localStorage.setItem("sw_version", EXPECTED_SW);

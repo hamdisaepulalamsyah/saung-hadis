@@ -5174,25 +5174,102 @@ html.light-theme .kutub-card.kutub-compact .kutub-count {
   margin: 0;
 }
 
+.glosarium-section {
+  scroll-margin-top: 80px;
+}
+
+.glos-chip {
+  padding: 6px 14px;
+  border-radius: var(--radius-full);
+  font-size: 12px;
+  font-weight: 600;
+  border: 1px solid var(--studio-border);
+  background: var(--studio-deck);
+  color: var(--studio-muted);
+  cursor: pointer;
+  transition: all var(--dur-fast, 0.15s) ease;
+  user-select: none;
+}
+
+.glos-chip:hover {
+  border-color: var(--studio-accent);
+  color: var(--studio-accent);
+}
+
+.glos-chip.active {
+  background: var(--studio-accent);
+  border-color: var(--studio-accent);
+  color: var(--on-accent, #ffffff);
+  box-shadow: 0 2px 8px -2px rgba(217, 119, 6, 0.35);
+}
+
 .istilah-grid {
   display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(min(240px, 100%), 1fr));
+  grid-template-columns: repeat(auto-fit, minmax(min(270px, 100%), 1fr));
   gap: 16px;
   margin-top: 16px;
 }
 
 .istilah-box {
-  background: var(--studio-deck);
+  background: var(--studio-surface);
   border: 1px solid var(--studio-border);
-  border-radius: var(--radius-md);
-  padding: var(--space-4);
+  border-radius: var(--radius-lg);
+  padding: var(--space-4) var(--space-5);
+  transition: border-color var(--dur-fast) ease, transform var(--dur-fast) ease, box-shadow var(--dur-fast) ease;
+}
+
+.istilah-box:hover {
+  border-color: var(--studio-accent);
+  transform: translateY(-2px);
+  box-shadow: var(--shadow-sm);
+}
+
+.istilah-header-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 8px;
+  margin-bottom: 8px;
+  flex-wrap: wrap;
+}
+
+.glos-badge {
+  font-size: 10px;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  padding: 2px 8px;
+  border-radius: var(--radius-sm);
+}
+
+.glos-badge.b-hukum {
+  background: var(--grade-shahih-bg);
+  color: var(--grade-shahih-text);
+  border: 1px solid var(--grade-shahih-border);
+}
+
+.glos-badge.b-sanad {
+  background: var(--studio-accent-subtle);
+  color: var(--studio-accent);
+  border: 1px solid var(--studio-accent-border);
+}
+
+.glos-badge.b-jarh {
+  background: var(--grade-hasan-bg);
+  color: var(--grade-hasan-text);
+  border: 1px solid var(--grade-hasan-border);
+}
+
+.glos-badge.b-matan {
+  background: var(--studio-deck);
+  color: var(--studio-secondary);
+  border: 1px solid var(--studio-border);
 }
 
 .istilah-ar {
-  font-size: 14px;
+  font-size: 15px;
   font-weight: 700;
   color: var(--studio-accent);
-  margin-bottom: 6px;
   display: flex;
   align-items: center;
   gap: 8px;
@@ -5200,7 +5277,7 @@ html.light-theme .kutub-card.kutub-compact .kutub-count {
 
 .istilah-ar span {
   font-family: var(--font-arabic);
-  font-size: 16px;
+  font-size: 18px;
   word-break: break-word;
   overflow-wrap: anywhere;
   min-width: 0;
@@ -5209,7 +5286,7 @@ html.light-theme .kutub-card.kutub-compact .kutub-count {
 .istilah-desc {
   font-size: 13px;
   color: var(--studio-muted);
-  line-height: 1.55;
+  line-height: 1.6;
 }
 
 /* --------------------------------------------------------------------------
