@@ -122,58 +122,80 @@ def save_takhrij_store(store_data):
         os.rename(temp_file, ORCHESTRA_DATA_FILE)
 
 def safe_parse_json(text):
-    """Mengurai teks JSON dari LLM secara tangguh anti-error format/markdown/trailing commas/quotes."""
+    """Mengurai teks JSON dari LLM secara tangguh anti-error format/markdown/trailing commas/quotes/conversational wrappers."""
     if not text:
         return {}
     cleaned = text.strip()
 
-    # 1. Bersihkan blok ```json ... ``` atau ``` ... ```
-    cleaned = re.sub(r'^```(?:json)?\s*', '', cleaned, flags=re.IGNORECASE)
-    cleaned = re.sub(r'\s*```$', '', cleaned)
-    cleaned = cleaned.strip()
+    # 1. Ekstraksi blok ```json ... ``` atau ``` ... ``` jika model membungkus dengan markdown
+    m_code = re.search(r'```(?:json)?\s*([\s\S]*?)\s*```', cleaned, re.IGNORECASE)
+    candidate_code = m_code.group(1).strip() if m_code else cleaned
+
+    # Coba gunakan pustaka json_repair jika tersedia (penyelamat utama unescaped quotes & broken json)
+    try:
+        import json_repair
+        res = json_repair.loads(candidate_code)
+        if isinstance(res, dict) and res:
+            return res
+        res2 = json_repair.loads(cleaned)
+        if isinstance(res2, dict) and res2:
+            return res2
+    except Exception:
+        pass
 
     # 2. Coba parse json langsung
-    try:
-        return json.loads(cleaned)
-    except Exception:
-        pass
-
-    # 3. Coba ast.literal_eval jika model menggunakan single quotes python dict
-    try:
-        val = ast.literal_eval(cleaned)
-        if isinstance(val, dict):
-            return val
-    except Exception:
-        pass
-
-    # 4. Cari blok kurung { ... }
-    m = re.search(r'(\{.*\})', cleaned, re.DOTALL)
-    if m:
-        candidate = m.group(1).strip()
+    for target in [candidate_code, cleaned]:
         try:
-            return json.loads(candidate)
+            return json.loads(target)
         except Exception:
             pass
+
+    # 3. Coba ast.literal_eval jika model menggunakan single quotes python dict
+    for target in [candidate_code, cleaned]:
         try:
-            val = ast.literal_eval(candidate)
+            val = ast.literal_eval(target)
             if isinstance(val, dict):
                 return val
         except Exception:
             pass
 
-        # Hapus trailing commas sebelum } atau ]
-        no_trailing = re.sub(r',\s*([\]\}])', r'\1', candidate)
-        try:
-            return json.loads(no_trailing)
-        except Exception:
-            pass
+    # 4. Cari blok kurung { ... }
+    for target in [candidate_code, cleaned]:
+        m = re.search(r'(\{[\s\S]*\})', target)
+        if m:
+            candidate = m.group(1).strip()
+            try:
+                return json.loads(candidate)
+            except Exception:
+                pass
+            try:
+                import json_repair
+                res = json_repair.loads(candidate)
+                if isinstance(res, dict) and res:
+                    return res
+            except Exception:
+                pass
+            try:
+                val = ast.literal_eval(candidate)
+                if isinstance(val, dict):
+                    return val
+            except Exception:
+                pass
+
+            # Hapus trailing commas sebelum } atau ]
+            no_trailing = re.sub(r',\s*([\]\}])', r'\1', candidate)
+            try:
+                return json.loads(no_trailing)
+            except Exception:
+                pass
 
     # 5. Jika terpotong di akhir (truncated), coba tutup string dan kurung yang belum tertutup
     for suffix in ["'}]}", '"}]}', "'}}", '"}}', "'}", '"}', "]}", "}"]:
-        candidate_patched = cleaned + suffix
+        candidate_patched = candidate_code + suffix
         try:
-            val = ast.literal_eval(candidate_patched)
-            if isinstance(val, dict):
+            import json_repair
+            val = json_repair.loads(candidate_patched)
+            if isinstance(val, dict) and val:
                 return val
         except Exception:
             pass
@@ -184,12 +206,30 @@ def safe_parse_json(text):
         except Exception:
             pass
 
-    # 6. Fallback regex field extraction jika JSON rusak
+    # 6. Fallback regex field extraction jika JSON rusak parah
     extracted = {}
-    for key in ["terjemah_presisi", "analisis_nahwu", "asbabul_wurud", "status_hukum_akhir", "penilaian_ulama", "catatan_audit"]:
-        m_field = re.search(r'["\']' + key + r'["\']\s*:\s*["\'](.*?)["\'](?:\s*,\s*["\']|\s*\})', text, re.DOTALL)
+    known_fields = [
+        "terjemah_presisi", "analisis_nahwu", "wazan_shorof", "mufrodat_kunci",
+        "katalog_mukhrij", "mutabaat", "syawahid",
+        "madar_sanad", "jalur_transmisi_singkat", "rantai_jalur_utama",
+        "asbabul_wurud", "fawaid_fiqhiyyah", "fawaid_tarbawiyyah",
+        "status_hukum_akhir", "penilaian_ulama", "catatan_audit", "siap_publikasi"
+    ]
+    for key in known_fields:
+        m_field = re.search(r'["\']' + key + r'["\']\s*:\s*["\']([\s\S]*?)["\'](?:\s*,\s*["\']|\s*\})', cleaned)
         if m_field:
             extracted[key] = m_field.group(1).strip()
+            continue
+        m_obj = re.search(r'["\']' + key + r'["\']\s*:\s*(\[[\s\S]*?\]|\{[\s\S]*?\})(?:\s*,\s*["\']|\s*\})', cleaned)
+        if m_obj:
+            try:
+                import json_repair
+                extracted[key] = json_repair.loads(m_obj.group(1))
+            except Exception:
+                try:
+                    extracted[key] = json.loads(m_obj.group(1))
+                except Exception:
+                    pass
 
     if extracted:
         return extracted
@@ -658,12 +698,23 @@ def stop_orchestra_batch():
     return True, "Sinyal berhenti terkirim. Menyelesaikan hadis aktif saat ini..."
 
 def get_orchestra_status():
-    """Mengembalikan snapshot status live orkestrasi untuk polling dashboard."""
+    """Mengembalikan snapshot status live orkestrasi untuk polling dashboard beserta target ID berikutnya."""
     with _STATE_LOCK:
+        store = load_takhrij_store()
+        stored_ids = []
+        for k in store.keys():
+            try:
+                stored_ids.append(int(k))
+            except Exception:
+                pass
+        max_id = max(stored_ids) if stored_ids else 0
+        next_id = max_id + 1
         return {
             "ok": True,
             "state": dict(ORCHESTRA_STATE),
-            "stored_total": len(load_takhrij_store())
+            "stored_total": len(store),
+            "max_stored_id": max_id,
+            "next_target_id": next_id
         }
 
 def get_orchestra_stored_records(page=1, limit=20, search=""):

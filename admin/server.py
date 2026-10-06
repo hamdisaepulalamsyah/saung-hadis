@@ -3264,15 +3264,32 @@ PAGE = r'''<!DOCTYPE html>
 
     <!-- Control Bar & Eksekusi Batch -->
     <div class="card" style="margin-bottom:16px;">
+      <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:10px; flex-wrap:wrap; gap:8px;">
+        <div style="display:flex; align-items:center; gap:8px;">
+          <span style="font-size:12px; font-weight:800; color:var(--ink);">🎯 Target Hadis:</span>
+          <span id="orch-next-hint" style="font-size:11px; color:#059669; font-weight:700; background:#ecfdf5; padding:2px 8px; border-radius:4px; border:1px solid #a7f3d0;">
+            Memuat target...
+          </span>
+        </div>
+        <!-- Tombol Pintas Maju Bertahap Otomatis -->
+        <div style="display:flex; align-items:center; gap:6px; flex-wrap:wrap;">
+          <span style="font-size:11px; color:var(--mute); font-weight:600;">Maju Bertahap:</span>
+          <button type="button" class="btn btn-sm" onclick="setNextHadisRange(1)" style="font-size:11px; padding:3px 9px; font-weight:700; background:#f8fafc; border:1px solid var(--border);" title="Isi target dengan 1 hadis berikutnya">+1 Hadis</button>
+          <button type="button" class="btn btn-sm" onclick="setNextHadisRange(5)" style="font-size:11px; padding:3px 9px; font-weight:700; background:#f0fdf4; border:1px solid #bbf7d0; color:#047857;" title="Isi target dengan 5 hadis bertahap berikutnya">+5 Hadis</button>
+          <button type="button" class="btn btn-sm" onclick="setNextHadisRange(10)" style="font-size:11px; padding:3px 9px; font-weight:700; background:#eff6ff; border:1px solid #bfdbfe; color:#1d4ed8;" title="Isi target dengan 10 hadis bertahap berikutnya">+10 Hadis</button>
+          <label style="font-size:11px; font-weight:700; color:var(--ink-secondary); display:inline-flex; align-items:center; gap:5px; cursor:pointer; margin-left:8px; background:var(--surface-subtle); padding:3px 8px; border-radius:4px; border:1px solid var(--border);" title="Jika dicentang, setelah batch selesai sistem akan otomatis jeda 3 detik lalu meneliti 5 hadis berikutnya secara mandiri">
+            <input type="checkbox" id="orch-auto-advance" style="cursor:pointer;">
+            <span>Auto-Maju Terus</span>
+          </label>
+        </div>
+      </div>
+
       <div style="display:flex; gap:12px; align-items:center; flex-wrap:wrap;">
         <div style="flex:1; min-width:240px;">
-          <label style="display:block; font-size:11.5px; font-weight:700; color:var(--ink); margin-bottom:4px;">
-            Target ID Hadis (misal: 1, atau 1-10, atau 1, 2, 7):
-          </label>
-          <input type="text" id="orchestra-input-range" placeholder="Contoh: 1-5 atau 1" style="width:100%; font-size:13px; padding:8px 12px; border-radius:6px; border:1px solid var(--border); background:#ffffff;">
+          <input type="text" id="orchestra-input-range" placeholder="Contoh: 6-10 atau 6" style="width:100%; font-size:13px; padding:8px 12px; border-radius:6px; border:1px solid var(--border); background:#ffffff;">
         </div>
 
-        <div style="display:flex; gap:8px; align-items:flex-end;">
+        <div style="display:flex; gap:8px; align-items:flex-end; flex-wrap:wrap;">
           <button type="button" class="btn btn-primary" id="btn-start-orchestra" onclick="mulaiOrkestra()" style="background:#059669; border-color:#059669; padding:8px 18px; font-size:13px; font-weight:700; display:inline-flex; align-items:center; gap:6px;">
             <svg class="svg-icon svg-icon-sm" viewBox="0 0 24 24"><polygon points="5 3 19 12 5 21 5 3"/></svg>
             <span>Mulai Riset Orkestrasi</span>
@@ -3958,6 +3975,23 @@ function muatDaftarModelOrchestra(forceRefresh = false){
     });
 }
 
+let ORCHESTRA_NEXT_ID = 1;
+let ORCHESTRA_LAST_STORED_ID = 0;
+let ORCHESTRA_WAS_RUNNING = false;
+let AUTO_ADVANCE_TIMER = null;
+
+function setNextHadisRange(count){
+  const start = ORCHESTRA_NEXT_ID || 1;
+  const inputR = document.getElementById('orchestra-input-range');
+  if(!inputR) return;
+  if(count <= 1){
+    inputR.value = `${start}`;
+  } else {
+    const end = start + count - 1;
+    inputR.value = `${start}-${end}`;
+  }
+}
+
 function mulaiPollingOrchestra(){
   if(ORCHESTRA_POLL_TIMER) clearInterval(ORCHESTRA_POLL_TIMER);
   ORCHESTRA_POLL_TIMER = setInterval(muatOrchestraStatus, 2500);
@@ -3977,6 +4011,19 @@ function muatOrchestraStatus(){
       if(!d.ok) return;
       const s = d.state || {};
       const totalStored = d.stored_total || 0;
+
+      if(d.next_target_id !== undefined){
+        ORCHESTRA_NEXT_ID = d.next_target_id || 1;
+        ORCHESTRA_LAST_STORED_ID = d.max_stored_id || 0;
+        const hint = document.getElementById('orch-next-hint');
+        if(hint){
+          hint.textContent = `Tersimpan: #${ORCHESTRA_LAST_STORED_ID} · Siap: #${ORCHESTRA_NEXT_ID}`;
+        }
+        const inputR = document.getElementById('orchestra-input-range');
+        if(inputR && !inputR.value.trim()){
+          inputR.placeholder = `Rekomendasi berikutnya: ${ORCHESTRA_NEXT_ID} atau ${ORCHESTRA_NEXT_ID}-${ORCHESTRA_NEXT_ID+4}`;
+        }
+      }
 
       // Update counter
       const elCounter = document.getElementById('orchestra-stored-counter');
@@ -4012,7 +4059,6 @@ function muatOrchestraStatus(){
       const workers = s.active_workers_status || {};
       for(const [wid, winfo] of Object.entries(workers)){
         const pill = document.getElementById(`orchestra-pill-${wid}`);
-        const card = document.getElementById(`orchestra-card-${wid}`);
         if(pill){
           if(winfo.status === 'running'){
             pill.style.background = 'rgba(16, 185, 129, 0.15)';
@@ -4036,14 +4082,36 @@ function muatOrchestraStatus(){
         tBox.textContent = s.recent_logs.join('\n');
         tBox.scrollTop = tBox.scrollHeight;
       }
+
+      // Logika Auto-Lanjut Bertahap (Auto-Advance) jika batch baru saja selesai
+      const cbAuto = document.getElementById('orch-auto-advance');
+      if(cbAuto && cbAuto.checked && ORCHESTRA_WAS_RUNNING && !s.is_running && s.progress_pct >= 100 && !AUTO_ADVANCE_TIMER){
+        if(tBox) {
+          tBox.textContent += `\n[SISTEM] ⏳ Batch selesai. Auto-Maju Terus aktif! Memulai 5 hadis berikutnya (#${ORCHESTRA_NEXT_ID}-${ORCHESTRA_NEXT_ID+4}) dalam 3.5 detik...\n`;
+          tBox.scrollTop = tBox.scrollHeight;
+        }
+        AUTO_ADVANCE_TIMER = setTimeout(() => {
+          AUTO_ADVANCE_TIMER = null;
+          if(cbAuto && cbAuto.checked && !ORCHESTRA_WAS_RUNNING){
+            setNextHadisRange(5);
+            mulaiOrkestra();
+          }
+        }, 3500);
+      }
+      ORCHESTRA_WAS_RUNNING = !!s.is_running;
     })
     .catch(e => console.error('Error poll orchestra status:', e));
 }
 
 function mulaiOrkestra(){
-  const rangeVal = (document.getElementById('orchestra-input-range') || {}).value || '';
+  let rangeVal = (document.getElementById('orchestra-input-range') || {}).value || '';
   if(!rangeVal.trim()){
-    alert('Masukkan range ID Hadis yang ingin diteliti (misal: 1 atau 1-5)!');
+    // Jika kosong, otomatis ambil target berikutnya
+    setNextHadisRange(1);
+    rangeVal = (document.getElementById('orchestra-input-range') || {}).value || '';
+  }
+  if(!rangeVal.trim()){
+    alert('Masukkan range ID Hadis yang ingin diteliti (misal: 6 atau 6-10)!');
     return;
   }
 
@@ -4085,6 +4153,13 @@ function mulaiOrkestra(){
 }
 
 function hentikanOrkestra(){
+  if(AUTO_ADVANCE_TIMER){
+    clearTimeout(AUTO_ADVANCE_TIMER);
+    AUTO_ADVANCE_TIMER = null;
+  }
+  const cbAuto = document.getElementById('orch-auto-advance');
+  if(cbAuto) cbAuto.checked = false;
+
   fetch('/api/orchestra/stop', { method: 'POST' })
     .then(r => r.json())
     .then(d => {
@@ -7702,11 +7777,13 @@ def _token_sah(header_auth):
     dikirim = header_auth[7:].strip()
     return hmac.compare_digest(dikirim, DASH_TOKEN)
 
-_BATAS_MENIT = int(os.environ.get('SAUNG_DASH_RATE_LIMIT', '120'))
+_BATAS_MENIT = int(os.environ.get('SAUNG_DASH_RATE_LIMIT', '600'))
 _catatan = defaultdict(list)
 _kunci = threading.Lock()
 
 def _kena_batas(alamat):
+    if _klien_lokal(alamat):
+        return False
     sekarang = time.monotonic()
     with _kunci:
         riwayat = _catatan[alamat]
@@ -9127,12 +9204,19 @@ Fawaid Saat Ini:
                 raw_range = str(body.get('range', '')).strip()
                 if raw_range:
                     try:
-                        if '-' in raw_range:
-                            parts = raw_range.split('-')
-                            s_id, e_id = int(parts[0].strip()), int(parts[1].strip())
-                            hadis_ids = list(range(s_id, e_id + 1))
-                        else:
-                            hadis_ids = [int(x.strip()) for x in raw_range.split(',') if x.strip()]
+                        for chunk in raw_range.split(','):
+                            chunk = chunk.strip()
+                            if not chunk:
+                                continue
+                            if '-' in chunk:
+                                parts = chunk.split('-')
+                                s_id, e_id = int(parts[0].strip()), int(parts[1].strip())
+                                if s_id <= e_id:
+                                    hadis_ids.extend(range(s_id, e_id + 1))
+                                else:
+                                    hadis_ids.extend(range(e_id, s_id + 1))
+                            else:
+                                hadis_ids.append(int(chunk))
                     except Exception:
                         hadis_ids = []
             if not hadis_ids:
