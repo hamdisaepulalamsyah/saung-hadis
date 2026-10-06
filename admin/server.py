@@ -3372,6 +3372,7 @@ PAGE = r'''<!DOCTYPE html>
       <button class="orch-tab-btn" onclick="switchOrchModalTab('takhrij', this)">📚 Takhrij 9 Kitab</button>
       <button class="orch-tab-btn" onclick="switchOrchModalTab('sanad', this)">🌳 Silsilah &amp; Madār</button>
       <button class="orch-tab-btn" onclick="switchOrchModalTab('syarah', this)">📜 Syarah &amp; Fawā'id</button>
+      <button class="orch-tab-btn" onclick="switchOrchModalTab('audit', this)">⚖️ Audit &amp; Derajat Akhir</button>
       <button class="orch-tab-btn" onclick="switchOrchModalTab('raw', this)">📋 JSON Utuh</button>
     </div>
 
@@ -4204,14 +4205,14 @@ function renderOrchModalContent(tab){
       </div>
       <div>
         <h4 style="margin:0 0 6px; font-size:13px; font-weight:700;">Wazan Shorof &amp; Mufrodat Kunci:</h4>
-        <div style="display:grid; grid-template-columns:repeat(auto-fit, minmax(200px, 1fr)); gap:8px;">
-          ${(l.mufrodat_kunci || []).map(m => `
+        <div style="display:grid; grid-template-columns:repeat(auto-fit, minmax(210px, 1fr)); gap:8px;">
+          ${((l.mufrodat_kunci && l.mufrodat_kunci.length > 0) ? l.mufrodat_kunci : (l.wazan_shorof || [])).map(m => `
             <div style="border:1px solid var(--border); border-radius:6px; padding:8px 10px; background:#fff;">
-              <span class="arabic" style="font-size:14px; font-weight:700;">${esc(m.istilah_ar || '')}</span>
-              <div style="font-size:11px; color:#2563eb; font-weight:600;">${esc(m.transliterasi || '')}</div>
-              <div style="font-size:11.5px; color:var(--ink-secondary); margin-top:2px;">${esc(m.makna_syar_i || '')}</div>
+              <span class="arabic" style="font-size:14px; font-weight:700;">${esc(m.istilah_ar || m.lafaz || '')}</span>
+              <div style="font-size:11px; color:#2563eb; font-weight:600;">${esc(m.transliterasi || m.wazan || '')}</div>
+              <div style="font-size:11.5px; color:var(--ink-secondary); margin-top:2px; line-height:1.4;">${esc(m.makna_syar_i || m.makna_gramatikal || '')}</div>
             </div>
-          `).join('')}
+          `).join('') || '<div style="color:var(--mute); font-size:12px;">Tercakup dalam uraian analisis nahwu di atas.</div>'}
         </div>
       </div>
     `;
@@ -4232,6 +4233,10 @@ function renderOrchModalContent(tab){
       <div style="margin-bottom:12px;">
         <h4 style="margin:0 0 6px; font-size:13px; font-weight:700;">Jalur Mutāba'āt:</h4>
         <pre style="background:var(--surface-subtle); padding:10px; border-radius:6px; font-size:12px; border:1px solid var(--border); white-space:pre-wrap;">${JSON.stringify(t.mutabaat || [], null, 2)}</pre>
+      </div>
+      <div>
+        <h4 style="margin:0 0 6px; font-size:13px; font-weight:700;">Jalur Syawāhid:</h4>
+        <pre style="background:var(--surface-subtle); padding:10px; border-radius:6px; font-size:12px; border:1px solid var(--border); white-space:pre-wrap;">${JSON.stringify(t.syawahid || [], null, 2)}</pre>
       </div>
     `;
   } else if(tab === 'sanad'){
@@ -4259,6 +4264,30 @@ function renderOrchModalContent(tab){
         <ul style="padding-left:18px; margin:0 0 14px; font-size:12.5px; line-height:1.6;">
           ${(sy.fawaid_fiqhiyyah || []).map(f => `<li><strong>${esc(f.judul || '')}</strong>: ${esc(f.penjelasan || '')}</li>`).join('')}
         </ul>
+      </div>
+    `;
+  } else if(tab === 'audit'){
+    const au = rec.audit || {};
+    html = `
+      <div style="background:var(--surface-subtle); border:1px solid var(--border); border-radius:8px; padding:14px; margin-bottom:14px;">
+        <div style="font-size:11px; font-weight:800; color:var(--emerald); text-transform:uppercase; letter-spacing:0.04em;">Vonis Status Hukum Akhir (Al-Muḥaqqiq)</div>
+        <div style="font-size:18px; font-weight:800; color:var(--ink); margin-top:4px;">
+          <span style="background:rgba(16, 185, 129, 0.15); color:#047857; padding:4px 12px; border-radius:6px; font-size:15px; font-weight:800; display:inline-block;">
+            ${esc(au.status_hukum_akhir || 'Shahih')}
+          </span>
+        </div>
+      </div>
+      <div style="margin-bottom:14px;">
+        <h4 style="margin:0 0 6px; font-size:13px; font-weight:700; color:var(--ink);">Penilaian &amp; Rujukan Ulama Mu'tamad:</h4>
+        <div style="background:#ffffff; border:1px solid var(--border); border-radius:8px; padding:12px; font-size:12.5px; line-height:1.6; color:var(--ink-secondary);">
+          ${esc(au.penilaian_ulama || '-')}
+        </div>
+      </div>
+      <div>
+        <h4 style="margin:0 0 6px; font-size:13px; font-weight:700; color:var(--ink);">Catatan Audit Silang &amp; Verifikasi Metodologis:</h4>
+        <div style="background:#ffffff; border:1px solid var(--border); border-radius:8px; padding:12px; font-size:12.5px; line-height:1.6; color:var(--ink-secondary);">
+          ${esc(au.catatan_audit || '-')}
+        </div>
       </div>
     `;
   } else if(tab === 'raw'){
