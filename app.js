@@ -7630,7 +7630,7 @@ async function copyHadithText(id, event) {
   }
 
   const derajat = getBadgeTranslitLabel(h.status, true);
-  const shareOrigin = (typeof window !== 'undefined' && window.location.origin) ? window.location.origin : 'https://saung-hadis.vercel.app';
+  const shareOrigin = (typeof window !== 'undefined' && window.location.origin) ? window.location.origin : 'https://www.saunghadis.com';
   const shareUrl = `${shareOrigin}/#hadis-${h.id}`;
 
   const textToCopy = `📖 *${bookName}${no ? ' No. ' + no : ''}*
@@ -8618,7 +8618,7 @@ async function resolveCitationMeta(h) {
 function buildCitation(meta, format) {
   const no = meta.hadithNo ? `no. ${meta.hadithNo}` : 'tanpa nomor';
   const bab = meta.babTranslit ? `, ${meta.babTranslit}` : '';
-  const url = 'https://saunghadis.web.id';
+  const url = 'https://www.saunghadis.com';
 
   switch (format) {
     // 1. FOOTNOTE SKRIPSI INDONESIA (standar Kemenag/PTKIN)
@@ -8716,7 +8716,7 @@ async function openCitationSheet(id) {
       </div>
 
       <p class="citation-tip">
-        Transliterasi Arab memakai standar <strong>ALA-LC</strong> (konsisten Camel Lab) &amp; SKB 2 Menteri. Sumber: <strong>Saung Hadis</strong> · saunghadis.web.id
+        Transliterasi Arab memakai standar <strong>ALA-LC</strong> (konsisten Camel Lab) &amp; SKB 2 Menteri. Sumber: <strong>Saung Hadis</strong> · www.saunghadis.com
       </p>
     </div>
   `;
@@ -10379,10 +10379,14 @@ function openRoute() {
   }
   if (!boot) return;
   try {
+    if (document.body && document.body.classList.contains('seo-rendered')) {
+      document.body.classList.remove('seo-rendered');
+    }
+    const sc = document.getElementById('seo-content');
+    if (sc) sc.remove();
+
     if (boot.view === 'hadis') {
       openHadithFromJelajah(String(boot.id), true);
-      const sc = document.getElementById('seo-content');
-      if (sc) sc.remove();
       return;
     }
     else if (boot.view === 'kitab') { showPage('jelajah'); selectBook(KITAB_DISPLAY[boot.kode] || boot.kode); }
@@ -11611,7 +11615,7 @@ function renderHadithCardCanvas() {
 
   ctx.fillStyle = isDark ? '#71717a' : '#a8a29e';
   ctx.font = '500 16px "Plus Jakarta Sans", sans-serif';
-  ctx.fillText('saung-hadis.vercel.app', width - 80, footerY + 24);
+  ctx.fillText('www.saunghadis.com', width - 80, footerY + 24);
 
   return canvas;
 }
@@ -11714,7 +11718,7 @@ async function shareHadithCardNative() {
         await navigator.share({
           files: [file],
           title: title,
-          text: `Kutipan ${bookName} via Saung Hadis (saung-hadis.vercel.app)`
+          text: `Kutipan ${bookName} via Saung Hadis (www.saunghadis.com)`
         });
         showToast('Berhasil membagikan kartu hadis!');
       } catch (err) {

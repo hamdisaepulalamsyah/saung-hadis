@@ -1,5 +1,5 @@
 # ==========================================================================
-# robots.txt — Saung Hadis (https://saunghadis.web.id/)
+# robots.txt — Saung Hadis (https://www.saunghadis.com/)
 # ==========================================================================
 # Kebijakan (disetujui pemilik proyek):
 #   - Mesin pencari & crawler AI: DIIZINKAN untuk halaman PUBLIK (read-only).
@@ -114,4 +114,4 @@ Disallow: /pipeline/
 Disallow: /force_reset.html
 
 # --- Sitemap --------------------------------------------------------------
-Sitemap: https://saunghadis.web.id/sitemap.xml
+Sitemap: https://www.saunghadis.com/sitemap.xml
