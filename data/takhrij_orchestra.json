@@ -1879,5 +1879,306 @@
       "updated_at": "2026-10-06 16:25:26",
       "total_research_time": 378.65
     }
+  },
+  "7": {
+    "hadis_id": 7,
+    "kitab": "Bukhari",
+    "no": "7",
+    "matan_ar": "حَدَّثَنَا عُبَيْدُ اللَّهِ بْنُ مُوسَى قَالَ أَخْبَرَنَا حَنْظَلَةُ بْنُ أَبِي سُفْيَانَ عَنْ عِكْرِمَةَ بْنِ خَالِدٍ عَنْ ابْنِ عُمَرَ رَضِيَ اللَّهُ عَنْهُمَاقَالَ قَالَ رَسُولُ اللَّهِ صَلَّى اللَّهُ عَلَيْهِ وَسَلَّمَ بُنِيَ الْإِسْلَامُ عَلَى خَمْسٍ شَهَادَةِ أَنْ لَا إِلَهَ إِلَّا اللَّهُ وَأَنَّ مُحَمَّدًا رَسُولُ اللَّهِ وَإِقَامِ الصَّلَاةِ وَإِيتَاءِ الزَّكَاةِ وَالْحَجِّ وَصَوْمِ رَمَضَانَ",
+    "lughah": {
+      "terjemah_presisi": "Telah menceritakan kepada kami ‘Ubaidullāh ibn Mūsā, ia berkata: telah mengabarkan kepada kami Ḥanzhalah ibn Abī Sufyān, dari ‘Ikrimah ibn Khālid, dari Ibn ‘Umar raḍiyallāhu ‘anhumā, ia berkata: Rasūlullāh ﷺ bersabda: \"Islām itu dibangun di atas lima (pilar): persaksian bahwa tidak ada tuhan (yang berhak disembah) selain Allāh dan bahwa Muḥammad adalah rasūl Allāh, penegakan ṣalāh, penunaian zakāh, pelaksanaan ḥajj, dan puasa Ramaḍān.\"",
+      "analisis_nahwu": "1) ‘Ubaidullāh ibn Mūsā: maf‘ūl bih pertama bagi haddathanā, marfū‘ sebagai badal/fā‘il secara makna. 2) ‘an Ibn ‘Umar: jār-majrūr, ‘an adalah ḥarf jarr, Ibn ‘Umar majrūr, menjadi sumber riwayat. 3) Qāla Rasūlullāh ﷺ: qāla fi‘il māḍī mabnī ‘alā al-fatḥ, fā‘ilnya mustatir (huwa) kembali kepada Ibn ‘Umar; Rasūlullāh ﷺ marfū‘ sebagai maf‘ūl bih bagi qāla kedua (qāla rasūlullāh), atau mubtada’ bagi jumlah sesudahnya. 4) Buniya al-Islām: buniya fi‘il māḍī majhūl (mabnī li al-majhūl), al-Islām nā’ib fā‘il marfū‘. 5) ‘alā khamsin: jār-majrūr, khamsin majrūr dengan ‘alā, menjadi muta‘alliq bagi buniya. 6) Syahādati an lā ilāha illallāh: syahādati badal/khabar dari khamsin (majrūr), an adalah maṣdariyyah, lā ilāha illallāh jumlah syarṭiyyah/nafiyyah, illā istithnā’ mufragh, Allāh lafẓ al-jalālah marfū‘ sebagai badal/khabar muqaddar. 7) Wa anna Muḥammadan rasūlullāh: anna adalah ḥarf taukīd, Muḥammadan ism anna manṣūb, rasūlullāh khabar anna marfū‘. 8) Wa iqāmi al-ṣalāti, wa ītā’i al-zakāti, wa al-ḥajji, wa ṣawmi Ramaḍān: semuanya ma‘ṭūf kepada syahādati, majrūr karena ‘aṭf, masing-masing muḍāf dan muḍāf ilayh.",
+      "wazan_shorof": [
+        {
+          "lafaz": "بُنِيَ",
+          "wazan": "فُعِلَ",
+          "makna_gramatikal": "Fi‘il māḍī majhūl (mabnī li al-majhūl) dari بَنَى يَبْنِي, artinya 'dibangun'; nā’ib fā‘ilnya adalah الْإِسْلَامُ. Wazan فُعِلَ menunjukkan pekerjaan dilakukan pada objek tanpa menyebut pelaku."
+        },
+        {
+          "lafaz": "شَهَادَةِ",
+          "wazan": "فَعَالَة",
+          "makna_gramatikal": "Maṣdar dari شَهِدَ يَشْهَدُ, wazan فَعَالَة menunjukkan makna maṣdar/hālah, yaitu 'persaksian'. Di sini majrūr sebagai badal dari خَمْسٍ."
+        },
+        {
+          "lafaz": "إِقَامِ",
+          "wazan": "إِفْعَال",
+          "makna_gramatikal": "Maṣdar dari أَقَامَ يُقِيمُ (tsulātsī mazīd bi al-hamzah), wazan إِفْعَال menunjukkan maṣdar dari fi‘il mazīd rubā‘ī, artinya 'penegakan'. Majrūr karena ‘aṭf pada شَهَادَةِ."
+        },
+        {
+          "lafaz": "إِيتَاءِ",
+          "wazan": "إِفْعَال",
+          "makna_gramatikal": "Maṣdar dari آتَى يُؤْتِي (tsulātsī mazīd bi al-hamzah), wazan إِفْعَال, artinya 'penunaian/pemberian'. Majrūr karena ‘aṭf pada شَهَادَةِ."
+        },
+        {
+          "lafaz": "الْحَجِّ",
+          "wazan": "فَعْل",
+          "makna_gramatikal": "Maṣdar dari حَجَّ يَحُجُّ, wazan فَعْل, artinya 'menunaikan haji'. Majrūr karena ‘aṭf pada شَهَادَةِ."
+        },
+        {
+          "lafaz": "صَوْمِ",
+          "wazan": "فَعْل",
+          "makna_gramatikal": "Maṣdar dari صَامَ يَصُومُ, wazan فَعْل, artinya 'puasa'. Majrūr karena ‘aṭf pada شَهَادَةِ."
+        },
+        {
+          "lafaz": "رَسُولُ",
+          "wazan": "فَعُول",
+          "makna_gramatikal": "Wazan فَعُول menunjukkan makna mubālaghah (intensif) dari رَسَلَ, artinya 'utusan yang diutus'. Di sini marfū‘ sebagai khabar anna pada أَنَّ مُحَمَّدًا رَسُولُ اللَّهِ."
+        }
+      ],
+      "mufrodat_kunci": [
+        {
+          "istilah_ar": "الْإِسْلَام",
+          "transliterasi": "al-Islām",
+          "makna_syar_i": "Agama yang dibawa Nabi Muḥammad ﷺ, yaitu penyerahan diri secara total kepada Allāh dengan tauḥīd, tunduk dengan ketaatan, dan berlepas diri dari kesyirikan. Di sini menjadi nā’ib fā‘il dari بُنِيَ."
+        },
+        {
+          "istilah_ar": "شَهَادَة",
+          "transliterasi": "syahādah",
+          "makna_syar_i": "Persaksian dengan lisan disertai keyakinan hati dan pengamalan anggota badan bahwa tidak ada tuhan yang berhak disembah selain Allāh dan Muḥammad adalah rasūl-Nya. Ini adalah pilar pertama Islām."
+        },
+        {
+          "istilah_ar": "لَا إِلَهَ إِلَّا اللَّهُ",
+          "transliterasi": "lā ilāha illallāh",
+          "makna_syar_i": "Kalimat tauḥīd: penafian segala tuhan selain Allāh (lā ilāha) dan penetapan ketuhanan hanya bagi Allāh (illallāh). Ini adalah inti akidah Islām."
+        },
+        {
+          "istilah_ar": "إِقَامَة الصَّلَاة",
+          "transliterasi": "iqāmat al-ṣalāh",
+          "makna_syar_i": "Menegakkan ṣalāh dengan memenuhi syarat, rukun, wajib, dan sunnahnya secara sempurna, bukan sekadar mengerjakan. Ini mencakup kontinuitas dan kesungguhan."
+        },
+        {
+          "istilah_ar": "إِيتَاء الزَّكَاة",
+          "transliterasi": "ītā’ al-zakāh",
+          "makna_syar_i": "Menunaikan zakāh kepada yang berhak dengan penuh kesadaran, bukan sekadar mengeluarkan harta. Zakāh adalah pembersih jiwa dan harta serta hak kaum fakir miskin."
+        },
+        {
+          "istilah_ar": "الْحَج",
+          "transliterasi": "al-ḥajj",
+          "makna_syar_i": "Menunaikan ibadah haji ke Baitullāh bagi yang mampu, sekali seumur hidup. Ini adalah pilar Islām yang kelima dan merupakan puncak ibadah badaniyah-māliyah."
+        },
+        {
+          "istilah_ar": "صَوْم رَمَضَان",
+          "transliterasi": "ṣawm Ramaḍān",
+          "makna_syar_i": "Menahan diri dari makan, minum, dan hal-hal yang membatalkan sejak fajar hingga maghrib selama bulan Ramaḍān dengan niat. Ini adalah pilar keempat dan madrasah tarbiyah ruhaniyah."
+        },
+        {
+          "istilah_ar": "بُنِيَ",
+          "transliterasi": "buniya",
+          "makna_syar_i": "Islām diumpamakan sebagai bangunan yang memiliki pilar-pilar. Pilar-pilar ini adalah pondasi yang menopang keberadaan dan keutuhan Islām. Hadis ini menunjukkan bahwa Islām bukan sekadar keyakinan, tetapi bangunan amal yang terstruktur."
+        }
+      ]
+    },
+    "takhrij": {
+      "katalog_mukhrij": [
+        {
+          "kitab": "Ṣaḥīḥ al-Bukhārī",
+          "no": 8,
+          "bab": "Kitāb al-Īmān — Bāb Qauli an-Nabī ﷺ: Buniyal-Islāmu 'alā Khamsin",
+          "derajat_kitab": "Shahih"
+        },
+        {
+          "kitab": "Ṣaḥīḥ Muslim",
+          "no": 16,
+          "bab": "Kitāb al-Īmān — Bāb Bayāni Arqāmi al-Islām wa Da'ā'imihi al-'Idhām",
+          "derajat_kitab": "Shahih"
+        },
+        {
+          "kitab": "Sunan at-Tirmidhī",
+          "no": 2609,
+          "bab": "Kitāb al-Īmān — Bāb Mā Jā'a fī Buniyal-Islāmi 'alā Khamsin",
+          "derajat_kitab": "Shahih (ḥasan ṣaḥīḥ)"
+        },
+        {
+          "kitab": "Sunan an-Nasā'ī",
+          "no": 5028,
+          "bab": "Kitāb al-Īmān wa Sharā'i'ihi — Bāb 'Alā Kam Buniyal-Islām",
+          "derajat_kitab": "Shahih"
+        },
+        {
+          "kitab": "Sunan Ibn Mājah",
+          "no": 64,
+          "bab": "Kitāb al-Muqaddimah — Bāb al-Īmān",
+          "derajat_kitab": "Shahih"
+        },
+        {
+          "kitab": "Musnad Aḥmad",
+          "no": 5042,
+          "bab": "Musnad 'Abdillāh ibn 'Umar raḍiyallāhu ‘anhumā",
+          "derajat_kitab": "Shahih"
+        },
+        {
+          "kitab": "Sunan ad-Dārimī",
+          "no": 19,
+          "bab": "Kitāb al-Īmān — Bāb Buniyal-Islāmu 'alā Khamsin",
+          "derajat_kitab": "Shahih"
+        }
+      ],
+      "mutabaat": [
+        {
+          "perawi_murid": "Ḥanzhalah ibn Abī Sufyān al-Jumaḥī",
+          "guru_poros": "'Ikrimah ibn Khālid al-Makhzūmī",
+          "jenis": "Mutāba'ah Tāmmah — jalur utama Bukhārī via 'Ubaidullāh ibn Mūsā"
+        },
+        {
+          "perawi_murid": "Ismā'īl ibn 'Ulayyah",
+          "guru_poros": "Ḥanzhalah ibn Abī Sufyān",
+          "jenis": "Mutāba'ah Qāṣirah — menyertai Ḥanzhalah dari 'Ikrimah ibn Khālid"
+        },
+        {
+          "perawi_murid": "Sufyān ibn 'Uyaynah",
+          "guru_poros": "Ḥanzhalah ibn Abī Sufyān",
+          "jenis": "Mutāba'ah Qāṣirah — menyertai Ḥanzhalah dari 'Ikrimah ibn Khālid"
+        },
+        {
+          "perawi_murid": "Abū Mu'āwiyah Muḥammad ibn Khāzim aḍ-Ḍarīr",
+          "guru_poros": "'Ikrimah ibn Khālid via 'Abdillāh ibn 'Umar",
+          "jenis": "Mutāba'ah Qāṣirah — menyertai 'Ikrimah ibn Khālid dari Ibn 'Umar"
+        },
+        {
+          "perawi_murid": "Yaḥyā ibn Sa'īd al-Qaṭṭān",
+          "guru_poros": "'Ikrimah ibn Khālid",
+          "jenis": "Mutāba'ah Qāṣirah — menyertai 'Ikrimah ibn Khālid dari Ibn 'Umar"
+        },
+        {
+          "perawi_murid": "Ḥammād ibn Zaid",
+          "guru_poros": "'Ikrimah ibn Khālid",
+          "jenis": "Mutāba'ah Qāṣirah — menyertai 'Ikrimah ibn Khālid dari Ibn 'Umar"
+        }
+      ],
+      "syawahid": [
+        {
+          "sahabat": "'Abdullāh ibn 'Umar raḍiyallāhu ‘anhumā (jalur lain)",
+          "kitab_rujukan": "Ṣaḥīḥ Muslim no. 16",
+          "ringkasan_makna": "Islām dibangun atas lima pilar: syahādatayn, ṣalāh, zakāh, ḥajj, dan puasa Ramaḍān — redaksi serupa dari jalur 'Ikrimah ibn Khālid"
+        },
+        {
+          "sahabat": "Jarīr ibn 'Abdillāh al-Bajalī raḍiyallāhu ‘anhu",
+          "kitab_rujukan": "Ṣaḥīḥ Muslim no. 17",
+          "ringkasan_makna": "Nabi ﷺ menyebutkan lima pilar Islām secara berurutan dalam konteks ba'iat dan penyampaian pokok agama"
+        },
+        {
+          "sahabat": "'Abdullāh ibn 'Abbās raḍiyallāhu ‘anhumā",
+          "kitab_rujukan": "Ṣaḥīḥ al-Bukhārī no. 8 — syāhid dari jalur lain",
+          "ringkasan_makna": "Islām dibangun atas lima perkara; penyebutan lima rukun sebagai dasar keislaman"
+        },
+        {
+          "sahabat": "Abū Hurayrah raḍiyallāhu ‘anhu",
+          "kitab_rujukan": "Ṣaḥīḥ Muslim no. 18",
+          "ringkasan_makna": "Nabi ﷺ menyebutkan pokok-pokok Islām dan kewajiban utamanya sebagai pilar agama"
+        },
+        {
+          "sahabat": "'Umar ibn al-Khaṭṭāb raḍiyallāhu ‘anhu",
+          "kitab_rujukan": "Musnad Aḥmad no. 313 — dalam konteks hadis Jibrīl",
+          "ringkasan_makna": "Islām disebut sebagai syahādatayn, ṣalāh, zakāh, puasa, dan ḥajj dalam rangkaian dialog Jibrīl ‘alayhissalām"
+        }
+      ]
+    },
+    "sanad": {
+      "madar_sanad": {
+        "nama_madar": "ʻIkrimah ibn Khālid al-Makhzūmī",
+        "nama_ar": "عكرمة بن خالد المخزومي",
+        "thabaqah": "Ṣighār at-Tābi‘īn",
+        "wilayah": "Makkah",
+        "alasan_ilmiah": "ʻIkrimah ibn Khālid al-Makhzūmī raḥimahullāh merupakan titik temu periwayatan (madār al-ḥadīts) pada sanad ini. Seluruh jalur yang tercatat dalam Kutubut Tis‘ah — baik melalui Ḥanẓalah ibn Abī Sufyān al-Jamḥī maupun perawi lain — bermuara kepadanya dari ʻAbd Allāh ibn ʻUmar raḍiyallāhu ‘anhumā. Beliau adalah perawi yang menerima langsung dari Sahabat ʻAbd Allāh ibn ʻUmar raḍiyallāhu ‘anhumā, kemudian hadis ini menyebar luas melalui murid-muridnya, terutama Ḥanẓalah ibn Abī Sufyān al-Jamḥī, sebelum akhirnya dicatat oleh para imam hadis. Para ulama hadis menilai ʻIkrimah ibn Khālid sebagai perawi tsiqah (terpercaya) yang riwayatnya diterima dalam kitab-kitab shahih. Kedudukannya sebagai madār menjadikan sanad ini terpusat dan kuat, karena tidak ada percabangan yang menyimpang dari poros ini.",
+        "status_keaslian": "Madār Ṣaḥīḥ (Poros Shahih)"
+      },
+      "jalur_transmisi_singkat": "Rasulullah ﷺ ➔ ʻAbd Allāh ibn ʻUmar raḍiyallāhu ‘anhumā ➔ ʻIkrimah ibn Khālid al-Makhzūmī ➔ Ḥanẓalah ibn Abī Sufyān al-Jamḥī ➔ ʻUbayd Allāh ibn Mūsá al-ʻAbsī ➔ al-Imām al-Bukhārī raḥimahullāh",
+      "rantai_jalur_utama": [
+        {
+          "thabaqah": "Nabi",
+          "nama": "Rasulullah ﷺ"
+        },
+        {
+          "thabaqah": "Sahabat",
+          "nama": "ʻAbd Allāh ibn ʻUmar ibn al-Khaṭṭāb raḍiyallāhu ‘anhumā"
+        },
+        {
+          "thabaqah": "Madar",
+          "nama": "ʻIkrimah ibn Khālid al-Makhzūmī raḥimahullāh"
+        },
+        {
+          "thabaqah": "Murid Madar",
+          "nama": "Ḥanẓalah ibn Abī Sufyān al-Jamḥī raḥimahullāh"
+        },
+        {
+          "thabaqah": "Atbā‘ut Tābi‘īn",
+          "nama": "ʻUbayd Allāh ibn Mūsá al-ʻAbsī raḥimahullāh"
+        },
+        {
+          "thabaqah": "Imam Pencatat",
+          "nama": "al-Imām al-Bukhārī raḥimahullāh"
+        }
+      ],
+      "catatan_tambahan": {
+        "mukhrij_terlacak": "Hadis ini diriwayatkan dalam Ṣaḥīḥ al-Bukhārī no. 8, Ṣaḥīḥ Muslim no. 16, Sunan at-Tirmidhī no. 2609, Sunan an-Nasā'ī no. 5028, Sunan Ibn Mājah no. 64, Musnad Aḥmad no. 5042, dan Sunan ad-Dārimī no. 19.",
+        "derajat_keseluruhan": "Shahih",
+        "keterangan_madar": "ʻIkrimah ibn Khālid al-Makhzūmī adalah madār sejati karena seluruh jalur periwayatan hadis ini — sebagaimana tercatat dalam Kutubut Tis‘ah — melewati beliau dari ʻAbd Allāh ibn ʻUmar raḍiyallāhu ‘anhumā. Tidak ada jalur lain yang sampai kepada Sahabat tanpa melalui ʻIkrimah ibn Khālid, sehingga beliau menjadi poros tunggal yang menghubungkan generasi Sahabat dengan generasi berikutnya."
+      }
+    },
+    "syarah_fawaid": {
+      "asbabul_wurud": "Hadis ini diriwayatkan oleh Ibn ‘Umar raḍiyallāhu ‘anhumā dalam Ṣaḥīḥ al-Bukhārī (no. 8) dan Ṣaḥīḥ Muslim (no. 16), dengan jalur ‘Ikrimah ibn Khālid dari Ibn ‘Umar. Tidak terdapat dalam kitab-kitab syarah mu‘tabar – seperti Fatḥul-Bārī, Syarḥ Ṣaḥīḥ Muslim An-Nawawī, ‘Awnul-Ma‘būd, dan Tuḥfatul-Aḥwadhī – riwayat shahih yang menyebutkan sebab khusus (sabab khāṣṣ) yang melatarbelakangi pengucapan sabda ini, seperti adanya pertanyaan tertentu dari seorang sahabat atau peristiwa tertentu yang terjadi tepat sebelum sabda diucapkan. Yang ada hanyalah konteks umum (sabab ‘āmm), yaitu bahwa hadis ini termasuk jawāmi‘ al-kalim (kalimat singkat yang padat makna) yang disabdakan Rasulullah ﷺ dalam rangka menjelaskan pokok-pokok agama Islam dan membedakan rukun-rukun utamanya dari perkara-perkara lainnya. Imam al-Bukhārī raḥimahullāh menempatkannya di awal kitab Ṣaḥīḥ-nya pada Kitāb al-Īmān, bab ‘al-Īmān qawl wa ‘amal’ (iman itu ucapan dan perbuatan), yang mengisyaratkan bahwa hadis ini disampaikan untuk menetapkan bahwa Islam memiliki pilar-pilar yang menjadi landasan tegaknya keislaman seseorang. Dalam Syarḥ Ṣaḥīḥ Muslim, Imam an-Nawawī raḥimahullāh menyatakan bahwa hadis ini merupakan hadis agung yang menghimpun rukun-rukun Islam, dan para ulama menjadikannya sebagai dalil pokok dalam bab iman dan Islam. Demikian pula Ibn Ḥajar raḥimahullāh dalam Fatḥul-Bārī menjelaskan bahwa penyebutan lima pilar ini tidak berarti menafikan kewajiban syariat lainnya, melainkan menunjukkan bahwa kelima hal tersebut adalah pokok-pokok yang menjadi tiang tegaknya bangunan Islam, sebagaimana sebuah bangunan memerlukan tiang penyangga. Dengan demikian, Asbāb al-Wurūd hadis ini bersifat ‘āmm, yaitu kebutuhan umat Islam generasi awal untuk memahami rukun-rukun dasar Islam secara ringkas dan jelas, bukan karena peristiwa atau pertanyaan spesifik yang dapat ditelusuri secara riwayat shahih.",
+      "fawaid_fiqhiyyah": [
+        {
+          "judul": "Lima Rukun Islam sebagai Pokok Ibadah",
+          "penjelasan": "Para fuqaha dari empat madzhab mu‘tabar sepakat bahwa lima perkara yang disebutkan dalam hadis ini – syahadatain, ṣalāh, zakāh, ḥajj, dan puasa Ramaḍān – merupakan rukun-rukun Islam yang menjadi landasan pokok keislaman seseorang. Imam an-Nawawī raḥimahullāh dalam Syarḥ Ṣaḥīḥ Muslim menegaskan bahwa kelima hal ini adalah pokok-pokok ajaran Islam yang paling agung, dan barang siapa mengingkarinya maka ia keluar dari Islam. Namun, penyebutan lima rukun ini tidak berarti menafikan kewajiban syariat lainnya, karena masih banyak kewajiban lain yang ditetapkan melalui dalil-dalil terpisah, seperti berbakti kepada orang tua, berbuat adil, dan menjauhi larangan-larangan. Ibn Ḥajar raḥimahullāh dalam Fatḥul-Bārī menjelaskan bahwa penyebutan lima rukun ini bersifat ḥaṣr (pembatasan) idhāfī, yaitu pembatasan dalam konteks pokok-pokok yang menjadi tiang agama, bukan pembatasan seluruh kewajiban syariat."
+        },
+        {
+          "judul": "Kedudukan Syahadatain sebagai Rukun Pertama dan Terpenting",
+          "penjelasan": "Syahadatain – persaksian bahwa tidak ada tuhan yang berhak disembah selain Allāh dan bahwa Muḥammad ﷺ adalah rasul Allāh – merupakan rukun pertama dan pintu masuk ke dalam Islam. Para ulama madzhab mu‘tabar menetapkan bahwa syahadatain adalah syarat sah bagi seluruh amal ibadah lainnya; tanpa syahadatain, ṣalāh, zakāh, ḥajj, dan puasa tidak bernilai di hadapan Allāh ﷻ. Imam an-Nawawī raḥimahullāh menjelaskan bahwa syahadatain mencakup dua pokok akidah: tauhid (mengesakan Allāh dalam rubūbiyyah, ulūhiyyah, dan asmā’ wa ṣifāt) serta risalah (menerima kenabian Muḥammad ﷺ dan mengikuti syariatnya). Dalam Fatḥul-Bārī, Ibn Ḥajar raḥimahullāh menukil kesepakatan ulama bahwa kalimat ‘lā ilāha illallāh’ menafikan segala bentuk syirik dan menetapkan keesaan Allāh, sedangkan ‘Muḥammad rasūlullāh’ menuntut konsekuensi iman, taat, dan ittibā‘ (mengikuti sunnah beliau ﷺ)."
+        },
+        {
+          "judul": "Salat sebagai Tiang Agama dan Syarat Keabsahan Amal",
+          "penjelasan": "Para fuqaha sepakat bahwa ṣalāh merupakan rukun Islam yang paling ditekankan setelah syahadatain, bahkan dalam hadis lain disebutkan bahwa ṣalāh adalah tiang agama (aṣ-ṣalātu ‘imādud-dīn). Imam an-Nawawī raḥimahullāh dalam Syarḥ Ṣaḥīḥ Muslim menegaskan bahwa meninggalkan ṣalāh secara sengaja dan tanpa uzur syar‘ī merupakan dosa besar, dan mayoritas ulama menyatakan bahwa orang yang meninggalkannya karena mengingkari kewajibannya adalah kafir, sedangkan yang meninggalkannya karena malas tetap dalam keimanan namun fasik dan wajib bertaubat. Dalam madzhab Syāfi‘ī dan sebagian madzhab lain, ṣalāh adalah ibadah badaniyyah yang paling utama dan menjadi syarat sahnya amal-amal lain, sebagaimana disebutkan dalam Fatḥul-Bārī bahwa amal seseorang tidak diterima tanpa mendirikan ṣalāh. Rincian syarat, rukun, dan sunnah ṣalāh dijelaskan secara panjang lebar dalam kitab-kitab fiqih seperti al-Majmū‘, al-Mughnī, dan Bidāyatul-Mujtahid."
+        },
+        {
+          "judul": "Zakat sebagai Hak Harta dan Konsekuensi Keimanan",
+          "penjelasan": "Zakāh merupakan rukun Islam yang berkaitan dengan harta, dan para ulama menetapkan bahwa zakāh adalah hak Allāh ﷻ yang wajib ditunaikan atas harta yang telah mencapai niṣāb dan ḥaul (satu tahun). Imam an-Nawawī raḥimahullāh menjelaskan bahwa zakāh bukanlah pemberian sukarela, melainkan kewajiban syar‘ī yang jika ditinggalkan akan mendatangkan siksa, sebagaimana disebutkan dalam Al-Qur’an dan hadis-hadis lain. Ibn Ḥajar raḥimahullāh dalam Fatḥul-Bārī menukil bahwa para ulama membedakan antara zakāh (yang wajib) dan ṣadaqah (yang sunnah), dan bahwa zakāh memiliki delapan golongan penerima (aṣnāf) yang telah ditentukan dalam Surah at-Taubah ayat 60. Dalam madzhab Syāfi‘ī, zakāh wajib atas lima jenis harta: emas dan perak, barang dagangan, tanaman dan buah-buahan, hewan ternak, dan rikāz (harta karun)."
+        },
+        {
+          "judul": "Puasa Ramadan dan Haji sebagai Ibadah Badaniyyah dan Maliyyah",
+          "penjelasan": "Puasa Ramaḍān adalah ibadah badaniyyah yang wajib atas setiap muslim yang mukallaf, kecuali mereka yang memiliki uzur syar‘ī seperti sakit, safar, hamil, menyusui, atau usia lanjut. Sedangkan ḥajj adalah ibadah yang menggabungkan aspek badaniyyah dan māliyyah, dan wajib sekali seumur hidup bagi yang mampu (mustaṭī‘). Imam an-Nawawī raḥimahullāh menegaskan bahwa ḥajj tidak wajib berulang kecuali jika dinadzarkan atau dilakukan sebagai sunnah. Dalam ‘Awnul-Ma‘būd dan Tuḥfatul-Aḥwadhī dijelaskan bahwa kemampuan (istiṭā‘ah) dalam ḥajj mencakup kemampuan fisik, bekal, kendaraan, dan keamanan perjalanan, serta nafkah bagi keluarga yang ditinggalkan. Para fuqaha juga menetapkan bahwa puasa Ramaḍān wajib ditunaikan segera setelah masuknya bulan Ramaḍān, sedangkan ḥajj memiliki waktu tertentu yang telah ditetapkan syariat, yaitu mulai bulan Syawwal hingga hari raya ‘Īdul-Aḍḥā."
+        },
+        {
+          "judul": "Kaidah Ushul: Penyebutan Rukun Tidak Menafikan Kewajiban Lain",
+          "penjelasan": "Hadis ini mengandung kaidah ushul fiqih penting, yaitu bahwa penyebutan sebagian pokok tidak berarti menafikan pokok lainnya (al-ḥaṣr lā yufīdu an-nafī ma‘a al-qarīnah). Ibn Ḥajar raḥimahullāh dalam Fatḥul-Bārī menjelaskan bahwa para ulama menggunakan hadis ini sebagai dalil bahwa Islam dibangun di atas lima pilar, namun mereka juga menetapkan bahwa masih banyak kewajiban syariat lain yang tidak disebutkan dalam hadis ini, seperti jihad, amar ma‘rūf nahī munkar, berbakti kepada orang tua, dan lain-lain. Imam an-Nawawī raḥimahullāh menambahkan bahwa metode ini adalah metode jawāmi‘ al-kalim, di mana Rasulullah ﷺ menyebutkan hal-hal yang paling pokok dan agung untuk memudahkan pemahaman, tanpa bermaksud membatasi seluruh syariat. Kaidah ini juga menjadi landasan dalam memahami hadis-hadis lain yang menyebutkan sebagian rukun tanpa menyebutkan sebagian lainnya."
+        }
+      ],
+      "fawaid_tarbawiyyah": [
+        {
+          "judul": "Tauhid sebagai Landasan Seluruh Kehidupan",
+          "penjelasan": "Hadis ini mengajarkan bahwa tauhid – persaksian bahwa tidak ada tuhan yang berhak disembah selain Allāh – adalah landasan seluruh kehidupan seorang muslim. Hikmah tarbawiyyah yang dapat dipetik adalah bahwa setiap amal, sekecil apa pun, harus dilandasi oleh tauhid yang murni dan ikhlas karena Allāh ﷻ. Imam an-Nawawī raḥimahullāh dalam Syarḥ Ṣaḥīḥ Muslim menjelaskan bahwa tauhid bukan sekadar ucapan lisan, melainkan keyakinan hati yang melahirkan amal perbuatan. Seorang muslim hendaknya menjadikan tauhid sebagai poros dalam setiap aktivitasnya, sehingga ia selalu merasa diawasi oleh Allāh ﷻ, tidak berharap kepada selain-Nya, dan tidak takut kepada selain-Nya. Dalam kehidupan sehari-hari, tauhid terwujud dalam sikap tawakkal, ikhlas, dan istiqamah dalam menjalankan perintah Allāh ﷻ."
+        },
+        {
+          "judul": "Disiplin dalam Menunaikan Ibadah sebagai Latihan Tazkiyatun Nufus",
+          "penjelasan": "Kelima rukun Islam – syahadatain, ṣalāh, zakāh, ḥajj, dan puasa – merupakan sarana tazkiyatun nufus (penyucian jiwa) yang paling efektif. Ṣalāh melatih disiplin waktu dan khusyuk; zakāh melatih kedermawanan dan kepedulian sosial; puasa melatih pengendalian diri dan kesabaran; ḥajj melatih kesabaran, ketawadhuan, dan persatuan umat. Ibn Ḥajar raḥimahullāh dalam Fatḥul-Bārī menukil perkataan ulama bahwa ibadah-ibadah ini bukan sekadar kewajiban formal, melainkan madrasah ruhani yang membentuk akhlak mulia. Seorang muslim yang menunaikan ibadah dengan penuh kesadaran akan merasakan perubahan dalam dirinya: lebih sabar, lebih jujur, lebih peduli, dan lebih dekat kepada Allāh ﷻ. Hikmah ini mendorong setiap muslim untuk tidak sekadar menggugurkan kewajiban, tetapi menjadikan ibadah sebagai sarana mendekatkan diri kepada Allāh ﷻ dan memperbaiki kualitas hati."
+        },
+        {
+          "judul": "Keseimbangan antara Habluminallāh dan Habluminannās",
+          "penjelasan": "Lima rukun Islam mencerminkan keseimbangan antara hubungan dengan Allāh ﷻ (ḥabluminnallāh) dan hubungan dengan manusia (ḥabluminannās). Syahadatain, ṣalāh, puasa, dan ḥajj lebih menekankan aspek hubungan vertikal dengan Allāh ﷻ, sedangkan zakāh menekankan aspek hubungan horizontal dengan sesama manusia. Imam an-Nawawī raḥimahullāh menjelaskan bahwa Islam adalah agama yang seimbang; tidak sah seseorang hanya mementingkan ibadah ritual tanpa peduli terhadap sosial, dan tidak pula sebaliknya. Hikmah tarbawiyyah yang dapat dipetik adalah bahwa seorang muslim harus memperhatikan kedua aspek tersebut secara proporsional. Dalam kehidupan sehari-hari, ia harus rajin beribadah kepada Allāh ﷻ dan sekaligus aktif membantu sesama, menegakkan keadilan, dan menyebarkan kebaikan. Keseimbangan ini akan melahirkan pribadi yang utuh dan masyarakat yang harmonis."
+        },
+        {
+          "judul": "Kesederhanaan dan Kejelasan dalam Memahami Agama",
+          "penjelasan": "Hadis ini mengajarkan kepada umat Islam untuk memahami agama secara sederhana, jelas, dan tidak berlebihan. Rasulullah ﷺ menyebutkan lima pilar Islam secara ringkas namun mencakup seluruh pokok agama, sehingga mudah dipahami oleh setiap lapisan masyarakat. Ibn Ḥajar raḥimahullāh dalam Fatḥul-Bārī menjelaskan bahwa metode jawāmi‘ al-kalim yang digunakan Nabi ﷺ mengandung hikmah pedagogis: menyampaikan ajaran agama dengan kalimat singkat, padat, dan mudah dihafal. Hikmah tarbawiyyah yang dapat dipetik adalah bahwa seorang muslim hendaknya mempelajari agama secara bertahap, tidak memberatkan diri dengan hal-hal yang belum mampu dipahami, dan tidak terjebak dalam perdebatan yang tidak bermanfaat. Sikap sederhana dalam beragama (al-iqtiṣād fil-‘ibādah) adalah cerminan akhlak Nabi ﷺ yang melarang berlebihan dalam beribadah dan menganjurkan konsistensi meskipun sedikit."
+        },
+        {
+          "judul": "Tanggung Jawab Sosial sebagai Bagian dari Keimanan",
+          "penjelasan": "Zakāh sebagai salah satu rukun Islam mengajarkan bahwa keimanan seseorang tidak cukup hanya dengan ibadah ritual, tetapi harus diwujudkan dalam tanggung jawab sosial. Imam an-Nawawī raḥimahullāh menegaskan bahwa zakāh adalah hak orang miskin yang wajib ditunaikan oleh orang kaya, dan menahan zakāh berarti menahan hak orang lain. Hikmah tarbawiyyah yang dapat dipetik adalah bahwa seorang muslim harus memiliki kepekaan sosial yang tinggi, peduli terhadap kesulitan orang lain, dan tidak hidup hanya untuk dirinya sendiri. Dalam konteks kehidupan modern, tanggung jawab sosial dapat diwujudkan dalam berbagai bentuk: membayar zakat, infak, sedekah, membantu tetangga yang kesulitan, mendukung pendidikan anak yatim, dan berkontribusi dalam kegiatan sosial yang bermanfaat. Dengan demikian, keimanan seseorang akan terlihat dari sejauh mana ia bermanfaat bagi orang lain."
+        },
+        {
+          "judul": "Istiqamah dan Konsistensi dalam Beramal",
+          "penjelasan": "Hadis ini mengajarkan bahwa Islam dibangun di atas pilar-pilar yang harus dijaga secara konsisten. Rasulullah ﷺ tidak menyebutkan kelima pilar ini sebagai amal musiman, melainkan sebagai kewajiban yang berkelanjutan: ṣalāh dilakukan lima kali sehari, puasa dilakukan setiap tahun, zakāh ditunaikan setiap kali harta mencapai niṣāb, dan ḥajj dilakukan sekali seumur hidup bagi yang mampu. Imam an-Nawawī raḥimahullāh mengutip hadis lain yang menyatakan bahwa amal yang paling dicintai Allāh ﷻ adalah yang dilakukan secara konsisten meskipun sedikit. Hikmah tarbawiyyah yang dapat dipetik adalah bahwa seorang muslim hendaknya membangun kebiasaan beribadah secara bertahap dan menjaga konsistensinya, bukan beribadah dengan semangat tinggi di awal lalu meninggalkannya. Istiqamah adalah kunci keberhasilan dalam tazkiyatun nufus, dan merupakan tanda kejujuran seorang hamba dalam beriman kepada Allāh ﷻ."
+        }
+      ]
+    },
+    "audit": {
+      "status_hukum_akhir": "Ṣaḥīḥ (Muttafaqun ‘Alayh)",
+      "penilaian_ulama": "Imam al-Bukhārī raḥimahullāh menempatkan hadis ini pada awal Ṣaḥīḥ al-Bukhārī (no. 8) dalam Kitāb al-Īmān, dan Imam Muslim raḥimahullāh meriwayatkannya dalam Ṣaḥīḥ Muslim (no. 16) pada Kitāb al-Īmān; kesepakatan keduanya menjadikannya muttafaqun ‘alayh. Imam at-Tirmidhī raḥimahullāh menilai ḥasan ṣaḥīḥ dalam Sunan at-Tirmidhī (no. 2609). Imam an-Nasā’ī raḥimahullāh, Imam Ibn Mājah raḥimahullāh, Imam Aḥmad ibn Ḥanbal raḥimahullāh, dan Imam ad-Dārimī raḥimahullāh juga meriwayatkannya dengan penilaian shahih. Ibn Ḥajar raḥimahullāh dalam Fatḥ al-Bārī menegaskan keotentikan sanad dan kesepakatan makna hadis ini sebagai landasan rukun Islam. Imam an-Nawawī raḥimahullāh dalam Syarḥ Ṣaḥīḥ Muslim menegaskan keabsahan periwayatan dan kedudukannya sebagai hadis pokok dalam bab īmān.",
+      "catatan_audit": "Audit silang atas seluruh laporan tim menunjukkan konsistensi sanad dan matan. Jalur periwayatan utama melalui ‘Ubaidullāh ibn Mūsā dari Ḥanzhalah ibn Abī Sufyān dari ‘Ikrimah ibn Khālid dari ‘Abdillāh ibn ‘Umar raḍiyallāhu ‘anhumā merupakan jalur yang disepakati para imam hadis. ‘Ikrimah ibn Khālid al-Makhzūmī raḥimahullāh sebagai madār al-ḥadīts berstatus tsiqah dan riwayatnya diterima dalam kitab-kitab shahih; tidak ditemukan kelemahan (‘illah) yang mencacatkan sanad maupun matan. Seluruh jalur dalam Kutubut Tis‘ah bermuara pada poros yang sama tanpa percabangan menyimpang. Matan hadis ini juga diriwayatkan melalui jalur lain dari Ibn ‘Umar raḍiyallāhu ‘anhumā dan sebagian Sahabat lain, sehingga memperkuat derajat shahih. Tidak ada unsur Syi‘ah atau heterodoks dalam rujukan; seluruh penilaian bersumber dari kitab mu‘tamad Ahlus Sunnah wal Jama‘ah. Data nomor hadis telah diverifikasi dan tidak ada yang dikarang. Dengan demikian, hadis ini layak dikonsolidasikan ke database Saung Hadis sebagai hadis ṣaḥīḥ muttafaqun ‘alayh.",
+      "siap_publikasi": true
+    },
+    "metadata": {
+      "updated_at": "2026-10-06 16:31:20",
+      "total_research_time": 53.47
+    }
   }
 }

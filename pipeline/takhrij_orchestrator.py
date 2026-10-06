@@ -89,7 +89,7 @@ ORCHESTRA_STATE = {
     "recent_logs": []
 }
 
-_STATE_LOCK = threading.Lock()
+_STATE_LOCK = threading.RLock()
 
 def add_orchestra_log(msg):
     ts = time.strftime("%H:%M:%S")
@@ -678,11 +678,16 @@ def run_orchestra_batch_thread(hadis_ids, custom_models=None):
 
     try:
         for idx, hid in enumerate(hadis_ids):
+            stop_requested = False
             with _STATE_LOCK:
                 if ORCHESTRA_STATE["should_stop"]:
-                    add_orchestra_log("🛑 Perintah berhenti diterima. Menghentikan batch orkestrasi dengan aman.")
-                    break
-                ORCHESTRA_STATE["progress_pct"] = round((idx / total) * 100, 1)
+                    stop_requested = True
+                else:
+                    ORCHESTRA_STATE["progress_pct"] = round((idx / total) * 100, 1)
+
+            if stop_requested:
+                add_orchestra_log("🛑 Perintah berhenti diterima. Menghentikan batch orkestrasi dengan aman.")
+                break
 
             try:
                 orchestrate_single_hadis(hid, custom_models=custom_models)
@@ -695,7 +700,8 @@ def run_orchestra_batch_thread(hadis_ids, custom_models=None):
 
         with _STATE_LOCK:
             ORCHESTRA_STATE["progress_pct"] = 100.0
-            add_orchestra_log(f"🏁 Batch selesai! {ORCHESTRA_STATE['success_count']} hadis berhasil diteliti dan dikompilasi.")
+            sukses_count = ORCHESTRA_STATE["success_count"]
+        add_orchestra_log(f"🏁 Batch selesai! {sukses_count} hadis berhasil diteliti dan dikompilasi.")
     finally:
         with _STATE_LOCK:
             ORCHESTRA_STATE["is_running"] = False
@@ -720,22 +726,23 @@ def stop_orchestra_batch():
 def get_orchestra_status():
     """Mengembalikan snapshot status live orkestrasi untuk polling dashboard beserta target ID berikutnya."""
     with _STATE_LOCK:
-        store = load_takhrij_store()
-        stored_ids = []
-        for k in store.keys():
-            try:
-                stored_ids.append(int(k))
-            except Exception:
-                pass
-        max_id = max(stored_ids) if stored_ids else 0
-        next_id = max_id + 1
-        return {
-            "ok": True,
-            "state": dict(ORCHESTRA_STATE),
-            "stored_total": len(store),
-            "max_stored_id": max_id,
-            "next_target_id": next_id
-        }
+        st_copy = dict(ORCHESTRA_STATE)
+    store = load_takhrij_store()
+    stored_ids = []
+    for k in store.keys():
+        try:
+            stored_ids.append(int(k))
+        except Exception:
+            pass
+    max_id = max(stored_ids) if stored_ids else 0
+    next_id = max_id + 1
+    return {
+        "ok": True,
+        "state": st_copy,
+        "stored_total": len(store),
+        "max_stored_id": max_id,
+        "next_target_id": next_id
+    }
 
 def get_orchestra_stored_records(page=1, limit=20, search=""):
     """Mengembalikan daftar ringkasan hadis yang telah selesai diteliti oleh orkestra."""

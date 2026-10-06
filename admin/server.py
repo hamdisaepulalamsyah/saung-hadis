@@ -4106,6 +4106,11 @@ function muatOrchestraStatus(){
         tBox.scrollTop = tBox.scrollHeight;
       }
 
+      // Auto-refresh tabel arsip jika batch baru saja selesai
+      if(ORCHESTRA_WAS_RUNNING && !s.is_running){
+        muatOrchestraRecords(ORCHESTRA_PAGE);
+      }
+
       // Logika Auto-Lanjut Bertahap (Auto-Advance) jika batch baru saja selesai
       const cbAuto = document.getElementById('orch-auto-advance');
       if(cbAuto && cbAuto.checked && ORCHESTRA_WAS_RUNNING && !s.is_running && s.progress_pct >= 100 && !AUTO_ADVANCE_TIMER){
@@ -4203,9 +4208,13 @@ function muatOrchestraRecords(p = 1){
 
   if(tbody) tbody.innerHTML = '<tr><td colspan="7" style="text-align:center; padding:1.5rem; color:var(--mute);">Memuat arsip hasil riset...</td></tr>';
 
-  fetch(`/api/orchestra/records?page=${ORCHESTRA_PAGE}&limit=15&q=${encodeURIComponent(q)}`)
+  const ctrl = new AbortController();
+  const tid = setTimeout(() => ctrl.abort(), 8000);
+
+  fetch(`/api/orchestra/records?page=${ORCHESTRA_PAGE}&limit=15&q=${encodeURIComponent(q)}`, { signal: ctrl.signal })
     .then(r => r.json())
     .then(d => {
+      clearTimeout(tid);
       if(!d.ok || !d.items || d.items.length === 0){
         if(tbody) tbody.innerHTML = '<tr><td colspan="7" style="text-align:center; padding:2rem; color:var(--mute);">Belum ada data riset orkestra yang tersimpan. Masukkan ID hadis di atas dan klik Mulai Riset.</td></tr>';
         if(pInfo) pInfo.textContent = '0 Hadis';
@@ -4238,7 +4247,8 @@ function muatOrchestraRecords(p = 1){
       if(tbody) tbody.innerHTML = html;
     })
     .catch(e => {
-      if(tbody) tbody.innerHTML = `<tr><td colspan="7" style="text-align:center; color:red; padding:1rem;">Gagal memuat: ${e}</td></tr>`;
+      clearTimeout(tid);
+      if(tbody) tbody.innerHTML = `<tr><td colspan="7" style="text-align:center; color:red; padding:1rem;">Gagal memuat arsip (${e.name === 'AbortError' ? 'Koneksi timeout' : e.message}). Silakan klik tombol Segarkan.</td></tr>`;
     });
 }
 
