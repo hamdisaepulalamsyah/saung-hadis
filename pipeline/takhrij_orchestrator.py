@@ -517,13 +517,21 @@ Terjemahan Presisi:
 KEMBALIKAN DALAM FORMAT JSON VALID:
 {{
   "kitab_syarah_utama": {{
-    "nama_kitab": "Nama Lengkap Kitab Syarah (Arab & Latin)",
+    "nama_kitab": "Nama Lengkap Kitab Syarah Utama (Arab & Latin)",
     "pensyarah": "Nama Lengkap Ulama Pensyarah & Wafat (contoh: Al-Ḥāfiẓ Ibn Ḥajar al-‘Asqalānī raḥimahullāh, wafat 852 H)",
     "platform_sumber": "Dorar.net / Alminasa.ai / Maktabah Syāmilah / Naskah Cetak",
     "jilid_halaman": "Dorar.net (Syarah No. ...) / Maktabah Syāmilah (Juz ... Hal. ...) / Alminasa.ai",
     "nama_bab": "Kitāb ... — Bāb ...",
     "uraian_makna_global": "Intisari syarah pensyarah terhadap hadis ini secara menyeluruh..."
   }},
+  "kitab_syarah_pendukung": [
+    {{
+      "nama_kitab": "Nama Kitab Syarah Pendukung Lainnya (misal: Syarḥ Ṣaḥīḥ Muslim li an-Nawawī / ‘Umdat al-Qārī / Jāmi‘ al-‘Ulūm wal-Ḥikam)",
+      "pensyarah": "Nama Pensyarah & Wafat",
+      "platform_sumber": "Dorar.net / Maktabah Syāmilah",
+      "faidah_komparatif": "Nukilan sudut pandang atau ketetapan hukum spesifik dari pensyarah ini..."
+    }}
+  ],
   "asbabul_wurud": "Uraian latar belakang historis sabda nabi...",
   "fawaid_fiqhiyyah": [
     {{
@@ -786,32 +794,34 @@ def orchestrate_single_hadis(hadis_id, custom_models=None):
 # =============================================================================
 # RUNNER BACKGROUND THREAD UNTUK BATCH ORKESTRASI
 # =============================================================================
-def run_orchestra_batch_thread(hadis_ids, custom_models=None):
-    """Menjalankan batch orkestrasi di background thread dengan kontrol pembatalan."""
-    total = len(hadis_ids)
+def run_orchestra_batch_thread(hadis_ids, custom_models=None, auto_advance=False):
+    """Menjalankan batch orkestrasi di background thread server VPS dengan kontrol pembatalan dan auto-advance mandiri."""
+    queue = list(hadis_ids)
+    total_initial = len(queue)
     with _STATE_LOCK:
         ORCHESTRA_STATE["is_running"] = True
         ORCHESTRA_STATE["should_stop"] = False
         ORCHESTRA_STATE["start_time"] = time.time()
-        ORCHESTRA_STATE["total_queue"] = total
+        ORCHESTRA_STATE["total_queue"] = total_initial
         ORCHESTRA_STATE["processed_count"] = 0
         ORCHESTRA_STATE["success_count"] = 0
         ORCHESTRA_STATE["error_count"] = 0
+        ORCHESTRA_STATE["auto_advance_server"] = bool(auto_advance)
 
-    add_orchestra_log(f"🚀 Memulai Tim Orkestrasi 5 Mahasiswa AI untuk {total} Hadis...")
+    mode_str = " (Mode Daemon Auto-Maju Terus Aktif)" if auto_advance else ""
+    add_orchestra_log(f"🚀 Memulai Tim Orkestrasi 6 AI Pakar untuk {len(queue)} Hadis...{mode_str}")
 
     try:
-        for idx, hid in enumerate(hadis_ids):
-            stop_requested = False
+        idx = 0
+        while queue:
             with _STATE_LOCK:
                 if ORCHESTRA_STATE["should_stop"]:
-                    stop_requested = True
-                else:
-                    ORCHESTRA_STATE["progress_pct"] = round((idx / total) * 100, 1)
+                    add_orchestra_log("🛑 Perintah berhenti diterima. Menghentikan proses orkestrasi di VPS dengan aman.")
+                    break
+                ORCHESTRA_STATE["progress_pct"] = round((idx / max(1, len(queue) + idx)) * 100, 1)
 
-            if stop_requested:
-                add_orchestra_log("🛑 Perintah berhenti diterima. Menghentikan batch orkestrasi dengan aman.")
-                break
+            hid = queue.pop(0)
+            idx += 1
 
             try:
                 orchestrate_single_hadis(hid, custom_models=custom_models)
@@ -828,6 +838,19 @@ def run_orchestra_batch_thread(hadis_ids, custom_models=None):
                 add_orchestra_log(f"❌ Error saat meneliti Hadis #{hid}: {e}")
                 time.sleep(2.0)
 
+            # Jika antrean batch habis dan auto_advance server aktif, otomatis sambung 5 hadis berikutnya di VPS!
+            if not queue and auto_advance:
+                with _STATE_LOCK:
+                    if not ORCHESTRA_STATE["should_stop"]:
+                        store = load_takhrij_store()
+                        stored_ids = [int(k) for k in store.keys() if k.isdigit()]
+                        max_id = max(stored_ids) if stored_ids else hid
+                        next_batch = list(range(max_id + 1, max_id + 6))
+                        queue.extend(next_batch)
+                        ORCHESTRA_STATE["total_queue"] += len(next_batch)
+                        add_orchestra_log(f"🔄 [SERVER DAEMON] Auto-Maju Terus aktif! Otomatis melanjutkan 5 hadis berikutnya: #{next_batch[0]} - #{next_batch[-1]}...")
+                        time.sleep(2.0)
+
         with _STATE_LOCK:
             ORCHESTRA_STATE["progress_pct"] = 100.0
             sukses_count = ORCHESTRA_STATE["success_count"]
@@ -836,14 +859,15 @@ def run_orchestra_batch_thread(hadis_ids, custom_models=None):
         with _STATE_LOCK:
             ORCHESTRA_STATE["is_running"] = False
             ORCHESTRA_STATE["current_worker"] = None
+            ORCHESTRA_STATE["auto_advance_server"] = False
 
-def start_orchestra_batch(hadis_ids, custom_models=None):
-    """Memulai batch orkestrasi di thread terpisah."""
+def start_orchestra_batch(hadis_ids, custom_models=None, auto_advance=False):
+    """Memulai batch orkestrasi di thread terpisah di server VPS."""
     if ORCHESTRA_STATE["is_running"]:
         return False, "Batch orkestrasi sedang berjalan!"
-    t = threading.Thread(target=run_orchestra_batch_thread, args=(hadis_ids, custom_models), daemon=True)
+    t = threading.Thread(target=run_orchestra_batch_thread, args=(hadis_ids, custom_models, auto_advance), daemon=True)
     t.start()
-    return True, "Batch orkestrasi berhasil dimulai."
+    return True, "Batch orkestrasi berhasil dimulai di latar belakang VPS."
 
 def stop_orchestra_batch():
     """Mengirim sinyal stop ke background thread."""

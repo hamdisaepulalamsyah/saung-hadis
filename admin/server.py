@@ -3397,6 +3397,11 @@ PAGE = r'''<!DOCTYPE html>
         </div>
       </div>
 
+      <div style="margin-top:10px; font-size:11.5px; color:#475569; display:flex; align-items:center; gap:8px; background:#f8fafc; padding:8px 12px; border-radius:6px; border:1px solid #e2e8f0;">
+        <span style="font-size:14px; flex-shrink:0;">💡</span>
+        <span><strong>Aman Ditinggal Latar Belakang:</strong> Seluruh proses riset 6 AI Pakar berjalan di <em>background daemon</em> server VPS. Anda bisa memulai dari HP/laptop, lalu menutup browser atau mematikan perangkat kapan saja tanpa menghentikan proses.</span>
+      </div>
+
       <!-- Live Progress Bar -->
       <div id="orchestra-progress-wrap" style="display:none; margin-top:14px;">
         <div style="display:flex; justify-content:space-between; font-size:11.5px; font-weight:700; margin-bottom:4px; color:var(--ink);">
@@ -4315,10 +4320,13 @@ function mulaiOrkestra(){
     };
   }
 
+  const cbAuto = document.getElementById('orch-auto-advance');
+  const autoAdv = !!(cbAuto && cbAuto.checked);
+
   fetch('/api/orchestra/start', {
     method: 'POST',
     headers: {'Content-Type': 'application/json'},
-    body: JSON.stringify({ range: rangeVal.trim(), models: customModels })
+    body: JSON.stringify({ range: rangeVal.trim(), models: customModels, auto_advance: autoAdv })
   })
   .then(r => r.json())
   .then(d => {
@@ -4722,6 +4730,24 @@ function renderOrchModalContent(tab){
           </div>
         ` : ''}
       </div>
+
+      <!-- Kitab Syarah Pendukung Lainnya (Multi-Kitab Komparatif) -->
+      ${((sy.kitab_syarah_pendukung && sy.kitab_syarah_pendukung.length > 0) ? `
+        <div style="background:#ffffff; border:1px solid var(--border); border-radius:8px; padding:14px 16px; margin-bottom:14px;">
+          <div style="font-size:11px; font-weight:700; color:#64748b; text-transform:uppercase; letter-spacing:0.05em; margin-bottom:8px;">Kitab Syarah Mu'tamad Pendukung &amp; Komparasi (${sy.kitab_syarah_pendukung.length} Kitab):</div>
+          <div style="display:flex; flex-direction:column; gap:8px;">
+            ${sy.kitab_syarah_pendukung.map(sp => `
+              <div style="background:#f8fafc; border:1px solid #e2e8f0; border-radius:6px; padding:10px 12px; font-size:12px;">
+                <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:6px;">
+                  <strong style="color:#0f172a; font-size:12.5px;">${esc(sp.nama_kitab || '-')}</strong>
+                  <span style="color:#64748b; font-size:11px; font-weight:600;">${esc(sp.pensyarah || '-')}</span>
+                </div>
+                ${sp.faidah_komparatif ? `<div style="color:#475569; margin-top:4px; line-height:1.55;">${esc(sp.faidah_komparatif)}</div>` : ''}
+              </div>
+            `).join('')}
+          </div>
+        </div>
+      ` : '')}
 
       <!-- Asbab al-Wurud (Clean Neutral Box, No Pink Background) -->
       <div style="background:#ffffff; border:1px solid var(--border); border-radius:8px; padding:14px 16px; margin-bottom:14px;">
@@ -9576,7 +9602,8 @@ Fawaid Saat Ini:
                 con.close()
                 return
 
-            ok, msg = start_orchestra_batch(hadis_ids, custom_models=custom_models)
+            auto_adv = bool(body.get('auto_advance', False))
+            ok, msg = start_orchestra_batch(hadis_ids, custom_models=custom_models, auto_advance=auto_adv)
             self._json({'ok': ok, 'message': msg})
             con.close()
             return
