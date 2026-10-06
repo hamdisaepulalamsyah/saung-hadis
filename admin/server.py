@@ -3025,173 +3025,239 @@ PAGE = r'''<!DOCTYPE html>
        4. PANEL ORKESTRASI 5 MAHASISWA AI TAKHRIJ
        ======================================================== -->
   <div id="panel-orchestra" style="display:none;">
-    <!-- Header Banner -->
-    <div class="card" style="margin-bottom:16px; background:linear-gradient(135deg, rgba(16, 185, 129, 0.08) 0%, rgba(15, 23, 42, 0.02) 100%); border-left: 4px solid #10b981;">
-      <div style="display:flex; justify-content:space-between; align-items:flex-start; flex-wrap:wrap; gap:12px;">
-        <div>
-          <div style="display:inline-flex; align-items:center; gap:6px; padding:3px 10px; border-radius:6px; background:rgba(16, 185, 129, 0.15); color:#047857; font-size:11.5px; font-weight:700; text-transform:uppercase; letter-spacing:0.5px; margin-bottom:6px;">
+    <!-- Header Workbench (Anti-Slop: Minimalis, Berbobot Turats, & Tertata) -->
+    <div class="card" style="margin-bottom:16px; background:var(--surface); border:1px solid var(--border);">
+      <div style="display:flex; justify-content:space-between; align-items:flex-start; flex-wrap:wrap; gap:16px;">
+        <div style="max-width:820px;">
+          <div style="display:inline-flex; align-items:center; gap:6px; font-size:10.5px; font-weight:700; text-transform:uppercase; letter-spacing:0.06em; color:var(--mute); margin-bottom:6px; font-family:ui-monospace, monospace;">
             <svg class="svg-icon svg-icon-sm" viewBox="0 0 24 24"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M22 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg>
-            Autonomous Hadith Research Squad
+            KUTUBUT TIS'AH · WORKBENCH TAKHRIJ OTONOM
           </div>
-          <h2 style="margin:0 0 4px; font-size:18px; font-weight:800; color:var(--ink);">Tim Mahasiswa Takhrij Otonom (5 AI Worker)</h2>
-          <p style="margin:0; font-size:12.5px; color:var(--ink-secondary); max-width:850px; line-height:1.5;">
-            Orkestrasi bertahap 5 spesialis riset hadis: <strong>Al-Lughawī</strong> (Nahwu &amp; Shorof) ➔ <strong>Al-Mukharrij</strong> (Takhrij 9 Kitab Induk) ➔ <strong>Al-Musnid</strong> (Detektor Madār Sejati) ➔ <strong>Asy-Syāriḥ</strong> (Syarah &amp; Fawā'id Fiqhiyyah) ➔ <strong>Al-Muḥaqqiq</strong> (Audit &amp; File Terpadu). Data otomatis terkonsolidasi ke <code style="background:var(--surface-subtle); padding:2px 6px; border-radius:4px; font-weight:700;">data/takhrij_orchestra.json</code>.
+          <h2 style="margin:0 0 6px; font-size:18px; font-weight:800; color:var(--ink); letter-spacing:-0.01em;">Tim Mahasiswa Takhrij (5 AI Worker)</h2>
+          <p style="margin:0; font-size:12.5px; color:var(--ink-secondary); line-height:1.55;">
+            Pipeline otonom 5 spesialis riset hadis berantai: <strong>Al-Lughawī</strong> (Nahwu &amp; Shorof) ➔ <strong>Al-Mukharrij</strong> (Takhrij 9 Kitab Induk) ➔ <strong>Al-Musnid</strong> (Detektor Poros Madār) ➔ <strong>Asy-Syāriḥ</strong> (Syarah &amp; Fawā'id Fiqhiyyah) ➔ <strong>Al-Muḥaqqiq</strong> (Audit &amp; Verifikasi Akhir). Hasil disimpan konsisten di <code style="background:var(--surface-subtle); padding:2px 6px; border-radius:4px; font-size:11px; border:1px solid var(--border); font-family:ui-monospace, monospace;">data/takhrij_orchestra.json</code>.
           </p>
         </div>
-        <div style="text-align:right;">
-          <div style="font-size:11.5px; color:var(--ink-secondary); font-weight:600;">Status Arsip File:</div>
-          <div id="orchestra-stored-counter" style="font-size:17px; font-weight:800; color:#047857;">0 Hadis Terkompilasi</div>
+        <div>
+          <div style="padding:8px 14px; background:var(--surface-subtle); border:1px solid var(--border); border-radius:8px; text-align:right;">
+            <div style="font-size:10.5px; color:var(--mute); font-weight:700; text-transform:uppercase; letter-spacing:0.04em;">Basis Data Tersimpan</div>
+            <div id="orchestra-stored-counter" style="font-size:16px; font-weight:800; color:var(--ink); font-family:ui-monospace, monospace; margin-top:2px;">0 Hadis Terkompilasi</div>
+          </div>
         </div>
       </div>
     </div>
 
-    <!-- Bar Pemilihan Model 9Router & Preset Cepat -->
-    <div class="card" style="margin-bottom:14px; padding:10px 14px; background:var(--surface-subtle); border:1px solid var(--border);">
-      <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:10px;">
+    <!-- Toolbar Konfigurasi Model 9Router (Anti-Slop: Pilihan 1 Model Seragam vs Kustom) -->
+    <div class="card" style="margin-bottom:14px; padding:12px 16px; background:var(--surface); border:1px solid var(--border);">
+      <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:12px; margin-bottom:10px; padding-bottom:10px; border-bottom:1px solid var(--border);">
         <div style="display:flex; align-items:center; gap:8px;">
-          <svg class="svg-icon svg-icon-sm" viewBox="0 0 24 24" style="color:#059669;"><rect width="18" height="18" x="3" y="3" rx="2"/><path d="M7 7h10"/><path d="M7 12h10"/><path d="M7 17h10"/></svg>
-          <span style="font-size:12.5px; font-weight:800; color:var(--ink);">Konfigurasi Model AI (9Router):</span>
-          <span id="orch-model-count-badge" class="badge-status" style="font-size:11px; padding:2px 7px;">Memuat model...</span>
+          <svg class="svg-icon svg-icon-sm" viewBox="0 0 24 24" style="color:var(--ink-secondary);"><rect width="18" height="18" x="3" y="3" rx="2"/><path d="M7 7h10"/><path d="M7 12h10"/><path d="M7 17h10"/></svg>
+          <span style="font-size:13px; font-weight:700; color:var(--ink);">Konfigurasi Model AI (9Router):</span>
+          <span id="orch-model-count-badge" class="badge-status" style="font-size:11px; padding:2px 8px; font-family:ui-monospace, monospace;">Memuat model...</span>
         </div>
 
-        <!-- Quick Preset Buttons -->
-        <div style="display:flex; align-items:center; gap:6px; flex-wrap:wrap;">
-          <span style="font-size:11px; font-weight:600; color:var(--mute); margin-right:2px;">Preset Cepat:</span>
-          <button type="button" class="btn btn-sm" onclick="terapkanPresetOrchestra('rekomendasi')" style="font-size:11px; padding:3px 9px; font-weight:700; background:rgba(16, 185, 129, 0.12); color:#047857; border-color:#a7f3d0;" title="Sonnet 4.6 (Nahwu/Syarah) + DeepSeek Flash (Sanad/Takhrij)">
-            ⚡ Rekomendasi Cepat &amp; Presisi
+        <!-- Mode Switcher (Segmented Control Anti-Slop) -->
+        <div style="display:inline-flex; align-items:center; background:var(--surface-subtle); padding:2px; border-radius:7px; border:1px solid var(--border);">
+          <button type="button" id="btn-mode-seragam" class="orch-mode-btn" onclick="setOrchestraModelMode('seragam')" style="font-size:11.5px; font-weight:700; padding:5px 14px; border-radius:5px; border:none; cursor:pointer; background:var(--ink); color:#ffffff; transition:all 0.15s ease;">
+            1 Model untuk Semua Worker
           </button>
-          <button type="button" class="btn btn-sm" onclick="terapkanPresetOrchestra('deep')" style="font-size:11px; padding:3px 9px; font-weight:700; background:rgba(59, 130, 246, 0.12); color:#1d4ed8; border-color:#bfdbfe;" title="Gemini 3.7 Flash High + Claude Opus Thinking">
-            🧠 Deep Reasoning (Turats)
+          <button type="button" id="btn-mode-kustom" class="orch-mode-btn" onclick="setOrchestraModelMode('kustom')" style="font-size:11.5px; font-weight:600; padding:5px 14px; border-radius:5px; border:none; cursor:pointer; background:transparent; color:var(--ink-secondary); transition:all 0.15s ease;">
+            Kustom Per-Worker
           </button>
-          <button type="button" class="btn btn-sm" onclick="terapkanPresetOrchestra('hemat')" style="font-size:11px; padding:3px 9px; font-weight:700; background:rgba(245, 158, 11, 0.12); color:#b45309; border-color:#fde68a;" title="Model Flash Low & Free">
-            💰 Hemat &amp; Ringan
+        </div>
+      </div>
+
+      <!-- Mode 1: 1 Model Seragam Controls (Default) -->
+      <div id="orch-wrap-seragam" style="display:flex; align-items:center; justify-content:space-between; flex-wrap:wrap; gap:12px;">
+        <div style="display:flex; align-items:center; gap:10px; flex:1; min-width:280px;">
+          <label style="font-size:12px; font-weight:600; color:var(--ink-secondary); margin:0; white-space:nowrap;">
+            Model untuk 5 Worker:
+          </label>
+          <select id="orch-global-model-select" onchange="gantiGlobalOrchestraModel(this.value)" style="flex:1; max-width:440px; font-size:12px; font-weight:600; padding:6px 10px; border-radius:6px; border:1px solid var(--border); background:var(--surface); color:var(--ink);">
+            <option value="ag/claude-sonnet-4-6">Claude Sonnet 4.6 (Anthropic · Sangat Teliti &amp; Presisi)</option>
+          </select>
+          <button type="button" class="btn btn-sm" onclick="muatDaftarModelOrchestra(true)" title="Segarkan daftar live model dari 9Router" style="font-size:11.5px; padding:5px 10px;">
+            <svg class="svg-icon svg-icon-sm" viewBox="0 0 24 24"><path d="M21.5 2v6h-6M21.34 15.57a10 10 0 1 1-.57-8.38l5.67-5.67"/></svg>
+            <span>Refresh</span>
           </button>
-          <button type="button" class="btn btn-sm" onclick="muatDaftarModelOrchestra(true)" style="font-size:11px; padding:3px 8px;" title="Refresh daftar live model dari 9Router">
-            🔄 Refresh
+        </div>
+        <div>
+          <span style="font-size:11.5px; color:var(--mute);">Seluruh spesialis memakai model yang sama agar konsisten dan efisien.</span>
+        </div>
+      </div>
+
+      <!-- Mode 2: Kustom Per-Worker Controls (Hidden by default) -->
+      <div id="orch-wrap-kustom" style="display:none; align-items:center; justify-content:space-between; flex-wrap:wrap; gap:10px;">
+        <div style="display:flex; align-items:center; gap:8px; flex-wrap:wrap;">
+          <span style="font-size:11.5px; font-weight:600; color:var(--mute);">Template Kustom:</span>
+          <button type="button" class="btn btn-sm" onclick="terapkanPresetOrchestra('rekomendasi')" style="font-size:11px; padding:4px 10px; font-weight:600;" title="Sonnet 4.6 + DeepSeek Flash">
+            Presisi Standar
+          </button>
+          <button type="button" class="btn btn-sm" onclick="terapkanPresetOrchestra('deep')" style="font-size:11px; padding:4px 10px; font-weight:600;" title="Claude Opus + Gemini">
+            Deep Reasoning Turats
+          </button>
+          <button type="button" class="btn btn-sm" onclick="terapkanPresetOrchestra('hemat')" style="font-size:11px; padding:4px 10px; font-weight:600;" title="Flash Low Ringan">
+            Hemat &amp; Cepat
+          </button>
+        </div>
+        <div>
+          <button type="button" class="btn btn-sm" onclick="muatDaftarModelOrchestra(true)" title="Segarkan daftar live model dari 9Router" style="font-size:11.5px; padding:5px 10px;">
+            <svg class="svg-icon svg-icon-sm" viewBox="0 0 24 24"><path d="M21.5 2v6h-6M21.34 15.57a10 10 0 1 1-.57-8.38l5.67-5.67"/></svg>
+            <span>Refresh</span>
           </button>
         </div>
       </div>
     </div>
 
-    <!-- 5 Kartu Mahasiswa AI (Step by Step Pipeline) -->
+    <!-- 5 Kartu Mahasiswa AI (Step by Step Pipeline - Anti-Slop: Seragam & Rapi) -->
     <div style="display:grid; grid-template-columns:repeat(auto-fit, minmax(215px, 1fr)); gap:12px; margin-bottom:16px;">
       <!-- Worker 1 -->
-      <div class="worker-card" id="orchestra-card-lughawi" style="border-top:3px solid #3b82f6;">
+      <div class="worker-card" id="orchestra-card-lughawi">
         <div class="worker-top">
-          <div class="worker-icon-box" style="background:#eff6ff; color:#2563eb;">
+          <div class="worker-icon-box">
             <svg class="svg-icon svg-icon-md" viewBox="0 0 24 24"><path d="m5 8 6 6"/><path d="m4 14 6-6 2-3"/><path d="M2 5h12"/><path d="M7 2h1"/><path d="m22 22-5-10-5 10"/><path d="M14 18h6"/></svg>
           </div>
-          <div style="flex:1;">
-            <div style="font-size:10px; font-weight:800; color:#2563eb; letter-spacing:0.5px;">STEP 1 · LUGHAH</div>
+          <div style="flex:1; min-width:0;">
+            <div style="font-size:9.5px; font-weight:700; color:var(--mute); letter-spacing:0.06em; font-family:ui-monospace, monospace;">01 · LUGHAH</div>
             <div class="worker-name">Al-Lughawī</div>
             <div class="worker-ar">اللغوي والنحوي</div>
           </div>
         </div>
-        <p class="worker-desc" style="font-size:11px; margin-bottom:8px;">Membedah tarkib nahwu, wazan shorof, dan menyusun terjemahan presisi.</p>
-        <div id="orchestra-pill-lughawi" class="badge-status" style="font-size:11px; justify-content:center; padding:4px;">
+        <p class="worker-desc" style="font-size:11px; margin-bottom:8px; line-height:1.45;">Membedah tarkib nahwu, wazan shorof, dan menyusun terjemahan presisi.</p>
+        <div id="orchestra-pill-lughawi" class="badge-status" style="font-size:11px; justify-content:center; padding:3px; font-family:ui-monospace, monospace;">
           <span class="status-dot"></span> Standby
         </div>
-        <div style="margin-top:10px; border-top:1px dashed var(--border); padding-top:8px;">
-          <div style="font-size:10px; font-weight:700; color:var(--ink-secondary); margin-bottom:3px;">🤖 Model 9Router:</div>
-          <select id="orch-model-lughawi" class="orch-model-select" style="width:100%; font-size:11px; padding:5px 6px; border-radius:6px; border:1px solid var(--border); background:#ffffff; color:var(--ink); font-weight:600;">
-            <option value="ag/claude-sonnet-4-6">Claude Sonnet 4.6 (Rekomendasi)</option>
-          </select>
+        <div class="orch-worker-model-footer" style="margin-top:10px; border-top:1px dashed var(--border); padding-top:8px;">
+          <div class="orch-card-model-preview" id="orch-preview-lughawi" style="font-size:11px; color:var(--mute); display:flex; justify-content:space-between; align-items:center;">
+            <span style="font-weight:500;">Model:</span>
+            <span class="orch-global-model-label" style="font-family:ui-monospace, monospace; font-weight:600; color:var(--ink-secondary); max-width:140px; overflow:hidden; text-overflow:ellipsis; white-space:nowrap;">Claude Sonnet 4.6</span>
+          </div>
+          <div class="orch-card-model-custom" id="orch-custom-lughawi" style="display:none;">
+            <label style="font-size:10px; font-weight:700; color:var(--ink-secondary); margin-bottom:3px;">Model 9Router:</label>
+            <select id="orch-model-lughawi" class="orch-model-select" style="width:100%; font-size:11px; padding:5px 6px; border-radius:6px; border:1px solid var(--border); background:var(--surface); color:var(--ink); font-weight:600;">
+              <option value="ag/claude-sonnet-4-6">Claude Sonnet 4.6</option>
+            </select>
+          </div>
         </div>
       </div>
 
       <!-- Worker 2 -->
-      <div class="worker-card" id="orchestra-card-mukharrij" style="border-top:3px solid #8b5cf6;">
+      <div class="worker-card" id="orchestra-card-mukharrij">
         <div class="worker-top">
-          <div class="worker-icon-box" style="background:#f5f3ff; color:#7c3aed;">
+          <div class="worker-icon-box">
             <svg class="svg-icon svg-icon-md" viewBox="0 0 24 24"><path d="M4 19.5v-15A2.5 2.5 0 0 1 6.5 2H20v20H6.5a2.5 2.5 0 0 1-2.5-2.5Z"/><path d="M6 6h10"/><path d="M6 10h10"/></svg>
           </div>
-          <div style="flex:1;">
-            <div style="font-size:10px; font-weight:800; color:#7c3aed; letter-spacing:0.5px;">STEP 2 · TAKHRIJ</div>
+          <div style="flex:1; min-width:0;">
+            <div style="font-size:9.5px; font-weight:700; color:var(--mute); letter-spacing:0.06em; font-family:ui-monospace, monospace;">02 · TAKHRIJ</div>
             <div class="worker-name">Al-Mukharrij</div>
             <div class="worker-ar">المخرِّج المسند</div>
           </div>
         </div>
-        <p class="worker-desc" style="font-size:11px; margin-bottom:8px;">Melacak nomor hadis &amp; bab di Kutubut Tis'ah, mutāba'āt &amp; syawāhid.</p>
-        <div id="orchestra-pill-mukharrij" class="badge-status" style="font-size:11px; justify-content:center; padding:4px;">
+        <p class="worker-desc" style="font-size:11px; margin-bottom:8px; line-height:1.45;">Melacak nomor hadis &amp; bab di Kutubut Tis'ah, mutāba'āt &amp; syawāhid.</p>
+        <div id="orchestra-pill-mukharrij" class="badge-status" style="font-size:11px; justify-content:center; padding:3px; font-family:ui-monospace, monospace;">
           <span class="status-dot"></span> Standby
         </div>
-        <div style="margin-top:10px; border-top:1px dashed var(--border); padding-top:8px;">
-          <div style="font-size:10px; font-weight:700; color:var(--ink-secondary); margin-bottom:3px;">🤖 Model 9Router:</div>
-          <select id="orch-model-mukharrij" class="orch-model-select" style="width:100%; font-size:11px; padding:5px 6px; border-radius:6px; border:1px solid var(--border); background:#ffffff; color:var(--ink); font-weight:600;">
-            <option value="cbai/deepseek-v4.1-flash">DeepSeek V4.1 Flash (Rekomendasi)</option>
-          </select>
+        <div class="orch-worker-model-footer" style="margin-top:10px; border-top:1px dashed var(--border); padding-top:8px;">
+          <div class="orch-card-model-preview" id="orch-preview-mukharrij" style="font-size:11px; color:var(--mute); display:flex; justify-content:space-between; align-items:center;">
+            <span style="font-weight:500;">Model:</span>
+            <span class="orch-global-model-label" style="font-family:ui-monospace, monospace; font-weight:600; color:var(--ink-secondary); max-width:140px; overflow:hidden; text-overflow:ellipsis; white-space:nowrap;">DeepSeek V4.1 Flash</span>
+          </div>
+          <div class="orch-card-model-custom" id="orch-custom-mukharrij" style="display:none;">
+            <label style="font-size:10px; font-weight:700; color:var(--ink-secondary); margin-bottom:3px;">Model 9Router:</label>
+            <select id="orch-model-mukharrij" class="orch-model-select" style="width:100%; font-size:11px; padding:5px 6px; border-radius:6px; border:1px solid var(--border); background:var(--surface); color:var(--ink); font-weight:600;">
+              <option value="cbai/deepseek-v4.1-flash">DeepSeek V4.1 Flash</option>
+            </select>
+          </div>
         </div>
       </div>
 
       <!-- Worker 3 -->
-      <div class="worker-card" id="orchestra-card-musnid" style="border-top:3px solid #f59e0b;">
+      <div class="worker-card" id="orchestra-card-musnid">
         <div class="worker-top">
-          <div class="worker-icon-box" style="background:#fffbeb; color:#d97706;">
+          <div class="worker-icon-box">
             <svg class="svg-icon svg-icon-md" viewBox="0 0 24 24"><circle cx="18" cy="18" r="3"/><circle cx="6" cy="6" r="3"/><circle cx="6" cy="18" r="3"/><path d="M18 9a9 9 0 0 1-9 9H6"/><path d="M6 6v12"/></svg>
           </div>
-          <div style="flex:1;">
-            <div style="font-size:10px; font-weight:800; color:#d97706; letter-spacing:0.5px;">STEP 3 · MADAR</div>
+          <div style="flex:1; min-width:0;">
+            <div style="font-size:9.5px; font-weight:700; color:var(--mute); letter-spacing:0.06em; font-family:ui-monospace, monospace;">03 · MADAR</div>
             <div class="worker-name">Al-Musnid</div>
             <div class="worker-ar">المسْنِد والعلل</div>
           </div>
         </div>
-        <p class="worker-desc" style="font-size:11px; margin-bottom:8px;">Mendeteksi simpul Madār poros sejati (bukan sahabat) dan pohon sanad.</p>
-        <div id="orchestra-pill-musnid" class="badge-status" style="font-size:11px; justify-content:center; padding:4px;">
+        <p class="worker-desc" style="font-size:11px; margin-bottom:8px; line-height:1.45;">Mendeteksi simpul Madār poros sejati (bukan sahabat) dan silsilah sanad.</p>
+        <div id="orchestra-pill-musnid" class="badge-status" style="font-size:11px; justify-content:center; padding:3px; font-family:ui-monospace, monospace;">
           <span class="status-dot"></span> Standby
         </div>
-        <div style="margin-top:10px; border-top:1px dashed var(--border); padding-top:8px;">
-          <div style="font-size:10px; font-weight:700; color:var(--ink-secondary); margin-bottom:3px;">🤖 Model 9Router:</div>
-          <select id="orch-model-musnid" class="orch-model-select" style="width:100%; font-size:11px; padding:5px 6px; border-radius:6px; border:1px solid var(--border); background:#ffffff; color:var(--ink); font-weight:600;">
-            <option value="cbai/deepseek-v4.1-flash">DeepSeek V4.1 Flash (Rekomendasi)</option>
-          </select>
+        <div class="orch-worker-model-footer" style="margin-top:10px; border-top:1px dashed var(--border); padding-top:8px;">
+          <div class="orch-card-model-preview" id="orch-preview-musnid" style="font-size:11px; color:var(--mute); display:flex; justify-content:space-between; align-items:center;">
+            <span style="font-weight:500;">Model:</span>
+            <span class="orch-global-model-label" style="font-family:ui-monospace, monospace; font-weight:600; color:var(--ink-secondary); max-width:140px; overflow:hidden; text-overflow:ellipsis; white-space:nowrap;">DeepSeek V4.1 Flash</span>
+          </div>
+          <div class="orch-card-model-custom" id="orch-custom-musnid" style="display:none;">
+            <label style="font-size:10px; font-weight:700; color:var(--ink-secondary); margin-bottom:3px;">Model 9Router:</label>
+            <select id="orch-model-musnid" class="orch-model-select" style="width:100%; font-size:11px; padding:5px 6px; border-radius:6px; border:1px solid var(--border); background:var(--surface); color:var(--ink); font-weight:600;">
+              <option value="cbai/deepseek-v4.1-flash">DeepSeek V4.1 Flash</option>
+            </select>
+          </div>
         </div>
       </div>
 
       <!-- Worker 4 -->
-      <div class="worker-card" id="orchestra-card-syarih" style="border-top:3px solid #ec4899;">
+      <div class="worker-card" id="orchestra-card-syarih">
         <div class="worker-top">
-          <div class="worker-icon-box" style="background:#fdf2f8; color:#db2777;">
+          <div class="worker-icon-box">
             <svg class="svg-icon svg-icon-md" viewBox="0 0 24 24"><path d="M20.24 12.24a6 6 0 0 0-8.49-8.49L5 10.5V19h8.5z"/><line x1="16" y1="8" x2="2" y2="22"/><line x1="17.5" y1="15" x2="9" y2="15"/></svg>
           </div>
-          <div style="flex:1;">
-            <div style="font-size:10px; font-weight:800; color:#db2777; letter-spacing:0.5px;">STEP 4 · SYARAH</div>
+          <div style="flex:1; min-width:0;">
+            <div style="font-size:9.5px; font-weight:700; color:var(--mute); letter-spacing:0.06em; font-family:ui-monospace, monospace;">04 · SYARAH</div>
             <div class="worker-name">Asy-Syāriḥ</div>
             <div class="worker-ar">الشارح الفقيه</div>
           </div>
         </div>
-        <p class="worker-desc" style="font-size:11px; margin-bottom:8px;">Mengekstrak asbābul wurūd, fawā'id fiqhiyyah, dan adab dari syarah.</p>
-        <div id="orchestra-pill-syarih" class="badge-status" style="font-size:11px; justify-content:center; padding:4px;">
+        <p class="worker-desc" style="font-size:11px; margin-bottom:8px; line-height:1.45;">Mengekstrak asbābul array, fawā'id fiqhiyyah, dan adab dari syarah.</p>
+        <div id="orchestra-pill-syarih" class="badge-status" style="font-size:11px; justify-content:center; padding:3px; font-family:ui-monospace, monospace;">
           <span class="status-dot"></span> Standby
         </div>
-        <div style="margin-top:10px; border-top:1px dashed var(--border); padding-top:8px;">
-          <div style="font-size:10px; font-weight:700; color:var(--ink-secondary); margin-bottom:3px;">🤖 Model 9Router:</div>
-          <select id="orch-model-syarih" class="orch-model-select" style="width:100%; font-size:11px; padding:5px 6px; border-radius:6px; border:1px solid var(--border); background:#ffffff; color:var(--ink); font-weight:600;">
-            <option value="ag/claude-sonnet-4-6">Claude Sonnet 4.6 (Rekomendasi)</option>
-          </select>
+        <div class="orch-worker-model-footer" style="margin-top:10px; border-top:1px dashed var(--border); padding-top:8px;">
+          <div class="orch-card-model-preview" id="orch-preview-syarih" style="font-size:11px; color:var(--mute); display:flex; justify-content:space-between; align-items:center;">
+            <span style="font-weight:500;">Model:</span>
+            <span class="orch-global-model-label" style="font-family:ui-monospace, monospace; font-weight:600; color:var(--ink-secondary); max-width:140px; overflow:hidden; text-overflow:ellipsis; white-space:nowrap;">Claude Sonnet 4.6</span>
+          </div>
+          <div class="orch-card-model-custom" id="orch-custom-syarih" style="display:none;">
+            <label style="font-size:10px; font-weight:700; color:var(--ink-secondary); margin-bottom:3px;">Model 9Router:</label>
+            <select id="orch-model-syarih" class="orch-model-select" style="width:100%; font-size:11px; padding:5px 6px; border-radius:6px; border:1px solid var(--border); background:var(--surface); color:var(--ink); font-weight:600;">
+              <option value="ag/claude-sonnet-4-6">Claude Sonnet 4.6</option>
+            </select>
+          </div>
         </div>
       </div>
 
       <!-- Worker 5 -->
-      <div class="worker-card" id="orchestra-card-muhaqqiq" style="border-top:3px solid #10b981;">
+      <div class="worker-card" id="orchestra-card-muhaqqiq">
         <div class="worker-top">
-          <div class="worker-icon-box" style="background:#ecfdf5; color:#059669;">
+          <div class="worker-icon-box">
             <svg class="svg-icon svg-icon-md" viewBox="0 0 24 24"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/><path d="m9 12 2 2 4-4"/></svg>
           </div>
-          <div style="flex:1;">
-            <div style="font-size:10px; font-weight:800; color:#059669; letter-spacing:0.5px;">STEP 5 · AUDIT &amp; JSON</div>
+          <div style="flex:1; min-width:0;">
+            <div style="font-size:9.5px; font-weight:700; color:var(--mute); letter-spacing:0.06em; font-family:ui-monospace, monospace;">05 · AUDIT</div>
             <div class="worker-name">Al-Muḥaqqiq</div>
             <div class="worker-ar">المحقِّق الجامع</div>
           </div>
         </div>
-        <p class="worker-desc" style="font-size:11px; margin-bottom:8px;">Audit silang, vonis derajat hukum akhir, dan simpan ke file terpadu.</p>
-        <div id="orchestra-pill-muhaqqiq" class="badge-status" style="font-size:11px; justify-content:center; padding:4px;">
+        <p class="worker-desc" style="font-size:11px; margin-bottom:8px; line-height:1.45;">Audit silang, vonis derajat hukum akhir, dan kompilasi data terpadu.</p>
+        <div id="orchestra-pill-muhaqqiq" class="badge-status" style="font-size:11px; justify-content:center; padding:3px; font-family:ui-monospace, monospace;">
           <span class="status-dot"></span> Standby
         </div>
-        <div style="margin-top:10px; border-top:1px dashed var(--border); padding-top:8px;">
-          <div style="font-size:10px; font-weight:700; color:var(--ink-secondary); margin-bottom:3px;">🤖 Model 9Router:</div>
-          <select id="orch-model-muhaqqiq" class="orch-model-select" style="width:100%; font-size:11px; padding:5px 6px; border-radius:6px; border:1px solid var(--border); background:#ffffff; color:var(--ink); font-weight:600;">
-            <option value="ag/claude-sonnet-4-6">Claude Sonnet 4.6 (Rekomendasi)</option>
-          </select>
+        <div class="orch-worker-model-footer" style="margin-top:10px; border-top:1px dashed var(--border); padding-top:8px;">
+          <div class="orch-card-model-preview" id="orch-preview-muhaqqiq" style="font-size:11px; color:var(--mute); display:flex; justify-content:space-between; align-items:center;">
+            <span style="font-weight:500;">Model:</span>
+            <span class="orch-global-model-label" style="font-family:ui-monospace, monospace; font-weight:600; color:var(--ink-secondary); max-width:140px; overflow:hidden; text-overflow:ellipsis; white-space:nowrap;">Claude Sonnet 4.6</span>
+          </div>
+          <div class="orch-card-model-custom" id="orch-custom-muhaqqiq" style="display:none;">
+            <label style="font-size:10px; font-weight:700; color:var(--ink-secondary); margin-bottom:3px;">Model 9Router:</label>
+            <select id="orch-model-muhaqqiq" class="orch-model-select" style="width:100%; font-size:11px; padding:5px 6px; border-radius:6px; border:1px solid var(--border); background:var(--surface); color:var(--ink); font-weight:600;">
+              <option value="ag/claude-sonnet-4-6">Claude Sonnet 4.6</option>
+            </select>
+          </div>
         </div>
       </div>
     </div>
@@ -3685,6 +3751,7 @@ let ORCHESTRA_POLL_TIMER = null;
 let ORCHESTRA_PAGE = 1;
 let CURRENT_ORCH_DETAIL = null;
 let ORCHESTRA_LIVE_MODELS = null;
+let ORCHESTRA_MODEL_MODE = localStorage.getItem('orch_model_mode') || 'seragam';
 
 const ORCHESTRA_DEFAULT_MODELS = {
   lughawi: "ag/claude-sonnet-4-6",
@@ -3718,6 +3785,78 @@ const ORCHESTRA_PRESETS = {
   }
 };
 
+function setOrchestraModelMode(mode){
+  ORCHESTRA_MODEL_MODE = mode;
+  localStorage.setItem('orch_model_mode', mode);
+
+  const btnSeragam = document.getElementById('btn-mode-seragam');
+  const btnKustom = document.getElementById('btn-mode-kustom');
+  const wrapSeragam = document.getElementById('orch-wrap-seragam');
+  const wrapKustom = document.getElementById('orch-wrap-kustom');
+
+  if(mode === 'seragam'){
+    if(btnSeragam){
+      btnSeragam.style.background = 'var(--ink)';
+      btnSeragam.style.color = '#ffffff';
+      btnSeragam.style.fontWeight = '700';
+    }
+    if(btnKustom){
+      btnKustom.style.background = 'transparent';
+      btnKustom.style.color = 'var(--ink-secondary)';
+      btnKustom.style.fontWeight = '600';
+    }
+    if(wrapSeragam) wrapSeragam.style.display = 'flex';
+    if(wrapKustom) wrapKustom.style.display = 'none';
+
+    document.querySelectorAll('.orch-card-model-preview').forEach(el => el.style.display = 'flex');
+    document.querySelectorAll('.orch-card-model-custom').forEach(el => el.style.display = 'none');
+
+    const gSel = document.getElementById('orch-global-model-select');
+    if(gSel) gantiGlobalOrchestraModel(gSel.value);
+  } else {
+    if(btnSeragam){
+      btnSeragam.style.background = 'transparent';
+      btnSeragam.style.color = 'var(--ink-secondary)';
+      btnSeragam.style.fontWeight = '600';
+    }
+    if(btnKustom){
+      btnKustom.style.background = 'var(--ink)';
+      btnKustom.style.color = '#ffffff';
+      btnKustom.style.fontWeight = '700';
+    }
+    if(wrapSeragam) wrapSeragam.style.display = 'none';
+    if(wrapKustom) wrapKustom.style.display = 'flex';
+
+    document.querySelectorAll('.orch-card-model-preview').forEach(el => el.style.display = 'none');
+    document.querySelectorAll('.orch-card-model-custom').forEach(el => el.style.display = 'block');
+  }
+}
+
+function gantiGlobalOrchestraModel(modelId){
+  if(!modelId) return;
+  localStorage.setItem('orch_global_model', modelId);
+
+  const gSel = document.getElementById('orch-global-model-select');
+  let modelName = modelId;
+  if(gSel && gSel.selectedOptions && gSel.selectedOptions[0]){
+    modelName = gSel.selectedOptions[0].textContent.split('(')[0].trim();
+  }
+
+  const workers = ['lughawi', 'mukharrij', 'musnid', 'syarih', 'muhaqqiq'];
+  for(const wid of workers){
+    const sel = document.getElementById('orch-model-' + wid);
+    if(sel){
+      sel.value = modelId;
+      localStorage.setItem('orch_model_' + wid, modelId);
+    }
+  }
+
+  document.querySelectorAll('.orch-global-model-label').forEach(el => {
+    el.textContent = modelName;
+    el.title = modelId;
+  });
+}
+
 function terapkanPresetOrchestra(presetKey){
   const preset = ORCHESTRA_PRESETS[presetKey];
   if(!preset) return;
@@ -3729,11 +3868,11 @@ function terapkanPresetOrchestra(presetKey){
     }
   }
   const labelMap = {
-    rekomendasi: 'Rekomendasi Cepat & Presisi (Sonnet + DeepSeek)',
+    rekomendasi: 'Presisi Standar (Sonnet + DeepSeek)',
     deep: 'Deep Reasoning Turats (Claude Opus + Gemini)',
-    hemat: 'Hemat & Ringan (Flash Low)'
+    hemat: 'Hemat & Cepat (Flash Low)'
   };
-  alert('Preset ' + (labelMap[presetKey] || presetKey) + ' berhasil diterapkan ke 5 AI worker!');
+  alert('Template ' + (labelMap[presetKey] || presetKey) + ' berhasil diterapkan ke 5 AI worker!');
 }
 
 function renderOrchestraModelOptions(modelsData){
@@ -3767,6 +3906,16 @@ function renderOrchestraModelOptions(modelsData){
     }
   }
 
+  // 1. Render dropdown model seragam (Global)
+  const gSel = document.getElementById('orch-global-model-select');
+  if(gSel){
+    const prevGlobal = gSel.value || localStorage.getItem('orch_global_model') || "ag/claude-sonnet-4-6";
+    gSel.innerHTML = html;
+    gSel.value = prevGlobal;
+    gantiGlobalOrchestraModel(prevGlobal);
+  }
+
+  // 2. Render dropdown per-worker (Kustom)
   const workers = ['lughawi', 'mukharrij', 'musnid', 'syarih', 'muhaqqiq'];
   for(const wid of workers){
     const sel = document.getElementById('orch-model-' + wid);
@@ -3779,13 +3928,15 @@ function renderOrchestraModelOptions(modelsData){
       };
     }
   }
+
+  // 3. Sinkronisasi mode tampilan
+  setOrchestraModelMode(ORCHESTRA_MODEL_MODE);
 }
 
 function muatDaftarModelOrchestra(forceRefresh = false){
   const badge = document.getElementById('orch-model-count-badge');
   if(badge) badge.textContent = 'Memuat model 9Router...';
 
-  // Render opsi default langsung agar instan tanpa jeda
   renderOrchestraModelOptions(ORCHESTRA_LIVE_MODELS);
 
   fetch('/api/ai_models' + (forceRefresh ? '?refresh=1' : ''))
@@ -3895,13 +4046,25 @@ function mulaiOrkestra(){
     return;
   }
 
-  const customModels = {
-    lughawi: (document.getElementById('orch-model-lughawi') || {}).value || '',
-    mukharrij: (document.getElementById('orch-model-mukharrij') || {}).value || '',
-    musnid: (document.getElementById('orch-model-musnid') || {}).value || '',
-    syarih: (document.getElementById('orch-model-syarih') || {}).value || '',
-    muhaqqiq: (document.getElementById('orch-model-muhaqqiq') || {}).value || '',
-  };
+  let customModels = {};
+  if(ORCHESTRA_MODEL_MODE === 'seragam'){
+    const gModel = (document.getElementById('orch-global-model-select') || {}).value || 'ag/claude-sonnet-4-6';
+    customModels = {
+      lughawi: gModel,
+      mukharrij: gModel,
+      musnid: gModel,
+      syarih: gModel,
+      muhaqqiq: gModel
+    };
+  } else {
+    customModels = {
+      lughawi: (document.getElementById('orch-model-lughawi') || {}).value || '',
+      mukharrij: (document.getElementById('orch-model-mukharrij') || {}).value || '',
+      musnid: (document.getElementById('orch-model-musnid') || {}).value || '',
+      syarih: (document.getElementById('orch-model-syarih') || {}).value || '',
+      muhaqqiq: (document.getElementById('orch-model-muhaqqiq') || {}).value || '',
+    };
+  }
 
   fetch('/api/orchestra/start', {
     method: 'POST',
