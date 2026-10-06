@@ -4618,6 +4618,9 @@ function renderOrchModalContent(tab){
     const madar = s.madar_sanad || {};
     const rantai = s.rantai_jalur_utama || [];
     const jalurSingkat = s.jalur_transmisi_singkat || '';
+    const pohon = s.pohon_sanad || {};
+    const cabang = pohon.cabang_jalur || [];
+
     html = `
       <!-- Madar Poros (Clean Card, No Rainbow/Yellow Background) -->
       <div style="background:#ffffff; border:1px solid var(--border); border-radius:8px; padding:16px; margin-bottom:14px;">
@@ -4642,8 +4645,34 @@ function renderOrchModalContent(tab){
         </div>
       ` : ''}
 
+      <!-- Visualisasi Bahan Pohon Sanad (Tasyjir as-Sanad) -->
+      <div style="background:#ffffff; border:1px solid var(--border); border-radius:8px; padding:14px 16px; margin-bottom:14px;">
+        <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:10px; flex-wrap:wrap; gap:8px;">
+          <div style="font-size:11px; font-weight:700; color:#64748b; text-transform:uppercase; letter-spacing:0.05em;">🌲 Bahan Struktur Pohon Sanad (Tasyjīr as-Sanad)</div>
+          <span style="font-size:10.5px; font-weight:600; background:#f1f5f9; color:#475569; padding:2px 8px; border-radius:4px; border:1px solid #e2e8f0;">Siap Visualisasi Silsilah</span>
+        </div>
+        
+        <div style="display:flex; flex-direction:column; gap:8px;">
+          ${(cabang.length > 0) ? cabang.map((cb, idx) => `
+            <div style="background:#f8fafc; border:1px solid #e2e8f0; border-radius:6px; padding:10px 12px; font-size:12px;">
+              <div style="font-weight:700; color:#0f172a; margin-bottom:4px;">Cabang ${idx+1}: ${esc(cb.kitab || '-')}</div>
+              <div style="color:#475569; line-height:1.6; font-family:ui-monospace, monospace; font-size:11.5px;">
+                ${(cb.jalur_dari_madar || []).map(p => esc(p)).join(' ➔ ')}
+              </div>
+            </div>
+          `).join('') : `
+            <div style="background:#f8fafc; border:1px solid #e2e8f0; border-radius:6px; padding:10px 12px; font-size:12px; color:#475569; line-height:1.6;">
+              <strong style="color:#0f172a;">Jalur Rantai Utama Pohon Sanad:</strong><br>
+              <div style="font-family:ui-monospace, monospace; font-size:11.5px; margin-top:4px;">
+                ${(rantai.length > 0) ? rantai.map(r => esc(r.nama || '')).join(' ➔ ') : 'Jalur transmisi sanad utama.'}
+              </div>
+            </div>
+          `}
+        </div>
+      </div>
+
       <div>
-        <h4 style="margin:0 0 8px; font-size:13px; font-weight:700; color:var(--ink);">Rekonstruksi Pohon Transmisi Utama (${rantai.length} Tingkatan):</h4>
+        <h4 style="margin:0 0 8px; font-size:13px; font-weight:700; color:var(--ink);">Tingkatan Transmisi Perawi (${rantai.length} Level):</h4>
         <div style="display:flex; flex-direction:column; gap:6px;">
           ${(rantai.length > 0) ? rantai.map((r, i) => `
             <div style="display:flex; align-items:center; gap:10px; background:#ffffff; border:1px solid var(--border); border-radius:6px; padding:8px 12px;">
@@ -4663,12 +4692,16 @@ function renderOrchModalContent(tab){
     const ks = sy.kitab_syarah_utama || {};
     const fFiqih = sy.fawaid_fiqhiyyah || [];
     const fTarbiyah = sy.fawaid_tarbawiyyah || [];
+    const platf = ks.platform_sumber || (String(ks.jilid_halaman||'').includes('Dorar') ? 'Dorar.net' : String(ks.jilid_halaman||'').includes('Alminasa') ? 'Alminasa.ai' : String(ks.jilid_halaman||'').includes('Syāmilah') ? 'Maktabah Syāmilah' : 'Turāts Digital');
     html = `
-      <!-- Kitab Syarah Mu'tamad Utama (Clean Architectural Header, No Pink Left Border) -->
+      <!-- Kitab Syarah Mu'tamad Utama (Multi-Platform: Web Dorar.net, Alminasa.ai, Maktabah Syamilah) -->
       <div style="background:#ffffff; border:1px solid var(--border); border-radius:8px; padding:16px; margin-bottom:14px;">
         <div style="display:flex; justify-content:space-between; align-items:flex-start; flex-wrap:wrap; gap:8px;">
           <div>
-            <div style="font-size:11px; font-weight:700; color:#64748b; text-transform:uppercase; letter-spacing:0.05em;">Kitab Syarah Mu'tamad Utama</div>
+            <div style="display:flex; align-items:center; gap:6px;">
+              <div style="font-size:11px; font-weight:700; color:#64748b; text-transform:uppercase; letter-spacing:0.05em;">Kitab Syarah Mu'tamad Utama</div>
+              <span style="font-size:10px; font-weight:700; background:#f1f5f9; color:#334155; padding:1px 6px; border-radius:4px; border:1px solid #e2e8f0;">${esc(platf)}</span>
+            </div>
             <div style="font-size:15px; font-weight:800; color:var(--ink); margin-top:2px;">
               ${esc(ks.nama_kitab || 'Kitab Syarah Turats')}
             </div>
@@ -4678,7 +4711,7 @@ function renderOrchModalContent(tab){
           </div>
           <div style="text-align:right;">
             <span style="font-size:11px; font-weight:700; background:#f1f5f9; color:#334155; padding:3px 8px; border-radius:4px; border:1px solid #e2e8f0; font-family:ui-monospace, monospace;">
-              ${esc(ks.jilid_halaman || 'Maktabah Syamilah')}
+              ${esc(ks.jilid_halaman || 'Rujukan Digital')}
             </span>
             ${ks.nama_bab ? `<div style="font-size:11.5px; font-weight:600; color:#64748b; margin-top:4px;">${esc(ks.nama_bab)}</div>` : ''}
           </div>

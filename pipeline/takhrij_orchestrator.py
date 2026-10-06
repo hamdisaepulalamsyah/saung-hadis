@@ -429,12 +429,14 @@ def execute_worker_musnid(cfg, hadis_row, mukharrij_result, custom_model=None):
     sanad_raw = hadis_row.get("sanad", "")
     mukhrij_list = mukharrij_result.get("katalog_mukhrij", [])
 
-    prompt = f"""Kamu adalah Al-Musnid, pakar rekonstruksi silsilah sanad dan pendeteksi titik temu poros (Madār al-Ḥadīts) Saung Hadis.
+    prompt = f"""Kamu adalah Al-Musnid, pakar rekonstruksi silsilah sanad, pendeteksi titik temu poros (Madār al-Ḥadīts), dan perancang bahan Pohon Sanad (Tasyjīr al-Isnād) Saung Hadis.
 Tugasmu:
 1. Temukan siapa simpul **Madār al-Ḥadīts** sejati (perawi poros tempat memancarnya cabang transmisi ke banyak murid).
-   PERHATIAN METODOLOGI 'ILAL: Sahabat Nabi (seperti Umar, Abu Hurairah) BUKANLAH Madar! Sahabat adalah puncak penerima wahyu. Madar adalah perawi (biasanya Tabi'in/Atba'ut Tabi'in, misal Yahya bin Sa'id, Az-Zuhri, Qatadah, Al-A'masy) tempat hadis mulai menyebar luas.
+   PERHATIAN METODOLOGI 'ILAL: Sahabat Nabi (seperti Umar, Abu Hurairah) BUKANLAH Madar! Sahabat adalah puncak penerima wahyu. Madar adalah perawi (biasanya Tabi'in/Atba'ut Tabi'in, misal Yahya bin Sa'id, Az-Zuhri, Qatadah, Syu'bah, Al-A'masy) tempat hadis mulai menyebar luas.
 2. Jelaskan alasan ilmiah mengapa perawi tersebut menjadi Madar.
-3. Rekonstruksi alur rantai transmisi lengkap dari Rasulullah ﷺ hingga para imam pencatat kitab.
+3. Rancang **Bahan Baku Pohon Sanad (Tasyjīr as-Sanad)** lengkap:
+   - Rantai jalur utama dari Rasulullah ﷺ hingga perawi madar dan mukhrij.
+   - Cabang-cabang transmisi perawi dari Madar menuju masing-masing kitab induk (misal: cabang ke al-Bukhari, cabang ke Muslim, cabang ke Abu Dawud, dll).
 4. Buat skema string ringkas satu baris pada 'jalur_transmisi_singkat'.
 
 {BASE_SYSTEM_GUIDANCE}
@@ -451,7 +453,7 @@ KEMBALIKAN DALAM FORMAT JSON VALID:
     "nama_madar": "Nama Perawi Madar ALA-LC",
     "nama_ar": "الاسم بالعربية",
     "thabaqah": "Ṣighār at-Tābi‘īn / Atbā‘ut Tābi‘īn",
-    "wilayah": "Madinah / Kufah / Bashrah",
+    "wilayah": "Madinah / Kufah / Bashrah / Syam",
     "alasan_ilmiah": "Penjelasan mengapa beliau adalah titik temu periwayatan",
     "status_keaslian": "Madār Ṣaḥīḥ (Poros Shahih)"
   }},
@@ -460,7 +462,21 @@ KEMBALIKAN DALAM FORMAT JSON VALID:
     {{"thabaqah": "Nabi", "nama": "Rasulullah ﷺ"}},
     {{"thabaqah": "Sahabat", "nama": "... (raḍiyallāhu ‘anhu)"}},
     {{"thabaqah": "Madar", "nama": "..."}}
-  ]
+  ],
+  "pohon_sanad": {{
+    "poros_madar": "Nama Lengkap Perawi Madar",
+    "akar_sanad": ["Rasulullah ﷺ", "Nama Sahabat", "Nama Tabi'in"],
+    "cabang_jalur": [
+      {{
+        "kitab": "Ṣaḥīḥ al-Bukhārī No. ...",
+        "jalur_dari_madar": ["Nama Madar", "Murid Madar A", "Guru Bukhari", "Al-Bukhārī"]
+      }},
+      {{
+        "kitab": "Ṣaḥīḥ Muslim No. ...",
+        "jalur_dari_madar": ["Nama Madar", "Murid Madar B", "Guru Muslim", "Muslim"]
+      }}
+    ]
+  }}
 }}
 """
     messages = [{"role": "user", "content": prompt}]
@@ -477,13 +493,17 @@ def execute_worker_syarih(cfg, hadis_row, lughawi_result, custom_model=None):
     kitab_asal = hadis_row.get("kitab", "Kutubut Tis'ah")
     no_asal = hadis_row.get("no", "")
 
-    prompt = f"""Kamu adalah Asy-Syāriḥ al-Faqīh, pakar syarah hadis turats dan istinbāṭ fawā'id ilmiah Saung Hadis berstandar Alminasa.ai, Dorar, dan Maktabah Syamilah.
+    prompt = f"""Kamu adalah Asy-Syāriḥ al-Faqīh, pakar syarah hadis turats dan istinbāṭ fawā'id ilmiah Saung Hadis dengan basis data multi-sumber (Web Dorar.net, Alminasa.ai, Islamweb, Maktabah Syamilah, serta naskah cetak turats mu'tamad).
 Tugasmu:
-1. Cantumkan rujukan Kitab Syarah Mu'tamad Utama yang membedah hadis ini (misal: Fatḥ al-Bārī bi-Syarḥ Ṣaḥīḥ al-Bukhārī karya Al-Ḥāfiẓ Ibn Ḥajar untuk riwayat al-Bukhārī, al-Minhāj karya Al-Imām an-Nawawī untuk Muslim, ‘Awnul Ma'būd untuk Abu Dawud, Tuḥfatul Aḥwadhī untuk Tirmidzi).
-2. Sebutkan secara presisi: Nama Kitab Asli (Arab & Latin), Nama Penulis Pensyarah & Tahun Wafat, Jilid/Juz dan Halaman acuan Maktabah Syamilah, serta Nama Kitāb & Bāb dalam kitab syarah.
+1. Cantumkan rujukan Kitab Syarah Mu'tamad Utama yang membedah hadis ini (misal: Fatḥ al-Bārī bi-Syarḥ Ṣaḥīḥ al-Bukhārī karya Al-Ḥāfiẓ Ibn Ḥajar untuk riwayat al-Bukhārī, al-Minhāj karya Al-Imām an-Nawawī untuk Muslim, ‘Awnul Ma'būd untuk Abu Dawud, Tuḥfatul Aḥwadhī untuk Tirmidzi, dll).
+2. Sebutkan secara presisi:
+   - Nama Kitab Asli (Arab & Latin).
+   - Nama Penulis Pensyarah & Tahun Wafat.
+   - Platform & Lokasi Rujukan: boleh dari Web (Dorar.net, Alminasa.ai, Islamweb), aplikasi Maktabah Syamilah (Juz & Halaman), atau naskah cetak mu'tamad.
+   - Nama Kitāb & Bāb dalam kitab syarah.
 3. Uraikan Asbāb al-Wurūd (latar belakang historis sabda Rasulullah ﷺ) berdasarkan riwayat shahih.
-4. Ekstrak Fawā'id Fiqhiyyah (ketentuan hukum syariat praktis, halal/haram/wajib/sunnah/makruh, rukun, syarat sah, kaidah ushul fiqih, dan fatwa para imam madzhab mu'tabar). Wajib sebutkan rujukan spesifik (nama kitab pensyarah dan juz/halaman) pada setiap butir! Minimal 3 hingga 6 butir.
-5. Ekstrak Fawā'id Tarbawiyyah & Adab (hikmah tazkiyatun nufus, adab, akhlak mulia, dan pelajaran hidup praktis). Wajib sebutkan rujukan spesifik! Minimal 3 hingga 6 butir.
+4. Ekstrak Fawā'id Fiqhiyyah (ketentuan hukum syariat praktis, halal/haram/wajib/sunnah/makruh, rukun, syarat sah, kaidah ushul fiqih, dan fatwa para imam madzhab mu'tabar). Wajib sebutkan rujukan spesifik (nama kitab pensyarah, portal web / juz dan halaman) pada setiap butir! Minimal 3 hingga 6 butir.
+5. Ekstrak Fawā'id Tarbawiyyah & Adab (hikmah tazkiyatun nufus, adab, akhlak mulia, dan pelajaran hidup praktis). Wajib sebutkan rujukan spesifik (Dorar.net / Alminasa.ai / Syamilah / Kitab)! Minimal 3 hingga 6 butir.
 
 {BASE_SYSTEM_GUIDANCE}
 
@@ -499,7 +519,8 @@ KEMBALIKAN DALAM FORMAT JSON VALID:
   "kitab_syarah_utama": {{
     "nama_kitab": "Nama Lengkap Kitab Syarah (Arab & Latin)",
     "pensyarah": "Nama Lengkap Ulama Pensyarah & Wafat (contoh: Al-Ḥāfiẓ Ibn Ḥajar al-‘Asqalānī raḥimahullāh, wafat 852 H)",
-    "jilid_halaman": "Juz ... Halaman ... (Al-Maktabah al-Syamilah)",
+    "platform_sumber": "Dorar.net / Alminasa.ai / Maktabah Syāmilah / Naskah Cetak",
+    "jilid_halaman": "Dorar.net (Syarah No. ...) / Maktabah Syāmilah (Juz ... Hal. ...) / Alminasa.ai",
     "nama_bab": "Kitāb ... — Bāb ...",
     "uraian_makna_global": "Intisari syarah pensyarah terhadap hadis ini secara menyeluruh..."
   }},
@@ -508,14 +529,14 @@ KEMBALIKAN DALAM FORMAT JSON VALID:
     {{
       "judul": "Judul Ketetapan Hukum Fiqih",
       "penjelasan": "Uraian hukum syariat, madzhab mu'tabar, dan dalil istinbath...",
-      "rujukan_syarah": "Fatḥ al-Bārī (Juz ... Hal. ...)"
+      "rujukan_syarah": "Fatḥ al-Bārī (Dorar.net / Maktabah Syāmilah Juz ... Hal. ...)"
     }}
   ],
   "fawaid_tarbawiyyah": [
     {{
       "judul": "Judul Pelajaran Adab & Akhlak",
       "penjelasan": "Uraian hikmah tazkiyatun nufus dan adab amaliyah...",
-      "rujukan_syarah": "Syarḥ Ṣaḥīḥ Muslim li an-Nawawī (Juz ... Hal. ...)"
+      "rujukan_syarah": "Syarḥ Ṣaḥīḥ Muslim li an-Nawawī (Alminasa.ai / Syāmilah Juz ... Hal. ...)"
     }}
   ]
 }}
@@ -977,6 +998,7 @@ def apply_orchestra_to_master(hadis_id=None):
             rj["status"] = status_hukum
             rj["syarah_utama"] = ks
             rj["rijal"] = rec.get("rijal")
+            rj["pohon_sanad"] = rec.get("sanad", {}).get("pohon_sanad")
             rj["takhrij_orchestra"] = {
                 "madar": rec.get("sanad", {}).get("madar_sanad", {}),
                 "mukhrij_count": len(rec.get("takhrij", {}).get("katalog_mukhrij", [])),
