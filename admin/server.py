@@ -4219,8 +4219,10 @@ function renderOrchModalContent(tab){
   } else if(tab === 'takhrij'){
     const t = rec.takhrij || {};
     const kList = t.katalog_mukhrij || [];
+    const mutabaat = t.mutabaat || [];
+    const syawahid = t.syawahid || [];
     html = `
-      <h4 style="margin:0 0 8px; font-size:13px; font-weight:700;">Daftar Mukhrij di Kutubut Tis'ah (${kList.length} Kitab):</h4>
+      <h4 style="margin:0 0 8px; font-size:13px; font-weight:700; color:var(--ink);">Daftar Mukhrij di Kutubut Tis'ah (${kList.length} Kitab):</h4>
       <div style="display:grid; grid-template-columns:repeat(auto-fit, minmax(220px, 1fr)); gap:8px; margin-bottom:16px;">
         ${kList.map(k => `
           <div style="border:1px solid var(--border); border-radius:8px; padding:10px 12px; background:#fff; border-left:3px solid #7c3aed;">
@@ -4230,28 +4232,93 @@ function renderOrchModalContent(tab){
           </div>
         `).join('')}
       </div>
-      <div style="margin-bottom:12px;">
-        <h4 style="margin:0 0 6px; font-size:13px; font-weight:700;">Jalur Mutāba'āt:</h4>
-        <pre style="background:var(--surface-subtle); padding:10px; border-radius:6px; font-size:12px; border:1px solid var(--border); white-space:pre-wrap;">${JSON.stringify(t.mutabaat || [], null, 2)}</pre>
+
+      <div style="margin-bottom:16px;">
+        <h4 style="margin:0 0 8px; font-size:13px; font-weight:700; color:var(--ink);">Jalur Mutāba'āt (${mutabaat.length} Riwayat Pendukung Guru):</h4>
+        <div style="display:flex; flex-direction:column; gap:8px;">
+          ${(mutabaat.length > 0) ? mutabaat.map(m => `
+            <div style="background:#fff; border:1px solid var(--border); border-radius:8px; padding:10px 14px; display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:8px;">
+              <div style="display:flex; align-items:center; gap:8px; font-size:12.5px;">
+                <span style="font-weight:700; color:var(--ink);">${esc(m.perawi_murid || '-')}</span>
+                <span style="color:var(--mute); font-size:11px;">➔ periwayatan dari</span>
+                <span style="font-weight:700; color:#6d28d9; background:#f5f3ff; padding:2px 8px; border-radius:4px;">${esc(m.guru_poros || '-')}</span>
+              </div>
+              <span style="font-size:11px; font-weight:700; padding:2px 8px; border-radius:4px; ${String(m.jenis||'').toLowerCase().includes('tammah') ? 'background:#ecfdf5; color:#047857; border:1px solid #a7f3d0;' : 'background:#f1f5f9; color:#475569; border:1px solid #cbd5e1;'}">
+                ${esc(m.jenis || 'Mutāba\'ah')}
+              </span>
+            </div>
+          `).join('') : '<div style="color:var(--mute); font-size:12px; font-style:italic;">Tidak ada mutāba\'ah khusus yang teridentifikasi.</div>'}
+        </div>
       </div>
+
       <div>
-        <h4 style="margin:0 0 6px; font-size:13px; font-weight:700;">Jalur Syawāhid:</h4>
-        <pre style="background:var(--surface-subtle); padding:10px; border-radius:6px; font-size:12px; border:1px solid var(--border); white-space:pre-wrap;">${JSON.stringify(t.syawahid || [], null, 2)}</pre>
+        <h4 style="margin:0 0 8px; font-size:13px; font-weight:700; color:var(--ink);">Jalur Syawāhid (${syawahid.length} Riwayat Penguat Sahabat Lain):</h4>
+        <div style="display:flex; flex-direction:column; gap:8px;">
+          ${(syawahid.length > 0) ? syawahid.map(s => `
+            <div style="background:#fff; border:1px solid var(--border); border-left:3px solid #059669; border-radius:8px; padding:12px 14px;">
+              <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:4px; flex-wrap:wrap; gap:6px;">
+                <span style="font-weight:800; font-size:13px; color:#065f46;">${esc(s.sahabat || '-')}</span>
+                <span style="font-size:10.5px; font-weight:700; background:#ecfdf5; color:#047857; padding:2px 8px; border-radius:4px; border:1px solid #a7f3d0;">Syāhid Semakna</span>
+              </div>
+              <div style="font-size:11.5px; color:#475569; margin-bottom:4px;">
+                <strong>Kitab Rujukan:</strong> ${esc(s.kitab_rujukan || '-')}
+              </div>
+              <div style="font-size:12px; color:var(--ink-secondary); line-height:1.5; background:#f8fafc; padding:6px 10px; border-radius:4px; border:1px solid #f1f5f9;">
+                ${esc(s.ringkasan_makna || '-')}
+              </div>
+            </div>
+          `).join('') : '<div style="color:var(--mute); font-size:12px; font-style:italic;">Tidak ada syawāhid riwayat sahabat lain.</div>'}
+        </div>
       </div>
     `;
   } else if(tab === 'sanad'){
     const s = rec.sanad || {};
     const madar = s.madar_sanad || {};
+    const rantai = s.rantai_jalur_utama || [];
+    const jalurSingkat = s.jalur_transmisi_singkat || '';
     html = `
       <div style="background:#fffbeb; border:1px solid #fde68a; border-radius:8px; padding:14px; margin-bottom:14px; border-left:4px solid #f59e0b;">
-        <div style="font-size:11px; font-weight:800; color:#b45309; text-transform:uppercase;">Titik Temu Poros (Madār al-Ḥadīts Sejati)</div>
-        <div style="font-size:16px; font-weight:800; color:#78350f; margin-top:2px;">${esc(madar.nama_madar || '-')} <span class="arabic" style="font-size:15px; margin-left:6px;">${esc(madar.nama_ar || '')}</span></div>
-        <div style="font-size:12px; color:#92400e; margin-top:2px; font-weight:600;">Generasi: ${esc(madar.thabaqah || '-')} · Wilayah: ${esc(madar.wilayah || '-')}</div>
-        <div style="font-size:12.5px; color:#78350f; margin-top:8px; line-height:1.5;">${esc(madar.alasan_ilmiah || '-')}</div>
+        <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:6px;">
+          <div style="font-size:11px; font-weight:800; color:#b45309; text-transform:uppercase; letter-spacing:0.5px;">Titik Temu Poros (Madār al-Ḥadīts Sejati)</div>
+          <span style="font-size:10.5px; font-weight:700; background:#fef3c7; color:#92400e; padding:2px 8px; border-radius:4px; border:1px solid #fde68a;">${esc(madar.status_keaslian || 'Madār Ṣaḥīḥ')}</span>
+        </div>
+        <div style="font-size:16px; font-weight:800; color:#78350f; margin-top:4px;">
+          ${esc(madar.nama_madar || '-')} 
+          <span class="arabic" style="font-size:16px; margin-left:6px;" dir="rtl">${esc(madar.nama_ar || '')}</span>
+        </div>
+        <div style="font-size:12px; color:#92400e; margin-top:3px; font-weight:600;">Generasi: ${esc(madar.thabaqah || '-')} · Wilayah: ${esc(madar.wilayah || '-')}</div>
+        <div style="font-size:12.5px; color:#78350f; margin-top:8px; line-height:1.5; background:rgba(254, 243, 199, 0.5); padding:8px 12px; border-radius:6px;">
+          ${esc(madar.alasan_ilmiah || '-')}
+        </div>
+      </div>
+
+      ${jalurSingkat ? `
+        <div style="background:var(--surface-subtle); border:1px solid var(--border); border-radius:8px; padding:12px 14px; margin-bottom:14px;">
+          <div style="font-size:11px; font-weight:800; color:var(--ink-secondary); text-transform:uppercase; margin-bottom:4px;">Skema Alur Transmisi:</div>
+          <div style="font-size:12.5px; font-weight:600; color:var(--ink); line-height:1.6;">${esc(jalurSingkat)}</div>
+        </div>
+      ` : ''}
+
+      <div>
+        <h4 style="margin:0 0 8px; font-size:13px; font-weight:700; color:var(--ink);">Rekonstruksi Pohon Transmisi Utama (${rantai.length} Tingkatan):</h4>
+        <div style="display:flex; flex-direction:column; gap:6px;">
+          ${(rantai.length > 0) ? rantai.map((r, i) => `
+            <div style="display:flex; align-items:center; gap:10px; background:#fff; border:1px solid var(--border); border-radius:6px; padding:8px 12px;">
+              <span style="width:24px; height:24px; border-radius:50%; background:#f1f5f9; color:var(--ink); font-size:11px; font-weight:800; display:flex; align-items:center; justify-content:center; flex-shrink:0;">${i+1}</span>
+              <div style="flex:1;">
+                <div style="font-size:12.5px; font-weight:700; color:var(--ink);">${esc(r.nama || '')}</div>
+                <div style="font-size:11px; color:#64748b;">${esc(r.thabaqah || '')}</div>
+              </div>
+              ${String(r.thabaqah || '').toLowerCase().includes('madar') || String(r.nama || '').includes(madar.nama_madar || '---') ? '<span style="font-size:10px; font-weight:800; background:#fef3c7; color:#b45309; padding:2px 6px; border-radius:4px; border:1px solid #fde68a;">SIMPUL MADAR</span>' : ''}
+            </div>
+          `).join('') : '<div style="color:var(--mute); font-size:12px; font-style:italic;">Data rantai jalur utama belum dikonfigurasi.</div>'}
+        </div>
       </div>
     `;
   } else if(tab === 'syarah'){
     const sy = rec.syarah_fawaid || {};
+    const fFiqih = sy.fawaid_fiqhiyyah || [];
+    const fTarbiyah = sy.fawaid_tarbawiyyah || [];
     html = `
       <div style="margin-bottom:14px;">
         <h4 style="margin:0 0 6px; font-size:13px; font-weight:700; color:#db2777;">Asbāb al-Wurūd (Konteks Latar Belakang):</h4>
@@ -4259,11 +4326,27 @@ function renderOrchModalContent(tab){
           ${esc(sy.asbabul_wurud || 'Tidak ada riwayat sabab khusus.')}
         </div>
       </div>
-      <div>
+      <div style="margin-bottom:14px;">
         <h4 style="margin:0 0 6px; font-size:13px; font-weight:700; color:var(--ink);">Fawā'id Fiqhiyyah (Ketentuan Hukum Syariat):</h4>
-        <ul style="padding-left:18px; margin:0 0 14px; font-size:12.5px; line-height:1.6;">
-          ${(sy.fawaid_fiqhiyyah || []).map(f => `<li><strong>${esc(f.judul || '')}</strong>: ${esc(f.penjelasan || '')}</li>`).join('')}
-        </ul>
+        <div style="display:flex; flex-direction:column; gap:8px;">
+          ${(fFiqih.length > 0) ? fFiqih.map((f, i) => `
+            <div style="background:#fff; border:1px solid var(--border); border-left:3px solid #2563eb; border-radius:6px; padding:10px 12px; font-size:12.5px;">
+              <strong style="color:#1d4ed8; display:block; margin-bottom:3px;">${i+1}. ${esc(f.judul || '')}</strong>
+              <div style="color:var(--ink-secondary); line-height:1.5;">${esc(f.penjelasan || '')}</div>
+            </div>
+          `).join('') : '<div style="color:var(--mute); font-size:12px; font-style:italic;">Belum ada faedah fiqih terekam.</div>'}
+        </div>
+      </div>
+      <div>
+        <h4 style="margin:0 0 6px; font-size:13px; font-weight:700; color:#059669;">Fawā'id Tarbawiyyah &amp; Adab (Hikmah &amp; Tazkiyatun Nufus):</h4>
+        <div style="display:flex; flex-direction:column; gap:8px;">
+          ${(fTarbiyah.length > 0) ? fTarbiyah.map((f, i) => `
+            <div style="background:#fff; border:1px solid var(--border); border-left:3px solid #059669; border-radius:6px; padding:10px 12px; font-size:12.5px;">
+              <strong style="color:#047857; display:block; margin-bottom:3px;">${i+1}. ${esc(f.judul || '')}</strong>
+              <div style="color:var(--ink-secondary); line-height:1.5;">${esc(f.penjelasan || '')}</div>
+            </div>
+          `).join('') : '<div style="color:var(--mute); font-size:12px; font-style:italic;">Faedah adab dan tarbiyah tercakup dalam uraian fiqih di atas.</div>'}
+        </div>
       </div>
     `;
   } else if(tab === 'audit'){

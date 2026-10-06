@@ -224,6 +224,10 @@ Tugasmu:
 
 {BASE_SYSTEM_GUIDANCE}
 
+PERHATIAN KHUSUS WAZAN SHOROF & MUFRODAT:
+- Bahkan untuk matan hadis yang panjang sekalipun, kamu WAJIB mengekstrak minimal 5 hingga 8 kosakata kunci ke dalam array 'wazan_shorof' dan 'mufrodat_kunci'! DILARANG KERAS membiarkan array tersebut kosong!
+- Pastikan setiap entri di 'wazan_shorof' menyertakan lafaz Arab, timbangan wazan shorof (contoh: فَعَلَ / أَفْعَلَ / تَفَعَّلَ dll), dan makna gramatikalnya secara rinci.
+
 Matan Hadis Arab:
 {matan_ar}
 
@@ -243,7 +247,7 @@ KEMBALIKAN DALAM FORMAT JSON VALID:
 }}
 """
     messages = [{"role": "user", "content": prompt}]
-    res = call_ai(cfg, model, messages, max_tokens=6000, json_mode=True)
+    res = call_ai(cfg, model, messages, max_tokens=12000, json_mode=True)
     return safe_parse_json(res)
 
 # =============================================================================
@@ -263,6 +267,10 @@ Tugasmu:
 3. Petakan jalur Mutāba'āt (periwayatan penyerta dari sahabat yang sama via guru lain) dan Syawāhid (dari sahabat berbeda dengan makna serupa).
 
 {BASE_SYSTEM_GUIDANCE}
+
+PERHATIAN KHUSUS MUTĀBA'ĀT & SYAWĀHID:
+- 'mutabaat': Cantumkan minimal 2 hingga 6 jalur mutāba'ah riil. Sebutkan nama perawi murid, guru poros yang ditemui, dan jenis 'Mutāba'ah Tāmmah' atau 'Mutāba'ah Qāṣirah'.
+- 'syawahid': Cantumkan minimal 2 hingga 5 riwayat dari sahabat lain yang meriwayatkan hadis semakna. Sebutkan nama sahabat (beserta raḍiyallāhu ‘anhu), kitab rujukan beserta nomornya, dan intisari maknanya.
 
 Hadis Induk: {kitab_asal} No. {no_asal}
 Matan Arab:
@@ -286,7 +294,7 @@ KEMBALIKAN DALAM FORMAT JSON VALID:
 }}
 """
     messages = [{"role": "user", "content": prompt}]
-    res = call_ai(cfg, model, messages, max_tokens=6000, json_mode=True)
+    res = call_ai(cfg, model, messages, max_tokens=12000, json_mode=True)
     return safe_parse_json(res)
 
 # =============================================================================
@@ -303,7 +311,8 @@ Tugasmu:
 1. Temukan siapa simpul **Madār al-Ḥadīts** sejati (perawi poros tempat memancarnya cabang transmisi ke banyak murid).
    PERHATIAN METODOLOGI 'ILAL: Sahabat Nabi (seperti Umar, Abu Hurairah) BUKANLAH Madar! Sahabat adalah puncak penerima wahyu. Madar adalah perawi (biasanya Tabi'in/Atba'ut Tabi'in, misal Yahya bin Sa'id, Az-Zuhri, Qatadah, Al-A'masy) tempat hadis mulai menyebar luas.
 2. Jelaskan alasan ilmiah mengapa perawi tersebut menjadi Madar.
-3. Rangkum alur transmisi dari Rasulullah ﷺ hingga para imam pencatat kitab.
+3. Rekonstruksi alur rantai transmisi lengkap dari Rasulullah ﷺ hingga para imam pencatat kitab.
+4. Buat skema string ringkas satu baris pada 'jalur_transmisi_singkat'.
 
 {BASE_SYSTEM_GUIDANCE}
 
@@ -323,6 +332,7 @@ KEMBALIKAN DALAM FORMAT JSON VALID:
     "alasan_ilmiah": "Penjelasan mengapa beliau adalah titik temu periwayatan",
     "status_keaslian": "Madār Ṣaḥīḥ (Poros Shahih)"
   }},
+  "jalur_transmisi_singkat": "Rasulullah ﷺ ➔ [Sahabat] ➔ [Tabi'in] ➔ [Madār] ➔ [Murid Madār] ➔ [Imam Pencatat]",
   "rantai_jalur_utama": [
     {{"thabaqah": "Nabi", "nama": "Rasulullah ﷺ"}},
     {{"thabaqah": "Sahabat", "nama": "... (raḍiyallāhu ‘anhu)"}},
@@ -331,7 +341,7 @@ KEMBALIKAN DALAM FORMAT JSON VALID:
 }}
 """
     messages = [{"role": "user", "content": prompt}]
-    res = call_ai(cfg, model, messages, max_tokens=4000, json_mode=True)
+    res = call_ai(cfg, model, messages, max_tokens=8000, json_mode=True)
     return safe_parse_json(res)
 
 # =============================================================================
@@ -351,6 +361,10 @@ Rujukan wajib: Fatḥul-Bārī, Syarḥ Ṣaḥīḥ Muslim An-Nawawī, ‘Awnul
 
 {BASE_SYSTEM_GUIDANCE}
 
+PERHATIAN PEMISAHAN FAWĀ'ID SECARA TEGAS:
+- 'fawaid_fiqhiyyah': KHUSUS memuat ketentuan hukum syariat praktis (hukum halal/haram/wajib/sunnah/makruh, rukun, syarat sah, kaidah ushul fiqih, dan fatwa para imam madzhab mu'tabar). Minimal 3 hingga 6 butir.
+- 'fawaid_tarbawiyyah': KHUSUS memuat hikmah hati, tazkiyatun nufus, adab, akhlak mulia, dan pelajaran hidup praktis sehari-hari. JANGAN mencampurnya ke dalam fawaid fiqhiyyah! Minimal 3 hingga 6 butir.
+
 Matan Hadis Arab:
 {matan_ar}
 
@@ -369,7 +383,7 @@ KEMBALIKAN DALAM FORMAT JSON VALID:
 }}
 """
     messages = [{"role": "user", "content": prompt}]
-    res = call_ai(cfg, model, messages, max_tokens=6000, json_mode=True)
+    res = call_ai(cfg, model, messages, max_tokens=12000, json_mode=True)
     return safe_parse_json(res)
 
 # =============================================================================
@@ -401,7 +415,7 @@ KEMBALIKAN DALAM FORMAT JSON VALID:
 }}
 """
     messages = [{"role": "user", "content": prompt}]
-    res = call_ai(cfg, model, messages, max_tokens=4000, json_mode=True)
+    res = call_ai(cfg, model, messages, max_tokens=8000, json_mode=True)
     return safe_parse_json(res)
 
 # =============================================================================
@@ -515,6 +529,9 @@ def orchestrate_single_hadis(hadis_id, custom_models=None):
     t0 = time.time()
     add_orchestra_log("• [Step 3/5] 🎓 Al-Musnid: Menentukan titik temu poros (Madār) dan cabang genealogis...")
     r_musnid = execute_worker_musnid(cfg, hadis_dict, r_mukharrij, custom_model=models.get("musnid"))
+    # Fallback jika jalur_transmisi_singkat tidak disediakan oleh model
+    if not r_musnid.get("jalur_transmisi_singkat") and r_musnid.get("rantai_jalur_utama"):
+        r_musnid["jalur_transmisi_singkat"] = " ➔ ".join([p.get("nama", "") for p in r_musnid["rantai_jalur_utama"] if p.get("nama")])
     took_3 = round(time.time() - t0, 2)
     madar_info = r_musnid.get("madar_sanad", {})
     with _STATE_LOCK:
