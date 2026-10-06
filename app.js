@@ -6121,9 +6121,9 @@ function renderBookmarks() {
   if (bookmarks.length === 0) {
     container.innerHTML = `
       <div class="empty">
-        <h3>Daftar Kajian Kosong</h3>
-        <p>Anda belum menyimpan hadis ke dalam daftar kajian. Cari hadis dan klik ikon bookmark di pojok kartu hasil pencarian.</p>
-        <button class="ui-btn-quiet" style="margin-top: 1.5rem;" onclick="showPage('cari')">Cari Hadis Sekarang</button>
+        <h3>Belum Ada Hadis yang Disimpan</h3>
+        <p>Yuk telaah hadis yang kamu sukai, lalu tekan tombol "Simpan" pada hadis untuk menaruhnya di sini agar mudah dibaca kembali kapan saja.</p>
+        <button class="ui-btn-quiet" style="margin-top: 1.5rem;" onclick="showPage('cari')">Mulai Cari Hadis Sekarang &rarr;</button>
       </div>`;
     return;
   }
