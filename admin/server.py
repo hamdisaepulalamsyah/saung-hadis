@@ -803,26 +803,89 @@ PAGE = r'''<!DOCTYPE html>
     border-top: 1px solid var(--border);
   }
 
-  .orch-tab-btn {
-    padding: 9px 16px;
-    font-size: 12.5px;
-    font-weight: 700;
-    color: var(--ink-secondary);
+  /* Connected Step Circles Stepper (Anti-Slop & High-Elegance Turats) */
+  .orch-stepper-wrap {
+    position: relative;
+    background: var(--surface);
+    border-bottom: 1px solid var(--border);
+    padding: 14px 20px 12px;
+    overflow-x: auto;
+  }
+  .orch-stepper-track {
+    position: absolute;
+    top: 31px;
+    left: 45px;
+    right: 45px;
+    height: 2px;
+    background: #e2e8f0;
+    z-index: 1;
+  }
+  .orch-step-item {
+    position: relative;
+    z-index: 2;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    cursor: pointer;
     background: transparent;
     border: none;
-    border-bottom: 2px solid transparent;
-    cursor: pointer;
-    transition: all 0.15s ease;
+    padding: 0 4px;
+    min-width: 90px;
+    transition: all 0.2s cubic-bezier(0.16, 1, 0.3, 1);
+    outline: none;
+  }
+  .orch-step-circle {
+    width: 34px;
+    height: 34px;
+    border-radius: 50%;
+    background: #ffffff;
+    border: 2px solid #cbd5e1;
+    color: var(--ink-secondary);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 13px;
+    font-weight: 800;
+    font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+    transition: all 0.2s ease;
+    box-shadow: 0 1px 3px rgba(0, 0, 0, 0.05);
+  }
+  .orch-step-item:hover .orch-step-circle {
+    border-color: #059669;
+    color: #059669;
+    transform: translateY(-2px);
+  }
+  .orch-step-item.active .orch-step-circle {
+    background: #059669;
+    border-color: #059669;
+    color: #ffffff;
+    box-shadow: 0 0 0 4px rgba(5, 150, 105, 0.15), 0 2px 6px rgba(5, 150, 105, 0.3);
+    transform: scale(1.08);
+  }
+  .orch-step-label {
+    margin-top: 6px;
+    font-size: 11px;
+    font-weight: 700;
+    color: var(--mute);
+    text-transform: uppercase;
+    letter-spacing: 0.04em;
+    text-align: center;
+    white-space: nowrap;
+    transition: color 0.15s ease;
+  }
+  .orch-step-sublabel {
+    font-size: 10px;
+    color: var(--mute);
+    margin-top: 1px;
     white-space: nowrap;
   }
-  .orch-tab-btn:hover {
+  .orch-step-item.active .orch-step-label {
     color: var(--ink);
-    background: rgba(0,0,0,0.02);
+    font-weight: 800;
   }
-  .orch-tab-btn.active {
+  .orch-step-item.active .orch-step-sublabel {
     color: #059669;
-    border-bottom-color: #059669;
-    background: #ffffff;
+    font-weight: 600;
   }
 
   .worker-card > div {
@@ -1894,7 +1957,7 @@ PAGE = r'''<!DOCTYPE html>
   </button>
   <button class="nav-btn special-ai" id="tabbtn-orchestra" onclick="pindahNav('orchestra')" style="border-left: 2px solid #10b981;">
     <svg class="svg-icon" viewBox="0 0 24 24" style="color:#10b981;"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M22 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg>
-    <span>🎓 Mahasiswa Takhrij (5 AI Worker)</span>
+    <span>🎓 Dewan Pakar Takhrij (6 AI Worker)</span>
   </button>
   <button class="nav-btn" id="tabbtn-verif" onclick="pindahNav('verif')">
     <svg class="svg-icon" viewBox="0 0 24 24"><path d="m9 11 3 3L22 4"/><path d="M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11"/></svg>
@@ -3033,9 +3096,9 @@ PAGE = r'''<!DOCTYPE html>
             <svg class="svg-icon svg-icon-sm" viewBox="0 0 24 24"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M22 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg>
             KUTUBUT TIS'AH · WORKBENCH TAKHRIJ OTONOM
           </div>
-          <h2 style="margin:0 0 6px; font-size:18px; font-weight:800; color:var(--ink); letter-spacing:-0.01em;">Tim Mahasiswa Takhrij (5 AI Worker)</h2>
+          <h2 style="margin:0 0 6px; font-size:18px; font-weight:800; color:var(--ink); letter-spacing:-0.01em;">Tim Mahasiswa Takhrij (6 AI Worker)</h2>
           <p style="margin:0; font-size:12.5px; color:var(--ink-secondary); line-height:1.55;">
-            Pipeline otonom 5 spesialis riset hadis berantai: <strong>Al-Lughawī</strong> (Nahwu &amp; Shorof) ➔ <strong>Al-Mukharrij</strong> (Takhrij 9 Kitab Induk) ➔ <strong>Al-Musnid</strong> (Detektor Poros Madār) ➔ <strong>Asy-Syāriḥ</strong> (Syarah &amp; Fawā'id Fiqhiyyah) ➔ <strong>Al-Muḥaqqiq</strong> (Audit &amp; Verifikasi Akhir). Hasil disimpan konsisten di <code style="background:var(--surface-subtle); padding:2px 6px; border-radius:4px; font-size:11px; border:1px solid var(--border); font-family:ui-monospace, monospace;">data/takhrij_orchestra.json</code>.
+            Pipeline otonom 6 spesialis riset hadis berantai: <strong>Al-Lughawī</strong> (Nahwu &amp; Shorof) ➔ <strong>Al-Mukharrij</strong> (Takhrij 9 Kitab Induk) ➔ <strong>An-Nāqid ar-Rijālī</strong> (Ilmu Rijāl &amp; Jarḥ-Ta'dīl) ➔ <strong>Al-Musnid</strong> (Detektor Poros Madār) ➔ <strong>Asy-Syāriḥ</strong> (Syarah &amp; Fawā'id Turats) ➔ <strong>Al-Muḥaqqiq</strong> (Audit &amp; Verifikasi Akhir). Hasil disimpan konsisten di <code style="background:var(--surface-subtle); padding:2px 6px; border-radius:4px; font-size:11px; border:1px solid var(--border); font-family:ui-monospace, monospace;">data/takhrij_orchestra.json</code>.
           </p>
         </div>
         <div>
@@ -3071,7 +3134,7 @@ PAGE = r'''<!DOCTYPE html>
       <div id="orch-wrap-seragam" style="display:flex; align-items:center; justify-content:space-between; flex-wrap:wrap; gap:12px;">
         <div style="display:flex; align-items:center; gap:10px; flex:1; min-width:280px;">
           <label style="font-size:12px; font-weight:600; color:var(--ink-secondary); margin:0; white-space:nowrap;">
-            Model untuk 5 Worker:
+            Model untuk 6 Worker:
           </label>
           <select id="orch-global-model-select" onchange="gantiGlobalOrchestraModel(this.value)" style="flex:1; max-width:440px; font-size:12px; font-weight:600; padding:6px 10px; border-radius:6px; border:1px solid var(--border); background:var(--surface); color:var(--ink);">
             <option value="ag/claude-sonnet-4-6">Claude Sonnet 4.6 (Anthropic · Sangat Teliti &amp; Presisi)</option>
@@ -3109,8 +3172,8 @@ PAGE = r'''<!DOCTYPE html>
       </div>
     </div>
 
-    <!-- 5 Kartu Mahasiswa AI (Step by Step Pipeline - Anti-Slop: Seragam & Rapi) -->
-    <div style="display:grid; grid-template-columns:repeat(auto-fit, minmax(215px, 1fr)); gap:12px; margin-bottom:16px;">
+    <!-- 6 Kartu Mahasiswa AI (Step by Step Pipeline - Anti-Slop: Seragam & Rapi) -->
+    <div style="display:grid; grid-template-columns:repeat(auto-fit, minmax(200px, 1fr)); gap:12px; margin-bottom:16px;">
       <!-- Worker 1 -->
       <div class="worker-card" id="orchestra-card-lughawi">
         <div class="worker-top">
@@ -3171,14 +3234,44 @@ PAGE = r'''<!DOCTYPE html>
         </div>
       </div>
 
-      <!-- Worker 3 -->
+      <!-- Worker 3 (BARU: An-Nāqid ar-Rijālī) -->
+      <div class="worker-card" id="orchestra-card-rijali">
+        <div class="worker-top">
+          <div class="worker-icon-box">
+            <svg class="svg-icon svg-icon-md" viewBox="0 0 24 24"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M22 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg>
+          </div>
+          <div style="flex:1; min-width:0;">
+            <div style="font-size:9.5px; font-weight:700; color:var(--mute); letter-spacing:0.06em; font-family:ui-monospace, monospace;">03 · RIJĀL</div>
+            <div class="worker-name">An-Nāqid</div>
+            <div class="worker-ar">الناقد لرجال الحديث</div>
+          </div>
+        </div>
+        <p class="worker-desc" style="font-size:11px; margin-bottom:8px; line-height:1.45;">Membedah thabaqah, kredibilitas &amp; Jarḥ-Ta'dīl (Taqrīb &amp; al-Kāshif).</p>
+        <div id="orchestra-pill-rijali" class="badge-status" style="font-size:11px; justify-content:center; padding:3px; font-family:ui-monospace, monospace;">
+          <span class="status-dot"></span> Standby
+        </div>
+        <div class="orch-worker-model-footer" style="margin-top:10px; border-top:1px dashed var(--border); padding-top:8px;">
+          <div class="orch-card-model-preview" id="orch-preview-rijali" style="font-size:11px; color:var(--mute); display:flex; justify-content:space-between; align-items:center;">
+            <span style="font-weight:500;">Model:</span>
+            <span class="orch-global-model-label" style="font-family:ui-monospace, monospace; font-weight:600; color:var(--ink-secondary); max-width:140px; overflow:hidden; text-overflow:ellipsis; white-space:nowrap;">DeepSeek V4.1 Flash</span>
+          </div>
+          <div class="orch-card-model-custom" id="orch-custom-rijali" style="display:none;">
+            <label style="font-size:10px; font-weight:700; color:var(--ink-secondary); margin-bottom:3px;">Model 9Router:</label>
+            <select id="orch-model-rijali" class="orch-model-select" style="width:100%; font-size:11px; padding:5px 6px; border-radius:6px; border:1px solid var(--border); background:var(--surface); color:var(--ink); font-weight:600;">
+              <option value="cbai/deepseek-v4.1-flash">DeepSeek V4.1 Flash</option>
+            </select>
+          </div>
+        </div>
+      </div>
+
+      <!-- Worker 4 -->
       <div class="worker-card" id="orchestra-card-musnid">
         <div class="worker-top">
           <div class="worker-icon-box">
             <svg class="svg-icon svg-icon-md" viewBox="0 0 24 24"><circle cx="18" cy="18" r="3"/><circle cx="6" cy="6" r="3"/><circle cx="6" cy="18" r="3"/><path d="M18 9a9 9 0 0 1-9 9H6"/><path d="M6 6v12"/></svg>
           </div>
           <div style="flex:1; min-width:0;">
-            <div style="font-size:9.5px; font-weight:700; color:var(--mute); letter-spacing:0.06em; font-family:ui-monospace, monospace;">03 · MADAR</div>
+            <div style="font-size:9.5px; font-weight:700; color:var(--mute); letter-spacing:0.06em; font-family:ui-monospace, monospace;">04 · MADAR</div>
             <div class="worker-name">Al-Musnid</div>
             <div class="worker-ar">المسْنِد والعلل</div>
           </div>
@@ -3201,19 +3294,19 @@ PAGE = r'''<!DOCTYPE html>
         </div>
       </div>
 
-      <!-- Worker 4 -->
+      <!-- Worker 5 -->
       <div class="worker-card" id="orchestra-card-syarih">
         <div class="worker-top">
           <div class="worker-icon-box">
             <svg class="svg-icon svg-icon-md" viewBox="0 0 24 24"><path d="M20.24 12.24a6 6 0 0 0-8.49-8.49L5 10.5V19h8.5z"/><line x1="16" y1="8" x2="2" y2="22"/><line x1="17.5" y1="15" x2="9" y2="15"/></svg>
           </div>
           <div style="flex:1; min-width:0;">
-            <div style="font-size:9.5px; font-weight:700; color:var(--mute); letter-spacing:0.06em; font-family:ui-monospace, monospace;">04 · SYARAH</div>
+            <div style="font-size:9.5px; font-weight:700; color:var(--mute); letter-spacing:0.06em; font-family:ui-monospace, monospace;">05 · SYARAH</div>
             <div class="worker-name">Asy-Syāriḥ</div>
             <div class="worker-ar">الشارح الفقيه</div>
           </div>
         </div>
-        <p class="worker-desc" style="font-size:11px; margin-bottom:8px; line-height:1.45;">Mengekstrak asbābul array, fawā'id fiqhiyyah, dan adab dari syarah.</p>
+        <p class="worker-desc" style="font-size:11px; margin-bottom:8px; line-height:1.45;">Atribusi kitab syarah lengkap, asbābul wurūd &amp; fawā'id ber-rujukan.</p>
         <div id="orchestra-pill-syarih" class="badge-status" style="font-size:11px; justify-content:center; padding:3px; font-family:ui-monospace, monospace;">
           <span class="status-dot"></span> Standby
         </div>
@@ -3231,14 +3324,14 @@ PAGE = r'''<!DOCTYPE html>
         </div>
       </div>
 
-      <!-- Worker 5 -->
+      <!-- Worker 6 -->
       <div class="worker-card" id="orchestra-card-muhaqqiq">
         <div class="worker-top">
           <div class="worker-icon-box">
             <svg class="svg-icon svg-icon-md" viewBox="0 0 24 24"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/><path d="m9 12 2 2 4-4"/></svg>
           </div>
           <div style="flex:1; min-width:0;">
-            <div style="font-size:9.5px; font-weight:700; color:var(--mute); letter-spacing:0.06em; font-family:ui-monospace, monospace;">05 · AUDIT</div>
+            <div style="font-size:9.5px; font-weight:700; color:var(--mute); letter-spacing:0.06em; font-family:ui-monospace, monospace;">06 · AUDIT</div>
             <div class="worker-name">Al-Muḥaqqiq</div>
             <div class="worker-ar">المحقِّق الجامع</div>
           </div>
@@ -3374,23 +3467,69 @@ PAGE = r'''<!DOCTYPE html>
   </div>
 
   <!-- Dialog Modal Inspeksi Detail Riset Hadis -->
-  <dialog id="dlg-orchestra-detail" style="max-width:880px; width:92%; border-radius:12px; border:1px solid var(--border); padding:0; box-shadow:0 20px 25px -5px rgba(0,0,0,0.3); background:#ffffff; overflow:hidden;">
+  <dialog id="dlg-orchestra-detail" style="max-width:920px; width:94%; border-radius:12px; border:1px solid var(--border); padding:0; box-shadow:0 20px 25px -5px rgba(0,0,0,0.3); background:#ffffff; overflow:hidden;">
     <div style="display:flex; justify-content:space-between; align-items:center; padding:14px 20px; background:#f8fafc; border-bottom:1px solid var(--border);">
       <div>
-        <span style="font-size:11px; font-weight:800; color:#059669; text-transform:uppercase; letter-spacing:0.5px;">Hasil Riset Terpadu 5 Mahasiswa AI</span>
+        <span style="font-size:11px; font-weight:800; color:#059669; text-transform:uppercase; letter-spacing:0.5px;">Dewan Riset Terpadu 6 Pakar Hadis (Standar Turats Sunni)</span>
         <h3 id="orch-modal-title" style="margin:2px 0 0; font-size:16px; font-weight:800; color:var(--ink);">Hadis #...</h3>
       </div>
       <button type="button" onclick="document.getElementById('dlg-orchestra-detail').close()" style="background:transparent; border:none; font-size:18px; cursor:pointer; color:var(--mute);">&times;</button>
     </div>
 
-    <!-- Modal Tab Bar -->
-    <div style="display:flex; border-bottom:1px solid var(--border); background:#f1f5f9; padding:0 12px; overflow-x:auto;">
-      <button class="orch-tab-btn active" onclick="switchOrchModalTab('lughah', this)">🔤 Nahwu &amp; Shorof</button>
-      <button class="orch-tab-btn" onclick="switchOrchModalTab('takhrij', this)">📚 Takhrij 9 Kitab</button>
-      <button class="orch-tab-btn" onclick="switchOrchModalTab('sanad', this)">🌳 Silsilah &amp; Madār</button>
-      <button class="orch-tab-btn" onclick="switchOrchModalTab('syarah', this)">📜 Syarah &amp; Fawā'id</button>
-      <button class="orch-tab-btn" onclick="switchOrchModalTab('audit', this)">⚖️ Audit &amp; Derajat Akhir</button>
-      <button class="orch-tab-btn" onclick="switchOrchModalTab('raw', this)">📋 JSON Utuh</button>
+    <!-- Connected Step Circles Stepper (Anti-Slop: Alur Riset 6 Pakar Hadis) -->
+    <div class="orch-stepper-wrap">
+      <div class="orch-stepper-track"></div>
+      <div style="display:flex; justify-content:space-between; align-items:center; min-width:700px; position:relative; z-index:2;">
+        
+        <!-- Step 1: Lughawi -->
+        <button type="button" class="orch-step-item active" onclick="switchOrchModalTab('lughah', this)" id="step-btn-lughah">
+          <div class="orch-step-circle">1</div>
+          <div class="orch-step-label">Al-Lughawī</div>
+          <div class="orch-step-sublabel">Nahwu &amp; Shorof</div>
+        </button>
+
+        <!-- Step 2: Mukharrij -->
+        <button type="button" class="orch-step-item" onclick="switchOrchModalTab('takhrij', this)" id="step-btn-takhrij">
+          <div class="orch-step-circle">2</div>
+          <div class="orch-step-label">Al-Mukharrij</div>
+          <div class="orch-step-sublabel">9 Kitab Induk</div>
+        </button>
+
+        <!-- Step 3: Rijali (BARU!) -->
+        <button type="button" class="orch-step-item" onclick="switchOrchModalTab('rijal', this)" id="step-btn-rijal">
+          <div class="orch-step-circle">3</div>
+          <div class="orch-step-label">An-Nāqid</div>
+          <div class="orch-step-sublabel">Jarḥ wa Ta'dīl</div>
+        </button>
+
+        <!-- Step 4: Musnid -->
+        <button type="button" class="orch-step-item" onclick="switchOrchModalTab('sanad', this)" id="step-btn-sanad">
+          <div class="orch-step-circle">4</div>
+          <div class="orch-step-label">Al-Musnid</div>
+          <div class="orch-step-sublabel">Madār &amp; Sanad</div>
+        </button>
+
+        <!-- Step 5: Syarih -->
+        <button type="button" class="orch-step-item" onclick="switchOrchModalTab('syarah', this)" id="step-btn-syarah">
+          <div class="orch-step-circle">5</div>
+          <div class="orch-step-label">Asy-Syāriḥ</div>
+          <div class="orch-step-sublabel">Syarah &amp; Fawā'id</div>
+        </button>
+
+        <!-- Step 6: Muhaqqiq -->
+        <button type="button" class="orch-step-item" onclick="switchOrchModalTab('audit', this)" id="step-btn-audit">
+          <div class="orch-step-circle">6</div>
+          <div class="orch-step-label">Al-Muḥaqqiq</div>
+          <div class="orch-step-sublabel">Audit &amp; Vonis</div>
+        </button>
+
+        <!-- Raw JSON -->
+        <button type="button" class="orch-step-item" onclick="switchOrchModalTab('raw', this)" id="step-btn-raw" style="min-width:65px;">
+          <div class="orch-step-circle" style="border-style:dashed; font-size:11px; background:#f8fafc;">{ }</div>
+          <div class="orch-step-label" style="font-size:10px;">Raw JSON</div>
+        </button>
+
+      </div>
     </div>
 
     <!-- Modal Content Body -->
@@ -3778,6 +3917,7 @@ let ORCHESTRA_MODEL_MODE = localStorage.getItem('orch_model_mode') || 'seragam';
 const ORCHESTRA_DEFAULT_MODELS = {
   lughawi: "ag/claude-sonnet-4-6",
   mukharrij: "cbai/deepseek-v4.1-flash",
+  rijali: "cbai/deepseek-v4.1-flash",
   musnid: "cbai/deepseek-v4.1-flash",
   syarih: "ag/claude-sonnet-4-6",
   muhaqqiq: "ag/claude-sonnet-4-6"
@@ -3787,6 +3927,7 @@ const ORCHESTRA_PRESETS = {
   rekomendasi: {
     lughawi: "ag/claude-sonnet-4-6",
     mukharrij: "cbai/deepseek-v4.1-flash",
+    rijali: "cbai/deepseek-v4.1-flash",
     musnid: "cbai/deepseek-v4.1-flash",
     syarih: "ag/claude-sonnet-4-6",
     muhaqqiq: "ag/claude-sonnet-4-6"
@@ -3794,6 +3935,7 @@ const ORCHESTRA_PRESETS = {
   deep: {
     lughawi: "ag/gemini-3.7-flash-high",
     mukharrij: "ag/gemini-3.7-flash-low",
+    rijali: "cbai/deepseek-v4.1-flash",
     musnid: "cbai/deepseek-v4.1-flash",
     syarih: "ag/claude-sonnet-4-6",
     muhaqqiq: "ag/claude-opus-4-6-thinking"
@@ -3801,6 +3943,7 @@ const ORCHESTRA_PRESETS = {
   hemat: {
     lughawi: "ag/gemini-3.7-flash-low",
     mukharrij: "cbai/deepseek-v4.1-flash",
+    rijali: "cbai/deepseek-v4.1-flash",
     musnid: "cbai/deepseek-v4.1-flash",
     syarih: "ag/gemini-3.7-flash-low",
     muhaqqiq: "ag/claude-sonnet-4-6"
@@ -3864,7 +4007,7 @@ function gantiGlobalOrchestraModel(modelId){
     modelName = gSel.selectedOptions[0].textContent.split('(')[0].trim();
   }
 
-  const workers = ['lughawi', 'mukharrij', 'musnid', 'syarih', 'muhaqqiq'];
+  const workers = ['lughawi', 'mukharrij', 'rijali', 'musnid', 'syarih', 'muhaqqiq'];
   for(const wid of workers){
     const sel = document.getElementById('orch-model-' + wid);
     if(sel){
@@ -3894,7 +4037,7 @@ function terapkanPresetOrchestra(presetKey){
     deep: 'Deep Reasoning Turats (Claude Opus + Gemini)',
     hemat: 'Hemat & Cepat (Flash Low)'
   };
-  alert('Template ' + (labelMap[presetKey] || presetKey) + ' berhasil diterapkan ke 5 AI worker!');
+  alert('Template ' + (labelMap[presetKey] || presetKey) + ' berhasil diterapkan ke 6 AI worker!');
 }
 
 function renderOrchestraModelOptions(modelsData){
@@ -3938,7 +4081,7 @@ function renderOrchestraModelOptions(modelsData){
   }
 
   // 2. Render dropdown per-worker (Kustom)
-  const workers = ['lughawi', 'mukharrij', 'musnid', 'syarih', 'muhaqqiq'];
+  const workers = ['lughawi', 'mukharrij', 'rijali', 'musnid', 'syarih', 'muhaqqiq'];
   for(const wid of workers){
     const sel = document.getElementById('orch-model-' + wid);
     if(sel){
@@ -4067,7 +4210,7 @@ function muatOrchestraStatus(){
         if(pWrap) pWrap.style.display = 'block';
         if(pBar) pBar.style.width = (s.progress_pct || 0) + '%';
         if(pPct) pPct.textContent = (s.progress_pct || 0) + '%';
-        if(pLabel) pLabel.textContent = `Meneliti Hadis #${s.current_hadis_id || '...'} (Step ${s.current_step || 1}/5: ${s.current_worker || '...'})`;
+        if(pLabel) pLabel.textContent = `Meneliti Hadis #${s.current_hadis_id || '...'} (Step ${s.current_step || 1}/6: ${s.current_worker || '...'})`;
       } else {
         if(pWrap && s.progress_pct >= 100) {
           if(pBar) pBar.style.width = '100%';
@@ -4078,7 +4221,7 @@ function muatOrchestraStatus(){
         }
       }
 
-      // Update status 5 kartu worker
+      // Update status 6 kartu worker
       const workers = s.active_workers_status || {};
       for(const [wid, winfo] of Object.entries(workers)){
         const pill = document.getElementById(`orchestra-pill-${wid}`);
@@ -4149,6 +4292,7 @@ function mulaiOrkestra(){
     customModels = {
       lughawi: gModel,
       mukharrij: gModel,
+      rijali: gModel,
       musnid: gModel,
       syarih: gModel,
       muhaqqiq: gModel
@@ -4157,6 +4301,7 @@ function mulaiOrkestra(){
     customModels = {
       lughawi: (document.getElementById('orch-model-lughawi') || {}).value || '',
       mukharrij: (document.getElementById('orch-model-mukharrij') || {}).value || '',
+      rijali: (document.getElementById('orch-model-rijali') || {}).value || '',
       musnid: (document.getElementById('orch-model-musnid') || {}).value || '',
       syarih: (document.getElementById('orch-model-syarih') || {}).value || '',
       muhaqqiq: (document.getElementById('orch-model-muhaqqiq') || {}).value || '',
@@ -4232,10 +4377,16 @@ function muatOrchestraRecords(p = 1){
         html += `
           <tr style="border-bottom:1px solid var(--border);">
             <td style="padding:10px; font-weight:800; color:var(--ink);">#${it.hadis_id}</td>
-            <td style="padding:10px; font-weight:700; color:var(--ink);">${esc(it.kitab)} No. ${it.no}</td>
+            <td style="padding:10px; font-weight:700; color:var(--ink); white-space:nowrap;">
+              ${esc(it.kitab)} No. ${it.no}
+              ${it.syarah_kitab && it.syarah_kitab !== '-' ? `<div style="font-size:10.5px; color:#be185d; font-weight:600; margin-top:2px; max-width:180px; overflow:hidden; text-overflow:ellipsis; white-space:nowrap;" title="${esc(it.syarah_kitab)}">📖 ${esc(it.syarah_kitab)}</div>` : ''}
+            </td>
             <td style="padding:10px; color:var(--ink-secondary); max-width:280px; overflow:hidden; text-overflow:ellipsis; white-space:nowrap;">${esc(it.terjemah_singkat)}</td>
             <td style="padding:10px;"><span style="background:rgba(245, 158, 11, 0.15); color:#b45309; padding:2px 7px; border-radius:4px; font-weight:700; font-size:11.5px;">${esc(it.madar)}</span></td>
-            <td style="padding:10px;"><span style="background:rgba(124, 58, 237, 0.12); color:#6d28d9; padding:2px 7px; border-radius:4px; font-weight:700; font-size:11.5px;">${it.mukhrij_count} Kitab</span></td>
+            <td style="padding:10px; white-space:nowrap;">
+              <span style="background:rgba(124, 58, 237, 0.12); color:#6d28d9; padding:2px 7px; border-radius:4px; font-weight:700; font-size:11.5px;">${it.mukhrij_count} Kitab</span>
+              ${it.rijal_count ? `<span style="background:rgba(2, 132, 199, 0.12); color:#0369a1; padding:2px 6px; border-radius:4px; font-weight:700; font-size:11px; margin-left:4px;" title="Perawi sanad terverifikasi">${it.rijal_count} Rawi</span>` : ''}
+            </td>
             <td style="padding:10px;"><span style="background:rgba(16, 185, 129, 0.15); color:#047857; padding:2px 7px; border-radius:4px; font-weight:700; font-size:11.5px;">${esc(it.status_hukum)}</span></td>
             <td style="padding:10px; text-align:center; white-space:nowrap;">
               <button type="button" class="btn btn-sm" onclick="inspeksiOrchestraDetail(${it.hadis_id})" style="font-size:11px; padding:4px 8px; margin-right:4px;">👁 Detail</button>
@@ -4263,7 +4414,7 @@ function inspeksiOrchestraDetail(hid){
   const btnApply = document.getElementById('btn-orch-modal-apply');
 
   if(mTitle) mTitle.textContent = `Memuat detail Hadis #${hid}...`;
-  if(mBody) mBody.innerHTML = '<div style="text-align:center; padding:2rem; color:var(--mute);">Mengambil data hasil riset 5 mahasiswa...</div>';
+  if(mBody) mBody.innerHTML = '<div style="text-align:center; padding:2rem; color:var(--mute);">Mengambil data hasil riset 6 dewan pakar hadis...</div>';
   if(dlg) dlg.showModal();
 
   fetch(`/api/orchestra/record_detail?id=${hid}`)
@@ -4276,7 +4427,9 @@ function inspeksiOrchestraDetail(hid){
       CURRENT_ORCH_DETAIL = d.record;
       if(mTitle) mTitle.textContent = `Hadis #${hid} · ${CURRENT_ORCH_DETAIL.kitab} No. ${CURRENT_ORCH_DETAIL.no}`;
       if(btnApply) btnApply.onclick = () => { terapkanOrkestraKeMaster(hid); dlg.close(); };
-      renderOrchModalContent('lughah');
+      
+      const btnLughah = document.getElementById('step-btn-lughah');
+      switchOrchModalTab('lughah', btnLughah);
     })
     .catch(e => {
       if(mBody) mBody.innerHTML = `<div style="color:red; text-align:center;">Gagal mengambil data: ${e}</div>`;
@@ -4284,8 +4437,13 @@ function inspeksiOrchestraDetail(hid){
 }
 
 function switchOrchModalTab(tab, btn){
-  document.querySelectorAll('#dlg-orchestra-detail .orch-tab-btn').forEach(b => b.classList.remove('active'));
-  if(btn) btn.classList.add('active');
+  document.querySelectorAll('#dlg-orchestra-detail .orch-step-item').forEach(b => b.classList.remove('active'));
+  if(btn) {
+    btn.classList.add('active');
+  } else {
+    const el = document.getElementById('step-btn-' + tab);
+    if(el) el.classList.add('active');
+  }
   renderOrchModalContent(tab);
 }
 
@@ -4301,7 +4459,7 @@ function renderOrchModalContent(tab){
     html = `
       <div style="background:#f8fafc; border:1px solid var(--border); border-radius:8px; padding:14px; margin-bottom:14px;">
         <div style="font-size:11px; font-weight:800; color:#2563eb; text-transform:uppercase;">Matan Arab Asli</div>
-        <div class="arabic" style="font-size:19px; line-height:1.8; margin-top:6px; color:#0f172a;" dir="rtl">${rec.matan_ar || ''}</div>
+        <div class="arabic" style="font-size:19px; line-height:1.85; margin-top:6px; color:#0f172a;" dir="rtl">${rec.matan_ar || ''}</div>
       </div>
       <div style="background:#f0fdf4; border:1px solid #bbf7d0; border-radius:8px; padding:14px; margin-bottom:14px;">
         <div style="font-size:11px; font-weight:800; color:#059669; text-transform:uppercase;">Terjemahan Presisi Gramatikal (Al-Lughawī)</div>
@@ -4309,7 +4467,7 @@ function renderOrchModalContent(tab){
       </div>
       <div style="margin-bottom:14px;">
         <h4 style="margin:0 0 6px; font-size:13px; font-weight:700;">Analisis Tarkib Nahwu &amp; I'rab:</h4>
-        <p style="margin:0; background:var(--surface-subtle); padding:10px 14px; border-radius:6px; font-size:12.5px; border:1px solid var(--border);">${esc(l.analisis_nahwu || '-')}</p>
+        <p style="margin:0; background:var(--surface-subtle); padding:10px 14px; border-radius:6px; font-size:12.5px; border:1px solid var(--border); line-height:1.6;">${esc(l.analisis_nahwu || '-')}</p>
       </div>
       <div>
         <h4 style="margin:0 0 6px; font-size:13px; font-weight:700;">Wazan Shorof &amp; Mufrodat Kunci:</h4>
@@ -4379,6 +4537,57 @@ function renderOrchModalContent(tab){
         </div>
       </div>
     `;
+  } else if(tab === 'rijal'){
+    const r = rec.rijal || {};
+    const pList = r.daftar_perawi || [];
+    const ringkasan = r.ringkasan_kualitas_sanad || '';
+    html = `
+      <div style="background:var(--surface-subtle); border:1px solid var(--border); border-left:4px solid #0284c7; border-radius:8px; padding:12px 16px; margin-bottom:16px;">
+        <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:6px;">
+          <div style="font-size:11px; font-weight:800; color:#0369a1; text-transform:uppercase; letter-spacing:0.5px;">Ringkasan Mutu Sanad &amp; Ketersambungan (Ittiṣāl)</div>
+          <span style="font-size:11px; font-weight:700; background:#e0f2fe; color:#0369a1; padding:2px 8px; border-radius:4px; font-family:ui-monospace, monospace;">${pList.length} Perawi Tervalidasi</span>
+        </div>
+        <div style="font-size:13px; color:var(--ink); margin-top:4px; line-height:1.55;">
+          ${esc(ringkasan || 'Seluruh perawi dalam sanad ini telah diteliti thabaqah dan kredibilitasnya.')}
+        </div>
+      </div>
+
+      <h4 style="margin:0 0 10px; font-size:13px; font-weight:800; color:var(--ink); display:flex; align-items:center; gap:6px;">
+        <span>Daftar Perawi Sanad &amp; Derajat Jarḥ wa Ta'dīl (Taqrīb Ibn Ḥajar &amp; al-Kāshif al-Dhahabī):</span>
+      </h4>
+
+      <div style="display:flex; flex-direction:column; gap:10px;">
+        ${(pList.length > 0) ? pList.map((p, idx) => `
+          <div style="background:#ffffff; border:1px solid var(--border); border-radius:8px; padding:14px; box-shadow:0 1px 3px rgba(0,0,0,0.03);">
+            <div style="display:flex; justify-content:space-between; align-items:flex-start; flex-wrap:wrap; gap:8px;">
+              <div style="display:flex; align-items:center; gap:10px;">
+                <span style="width:28px; height:28px; border-radius:50%; background:#f1f5f9; color:var(--ink); font-size:12px; font-weight:800; display:flex; align-items:center; justify-content:center; flex-shrink:0; font-family:ui-monospace, monospace;">${p.urutan || (idx+1)}</span>
+                <div>
+                  <div style="font-size:14px; font-weight:800; color:var(--ink); display:flex; align-items:center; gap:8px; flex-wrap:wrap;">
+                    <span>${esc(p.nama_translit || '-')}</span>
+                    ${p.nama_ar ? `<span class="arabic" style="font-size:15px; color:#334155; font-weight:700;" dir="rtl">${esc(p.nama_ar)}</span>` : ''}
+                  </div>
+                  <div style="font-size:11.5px; color:var(--mute); margin-top:1px;">
+                    ${esc(p.kunyah_nisbah || '')} · <span style="color:#0284c7; font-weight:600;">${esc(p.thabaqah || '-')}</span>
+                  </div>
+                </div>
+              </div>
+              <div style="text-align:right;">
+                <span style="font-size:11px; font-weight:800; padding:3px 9px; border-radius:5px; ${String(p.status_kredibilitas || '').toLowerCase().includes('sahabat') ? 'background:#ecfdf5; color:#047857; border:1px solid #a7f3d0;' : String(p.status_kredibilitas || '').toLowerCase().includes('tsiqah') ? 'background:#f0fdf4; color:#15803d; border:1px solid #bbf7d0;' : 'background:#fefce8; color:#a16207; border:1px solid #fef08a;'}">
+                  ${esc(p.status_kredibilitas || 'Tsiqah')}
+                </span>
+                ${p.wilayah_wafat ? `<div style="font-size:10.5px; color:var(--mute); margin-top:3px; font-family:ui-monospace, monospace;">${esc(p.wilayah_wafat)}</div>` : ''}
+              </div>
+            </div>
+
+            <div style="margin-top:10px; background:#f8fafc; border:1px solid #e2e8f0; border-radius:6px; padding:10px 12px; font-size:12px; line-height:1.55; color:#334155;">
+              <strong style="color:#0f172a; display:inline-block; margin-right:4px;">Vonis Jarḥ wa Ta'dīl:</strong>
+              ${esc(p.penilaian_jarh_tadil || 'Tsiqah menurut jumhur ulama kritikus hadis.')}
+            </div>
+          </div>
+        `).join('') : '<div style="color:var(--mute); font-size:12px; font-style:italic;">Data biografi perawi belum selesai dipetakan oleh An-Nāqid.</div>'}
+      </div>
+    `;
   } else if(tab === 'sanad'){
     const s = rec.sanad || {};
     const madar = s.madar_sanad || {};
@@ -4425,33 +4634,68 @@ function renderOrchModalContent(tab){
     `;
   } else if(tab === 'syarah'){
     const sy = rec.syarah_fawaid || {};
+    const ks = sy.kitab_syarah_utama || {};
     const fFiqih = sy.fawaid_fiqhiyyah || [];
     const fTarbiyah = sy.fawaid_tarbawiyyah || [];
     html = `
+      <!-- Hero Banner Rujukan Kitab Syarah Turats Lengkap (Standar Alminasa.ai & Maktabah Syamilah) -->
+      <div style="background:linear-gradient(135deg, #f8fafc 0%, #f1f5f9 100%); border:1px solid var(--border); border-left:4px solid #db2777; border-radius:8px; padding:14px 18px; margin-bottom:16px;">
+        <div style="display:flex; justify-content:space-between; align-items:flex-start; flex-wrap:wrap; gap:8px;">
+          <div>
+            <span style="font-size:10.5px; font-weight:800; color:#db2777; text-transform:uppercase; letter-spacing:0.5px;">Kitab Syarah Mu'tamad Utama</span>
+            <div style="font-size:16px; font-weight:800; color:#831843; margin-top:2px;">
+              ${esc(ks.nama_kitab || 'Kitab Syarah Turats')}
+            </div>
+            <div style="font-size:12px; color:var(--ink-secondary); margin-top:2px;">
+              <strong>Pensyarah:</strong> ${esc(ks.pensyarah || '-')}
+            </div>
+          </div>
+          <div style="text-align:right;">
+            <span style="font-size:11px; font-weight:700; background:#fdf2f8; color:#be185d; padding:3px 8px; border-radius:5px; border:1px solid #fbcfe8; font-family:ui-monospace, monospace;">
+              ${esc(ks.jilid_halaman || 'Maktabah Syamilah')}
+            </span>
+            ${ks.nama_bab ? `<div style="font-size:11.5px; font-weight:600; color:#64748b; margin-top:4px;">${esc(ks.nama_bab)}</div>` : ''}
+          </div>
+        </div>
+        ${ks.uraian_makna_global ? `
+          <div style="margin-top:10px; background:rgba(255,255,255,0.7); border:1px solid #fbcfe8; border-radius:6px; padding:10px 12px; font-size:12.5px; line-height:1.6; color:#475569;">
+            ${esc(ks.uraian_makna_global)}
+          </div>
+        ` : ''}
+      </div>
+
       <div style="margin-bottom:14px;">
         <h4 style="margin:0 0 6px; font-size:13px; font-weight:700; color:#db2777;">Asbāb al-Wurūd (Konteks Latar Belakang):</h4>
         <div style="background:#fdf2f8; border:1px solid #fbcfe8; border-radius:6px; padding:12px; font-size:12.5px; line-height:1.6; color:#831843;">
           ${esc(sy.asbabul_wurud || 'Tidak ada riwayat sabab khusus.')}
         </div>
       </div>
+
       <div style="margin-bottom:14px;">
         <h4 style="margin:0 0 6px; font-size:13px; font-weight:700; color:var(--ink);">Fawā'id Fiqhiyyah (Ketentuan Hukum Syariat):</h4>
         <div style="display:flex; flex-direction:column; gap:8px;">
           ${(fFiqih.length > 0) ? fFiqih.map((f, i) => `
-            <div style="background:#fff; border:1px solid var(--border); border-left:3px solid #2563eb; border-radius:6px; padding:10px 12px; font-size:12.5px;">
-              <strong style="color:#1d4ed8; display:block; margin-bottom:3px;">${i+1}. ${esc(f.judul || '')}</strong>
-              <div style="color:var(--ink-secondary); line-height:1.5;">${esc(f.penjelasan || '')}</div>
+            <div style="background:#fff; border:1px solid var(--border); border-left:3px solid #2563eb; border-radius:6px; padding:10px 14px; font-size:12.5px;">
+              <div style="display:flex; justify-content:space-between; align-items:flex-start; margin-bottom:4px; gap:8px;">
+                <strong style="color:#1d4ed8; font-size:13px;">${i+1}. ${esc(f.judul || '')}</strong>
+                ${f.rujukan_syarah ? `<span style="font-size:10.5px; font-weight:700; background:#eff6ff; color:#1d4ed8; padding:2px 7px; border-radius:4px; border:1px solid #bfdbfe; white-space:nowrap;">${esc(f.rujukan_syarah)}</span>` : ''}
+              </div>
+              <div style="color:var(--ink-secondary); line-height:1.55;">${esc(f.penjelasan || '')}</div>
             </div>
           `).join('') : '<div style="color:var(--mute); font-size:12px; font-style:italic;">Belum ada faedah fiqih terekam.</div>'}
         </div>
       </div>
+
       <div>
         <h4 style="margin:0 0 6px; font-size:13px; font-weight:700; color:#059669;">Fawā'id Tarbawiyyah &amp; Adab (Hikmah &amp; Tazkiyatun Nufus):</h4>
         <div style="display:flex; flex-direction:column; gap:8px;">
           ${(fTarbiyah.length > 0) ? fTarbiyah.map((f, i) => `
-            <div style="background:#fff; border:1px solid var(--border); border-left:3px solid #059669; border-radius:6px; padding:10px 12px; font-size:12.5px;">
-              <strong style="color:#047857; display:block; margin-bottom:3px;">${i+1}. ${esc(f.judul || '')}</strong>
-              <div style="color:var(--ink-secondary); line-height:1.5;">${esc(f.penjelasan || '')}</div>
+            <div style="background:#fff; border:1px solid var(--border); border-left:3px solid #059669; border-radius:6px; padding:10px 14px; font-size:12.5px;">
+              <div style="display:flex; justify-content:space-between; align-items:flex-start; margin-bottom:4px; gap:8px;">
+                <strong style="color:#047857; font-size:13px;">${i+1}. ${esc(f.judul || '')}</strong>
+                ${f.rujukan_syarah ? `<span style="font-size:10.5px; font-weight:700; background:#ecfdf5; color:#047857; padding:2px 7px; border-radius:4px; border:1px solid #a7f3d0; white-space:nowrap;">${esc(f.rujukan_syarah)}</span>` : ''}
+              </div>
+              <div style="color:var(--ink-secondary); line-height:1.55;">${esc(f.penjelasan || '')}</div>
             </div>
           `).join('') : '<div style="color:var(--mute); font-size:12px; font-style:italic;">Faedah adab dan tarbiyah tercakup dalam uraian fiqih di atas.</div>'}
         </div>

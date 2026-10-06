@@ -40,6 +40,14 @@ ORCHESTRA_WORKERS = {
         "desc": "Menelusuri nomor hadis dan bab pada Kutubut Tis'ah, memetakan jalur mutāba'āt (guru) dan syawāhid (sahabat lain).",
         "default_model": "cbai/deepseek-v4.1-flash"
     },
+    "rijali": {
+        "id": "rijali",
+        "title": "An-Nāqid (Ilmu Rijāl & Jarḥ-Ta'dīl)",
+        "ar_title": "الناقد لرجال الحديث",
+        "icon": "users",
+        "desc": "Membedah setiap perawi dalam sanad: thabaqah, kredibilitas, serta vonis Jarḥ wa Ta'dīl para imam kritikus (Taqrīb al-Tahdhīb & al-Kāshif).",
+        "default_model": "cbai/deepseek-v4.1-flash"
+    },
     "musnid": {
         "id": "musnid",
         "title": "Al-Musnid (Arsitek Sanad & Madār)",
@@ -50,10 +58,10 @@ ORCHESTRA_WORKERS = {
     },
     "syarih": {
         "id": "syarih",
-        "title": "Asy-Syāriḥ (Syarah & Fawā'id)",
+        "title": "Asy-Syāriḥ (Syarah & Fawā'id Turats)",
         "ar_title": "الشارح الفقيه",
         "icon": "feather",
-        "desc": "Mengekstrak asbābul wurūd shahih, istinbāṭ hukum fiqih amaliyah, dan faedah tarbiyah akhlak dari kitab syarah mu'tamad.",
+        "desc": "Menyajikan atribusi kitab syarah lengkap (kitab, pensyarah, juz, bab, halaman), asbābul wurūd, fawā'id fiqhiyyah & adab berstandar Alminasa.ai.",
         "default_model": "ag/claude-sonnet-4-6"
     },
     "muhaqqiq": {
@@ -61,7 +69,7 @@ ORCHESTRA_WORKERS = {
         "title": "Al-Muḥaqqiq (Chief Auditor & Konsolidator)",
         "ar_title": "المحقِّق الجامع",
         "icon": "shield-check",
-        "desc": "Mengaudit keabsahan nomor & rujukan, menentukan derajat keshahihan akhir, dan mengemas hasil ke dalam data/takhrij_orchestra.json.",
+        "desc": "Mengaudit keabsahan seluruh data, menentukan derajat keshahihan akhir menurut konsensus ulama, dan mengemas ke arsip.",
         "default_model": "ag/claude-sonnet-4-6"
     }
 }
@@ -82,6 +90,7 @@ ORCHESTRA_STATE = {
     "active_workers_status": {
         "lughawi": {"status": "idle", "took": 0, "preview": ""},
         "mukharrij": {"status": "idle", "took": 0, "preview": ""},
+        "rijali": {"status": "idle", "took": 0, "preview": ""},
         "musnid": {"status": "idle", "took": 0, "preview": ""},
         "syarih": {"status": "idle", "took": 0, "preview": ""},
         "muhaqqiq": {"status": "idle", "took": 0, "preview": ""}
@@ -358,7 +367,61 @@ KEMBALIKAN DALAM FORMAT JSON VALID:
     return safe_parse_json(res)
 
 # =============================================================================
-# WORKER 3: AL-MUSNID (Arsitek Sanad & Detektor Titik Temu Poros / Madār)
+# WORKER 3: AN-NĀQID AL-RIJĀLĪ (Pakar Ilmu Rijālul Ḥadīts & Jarḥ wa Ta'dīl)
+# =============================================================================
+def execute_worker_rijali(cfg, hadis_row, mukharrij_result, custom_model=None):
+    model = custom_model or cfg.get("workers", {}).get("rijali", {}).get("model") or ORCHESTRA_WORKERS["rijali"]["default_model"]
+    matan_ar = hadis_row.get("matan_ar", "")
+    sanad_raw = hadis_row.get("sanad", "")
+    raw_sanad_list = hadis_row.get("raw_json_dict", {}).get("sanad", [])
+    
+    daftar_nama_rawi = []
+    if isinstance(raw_sanad_list, list):
+        for p in raw_sanad_list:
+            if isinstance(p, dict):
+                nama = p.get("name_translit") or p.get("name_ar") or ""
+                if nama and not any(ign in nama.lower() for ign in ["rasul", "allah", "wahyu"]):
+                    daftar_nama_rawi.append(nama)
+
+    prompt = f"""Kamu adalah An-Nāqid al-Rijālī, dewan pakar Ilmu Rijālul Ḥadīts dan Jarḥ wa Ta'dīl di Saung Hadis.
+Tugasmu:
+1. Bedah setiap mata rantai perawi dalam sanad hadis ini dari generasi ke generasi (mulai dari syaikh mukharrij/pencatat kitab hingga sahabat nabi).
+2. Tetapkan thabaqah (tingkatan generasi) masing-masing perawi.
+3. Tetapkan derajat kredibilitas Jarḥ wa Ta'dīl yang terverifikasi menurut para imam naqd hadis mu'tamad (khususnya Al-Ḥāfiẓ Ibn Ḥajar al-‘Asqalānī dalam Taqrīb al-Tahdhīb dan Al-Imām al-Dhahabī dalam al-Kāshif fī Ma‘rifat Man Lahu Riwāyah fī al-Kutub al-Sittah).
+4. Nyatakan secara tegas keadilan (‘adālah) dan kedhabithan (ḍabṭ) setiap perawi serta tahun wafat/wilayah domisilinya jika mu'tamad.
+
+{BASE_SYSTEM_GUIDANCE}
+
+Sanad Teks:
+{sanad_raw}
+
+Daftar Perawi Terekam di Database:
+{json.dumps(daftar_nama_rawi, ensure_ascii=False) if daftar_nama_rawi else sanad_raw}
+
+KEMBALIKAN DALAM FORMAT JSON VALID:
+{{
+  "ringkasan_kualitas_sanad": "Uraian ringkas keutuhan sanad, ketersambungan (muttaṣil), dan kebersihan dari cacat ('ilal)",
+  "daftar_perawi": [
+    {{
+      "urutan": 1,
+      "nama_translit": "Nama Transliterasi ALA-LC",
+      "nama_ar": "الاسم بالعربية",
+      "kunyah_nisbah": "Abū ... al-Qurashī al-Madanī",
+      "thabaqah": "Sahabat / Kibār at-Tābi‘īn / Awsāṭ at-Tābi‘īn / Ṣighār at-Tābi‘īn / Atbā‘ut Tābi‘īn / Syaikh al-Mu’allif",
+      "status_kredibilitas": "Sahabat Jalīl / Tsiqah Tsabat / Tsiqah Ḥāfiẓ / Ṣadūq Ḥasan al-Ḥadīts",
+      "penilaian_jarh_tadil": "Taqrīb Ibn Ḥajar: '...', al-Kāshif al-Dhahabī: '...'",
+      "wilayah_wafat": "Madīnah / Kūfah / Baṣrah / Dimashq (wafat ... H)",
+      "kesimpulan_status": "LULUS_TSIQAH"
+    }}
+  ]
+}}
+"""
+    messages = [{"role": "user", "content": prompt}]
+    res = call_ai(cfg, model, messages, max_tokens=10000, json_mode=True)
+    return safe_parse_json(res)
+
+# =============================================================================
+# WORKER 4: AL-MUSNID (Arsitek Sanad & Detektor Titik Temu Poros / Madār)
 # =============================================================================
 def execute_worker_musnid(cfg, hadis_row, mukharrij_result, custom_model=None):
     model = custom_model or cfg.get("workers", {}).get("musnid", {}).get("model") or ORCHESTRA_WORKERS["musnid"]["default_model"]
@@ -405,40 +468,55 @@ KEMBALIKAN DALAM FORMAT JSON VALID:
     return safe_parse_json(res)
 
 # =============================================================================
-# WORKER 4: ASY-SYĀRIḤ (Pakar Syarah, Asbabul Wurud & Istinbath Fawā'id)
+# WORKER 5: ASY-SYĀRIḤ (Pakar Syarah Turats Lengkap & Istinbāṭ Fawā'id)
 # =============================================================================
 def execute_worker_syarih(cfg, hadis_row, lughawi_result, custom_model=None):
     model = custom_model or cfg.get("workers", {}).get("syarih", {}).get("model") or ORCHESTRA_WORKERS["syarih"]["default_model"]
     matan_ar = hadis_row.get("matan_ar", "")
     terjemah_presisi = lughawi_result.get("terjemah_presisi", "")
+    kitab_asal = hadis_row.get("kitab", "Kutubut Tis'ah")
+    no_asal = hadis_row.get("no", "")
 
-    prompt = f"""Kamu adalah Asy-Syāriḥ, pakar syarah hadis dan istinbāṭ fawā'id ilmiah Saung Hadis.
+    prompt = f"""Kamu adalah Asy-Syāriḥ al-Faqīh, pakar syarah hadis turats dan istinbāṭ fawā'id ilmiah Saung Hadis berstandar Alminasa.ai, Dorar, dan Maktabah Syamilah.
 Tugasmu:
-1. Uraikan Asbāb al-Wurūd (latar belakang sabda Rasulullah ﷺ) berdasarkan riwayat shahih.
-2. Ekstrak Fawā'id Fiqhiyyah (ketentuan hukum syariat para fuqaha dan ulama madzhab mu'tabar).
-3. Ekstrak Fawā'id Tarbawiyyah & Adab (hikmah tazkiyatun nufus dan adab akhlak praktis).
-Rujukan wajib: Fatḥul-Bārī, Syarḥ Ṣaḥīḥ Muslim An-Nawawī, ‘Awnul-Ma‘būd, Tuḥfatul-Aḥwadhī.
+1. Cantumkan rujukan Kitab Syarah Mu'tamad Utama yang membedah hadis ini (misal: Fatḥ al-Bārī bi-Syarḥ Ṣaḥīḥ al-Bukhārī karya Al-Ḥāfiẓ Ibn Ḥajar untuk riwayat al-Bukhārī, al-Minhāj karya Al-Imām an-Nawawī untuk Muslim, ‘Awnul Ma'būd untuk Abu Dawud, Tuḥfatul Aḥwadhī untuk Tirmidzi).
+2. Sebutkan secara presisi: Nama Kitab Asli (Arab & Latin), Nama Penulis Pensyarah & Tahun Wafat, Jilid/Juz dan Halaman acuan Maktabah Syamilah, serta Nama Kitāb & Bāb dalam kitab syarah.
+3. Uraikan Asbāb al-Wurūd (latar belakang historis sabda Rasulullah ﷺ) berdasarkan riwayat shahih.
+4. Ekstrak Fawā'id Fiqhiyyah (ketentuan hukum syariat praktis, halal/haram/wajib/sunnah/makruh, rukun, syarat sah, kaidah ushul fiqih, dan fatwa para imam madzhab mu'tabar). Wajib sebutkan rujukan spesifik (nama kitab pensyarah dan juz/halaman) pada setiap butir! Minimal 3 hingga 6 butir.
+5. Ekstrak Fawā'id Tarbawiyyah & Adab (hikmah tazkiyatun nufus, adab, akhlak mulia, dan pelajaran hidup praktis). Wajib sebutkan rujukan spesifik! Minimal 3 hingga 6 butir.
 
 {BASE_SYSTEM_GUIDANCE}
 
-PERHATIAN PEMISAHAN FAWĀ'ID SECARA TEGAS:
-- 'fawaid_fiqhiyyah': KHUSUS memuat ketentuan hukum syariat praktis (hukum halal/haram/wajib/sunnah/makruh, rukun, syarat sah, kaidah ushul fiqih, dan fatwa para imam madzhab mu'tabar). Minimal 3 hingga 6 butir.
-- 'fawaid_tarbawiyyah': KHUSUS memuat hikmah hati, tazkiyatun nufus, adab, akhlak mulia, dan pelajaran hidup praktis sehari-hari. JANGAN mencampurnya ke dalam fawaid fiqhiyyah! Minimal 3 hingga 6 butir.
-
-Matan Hadis Arab:
+Hadis Induk: {kitab_asal} No. {no_asal}
+Matan Arab:
 {matan_ar}
 
-Terjemahan:
+Terjemahan Presisi:
 {terjemah_presisi}
 
 KEMBALIKAN DALAM FORMAT JSON VALID:
 {{
+  "kitab_syarah_utama": {{
+    "nama_kitab": "Nama Lengkap Kitab Syarah (Arab & Latin)",
+    "pensyarah": "Nama Lengkap Ulama Pensyarah & Wafat (contoh: Al-Ḥāfiẓ Ibn Ḥajar al-‘Asqalānī raḥimahullāh, wafat 852 H)",
+    "jilid_halaman": "Juz ... Halaman ... (Al-Maktabah al-Syamilah)",
+    "nama_bab": "Kitāb ... — Bāb ...",
+    "uraian_makna_global": "Intisari syarah pensyarah terhadap hadis ini secara menyeluruh..."
+  }},
   "asbabul_wurud": "Uraian latar belakang historis sabda nabi...",
   "fawaid_fiqhiyyah": [
-    {{"judul": "...", "penjelasan": "..."}}
+    {{
+      "judul": "Judul Ketetapan Hukum Fiqih",
+      "penjelasan": "Uraian hukum syariat, madzhab mu'tabar, dan dalil istinbath...",
+      "rujukan_syarah": "Fatḥ al-Bārī (Juz ... Hal. ...)"
+    }}
   ],
   "fawaid_tarbawiyyah": [
-    {{"judul": "...", "penjelasan": "..."}}
+    {{
+      "judul": "Judul Pelajaran Adab & Akhlak",
+      "penjelasan": "Uraian hikmah tazkiyatun nufus dan adab amaliyah...",
+      "rujukan_syarah": "Syarḥ Ṣaḥīḥ Muslim li an-Nawawī (Juz ... Hal. ...)"
+    }}
   ]
 }}
 """
@@ -447,30 +525,36 @@ KEMBALIKAN DALAM FORMAT JSON VALID:
     return safe_parse_json(res)
 
 # =============================================================================
-# WORKER 5: AL-MUḤAQQIQ (Chief Auditor, Verifikator Akhir & Konsolidator)
+# WORKER 6: AL-MUḤAQQIQ (Chief Auditor, Verifikator Akhir & Konsolidator)
 # =============================================================================
-def execute_worker_muhaqqiq(cfg, hadis_row, r1, r2, r3, r4, custom_model=None):
+def execute_worker_muhaqqiq(cfg, hadis_row, r_lughawi, r_mukharrij, r_rijali, r_musnid, r_syarih, custom_model=None):
     model = custom_model or cfg.get("workers", {}).get("muhaqqiq", {}).get("model") or ORCHESTRA_WORKERS["muhaqqiq"]["default_model"]
     
     prompt = f"""Kamu adalah Al-Muḥaqqiq al-Khabīr, Chief Auditor dan Dewan Pakar Tahqiq Saung Hadis.
 Tugasmu:
-1. Audit silang seluruh hasil penelitian tim (Al-Lughawī, Al-Mukharrij, Al-Musnid, Asy-Syāriḥ).
-2. Tinjau derajat keshahihan akhir hadis secara tegas (Ṣaḥīḥ / Ḥasan / Ḍa‘īf / Muttafaqun ‘Alayh).
-3. Buat ringkasan eksekutif verifikasi dan pastikan data siap dikonsolidasikan ke database Saung Hadis.
+1. Audit silang seluruh hasil penelitian tim riset 5 pakar hadis:
+   - Al-Lughawī (Nahwu, Shorof & Terjemah Presisi)
+   - Al-Mukharrij (Takhrij Kutubut Tis'ah, Mutāba'āt & Syawāhid)
+   - An-Nāqid al-Rijālī (Validitas Jarḥ wa Ta'dīl perawi di Taqrīb & al-Kāshif)
+   - Al-Musnid (Ketepatan titik temu poros Madār & keutuhan rantai sanad)
+   - Asy-Syāriḥ (Atribusi kitab syarah mu'tamad & fawā'id hukum/adab ber-rujukan).
+2. Tinjau derajat keshahihan akhir hadis secara tegas (Ṣaḥīḥ (Muttafaqun ‘Alayh) / Ṣaḥīḥ / Ḥasan / Ḍa‘īf).
+3. Pastikan tidak ada syadz (kejanggalan matan/sanad) maupun 'illat (cacat tersembunyi), lalu simpulkan dalam 'penilaian_ulama' dan 'catatan_audit'.
 
 {BASE_SYSTEM_GUIDANCE}
 
-Data Temuan:
-- Lughah & Terjemah: {json.dumps(r1.get('terjemah_presisi'), ensure_ascii=False)}
-- Mukhrij: {json.dumps(r2.get('katalog_mukhrij'), ensure_ascii=False)}
-- Madar: {json.dumps(r3.get('madar_sanad'), ensure_ascii=False)}
-- Fawaid: {len(r4.get('fawaid_fiqhiyyah', []))} butir hukum
+Data Temuan Tim Riset 5 Pakar:
+- Lughah & Terjemah (Al-Lughawī): {json.dumps(r_lughawi.get('terjemah_presisi'), ensure_ascii=False)}
+- Mukhrij (Al-Mukharrij): {len(r_mukharrij.get('katalog_mukhrij', []))} jalur di Kutubut Tis'ah
+- Naqd Rijāl & Jarḥ-Ta'dīl (An-Nāqid): Ringkasan: {r_rijali.get('ringkasan_kualitas_sanad', '-')}, Total Perawi: {len(r_rijali.get('daftar_perawi', []))}
+- Madār & Silsilah Sanad (Al-Musnid): {json.dumps(r_musnid.get('madar_sanad'), ensure_ascii=False)}
+- Syarah & Fawā'id (Asy-Syāriḥ): Kitab: {r_syarih.get('kitab_syarah_utama', {}).get('nama_kitab', '-')}, Pensyarah: {r_syarih.get('kitab_syarah_utama', {}).get('pensyarah', '-')}, {len(r_syarih.get('fawaid_fiqhiyyah', []))} faedah hukum
 
 KEMBALIKAN DALAM FORMAT JSON VALID:
 {{
   "status_hukum_akhir": "Ṣaḥīḥ (Muttafaqun ‘Alayh) / Ṣaḥīḥ / Ḥasan / Ḍa‘īf",
   "penilaian_ulama": "Penilaian ulama mu'tamad (seperti Bukhari, Muslim, At-Tirmidzi, Ibn Hajar, An-Nawawi, dll)",
-  "catatan_audit": "Catatan verifikasi mutu dan orisinalitas turats",
+  "catatan_audit": "Catatan verifikasi mutu, keutuhan sanad, dan orisinalitas manhaj turats",
   "siap_publikasi": true
 }}
 """
@@ -482,7 +566,7 @@ KEMBALIKAN DALAM FORMAT JSON VALID:
 # ENGINE PIPELINE ORKESTRASI PENUH (1 HADIS)
 # =============================================================================
 def orchestrate_single_hadis(hadis_id, custom_models=None):
-    """Menjalankan orkestrasi 5 mahasiswa AI untuk satu hadis secara berurutan dan aman."""
+    """Menjalankan orkestrasi 6 pakar hadis AI untuk satu hadis secara berurutan dan aman."""
     cfg = load_config()
     
     # Ambil data hadis dari database saung_master.db
@@ -542,7 +626,7 @@ def orchestrate_single_hadis(hadis_id, custom_models=None):
         "raw_json_dict": rj
     }
     t0_global = time.time()
-    add_orchestra_log(f"🚀 Memulai Orkestrasi Takhrij untuk Hadis #{hadis_id} ({hadis_dict.get('kitab')} No. {hadis_dict.get('no')})")
+    add_orchestra_log(f"🚀 Memulai Orkestrasi Takhrij 6 Pakar untuk Hadis #{hadis_id} ({hadis_dict.get('kitab')} No. {hadis_dict.get('no')})")
 
     models = custom_models or {}
 
@@ -555,7 +639,7 @@ def orchestrate_single_hadis(hadis_id, custom_models=None):
 
     # STEP 1: Al-Lughawī
     t0 = time.time()
-    add_orchestra_log("• [Step 1/5] 🎓 Al-Lughawī: Menganalisis tarkib i'rab, wazan shorof & menyusun terjemahan presisi...")
+    add_orchestra_log("• [Step 1/6] 🎓 Al-Lughawī: Menganalisis tarkib i'rab, wazan shorof & menyusun terjemahan presisi...")
     r_lughawi = execute_worker_lughawi(cfg, hadis_dict, custom_model=models.get("lughawi"))
     took_1 = round(time.time() - t0, 2)
     with _STATE_LOCK:
@@ -571,7 +655,7 @@ def orchestrate_single_hadis(hadis_id, custom_models=None):
         ORCHESTRA_STATE["current_worker"] = "mukharrij"
         ORCHESTRA_STATE["active_workers_status"]["mukharrij"] = {"status": "running", "took": 0, "preview": "Melacak riwayat pada Kutubut Tis'ah..."}
     t0 = time.time()
-    add_orchestra_log("• [Step 2/5] 🎓 Al-Mukharrij: Menelusuri seluruh nomor hadis di 9 Kitab Induk & memetakan mutāba'āt...")
+    add_orchestra_log("• [Step 2/6] 🎓 Al-Mukharrij: Menelusuri seluruh nomor hadis di 9 Kitab Induk & memetakan mutāba'āt...")
     r_mukharrij = execute_worker_mukharrij(cfg, hadis_dict, r_lughawi, custom_model=models.get("mukharrij"))
     took_2 = round(time.time() - t0, 2)
     with _STATE_LOCK:
@@ -581,51 +665,69 @@ def orchestrate_single_hadis(hadis_id, custom_models=None):
         }
     add_orchestra_log(f"  ✓ Al-Mukharrij selesai ({took_2}s). {len(r_mukharrij.get('katalog_mukhrij', []))} jalur kitab induk teridentifikasi.")
 
-    # STEP 3: Al-Musnid
+    # STEP 3: An-Nāqid al-Rijālī (BARU: Jarh wa Ta'dil & Thabaqah)
     with _STATE_LOCK:
         ORCHESTRA_STATE["current_step"] = 3
+        ORCHESTRA_STATE["current_worker"] = "rijali"
+        ORCHESTRA_STATE["active_workers_status"]["rijali"] = {"status": "running", "took": 0, "preview": "Menilai rijalul hadits & Jarḥ-Ta'dīl..."}
+    t0 = time.time()
+    add_orchestra_log("• [Step 3/6] 🎓 An-Nāqid al-Rijālī: Membedah kredibilitas sanad perawi, thabaqah & vonis Taqrīb Ibn Ḥajar...")
+    r_rijali = execute_worker_rijali(cfg, hadis_dict, r_mukharrij, custom_model=models.get("rijali"))
+    took_3 = round(time.time() - t0, 2)
+    perawi_count = len(r_rijali.get("daftar_perawi", []))
+    with _STATE_LOCK:
+        ORCHESTRA_STATE["active_workers_status"]["rijali"] = {
+            "status": "done", "took": took_3,
+            "preview": f"{perawi_count} perawi teridentifikasi · {r_rijali.get('ringkasan_kualitas_sanad', '')[:80]}..."
+        }
+    add_orchestra_log(f"  ✓ An-Nāqid al-Rijālī selesai ({took_3}s). {perawi_count} perawi terverifikasi kredibilitasnya.")
+
+    # STEP 4: Al-Musnid
+    with _STATE_LOCK:
+        ORCHESTRA_STATE["current_step"] = 4
         ORCHESTRA_STATE["current_worker"] = "musnid"
         ORCHESTRA_STATE["active_workers_status"]["musnid"] = {"status": "running", "took": 0, "preview": "Mendeteksi simpul Madār al-Ḥadīts..."}
     t0 = time.time()
-    add_orchestra_log("• [Step 3/5] 🎓 Al-Musnid: Menentukan titik temu poros (Madār) dan cabang genealogis...")
+    add_orchestra_log("• [Step 4/6] 🎓 Al-Musnid: Menentukan titik temu poros (Madār) dan cabang genealogis...")
     r_musnid = execute_worker_musnid(cfg, hadis_dict, r_mukharrij, custom_model=models.get("musnid"))
     # Fallback jika jalur_transmisi_singkat tidak disediakan oleh model
     if not r_musnid.get("jalur_transmisi_singkat") and r_musnid.get("rantai_jalur_utama"):
         r_musnid["jalur_transmisi_singkat"] = " ➔ ".join([p.get("nama", "") for p in r_musnid["rantai_jalur_utama"] if p.get("nama")])
-    took_3 = round(time.time() - t0, 2)
+    took_4 = round(time.time() - t0, 2)
     madar_info = r_musnid.get("madar_sanad", {})
     with _STATE_LOCK:
         ORCHESTRA_STATE["active_workers_status"]["musnid"] = {
-            "status": "done", "took": took_3,
+            "status": "done", "took": took_4,
             "preview": f"Madār: {madar_info.get('nama_madar')} ({madar_info.get('thabaqah')})"
         }
-    add_orchestra_log(f"  ✓ Al-Musnid selesai ({took_3}s). Titik temu madar ditetapkan: {madar_info.get('nama_madar')}.")
+    add_orchestra_log(f"  ✓ Al-Musnid selesai ({took_4}s). Titik temu madar ditetapkan: {madar_info.get('nama_madar')}.")
 
-    # STEP 4: Asy-Syāriḥ
-    with _STATE_LOCK:
-        ORCHESTRA_STATE["current_step"] = 4
-        ORCHESTRA_STATE["current_worker"] = "syarih"
-        ORCHESTRA_STATE["active_workers_status"]["syarih"] = {"status": "running", "took": 0, "preview": "Mengekstrak hukum fiqih & asbabul wurud..."}
-    t0 = time.time()
-    add_orchestra_log("• [Step 4/5] 🎓 Asy-Syāriḥ: Mengekstrak Asbābul Wurūd, hukum fiqih, dan adab dari kitab syarah...")
-    r_syarih = execute_worker_syarih(cfg, hadis_dict, r_lughawi, custom_model=models.get("syarih"))
-    took_4 = round(time.time() - t0, 2)
-    with _STATE_LOCK:
-        ORCHESTRA_STATE["active_workers_status"]["syarih"] = {
-            "status": "done", "took": took_4,
-            "preview": f"Diekstrak {len(r_syarih.get('fawaid_fiqhiyyah', []))} hukum fiqih & hikmah adab"
-        }
-    add_orchestra_log(f"  ✓ Asy-Syāriḥ selesai ({took_4}s). {len(r_syarih.get('fawaid_fiqhiyyah', []))} faedah hukum fiqih terangkum.")
-
-    # STEP 5: Al-Muḥaqqiq & Konsolidasi File
+    # STEP 5: Asy-Syāriḥ (Syarah Turats Lengkap)
     with _STATE_LOCK:
         ORCHESTRA_STATE["current_step"] = 5
+        ORCHESTRA_STATE["current_worker"] = "syarih"
+        ORCHESTRA_STATE["active_workers_status"]["syarih"] = {"status": "running", "took": 0, "preview": "Mengekstrak syarah mu'tamad & fawaid..."}
+    t0 = time.time()
+    add_orchestra_log("• [Step 5/6] 🎓 Asy-Syāriḥ: Menyusun syarah turats lengkap (kitab, bab, juz/hal) & fawā'id ber-rujukan...")
+    r_syarih = execute_worker_syarih(cfg, hadis_dict, r_lughawi, custom_model=models.get("syarih"))
+    took_5 = round(time.time() - t0, 2)
+    ks_info = r_syarih.get("kitab_syarah_utama", {})
+    with _STATE_LOCK:
+        ORCHESTRA_STATE["active_workers_status"]["syarih"] = {
+            "status": "done", "took": took_5,
+            "preview": f"Kitab: {ks_info.get('nama_kitab', 'Syarah Turats')} · {len(r_syarih.get('fawaid_fiqhiyyah', []))} hukum fiqih"
+        }
+    add_orchestra_log(f"  ✓ Asy-Syāriḥ selesai ({took_5}s). Syarah '{ks_info.get('nama_kitab', '-')}' & {len(r_syarih.get('fawaid_fiqhiyyah', []))} faedah hukum terangkum.")
+
+    # STEP 6: Al-Muḥaqqiq & Konsolidasi File
+    with _STATE_LOCK:
+        ORCHESTRA_STATE["current_step"] = 6
         ORCHESTRA_STATE["current_worker"] = "muhaqqiq"
         ORCHESTRA_STATE["active_workers_status"]["muhaqqiq"] = {"status": "running", "took": 0, "preview": "Audit silang & menyimpan data final..."}
     t0 = time.time()
-    add_orchestra_log("• [Step 5/5] 🎓 Al-Muḥaqqiq: Mengaudit silang, memvalidasi nomor, dan mengonsolidasi ke file...")
-    r_muhaqqiq = execute_worker_muhaqqiq(cfg, hadis_dict, r_lughawi, r_mukharrij, r_musnid, r_syarih, custom_model=models.get("muhaqqiq"))
-    took_5 = round(time.time() - t0, 2)
+    add_orchestra_log("• [Step 6/6] 🎓 Al-Muḥaqqiq: Mengaudit silang seluruh 5 temuan, memvalidasi nomor, dan mengonsolidasi...")
+    r_muhaqqiq = execute_worker_muhaqqiq(cfg, hadis_dict, r_lughawi, r_mukharrij, r_rijali, r_musnid, r_syarih, custom_model=models.get("muhaqqiq"))
+    took_6 = round(time.time() - t0, 2)
 
     # KONSOLIDASI KE DATA STORE (data/takhrij_orchestra.json)
     store = load_takhrij_store()
@@ -636,6 +738,7 @@ def orchestrate_single_hadis(hadis_id, custom_models=None):
         "matan_ar": hadis_dict.get("matan_ar"),
         "lughah": r_lughawi,
         "takhrij": r_mukharrij,
+        "rijal": r_rijali,
         "sanad": r_musnid,
         "syarah_fawaid": r_syarih,
         "audit": r_muhaqqiq,
@@ -650,13 +753,13 @@ def orchestrate_single_hadis(hadis_id, custom_models=None):
     total_took = round(time.time() - t0_global, 2)
     with _STATE_LOCK:
         ORCHESTRA_STATE["active_workers_status"]["muhaqqiq"] = {
-            "status": "done", "took": took_5,
+            "status": "done", "took": took_6,
             "preview": f"Tersimpan rapi di {ORCHESTRA_DATA_FILE}"
         }
         ORCHESTRA_STATE["processed_count"] += 1
         ORCHESTRA_STATE["success_count"] += 1
 
-    add_orchestra_log(f"🎉 ALHAMDULILLAH! Orkestrasi Hadis #{hadis_id} tuntas ({total_took}s). Data tersimpan aman di {ORCHESTRA_DATA_FILE}.")
+    add_orchestra_log(f"🎉 ALHAMDULILLAH! Orkestrasi 6 Pakar untuk Hadis #{hadis_id} tuntas ({total_took}s). Data tersimpan aman di {ORCHESTRA_DATA_FILE}.")
     return record_entry
 
 # =============================================================================
@@ -691,6 +794,12 @@ def run_orchestra_batch_thread(hadis_ids, custom_models=None):
 
             try:
                 orchestrate_single_hadis(hid, custom_models=custom_models)
+                # Otomatis sinkronkan hasil riset ke saung_master.db
+                try:
+                    apply_orchestra_to_master(hadis_id=hid)
+                    add_orchestra_log(f"  💾 Hadis #{hid} otomatis tersinkron ke master database SQLite.")
+                except Exception as ex_sync:
+                    add_orchestra_log(f"  ⚠️ Warning sinkron SQLite: {ex_sync}")
                 time.sleep(1.0) # Jeda pendinginan antar-hadis
             except Exception as e:
                 with _STATE_LOCK:
@@ -769,6 +878,8 @@ def get_orchestra_stored_records(page=1, limit=20, search=""):
     for it in paged:
         madar_info = it.get("sanad", {}).get("madar_sanad", {})
         mukhrij_list = it.get("takhrij", {}).get("katalog_mukhrij", [])
+        rijal_list = it.get("rijal", {}).get("daftar_perawi", [])
+        ks = it.get("syarah_fawaid", {}).get("kitab_syarah_utama", {})
         summary_list.append({
             "hadis_id": it.get("hadis_id"),
             "kitab": it.get("kitab"),
@@ -777,6 +888,8 @@ def get_orchestra_stored_records(page=1, limit=20, search=""):
             "madar": madar_info.get("nama_madar", "-"),
             "thabaqah_madar": madar_info.get("thabaqah", "-"),
             "mukhrij_count": len(mukhrij_list),
+            "rijal_count": len(rijal_list),
+            "syarah_kitab": ks.get("nama_kitab", "-"),
             "status_hukum": it.get("audit", {}).get("status_hukum_akhir", "-"),
             "updated_at": it.get("metadata", {}).get("updated_at", "-")
         })
@@ -816,13 +929,17 @@ def apply_orchestra_to_master(hadis_id=None):
             terjemah_baru = rec.get("lughah", {}).get("terjemah_presisi")
             status_hukum = rec.get("audit", {}).get("status_hukum_akhir", "Shahih")
 
-            # Rakit fawaid terstruktur berstandar turats
+            # Rakit rujukan kitab syarah dan fawaid berstandar turats lengkap
             syarah_data = rec.get("syarah_fawaid", {})
+            ks = syarah_data.get("kitab_syarah_utama", {})
             asbab = syarah_data.get("asbabul_wurud", "").strip()
             fiqih_list = syarah_data.get("fawaid_fiqhiyyah", [])
             adab_list = syarah_data.get("fawaid_tarbawiyyah", [])
 
             fawaid_blocks = []
+            if ks and ks.get("nama_kitab"):
+                fawaid_blocks.append(f"### Rujukan Syarah Mu'tamad\n- **Kitab**: {ks.get('nama_kitab')}\n- **Pensyarah**: {ks.get('pensyarah', '-')}\n- **Juz & Halaman**: {ks.get('jilid_halaman', '-')}\n- **Bab**: {ks.get('nama_bab', '-')}")
+
             if asbab and len(asbab) > 10:
                 fawaid_blocks.append(f"### Asbāb al-Wurūd\n{asbab}")
 
@@ -830,7 +947,8 @@ def apply_orchestra_to_master(hadis_id=None):
                 fawaid_blocks.append("### Fawā'id Fiqhiyyah")
                 for fq in fiqih_list:
                     if isinstance(fq, dict):
-                        fawaid_blocks.append(f"- **{fq.get('judul', 'Ketetapan Hukum')}**: {fq.get('penjelasan', '')}")
+                        ruj = f" *({fq.get('rujukan_syarah')})*" if fq.get('rujukan_syarah') else ""
+                        fawaid_blocks.append(f"- **{fq.get('judul', 'Ketetapan Hukum')}**: {fq.get('penjelasan', '')}{ruj}")
                     else:
                         fawaid_blocks.append(f"- {fq}")
 
@@ -838,7 +956,8 @@ def apply_orchestra_to_master(hadis_id=None):
                 fawaid_blocks.append("### Fawā'id Tarbawiyyah & Adab")
                 for ad in adab_list:
                     if isinstance(ad, dict):
-                        fawaid_blocks.append(f"- **{ad.get('judul', 'Pelajaran Akhlak')}**: {ad.get('penjelasan', '')}")
+                        ruj = f" *({ad.get('rujukan_syarah')})*" if ad.get('rujukan_syarah') else ""
+                        fawaid_blocks.append(f"- **{ad.get('judul', 'Pelajaran Akhlak')}**: {ad.get('penjelasan', '')}{ruj}")
                     else:
                         fawaid_blocks.append(f"- {ad}")
 
@@ -856,9 +975,13 @@ def apply_orchestra_to_master(hadis_id=None):
             rj["terjemah"] = terjemah_baru or rj.get("terjemah")
             rj["fawaid"] = fawaid_final
             rj["status"] = status_hukum
+            rj["syarah_utama"] = ks
+            rj["rijal"] = rec.get("rijal")
             rj["takhrij_orchestra"] = {
                 "madar": rec.get("sanad", {}).get("madar_sanad", {}),
                 "mukhrij_count": len(rec.get("takhrij", {}).get("katalog_mukhrij", [])),
+                "rijal_count": len(rec.get("rijal", {}).get("daftar_perawi", [])),
+                "syarah_kitab": ks.get("nama_kitab", ""),
                 "status_hukum": status_hukum,
                 "audited_at": rec.get("metadata", {}).get("updated_at")
             }
@@ -870,14 +993,14 @@ def apply_orchestra_to_master(hadis_id=None):
                     status_lama = ?,
                     raw_json = ?,
                     data_status = 'terverifikasi',
-                    sumber = 'Orkestra Riset 5 AI Worker Saung Hadis'
+                    sumber = 'Orkestra Riset 6 AI Pakar Hadis Saung Hadis'
                 WHERE id = ?
             """
             con.execute(sql, (terjemah_baru, fawaid_final, status_hukum, json.dumps(rj, ensure_ascii=False), hid))
             applied_count += 1
 
         con.commit()
-        return True, f"Berhasil menerapkan hasil riset untuk {applied_count} hadis ke saung_master.db."
+        return True, f"Berhasil menerapkan hasil riset 6 pakar untuk {applied_count} hadis ke saung_master.db."
     except Exception as e:
         con.rollback()
         return False, f"Gagal menerapkan ke database: {e}"
