@@ -267,7 +267,7 @@ def call_ai(cfg, model, messages, max_tokens=16384, json_mode=False):
     preferred = model or cfg.get('default_model', 'ag/gemini-3.7-flash-low')
     models_to_try = [preferred]
     # Siapkan fallback cadangan yang terbukti 100% aktif dan teruji jika preferred gagal
-    for fb in ['ag/gemini-3.7-flash-low', 'cbai/deepseek-v4.1-flash', 'ag/claude-sonnet-4-6', 'ag/gemini-3.7-flash-high']:
+    for fb in ['cbai/deepseek-v4.1-flash', 'ag/claude-sonnet-4-6', 'ag/gemini-3.7-flash-low', 'ag/gemini-3.7-flash-high']:
         if fb not in models_to_try:
             models_to_try.append(fb)
 
@@ -353,7 +353,9 @@ def call_ai(cfg, model, messages, max_tokens=16384, json_mode=False):
                 ]):
                     diag = f"Penyedia model '{m}' melaporkan limit kuota/billing: {res[:140]}"
                     print(f"[AI-QuotaExhausted] {diag}", file=sys.stderr)
-                    raise QuotaExhaustedError(diag, status_code=403, model=m, raw_response=res)
+                    last_err = QuotaExhaustedError(diag, status_code=403, model=m, raw_response=res)
+                    time.sleep(0.2)
+                    continue
 
             if res and len(res) >= 1:
                 return res
@@ -372,8 +374,10 @@ def call_ai(cfg, model, messages, max_tokens=16384, json_mode=False):
             if is_quota:
                 quota_code = 402 if is_402 else 429
                 diag = f"Kuota token / rate limit model '{m}' habis (HTTP {quota_code})."
-                print(f"[AI-QuotaExhausted] {diag} Raw: {raw_err[:120]}", file=sys.stderr)
-                raise QuotaExhaustedError(f"{diag} {raw_err[:120]}", status_code=quota_code, model=m, raw_response=raw_err)
+                print(f"[AI-QuotaExhausted] {diag} Beralih ke model cadangan berikutnya...", file=sys.stderr)
+                last_err = QuotaExhaustedError(f"{diag} {raw_err[:120]}", status_code=quota_code, model=m, raw_response=raw_err)
+                time.sleep(0.2)
+                continue
 
             print(f"[AI-Failover] Model '{m}' bermasalah ({e}), beralih ke cadangan berikutnya...", file=sys.stderr)
             time.sleep(0.1)
@@ -385,6 +389,8 @@ def call_ai(cfg, model, messages, max_tokens=16384, json_mode=False):
             continue
 
     if last_err:
+        if isinstance(last_err, QuotaExhaustedError):
+            raise last_err
         raise RuntimeError(f"9router error ({preferred}): {last_err}")
     raise RuntimeError(f"9router error ({preferred}): respons kosong.")
 

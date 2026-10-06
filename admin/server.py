@@ -45,6 +45,11 @@ from pipeline.research_suite import (
 from pipeline.audit_engine import (
     audit_single_hadis, apply_remediation, get_audit_summary_stats, get_hadis_audit_queue
 )
+from pipeline.takhrij_orchestrator import (
+    ORCHESTRA_WORKERS, start_orchestra_batch, stop_orchestra_batch,
+    get_orchestra_status, get_orchestra_stored_records,
+    get_single_orchestra_record, apply_orchestra_to_master
+)
 # State Progres Riset Multi-Agent Real-time
 CURRENT_RESEARCH_PROGRESS = {
     "active": False,
@@ -796,6 +801,28 @@ PAGE = r'''<!DOCTYPE html>
   /* Clean, unified card top - no rainbow borders */
   .worker-card {
     border-top: 1px solid var(--border);
+  }
+
+  .orch-tab-btn {
+    padding: 9px 16px;
+    font-size: 12.5px;
+    font-weight: 700;
+    color: var(--ink-secondary);
+    background: transparent;
+    border: none;
+    border-bottom: 2px solid transparent;
+    cursor: pointer;
+    transition: all 0.15s ease;
+    white-space: nowrap;
+  }
+  .orch-tab-btn:hover {
+    color: var(--ink);
+    background: rgba(0,0,0,0.02);
+  }
+  .orch-tab-btn.active {
+    color: #059669;
+    border-bottom-color: #059669;
+    background: #ffffff;
   }
 
   .worker-card > div {
@@ -1864,6 +1891,10 @@ PAGE = r'''<!DOCTYPE html>
   <button class="nav-btn" id="tabbtn-ai" onclick="pindahNav('ai')">
     <svg class="svg-icon" viewBox="0 0 24 24"><rect width="16" height="16" x="4" y="4" rx="2"/><rect width="6" height="6" x="9" y="9" rx="1"/><path d="M15 2v2"/><path d="M15 20v2"/><path d="M2 15h2"/><path d="M2 9h2"/><path d="M20 15h2"/><path d="M20 9h2"/><path d="M9 2v2"/><path d="M9 20v2"/></svg>
     <span>Multi-Agent Lab</span>
+  </button>
+  <button class="nav-btn special-ai" id="tabbtn-orchestra" onclick="pindahNav('orchestra')" style="border-left: 2px solid #10b981;">
+    <svg class="svg-icon" viewBox="0 0 24 24" style="color:#10b981;"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M22 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg>
+    <span>🎓 Mahasiswa Takhrij (5 AI Worker)</span>
   </button>
   <button class="nav-btn" id="tabbtn-verif" onclick="pindahNav('verif')">
     <svg class="svg-icon" viewBox="0 0 24 24"><path d="m9 11 3 3L22 4"/><path d="M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11"/></svg>
@@ -2990,6 +3021,247 @@ PAGE = r'''<!DOCTYPE html>
     </div>
   </div>
 
+  <!-- ========================================================
+       4. PANEL ORKESTRASI 5 MAHASISWA AI TAKHRIJ
+       ======================================================== -->
+  <div id="panel-orchestra" style="display:none;">
+    <!-- Header Banner -->
+    <div class="card" style="margin-bottom:16px; background:linear-gradient(135deg, rgba(16, 185, 129, 0.08) 0%, rgba(15, 23, 42, 0.02) 100%); border-left: 4px solid #10b981;">
+      <div style="display:flex; justify-content:space-between; align-items:flex-start; flex-wrap:wrap; gap:12px;">
+        <div>
+          <div style="display:inline-flex; align-items:center; gap:6px; padding:3px 10px; border-radius:6px; background:rgba(16, 185, 129, 0.15); color:#047857; font-size:11.5px; font-weight:700; text-transform:uppercase; letter-spacing:0.5px; margin-bottom:6px;">
+            <svg class="svg-icon svg-icon-sm" viewBox="0 0 24 24"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M22 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg>
+            Autonomous Hadith Research Squad
+          </div>
+          <h2 style="margin:0 0 4px; font-size:18px; font-weight:800; color:var(--ink);">Tim Mahasiswa Takhrij Otonom (5 AI Worker)</h2>
+          <p style="margin:0; font-size:12.5px; color:var(--ink-secondary); max-width:850px; line-height:1.5;">
+            Orkestrasi bertahap 5 spesialis riset hadis: <strong>Al-Lughawī</strong> (Nahwu &amp; Shorof) ➔ <strong>Al-Mukharrij</strong> (Takhrij 9 Kitab Induk) ➔ <strong>Al-Musnid</strong> (Detektor Madār Sejati) ➔ <strong>Asy-Syāriḥ</strong> (Syarah &amp; Fawā'id Fiqhiyyah) ➔ <strong>Al-Muḥaqqiq</strong> (Audit &amp; File Terpadu). Data otomatis terkonsolidasi ke <code style="background:var(--surface-subtle); padding:2px 6px; border-radius:4px; font-weight:700;">data/takhrij_orchestra.json</code>.
+          </p>
+        </div>
+        <div style="text-align:right;">
+          <div style="font-size:11.5px; color:var(--ink-secondary); font-weight:600;">Status Arsip File:</div>
+          <div id="orchestra-stored-counter" style="font-size:17px; font-weight:800; color:#047857;">0 Hadis Terkompilasi</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- 5 Kartu Mahasiswa AI (Step by Step Pipeline) -->
+    <div style="display:grid; grid-template-columns:repeat(auto-fit, minmax(210px, 1fr)); gap:12px; margin-bottom:16px;">
+      <!-- Worker 1 -->
+      <div class="worker-card" id="orchestra-card-lughawi" style="border-top:3px solid #3b82f6;">
+        <div class="worker-top">
+          <div class="worker-icon-box" style="background:#eff6ff; color:#2563eb;">
+            <svg class="svg-icon svg-icon-md" viewBox="0 0 24 24"><path d="m5 8 6 6"/><path d="m4 14 6-6 2-3"/><path d="M2 5h12"/><path d="M7 2h1"/><path d="m22 22-5-10-5 10"/><path d="M14 18h6"/></svg>
+          </div>
+          <div style="flex:1;">
+            <div style="font-size:10px; font-weight:800; color:#2563eb; letter-spacing:0.5px;">STEP 1 · LUGHAH</div>
+            <div class="worker-name">Al-Lughawī</div>
+            <div class="worker-ar">اللغوي والنحوي</div>
+          </div>
+        </div>
+        <p class="worker-desc" style="font-size:11px; margin-bottom:8px;">Membedah tarkib nahwu, wazan shorof, dan menyusun terjemahan presisi.</p>
+        <div id="orchestra-pill-lughawi" class="badge-status" style="font-size:11px; justify-content:center; padding:4px;">
+          <span class="status-dot"></span> Standby
+        </div>
+      </div>
+
+      <!-- Worker 2 -->
+      <div class="worker-card" id="orchestra-card-mukharrij" style="border-top:3px solid #8b5cf6;">
+        <div class="worker-top">
+          <div class="worker-icon-box" style="background:#f5f3ff; color:#7c3aed;">
+            <svg class="svg-icon svg-icon-md" viewBox="0 0 24 24"><path d="M4 19.5v-15A2.5 2.5 0 0 1 6.5 2H20v20H6.5a2.5 2.5 0 0 1-2.5-2.5Z"/><path d="M6 6h10"/><path d="M6 10h10"/></svg>
+          </div>
+          <div style="flex:1;">
+            <div style="font-size:10px; font-weight:800; color:#7c3aed; letter-spacing:0.5px;">STEP 2 · TAKHRIJ</div>
+            <div class="worker-name">Al-Mukharrij</div>
+            <div class="worker-ar">المخرِّج المسند</div>
+          </div>
+        </div>
+        <p class="worker-desc" style="font-size:11px; margin-bottom:8px;">Melacak nomor hadis &amp; bab di Kutubut Tis'ah, mutāba'āt &amp; syawāhid.</p>
+        <div id="orchestra-pill-mukharrij" class="badge-status" style="font-size:11px; justify-content:center; padding:4px;">
+          <span class="status-dot"></span> Standby
+        </div>
+      </div>
+
+      <!-- Worker 3 -->
+      <div class="worker-card" id="orchestra-card-musnid" style="border-top:3px solid #f59e0b;">
+        <div class="worker-top">
+          <div class="worker-icon-box" style="background:#fffbeb; color:#d97706;">
+            <svg class="svg-icon svg-icon-md" viewBox="0 0 24 24"><circle cx="18" cy="18" r="3"/><circle cx="6" cy="6" r="3"/><circle cx="6" cy="18" r="3"/><path d="M18 9a9 9 0 0 1-9 9H6"/><path d="M6 6v12"/></svg>
+          </div>
+          <div style="flex:1;">
+            <div style="font-size:10px; font-weight:800; color:#d97706; letter-spacing:0.5px;">STEP 3 · MADAR</div>
+            <div class="worker-name">Al-Musnid</div>
+            <div class="worker-ar">المسْنِد والعلل</div>
+          </div>
+        </div>
+        <p class="worker-desc" style="font-size:11px; margin-bottom:8px;">Mendeteksi simpul Madār poros sejati (bukan sahabat) dan pohon sanad.</p>
+        <div id="orchestra-pill-musnid" class="badge-status" style="font-size:11px; justify-content:center; padding:4px;">
+          <span class="status-dot"></span> Standby
+        </div>
+      </div>
+
+      <!-- Worker 4 -->
+      <div class="worker-card" id="orchestra-card-syarih" style="border-top:3px solid #ec4899;">
+        <div class="worker-top">
+          <div class="worker-icon-box" style="background:#fdf2f8; color:#db2777;">
+            <svg class="svg-icon svg-icon-md" viewBox="0 0 24 24"><path d="M20.24 12.24a6 6 0 0 0-8.49-8.49L5 10.5V19h8.5z"/><line x1="16" y1="8" x2="2" y2="22"/><line x1="17.5" y1="15" x2="9" y2="15"/></svg>
+          </div>
+          <div style="flex:1;">
+            <div style="font-size:10px; font-weight:800; color:#db2777; letter-spacing:0.5px;">STEP 4 · SYARAH</div>
+            <div class="worker-name">Asy-Syāriḥ</div>
+            <div class="worker-ar">الشارح الفقيه</div>
+          </div>
+        </div>
+        <p class="worker-desc" style="font-size:11px; margin-bottom:8px;">Mengekstrak asbābul wurūd, fawā'id fiqhiyyah, dan adab dari syarah.</p>
+        <div id="orchestra-pill-syarih" class="badge-status" style="font-size:11px; justify-content:center; padding:4px;">
+          <span class="status-dot"></span> Standby
+        </div>
+      </div>
+
+      <!-- Worker 5 -->
+      <div class="worker-card" id="orchestra-card-muhaqqiq" style="border-top:3px solid #10b981;">
+        <div class="worker-top">
+          <div class="worker-icon-box" style="background:#ecfdf5; color:#059669;">
+            <svg class="svg-icon svg-icon-md" viewBox="0 0 24 24"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/><path d="m9 12 2 2 4-4"/></svg>
+          </div>
+          <div style="flex:1;">
+            <div style="font-size:10px; font-weight:800; color:#059669; letter-spacing:0.5px;">STEP 5 · AUDIT &amp; JSON</div>
+            <div class="worker-name">Al-Muḥaqqiq</div>
+            <div class="worker-ar">المحقِّق الجامع</div>
+          </div>
+        </div>
+        <p class="worker-desc" style="font-size:11px; margin-bottom:8px;">Audit silang, vonis derajat hukum akhir, dan simpan ke file terpadu.</p>
+        <div id="orchestra-pill-muhaqqiq" class="badge-status" style="font-size:11px; justify-content:center; padding:4px;">
+          <span class="status-dot"></span> Standby
+        </div>
+      </div>
+    </div>
+
+    <!-- Control Bar & Eksekusi Batch -->
+    <div class="card" style="margin-bottom:16px;">
+      <div style="display:flex; gap:12px; align-items:center; flex-wrap:wrap;">
+        <div style="flex:1; min-width:240px;">
+          <label style="display:block; font-size:11.5px; font-weight:700; color:var(--ink); margin-bottom:4px;">
+            Target ID Hadis (misal: 1, atau 1-10, atau 1, 2, 7):
+          </label>
+          <input type="text" id="orchestra-input-range" placeholder="Contoh: 1-5 atau 1" style="width:100%; font-size:13px; padding:8px 12px; border-radius:6px; border:1px solid var(--border); background:#ffffff;">
+        </div>
+
+        <div style="display:flex; gap:8px; align-items:flex-end;">
+          <button type="button" class="btn btn-primary" id="btn-start-orchestra" onclick="mulaiOrkestra()" style="background:#059669; border-color:#059669; padding:8px 18px; font-size:13px; font-weight:700; display:inline-flex; align-items:center; gap:6px;">
+            <svg class="svg-icon svg-icon-sm" viewBox="0 0 24 24"><polygon points="5 3 19 12 5 21 5 3"/></svg>
+            <span>Mulai Riset Orkestrasi</span>
+          </button>
+          <button type="button" class="btn" id="btn-stop-orchestra" onclick="hentikanOrkestra()" disabled style="padding:8px 14px; font-size:13px; font-weight:700; color:#dc2626; border-color:#fca5a5;">
+            <span>⏹ Hentikan</span>
+          </button>
+          <button type="button" class="btn" onclick="terapkanSemuaOrkestraKeMaster()" style="padding:8px 16px; font-size:13px; font-weight:700; background:#0f172a; color:#ffffff; display:inline-flex; align-items:center; gap:6px;" title="Terapkan seluruh data takhrij_orchestra.json ke database master">
+            <svg class="svg-icon svg-icon-sm" viewBox="0 0 24 24"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
+            <span>Terapkan Semua ke Database</span>
+          </button>
+        </div>
+      </div>
+
+      <!-- Live Progress Bar -->
+      <div id="orchestra-progress-wrap" style="display:none; margin-top:14px;">
+        <div style="display:flex; justify-content:space-between; font-size:11.5px; font-weight:700; margin-bottom:4px; color:var(--ink);">
+          <span id="orchestra-progress-label">Meneliti Hadis...</span>
+          <span id="orchestra-progress-pct">0%</span>
+        </div>
+        <div style="height:7px; background:var(--surface-subtle); border-radius:4px; overflow:hidden;">
+          <div id="orchestra-progress-bar" style="height:100%; width:0%; background:#10b981; transition:width 0.3s ease;"></div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Live Terminal Log Box -->
+    <div class="card" style="margin-bottom:16px; padding:12px 16px; background:#0b0f19; border:1px solid #1e293b; color:#e2e8f0; border-radius:10px;">
+      <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:8px; border-bottom:1px solid #1e293b; padding-bottom:6px;">
+        <div style="font-size:11.5px; font-weight:700; color:#38bdf8; display:flex; align-items:center; gap:6px;">
+          <span style="display:inline-block; width:8px; height:8px; border-radius:50%; background:#10b981;"></span>
+          LIVE MONITOR LOG ORKESTRASI
+        </div>
+        <button type="button" onclick="document.getElementById('orchestra-terminal-box').innerHTML=''" style="background:transparent; border:none; color:#94a3b8; font-size:11px; cursor:pointer;">Bersihkan</button>
+      </div>
+      <div id="orchestra-terminal-box" style="font-family:ui-monospace,SFMono-Regular,Menlo,Monaco,Consolas,monospace; font-size:12px; line-height:1.6; max-height:160px; overflow-y:auto; white-space:pre-wrap; color:#94a3b8;">
+        Menunggu perintah orkestrasi...
+      </div>
+    </div>
+
+    <!-- Tabel Arsip Hasil Riset Mahasiswa AI -->
+    <div class="card">
+      <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:10px; margin-bottom:12px;">
+        <div>
+          <h3 style="margin:0 0 2px; font-size:15px; font-weight:800; color:var(--ink);">Arsip Hasil Riset Mahasiswa AI (data/takhrij_orchestra.json)</h3>
+          <p style="margin:0; font-size:12px; color:var(--ink-secondary);">Seluruh hadis yang telah berhasil diteliti secara berantai dan siap digunakan.</p>
+        </div>
+        <div style="display:flex; gap:8px;">
+          <input type="text" id="orchestra-search-records" placeholder="Saring hadis / perawi madar..." oninput="muatOrchestraRecords(1)" style="font-size:12px; padding:6px 10px; border-radius:6px; border:1px solid var(--border); min-width:220px;">
+          <button type="button" class="btn btn-sm" onclick="muatOrchestraRecords(1)" style="font-size:12px; padding:6px 12px;">Segarkan</button>
+        </div>
+      </div>
+
+      <div style="overflow-x:auto;">
+        <table style="width:100%; border-collapse:collapse; font-size:12.5px; text-align:left;">
+          <thead>
+            <tr style="border-bottom:2px solid var(--border); color:var(--ink-secondary); font-size:11.5px; text-transform:uppercase; letter-spacing:0.5px;">
+              <th style="padding:8px 10px;">ID</th>
+              <th style="padding:8px 10px;">Kitab &amp; No</th>
+              <th style="padding:8px 10px;">Terjemah Presisi (Lughah)</th>
+              <th style="padding:8px 10px;">Poros Madār</th>
+              <th style="padding:8px 10px;">Mukhrij</th>
+              <th style="padding:8px 10px;">Derajat</th>
+              <th style="padding:8px 10px; text-align:center;">Aksi</th>
+            </tr>
+          </thead>
+          <tbody id="orchestra-records-tbody">
+            <tr><td colspan="7" style="text-align:center; padding:2rem; color:var(--mute);">Memuat data arsip orkestra...</td></tr>
+          </tbody>
+        </table>
+      </div>
+
+      <!-- Pagination -->
+      <div style="display:flex; justify-content:space-between; align-items:center; margin-top:12px;" id="orchestra-records-pager">
+        <span id="orchestra-pager-info" style="font-size:12px; color:var(--mute);"></span>
+        <div style="display:flex; gap:6px;">
+          <button class="btn btn-sm" id="btn-orch-prev" onclick="gantiHalOrchestra(-1)">‹ Sebelumnya</button>
+          <button class="btn btn-sm" id="btn-orch-next" onclick="gantiHalOrchestra(1)">Berikutnya ›</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Dialog Modal Inspeksi Detail Riset Hadis -->
+  <dialog id="dlg-orchestra-detail" style="max-width:880px; width:92%; border-radius:12px; border:1px solid var(--border); padding:0; box-shadow:0 20px 25px -5px rgba(0,0,0,0.3); background:#ffffff; overflow:hidden;">
+    <div style="display:flex; justify-content:space-between; align-items:center; padding:14px 20px; background:#f8fafc; border-bottom:1px solid var(--border);">
+      <div>
+        <span style="font-size:11px; font-weight:800; color:#059669; text-transform:uppercase; letter-spacing:0.5px;">Hasil Riset Terpadu 5 Mahasiswa AI</span>
+        <h3 id="orch-modal-title" style="margin:2px 0 0; font-size:16px; font-weight:800; color:var(--ink);">Hadis #...</h3>
+      </div>
+      <button type="button" onclick="document.getElementById('dlg-orchestra-detail').close()" style="background:transparent; border:none; font-size:18px; cursor:pointer; color:var(--mute);">&times;</button>
+    </div>
+
+    <!-- Modal Tab Bar -->
+    <div style="display:flex; border-bottom:1px solid var(--border); background:#f1f5f9; padding:0 12px; overflow-x:auto;">
+      <button class="orch-tab-btn active" onclick="switchOrchModalTab('lughah', this)">🔤 Nahwu &amp; Shorof</button>
+      <button class="orch-tab-btn" onclick="switchOrchModalTab('takhrij', this)">📚 Takhrij 9 Kitab</button>
+      <button class="orch-tab-btn" onclick="switchOrchModalTab('sanad', this)">🌳 Silsilah &amp; Madār</button>
+      <button class="orch-tab-btn" onclick="switchOrchModalTab('syarah', this)">📜 Syarah &amp; Fawā'id</button>
+      <button class="orch-tab-btn" onclick="switchOrchModalTab('raw', this)">📋 JSON Utuh</button>
+    </div>
+
+    <!-- Modal Content Body -->
+    <div id="orch-modal-body" style="padding:18px 20px; max-height:65vh; overflow-y:auto; font-size:13px; line-height:1.6;">
+      <!-- Diinjeksi via JavaScript -->
+    </div>
+
+    <div style="display:flex; justify-content:flex-end; gap:8px; padding:12px 20px; background:#f8fafc; border-top:1px solid var(--border);">
+      <button type="button" class="btn" onclick="document.getElementById('dlg-orchestra-detail').close()">Tutup</button>
+      <button type="button" class="btn btn-primary" id="btn-orch-modal-apply" style="background:#059669; border-color:#059669;">Terapkan Hadis Ini ke Database Master</button>
+    </div>
+  </dialog>
+
 </main>
 
 <dialog id="dlg">
@@ -3313,11 +3585,13 @@ function pindahNav(tab){
   const pAi = document.getElementById('panel-ai');
   const pBatch = document.getElementById('panel-batch');
   const pVerif = document.getElementById('panel-verif');
+  const pOrchestra = document.getElementById('panel-orchestra');
 
   if(pAudit) pAudit.style.display = (tab === 'audit') ? 'block' : 'none';
   if(pAi) pAi.style.display = (tab === 'ai') ? 'block' : 'none';
   if(pBatch) pBatch.style.display = (tab === 'batch') ? 'block' : 'none';
   if(pVerif) pVerif.style.display = (tab === 'verif') ? 'block' : 'none';
+  if(pOrchestra) pOrchestra.style.display = (tab === 'orchestra') ? 'block' : 'none';
 
   if(tab === 'audit'){
     pindahSubAudit('batch');
@@ -3328,14 +3602,351 @@ function pindahNav(tab){
       clearInterval(AUDIT_BATCH_INTERVAL);
       AUDIT_BATCH_INTERVAL = null;
     }
-    if(tab === 'ai'){
-      muatAIStudio();
-    } else if(tab === 'batch'){
-      muatBatchMonitor();
-    } else if(tab === 'verif'){
-      muat(1);
+    if(tab === 'orchestra'){
+      muatOrchestraStatus();
+      muatOrchestraRecords(1);
+      mulaiPollingOrchestra();
+    } else {
+      stopPollingOrchestra();
+      if(tab === 'ai'){
+        muatAIStudio();
+      } else if(tab === 'batch'){
+        muatBatchMonitor();
+      } else if(tab === 'verif'){
+        muat(1);
+      }
     }
   }
+}
+
+// =============================================================================
+// JAVASCRIPT ORKESTRASI 5 MAHASISWA AI TAKHRIJ
+// =============================================================================
+let ORCHESTRA_POLL_TIMER = null;
+let ORCHESTRA_PAGE = 1;
+let CURRENT_ORCH_DETAIL = null;
+
+function mulaiPollingOrchestra(){
+  if(ORCHESTRA_POLL_TIMER) clearInterval(ORCHESTRA_POLL_TIMER);
+  ORCHESTRA_POLL_TIMER = setInterval(muatOrchestraStatus, 2500);
+}
+
+function stopPollingOrchestra(){
+  if(ORCHESTRA_POLL_TIMER){
+    clearInterval(ORCHESTRA_POLL_TIMER);
+    ORCHESTRA_POLL_TIMER = null;
+  }
+}
+
+function muatOrchestraStatus(){
+  fetch('/api/orchestra/status')
+    .then(r => r.json())
+    .then(d => {
+      if(!d.ok) return;
+      const s = d.state || {};
+      const totalStored = d.stored_total || 0;
+
+      // Update counter
+      const elCounter = document.getElementById('orchestra-stored-counter');
+      if(elCounter) elCounter.textContent = `${totalStored.toLocaleString('id-ID')} Hadis Terkompilasi`;
+
+      // Update control buttons & progress
+      const btnStart = document.getElementById('btn-start-orchestra');
+      const btnStop = document.getElementById('btn-stop-orchestra');
+      const pWrap = document.getElementById('orchestra-progress-wrap');
+      const pBar = document.getElementById('orchestra-progress-bar');
+      const pPct = document.getElementById('orchestra-progress-pct');
+      const pLabel = document.getElementById('orchestra-progress-label');
+
+      if(btnStart) btnStart.disabled = !!s.is_running;
+      if(btnStop) btnStop.disabled = !s.is_running;
+
+      if(s.is_running){
+        if(pWrap) pWrap.style.display = 'block';
+        if(pBar) pBar.style.width = (s.progress_pct || 0) + '%';
+        if(pPct) pPct.textContent = (s.progress_pct || 0) + '%';
+        if(pLabel) pLabel.textContent = `Meneliti Hadis #${s.current_hadis_id || '...'} (Step ${s.current_step || 1}/5: ${s.current_worker || '...'})`;
+      } else {
+        if(pWrap && s.progress_pct >= 100) {
+          if(pBar) pBar.style.width = '100%';
+          if(pPct) pPct.textContent = '100%';
+          if(pLabel) pLabel.textContent = 'Batch selesai!';
+        } else if(pWrap) {
+          pWrap.style.display = 'none';
+        }
+      }
+
+      // Update status 5 kartu worker
+      const workers = s.active_workers_status || {};
+      for(const [wid, winfo] of Object.entries(workers)){
+        const pill = document.getElementById(`orchestra-pill-${wid}`);
+        const card = document.getElementById(`orchestra-card-${wid}`);
+        if(pill){
+          if(winfo.status === 'running'){
+            pill.style.background = 'rgba(16, 185, 129, 0.15)';
+            pill.style.color = '#047857';
+            pill.innerHTML = '<span class="status-dot pulse-live" style="background:#10b981;"></span> Sedang Bekerja...';
+          } else if(winfo.status === 'done'){
+            pill.style.background = 'rgba(59, 130, 246, 0.12)';
+            pill.style.color = '#1d4ed8';
+            pill.innerHTML = `<span class="status-dot" style="background:#2563eb;"></span> Selesai (${winfo.took}s)`;
+          } else {
+            pill.style.background = 'var(--surface-subtle)';
+            pill.style.color = 'var(--mute)';
+            pill.innerHTML = '<span class="status-dot"></span> Standby';
+          }
+        }
+      }
+
+      // Terminal logs
+      const tBox = document.getElementById('orchestra-terminal-box');
+      if(tBox && s.recent_logs && s.recent_logs.length > 0){
+        tBox.textContent = s.recent_logs.join('\n');
+        tBox.scrollTop = tBox.scrollHeight;
+      }
+    })
+    .catch(e => console.error('Error poll orchestra status:', e));
+}
+
+function mulaiOrkestra(){
+  const rangeVal = (document.getElementById('orchestra-input-range') || {}).value || '';
+  if(!rangeVal.trim()){
+    alert('Masukkan range ID Hadis yang ingin diteliti (misal: 1 atau 1-5)!');
+    return;
+  }
+
+  fetch('/api/orchestra/start', {
+    method: 'POST',
+    headers: {'Content-Type': 'application/json'},
+    body: JSON.stringify({ range: rangeVal.trim() })
+  })
+  .then(r => r.json())
+  .then(d => {
+    if(d.ok){
+      muatOrchestraStatus();
+      mulaiPollingOrchestra();
+    } else {
+      alert('Gagal memulai orkestrasi: ' + (d.error || d.message));
+    }
+  })
+  .catch(e => alert('Error koneksi ke server: ' + e));
+}
+
+function hentikanOrkestra(){
+  fetch('/api/orchestra/stop', { method: 'POST' })
+    .then(r => r.json())
+    .then(d => {
+      alert(d.message || 'Sinyal berhenti terkirim.');
+      muatOrchestraStatus();
+    })
+    .catch(e => alert('Error: ' + e));
+}
+
+function muatOrchestraRecords(p = 1){
+  if(p < 1) p = 1;
+  ORCHESTRA_PAGE = p;
+  const q = (document.getElementById('orchestra-search-records') || {}).value || '';
+  const tbody = document.getElementById('orchestra-records-tbody');
+  const pInfo = document.getElementById('orchestra-pager-info');
+  const btnPrev = document.getElementById('btn-orch-prev');
+  const btnNext = document.getElementById('btn-orch-next');
+
+  if(tbody) tbody.innerHTML = '<tr><td colspan="7" style="text-align:center; padding:1.5rem; color:var(--mute);">Memuat arsip hasil riset...</td></tr>';
+
+  fetch(`/api/orchestra/records?page=${ORCHESTRA_PAGE}&limit=15&q=${encodeURIComponent(q)}`)
+    .then(r => r.json())
+    .then(d => {
+      if(!d.ok || !d.items || d.items.length === 0){
+        if(tbody) tbody.innerHTML = '<tr><td colspan="7" style="text-align:center; padding:2rem; color:var(--mute);">Belum ada data riset orkestra yang tersimpan. Masukkan ID hadis di atas dan klik Mulai Riset.</td></tr>';
+        if(pInfo) pInfo.textContent = '0 Hadis';
+        if(btnPrev) btnPrev.disabled = true;
+        if(btnNext) btnNext.disabled = true;
+        return;
+      }
+
+      if(pInfo) pInfo.textContent = `Menampilkan ${d.items.length} dari ${d.total} hadis · Hal ${d.page}`;
+      if(btnPrev) btnPrev.disabled = (d.page <= 1);
+      if(btnNext) btnNext.disabled = (d.page * d.limit >= d.total);
+
+      let html = '';
+      for(const it of d.items){
+        html += `
+          <tr style="border-bottom:1px solid var(--border);">
+            <td style="padding:10px; font-weight:800; color:var(--ink);">#${it.hadis_id}</td>
+            <td style="padding:10px; font-weight:700; color:var(--ink);">${esc(it.kitab)} No. ${it.no}</td>
+            <td style="padding:10px; color:var(--ink-secondary); max-width:280px; overflow:hidden; text-overflow:ellipsis; white-space:nowrap;">${esc(it.terjemah_singkat)}</td>
+            <td style="padding:10px;"><span style="background:rgba(245, 158, 11, 0.15); color:#b45309; padding:2px 7px; border-radius:4px; font-weight:700; font-size:11.5px;">${esc(it.madar)}</span></td>
+            <td style="padding:10px;"><span style="background:rgba(124, 58, 237, 0.12); color:#6d28d9; padding:2px 7px; border-radius:4px; font-weight:700; font-size:11.5px;">${it.mukhrij_count} Kitab</span></td>
+            <td style="padding:10px;"><span style="background:rgba(16, 185, 129, 0.15); color:#047857; padding:2px 7px; border-radius:4px; font-weight:700; font-size:11.5px;">${esc(it.status_hukum)}</span></td>
+            <td style="padding:10px; text-align:center; white-space:nowrap;">
+              <button type="button" class="btn btn-sm" onclick="inspeksiOrchestraDetail(${it.hadis_id})" style="font-size:11px; padding:4px 8px; margin-right:4px;">👁 Detail</button>
+              <button type="button" class="btn btn-sm" onclick="terapkanOrkestraKeMaster(${it.hadis_id})" style="font-size:11px; padding:4px 8px; background:#059669; color:#fff; border-color:#059669;" title="Terapkan ke saung_master.db">⚡ Sync</button>
+            </td>
+          </tr>
+        `;
+      }
+      if(tbody) tbody.innerHTML = html;
+    })
+    .catch(e => {
+      if(tbody) tbody.innerHTML = `<tr><td colspan="7" style="text-align:center; color:red; padding:1rem;">Gagal memuat: ${e}</td></tr>`;
+    });
+}
+
+function gantiHalOrchestra(delta){
+  muatOrchestraRecords(ORCHESTRA_PAGE + delta);
+}
+
+function inspeksiOrchestraDetail(hid){
+  const dlg = document.getElementById('dlg-orchestra-detail');
+  const mTitle = document.getElementById('orch-modal-title');
+  const mBody = document.getElementById('orch-modal-body');
+  const btnApply = document.getElementById('btn-orch-modal-apply');
+
+  if(mTitle) mTitle.textContent = `Memuat detail Hadis #${hid}...`;
+  if(mBody) mBody.innerHTML = '<div style="text-align:center; padding:2rem; color:var(--mute);">Mengambil data hasil riset 5 mahasiswa...</div>';
+  if(dlg) dlg.showModal();
+
+  fetch(`/api/orchestra/record_detail?id=${hid}`)
+    .then(r => r.json())
+    .then(d => {
+      if(!d.ok || !d.record){
+        if(mBody) mBody.innerHTML = `<div style="color:red; text-align:center;">${d.error || 'Data tidak ditemukan'}</div>`;
+        return;
+      }
+      CURRENT_ORCH_DETAIL = d.record;
+      if(mTitle) mTitle.textContent = `Hadis #${hid} · ${CURRENT_ORCH_DETAIL.kitab} No. ${CURRENT_ORCH_DETAIL.no}`;
+      if(btnApply) btnApply.onclick = () => { terapkanOrkestraKeMaster(hid); dlg.close(); };
+      renderOrchModalContent('lughah');
+    })
+    .catch(e => {
+      if(mBody) mBody.innerHTML = `<div style="color:red; text-align:center;">Gagal mengambil data: ${e}</div>`;
+    });
+}
+
+function switchOrchModalTab(tab, btn){
+  document.querySelectorAll('#dlg-orchestra-detail .orch-tab-btn').forEach(b => b.classList.remove('active'));
+  if(btn) btn.classList.add('active');
+  renderOrchModalContent(tab);
+}
+
+function renderOrchModalContent(tab){
+  const mBody = document.getElementById('orch-modal-body');
+  if(!mBody || !CURRENT_ORCH_DETAIL) return;
+
+  const rec = CURRENT_ORCH_DETAIL;
+  let html = '';
+
+  if(tab === 'lughah'){
+    const l = rec.lughah || {};
+    html = `
+      <div style="background:#f8fafc; border:1px solid var(--border); border-radius:8px; padding:14px; margin-bottom:14px;">
+        <div style="font-size:11px; font-weight:800; color:#2563eb; text-transform:uppercase;">Matan Arab Asli</div>
+        <div class="arabic" style="font-size:19px; line-height:1.8; margin-top:6px; color:#0f172a;" dir="rtl">${rec.matan_ar || ''}</div>
+      </div>
+      <div style="background:#f0fdf4; border:1px solid #bbf7d0; border-radius:8px; padding:14px; margin-bottom:14px;">
+        <div style="font-size:11px; font-weight:800; color:#059669; text-transform:uppercase;">Terjemahan Presisi Gramatikal (Al-Lughawī)</div>
+        <div style="font-size:14px; font-weight:500; line-height:1.6; margin-top:6px; color:#064e3b;">${esc(l.terjemah_presisi || '-')}</div>
+      </div>
+      <div style="margin-bottom:14px;">
+        <h4 style="margin:0 0 6px; font-size:13px; font-weight:700;">Analisis Tarkib Nahwu &amp; I'rab:</h4>
+        <p style="margin:0; background:var(--surface-subtle); padding:10px 14px; border-radius:6px; font-size:12.5px; border:1px solid var(--border);">${esc(l.analisis_nahwu || '-')}</p>
+      </div>
+      <div>
+        <h4 style="margin:0 0 6px; font-size:13px; font-weight:700;">Wazan Shorof &amp; Mufrodat Kunci:</h4>
+        <div style="display:grid; grid-template-columns:repeat(auto-fit, minmax(200px, 1fr)); gap:8px;">
+          ${(l.mufrodat_kunci || []).map(m => `
+            <div style="border:1px solid var(--border); border-radius:6px; padding:8px 10px; background:#fff;">
+              <span class="arabic" style="font-size:14px; font-weight:700;">${esc(m.istilah_ar || '')}</span>
+              <div style="font-size:11px; color:#2563eb; font-weight:600;">${esc(m.transliterasi || '')}</div>
+              <div style="font-size:11.5px; color:var(--ink-secondary); margin-top:2px;">${esc(m.makna_syar_i || '')}</div>
+            </div>
+          `).join('')}
+        </div>
+      </div>
+    `;
+  } else if(tab === 'takhrij'){
+    const t = rec.takhrij || {};
+    const kList = t.katalog_mukhrij || [];
+    html = `
+      <h4 style="margin:0 0 8px; font-size:13px; font-weight:700;">Daftar Mukhrij di Kutubut Tis'ah (${kList.length} Kitab):</h4>
+      <div style="display:grid; grid-template-columns:repeat(auto-fit, minmax(220px, 1fr)); gap:8px; margin-bottom:16px;">
+        ${kList.map(k => `
+          <div style="border:1px solid var(--border); border-radius:8px; padding:10px 12px; background:#fff; border-left:3px solid #7c3aed;">
+            <div style="font-weight:800; color:var(--ink);">${esc(k.kitab)}</div>
+            <div style="font-size:12px; color:#6d28d9; font-weight:700;">No. Hadis: ${k.no}</div>
+            <div style="font-size:11px; color:var(--mute); margin-top:2px;">Bab: ${esc(k.bab || '-')}</div>
+          </div>
+        `).join('')}
+      </div>
+      <div style="margin-bottom:12px;">
+        <h4 style="margin:0 0 6px; font-size:13px; font-weight:700;">Jalur Mutāba'āt:</h4>
+        <pre style="background:var(--surface-subtle); padding:10px; border-radius:6px; font-size:12px; border:1px solid var(--border); white-space:pre-wrap;">${JSON.stringify(t.mutabaat || [], null, 2)}</pre>
+      </div>
+    `;
+  } else if(tab === 'sanad'){
+    const s = rec.sanad || {};
+    const madar = s.madar_sanad || {};
+    html = `
+      <div style="background:#fffbeb; border:1px solid #fde68a; border-radius:8px; padding:14px; margin-bottom:14px; border-left:4px solid #f59e0b;">
+        <div style="font-size:11px; font-weight:800; color:#b45309; text-transform:uppercase;">Titik Temu Poros (Madār al-Ḥadīts Sejati)</div>
+        <div style="font-size:16px; font-weight:800; color:#78350f; margin-top:2px;">${esc(madar.nama_madar || '-')} <span class="arabic" style="font-size:15px; margin-left:6px;">${esc(madar.nama_ar || '')}</span></div>
+        <div style="font-size:12px; color:#92400e; margin-top:2px; font-weight:600;">Generasi: ${esc(madar.thabaqah || '-')} · Wilayah: ${esc(madar.wilayah || '-')}</div>
+        <div style="font-size:12.5px; color:#78350f; margin-top:8px; line-height:1.5;">${esc(madar.alasan_ilmiah || '-')}</div>
+      </div>
+    `;
+  } else if(tab === 'syarah'){
+    const sy = rec.syarah_fawaid || {};
+    html = `
+      <div style="margin-bottom:14px;">
+        <h4 style="margin:0 0 6px; font-size:13px; font-weight:700; color:#db2777;">Asbāb al-Wurūd (Konteks Latar Belakang):</h4>
+        <div style="background:#fdf2f8; border:1px solid #fbcfe8; border-radius:6px; padding:12px; font-size:12.5px; line-height:1.6; color:#831843;">
+          ${esc(sy.asbabul_wurud || 'Tidak ada riwayat sabab khusus.')}
+        </div>
+      </div>
+      <div>
+        <h4 style="margin:0 0 6px; font-size:13px; font-weight:700; color:var(--ink);">Fawā'id Fiqhiyyah (Ketentuan Hukum Syariat):</h4>
+        <ul style="padding-left:18px; margin:0 0 14px; font-size:12.5px; line-height:1.6;">
+          ${(sy.fawaid_fiqhiyyah || []).map(f => `<li><strong>${esc(f.judul || '')}</strong>: ${esc(f.penjelasan || '')}</li>`).join('')}
+        </ul>
+      </div>
+    `;
+  } else if(tab === 'raw'){
+    html = `
+      <pre style="background:#0f172a; color:#f8fafc; padding:14px; border-radius:8px; font-size:11.5px; font-family:Consolas, Monaco, monospace; max-height:450px; overflow-y:auto; border:1px solid #334155; white-space:pre-wrap;">${JSON.stringify(rec, null, 2)}</pre>
+    `;
+  }
+
+  mBody.innerHTML = html;
+}
+
+function terapkanOrkestraKeMaster(hid){
+  if(!confirm(`Terapkan hasil riset Hadis #${hid} ke database master (saung_master.db)?`)) return;
+  fetch('/api/orchestra/apply_master', {
+    method: 'POST',
+    headers: {'Content-Type': 'application/json'},
+    body: JSON.stringify({ hadis_id: hid })
+  })
+  .then(r => r.json())
+  .then(d => {
+    alert(d.message || (d.ok ? 'Sukses diterapkan!' : 'Gagal'));
+    muatOrchestraRecords(ORCHESTRA_PAGE);
+  })
+  .catch(e => alert('Error: ' + e));
+}
+
+function terapkanSemuaOrkestraKeMaster(){
+  if(!confirm('Apakah Bos yakin ingin menerapkan SELURUH data takhrij orkestra yang tersimpan ke saung_master.db?')) return;
+  fetch('/api/orchestra/apply_master', {
+    method: 'POST',
+    headers: {'Content-Type': 'application/json'},
+    body: JSON.stringify({})
+  })
+  .then(r => r.json())
+  .then(d => {
+    alert(d.message || (d.ok ? 'Sukses diterapkan!' : 'Gagal'));
+    muatOrchestraRecords(ORCHESTRA_PAGE);
+  })
+  .catch(e => alert('Error: ' + e));
 }
 
 function gantiSubVerif(sub, btn){
@@ -6897,6 +7508,23 @@ class Handler(BaseHTTPRequestHandler):
             self._json({'ok': True, 'progress': CURRENT_RESEARCH_PROGRESS})
             return
 
+        # Endpoint Orchestra Takhrij Live Status & Records
+        if u.path == '/api/orchestra/status':
+            self._json(get_orchestra_status())
+            return
+
+        if u.path == '/api/orchestra/records':
+            p = max(1, int((q.get('page') or ['1'])[0]))
+            lim = min(100, max(5, int((q.get('limit') or ['20'])[0])))
+            srch = (q.get('q') or [''])[0].strip()
+            self._json(get_orchestra_stored_records(page=p, limit=lim, search=srch))
+            return
+
+        if u.path == '/api/orchestra/record_detail':
+            hid = int((q.get('id') or ['1'])[0])
+            self._json(get_single_orchestra_record(hid))
+            return
+
         # Endpoint Hadis Matan
         if u.path == '/api/hadis_matan':
             hid = int((q.get('id') or ['1'])[0])
@@ -8028,6 +8656,49 @@ Fawaid Saat Ini:
                         (json.dumps({'rc': r.returncode}, ensure_ascii=False),))
             con.commit()
             self._json({'ok': r.returncode == 0, 'tail': (r.stdout or r.stderr)[-400:]}); con.close(); return
+
+        if u.path == '/api/orchestra/start':
+            hadis_ids = body.get('hadis_ids', [])
+            custom_models = body.get('models', {})
+            if not hadis_ids:
+                raw_range = str(body.get('range', '')).strip()
+                if raw_range:
+                    try:
+                        if '-' in raw_range:
+                            parts = raw_range.split('-')
+                            s_id, e_id = int(parts[0].strip()), int(parts[1].strip())
+                            hadis_ids = list(range(s_id, e_id + 1))
+                        else:
+                            hadis_ids = [int(x.strip()) for x in raw_range.split(',') if x.strip()]
+                    except Exception:
+                        hadis_ids = []
+            if not hadis_ids:
+                self._json({'ok': False, 'error': 'Daftar ID hadis tidak valid atau kosong.'}, 400)
+                con.close()
+                return
+
+            ok, msg = start_orchestra_batch(hadis_ids, custom_models=custom_models)
+            self._json({'ok': ok, 'message': msg})
+            con.close()
+            return
+
+        if u.path == '/api/orchestra/stop':
+            ok, msg = stop_orchestra_batch()
+            self._json({'ok': ok, 'message': msg})
+            con.close()
+            return
+
+        if u.path == '/api/orchestra/apply_master':
+            hid = body.get('hadis_id')
+            if hid is not None:
+                try:
+                    hid = int(hid)
+                except Exception:
+                    hid = None
+            ok, msg = apply_orchestra_to_master(hadis_id=hid)
+            self._json({'ok': ok, 'message': msg})
+            con.close()
+            return
 
         self._json({'error': 'path tidak dikenal'}, 404); con.close()
 
