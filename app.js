@@ -6263,7 +6263,7 @@ function renderRawiExplorer() {
   const q = (document.getElementById('rawi-search-input') || {}).value || '';
   rawiSearchQ = q.trim().toLowerCase();
   if (!RAWI_INDEX) {
-    container.innerHTML = '<div style="text-align:center; padding:3rem 1rem; color:var(--studio-muted); font-size:14px;">⏳ Memuat indeks 26.000+ perawi…</div>';
+    container.innerHTML = '<div style="text-align:center; padding:3rem 1rem; color:var(--studio-muted); font-size:14px;">⏳ Memuat ensiklopedia 20.446 perawi…</div>';
     ensureRawiIndexLoaded().then(() => renderRawiExplorer()).catch(() => {
       container.innerHTML = '<div style="text-align:center; padding:3rem 1rem; color:var(--grade-maudu-text); font-size:14px;">Gagal memuat indeks perawi. Muat ulang halaman.</div>';
     });
@@ -6704,15 +6704,15 @@ function renderJelajah() {
     };
 
     const staticBooksFallback = [
-      { name: "Ṣaḥīḥ al-Bukhārī", count: 7563 },
-      { name: "Ṣaḥīḥ Muslim", count: 7500 },
-      { name: "Jāmi‘ at-Tirmidhī", count: 3956 },
+      { name: "Ṣaḥīḥ al-Bukhārī", count: 7009 },
+      { name: "Ṣaḥīḥ Muslim", count: 4930 },
+      { name: "Jāmi‘ at-Tirmidhī", count: 3891 },
       { name: "Sunan Abī Dāwud", count: 5274 },
-      { name: "Sunan an-Nasā’ī", count: 5758 },
+      { name: "Sunan an-Nasā’ī", count: 5662 },
       { name: "Sunan Ibn Mājah", count: 4341 },
-      { name: "Musnad Aḥmad", count: 27647 },
-      { name: "Muwaṭṭa’ Mālik", count: 1850 },
-      { name: "Sunan ad-Dārimī", count: 3500 }
+      { name: "Musnad Aḥmad", count: 4305 },
+      { name: "Muwaṭṭa’ Mālik", count: 1587 },
+      { name: "Sunan ad-Dārimī", count: 2949 }
     ];
 
     const bookKeys = Object.keys(GROUPED_BOOKS).length > 0
