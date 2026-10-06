@@ -3744,6 +3744,10 @@ function pindahNav(tab){
       clearInterval(AUDIT_BATCH_INTERVAL);
       AUDIT_BATCH_INTERVAL = null;
     }
+    if(typeof batchPollInterval !== 'undefined' && batchPollInterval){
+      clearInterval(batchPollInterval);
+      batchPollInterval = null;
+    }
     if(tab === 'orchestra'){
       muatOrchestraStatus();
       muatOrchestraRecords(1);
@@ -3953,15 +3957,34 @@ function renderOrchestraModelOptions(modelsData){
 
 function muatDaftarModelOrchestra(forceRefresh = false){
   const badge = document.getElementById('orch-model-count-badge');
-  if(badge) badge.textContent = 'Memuat model 9Router...';
 
-  renderOrchestraModelOptions(ORCHESTRA_LIVE_MODELS);
+  if(!ORCHESTRA_LIVE_MODELS){
+    try {
+      const cached = localStorage.getItem('saung_models_cache');
+      if(cached) {
+        ORCHESTRA_LIVE_MODELS = JSON.parse(cached);
+      }
+    } catch(e){}
+  }
+
+  if(ORCHESTRA_LIVE_MODELS && ORCHESTRA_LIVE_MODELS.total){
+    renderOrchestraModelOptions(ORCHESTRA_LIVE_MODELS);
+    if(badge){
+      badge.textContent = `${ORCHESTRA_LIVE_MODELS.total} Model 9Router Aktif`;
+      badge.className = 'badge-status ok';
+    }
+    if(!forceRefresh) return;
+  } else {
+    if(badge) badge.textContent = 'Memuat model 9Router...';
+    renderOrchestraModelOptions(null);
+  }
 
   fetch('/api/ai_models' + (forceRefresh ? '?refresh=1' : ''))
     .then(r => r.json())
     .then(data => {
       if(data.ok){
         ORCHESTRA_LIVE_MODELS = data;
+        try { localStorage.setItem('saung_models_cache', JSON.stringify(data)); } catch(e){}
         renderOrchestraModelOptions(data);
         if(badge){
           badge.textContent = `${data.total} Model 9Router Aktif`;
@@ -7843,7 +7866,10 @@ class Handler(BaseHTTPRequestHandler):
         self.send_header('Cache-Control', 'no-store, no-cache, must-revalidate, max-age=0')
         self.send_header('Content-Length', len(body))
         self.end_headers()
-        self.wfile.write(body)
+        try:
+            self.wfile.write(body)
+        except (BrokenPipeError, ConnectionResetError):
+            pass
 
     def do_GET(self):
         u = urlparse(self.path)
@@ -8448,7 +8474,11 @@ class Handler(BaseHTTPRequestHandler):
             return
         global BATCH_PROCESS, AUDIT_PROCESS
         n = int(self.headers.get('Content-Length', 0))
-        body = json.loads(self.rfile.read(n) or b'{}')
+        raw_body = self.rfile.read(n) if n > 0 else b'{}'
+        try:
+            body = json.loads(raw_body.decode('utf-8') or '{}')
+        except Exception:
+            body = {}
         u = urlparse(self.path)
         con = db()
 

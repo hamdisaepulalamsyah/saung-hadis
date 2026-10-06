@@ -100,18 +100,31 @@ def add_orchestra_log(msg):
             ORCHESTRA_STATE["recent_logs"] = ORCHESTRA_STATE["recent_logs"][-80:]
     print(formatted)
 
+_STORE_CACHE = None
+_STORE_CACHE_MTIME = 0
+
 def load_takhrij_store():
-    """Memuat dictionary penyimpanan takhrij terpadu."""
+    """Memuat dictionary penyimpanan takhrij terpadu dengan mtime disk cache cepat."""
+    global _STORE_CACHE, _STORE_CACHE_MTIME
     if os.path.exists(ORCHESTRA_DATA_FILE):
         try:
+            mtime = os.path.getmtime(ORCHESTRA_DATA_FILE)
+            if _STORE_CACHE is not None and mtime == _STORE_CACHE_MTIME:
+                return _STORE_CACHE
             with open(ORCHESTRA_DATA_FILE, 'r', encoding='utf-8') as f:
-                return json.load(f)
+                data = json.load(f)
+                _STORE_CACHE = data
+                _STORE_CACHE_MTIME = mtime
+                return data
         except Exception as e:
             add_orchestra_log(f"⚠️ Peringatan: gagal membaca {ORCHESTRA_DATA_FILE}: {e}")
+            if _STORE_CACHE is not None:
+                return _STORE_CACHE
     return {}
 
 def save_takhrij_store(store_data):
-    """Menyimpan data hasil riset ke data/takhrij_orchestra.json dengan atomic write."""
+    """Menyimpan data hasil riset ke data/takhrij_orchestra.json dengan atomic write dan update cache."""
+    global _STORE_CACHE, _STORE_CACHE_MTIME
     os.makedirs(os.path.dirname(ORCHESTRA_DATA_FILE), exist_ok=True)
     temp_file = ORCHESTRA_DATA_FILE + ".tmp"
     with open(temp_file, 'w', encoding='utf-8') as f:
@@ -120,6 +133,11 @@ def save_takhrij_store(store_data):
         os.replace(temp_file, ORCHESTRA_DATA_FILE)
     else:
         os.rename(temp_file, ORCHESTRA_DATA_FILE)
+    _STORE_CACHE = store_data
+    try:
+        _STORE_CACHE_MTIME = os.path.getmtime(ORCHESTRA_DATA_FILE)
+    except Exception:
+        _STORE_CACHE_MTIME = time.time()
 
 def safe_parse_json(text):
     """Mengurai teks JSON dari LLM secara tangguh anti-error format/markdown/trailing commas/quotes/conversational wrappers."""
@@ -264,9 +282,11 @@ Tugasmu:
 
 {BASE_SYSTEM_GUIDANCE}
 
-PERHATIAN KHUSUS WAZAN SHOROF & MUFRODAT:
-- Bahkan untuk matan hadis yang panjang sekalipun, kamu WAJIB mengekstrak minimal 5 hingga 8 kosakata kunci ke dalam array 'wazan_shorof' dan 'mufrodat_kunci'! DILARANG KERAS membiarkan array tersebut kosong!
+PERHATIAN KHUSUS MATAN PANJANG, WAZAN SHOROF & MUFRODAT:
+- Jika matan hadis sangat panjang (seperti riwayat kisah, surat dakwah, atau dialog panjang), URAIKAN analisis nahwu secara padat & selektif pada 5 hingga 8 struktur kalimat/tarkib inti paling penting saja. Jangan membedah puluhan klausa kalimat satu per satu agar uraian tajam, padat, dan tidak menghabiskan kuota waktu/token!
+- WAJIB: Kamu WAJIB mengekstrak minimal 5 hingga 8 kosakata kunci ke dalam array 'wazan_shorof' dan 'mufrodat_kunci'! DILARANG KERAS membiarkan array tersebut kosong!
 - Pastikan setiap entri di 'wazan_shorof' menyertakan lafaz Arab, timbangan wazan shorof (contoh: فَعَلَ / أَفْعَلَ / تَفَعَّلَ dll), dan makna gramatikalnya secara rinci.
+- Pastikan 'mufrodat_kunci' memuat istilah-istilah teologis/syariat penting dari matan beserta makna syar'inya.
 
 Matan Hadis Arab:
 {matan_ar}

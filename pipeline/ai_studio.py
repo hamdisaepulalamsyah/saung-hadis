@@ -57,16 +57,16 @@ def fetch_9router_models(cfg, force_refresh=False):
     now = time.time()
     disk_cache_file = os.path.join(ROOT, 'data', 'models_cache.json')
 
-    # Cache cepat in-memory (30 detik bila tidak force_refresh)
-    if not force_refresh and _MODELS_CACHE and (now - _MODELS_CACHE_TIME < 30):
+    # Cache cepat in-memory (1 jam bila tidak force_refresh)
+    if not force_refresh and _MODELS_CACHE and (now - _MODELS_CACHE_TIME < 3600):
         return _MODELS_CACHE
 
-    # Cek disk cache jika baru (< 60 detik)
-    if not force_refresh and not _MODELS_CACHE and os.path.exists(disk_cache_file):
+    # Cek disk cache (1 jam bila tidak force_refresh)
+    if not force_refresh and os.path.exists(disk_cache_file):
         try:
             with open(disk_cache_file, 'r', encoding='utf-8') as f:
                 cached_data = json.load(f)
-                if cached_data.get('models') and (now - cached_data.get('timestamp', 0) < 60):
+                if cached_data.get('models') and (now - cached_data.get('timestamp', 0) < 3600):
                     _MODELS_CACHE = cached_data['models']
                     _MODELS_CACHE_TIME = cached_data.get('timestamp', now)
                     return _MODELS_CACHE
@@ -299,15 +299,15 @@ def call_ai(cfg, model, messages, max_tokens=16384, json_mode=False):
             full_text = []
             reasoning_text = []
 
-            with urllib.request.urlopen(req, timeout=50.0) as resp:
+            with urllib.request.urlopen(req, timeout=75.0) as resp:
                 if hasattr(resp, 'fp') and hasattr(resp.fp, 'raw') and hasattr(resp.fp.raw, '_sock'):
                     try:
-                        resp.fp.raw._sock.settimeout(35.0)
+                        resp.fp.raw._sock.settimeout(60.0)
                     except Exception:
                         pass
 
                 for line in resp:
-                    if time.time() - t0 > 120.0:
+                    if time.time() - t0 > 360.0:
                         break
                     line_str = line.decode('utf-8', errors='replace').strip()
                     if not line_str or line_str.startswith(':'):
