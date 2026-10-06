@@ -3045,8 +3045,36 @@ PAGE = r'''<!DOCTYPE html>
       </div>
     </div>
 
+    <!-- Bar Pemilihan Model 9Router & Preset Cepat -->
+    <div class="card" style="margin-bottom:14px; padding:10px 14px; background:var(--surface-subtle); border:1px solid var(--border);">
+      <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:10px;">
+        <div style="display:flex; align-items:center; gap:8px;">
+          <svg class="svg-icon svg-icon-sm" viewBox="0 0 24 24" style="color:#059669;"><rect width="18" height="18" x="3" y="3" rx="2"/><path d="M7 7h10"/><path d="M7 12h10"/><path d="M7 17h10"/></svg>
+          <span style="font-size:12.5px; font-weight:800; color:var(--ink);">Konfigurasi Model AI (9Router):</span>
+          <span id="orch-model-count-badge" class="badge-status" style="font-size:11px; padding:2px 7px;">Memuat model...</span>
+        </div>
+
+        <!-- Quick Preset Buttons -->
+        <div style="display:flex; align-items:center; gap:6px; flex-wrap:wrap;">
+          <span style="font-size:11px; font-weight:600; color:var(--mute); margin-right:2px;">Preset Cepat:</span>
+          <button type="button" class="btn btn-sm" onclick="terapkanPresetOrchestra('rekomendasi')" style="font-size:11px; padding:3px 9px; font-weight:700; background:rgba(16, 185, 129, 0.12); color:#047857; border-color:#a7f3d0;" title="Sonnet 4.6 (Nahwu/Syarah) + DeepSeek Flash (Sanad/Takhrij)">
+            ⚡ Rekomendasi Cepat &amp; Presisi
+          </button>
+          <button type="button" class="btn btn-sm" onclick="terapkanPresetOrchestra('deep')" style="font-size:11px; padding:3px 9px; font-weight:700; background:rgba(59, 130, 246, 0.12); color:#1d4ed8; border-color:#bfdbfe;" title="Gemini 3.7 Flash High + Claude Opus Thinking">
+            🧠 Deep Reasoning (Turats)
+          </button>
+          <button type="button" class="btn btn-sm" onclick="terapkanPresetOrchestra('hemat')" style="font-size:11px; padding:3px 9px; font-weight:700; background:rgba(245, 158, 11, 0.12); color:#b45309; border-color:#fde68a;" title="Model Flash Low & Free">
+            💰 Hemat &amp; Ringan
+          </button>
+          <button type="button" class="btn btn-sm" onclick="muatDaftarModelOrchestra(true)" style="font-size:11px; padding:3px 8px;" title="Refresh daftar live model dari 9Router">
+            🔄 Refresh
+          </button>
+        </div>
+      </div>
+    </div>
+
     <!-- 5 Kartu Mahasiswa AI (Step by Step Pipeline) -->
-    <div style="display:grid; grid-template-columns:repeat(auto-fit, minmax(210px, 1fr)); gap:12px; margin-bottom:16px;">
+    <div style="display:grid; grid-template-columns:repeat(auto-fit, minmax(215px, 1fr)); gap:12px; margin-bottom:16px;">
       <!-- Worker 1 -->
       <div class="worker-card" id="orchestra-card-lughawi" style="border-top:3px solid #3b82f6;">
         <div class="worker-top">
@@ -3062,6 +3090,12 @@ PAGE = r'''<!DOCTYPE html>
         <p class="worker-desc" style="font-size:11px; margin-bottom:8px;">Membedah tarkib nahwu, wazan shorof, dan menyusun terjemahan presisi.</p>
         <div id="orchestra-pill-lughawi" class="badge-status" style="font-size:11px; justify-content:center; padding:4px;">
           <span class="status-dot"></span> Standby
+        </div>
+        <div style="margin-top:10px; border-top:1px dashed var(--border); padding-top:8px;">
+          <div style="font-size:10px; font-weight:700; color:var(--ink-secondary); margin-bottom:3px;">🤖 Model 9Router:</div>
+          <select id="orch-model-lughawi" class="orch-model-select" style="width:100%; font-size:11px; padding:5px 6px; border-radius:6px; border:1px solid var(--border); background:#ffffff; color:var(--ink); font-weight:600;">
+            <option value="ag/claude-sonnet-4-6">Claude Sonnet 4.6 (Rekomendasi)</option>
+          </select>
         </div>
       </div>
 
@@ -3081,6 +3115,12 @@ PAGE = r'''<!DOCTYPE html>
         <div id="orchestra-pill-mukharrij" class="badge-status" style="font-size:11px; justify-content:center; padding:4px;">
           <span class="status-dot"></span> Standby
         </div>
+        <div style="margin-top:10px; border-top:1px dashed var(--border); padding-top:8px;">
+          <div style="font-size:10px; font-weight:700; color:var(--ink-secondary); margin-bottom:3px;">🤖 Model 9Router:</div>
+          <select id="orch-model-mukharrij" class="orch-model-select" style="width:100%; font-size:11px; padding:5px 6px; border-radius:6px; border:1px solid var(--border); background:#ffffff; color:var(--ink); font-weight:600;">
+            <option value="cbai/deepseek-v4.1-flash">DeepSeek V4.1 Flash (Rekomendasi)</option>
+          </select>
+        </div>
       </div>
 
       <!-- Worker 3 -->
@@ -3098,6 +3138,12 @@ PAGE = r'''<!DOCTYPE html>
         <p class="worker-desc" style="font-size:11px; margin-bottom:8px;">Mendeteksi simpul Madār poros sejati (bukan sahabat) dan pohon sanad.</p>
         <div id="orchestra-pill-musnid" class="badge-status" style="font-size:11px; justify-content:center; padding:4px;">
           <span class="status-dot"></span> Standby
+        </div>
+        <div style="margin-top:10px; border-top:1px dashed var(--border); padding-top:8px;">
+          <div style="font-size:10px; font-weight:700; color:var(--ink-secondary); margin-bottom:3px;">🤖 Model 9Router:</div>
+          <select id="orch-model-musnid" class="orch-model-select" style="width:100%; font-size:11px; padding:5px 6px; border-radius:6px; border:1px solid var(--border); background:#ffffff; color:var(--ink); font-weight:600;">
+            <option value="cbai/deepseek-v4.1-flash">DeepSeek V4.1 Flash (Rekomendasi)</option>
+          </select>
         </div>
       </div>
 
@@ -3117,6 +3163,12 @@ PAGE = r'''<!DOCTYPE html>
         <div id="orchestra-pill-syarih" class="badge-status" style="font-size:11px; justify-content:center; padding:4px;">
           <span class="status-dot"></span> Standby
         </div>
+        <div style="margin-top:10px; border-top:1px dashed var(--border); padding-top:8px;">
+          <div style="font-size:10px; font-weight:700; color:var(--ink-secondary); margin-bottom:3px;">🤖 Model 9Router:</div>
+          <select id="orch-model-syarih" class="orch-model-select" style="width:100%; font-size:11px; padding:5px 6px; border-radius:6px; border:1px solid var(--border); background:#ffffff; color:var(--ink); font-weight:600;">
+            <option value="ag/claude-sonnet-4-6">Claude Sonnet 4.6 (Rekomendasi)</option>
+          </select>
+        </div>
       </div>
 
       <!-- Worker 5 -->
@@ -3134,6 +3186,12 @@ PAGE = r'''<!DOCTYPE html>
         <p class="worker-desc" style="font-size:11px; margin-bottom:8px;">Audit silang, vonis derajat hukum akhir, dan simpan ke file terpadu.</p>
         <div id="orchestra-pill-muhaqqiq" class="badge-status" style="font-size:11px; justify-content:center; padding:4px;">
           <span class="status-dot"></span> Standby
+        </div>
+        <div style="margin-top:10px; border-top:1px dashed var(--border); padding-top:8px;">
+          <div style="font-size:10px; font-weight:700; color:var(--ink-secondary); margin-bottom:3px;">🤖 Model 9Router:</div>
+          <select id="orch-model-muhaqqiq" class="orch-model-select" style="width:100%; font-size:11px; padding:5px 6px; border-radius:6px; border:1px solid var(--border); background:#ffffff; color:var(--ink); font-weight:600;">
+            <option value="ag/claude-sonnet-4-6">Claude Sonnet 4.6 (Rekomendasi)</option>
+          </select>
         </div>
       </div>
     </div>
@@ -3605,6 +3663,7 @@ function pindahNav(tab){
     if(tab === 'orchestra'){
       muatOrchestraStatus();
       muatOrchestraRecords(1);
+      muatDaftarModelOrchestra();
       mulaiPollingOrchestra();
     } else {
       stopPollingOrchestra();
@@ -3625,6 +3684,127 @@ function pindahNav(tab){
 let ORCHESTRA_POLL_TIMER = null;
 let ORCHESTRA_PAGE = 1;
 let CURRENT_ORCH_DETAIL = null;
+let ORCHESTRA_LIVE_MODELS = null;
+
+const ORCHESTRA_DEFAULT_MODELS = {
+  lughawi: "ag/claude-sonnet-4-6",
+  mukharrij: "cbai/deepseek-v4.1-flash",
+  musnid: "cbai/deepseek-v4.1-flash",
+  syarih: "ag/claude-sonnet-4-6",
+  muhaqqiq: "ag/claude-sonnet-4-6"
+};
+
+const ORCHESTRA_PRESETS = {
+  rekomendasi: {
+    lughawi: "ag/claude-sonnet-4-6",
+    mukharrij: "cbai/deepseek-v4.1-flash",
+    musnid: "cbai/deepseek-v4.1-flash",
+    syarih: "ag/claude-sonnet-4-6",
+    muhaqqiq: "ag/claude-sonnet-4-6"
+  },
+  deep: {
+    lughawi: "ag/gemini-3.7-flash-high",
+    mukharrij: "ag/gemini-3.7-flash-low",
+    musnid: "cbai/deepseek-v4.1-flash",
+    syarih: "ag/claude-sonnet-4-6",
+    muhaqqiq: "ag/claude-opus-4-6-thinking"
+  },
+  hemat: {
+    lughawi: "ag/gemini-3.7-flash-low",
+    mukharrij: "cbai/deepseek-v4.1-flash",
+    musnid: "cbai/deepseek-v4.1-flash",
+    syarih: "ag/gemini-3.7-flash-low",
+    muhaqqiq: "ag/claude-sonnet-4-6"
+  }
+};
+
+function terapkanPresetOrchestra(presetKey){
+  const preset = ORCHESTRA_PRESETS[presetKey];
+  if(!preset) return;
+  for(const [wid, mid] of Object.entries(preset)){
+    const sel = document.getElementById('orch-model-' + wid);
+    if(sel){
+      sel.value = mid;
+      localStorage.setItem('orch_model_' + wid, mid);
+    }
+  }
+  const labelMap = {
+    rekomendasi: 'Rekomendasi Cepat & Presisi (Sonnet + DeepSeek)',
+    deep: 'Deep Reasoning Turats (Claude Opus + Gemini)',
+    hemat: 'Hemat & Ringan (Flash Low)'
+  };
+  alert('Preset ' + (labelMap[presetKey] || presetKey) + ' berhasil diterapkan ke 5 AI worker!');
+}
+
+function renderOrchestraModelOptions(modelsData){
+  const topRecommended = [
+    { id: "ag/claude-sonnet-4-6", name: "Claude Sonnet 4.6 (Anthropic · Sangat Teliti & Presisi)" },
+    { id: "cbai/deepseek-v4.1-flash", name: "DeepSeek V4.1 Flash (CodeBuddy · Super Cepat)" },
+    { id: "ag/gemini-3.7-flash-high", name: "Gemini 3.7 Flash High (Google · High Reasoning)" },
+    { id: "ag/gemini-3.7-flash-low", name: "Gemini 3.7 Flash Low (Google · Cepat & Ringan)" },
+    { id: "ag/claude-opus-4-6-thinking", name: "Claude Opus 4.6 Thinking (Anthropic · Deep Audit)" },
+    { id: "ag/gemini-3.8-flash-high", name: "Gemini 3.8 Flash High (Google · Generasi Terbaru)" }
+  ];
+
+  let html = '<optgroup label="🌟 Rekomendasi Teruji (Fast & Accurate)">';
+  for(const r of topRecommended){
+    html += `<option value="${r.id}">${r.name}</option>`;
+  }
+  html += '</optgroup>';
+
+  if(modelsData && modelsData.groups){
+    const groups = modelsData.groups;
+    const sortedProvs = Object.keys(groups).sort();
+    for(const prov of sortedProvs){
+      html += `<optgroup label="Provider: ${prov.toUpperCase()} (${groups[prov].length} model)">`;
+      for(const m of groups[prov]){
+        const mid = m.id || '';
+        if(topRecommended.some(r => r.id === mid)) continue;
+        let isFree = (mid.toLowerCase().includes('free') || mid.includes(':free')) ? ' [GRATIS]' : '';
+        html += `<option value="${mid}">${mid}${isFree}</option>`;
+      }
+      html += '</optgroup>';
+    }
+  }
+
+  const workers = ['lughawi', 'mukharrij', 'musnid', 'syarih', 'muhaqqiq'];
+  for(const wid of workers){
+    const sel = document.getElementById('orch-model-' + wid);
+    if(sel){
+      const prevVal = sel.value || localStorage.getItem('orch_model_' + wid) || ORCHESTRA_DEFAULT_MODELS[wid];
+      sel.innerHTML = html;
+      sel.value = prevVal;
+      sel.onchange = function(){
+        localStorage.setItem('orch_model_' + wid, this.value);
+      };
+    }
+  }
+}
+
+function muatDaftarModelOrchestra(forceRefresh = false){
+  const badge = document.getElementById('orch-model-count-badge');
+  if(badge) badge.textContent = 'Memuat model 9Router...';
+
+  // Render opsi default langsung agar instan tanpa jeda
+  renderOrchestraModelOptions(ORCHESTRA_LIVE_MODELS);
+
+  fetch('/api/ai_models' + (forceRefresh ? '?refresh=1' : ''))
+    .then(r => r.json())
+    .then(data => {
+      if(data.ok){
+        ORCHESTRA_LIVE_MODELS = data;
+        renderOrchestraModelOptions(data);
+        if(badge){
+          badge.textContent = `${data.total} Model 9Router Aktif`;
+          badge.className = 'badge-status ok';
+        }
+      }
+    })
+    .catch(e => {
+      console.error('Error fetching models for orchestra:', e);
+      if(badge) badge.textContent = 'Mode Rekomendasi Siap';
+    });
+}
 
 function mulaiPollingOrchestra(){
   if(ORCHESTRA_POLL_TIMER) clearInterval(ORCHESTRA_POLL_TIMER);
@@ -3715,10 +3895,18 @@ function mulaiOrkestra(){
     return;
   }
 
+  const customModels = {
+    lughawi: (document.getElementById('orch-model-lughawi') || {}).value || '',
+    mukharrij: (document.getElementById('orch-model-mukharrij') || {}).value || '',
+    musnid: (document.getElementById('orch-model-musnid') || {}).value || '',
+    syarih: (document.getElementById('orch-model-syarih') || {}).value || '',
+    muhaqqiq: (document.getElementById('orch-model-muhaqqiq') || {}).value || '',
+  };
+
   fetch('/api/orchestra/start', {
     method: 'POST',
     headers: {'Content-Type': 'application/json'},
-    body: JSON.stringify({ range: rangeVal.trim() })
+    body: JSON.stringify({ range: rangeVal.trim(), models: customModels })
   })
   .then(r => r.json())
   .then(d => {
