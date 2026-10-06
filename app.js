@@ -4665,59 +4665,8 @@ function formatFawaidHTML(rawFawaid, options = {}) {
 // ==========================================================================
 // RINGKASAN ALUR SANAD 1-BARIS (HUMAN-READABLE TRANSMISSION BREADCRUMB)
 // ==========================================================================
-function buildSanadBreadcrumb(h, chain) {
-  if (!chain || !Array.isArray(chain) || chain.length === 0) {
-    if (h && Array.isArray(h.sanad) && h.sanad.length > 0) {
-      chain = h.sanad;
-    } else {
-      return '';
-    }
-  }
-
-  const items = chain.map((r, idx) => {
-    let rawName = r.name_translit || r.name || r.name_ar || 'Perawi';
-    let name = cleanRawiName(rawName, r.name_ar);
-    if (!name || name === 'null' || name === 'undefined') name = rawName || 'Perawi';
-
-    const isRasul = idx === 0 || /ras[uū]l|nab[iī]|النبي|الرسول/i.test(name);
-    const isLast = idx === chain.length - 1;
-    const harfId = r.harf_id ? String(r.harf_id) : (r.id ? String(r.id) : '');
-    const safeName = escapeJsString(name);
-    const safeAr = escapeJsString(r.name_ar || '');
-    const safeRole = escapeJsString(r.role || (isLast ? 'Penyusun Kitab' : (isRasul ? 'Nabi' : 'Perawi')));
-    const safeStatus = escapeJsString(r.status || '');
-
-    const clickAttr = harfId
-      ? `onclick="event.stopPropagation(); showRawiDetail('${safeName}', '${safeAr}', '${safeRole}', '${safeStatus}', '${harfId}')" style="cursor: pointer;" role="button" tabindex="0" title="Ketuk untuk melihat biografi &amp; Jarh wa Ta'dil ${escapeHtml(name)}"`
-      : `title="${escapeHtml(name)}"`;
-
-    return `
-      <span class="sanad-crumb-node ${isRasul ? 'crumb-rasul' : (isLast ? 'crumb-mukhrij' : '')}" ${clickAttr}>
-        ${escapeHtml(name)}
-      </span>
-    `;
-  });
-
-  if (!items.length) return '';
-
-  return `
-    <div class="sanad-breadcrumb-container">
-      <div class="sanad-breadcrumb-header">
-        <div class="sanad-breadcrumb-title">
-          <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
-            <line x1="6" y1="3" x2="6" y2="15"></line><circle cx="18" cy="6" r="3"></circle><circle cx="6" cy="18" r="3"></circle><path d="M18 9a9 9 0 0 1-9 9"></path>
-          </svg>
-          <span>Alur Sanad Ringkas (Transmisi Hadis):</span>
-        </div>
-        <button type="button" class="sanad-breadcrumb-link" onclick="event.stopPropagation(); switchTab('sanad');" title="Buka bagan silsilah lengkap di tab Sanad">
-          Bagan Penuh &darr;
-        </button>
-      </div>
-      <div class="sanad-breadcrumb-trail">
-        ${items.join('<span class="sanad-crumb-arrow">&rarr;</span>')}
-      </div>
-    </div>
-  `;
+function buildSanadBreadcrumb() {
+  return '';
 }
 
 function buildCardDetailContent(h, q = "") {
@@ -5412,7 +5361,6 @@ function buildCardDetailContent(h, q = "") {
           <p class="tahqiq-trans-text">${highlightedTerjemah}</p>
         `}
       </div>
-      ${buildSanadBreadcrumb(h, mainChainForTree)}
     </div>
 
     <!-- 2. SEGMENTED TABS CONTROLLER (shadcn/ui Style) -->
