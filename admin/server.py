@@ -1269,15 +1269,15 @@ PAGE = r'''<!DOCTYPE html>
       <div>
         <label style="display:block; font-size:11px; font-weight:700; color:var(--ink-secondary); margin-bottom:4px;">Pilih Kitab Induk:</label>
         <select id="orch-select-kitab" onchange="onOrchKitabChanged()" style="width:100%;">
-          <option value="bukhari">📖 Ṣaḥīḥ al-Bukhārī (7.008 Hadis)</option>
-          <option value="muslim">📖 Ṣaḥīḥ Muslim (4.930 Hadis)</option>
-          <option value="tirmidzi">📖 Jāmi‘ at-Tirmidzī (3.891 Hadis)</option>
-          <option value="nasai">📖 Sunan an-Nasā'ī (5.662 Hadis)</option>
-          <option value="abu_dawud">📖 Sunan Abī Dāwūd (5.274 Hadis)</option>
-          <option value="ibnu_majah">📖 Sunan Ibn Mājah (4.341 Hadis)</option>
-          <option value="ahmad">📖 Musnad Aḥmad (4.305 Hadis)</option>
-          <option value="darimi">📖 Sunan ad-Dārimī (2.949 Hadis)</option>
-          <option value="malik">📖 Muwaṭṭa’ Mālik (1.587 Hadis)</option>
+          <option value="bukhari">Ṣaḥīḥ al-Bukhārī (7.008 Hadis)</option>
+          <option value="muslim">Ṣaḥīḥ Muslim (4.930 Hadis)</option>
+          <option value="tirmidzi">Jāmi‘ at-Tirmidzī (3.891 Hadis)</option>
+          <option value="nasai">Sunan an-Nasā'ī (5.662 Hadis)</option>
+          <option value="abu_dawud">Sunan Abī Dāwūd (5.274 Hadis)</option>
+          <option value="ibnu_majah">Sunan Ibn Mājah (4.341 Hadis)</option>
+          <option value="ahmad">Musnad Aḥmad (4.305 Hadis)</option>
+          <option value="darimi">Sunan ad-Dārimī (2.949 Hadis)</option>
+          <option value="malik">Muwaṭṭa’ Mālik (1.587 Hadis)</option>
         </select>
       </div>
 
@@ -1347,30 +1347,30 @@ Menunggu perintah riset orkestrasi...
       <div style="display:flex; gap:8px; flex-wrap:wrap; align-items:center;">
         <!-- Filter Kitab -->
         <select id="orch-filter-kitab" onchange="muatOrchestraRecords(1)" title="Saring arsip berdasarkan kitab tertentu">
-          <option value="all">📚 Semua Kitab</option>
-          <option value="bukhari">📖 Ṣaḥīḥ al-Bukhārī</option>
-          <option value="muslim">📖 Ṣaḥīḥ Muslim</option>
-          <option value="tirmidzi">📖 Jāmi‘ at-Tirmidzī</option>
-          <option value="nasai">📖 Sunan an-Nasā'ī</option>
-          <option value="abu_dawud">📖 Sunan Abī Dāwūd</option>
-          <option value="ibnu_majah">📖 Sunan Ibn Mājah</option>
-          <option value="ahmad">📖 Musnad Aḥmad</option>
-          <option value="darimi">📖 Sunan ad-Dārimī</option>
-          <option value="malik">📖 Muwaṭṭa’ Mālik</option>
+          <option value="all">Semua Kitab</option>
+          <option value="bukhari">Ṣaḥīḥ al-Bukhārī</option>
+          <option value="muslim">Ṣaḥīḥ Muslim</option>
+          <option value="tirmidzi">Jāmi‘ at-Tirmidzī</option>
+          <option value="nasai">Sunan an-Nasā'ī</option>
+          <option value="abu_dawud">Sunan Abī Dāwūd</option>
+          <option value="ibnu_majah">Sunan Ibn Mājah</option>
+          <option value="ahmad">Musnad Aḥmad</option>
+          <option value="darimi">Sunan ad-Dārimī</option>
+          <option value="malik">Muwaṭṭa’ Mālik</option>
         </select>
 
         <!-- Sort Records -->
         <select id="orch-sort-records" onchange="muatOrchestraRecords(1)" title="Pilih urutan arsip">
-          <option value="kitab_no">📚 Urut Kitab &amp; No (Rapi)</option>
-          <option value="id_asc">🔢 Urut ID Asli (#1, #2...)</option>
-          <option value="id_desc">🔢 Urut ID Terbalik</option>
-          <option value="newest">⚡ Terkini Diteliti</option>
+          <option value="kitab_no">Urut Kitab &amp; No (Kanonis)</option>
+          <option value="id_asc">Urut ID Asli (#1, #2...)</option>
+          <option value="id_desc">Urut ID Terbalik</option>
+          <option value="newest">Terkini Diteliti</option>
         </select>
 
         <input type="text" id="orchestra-search-records" placeholder="Saring kata / rawi..." oninput="muatOrchestraRecords(1)" style="min-width:150px;">
 
         <button type="button" class="btn btn-sm" onclick="rapikanArsipOrchestra()" title="Rapikan susunan arsip secara kanonis dan bersihkan duplikasi">
-          🧹 Rapikan Arsip
+          Rapikan Arsip
         </button>
 
         <button type="button" class="btn btn-sm" onclick="muatOrchestraRecords(1)">Segarkan</button>
@@ -1762,10 +1762,10 @@ function updateTargetHintLive(){
 
   const kObj = ORCHESTRA_BOOKS.find(b => b.kode === k) || { nama: 'Ṣaḥīḥ al-Bukhārī' };
   if(!val){
-    hint.textContent = `📖 ${kObj.nama} · Silakan isi nomor`;
+    hint.textContent = `${kObj.nama} · Silakan isi nomor hadis`;
     return;
   }
-  hint.textContent = `📖 ${kObj.nama} No. ${val}`;
+  hint.textContent = `${kObj.nama} No. ${val}`;
 }
 
 function mulaiPollingOrchestra(){
@@ -1917,12 +1917,28 @@ function mulaiOrkestra(){
     }
   }
 
+  let startNo = 1, count = 5;
+  if(noVal.includes('-')){
+    const p = noVal.split('-');
+    startNo = parseInt(p[0].trim(), 10) || 1;
+    const endNo = parseInt(p[1].trim(), 10) || startNo;
+    count = Math.max(1, endNo - startNo + 1);
+  } else {
+    startNo = parseInt(noVal, 10) || 1;
+    count = 1;
+  }
+
   const payload = {
     kitab: k,
     book_no: noVal,
+    book_start_no: startNo,
+    book_count: count,
     auto_advance: autoAdv,
     models: models
   };
+
+  const btnStart = document.getElementById('btn-start-orchestra');
+  if(btnStart) btnStart.disabled = true;
 
   fetch('/api/orchestra/start', {
     method: 'POST',
@@ -1933,12 +1949,16 @@ function mulaiOrkestra(){
   .then(d => {
     if(!d.ok){
       alert('Gagal memulai riset: ' + (d.error || 'Terjadi kesalahan sistem'));
+      if(btnStart) btnStart.disabled = false;
       return;
     }
     mulaiPollingOrchestra();
     setTimeout(muatOrchestraStatus, 300);
   })
-  .catch(e => alert('Error koneksi: ' + e));
+  .catch(e => {
+    alert('Error koneksi: ' + e);
+    if(btnStart) btnStart.disabled = false;
+  });
 }
 
 function hentikanOrkestra(){
@@ -3929,20 +3949,44 @@ Fawaid Saat Ini:
             hadis_ids = body.get('hadis_ids', [])
             custom_models = body.get('models', {})
             kitab = body.get('kitab')
+            raw_bno = str(body.get('book_no') or body.get('nomor') or '').strip()
             book_start_no = body.get('book_start_no')
-            book_count = body.get('book_count', 5)
+            book_count = body.get('book_count')
             book_context = None
 
-            if kitab and book_start_no is not None:
-                try:
-                    s_no = int(book_start_no)
-                    cnt = max(1, int(book_count))
-                    items = get_book_hadis_batch(kitab, start_no=s_no, count=cnt)
-                    if items:
-                        hadis_ids = [it['hadis_id'] for it in items]
-                        book_context = {'kitab': kitab, 'start_no': s_no, 'last_no': items[-1]['nomor']}
-                except Exception:
-                    hadis_ids = []
+            if kitab:
+                s_no = None
+                cnt = 5
+                if raw_bno:
+                    if '-' in raw_bno:
+                        parts = raw_bno.split('-')
+                        try:
+                            s_no = int(parts[0].strip())
+                            e_no = int(parts[1].strip())
+                            cnt = max(1, e_no - s_no + 1)
+                        except Exception:
+                            s_no = None
+                    else:
+                        try:
+                            s_no = int(raw_bno)
+                            cnt = 1
+                        except Exception:
+                            s_no = None
+                elif book_start_no is not None:
+                    try:
+                        s_no = int(book_start_no)
+                        cnt = max(1, int(book_count or 5))
+                    except Exception:
+                        s_no = None
+
+                if s_no is not None:
+                    try:
+                        items = get_book_hadis_batch(kitab, start_no=s_no, count=cnt)
+                        if items:
+                            hadis_ids = [it['hadis_id'] for it in items]
+                            book_context = {'kitab': kitab, 'start_no': s_no, 'last_no': items[-1]['nomor']}
+                    except Exception as e:
+                        hadis_ids = []
 
             if not hadis_ids:
                 raw_range = str(body.get('range', '')).strip()
