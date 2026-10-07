@@ -48,7 +48,9 @@ from pipeline.audit_engine import (
 from pipeline.takhrij_orchestrator import (
     ORCHESTRA_WORKERS, start_orchestra_batch, stop_orchestra_batch,
     get_orchestra_status, get_orchestra_stored_records,
-    get_single_orchestra_record, apply_orchestra_to_master
+    get_single_orchestra_record, apply_orchestra_to_master,
+    get_all_books_summary, resolve_book_hadis_id, get_book_hadis_batch,
+    normalize_islamic_terms
 )
 # State Progres Riset Multi-Agent Real-time
 CURRENT_RESEARCH_PROGRESS = {
@@ -374,10 +376,18 @@ PAGE = r'''<!DOCTYPE html>
     border-color: #334155 !important;
     color: #f8fafc !important;
   }
-  html.dark .arabic-box {
+  html.dark .arabic-box, html.dark .arabic {
     background: #1e293b !important;
     color: #f8fafc !important;
     border-color: #334155 !important;
+  }
+  .arabic {
+    font-family: 'Amiri', 'Scheherazade New', 'Traditional Arabic', serif;
+    direction: rtl;
+    text-align: right;
+    line-height: 2.1;
+    font-feature-settings: "cv01" on, "cv02" on;
+    word-spacing: 2px;
   }
   *, *::before, *::after {
     box-sizing: border-box;
@@ -886,6 +896,132 @@ PAGE = r'''<!DOCTYPE html>
   .orch-step-item.active .orch-step-sublabel {
     color: #059669;
     font-weight: 600;
+  }
+
+  /* Mobile Responsive Archive Cards (Anti-Overflow & Anti-Slop) */
+  .orch-archive-card {
+    background: #ffffff;
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    padding: 14px 16px;
+    box-shadow: 0 1px 3px rgba(0, 0, 0, 0.04);
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    transition: all 0.2s ease;
+  }
+  .orch-archive-card:hover {
+    border-color: #cbd5e1;
+    box-shadow: 0 3px 8px rgba(0, 0, 0, 0.06);
+  }
+  .orch-card-top-row {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 8px;
+  }
+  .orch-card-title-group {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    flex-wrap: wrap;
+  }
+  .orch-card-id {
+    font-weight: 800;
+    color: var(--ink);
+    font-size: 13px;
+    font-family: ui-monospace, monospace;
+    background: var(--surface-subtle);
+    padding: 2px 7px;
+    border-radius: 4px;
+    border: 1px solid var(--border);
+  }
+  .orch-card-book {
+    font-weight: 700;
+    font-size: 13.5px;
+    color: var(--ink);
+  }
+  .orch-card-text {
+    font-size: 13px;
+    color: #334155;
+    line-height: 1.55;
+    display: -webkit-box;
+    -webkit-line-clamp: 2;
+    -webkit-box-orient: vertical;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+  .orch-card-meta-row {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 6px;
+    font-size: 11.5px;
+  }
+  .orch-card-badge {
+    padding: 3px 8px;
+    border-radius: 5px;
+    font-weight: 600;
+    display: inline-flex;
+    align-items: center;
+    gap: 4px;
+    white-space: nowrap;
+  }
+  .orch-card-actions {
+    display: flex;
+    gap: 8px;
+    align-items: center;
+    margin-top: 2px;
+    padding-top: 8px;
+    border-top: 1px solid #f1f5f9;
+  }
+
+  @media (max-width: 768px) {
+    .orch-desktop-table-wrap {
+      display: none !important;
+    }
+    .orch-mobile-cards-wrap {
+      display: flex !important;
+    }
+    #dlg-orchestra-detail {
+      width: 96% !important;
+      max-width: 96% !important;
+      max-height: 92vh !important;
+      margin: auto !important;
+    }
+    #orch-modal-body {
+      padding: 12px 14px !important;
+      max-height: 65vh !important;
+    }
+    .orch-stepper-wrap {
+      padding: 10px 12px !important;
+    }
+    .orch-stepper-inner {
+      min-width: 600px !important;
+    }
+    .orch-step-circle {
+      width: 28px !important;
+      height: 28px !important;
+      font-size: 11.5px !important;
+    }
+    .orch-step-label {
+      font-size: 10.5px !important;
+    }
+    .orch-step-sublabel {
+      font-size: 9.5px !important;
+    }
+    .orch-stepper-track {
+      top: 15px !important;
+    }
+  }
+  @media (min-width: 769px) {
+    .orch-desktop-table-wrap {
+      display: block !important;
+    }
+    .orch-mobile-cards-wrap {
+      display: none !important;
+    }
   }
 
   .worker-card > div {
@@ -2029,7 +2165,7 @@ PAGE = r'''<!DOCTYPE html>
 
         <!-- 4 KARTU METRIK CLEAN (SVG ICONS - ZERO EMOJI) -->
         <div style="display:grid; grid-template-columns:repeat(auto-fit, minmax(200px, 1fr)); gap:10px; margin-bottom:16px;">
-          <div style="background:var(--surface); border:1px solid var(--border); border-left:3px solid #10b981; border-radius:8px; padding:14px;">
+          <div style="background:var(--surface); border:1px solid var(--border); border-radius:8px; padding:14px;">
             <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:4px;">
               <span style="font-size:11px; font-weight:700; color:var(--mute); text-transform:uppercase; letter-spacing:0.04em;">Lulus Audit</span>
               <svg class="svg-icon svg-icon-sm" viewBox="0 0 24 24" style="color:#10b981;"><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"/><polyline points="22 4 12 14.01 9 11.01"/></svg>
@@ -2037,7 +2173,7 @@ PAGE = r'''<!DOCTYPE html>
             <div id="stat-verified-count" style="font-size:24px; font-weight:800; color:var(--ink); line-height:1.2;">-</div>
             <div id="stat-verified-sub" style="font-size:11px; color:#10b981; margin-top:3px; font-weight:600;">verified_audit</div>
           </div>
-          <div style="background:var(--surface); border:1px solid var(--border); border-left:3px solid #f59e0b; border-radius:8px; padding:14px;">
+          <div style="background:var(--surface); border:1px solid var(--border); border-radius:8px; padding:14px;">
             <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:4px;">
               <span style="font-size:11px; font-weight:700; color:var(--mute); text-transform:uppercase; letter-spacing:0.04em;">Perlu Ditinjau</span>
               <svg class="svg-icon svg-icon-sm" viewBox="0 0 24 24" style="color:#f59e0b;"><circle cx="12" cy="12" r="10"/><line x1="12" y1="8" x2="12" y2="12"/><line x1="12" y1="16" x2="12.01" y2="16"/></svg>
@@ -2045,7 +2181,7 @@ PAGE = r'''<!DOCTYPE html>
             <div id="stat-reviewed-count" style="font-size:24px; font-weight:800; color:var(--ink); line-height:1.2;">-</div>
             <div id="stat-reviewed-sub" style="font-size:11px; color:#f59e0b; margin-top:3px; font-weight:600;">Skor &lt; 75 (antrean kuning)</div>
           </div>
-          <div style="background:var(--surface); border:1px solid var(--border); border-left:3px solid #ef4444; border-radius:8px; padding:14px;">
+          <div style="background:var(--surface); border:1px solid var(--border); border-radius:8px; padding:14px;">
             <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:4px;">
               <span style="font-size:11px; font-weight:700; color:var(--mute); text-transform:uppercase; letter-spacing:0.04em;">Gagal Audit</span>
               <button class="btn btn-sm" onclick="bukaModalHadisGagal(1)" style="font-size:10px; padding:2px 6px; border:1px solid var(--border); color:var(--err); background:transparent; font-weight:700; cursor:pointer;">Detail</button>
@@ -2053,7 +2189,7 @@ PAGE = r'''<!DOCTYPE html>
             <div id="stat-failed-count" style="font-size:24px; font-weight:800; color:var(--ink); line-height:1.2;">-</div>
             <div id="stat-failed-sub" style="font-size:11px; color:#ef4444; margin-top:3px; font-weight:600;">Koneksi putus / retry</div>
           </div>
-          <div style="background:var(--surface); border:1px solid var(--border); border-left:3px solid #94a3b8; border-radius:8px; padding:14px;">
+          <div style="background:var(--surface); border:1px solid var(--border); border-radius:8px; padding:14px;">
             <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:4px;">
               <span style="font-size:11px; font-weight:700; color:var(--mute); text-transform:uppercase; letter-spacing:0.04em;">Belum Diaudit</span>
               <svg class="svg-icon svg-icon-sm" viewBox="0 0 24 24" style="color:var(--mute);"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>
@@ -3355,49 +3491,66 @@ PAGE = r'''<!DOCTYPE html>
     </div>
 
     <!-- Control Bar & Eksekusi Batch -->
+    <!-- Control Bar & Eksekusi Batch Orkestrasi -->
     <div class="card" style="margin-bottom:16px;">
-      <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:10px; flex-wrap:wrap; gap:8px;">
-        <div style="display:flex; align-items:center; gap:8px;">
-          <span style="font-size:12px; font-weight:800; color:var(--ink);">🎯 Target Hadis:</span>
-          <span id="orch-next-hint" style="font-size:11px; color:#059669; font-weight:700; background:#ecfdf5; padding:2px 8px; border-radius:4px; border:1px solid #a7f3d0;">
-            Memuat target...
+      <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:12px; flex-wrap:wrap; gap:10px;">
+        <div style="display:flex; align-items:center; gap:8px; flex-wrap:wrap;">
+          <span style="font-size:12.5px; font-weight:800; color:var(--ink);">🎯 Target Riset:</span>
+          <span id="orch-next-hint" style="font-size:11.5px; color:#047857; font-weight:700; background:#ecfdf5; padding:3px 10px; border-radius:6px; border:1px solid #a7f3d0;">
+            Memuat indeks target...
           </span>
         </div>
-        <!-- Tombol Pintas Maju Bertahap Otomatis & Riset Ulang -->
+        <!-- Tombol Pintas & Auto-Maju Terus -->
         <div style="display:flex; align-items:center; gap:6px; flex-wrap:wrap;">
-          <span style="font-size:11px; color:var(--mute); font-weight:600;">Pintas Target:</span>
-          <button type="button" class="btn btn-sm" onclick="setNextHadisRange(1)" style="font-size:11px; padding:3px 9px; font-weight:700; background:#f8fafc; border:1px solid var(--border);" title="Isi target dengan 1 hadis berikutnya">+1 Hadis</button>
-          <button type="button" class="btn btn-sm" onclick="setNextHadisRange(5)" style="font-size:11px; padding:3px 9px; font-weight:700; background:#f0fdf4; border:1px solid #bbf7d0; color:#047857;" title="Isi target dengan 5 hadis bertahap berikutnya">+5 Hadis</button>
-          <button type="button" class="btn btn-sm" onclick="setNextHadisRange(10)" style="font-size:11px; padding:3px 9px; font-weight:700; background:#eff6ff; border:1px solid #bfdbfe; color:#1d4ed8;" title="Isi target dengan 10 hadis bertahap berikutnya">+10 Hadis</button>
-          <button type="button" class="btn btn-sm" onclick="setCustomHadisRange('1-23')" style="font-size:11px; padding:3px 9px; font-weight:700; background:#fffbeb; border:1px solid #fde68a; color:#b45309;" title="Riset ulang Hadis 1 s/d 23 dengan standar 6 pakar turats lengkap (Rijal & Syarah Alminasa)">↺ Riset Ulang Hadis 1-23</button>
-          <label style="font-size:11px; font-weight:700; color:var(--ink-secondary); display:inline-flex; align-items:center; gap:5px; cursor:pointer; margin-left:6px; background:var(--surface-subtle); padding:3px 8px; border-radius:4px; border:1px solid var(--border);" title="Jika dicentang, setelah batch selesai sistem akan otomatis jeda 3 detik lalu meneliti 5 hadis berikutnya secara mandiri">
-            <input type="checkbox" id="orch-auto-advance" style="cursor:pointer;">
+          <span style="font-size:11px; color:var(--mute); font-weight:600;">Pintas:</span>
+          <button type="button" class="btn btn-sm" onclick="setNextBookCount(1)" style="font-size:11px; padding:4px 9px; font-weight:700; background:#f8fafc; border:1px solid var(--border);" title="Targetkan 1 hadis berikutnya">+1 Hadis</button>
+          <button type="button" class="btn btn-sm" onclick="setNextBookCount(5)" style="font-size:11px; padding:4px 9px; font-weight:700; background:#f0fdf4; border:1px solid #bbf7d0; color:#047857;" title="Targetkan 5 hadis bertahap berikutnya">+5 Hadis</button>
+          <button type="button" class="btn btn-sm" onclick="setNextBookCount(10)" style="font-size:11px; padding:4px 9px; font-weight:700; background:#eff6ff; border:1px solid #bfdbfe; color:#1d4ed8;" title="Targetkan 10 hadis bertahap berikutnya">+10 Hadis</button>
+          <button type="button" class="btn btn-sm" onclick="setResetBukhariRange()" style="font-size:11px; padding:4px 9px; font-weight:700; background:#fffbeb; border:1px solid #fde68a; color:#b45309;" title="Riset ulang Shahih al-Bukhari No 1 s/d 25">↺ Bukhari 1-25</button>
+          <label style="font-size:11px; font-weight:700; color:var(--ink-secondary); display:inline-flex; align-items:center; gap:5px; cursor:pointer; background:var(--surface-subtle); padding:4px 9px; border-radius:5px; border:1px solid var(--border);" title="Jika dicentang, background daemon di VPS otomatis melanjutkan batch berikutnya tanpa henti">
+            <input type="checkbox" id="orch-auto-advance" style="cursor:pointer;" checked>
             <span>Auto-Maju Terus</span>
           </label>
         </div>
       </div>
 
-      <div style="display:flex; gap:12px; align-items:center; flex-wrap:wrap;">
-        <div style="flex:1; min-width:240px;">
-          <input type="text" id="orchestra-input-range" placeholder="Contoh: 6-10 atau 6" style="width:100%; font-size:13px; padding:8px 12px; border-radius:6px; border:1px solid var(--border); background:#ffffff;">
+      <div style="display:grid; grid-template-columns:repeat(auto-fit, minmax(220px, 1fr)); gap:12px; align-items:flex-end; margin-bottom:12px;">
+        <div>
+          <label style="display:block; font-size:11px; font-weight:700; color:var(--ink-secondary); margin-bottom:4px;">Pilih Kitab Induk:</label>
+          <select id="orch-select-kitab" onchange="onOrchKitabChanged()" style="width:100%; font-size:13px; font-weight:600; padding:8px 10px; border-radius:6px; border:1px solid var(--border); background:#ffffff; color:var(--ink); height:38px;">
+            <option value="bukhari">📖 Ṣaḥīḥ al-Bukhārī (7.008 Hadis)</option>
+            <option value="muslim">📖 Ṣaḥīḥ Muslim (4.930 Hadis)</option>
+            <option value="tirmidzi">📖 Jāmi‘ at-Tirmidzī (3.891 Hadis)</option>
+            <option value="nasai">📖 Sunan an-Nasā'ī (5.662 Hadis)</option>
+            <option value="abu_dawud">📖 Sunan Abī Dāwūd (5.274 Hadis)</option>
+            <option value="ibnu_majah">📖 Sunan Ibn Mājah (4.341 Hadis)</option>
+            <option value="ahmad">📖 Musnad Aḥmad (4.305 Hadis)</option>
+            <option value="darimi">📖 Sunan ad-Dārimī (2.949 Hadis)</option>
+            <option value="malik">📖 Muwaṭṭa’ Mālik (1.587 Hadis)</option>
+          </select>
         </div>
 
-        <div style="display:flex; gap:8px; align-items:flex-end; flex-wrap:wrap;">
-          <button type="button" class="btn btn-primary" id="btn-start-orchestra" onclick="mulaiOrkestra()" style="background:#059669; border-color:#059669; padding:8px 18px; font-size:13px; font-weight:700; display:inline-flex; align-items:center; gap:6px;">
+        <div>
+          <label style="display:block; font-size:11px; font-weight:700; color:var(--ink-secondary); margin-bottom:4px;">Nomor Hadis Kitab:</label>
+          <input type="text" id="orchestra-input-book-no" placeholder="Contoh: 26-30 atau 26" oninput="onOrchNumberInput()" style="width:100%; font-size:13px; font-weight:600; padding:8px 12px; border-radius:6px; border:1px solid var(--border); background:#ffffff; font-family:ui-monospace, monospace; height:38px; box-sizing:border-box;">
+        </div>
+
+        <div style="display:flex; gap:8px; align-items:center; flex-wrap:wrap;">
+          <button type="button" class="btn btn-primary" id="btn-start-orchestra" onclick="mulaiOrkestra()" style="background:#059669; border-color:#059669; padding:8px 16px; font-size:13px; font-weight:700; display:inline-flex; align-items:center; gap:6px; height:38px; flex:1; min-width:160px; justify-content:center;">
             <svg class="svg-icon svg-icon-sm" viewBox="0 0 24 24"><polygon points="5 3 19 12 5 21 5 3"/></svg>
-            <span>Mulai Riset Orkestrasi</span>
+            <span>Mulai Riset</span>
           </button>
-          <button type="button" class="btn" id="btn-stop-orchestra" onclick="hentikanOrkestra()" disabled style="padding:8px 14px; font-size:13px; font-weight:700; color:#dc2626; border-color:#fca5a5;">
-            <span>⏹ Hentikan</span>
+          <button type="button" class="btn" id="btn-stop-orchestra" onclick="hentikanOrkestra()" disabled style="padding:8px 12px; font-size:13px; font-weight:700; color:#dc2626; border-color:#fca5a5; height:38px;">
+            <span>⏹ Stop</span>
           </button>
-          <button type="button" class="btn" onclick="terapkanSemuaOrkestraKeMaster()" style="padding:8px 16px; font-size:13px; font-weight:700; background:#0f172a; color:#ffffff; display:inline-flex; align-items:center; gap:6px;" title="Terapkan seluruh data takhrij_orchestra.json ke database master">
+          <button type="button" class="btn" onclick="terapkanSemuaOrkestraKeMaster()" style="padding:8px 12px; font-size:13px; font-weight:700; background:#0f172a; color:#ffffff; display:inline-flex; align-items:center; gap:6px; height:38px;" title="Terapkan seluruh data ke database master">
             <svg class="svg-icon svg-icon-sm" viewBox="0 0 24 24"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
-            <span>Terapkan Semua ke Database</span>
+            <span>Sync DB</span>
           </button>
         </div>
       </div>
 
-      <div style="margin-top:10px; font-size:11.5px; color:#475569; display:flex; align-items:center; gap:8px; background:#f8fafc; padding:8px 12px; border-radius:6px; border:1px solid #e2e8f0;">
+      <div style="font-size:11.5px; color:#475569; display:flex; align-items:center; gap:8px; background:#f8fafc; padding:8px 12px; border-radius:6px; border:1px solid #e2e8f0;">
         <span style="font-size:14px; flex-shrink:0;">💡</span>
         <span><strong>Aman Ditinggal Latar Belakang:</strong> Seluruh proses riset 6 AI Pakar berjalan di <em>background daemon</em> server VPS. Anda bisa memulai dari HP/laptop, lalu menutup browser atau mematikan perangkat kapan saja tanpa menghentikan proses.</span>
       </div>
@@ -3428,30 +3581,31 @@ PAGE = r'''<!DOCTYPE html>
       </div>
     </div>
 
-    <!-- Tabel Arsip Hasil Riset Mahasiswa AI -->
+    <!-- Tabel & Card Arsip Hasil Riset Mahasiswa AI -->
     <div class="card">
       <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:10px; margin-bottom:12px;">
         <div>
-          <h3 style="margin:0 0 2px; font-size:15px; font-weight:800; color:var(--ink);">Arsip Hasil Riset Mahasiswa AI (data/takhrij_orchestra.json)</h3>
-          <p style="margin:0; font-size:12px; color:var(--ink-secondary);">Seluruh hadis yang telah berhasil diteliti secara berantai dan siap digunakan.</p>
+          <h3 style="margin:0 0 2px; font-size:15px; font-weight:800; color:var(--ink);">Arsip Hasil Riset Dewan Pakar (data/takhrij_orchestra.json)</h3>
+          <p style="margin:0; font-size:12px; color:var(--ink-secondary);">Hasil penelitian komprehensif 6 pakar turats: lughah, takhrij, jarh wa ta'dil, madar &amp; syarah.</p>
         </div>
-        <div style="display:flex; gap:8px;">
-          <input type="text" id="orchestra-search-records" placeholder="Saring hadis / perawi madar..." oninput="muatOrchestraRecords(1)" style="font-size:12px; padding:6px 10px; border-radius:6px; border:1px solid var(--border); min-width:220px;">
+        <div style="display:flex; gap:8px; flex-wrap:wrap;">
+          <input type="text" id="orchestra-search-records" placeholder="Saring hadis / perawi madar..." oninput="muatOrchestraRecords(1)" style="font-size:12px; padding:6px 10px; border-radius:6px; border:1px solid var(--border); min-width:200px;">
           <button type="button" class="btn btn-sm" onclick="muatOrchestraRecords(1)" style="font-size:12px; padding:6px 12px;">Segarkan</button>
         </div>
       </div>
 
-      <div style="overflow-x:auto;">
+      <!-- Desktop Table View (Layar Lebar) -->
+      <div class="orch-desktop-table-wrap" style="overflow-x:auto;">
         <table style="width:100%; border-collapse:collapse; font-size:12.5px; text-align:left;">
           <thead>
-            <tr style="border-bottom:2px solid var(--border); color:var(--ink-secondary); font-size:11.5px; text-transform:uppercase; letter-spacing:0.5px;">
-              <th style="padding:8px 10px;">ID</th>
-              <th style="padding:8px 10px;">Kitab &amp; No</th>
+            <tr style="border-bottom:2px solid var(--border); color:var(--ink-secondary); font-size:11px; text-transform:uppercase; letter-spacing:0.5px;">
+              <th style="padding:8px 10px; width:65px;">ID</th>
+              <th style="padding:8px 10px; width:170px;">Kitab &amp; No</th>
               <th style="padding:8px 10px;">Terjemah Presisi (Lughah)</th>
-              <th style="padding:8px 10px;">Poros Madār</th>
-              <th style="padding:8px 10px;">Mukhrij</th>
-              <th style="padding:8px 10px;">Derajat</th>
-              <th style="padding:8px 10px; text-align:center;">Aksi</th>
+              <th style="padding:8px 10px; width:150px;">Poros Madār</th>
+              <th style="padding:8px 10px; width:130px;">Mukhrij &amp; Rawi</th>
+              <th style="padding:8px 10px; width:110px;">Derajat</th>
+              <th style="padding:8px 10px; text-align:center; width:110px;">Aksi</th>
             </tr>
           </thead>
           <tbody id="orchestra-records-tbody">
@@ -3460,9 +3614,14 @@ PAGE = r'''<!DOCTYPE html>
         </table>
       </div>
 
+      <!-- Mobile Responsive Cards Container (Layar HP <= 768px) -->
+      <div id="orchestra-records-mobile-cards" class="orch-mobile-cards-wrap" style="display:none; flex-direction:column; gap:10px;">
+        <!-- Diisi kartu mobile via JS -->
+      </div>
+
       <!-- Pagination -->
-      <div style="display:flex; justify-content:space-between; align-items:center; margin-top:12px;" id="orchestra-records-pager">
-        <span id="orchestra-pager-info" style="font-size:12px; color:var(--mute);"></span>
+      <div style="display:flex; justify-content:space-between; align-items:center; margin-top:14px; flex-wrap:wrap; gap:8px;" id="orchestra-records-pager">
+        <span id="orchestra-pager-info" style="font-size:12px; color:var(--mute); font-weight:600;"></span>
         <div style="display:flex; gap:6px;">
           <button class="btn btn-sm" id="btn-orch-prev" onclick="gantiHalOrchestra(-1)">‹ Sebelumnya</button>
           <button class="btn btn-sm" id="btn-orch-next" onclick="gantiHalOrchestra(1)">Berikutnya ›</button>
@@ -3472,77 +3631,79 @@ PAGE = r'''<!DOCTYPE html>
   </div>
 
   <!-- Dialog Modal Inspeksi Detail Riset Hadis -->
-  <dialog id="dlg-orchestra-detail" style="max-width:920px; width:94%; border-radius:12px; border:1px solid var(--border); padding:0; box-shadow:0 20px 25px -5px rgba(0,0,0,0.3); background:#ffffff; overflow:hidden;">
-    <div style="display:flex; justify-content:space-between; align-items:center; padding:14px 20px; background:#f8fafc; border-bottom:1px solid var(--border);">
+  <dialog id="dlg-orchestra-detail" style="max-width:920px; width:95%; border-radius:14px; border:1px solid var(--border); padding:0; box-shadow:0 25px 50px -12px rgba(0,0,0,0.4); background:#ffffff; overflow:hidden;">
+    <div style="display:flex; justify-content:space-between; align-items:center; padding:14px 18px; background:#f8fafc; border-bottom:1px solid var(--border);">
       <div>
         <span style="font-size:11px; font-weight:800; color:#059669; text-transform:uppercase; letter-spacing:0.5px;">Dewan Riset Terpadu 6 Pakar Hadis (Standar Turats Sunni)</span>
         <h3 id="orch-modal-title" style="margin:2px 0 0; font-size:16px; font-weight:800; color:var(--ink);">Hadis #...</h3>
       </div>
-      <button type="button" onclick="document.getElementById('dlg-orchestra-detail').close()" style="background:transparent; border:none; font-size:18px; cursor:pointer; color:var(--mute);">&times;</button>
+      <button type="button" onclick="document.getElementById('dlg-orchestra-detail').close()" style="background:transparent; border:none; font-size:22px; cursor:pointer; color:var(--mute); line-height:1;">&times;</button>
     </div>
 
     <!-- Connected Step Circles Stepper (Anti-Slop: Alur Riset 6 Pakar Hadis) -->
-    <div class="orch-stepper-wrap">
-      <div class="orch-stepper-track"></div>
-      <div style="display:flex; justify-content:space-between; align-items:center; min-width:700px; position:relative; z-index:2;">
-        
-        <!-- Step 1: Lughawi -->
-        <button type="button" class="orch-step-item active" onclick="switchOrchModalTab('lughah', this)" id="step-btn-lughah">
-          <div class="orch-step-circle">1</div>
-          <div class="orch-step-label">Al-Lughawī</div>
-          <div class="orch-step-sublabel">Nahwu &amp; Shorof</div>
-        </button>
+    <div class="orch-stepper-wrap" style="position:relative; background:var(--surface); border-bottom:1px solid var(--border); padding:14px 18px 12px; overflow-x:auto; -webkit-overflow-scrolling:touch;">
+      <div class="orch-stepper-inner" style="position:relative; min-width:680px; padding:2px 0;">
+        <div class="orch-stepper-track" style="position:absolute; top:17px; left:35px; right:35px; height:2px; background:#e2e8f0; z-index:1;"></div>
+        <div style="display:flex; justify-content:space-between; align-items:center; position:relative; z-index:2;">
+          
+          <!-- Step 1: Lughawi -->
+          <button type="button" class="orch-step-item active" onclick="switchOrchModalTab('lughah', this)" id="step-btn-lughah">
+            <div class="orch-step-circle">1</div>
+            <div class="orch-step-label">Al-Lughawī</div>
+            <div class="orch-step-sublabel">Nahwu &amp; Shorof</div>
+          </button>
 
-        <!-- Step 2: Mukharrij -->
-        <button type="button" class="orch-step-item" onclick="switchOrchModalTab('takhrij', this)" id="step-btn-takhrij">
-          <div class="orch-step-circle">2</div>
-          <div class="orch-step-label">Al-Mukharrij</div>
-          <div class="orch-step-sublabel">9 Kitab Induk</div>
-        </button>
+          <!-- Step 2: Mukharrij -->
+          <button type="button" class="orch-step-item" onclick="switchOrchModalTab('takhrij', this)" id="step-btn-takhrij">
+            <div class="orch-step-circle">2</div>
+            <div class="orch-step-label">Al-Mukharrij</div>
+            <div class="orch-step-sublabel">9 Kitab Induk</div>
+          </button>
 
-        <!-- Step 3: Rijali (BARU!) -->
-        <button type="button" class="orch-step-item" onclick="switchOrchModalTab('rijal', this)" id="step-btn-rijal">
-          <div class="orch-step-circle">3</div>
-          <div class="orch-step-label">An-Nāqid</div>
-          <div class="orch-step-sublabel">Jarḥ wa Ta'dīl</div>
-        </button>
+          <!-- Step 3: Rijali -->
+          <button type="button" class="orch-step-item" onclick="switchOrchModalTab('rijal', this)" id="step-btn-rijal">
+            <div class="orch-step-circle">3</div>
+            <div class="orch-step-label">An-Nāqid</div>
+            <div class="orch-step-sublabel">Jarḥ wa Ta'dīl</div>
+          </button>
 
-        <!-- Step 4: Musnid -->
-        <button type="button" class="orch-step-item" onclick="switchOrchModalTab('sanad', this)" id="step-btn-sanad">
-          <div class="orch-step-circle">4</div>
-          <div class="orch-step-label">Al-Musnid</div>
-          <div class="orch-step-sublabel">Madār &amp; Sanad</div>
-        </button>
+          <!-- Step 4: Musnid -->
+          <button type="button" class="orch-step-item" onclick="switchOrchModalTab('sanad', this)" id="step-btn-sanad">
+            <div class="orch-step-circle">4</div>
+            <div class="orch-step-label">Al-Musnid</div>
+            <div class="orch-step-sublabel">Madār &amp; Sanad</div>
+          </button>
 
-        <!-- Step 5: Syarih -->
-        <button type="button" class="orch-step-item" onclick="switchOrchModalTab('syarah', this)" id="step-btn-syarah">
-          <div class="orch-step-circle">5</div>
-          <div class="orch-step-label">Asy-Syāriḥ</div>
-          <div class="orch-step-sublabel">Syarah &amp; Fawā'id</div>
-        </button>
+          <!-- Step 5: Syarih -->
+          <button type="button" class="orch-step-item" onclick="switchOrchModalTab('syarah', this)" id="step-btn-syarah">
+            <div class="orch-step-circle">5</div>
+            <div class="orch-step-label">Asy-Syāriḥ</div>
+            <div class="orch-step-sublabel">Syarah &amp; Fawā'id</div>
+          </button>
 
-        <!-- Step 6: Muhaqqiq -->
-        <button type="button" class="orch-step-item" onclick="switchOrchModalTab('audit', this)" id="step-btn-audit">
-          <div class="orch-step-circle">6</div>
-          <div class="orch-step-label">Al-Muḥaqqiq</div>
-          <div class="orch-step-sublabel">Audit &amp; Vonis</div>
-        </button>
+          <!-- Step 6: Muhaqqiq -->
+          <button type="button" class="orch-step-item" onclick="switchOrchModalTab('audit', this)" id="step-btn-audit">
+            <div class="orch-step-circle">6</div>
+            <div class="orch-step-label">Al-Muḥaqqiq</div>
+            <div class="orch-step-sublabel">Audit &amp; Vonis</div>
+          </button>
 
-        <!-- Raw JSON -->
-        <button type="button" class="orch-step-item" onclick="switchOrchModalTab('raw', this)" id="step-btn-raw" style="min-width:65px;">
-          <div class="orch-step-circle" style="border-style:dashed; font-size:11px; background:#f8fafc;">{ }</div>
-          <div class="orch-step-label" style="font-size:10px;">Raw JSON</div>
-        </button>
+          <!-- Raw JSON -->
+          <button type="button" class="orch-step-item" onclick="switchOrchModalTab('raw', this)" id="step-btn-raw" style="min-width:65px;">
+            <div class="orch-step-circle" style="border-style:dashed; font-size:11px; background:#f8fafc;">{ }</div>
+            <div class="orch-step-label" style="font-size:10px;">Raw JSON</div>
+          </button>
 
+        </div>
       </div>
     </div>
 
     <!-- Modal Content Body -->
-    <div id="orch-modal-body" style="padding:18px 20px; max-height:65vh; overflow-y:auto; font-size:13px; line-height:1.6;">
+    <div id="orch-modal-body" style="padding:18px 20px; max-height:68vh; overflow-y:auto; font-size:13px; line-height:1.65;">
       <!-- Diinjeksi via JavaScript -->
     </div>
 
-    <div style="display:flex; justify-content:flex-end; gap:8px; padding:12px 20px; background:#f8fafc; border-top:1px solid var(--border);">
+    <div style="display:flex; justify-content:flex-end; gap:8px; padding:12px 18px; background:#f8fafc; border-top:1px solid var(--border); flex-wrap:wrap;">
       <button type="button" class="btn" onclick="document.getElementById('dlg-orchestra-detail').close()">Tutup</button>
       <button type="button" class="btn btn-primary" id="btn-orch-modal-apply" style="background:#059669; border-color:#059669;">Terapkan Hadis Ini ke Database Master</button>
     </div>
@@ -4150,24 +4311,67 @@ let ORCHESTRA_NEXT_ID = 1;
 let ORCHESTRA_LAST_STORED_ID = 0;
 let ORCHESTRA_WAS_RUNNING = false;
 let AUTO_ADVANCE_TIMER = null;
+let ORCHESTRA_BOOKS = [];
+let ORCHESTRA_SELECTED_KITAB = 'bukhari';
+let ORCHESTRA_LAST_BUKHARI_NO = 25;
 
-function setNextHadisRange(count){
-  const start = ORCHESTRA_NEXT_ID || 1;
-  const inputR = document.getElementById('orchestra-input-range');
-  if(!inputR) return;
-  if(count <= 1){
-    inputR.value = `${start}`;
-  } else {
-    const end = start + count - 1;
-    inputR.value = `${start}-${end}`;
-  }
+function onOrchKitabChanged(){
+  const sel = document.getElementById('orch-select-kitab');
+  if(!sel) return;
+  ORCHESTRA_SELECTED_KITAB = sel.value;
+  setNextBookCount(5);
 }
 
-function setCustomHadisRange(rangeStr){
-  const inputR = document.getElementById('orchestra-input-range');
-  if(!inputR) return;
-  inputR.value = rangeStr;
-  inputR.focus();
+function onOrchNumberInput(){
+  updateTargetHintLive();
+}
+
+function setNextBookCount(count){
+  const inp = document.getElementById('orchestra-input-book-no');
+  if(!inp) return;
+  const sel = document.getElementById('orch-select-kitab');
+  const k = sel ? sel.value : 'bukhari';
+
+  let startNo = 1;
+  if(k === 'bukhari'){
+    startNo = (ORCHESTRA_LAST_BUKHARI_NO || 25) + 1;
+  } else {
+    startNo = 1;
+  }
+
+  if(count <= 1){
+    inp.value = `${startNo}`;
+  } else {
+    const endNo = startNo + count - 1;
+    inp.value = `${startNo}-${endNo}`;
+  }
+  updateTargetHintLive();
+}
+
+function setResetBukhariRange(){
+  const sel = document.getElementById('orch-select-kitab');
+  if(sel) sel.value = 'bukhari';
+  ORCHESTRA_SELECTED_KITAB = 'bukhari';
+  const inp = document.getElementById('orchestra-input-book-no');
+  if(inp) inp.value = '1-25';
+  updateTargetHintLive();
+}
+
+function updateTargetHintLive(){
+  const sel = document.getElementById('orch-select-kitab');
+  const k = sel ? sel.value : 'bukhari';
+  const inp = document.getElementById('orchestra-input-book-no');
+  const val = inp ? inp.value.trim() : '';
+  const hint = document.getElementById('orch-next-hint');
+  if(!hint) return;
+
+  const kObj = ORCHESTRA_BOOKS.find(b => b.kode === k) || { nama: 'Ṣaḥīḥ al-Bukhārī' };
+  if(!val){
+    hint.textContent = `📖 ${kObj.nama} · Silakan isi nomor`;
+    return;
+  }
+
+  hint.textContent = `📖 ${kObj.nama} No. ${val}`;
 }
 
 function mulaiPollingOrchestra(){
@@ -4190,16 +4394,22 @@ function muatOrchestraStatus(){
       const s = d.state || {};
       const totalStored = d.stored_total || 0;
 
+      if(d.books && d.books.length > 0 && ORCHESTRA_BOOKS.length === 0){
+        ORCHESTRA_BOOKS = d.books;
+      }
+      if(d.last_bukhari_no !== undefined){
+        ORCHESTRA_LAST_BUKHARI_NO = d.last_bukhari_no;
+      }
+
       if(d.next_target_id !== undefined){
         ORCHESTRA_NEXT_ID = d.next_target_id || 1;
         ORCHESTRA_LAST_STORED_ID = d.max_stored_id || 0;
-        const hint = document.getElementById('orch-next-hint');
-        if(hint){
-          hint.textContent = `Tersimpan: #${ORCHESTRA_LAST_STORED_ID} · Siap: #${ORCHESTRA_NEXT_ID}`;
-        }
-        const inputR = document.getElementById('orchestra-input-range');
-        if(inputR && !inputR.value.trim()){
-          inputR.placeholder = `Rekomendasi berikutnya: ${ORCHESTRA_NEXT_ID} atau ${ORCHESTRA_NEXT_ID}-${ORCHESTRA_NEXT_ID+4}`;
+        
+        const inp = document.getElementById('orchestra-input-book-no');
+        if(inp && !inp.value.trim()){
+          setNextBookCount(5);
+        } else {
+          updateTargetHintLive();
         }
       }
 
@@ -4266,36 +4476,29 @@ function muatOrchestraStatus(){
         muatOrchestraRecords(ORCHESTRA_PAGE);
       }
 
-      // Logika Auto-Lanjut Bertahap (Auto-Advance) jika batch baru saja selesai
-      const cbAuto = document.getElementById('orch-auto-advance');
-      if(cbAuto && cbAuto.checked && ORCHESTRA_WAS_RUNNING && !s.is_running && s.progress_pct >= 100 && !AUTO_ADVANCE_TIMER){
-        if(tBox) {
-          tBox.textContent += `\n[SISTEM] ⏳ Batch selesai. Auto-Maju Terus aktif! Memulai 5 hadis berikutnya (#${ORCHESTRA_NEXT_ID}-${ORCHESTRA_NEXT_ID+4}) dalam 3.5 detik...\n`;
-          tBox.scrollTop = tBox.scrollHeight;
-        }
-        AUTO_ADVANCE_TIMER = setTimeout(() => {
-          AUTO_ADVANCE_TIMER = null;
-          if(cbAuto && cbAuto.checked && !ORCHESTRA_WAS_RUNNING){
-            setNextHadisRange(5);
-            mulaiOrkestra();
-          }
-        }, 3500);
-      }
       ORCHESTRA_WAS_RUNNING = !!s.is_running;
     })
     .catch(e => console.error('Error poll orchestra status:', e));
 }
 
 function mulaiOrkestra(){
-  let rangeVal = (document.getElementById('orchestra-input-range') || {}).value || '';
-  if(!rangeVal.trim()){
-    // Jika kosong, otomatis ambil target berikutnya
-    setNextHadisRange(1);
-    rangeVal = (document.getElementById('orchestra-input-range') || {}).value || '';
+  const selKitab = (document.getElementById('orch-select-kitab') || {}).value || 'bukhari';
+  let numVal = (document.getElementById('orchestra-input-book-no') || {}).value || '';
+  if(!numVal.trim()){
+    setNextBookCount(5);
+    numVal = (document.getElementById('orchestra-input-book-no') || {}).value || '';
   }
-  if(!rangeVal.trim()){
-    alert('Masukkan range ID Hadis yang ingin diteliti (misal: 6 atau 6-10)!');
-    return;
+
+  let startNo = 1;
+  let count = 5;
+  if(numVal.includes('-')){
+    const parts = numVal.split('-');
+    startNo = parseInt(parts[0].trim()) || 1;
+    const endNo = parseInt(parts[1].trim()) || startNo;
+    count = Math.max(1, endNo - startNo + 1);
+  } else if(numVal.trim()){
+    startNo = parseInt(numVal.trim()) || 1;
+    count = 1;
   }
 
   let customModels = {};
@@ -4326,7 +4529,13 @@ function mulaiOrkestra(){
   fetch('/api/orchestra/start', {
     method: 'POST',
     headers: {'Content-Type': 'application/json'},
-    body: JSON.stringify({ range: rangeVal.trim(), models: customModels, auto_advance: autoAdv })
+    body: JSON.stringify({
+      kitab: selKitab,
+      book_start_no: startNo,
+      book_count: count,
+      models: customModels,
+      auto_advance: autoAdv
+    })
   })
   .then(r => r.json())
   .then(d => {
@@ -4362,11 +4571,13 @@ function muatOrchestraRecords(p = 1){
   ORCHESTRA_PAGE = p;
   const q = (document.getElementById('orchestra-search-records') || {}).value || '';
   const tbody = document.getElementById('orchestra-records-tbody');
+  const mCards = document.getElementById('orchestra-records-mobile-cards');
   const pInfo = document.getElementById('orchestra-pager-info');
   const btnPrev = document.getElementById('btn-orch-prev');
   const btnNext = document.getElementById('btn-orch-next');
 
   if(tbody) tbody.innerHTML = '<tr><td colspan="7" style="text-align:center; padding:1.5rem; color:var(--mute);">Memuat arsip hasil riset...</td></tr>';
+  if(mCards) mCards.innerHTML = '<div style="text-align:center; padding:1.5rem; color:var(--mute);">Memuat arsip hasil riset...</div>';
 
   const ctrl = new AbortController();
   const tid = setTimeout(() => ctrl.abort(), 8000);
@@ -4376,7 +4587,9 @@ function muatOrchestraRecords(p = 1){
     .then(d => {
       clearTimeout(tid);
       if(!d.ok || !d.items || d.items.length === 0){
-        if(tbody) tbody.innerHTML = '<tr><td colspan="7" style="text-align:center; padding:2rem; color:var(--mute);">Belum ada data riset orkestra yang tersimpan. Masukkan ID hadis di atas dan klik Mulai Riset.</td></tr>';
+        const emptyMsg = 'Belum ada data riset orkestra yang tersimpan. Pilih nomor hadis di atas dan klik Mulai Riset.';
+        if(tbody) tbody.innerHTML = `<tr><td colspan="7" style="text-align:center; padding:2rem; color:var(--mute);">${emptyMsg}</td></tr>`;
+        if(mCards) mCards.innerHTML = `<div style="text-align:center; padding:2rem; color:var(--mute); background:#ffffff; border-radius:8px; border:1px solid var(--border);">${emptyMsg}</div>`;
         if(pInfo) pInfo.textContent = '0 Hadis';
         if(btnPrev) btnPrev.disabled = true;
         if(btnNext) btnNext.disabled = true;
@@ -4387,9 +4600,11 @@ function muatOrchestraRecords(p = 1){
       if(btnPrev) btnPrev.disabled = (d.page <= 1);
       if(btnNext) btnNext.disabled = (d.page * d.limit >= d.total);
 
-      let html = '';
+      let htmlDesktop = '';
+      let htmlMobile = '';
       for(const it of d.items){
-        html += `
+        // Row Desktop Table
+        htmlDesktop += `
           <tr style="border-bottom:1px solid var(--border);">
             <td style="padding:10px; font-weight:800; color:var(--ink);">#${it.hadis_id}</td>
             <td style="padding:10px; font-weight:700; color:var(--ink); white-space:nowrap;">
@@ -4397,24 +4612,65 @@ function muatOrchestraRecords(p = 1){
               ${it.syarah_kitab && it.syarah_kitab !== '-' ? `<div style="font-size:10.5px; color:#be185d; font-weight:600; margin-top:2px; max-width:180px; overflow:hidden; text-overflow:ellipsis; white-space:nowrap;" title="${esc(it.syarah_kitab)}">📖 ${esc(it.syarah_kitab)}</div>` : ''}
             </td>
             <td style="padding:10px; color:var(--ink-secondary); max-width:280px; overflow:hidden; text-overflow:ellipsis; white-space:nowrap;">${esc(it.terjemah_singkat)}</td>
-            <td style="padding:10px;"><span style="background:rgba(245, 158, 11, 0.15); color:#b45309; padding:2px 7px; border-radius:4px; font-weight:700; font-size:11.5px;">${esc(it.madar)}</span></td>
+            <td style="padding:10px; white-space:nowrap;"><span style="background:rgba(245, 158, 11, 0.15); color:#b45309; padding:2px 7px; border-radius:4px; font-weight:700; font-size:11.5px;">${esc(it.madar)}</span></td>
             <td style="padding:10px; white-space:nowrap;">
               <span style="background:rgba(124, 58, 237, 0.12); color:#6d28d9; padding:2px 7px; border-radius:4px; font-weight:700; font-size:11.5px;">${it.mukhrij_count} Kitab</span>
               ${it.rijal_count ? `<span style="background:rgba(2, 132, 199, 0.12); color:#0369a1; padding:2px 6px; border-radius:4px; font-weight:700; font-size:11px; margin-left:4px;" title="Perawi sanad terverifikasi">${it.rijal_count} Rawi</span>` : ''}
             </td>
-            <td style="padding:10px;"><span style="background:rgba(16, 185, 129, 0.15); color:#047857; padding:2px 7px; border-radius:4px; font-weight:700; font-size:11.5px;">${esc(it.status_hukum)}</span></td>
+            <td style="padding:10px; white-space:nowrap;"><span style="background:rgba(16, 185, 129, 0.15); color:#047857; padding:2px 7px; border-radius:4px; font-weight:700; font-size:11.5px;">${esc(it.status_hukum)}</span></td>
             <td style="padding:10px; text-align:center; white-space:nowrap;">
               <button type="button" class="btn btn-sm" onclick="inspeksiOrchestraDetail(${it.hadis_id})" style="font-size:11px; padding:4px 8px; margin-right:4px;">👁 Detail</button>
               <button type="button" class="btn btn-sm" onclick="terapkanOrkestraKeMaster(${it.hadis_id})" style="font-size:11px; padding:4px 8px; background:#059669; color:#fff; border-color:#059669;" title="Terapkan ke saung_master.db">⚡ Sync</button>
             </td>
           </tr>
         `;
+
+        // Card Responsive Mobile (Bebas teks menjulur)
+        htmlMobile += `
+          <div class="orch-archive-card">
+            <div class="orch-card-top-row">
+              <div class="orch-card-title-group">
+                <span class="orch-card-id">#${it.hadis_id}</span>
+                <span class="orch-card-book">${esc(it.kitab)} No. ${it.no}</span>
+              </div>
+              <span class="orch-card-badge" style="background:rgba(16, 185, 129, 0.15); color:#047857;">${esc(it.status_hukum)}</span>
+            </div>
+
+            <div class="orch-card-text">
+              ${esc(it.terjemah_singkat)}
+            </div>
+
+            <div class="orch-card-meta-row">
+              <span class="orch-card-badge" style="background:rgba(245, 158, 11, 0.12); color:#b45309;">
+                🏛 Poros: <b>${esc(it.madar)}</b>
+              </span>
+              <span class="orch-card-badge" style="background:rgba(124, 58, 237, 0.1); color:#6d28d9;">
+                📚 ${it.mukhrij_count} Kitab Induk
+              </span>
+              ${it.rijal_count ? `<span class="orch-card-badge" style="background:rgba(2, 132, 199, 0.1); color:#0369a1;">👥 ${it.rijal_count} Rawi</span>` : ''}
+              ${it.syarah_kitab && it.syarah_kitab !== '-' ? `<span class="orch-card-badge" style="background:#fdf2f8; color:#be185d;">📖 ${esc(it.syarah_kitab)}</span>` : ''}
+            </div>
+
+            <div class="orch-card-actions">
+              <button type="button" class="btn btn-sm" onclick="inspeksiOrchestraDetail(${it.hadis_id})" style="flex:1; font-size:12px; padding:8px 10px; font-weight:700; justify-content:center; display:inline-flex; align-items:center; gap:5px;">
+                👁 Buka Hasil Riset 6 Pakar
+              </button>
+              <button type="button" class="btn btn-sm" onclick="terapkanOrkestraKeMaster(${it.hadis_id})" style="font-size:12px; padding:8px 14px; background:#059669; color:#fff; border-color:#059669; font-weight:700;" title="Terapkan ke saung_master.db">
+                ⚡ Sync
+              </button>
+            </div>
+          </div>
+        `;
       }
-      if(tbody) tbody.innerHTML = html;
+
+      if(tbody) tbody.innerHTML = htmlDesktop;
+      if(mCards) mCards.innerHTML = htmlMobile;
     })
     .catch(e => {
       clearTimeout(tid);
-      if(tbody) tbody.innerHTML = `<tr><td colspan="7" style="text-align:center; color:red; padding:1rem;">Gagal memuat arsip (${e.name === 'AbortError' ? 'Koneksi timeout' : e.message}). Silakan klik tombol Segarkan.</td></tr>`;
+      const errMsg = `Gagal memuat arsip (${e.name === 'AbortError' ? 'Koneksi timeout' : e.message}). Silakan klik tombol Segarkan.`;
+      if(tbody) tbody.innerHTML = `<tr><td colspan="7" style="text-align:center; color:red; padding:1rem;">${errMsg}</td></tr>`;
+      if(mCards) mCards.innerHTML = `<div style="text-align:center; color:red; padding:1rem;">${errMsg}</div>`;
     });
 }
 
@@ -8439,6 +8695,18 @@ class Handler(BaseHTTPRequestHandler):
             self._json(get_single_orchestra_record(hid))
             return
 
+        if u.path == '/api/orchestra/books':
+            self._json({'ok': True, 'books': get_all_books_summary()})
+            return
+
+        if u.path == '/api/orchestra/resolve':
+            kitab = (q.get('kitab') or ['bukhari'])[0]
+            nomor = int((q.get('nomor') or ['1'])[0])
+            count = int((q.get('count') or ['5'])[0])
+            items = get_book_hadis_batch(kitab, start_no=nomor, count=count)
+            self._json({'ok': True, 'kitab': kitab, 'items': items})
+            return
+
         # Endpoint Hadis Matan
         if u.path == '/api/hadis_matan':
             hid = int((q.get('id') or ['1'])[0])
@@ -9578,6 +9846,22 @@ Fawaid Saat Ini:
         if u.path == '/api/orchestra/start':
             hadis_ids = body.get('hadis_ids', [])
             custom_models = body.get('models', {})
+            kitab = body.get('kitab')
+            book_start_no = body.get('book_start_no')
+            book_count = body.get('book_count', 5)
+            book_context = None
+
+            if kitab and book_start_no is not None:
+                try:
+                    s_no = int(book_start_no)
+                    cnt = max(1, int(book_count))
+                    items = get_book_hadis_batch(kitab, start_no=s_no, count=cnt)
+                    if items:
+                        hadis_ids = [it['hadis_id'] for it in items]
+                        book_context = {'kitab': kitab, 'start_no': s_no, 'last_no': items[-1]['nomor']}
+                except Exception:
+                    hadis_ids = []
+
             if not hadis_ids:
                 raw_range = str(body.get('range', '')).strip()
                 if raw_range:
@@ -9598,12 +9882,12 @@ Fawaid Saat Ini:
                     except Exception:
                         hadis_ids = []
             if not hadis_ids:
-                self._json({'ok': False, 'error': 'Daftar ID hadis tidak valid atau kosong.'}, 400)
+                self._json({'ok': False, 'error': 'Daftar nomor hadis atau ID tidak ditemukan di database.'}, 400)
                 con.close()
                 return
 
             auto_adv = bool(body.get('auto_advance', False))
-            ok, msg = start_orchestra_batch(hadis_ids, custom_models=custom_models, auto_advance=auto_adv)
+            ok, msg = start_orchestra_batch(hadis_ids, custom_models=custom_models, auto_advance=auto_adv, book_context=book_context)
             self._json({'ok': ok, 'message': msg})
             con.close()
             return

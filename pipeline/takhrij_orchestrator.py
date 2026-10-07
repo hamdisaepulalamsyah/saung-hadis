@@ -136,17 +136,207 @@ def save_takhrij_store(store_data):
     global _STORE_CACHE, _STORE_CACHE_MTIME
     os.makedirs(os.path.dirname(ORCHESTRA_DATA_FILE), exist_ok=True)
     temp_file = ORCHESTRA_DATA_FILE + ".tmp"
+    clean_store = normalize_data_recursive(store_data)
     with open(temp_file, 'w', encoding='utf-8') as f:
-        json.dump(store_data, f, indent=2, ensure_ascii=False)
+        json.dump(clean_store, f, indent=2, ensure_ascii=False)
     if os.path.exists(ORCHESTRA_DATA_FILE):
         os.replace(temp_file, ORCHESTRA_DATA_FILE)
     else:
         os.rename(temp_file, ORCHESTRA_DATA_FILE)
-    _STORE_CACHE = store_data
+    _STORE_CACHE = clean_store
     try:
         _STORE_CACHE_MTIME = os.path.getmtime(ORCHESTRA_DATA_FILE)
     except Exception:
         _STORE_CACHE_MTIME = time.time()
+
+# =============================================================================
+# NORMALISASI TRANSLITERASI & GELAR SYAR'I (AHLUS SUNNAH WAL JAMA'AH)
+# =============================================================================
+def normalize_islamic_terms(text):
+    """Menormalkan transliterasi dan gelar syar'i agar berstandar turats Ahlus Sunnah."""
+    if not text or not isinstance(text, str):
+        return text
+
+    t = text
+
+    # 1. Bentuk-bentuk orientalis / cacat: "Muḥammad ṣallá Allāh ʻalayhi wa-sallam" atau "muhammad salla Allah"
+    t = re.sub(
+        r'(?i)\bmu[hḥ]ammad\s+ibn\s+[\'‘]?abdill[aā]h\s+ṣall[aá]\s+all[aā]h\s+[\'‘ʻ]?alayhi\s+wa[-\s]*sallam\b',
+        'Nabi Muḥammad ibn ‘Abdillāh ﷺ',
+        t
+    )
+    t = re.sub(
+        r'(?i)\bmu[hḥ]ammad\s+ṣall[aá]\s+all[aā]h\s+[\'‘ʻ]?alayhi\s+wa[-\s]*sallam\b',
+        'Nabi Muḥammad ﷺ',
+        t
+    )
+    t = re.sub(
+        r'(?i)\b(?:nabi\s+)?mu[hḥ]ammad\s+salla\s+allah[^\s,.]*',
+        'Nabi Muḥammad ﷺ',
+        t
+    )
+    t = re.sub(
+        r'(?i)\bras[uū]lull[aā]h\s+ṣall[aá]\s+all[aā]h\s+[\'‘ʻ]?alayhi\s+wa[-\s]*sallam\b',
+        'Rasūlullāh ﷺ',
+        t
+    )
+    t = re.sub(
+        r'(?i)\bras[uū]lull[aā]h\s+salla\s+allah[^\s,.]*',
+        'Rasūlullāh ﷺ',
+        t
+    )
+    # Singkatan "saw." atau "saw" setelah Rasulullah / Nabi
+    t = re.sub(r'(?i)\b(Rasulullah|Rasūlullāh|Nabi|Nabi Muhammad)\s+saw\.?\b', r'\1 ﷺ', t)
+
+    # Standarisasi shalawat mandiri yang masih kaku
+    t = re.sub(r'ṣall[aá]\s+All[aā]h\s+[\'‘ʻ]?alayhi\s+wa[-\s]*sallam', 'ṣallallāhu ‘alayhi wa sallam', t)
+    t = re.sub(r'(?i)\bshallallahu\s+[\'‘]?alaihi\s+wa\s*sallam\b', 'ṣallallāhu ‘alayhi wa sallam', t)
+
+    # 2. Gelar sahabat (Taradhi)
+    t = re.sub(r'(?i)\b(?:radhiyallahu|radiyallahu|radhiallahu)\s+[\'‘]?anhu\b', 'raḍiyallāhu ‘anhu', t)
+    t = re.sub(r'(?i)\b(?:radhiyallahu|radiyallahu|radhiallahu)\s+[\'‘]?anh[aā]\b', 'raḍiyallāhu ‘anhā', t)
+    t = re.sub(r'(?i)\b(?:radhiyallahu|radiyallahu|radhiallahu)\s+[\'‘]?anhum[aā]\b', 'raḍiyallāhu ‘anhumā', t)
+    t = re.sub(r'(?i)\b(?:radhiyallahu|radiyallahu|radhiallahu)\s+[\'‘]?anhum\b', 'raḍiyallāhu ‘anhum', t)
+
+    # 3. Salam nabi/malaikat
+    t = re.sub(r'(?i)\b(?:alaihis\s+salam|alaihissalam|[\'‘]?alayhis\s+salam)\b', '‘alayhis salām', t)
+
+    # 4. Doa ulama (Tarhim)
+    t = re.sub(r'(?i)\b(?:rahimahullah|rahimahullahu)\b', 'raḥimahullāh', t)
+
+    return t
+
+def normalize_data_recursive(obj):
+    """Menelusuri struktur JSON secara rekursif dan menormalkan seluruh teks syar'i."""
+    if isinstance(obj, str):
+        return normalize_islamic_terms(obj)
+    elif isinstance(obj, list):
+        return [normalize_data_recursive(it) for it in obj]
+    elif isinstance(obj, dict):
+        return {k: normalize_data_recursive(v) for k, v in obj.items()}
+    return obj
+
+# =============================================================================
+# INDEKS CERDAS KUTUBUT TIS'AH (SMART BOOK & NUMBER RESOLVER)
+# =============================================================================
+KUTUBUT_TISAH = {
+    "bukhari": {"kode": "bukhari", "nama": "Ṣaḥīḥ al-Bukhārī", "nama_ar": "صحيح البخاري", "total": 7008, "alias": ["bukhari"]},
+    "muslim": {"kode": "muslim", "nama": "Ṣaḥīḥ Muslim", "nama_ar": "صحيح مسلم", "total": 4930, "alias": ["muslim"]},
+    "tirmidzi": {"kode": "tirmidzi", "nama": "Jāmi‘ at-Tirmidzī", "nama_ar": "جامع الترمذي", "total": 3891, "alias": ["tirmidzi", "tirmidhi"]},
+    "nasai": {"kode": "nasai", "nama": "Sunan an-Nasā'ī", "nama_ar": "سنن النسائي", "total": 5662, "alias": ["nasai", "an_nasai"]},
+    "abu_dawud": {"kode": "abu_dawud", "nama": "Sunan Abī Dāwūd", "nama_ar": "سنن أبي داود", "total": 5274, "alias": ["abi_dawud", "abu dawud", "abu daud"]},
+    "ibnu_majah": {"kode": "ibnu_majah", "nama": "Sunan Ibn Mājah", "nama_ar": "سنن ابن ماجه", "total": 4341, "alias": ["ibnu_majah", "ibn majah", "ibn_majah"]},
+    "ahmad": {"kode": "ahmad", "nama": "Musnad Aḥmad", "nama_ar": "مسند أحمد", "total": 4305, "alias": ["ahmad"]},
+    "darimi": {"kode": "darimi", "nama": "Sunan ad-Dārimī", "nama_ar": "سنن الدارمي", "total": 2949, "alias": ["darimi"]},
+    "malik": {"kode": "malik", "nama": "Muwaṭṭa’ Mālik", "nama_ar": "موطأ مالك", "total": 1587, "alias": ["malik"]}
+}
+
+def normalize_kitab_kode(raw_kitab):
+    if not raw_kitab:
+        return "bukhari"
+    k = str(raw_kitab).strip().lower()
+    for kode, meta in KUTUBUT_TISAH.items():
+        if k == kode or k in meta["alias"] or meta["kode"] in k:
+            return kode
+    return "bukhari"
+
+def ensure_hadis_book_index():
+    """Memastikan tabel hadis_book_index terisi lengkap di database master SQLite."""
+    con = sqlite3.connect(DB_PATH)
+    cur = con.cursor()
+    cur.execute("""
+        CREATE TABLE IF NOT EXISTS hadis_book_index (
+            kitab TEXT NOT NULL,
+            nomor INTEGER NOT NULL,
+            hadis_id INTEGER NOT NULL,
+            PRIMARY KEY(kitab, nomor)
+        )
+    """)
+    cur.execute("CREATE INDEX IF NOT EXISTS idx_book_idx_hid ON hadis_book_index(hadis_id)")
+    cur.execute("SELECT COUNT(*) FROM hadis_book_index")
+    cnt = cur.fetchone()[0]
+
+    if cnt < 30000:
+        cur.execute("SELECT id, raw_json FROM hadis")
+        rows = cur.fetchall()
+        kitab_pattern = re.compile(r'^([A-Za-z\s\'-]+?)\s+(?:No\.?|Nomor)\s*(\d+)', re.IGNORECASE)
+        insert_rows = []
+
+        for hid, rj_str in rows:
+            if not rj_str:
+                continue
+            try:
+                rj = json.loads(rj_str)
+                srcs = rj.get("sources", [])
+                if srcs and isinstance(srcs, list) and len(srcs) > 0:
+                    first_src = srcs[0]
+                    m = kitab_pattern.match(first_src.strip())
+                    if m:
+                        k_name = m.group(1).strip().lower()
+                        no_int = int(m.group(2))
+                        k_std = normalize_kitab_kode(k_name)
+                        insert_rows.append((k_std, no_int, hid))
+            except Exception:
+                pass
+
+        if insert_rows:
+            cur.executemany("INSERT OR REPLACE INTO hadis_book_index (kitab, nomor, hadis_id) VALUES (?, ?, ?)", insert_rows)
+            con.commit()
+    con.close()
+
+def resolve_book_hadis_id(kitab, nomor):
+    """Mencari hadis_id dari kitab dan nomor tertentu."""
+    ensure_hadis_book_index()
+    k_std = normalize_kitab_kode(kitab)
+    con = sqlite3.connect(DB_PATH)
+    cur = con.cursor()
+    cur.execute("SELECT hadis_id FROM hadis_book_index WHERE kitab = ? AND nomor = ?", (k_std, int(nomor)))
+    res = cur.fetchone()
+    con.close()
+    return res[0] if res else None
+
+def get_book_hadis_batch(kitab, start_no, count=5):
+    """Mengambil deretan nomor dan hadis_id berurutan untuk kitab tertentu."""
+    ensure_hadis_book_index()
+    k_std = normalize_kitab_kode(kitab)
+    con = sqlite3.connect(DB_PATH)
+    cur = con.cursor()
+    cur.execute("""
+        SELECT nomor, hadis_id 
+        FROM hadis_book_index 
+        WHERE kitab = ? AND nomor >= ? 
+        ORDER BY nomor ASC 
+        LIMIT ?
+    """, (k_std, int(start_no), int(count)))
+    rows = cur.fetchall()
+    con.close()
+    return [{"nomor": r[0], "hadis_id": r[1]} for r in rows]
+
+def get_all_books_summary():
+    """Mengembalikan ringkasan 9 kitab induk beserta rentang nomornya."""
+    ensure_hadis_book_index()
+    con = sqlite3.connect(DB_PATH)
+    cur = con.cursor()
+    cur.execute("""
+        SELECT kitab, COUNT(*), MIN(nomor), MAX(nomor)
+        FROM hadis_book_index
+        GROUP BY kitab
+    """)
+    db_stats = {r[0]: {"count": r[1], "min": r[2], "max": r[3]} for r in cur.fetchall()}
+    con.close()
+
+    result = []
+    for kode, meta in KUTUBUT_TISAH.items():
+        st = db_stats.get(kode, {})
+        result.append({
+            "kode": kode,
+            "nama": meta["nama"],
+            "nama_ar": meta["nama_ar"],
+            "total_hadis": st.get("count", meta["total"]),
+            "nomor_min": st.get("min", 1),
+            "nomor_max": st.get("max", meta["total"])
+        })
+    return result
 
 def safe_parse_json(text):
     """Mengurai teks JSON dari LLM secara tangguh anti-error format/markdown/trailing commas/quotes/conversational wrappers."""
@@ -259,7 +449,7 @@ def safe_parse_json(text):
                     pass
 
     if extracted:
-        return extracted
+        return normalize_data_recursive(extracted)
 
     raise RuntimeError(f"Gagal mengurai respons JSON: {text[:250]}...")
 
@@ -269,7 +459,9 @@ def safe_parse_json(text):
 BASE_SYSTEM_GUIDANCE = """
 === KETENTUAN AKADEMIK KHUSUS SAUNG HADIS (AHLUS SUNNAH WAL JAMA'AH) ===
 1. Manhaj & Rujukan: WAJIB 100% kitab mu'tamad Ahlus Sunnah wal Jama'ah (Kutubut Tis'ah, Fathul Bari, Syarh Nawawi, Tahdhib, Taqrib). DILARANG merujuk kitab Syi'ah / heterodoks.
-2. Tashliyah & Gelar Lengkap: Nabi Muhammad "ﷺ" / "ṣallallāhu ‘alayhi wa sallam", Sahabat "raḍiyallāhu ‘anhu / ‘anhā / ‘anhumā / ‘anhum", Ulama "raḥimahullāh". DILARANG menyingkat ("saw", "ra", "as").
+2. Tashliyah & Gelar Lengkap: Nabi Muhammad "ﷺ" / "ṣallallāhu ‘alayhi wa sallam", Sahabat "raḍiyallāhu ‘anhu / ‘anhā / ‘anhumā / ‘anhum", Ulama "raḥimahullāh".
+   - DILARANG KERAS menggunakan transliterasi orientalis kaku/rusak seperti 'muhammad salla Allah', 'ṣallá Allāh ʻalayhi wa-sallam', atau singkatan kasar ('saw', 'ra', 'as').
+   - Gunakan lafaz terhormat: "Rasulullah ﷺ", "Nabi Muḥammad ﷺ", atau "ṣallallāhu ‘alayhi wa sallam".
 3. Transliterasi: Standar ALA-LC berdiakritik (ā, ī, ū, ḥ, ṣ, ḍ, ṭ, ẓ, ‘ayn, hamzah).
 4. Bahasa: WAJIB 100% Bahasa Indonesia baku & istilah ilmiah syariat (DILARANG berbahasa Inggris).
 5. Anti-Halusinasi: Dilarang mengarang nomor hadis. Jika ada keraguan periwayatan, tulis secara jujur dan ilmiah.
@@ -794,8 +986,8 @@ def orchestrate_single_hadis(hadis_id, custom_models=None):
 # =============================================================================
 # RUNNER BACKGROUND THREAD UNTUK BATCH ORKESTRASI
 # =============================================================================
-def run_orchestra_batch_thread(hadis_ids, custom_models=None, auto_advance=False):
-    """Menjalankan batch orkestrasi di background thread server VPS dengan kontrol pembatalan dan auto-advance mandiri."""
+def run_orchestra_batch_thread(hadis_ids, custom_models=None, auto_advance=False, book_context=None):
+    """Menjalankan batch orkestrasi di background thread server VPS dengan kontrol pembatalan dan auto-advance mandiri per kitab."""
     queue = list(hadis_ids)
     total_initial = len(queue)
     with _STATE_LOCK:
@@ -807,9 +999,15 @@ def run_orchestra_batch_thread(hadis_ids, custom_models=None, auto_advance=False
         ORCHESTRA_STATE["success_count"] = 0
         ORCHESTRA_STATE["error_count"] = 0
         ORCHESTRA_STATE["auto_advance_server"] = bool(auto_advance)
+        ORCHESTRA_STATE["book_context"] = book_context or {}
 
     mode_str = " (Mode Daemon Auto-Maju Terus Aktif)" if auto_advance else ""
-    add_orchestra_log(f"🚀 Memulai Tim Orkestrasi 6 AI Pakar untuk {len(queue)} Hadis...{mode_str}")
+    if book_context and book_context.get("kitab"):
+        k_meta = KUTUBUT_TISAH.get(book_context.get("kitab"), {})
+        k_nama = k_meta.get("nama", book_context.get("kitab"))
+        add_orchestra_log(f"🚀 Memulai Tim Orkestrasi 6 AI Pakar untuk {len(queue)} Hadis ({k_nama})...{mode_str}")
+    else:
+        add_orchestra_log(f"🚀 Memulai Tim Orkestrasi 6 AI Pakar untuk {len(queue)} Hadis...{mode_str}")
 
     try:
         idx = 0
@@ -842,14 +1040,28 @@ def run_orchestra_batch_thread(hadis_ids, custom_models=None, auto_advance=False
             if not queue and auto_advance:
                 with _STATE_LOCK:
                     if not ORCHESTRA_STATE["should_stop"]:
-                        store = load_takhrij_store()
-                        stored_ids = [int(k) for k in store.keys() if k.isdigit()]
-                        max_id = max(stored_ids) if stored_ids else hid
-                        next_batch = list(range(max_id + 1, max_id + 6))
-                        queue.extend(next_batch)
-                        ORCHESTRA_STATE["total_queue"] += len(next_batch)
-                        add_orchestra_log(f"🔄 [SERVER DAEMON] Auto-Maju Terus aktif! Otomatis melanjutkan 5 hadis berikutnya: #{next_batch[0]} - #{next_batch[-1]}...")
-                        time.sleep(2.0)
+                        if book_context and book_context.get("kitab"):
+                            k_code = book_context.get("kitab")
+                            last_no = book_context.get("last_no", 1)
+                            next_items = get_book_hadis_batch(k_code, start_no=last_no + 1, count=5)
+                            if next_items:
+                                next_batch = [it["hadis_id"] for it in next_items]
+                                queue.extend(next_batch)
+                                book_context["last_no"] = next_items[-1]["nomor"]
+                                ORCHESTRA_STATE["total_queue"] += len(next_batch)
+                                k_meta = KUTUBUT_TISAH.get(k_code, {})
+                                k_title = k_meta.get("nama", k_code)
+                                add_orchestra_log(f"🔄 [SERVER DAEMON] Auto-Maju Terus aktif! Otomatis melanjutkan 5 hadis {k_title}: No. {next_items[0]['nomor']} s/d No. {next_items[-1]['nomor']} (ID Master #{next_batch[0]} - #{next_batch[-1]})...")
+                                time.sleep(2.0)
+                        else:
+                            store = load_takhrij_store()
+                            stored_ids = [int(k) for k in store.keys() if k.isdigit()]
+                            max_id = max(stored_ids) if stored_ids else hid
+                            next_batch = list(range(max_id + 1, max_id + 6))
+                            queue.extend(next_batch)
+                            ORCHESTRA_STATE["total_queue"] += len(next_batch)
+                            add_orchestra_log(f"🔄 [SERVER DAEMON] Auto-Maju Terus aktif! Otomatis melanjutkan 5 hadis berikutnya: #{next_batch[0]} - #{next_batch[-1]}...")
+                            time.sleep(2.0)
 
         with _STATE_LOCK:
             ORCHESTRA_STATE["progress_pct"] = 100.0
@@ -861,11 +1073,11 @@ def run_orchestra_batch_thread(hadis_ids, custom_models=None, auto_advance=False
             ORCHESTRA_STATE["current_worker"] = None
             ORCHESTRA_STATE["auto_advance_server"] = False
 
-def start_orchestra_batch(hadis_ids, custom_models=None, auto_advance=False):
+def start_orchestra_batch(hadis_ids, custom_models=None, auto_advance=False, book_context=None):
     """Memulai batch orkestrasi di thread terpisah di server VPS."""
     if ORCHESTRA_STATE["is_running"]:
         return False, "Batch orkestrasi sedang berjalan!"
-    t = threading.Thread(target=run_orchestra_batch_thread, args=(hadis_ids, custom_models, auto_advance), daemon=True)
+    t = threading.Thread(target=run_orchestra_batch_thread, args=(hadis_ids, custom_models, auto_advance, book_context), daemon=True)
     t.start()
     return True, "Batch orkestrasi berhasil dimulai di latar belakang VPS."
 
@@ -878,7 +1090,7 @@ def stop_orchestra_batch():
     return True, "Sinyal berhenti terkirim. Menyelesaikan hadis aktif saat ini..."
 
 def get_orchestra_status():
-    """Mengembalikan snapshot status live orkestrasi untuk polling dashboard beserta target ID berikutnya."""
+    """Mengembalikan snapshot status live orkestrasi untuk polling dashboard beserta target ID dan nomor kitab berikutnya."""
     with _STATE_LOCK:
         st_copy = dict(ORCHESTRA_STATE)
     store = load_takhrij_store()
@@ -890,12 +1102,34 @@ def get_orchestra_status():
             pass
     max_id = max(stored_ids) if stored_ids else 0
     next_id = max_id + 1
+
+    last_bukhari_no = 25
+    try:
+        ensure_hadis_book_index()
+        con = sqlite3.connect(DB_PATH)
+        cur = con.cursor()
+        if stored_ids:
+            placeholders = ','.join('?' for _ in stored_ids)
+            cur.execute(f"""
+                SELECT MAX(nomor) FROM hadis_book_index 
+                WHERE kitab = 'bukhari' AND hadis_id IN ({placeholders})
+            """, stored_ids)
+            row_b = cur.fetchone()
+            if row_b and row_b[0]:
+                last_bukhari_no = row_b[0]
+        con.close()
+    except Exception:
+        pass
+
     return {
         "ok": True,
         "state": st_copy,
         "stored_total": len(store),
         "max_stored_id": max_id,
-        "next_target_id": next_id
+        "next_target_id": next_id,
+        "last_bukhari_no": last_bukhari_no,
+        "next_bukhari_no": last_bukhari_no + 1,
+        "books": get_all_books_summary()
     }
 
 def get_orchestra_stored_records(page=1, limit=20, search=""):
@@ -971,7 +1205,7 @@ def apply_orchestra_to_master(hadis_id=None):
 
         for rec in targets:
             hid = rec.get("hadis_id")
-            terjemah_baru = rec.get("lughah", {}).get("terjemah_presisi")
+            terjemah_baru = normalize_islamic_terms(rec.get("lughah", {}).get("terjemah_presisi") or "")
             status_hukum = rec.get("audit", {}).get("status_hukum_akhir", "Shahih")
 
             # Rakit rujukan kitab syarah dan fawaid berstandar turats lengkap
