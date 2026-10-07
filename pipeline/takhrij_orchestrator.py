@@ -220,28 +220,81 @@ def normalize_data_recursive(obj):
 # INDEKS CERDAS KUTUBUT TIS'AH (SMART BOOK & NUMBER RESOLVER)
 # =============================================================================
 KUTUBUT_TISAH = {
-    "bukhari": {"kode": "bukhari", "nama": "Ṣaḥīḥ al-Bukhārī", "nama_ar": "صحيح البخاري", "total": 7008, "alias": ["bukhari"]},
-    "muslim": {"kode": "muslim", "nama": "Ṣaḥīḥ Muslim", "nama_ar": "صحيح مسلم", "total": 4930, "alias": ["muslim"]},
-    "tirmidzi": {"kode": "tirmidzi", "nama": "Jāmi‘ at-Tirmidzī", "nama_ar": "جامع الترمذي", "total": 3891, "alias": ["tirmidzi", "tirmidhi"]},
-    "nasai": {"kode": "nasai", "nama": "Sunan an-Nasā'ī", "nama_ar": "سنن النسائي", "total": 5662, "alias": ["nasai", "an_nasai"]},
-    "abu_dawud": {"kode": "abu_dawud", "nama": "Sunan Abī Dāwūd", "nama_ar": "سنن أبي داود", "total": 5274, "alias": ["abi_dawud", "abu dawud", "abu daud"]},
-    "ibnu_majah": {"kode": "ibnu_majah", "nama": "Sunan Ibn Mājah", "nama_ar": "سنن ابن ماجه", "total": 4341, "alias": ["ibnu_majah", "ibn majah", "ibn_majah"]},
-    "ahmad": {"kode": "ahmad", "nama": "Musnad Aḥmad", "nama_ar": "مسند أحمد", "total": 4305, "alias": ["ahmad"]},
-    "darimi": {"kode": "darimi", "nama": "Sunan ad-Dārimī", "nama_ar": "سنن الدارمي", "total": 2949, "alias": ["darimi"]},
-    "malik": {"kode": "malik", "nama": "Muwaṭṭa’ Mālik", "nama_ar": "موطأ مالك", "total": 1587, "alias": ["malik"]}
+    "bukhari": {
+        "kode": "bukhari", "nama": "Ṣaḥīḥ al-Bukhārī", "nama_ar": "صحيح البخاري", "total": 7008,
+        "alias": ["bukhari", "shahih bukhari", "sahih bukhari", "al-bukhari", "al bukhari"]
+    },
+    "muslim": {
+        "kode": "muslim", "nama": "Ṣaḥīḥ Muslim", "nama_ar": "صحيح مسلم", "total": 4930,
+        "alias": ["muslim", "shahih muslim", "sahih muslim"]
+    },
+    "tirmidzi": {
+        "kode": "tirmidzi", "nama": "Jāmi‘ at-Tirmidzī", "nama_ar": "جامع الترمذي", "total": 3891,
+        "alias": ["tirmidzi", "tirmidhi", "at-tirmidzi", "at tirmidzi", "jami tirmidzi", "sunan tirmidzi"]
+    },
+    "nasai": {
+        "kode": "nasai", "nama": "Sunan an-Nasā'ī", "nama_ar": "سنن النسائي", "total": 5662,
+        "alias": ["nasai", "an-nasai", "an_nasai", "an nasai", "sunan nasai"]
+    },
+    "abu_dawud": {
+        "kode": "abu_dawud", "nama": "Sunan Abī Dāwūd", "nama_ar": "سنن أبي داود", "total": 5274,
+        "alias": ["abu_dawud", "abu dawud", "abu daud", "abi dawud", "abi_dawud", "sunan abu dawud"]
+    },
+    "ibnu_majah": {
+        "kode": "ibnu_majah", "nama": "Sunan Ibn Mājah", "nama_ar": "سنن ابن ماجه", "total": 4341,
+        "alias": ["ibnu_majah", "ibnu majah", "ibn_majah", "ibn majah", "sunan ibnu majah", "sunan ibn majah"]
+    },
+    "ahmad": {
+        "kode": "ahmad", "nama": "Musnad Aḥmad", "nama_ar": "مسند أحمد", "total": 4305,
+        "alias": ["ahmad", "musnad ahmad", "musnad imam ahmad"]
+    },
+    "darimi": {
+        "kode": "darimi", "nama": "Sunan ad-Dārimī", "nama_ar": "سنن الدارمي", "total": 2949,
+        "alias": ["darimi", "ad-darimi", "ad darimi", "sunan darimi"]
+    },
+    "malik": {
+        "kode": "malik", "nama": "Muwaṭṭa’ Mālik", "nama_ar": "موطأ مالك", "total": 1587,
+        "alias": ["malik", "muwatta malik", "muwatta' malik", "muwatha malik"]
+    }
+}
+
+CANONICAL_ORDER = {
+    'bukhari': 1,
+    'muslim': 2,
+    'tirmidzi': 3,
+    'nasai': 4,
+    'abu_dawud': 5,
+    'ibnu_majah': 6,
+    'ahmad': 7,
+    'darimi': 8,
+    'malik': 9
 }
 
 def normalize_kitab_kode(raw_kitab):
     if not raw_kitab:
-        return "bukhari"
-    k = str(raw_kitab).strip().lower()
+        return None
+    import unicodedata
+    raw_str = str(raw_kitab).lower().replace('_', ' ').replace('-', ' ')
+    k = ''.join(c for c in unicodedata.normalize('NFD', raw_str) if unicodedata.category(c) != 'Mn').strip()
+    
+    # Prioritas deteksi substring spesifik (anti-tertukar antar kitab)
+    if 'bukhari' in k: return 'bukhari'
+    if 'muslim' in k: return 'muslim'
+    if 'tirmidz' in k or 'tirmidh' in k: return 'tirmidzi'
+    if 'nasai' in k: return 'nasai'
+    if 'dawud' in k or 'daud' in k: return 'abu_dawud'
+    if 'majah' in k: return 'ibnu_majah'
+    if 'ahmad' in k: return 'ahmad'
+    if 'darimi' in k: return 'darimi'
+    if 'malik' in k: return 'malik'
+    
     for kode, meta in KUTUBUT_TISAH.items():
-        if k == kode or k in meta["alias"] or meta["kode"] in k:
+        if k == kode or k in meta["alias"]:
             return kode
-    return "bukhari"
+    return None
 
-def ensure_hadis_book_index():
-    """Memastikan tabel hadis_book_index terisi lengkap di database master SQLite."""
+def ensure_hadis_book_index(force_rebuild=False):
+    """Memastikan tabel hadis_book_index terisi lengkap dan valid 39.947 hadis di database master SQLite."""
     con = sqlite3.connect(DB_PATH)
     cur = con.cursor()
     cur.execute("""
@@ -253,10 +306,17 @@ def ensure_hadis_book_index():
         )
     """)
     cur.execute("CREATE INDEX IF NOT EXISTS idx_book_idx_hid ON hadis_book_index(hadis_id)")
-    cur.execute("SELECT COUNT(*) FROM hadis_book_index")
-    cnt = cur.fetchone()[0]
-
-    if cnt < 30000:
+    
+    cur.execute("SELECT kitab, count(*) FROM hadis_book_index GROUP BY kitab")
+    stats = dict(cur.fetchall())
+    
+    # Validasi integritas: Bukhari wajib 7008 dan Ibnu Majah wajib 4341
+    bukhari_ok = stats.get('bukhari') == 7008
+    ibnumajah_ok = stats.get('ibnu_majah') == 4341
+    total_ok = sum(stats.values()) == 39947
+    
+    if force_rebuild or not (bukhari_ok and ibnumajah_ok and total_ok):
+        cur.execute("DELETE FROM hadis_book_index")
         cur.execute("SELECT id, raw_json FROM hadis")
         rows = cur.fetchall()
         kitab_pattern = re.compile(r'^([A-Za-z\s\'-]+?)\s+(?:No\.?|Nomor)\s*(\d+)', re.IGNORECASE)
@@ -272,10 +332,11 @@ def ensure_hadis_book_index():
                     first_src = srcs[0]
                     m = kitab_pattern.match(first_src.strip())
                     if m:
-                        k_name = m.group(1).strip().lower()
+                        k_name = m.group(1).strip()
                         no_int = int(m.group(2))
                         k_std = normalize_kitab_kode(k_name)
-                        insert_rows.append((k_std, no_int, hid))
+                        if k_std:
+                            insert_rows.append((k_std, no_int, hid))
             except Exception:
                 pass
 
@@ -1103,7 +1164,10 @@ def get_orchestra_status():
     max_id = max(stored_ids) if stored_ids else 0
     next_id = max_id + 1
 
-    last_bukhari_no = 25
+    book_progress = {}
+    for kode in KUTUBUT_TISAH.keys():
+        book_progress[kode] = {"last_no": 0, "next_no": 1}
+
     try:
         ensure_hadis_book_index()
         con = sqlite3.connect(DB_PATH)
@@ -1111,15 +1175,19 @@ def get_orchestra_status():
         if stored_ids:
             placeholders = ','.join('?' for _ in stored_ids)
             cur.execute(f"""
-                SELECT MAX(nomor) FROM hadis_book_index 
-                WHERE kitab = 'bukhari' AND hadis_id IN ({placeholders})
+                SELECT kitab, MAX(nomor) FROM hadis_book_index 
+                WHERE hadis_id IN ({placeholders})
+                GROUP BY kitab
             """, stored_ids)
-            row_b = cur.fetchone()
-            if row_b and row_b[0]:
-                last_bukhari_no = row_b[0]
+            for r_k, r_max in cur.fetchall():
+                if r_k in book_progress:
+                    book_progress[r_k]["last_no"] = r_max
+                    book_progress[r_k]["next_no"] = r_max + 1
         con.close()
     except Exception:
         pass
+
+    last_bukhari_no = book_progress.get("bukhari", {}).get("last_no", 25)
 
     return {
         "ok": True,
@@ -1129,25 +1197,48 @@ def get_orchestra_status():
         "next_target_id": next_id,
         "last_bukhari_no": last_bukhari_no,
         "next_bukhari_no": last_bukhari_no + 1,
+        "book_progress": book_progress,
         "books": get_all_books_summary()
     }
 
-def get_orchestra_stored_records(page=1, limit=20, search=""):
-    """Mengembalikan daftar ringkasan hadis yang telah selesai diteliti oleh orkestra."""
+def get_orchestra_stored_records(page=1, limit=20, search="", kitab="", sort_by="kitab_no"):
+    """Mengembalikan daftar ringkasan hadis yang telah selesai diteliti oleh orkestra dengan filter kitab dan sorting kanonis."""
     store = load_takhrij_store()
     items = list(store.values())
+
+    # Filter Kitab spesifik jika diminta
+    if kitab and kitab != "all":
+        k_target = normalize_kitab_kode(kitab)
+        items = [it for it in items if normalize_kitab_kode(it.get("kitab")) == k_target]
 
     if search:
         s = search.lower()
         items = [it for it in items if (
             str(it.get("hadis_id")) == s or
             s in (it.get("kitab") or "").lower() or
+            s in str(it.get("no") or "") or
             s in (it.get("lughah", {}).get("terjemah_presisi") or "").lower() or
             s in (it.get("sanad", {}).get("madar_sanad", {}).get("nama_madar") or "").lower()
         )]
 
-    # Urutkan berdasarkan hadis_id
-    items.sort(key=lambda x: int(x.get("hadis_id", 0)))
+    # Sorting cerdas agar tidak acak-acakan dan lompat-lompat antar kitab
+    if sort_by == "kitab_no":
+        def sort_key(it):
+            k_code = normalize_kitab_kode(it.get("kitab")) or "zzz"
+            k_ord = CANONICAL_ORDER.get(k_code, 99)
+            try:
+                no_val = int(it.get("no") or 0)
+            except Exception:
+                no_val = 0
+            return (k_ord, no_val, int(it.get("hadis_id") or 0))
+        items.sort(key=sort_key)
+    elif sort_by == "id_desc":
+        items.sort(key=lambda x: -int(x.get("hadis_id", 0)))
+    elif sort_by == "newest":
+        items.sort(key=lambda x: str(x.get("metadata", {}).get("updated_at", "")), reverse=True)
+    else:  # id_asc
+        items.sort(key=lambda x: int(x.get("hadis_id", 0)))
+
     total = len(items)
     start = (page - 1) * limit
     end = start + limit
@@ -1173,12 +1264,102 @@ def get_orchestra_stored_records(page=1, limit=20, search=""):
             "updated_at": it.get("metadata", {}).get("updated_at", "-")
         })
 
+    # Hitung jumlah per kitab untuk statistik filter
+    kitab_counts = {}
+    for rec in store.values():
+        k_code = normalize_kitab_kode(rec.get("kitab"))
+        if k_code:
+            kitab_counts[k_code] = kitab_counts.get(k_code, 0) + 1
+
     return {
         "ok": True,
         "total": total,
         "page": page,
         "limit": limit,
-        "items": summary_list
+        "items": summary_list,
+        "kitab_counts": kitab_counts
+    }
+
+def delete_orchestra_record(hadis_id):
+    """Menghapus record hadis tertentu dari arsip takhrij_orchestra.json."""
+    store = load_takhrij_store()
+    hid_str = str(hadis_id)
+    if hid_str in store:
+        del store[hid_str]
+        save_takhrij_store(store)
+        add_orchestra_log(f"🗑️ Hadis #{hadis_id} berhasil dihapus dari arsip riset.")
+        return True, f"Hadis #{hadis_id} berhasil dihapus dari arsip riset."
+    return False, f"Hadis #{hadis_id} tidak ditemukan di arsip."
+
+def cleanup_orchestra_store(remove_ids=None):
+    """
+    Merapikan data/takhrij_orchestra.json:
+    - Menghapus hadis ID tertentu jika diminta (misal hadis nyasar).
+    - Memverifikasi nama kitab & nomor hadis terhadap database master SQLite.
+    - Mengurutkan record secara kanonis (Bukhari -> Muslim -> Tirmidzi dst.).
+    """
+    store = load_takhrij_store()
+    ensure_hadis_book_index()
+    con = sqlite3.connect(DB_PATH)
+    cur = con.cursor()
+    cur.execute("SELECT hadis_id, kitab, nomor FROM hadis_book_index")
+    idx_map = {r[0]: (r[1], r[2]) for r in cur.fetchall()}
+    con.close()
+
+    remove_set = set(int(x) for x in (remove_ids or []) if str(x).isdigit())
+    repaired_count = 0
+    removed_count = 0
+    temp_list = []
+
+    for hid_str, rec in list(store.items()):
+        try:
+            hid = int(hid_str)
+        except Exception:
+            hid = hid_str
+
+        if hid in remove_set:
+            removed_count += 1
+            continue
+
+        if hid in idx_map:
+            db_k, db_no = idx_map[hid]
+            k_meta = KUTUBUT_TISAH.get(db_k, {})
+            correct_nama = k_meta.get("nama", db_k)
+            if rec.get("kitab") != correct_nama or rec.get("no") != db_no:
+                rec["kitab"] = correct_nama
+                rec["no"] = db_no
+                repaired_count += 1
+
+        rec = normalize_data_recursive(rec)
+        temp_list.append(rec)
+
+    # Urutkan secara kanonis
+    def sort_key(it):
+        k_code = normalize_kitab_kode(it.get("kitab")) or "zzz"
+        k_ord = CANONICAL_ORDER.get(k_code, 99)
+        try:
+            no_val = int(it.get("no") or 0)
+        except Exception:
+            no_val = 0
+        return (k_ord, no_val, int(it.get("hadis_id") or 0))
+
+    temp_list.sort(key=sort_key)
+    cleaned_store = {str(it["hadis_id"]): it for it in temp_list}
+    save_takhrij_store(cleaned_store)
+
+    msg = f"Arsip berhasil dirapikan! {len(cleaned_store)} hadis tersusun rapi berurutan per kitab."
+    if repaired_count:
+        msg += f" {repaired_count} nomor/label diselaraskan."
+    if removed_count:
+        msg += f" {removed_count} hadis nyasar dibersihkan."
+
+    add_orchestra_log(f"🧹 [CLEANUP] {msg}")
+    return {
+        "ok": True,
+        "total_records": len(cleaned_store),
+        "repaired_count": repaired_count,
+        "removed_count": removed_count,
+        "message": msg
     }
 
 def get_single_orchestra_record(hadis_id):

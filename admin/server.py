@@ -50,7 +50,7 @@ from pipeline.takhrij_orchestrator import (
     get_orchestra_status, get_orchestra_stored_records,
     get_single_orchestra_record, apply_orchestra_to_master,
     get_all_books_summary, resolve_book_hadis_id, get_book_hadis_batch,
-    normalize_islamic_terms
+    normalize_islamic_terms, delete_orchestra_record, cleanup_orchestra_store
 )
 # State Progres Riset Multi-Agent Real-time
 CURRENT_RESEARCH_PROGRESS = {
@@ -3588,8 +3588,35 @@ PAGE = r'''<!DOCTYPE html>
           <h3 style="margin:0 0 2px; font-size:15px; font-weight:800; color:var(--ink);">Arsip Hasil Riset Dewan Pakar (data/takhrij_orchestra.json)</h3>
           <p style="margin:0; font-size:12px; color:var(--ink-secondary);">Hasil penelitian komprehensif 6 pakar turats: lughah, takhrij, jarh wa ta'dil, madar &amp; syarah.</p>
         </div>
-        <div style="display:flex; gap:8px; flex-wrap:wrap;">
-          <input type="text" id="orchestra-search-records" placeholder="Saring hadis / perawi madar..." oninput="muatOrchestraRecords(1)" style="font-size:12px; padding:6px 10px; border-radius:6px; border:1px solid var(--border); min-width:200px;">
+        <div style="display:flex; gap:8px; flex-wrap:wrap; align-items:center;">
+          <!-- Filter Kitab -->
+          <select id="orch-filter-kitab" onchange="muatOrchestraRecords(1)" style="font-size:12px; padding:6px 10px; border-radius:6px; border:1px solid var(--border); background:#ffffff; color:var(--ink); font-weight:600; cursor:pointer;" title="Saring arsip berdasarkan kitab tertentu">
+            <option value="all">📚 Semua Kitab</option>
+            <option value="bukhari">📖 Ṣaḥīḥ al-Bukhārī</option>
+            <option value="muslim">📖 Ṣaḥīḥ Muslim</option>
+            <option value="tirmidzi">📖 Jāmi‘ at-Tirmidzī</option>
+            <option value="nasai">📖 Sunan an-Nasā'ī</option>
+            <option value="abu_dawud">📖 Sunan Abī Dāwūd</option>
+            <option value="ibnu_majah">📖 Sunan Ibn Mājah</option>
+            <option value="ahmad">📖 Musnad Aḥmad</option>
+            <option value="darimi">📖 Sunan ad-Dārimī</option>
+            <option value="malik">📖 Muwaṭṭa’ Mālik</option>
+          </select>
+
+          <!-- Sort Records -->
+          <select id="orch-sort-records" onchange="muatOrchestraRecords(1)" style="font-size:12px; padding:6px 10px; border-radius:6px; border:1px solid var(--border); background:#ffffff; color:var(--ink); font-weight:600; cursor:pointer;" title="Pilih urutan tampilan arsip">
+            <option value="kitab_no">📚 Urut Kitab &amp; No (Rapi)</option>
+            <option value="id_asc">🔢 Urut ID Asli (#1, #2...)</option>
+            <option value="id_desc">🔢 Urut ID Terbalik</option>
+            <option value="newest">⚡ Terkini Diteliti</option>
+          </select>
+
+          <input type="text" id="orchestra-search-records" placeholder="Saring kata / rawi..." oninput="muatOrchestraRecords(1)" style="font-size:12px; padding:6px 10px; border-radius:6px; border:1px solid var(--border); min-width:160px;">
+          
+          <button type="button" class="btn btn-sm" onclick="rapikanArsipOrchestra()" style="font-size:12px; padding:6px 11px; background:#f8fafc; border:1px solid var(--border); font-weight:700; color:#0f172a;" title="Rapikan susunan arsip, sinkronkan nomor hadis, dan bersihkan hadis nyasar">
+            🧹 Rapikan Arsip
+          </button>
+          
           <button type="button" class="btn btn-sm" onclick="muatOrchestraRecords(1)" style="font-size:12px; padding:6px 12px;">Segarkan</button>
         </div>
       </div>
@@ -4314,6 +4341,7 @@ let AUTO_ADVANCE_TIMER = null;
 let ORCHESTRA_BOOKS = [];
 let ORCHESTRA_SELECTED_KITAB = 'bukhari';
 let ORCHESTRA_LAST_BUKHARI_NO = 25;
+let ORCHESTRA_BOOK_PROGRESS = {};
 
 function onOrchKitabChanged(){
   const sel = document.getElementById('orch-select-kitab');
@@ -4333,10 +4361,10 @@ function setNextBookCount(count){
   const k = sel ? sel.value : 'bukhari';
 
   let startNo = 1;
-  if(k === 'bukhari'){
+  if(ORCHESTRA_BOOK_PROGRESS && ORCHESTRA_BOOK_PROGRESS[k] && ORCHESTRA_BOOK_PROGRESS[k].next_no){
+    startNo = ORCHESTRA_BOOK_PROGRESS[k].next_no;
+  } else if(k === 'bukhari'){
     startNo = (ORCHESTRA_LAST_BUKHARI_NO || 25) + 1;
-  } else {
-    startNo = 1;
   }
 
   if(count <= 1){
@@ -4396,6 +4424,9 @@ function muatOrchestraStatus(){
 
       if(d.books && d.books.length > 0 && ORCHESTRA_BOOKS.length === 0){
         ORCHESTRA_BOOKS = d.books;
+      }
+      if(d.book_progress){
+        ORCHESTRA_BOOK_PROGRESS = d.book_progress;
       }
       if(d.last_bukhari_no !== undefined){
         ORCHESTRA_LAST_BUKHARI_NO = d.last_bukhari_no;
@@ -4570,6 +4601,8 @@ function muatOrchestraRecords(p = 1){
   if(p < 1) p = 1;
   ORCHESTRA_PAGE = p;
   const q = (document.getElementById('orchestra-search-records') || {}).value || '';
+  const kFilter = (document.getElementById('orch-filter-kitab') || {}).value || 'all';
+  const sSort = (document.getElementById('orch-sort-records') || {}).value || 'kitab_no';
   const tbody = document.getElementById('orchestra-records-tbody');
   const mCards = document.getElementById('orchestra-records-mobile-cards');
   const pInfo = document.getElementById('orchestra-pager-info');
@@ -4582,12 +4615,12 @@ function muatOrchestraRecords(p = 1){
   const ctrl = new AbortController();
   const tid = setTimeout(() => ctrl.abort(), 8000);
 
-  fetch(`/api/orchestra/records?page=${ORCHESTRA_PAGE}&limit=15&q=${encodeURIComponent(q)}`, { signal: ctrl.signal })
+  fetch(`/api/orchestra/records?page=${ORCHESTRA_PAGE}&limit=15&q=${encodeURIComponent(q)}&kitab=${encodeURIComponent(kFilter)}&sort=${encodeURIComponent(sSort)}`, { signal: ctrl.signal })
     .then(r => r.json())
     .then(d => {
       clearTimeout(tid);
       if(!d.ok || !d.items || d.items.length === 0){
-        const emptyMsg = 'Belum ada data riset orkestra yang tersimpan. Pilih nomor hadis di atas dan klik Mulai Riset.';
+        const emptyMsg = 'Belum ada data riset orkestra yang tersimpan sesuai filter. Pilih nomor hadis di atas dan klik Mulai Riset.';
         if(tbody) tbody.innerHTML = `<tr><td colspan="7" style="text-align:center; padding:2rem; color:var(--mute);">${emptyMsg}</td></tr>`;
         if(mCards) mCards.innerHTML = `<div style="text-align:center; padding:2rem; color:var(--mute); background:#ffffff; border-radius:8px; border:1px solid var(--border);">${emptyMsg}</div>`;
         if(pInfo) pInfo.textContent = '0 Hadis';
@@ -4620,7 +4653,8 @@ function muatOrchestraRecords(p = 1){
             <td style="padding:10px; white-space:nowrap;"><span style="background:rgba(16, 185, 129, 0.15); color:#047857; padding:2px 7px; border-radius:4px; font-weight:700; font-size:11.5px;">${esc(it.status_hukum)}</span></td>
             <td style="padding:10px; text-align:center; white-space:nowrap;">
               <button type="button" class="btn btn-sm" onclick="inspeksiOrchestraDetail(${it.hadis_id})" style="font-size:11px; padding:4px 8px; margin-right:4px;">👁 Detail</button>
-              <button type="button" class="btn btn-sm" onclick="terapkanOrkestraKeMaster(${it.hadis_id})" style="font-size:11px; padding:4px 8px; background:#059669; color:#fff; border-color:#059669;" title="Terapkan ke saung_master.db">⚡ Sync</button>
+              <button type="button" class="btn btn-sm" onclick="terapkanOrkestraKeMaster(${it.hadis_id})" style="font-size:11px; padding:4px 8px; background:#059669; color:#fff; border-color:#059669; margin-right:4px;" title="Terapkan ke saung_master.db">⚡ Sync</button>
+              <button type="button" class="btn btn-sm" onclick="hapusOrchestraRecord(${it.hadis_id})" style="font-size:11px; padding:4px 7px; color:#dc2626; border-color:#fca5a5; background:transparent;" title="Hapus hadis ini dari arsip riset">🗑</button>
             </td>
           </tr>
         `;
@@ -4653,10 +4687,13 @@ function muatOrchestraRecords(p = 1){
 
             <div class="orch-card-actions">
               <button type="button" class="btn btn-sm" onclick="inspeksiOrchestraDetail(${it.hadis_id})" style="flex:1; font-size:12px; padding:8px 10px; font-weight:700; justify-content:center; display:inline-flex; align-items:center; gap:5px;">
-                👁 Buka Hasil Riset 6 Pakar
+                👁 Buka Hasil Riset
               </button>
-              <button type="button" class="btn btn-sm" onclick="terapkanOrkestraKeMaster(${it.hadis_id})" style="font-size:12px; padding:8px 14px; background:#059669; color:#fff; border-color:#059669; font-weight:700;" title="Terapkan ke saung_master.db">
+              <button type="button" class="btn btn-sm" onclick="terapkanOrkestraKeMaster(${it.hadis_id})" style="font-size:12px; padding:8px 12px; background:#059669; color:#fff; border-color:#059669; font-weight:700;" title="Terapkan ke saung_master.db">
                 ⚡ Sync
+              </button>
+              <button type="button" class="btn btn-sm" onclick="hapusOrchestraRecord(${it.hadis_id})" style="font-size:12px; padding:8px 10px; color:#dc2626; border-color:#fca5a5; background:transparent; font-weight:700;" title="Hapus dari arsip riset">
+                🗑
               </button>
             </div>
           </div>
@@ -4672,6 +4709,39 @@ function muatOrchestraRecords(p = 1){
       if(tbody) tbody.innerHTML = `<tr><td colspan="7" style="text-align:center; color:red; padding:1rem;">${errMsg}</td></tr>`;
       if(mCards) mCards.innerHTML = `<div style="text-align:center; color:red; padding:1rem;">${errMsg}</div>`;
     });
+}
+
+function hapusOrchestraRecord(hid){
+  if(!confirm(`Hapus hasil riset Hadis #${hid} dari file arsip? Tindakan ini tidak dapat dibatalkan.`)) return;
+  fetch('/api/orchestra/delete', {
+    method: 'POST',
+    headers: {'Content-Type': 'application/json'},
+    body: JSON.stringify({ hadis_id: hid })
+  })
+  .then(r => r.json())
+  .then(d => {
+    alert(d.message || (d.ok ? 'Hadis berhasil dihapus!' : 'Gagal'));
+    muatOrchestraRecords(ORCHESTRA_PAGE);
+    muatOrchestraStatus();
+  })
+  .catch(e => alert('Error: ' + e));
+}
+
+function rapikanArsipOrchestra(){
+  if(!confirm('Rapikan seluruh susunan arsip hasil riset?\n\nSistem akan:\n1. Mengurutkan arsip secara kanonis (Bukhari -> Muslim -> Tirmidzi dst).\n2. Menyelaraskan nama kitab & nomor hadis dengan database master.\n3. Menata ulang urutan data agar tidak acak-acakan.')) return;
+  
+  fetch('/api/orchestra/cleanup', {
+    method: 'POST',
+    headers: {'Content-Type': 'application/json'},
+    body: JSON.stringify({})
+  })
+  .then(r => r.json())
+  .then(d => {
+    alert(d.message || (d.ok ? 'Arsip berhasil dirapikan!' : 'Gagal'));
+    muatOrchestraRecords(1);
+    muatOrchestraStatus();
+  })
+  .catch(e => alert('Error: ' + e));
 }
 
 function gantiHalOrchestra(delta){
@@ -8687,7 +8757,9 @@ class Handler(BaseHTTPRequestHandler):
             p = max(1, int((q.get('page') or ['1'])[0]))
             lim = min(100, max(5, int((q.get('limit') or ['20'])[0])))
             srch = (q.get('q') or [''])[0].strip()
-            self._json(get_orchestra_stored_records(page=p, limit=lim, search=srch))
+            k_filter = (q.get('kitab') or [''])[0].strip()
+            sort_by = (q.get('sort') or ['kitab_no'])[0].strip()
+            self._json(get_orchestra_stored_records(page=p, limit=lim, search=srch, kitab=k_filter, sort_by=sort_by))
             return
 
         if u.path == '/api/orchestra/record_detail':
@@ -9907,6 +9979,27 @@ Fawaid Saat Ini:
                     hid = None
             ok, msg = apply_orchestra_to_master(hadis_id=hid)
             self._json({'ok': ok, 'message': msg})
+            con.close()
+            return
+
+        if u.path == '/api/orchestra/delete':
+            hid = body.get('hadis_id')
+            if hid is not None:
+                try:
+                    hid = int(hid)
+                    ok, msg = delete_orchestra_record(hid)
+                    self._json({'ok': ok, 'message': msg})
+                except Exception as e:
+                    self._json({'ok': False, 'message': str(e)}, 400)
+            else:
+                self._json({'ok': False, 'message': 'hadis_id wajib disertakan'}, 400)
+            con.close()
+            return
+
+        if u.path == '/api/orchestra/cleanup':
+            remove_ids = body.get('remove_ids', [])
+            res = cleanup_orchestra_store(remove_ids=remove_ids)
+            self._json(res)
             con.close()
             return
 
