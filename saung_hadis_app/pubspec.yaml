@@ -24,7 +24,7 @@ dependencies:
 
   # Audio & Share
   share_plus: ^9.0.0
-  flutter_toast: ^8.2.5
+  fluttertoast: ^8.2.8
 
 dev_dependencies:
   flutter_test:
