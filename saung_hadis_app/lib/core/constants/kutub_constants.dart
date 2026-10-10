@@ -1,4 +1,4 @@
-import '../data/models/hadith_model.dart';
+import 'package:saung_hadis_app/data/models/hadith_model.dart';
 
 class KutubConstants {
   static const List<BookInfo> canonicalBooks = [

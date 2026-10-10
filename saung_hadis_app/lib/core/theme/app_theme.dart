@@ -1,6 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:google_fonts/google_fonts.dart';
-import 'app_colors.dart';
+import 'package:saung_hadis_app/core/theme/app_colors.dart';
 
 class AppTheme {
   static ThemeData get darkTheme {
