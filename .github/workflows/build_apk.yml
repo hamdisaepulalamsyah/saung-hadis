@@ -22,9 +22,13 @@ jobs:
       - name: Set up Flutter Environment
         uses: subosito/flutter-action@v2
         with:
-          flutter-version: '3.19.x'
           channel: 'stable'
           cache: true
+
+      - name: Generate Android Skeleton
+        working-directory: ./saung_hadis_app
+        run: |
+          flutter create . --org com.saunghadis --project-name saung_hadis_app --platforms android
 
       - name: Get Dependencies
         working-directory: ./saung_hadis_app
