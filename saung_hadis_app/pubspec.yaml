@@ -22,10 +22,6 @@ dependencies:
   http: ^1.2.1
   shared_preferences: ^2.2.3
 
-  # Audio & Share
-  share_plus: ^9.0.0
-  fluttertoast: ^8.2.8
-
 dev_dependencies:
   flutter_test:
     sdk: flutter
