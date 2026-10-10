@@ -1,0 +1,41 @@
+name: Build Android APK (Saung Hadis)
+
+on:
+  push:
+    branches: [ main ]
+  workflow_dispatch:
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout Repository
+        uses: actions/checkout@v4
+
+      - name: Set up Java Development Kit (JDK 17)
+        uses: actions/setup-java@v4
+        with:
+          distribution: 'temurin'
+          java-version: '17'
+
+      - name: Set up Flutter Environment
+        uses: subosito/flutter-action@v2
+        with:
+          flutter-version: '3.19.x'
+          channel: 'stable'
+          cache: true
+
+      - name: Get Dependencies
+        working-directory: ./saung_hadis_app
+        run: flutter pub get
+
+      - name: Build Android Release APK
+        working-directory: ./saung_hadis_app
+        run: flutter build apk --release
+
+      - name: Upload APK Artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: saung-hadis-release-apk
+          path: saung_hadis_app/build/app/outputs/flutter-apk/app-release.apk
