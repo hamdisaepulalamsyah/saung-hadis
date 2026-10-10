@@ -1,7 +1,7 @@
 import 'package:flutter/material.dart';
-import '../../core/theme/app_colors.dart';
-import '../../core/theme/app_theme.dart';
-import '../../data/models/hadith_model.dart';
+import 'package:saung_hadis_app/core/theme/app_colors.dart';
+import 'package:saung_hadis_app/core/theme/app_theme.dart';
+import 'package:saung_hadis_app/data/models/hadith_model.dart';
 
 class DetailHadithScreen extends StatelessWidget {
   final HadithModel hadith;

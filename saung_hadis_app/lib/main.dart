@@ -1,8 +1,8 @@
 import 'package:flutter/material.dart';
-import 'core/theme/app_colors.dart';
-import 'core/theme/app_theme.dart';
-import 'presentation/screens/home/home_screen.dart';
-import 'presentation/screens/search/search_screen.dart';
+import 'package:saung_hadis_app/core/theme/app_colors.dart';
+import 'package:saung_hadis_app/core/theme/app_theme.dart';
+import 'package:saung_hadis_app/presentation/screens/home/home_screen.dart';
+import 'package:saung_hadis_app/presentation/screens/search/search_screen.dart';
 
 void main() {
   WidgetsFlutterBinding.ensureInitialized();

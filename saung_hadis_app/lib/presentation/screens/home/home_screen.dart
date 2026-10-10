@@ -1,7 +1,7 @@
 import 'package:flutter/material.dart';
-import '../../core/constants/kutub_constants.dart';
-import '../../core/theme/app_colors.dart';
-import '../widgets/book_showcase_card.dart';
+import 'package:saung_hadis_app/core/constants/kutub_constants.dart';
+import 'package:saung_hadis_app/core/theme/app_colors.dart';
+import 'package:saung_hadis_app/presentation/widgets/book_showcase_card.dart';
 
 class HomeScreen extends StatefulWidget {
   final Function(int) onNavigateTab;
