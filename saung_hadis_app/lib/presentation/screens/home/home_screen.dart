@@ -48,7 +48,7 @@ class _HomeScreenState extends State<HomeScreen> {
         actions: [
           IconButton(
             icon: const Icon(Icons.search, color: AppColors.textLight),
-            onPressed: () => widget.onNavigateTab(1), // Pindah ke tab Cari
+            onPressed: () => widget.onNavigateTab(1),
           ),
           IconButton(
             icon: const Icon(Icons.light_mode_outlined, color: AppColors.textMuted),
@@ -62,7 +62,6 @@ class _HomeScreenState extends State<HomeScreen> {
           crossAxisAlignment: CrossAxisAlignment.center,
           children: [
             const SizedBox(height: 12),
-            // Hero Title
             const Text(
               'Mau mencari hadis apa hari ini?',
               textAlign: TextAlign.center,
@@ -170,9 +169,7 @@ class _HomeScreenState extends State<HomeScreen> {
                     child: BookShowcaseCard(
                       book: book,
                       index: index,
-                      onTap: () {
-                        // Open Kitab detail
-                      },
+                      onTap: () {},
                     ),
                   );
                 },
