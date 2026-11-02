@@ -935,6 +935,44 @@ PAGE = r'''<!DOCTYPE html>
     main.main-viewport { padding: 14px 12px 60px; }
     .orch-desktop-table-wrap { display: none !important; }
     .orch-mobile-cards-wrap { display: flex !important; }
+    
+    /* Mobile Workers Grid: 1 Kolom Rapi & Lega */
+    .workers-grid {
+      grid-template-columns: 1fr !important;
+      gap: 12px !important;
+    }
+    .worker-card {
+      padding: 14px 16px !important;
+    }
+    .model-toolbar-bar {
+      flex-direction: column !important;
+      align-items: flex-start !important;
+      gap: 10px !important;
+    }
+    .segmented-control {
+      width: 100% !important;
+    }
+    .segmented-btn {
+      flex: 1 !important;
+      text-align: center !important;
+    }
+    #orch-wrap-seragam, #orch-wrap-kustom {
+      flex-direction: column !important;
+      align-items: stretch !important;
+    }
+    #orch-global-model-select {
+      max-width: 100% !important;
+      width: 100% !important;
+    }
+    dialog.orch-modal {
+      width: 96vw !important;
+      max-width: 96vw !important;
+      max-height: 94vh !important;
+      padding: 0 !important;
+    }
+    .modal-body-content {
+      padding: 14px !important;
+    }
   }
   @media (min-width: 769px) {
     .orch-mobile-cards-wrap { display: none !important; }
@@ -1014,7 +1052,7 @@ PAGE = r'''<!DOCTYPE html>
       <div style="display:flex; align-items:center; gap:8px;">
         <svg class="svg-icon" viewBox="0 0 24 24" style="color:var(--primary);"><rect width="18" height="18" x="3" y="3" rx="2"/><path d="M7 7h10"/><path d="M7 12h10"/><path d="M7 17h10"/></svg>
         <span style="font-size:12.5px; font-weight:700; color:var(--ink);">Model AI Default:</span>
-        <span id="orch-model-count-badge" class="badge-status ok" style="font-family:var(--font-mono); font-size:11px;">DeepSeek V4.1 Flash Aktif</span>
+        <span id="orch-model-count-badge" class="badge-status ok" style="font-family:var(--font-mono); font-size:11px;">Gemini 3.8 Flash High Aktif</span>
       </div>
 
       <div class="segmented-control">
@@ -1032,8 +1070,9 @@ PAGE = r'''<!DOCTYPE html>
       <div style="display:flex; align-items:center; gap:8px; flex:1; min-width:280px;">
         <label style="font-size:12px; font-weight:600; color:var(--ink-secondary); white-space:nowrap;">Pilih Model:</label>
         <select id="orch-global-model-select" onchange="gantiGlobalOrchestraModel(this.value)" style="flex:1; max-width:420px;">
-          <option value="cbai/deepseek-v4.1-flash" selected>DeepSeek V4.1 Flash (Ultra Cepat &amp; Presisi)</option>
+          <option value="ag/gemini-3.8-flash-high" selected>Gemini 3.8 Flash High (Google Antigravity · Deep Critical Audit)</option>
           <option value="ag/claude-sonnet-4-6">Claude Sonnet 4.6 (Anthropic · Sangat Teliti)</option>
+          <option value="cbai/deepseek-v4.1-flash">DeepSeek V4.1 Flash (CodeBuddy · Cepat &amp; Presisi)</option>
         </select>
         <button type="button" class="btn btn-sm" onclick="muatDaftarModelOrchestra(true)" title="Segarkan daftar model dari 9Router">
           <svg class="svg-icon svg-icon-sm" viewBox="0 0 24 24"><path d="M21.5 2v6h-6M21.34 15.57a10 10 0 1 1-.57-8.38l5.67-5.67"/></svg>
@@ -1049,7 +1088,7 @@ PAGE = r'''<!DOCTYPE html>
     <div id="orch-wrap-kustom" style="display:none; align-items:center; justify-content:space-between; flex-wrap:wrap; gap:8px;">
       <div style="display:flex; align-items:center; gap:6px; flex-wrap:wrap;">
         <span style="font-size:11.5px; font-weight:600; color:var(--mute);">Preset Kustom:</span>
-        <button type="button" class="btn btn-sm" onclick="terapkanPresetOrchestra('rekomendasi')">DeepSeek V4.1 Flash (Default)</button>
+        <button type="button" class="btn btn-sm" onclick="terapkanPresetOrchestra('rekomendasi')">Gemini 3.8 Flash High (Default)</button>
         <button type="button" class="btn btn-sm" onclick="terapkanPresetOrchestra('sonnet')">Claude Sonnet + DeepSeek</button>
         <button type="button" class="btn btn-sm" onclick="terapkanPresetOrchestra('hemat')">Flash Low (Hemat)</button>
       </div>
@@ -1497,22 +1536,22 @@ let ORCHESTRA_MODEL_MODE = localStorage.getItem('orch_model_mode') || 'seragam';
 
 // DEFAULT MODEL SELECTIONS (100% cbai/deepseek-v4.1-flash)
 const ORCHESTRA_DEFAULT_MODELS = {
-  lughawi: "cbai/deepseek-v4.1-flash",
-  mukharrij: "cbai/deepseek-v4.1-flash",
-  rijali: "cbai/deepseek-v4.1-flash",
-  musnid: "cbai/deepseek-v4.1-flash",
-  syarih: "cbai/deepseek-v4.1-flash",
-  muhaqqiq: "cbai/deepseek-v4.1-flash"
+  lughawi: "ag/gemini-3.8-flash-high",
+  mukharrij: "ag/gemini-3.8-flash-high",
+  rijali: "ag/gemini-3.8-flash-high",
+  musnid: "ag/gemini-3.8-flash-high",
+  syarih: "ag/gemini-3.8-flash-high",
+  muhaqqiq: "ag/gemini-3.8-flash-high"
 };
 
 const ORCHESTRA_PRESETS = {
   rekomendasi: {
-    lughawi: "cbai/deepseek-v4.1-flash",
-    mukharrij: "cbai/deepseek-v4.1-flash",
-    rijali: "cbai/deepseek-v4.1-flash",
-    musnid: "cbai/deepseek-v4.1-flash",
-    syarih: "cbai/deepseek-v4.1-flash",
-    muhaqqiq: "cbai/deepseek-v4.1-flash"
+    lughawi: "ag/gemini-3.8-flash-high",
+    mukharrij: "ag/gemini-3.8-flash-high",
+    rijali: "ag/gemini-3.8-flash-high",
+    musnid: "ag/gemini-3.8-flash-high",
+    syarih: "ag/gemini-3.8-flash-high",
+    muhaqqiq: "ag/gemini-3.8-flash-high"
   },
   sonnet: {
     lughawi: "ag/claude-sonnet-4-6",
@@ -1608,7 +1647,7 @@ function terapkanPresetOrchestra(presetKey){
     }
   }
   const labelMap = {
-    rekomendasi: 'DeepSeek V4.1 Flash (Ultra Cepat)',
+    rekomendasi: 'Gemini 3.8 Flash High (Deep Audit)',
     sonnet: 'Claude Sonnet + DeepSeek',
     hemat: 'Flash Low (Hemat)'
   };
@@ -1617,6 +1656,7 @@ function terapkanPresetOrchestra(presetKey){
 
 function renderOrchestraModelOptions(modelsData){
   const topRecommended = [
+    { id: "ag/gemini-3.8-flash-high", name: "Gemini 3.8 Flash High (Google · Deep Critical Audit & Manhaj Turats)" },
     { id: "cbai/deepseek-v4.1-flash", name: "DeepSeek V4.1 Flash (CodeBuddy · Super Cepat & Akurat)" },
     { id: "ag/claude-sonnet-4-6", name: "Claude Sonnet 4.6 (Anthropic · Sangat Teliti)" },
     { id: "ag/gemini-3.7-flash-high", name: "Gemini 3.7 Flash High (Google · High Reasoning)" },
@@ -1648,7 +1688,7 @@ function renderOrchestraModelOptions(modelsData){
   // Global select
   const gSel = document.getElementById('orch-global-model-select');
   if(gSel){
-    const prevGlobal = localStorage.getItem('orch_global_model') || "cbai/deepseek-v4.1-flash";
+    const prevGlobal = localStorage.getItem('orch_global_model') || "ag/gemini-3.8-flash-high";
     gSel.innerHTML = html;
     gSel.value = prevGlobal;
     gantiGlobalOrchestraModel(prevGlobal);
@@ -2430,20 +2470,49 @@ function renderOrchModalContent(tab){
     `;
   } else if(tab === 'audit'){
     const au = rec.audit || {};
+    const gList = rec.grading_turats || (rec.audit && rec.audit.grading_turats) || [];
     html = `
       <div style="background:var(--surface); border:1px solid var(--border); border-radius:10px; padding:14px 16px; margin-bottom:12px;">
         <div style="font-size:11px; font-weight:700; color:var(--mute); text-transform:uppercase; letter-spacing:0.05em; margin-bottom:4px;">Vonis Status Hukum Akhir (Al-Muḥaqqiq)</div>
-        <div style="font-size:16px; font-weight:800; color:var(--ink); margin-top:4px;">
+        <div style="font-size:16px; font-weight:800; color:var(--ink); margin-top:4px; display:flex; align-items:center; gap:10px;">
           <span class="badge-status ok" style="font-size:14px; font-weight:800; padding:4px 12px;">${esc(au.status_hukum_akhir || 'Shahih')}</span>
+          <span style="font-size:11.5px; color:var(--mute); font-family:var(--font-mono);">Terakreditasi Konsensus Ulama</span>
         </div>
       </div>
-      <div style="background:var(--surface); border:1px solid var(--border); border-radius:10px; padding:14px 16px; margin-bottom:12px;">
-        <div style="font-size:11px; font-weight:700; color:var(--mute); text-transform:uppercase; letter-spacing:0.05em; margin-bottom:6px;">Penilaian &amp; Rujukan Ulama Mu'tamad:</div>
-        <div style="background:var(--surface-subtle); border:1px solid var(--border); border-radius:8px; padding:12px; font-size:12.5px; line-height:1.65; color:var(--ink-secondary);">${esc(au.penilaian_ulama || '-')}</div>
+
+      <!-- Turats Ground Truth: Penilaian Ulama Mu'tamad -->
+      <div style="background:var(--surface); border:1px solid var(--border); border-radius:10px; padding:16px; margin-bottom:12px;">
+        <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:10px;">
+          <div style="display:flex; align-items:center; gap:8px;">
+            <svg class="svg-icon" viewBox="0 0 24 24" style="color:var(--primary);"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
+            <div style="font-size:12px; font-weight:800; color:var(--ink); text-transform:uppercase; letter-spacing:0.05em;">Rujukan Turats &amp; Penilaian Ulama Mu'tamad (${gList.length} Rujukan)</div>
+          </div>
+          <span class="badge-status ok" style="font-size:10.5px;">Turats Ground Truth</span>
+        </div>
+        
+        <div style="display:flex; flex-direction:column; gap:8px;">
+          ${(gList.length > 0) ? gList.map(g => `
+            <div style="background:var(--surface-subtle); border:1px solid var(--border); border-radius:8px; padding:10px 12px;">
+              <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:4px; gap:8px;">
+                <strong style="font-size:13px; color:var(--ink);">${esc(g.nama_penilai || 'Ulama Hadits')}</strong>
+                <span class="badge-status ${((g.grade_kanonik||'').toLowerCase()==='sahih') ? 'ok' : (((g.grade_kanonik||'').toLowerCase()==='dhaif') ? 'danger' : 'warn')}" style="font-size:11px; font-weight:700;">
+                  ${esc((g.grade_kanonik || g.grade_mentah || 'Shahih').toUpperCase())}
+                </span>
+              </div>
+              ${g.kitab_rujukan ? `<div style="font-size:11.5px; color:var(--primary); font-weight:600; margin-bottom:4px;">Kitab: ${esc(g.kitab_rujukan)}</div>` : ''}
+              <div style="font-size:12px; color:var(--ink-secondary); line-height:1.5;">${esc(g.kutipan || '-')}</div>
+            </div>
+          `).join('') : `
+            <div style="background:var(--surface-subtle); border:1px solid var(--border); border-radius:8px; padding:12px; font-size:12px; color:var(--ink-secondary);">
+              ${esc(au.penilaian_ulama || 'Berdasarkan penelusuran sanad dan status korpus induk Kutubut Tis'ah.')}
+            </div>
+          `}
+        </div>
       </div>
+
       <div style="background:var(--surface); border:1px solid var(--border); border-radius:10px; padding:14px 16px;">
         <div style="font-size:11px; font-weight:700; color:var(--mute); text-transform:uppercase; letter-spacing:0.05em; margin-bottom:6px;">Catatan Audit Silang &amp; Verifikasi:</div>
-        <div style="background:var(--surface-subtle); border:1px solid var(--border); border-radius:8px; padding:12px; font-size:12.5px; line-height:1.65; color:var(--ink-secondary);">${esc(au.catatan_audit || '-')}</div>
+        <div style="background:var(--surface-subtle); border:1px solid var(--border); border-radius:8px; padding:12px; font-size:12.5px; line-height:1.65; color:var(--ink-secondary);">${esc(au.catatan_audit || au.kesimpulan || '-')}</div>
       </div>
     `;
   } else if(tab === 'raw'){

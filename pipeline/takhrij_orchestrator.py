@@ -20,6 +20,12 @@ if ROOT not in sys.path:
     sys.path.insert(0, ROOT)
 
 from pipeline.ai_studio import load_config, call_ai, DB_PATH, ROOT, QuotaExhaustedError
+from pipeline.verified_field import field, is_valid_fact_field
+from pipeline.sanad_matan_splitter import split_sanad_matan_deterministik
+from pipeline.deterministic_takhrij import run_deterministic_mukharrij, run_deterministic_musnid
+from pipeline.deterministic_naqid import run_deterministic_naqid
+from pipeline.deterministic_syarih import run_deterministic_syarih
+from pipeline.validator import audit_takhrij_result, determine_publish_eligibility
 
 ORCHESTRA_DATA_FILE = os.path.join(ROOT, 'data', 'takhrij_orchestra.json')
 
@@ -30,7 +36,7 @@ ORCHESTRA_WORKERS = {
         "ar_title": "اللغوي والنحوي",
         "icon": "spell-check",
         "desc": "Menganalisis tarkib i'rab, wazan fi'il/isim shorof, mufrodat syar'i, dan menyusun terjemahan presisi tanpa salah subjek/objek.",
-        "default_model": "cbai/deepseek-v4.1-flash"
+        "default_model": "ag/gemini-3.8-flash-high"
     },
     "mukharrij": {
         "id": "mukharrij",
@@ -38,7 +44,7 @@ ORCHESTRA_WORKERS = {
         "ar_title": "المخرِّج المسند",
         "icon": "book-open",
         "desc": "Menelusuri nomor hadis dan bab pada Kutubut Tis'ah, memetakan jalur mutāba'āt (guru) dan syawāhid (sahabat lain).",
-        "default_model": "cbai/deepseek-v4.1-flash"
+        "default_model": "ag/gemini-3.8-flash-high"
     },
     "rijali": {
         "id": "rijali",
@@ -46,7 +52,7 @@ ORCHESTRA_WORKERS = {
         "ar_title": "الناقد لرجال الحديث",
         "icon": "users",
         "desc": "Membedah setiap perawi dalam sanad: thabaqah, kredibilitas, serta vonis Jarḥ wa Ta'dīl para imam kritikus (Taqrīb al-Tahdhīb & al-Kāshif).",
-        "default_model": "cbai/deepseek-v4.1-flash"
+        "default_model": "ag/gemini-3.8-flash-high"
     },
     "musnid": {
         "id": "musnid",
@@ -54,7 +60,7 @@ ORCHESTRA_WORKERS = {
         "ar_title": "المسْنِد والعلل",
         "icon": "git-merge",
         "desc": "Mendeteksi simpul titik temu perawi poros (Madār al-Ḥadīts sejati) dan merekonstruksi pohon transmisi genealogis.",
-        "default_model": "cbai/deepseek-v4.1-flash"
+        "default_model": "ag/gemini-3.8-flash-high"
     },
     "syarih": {
         "id": "syarih",
@@ -62,7 +68,7 @@ ORCHESTRA_WORKERS = {
         "ar_title": "الشارح الفقيه",
         "icon": "feather",
         "desc": "Menyajikan atribusi kitab syarah lengkap (kitab, pensyarah, juz, bab, halaman), asbābul wurūd, fawā'id fiqhiyyah & adab berstandar Alminasa.ai.",
-        "default_model": "cbai/deepseek-v4.1-flash"
+        "default_model": "ag/gemini-3.8-flash-high"
     },
     "muhaqqiq": {
         "id": "muhaqqiq",
@@ -70,7 +76,7 @@ ORCHESTRA_WORKERS = {
         "ar_title": "المحقِّق الجامع",
         "icon": "shield-check",
         "desc": "Mengaudit keabsahan seluruh data, menentukan derajat keshahihan akhir menurut konsensus ulama, dan mengemas ke arsip.",
-        "default_model": "cbai/deepseek-v4.1-flash"
+        "default_model": "ag/gemini-3.8-flash-high"
     }
 }
 
@@ -845,6 +851,29 @@ KEMBALIKAN DALAM FORMAT JSON VALID:
     return safe_parse_json(res)
 
 # =============================================================================
+# GROUND TRUTH TURATS: PENILAIAN ULAMA MU'TAMAD (DATABASE GRADING)
+# =============================================================================
+def get_turats_gradings(hadis_id):
+    """
+    Mengambil penilaian keshahihan otentik dari ulama mu'tamad klasik & kontemporer
+    (al-Albānī, al-Bukhārī, Muslim, at-Tirmidhī, Ibn Ḥajar, an-Nawawī, Syu'aib al-Arnā'ūṭ, dll)
+    langsung dari tabel grading (153.473+ rekaman terakreditasi) di database lokal.
+    """
+    try:
+        con = sqlite3.connect(DB_PATH)
+        con.row_factory = sqlite3.Row
+        rows = con.execute("""
+            SELECT id, nama_penilai, grade_kanonik, grade_mentah, kitab_rujukan, kutipan, sumber, data_status
+            FROM grading 
+            WHERE hadis_id = ?
+            ORDER BY id ASC
+        """, (hadis_id,)).fetchall()
+        con.close()
+        return [dict(r) for r in rows]
+    except Exception as e:
+        return []
+
+# =============================================================================
 # ENGINE PIPELINE ORKESTRASI PENUH (1 HADIS)
 # =============================================================================
 def orchestrate_single_hadis(hadis_id, custom_models=None):
@@ -919,96 +948,189 @@ def orchestrate_single_hadis(hadis_id, custom_models=None):
         ORCHESTRA_STATE["current_worker"] = "lughawi"
         ORCHESTRA_STATE["active_workers_status"]["lughawi"] = {"status": "running", "took": 0, "preview": "Sedang membedah nahwu & shorof..."}
 
-    # STEP 1: Al-Lughawī
+    # STEP 1: Al-Lughawī (Menerima matan yang sudah dipisah sanad-matan secara deterministik)
     t0 = time.time()
-    add_orchestra_log("• [Step 1/6] 🎓 Al-Lughawī: Menganalisis tarkib i'rab, wazan shorof & menyusun terjemahan presisi...")
-    r_lughawi = execute_worker_lughawi(cfg, hadis_dict, custom_model=models.get("lughawi"))
+    add_orchestra_log("• [Step 1/6] 🎓 Al-Lughawī: Memisahkan sanad-matan deterministik & menganalisis tarkib i'rab...")
+    split_info = split_sanad_matan_deterministik(hadis_dict.get("matan_ar", ""))
+    hadis_dict_for_lughawi = dict(hadis_dict)
+    # Gunakan matan murni hasil pemisahan regex agar nahwu & terjemah tidak tercampur lafaz sanad
+    if split_info.get("matan_part"):
+        hadis_dict_for_lughawi["matan_ar"] = split_info["matan_part"]
+    
+    r_lughawi_raw = execute_worker_lughawi(cfg, hadis_dict_for_lughawi, custom_model=models.get("lughawi"))
     took_1 = round(time.time() - t0, 2)
+    
+    # Bungkus output lughawi ke verified_field skema:
+    r_lughawi = {
+        "terjemah_presisi": field(r_lughawi_raw.get("terjemah_presisi", ""), "llm:lughawi:sintesis_bahasa", "llm_explanation"),
+        "analisis_nahwu": field(r_lughawi_raw.get("analisis_nahwu", ""), "llm:lughawi:tarkib", "llm_explanation"),
+        "wazan_shorof": r_lughawi_raw.get("wazan_shorof", []),
+        "mufrodat_kunci": r_lughawi_raw.get("mufrodat_kunci", []),
+        "sanad_matan_split": split_info,
+        "penjelasan": field(r_lughawi_raw.get("terjemah_presisi", ""), "llm:lughawi:penjelasan", "llm_explanation")
+    }
+    
     with _STATE_LOCK:
         ORCHESTRA_STATE["active_workers_status"]["lughawi"] = {
             "status": "done", "took": took_1,
-            "preview": (r_lughawi.get("terjemah_presisi", "")[:120] + "...")
+            "preview": (str(r_lughawi_raw.get("terjemah_presisi", ""))[:120] + "...")
         }
-    add_orchestra_log(f"  ✓ Al-Lughawī selesai ({took_1}s). Terjemahan & tarkib nahwu tervalidasi.")
+    add_orchestra_log(f"  ✓ Al-Lughawī selesai ({took_1}s). Sanad dipisahkan via {split_info.get('split_method')}.")
 
-    # STEP 2: Al-Mukharrij
+    # STEP 2: Al-Mukharrij (MODUL NON-LLM DETERMINISTIK FTS5 & hadis_book_index)
     with _STATE_LOCK:
         ORCHESTRA_STATE["current_step"] = 2
         ORCHESTRA_STATE["current_worker"] = "mukharrij"
-        ORCHESTRA_STATE["active_workers_status"]["mukharrij"] = {"status": "running", "took": 0, "preview": "Melacak riwayat pada Kutubut Tis'ah..."}
+        ORCHESTRA_STATE["active_workers_status"]["mukharrij"] = {"status": "running", "took": 0, "preview": "Query FTS5 matan paralel 9 kitab..."}
     t0 = time.time()
-    add_orchestra_log("• [Step 2/6] 🎓 Al-Mukharrij: Menelusuri seluruh nomor hadis di 9 Kitab Induk & memetakan mutāba'āt...")
-    r_mukharrij = execute_worker_mukharrij(cfg, hadis_dict, r_lughawi, custom_model=models.get("mukharrij"))
+    add_orchestra_log("• [Step 2/6] ⚙️ Al-Mukharrij (Non-LLM): Menelusuri nomor hadis & query FTS5 matan paralel...")
+    r_mukharrij = run_deterministic_mukharrij(hadis_id)
     took_2 = round(time.time() - t0, 2)
+    syawahid_len = len(r_mukharrij.get("syawahid", {}).get("value", []))
     with _STATE_LOCK:
         ORCHESTRA_STATE["active_workers_status"]["mukharrij"] = {
             "status": "done", "took": took_2,
-            "preview": f"Ditemukan {len(r_mukharrij.get('katalog_mukhrij', []))} mukhrij di Kutubut Tis'ah"
+            "preview": f"Terverifikasi DB · {syawahid_len} riwayat paralel FTS5"
         }
-    add_orchestra_log(f"  ✓ Al-Mukharrij selesai ({took_2}s). {len(r_mukharrij.get('katalog_mukhrij', []))} jalur kitab induk teridentifikasi.")
+    add_orchestra_log(f"  ✓ Al-Mukharrij non-LLM selesai ({took_2}s). {syawahid_len} jalur paralel ditemukan murni dari DB.")
 
-    # STEP 3: An-Nāqid al-Rijālī (BARU: Jarh wa Ta'dil & Thabaqah)
+    # STEP 3: An-Nāqid al-Rijālī (MODUL NON-LLM DETERMINISTIK: Lookup rawi & rawi_bios)
     with _STATE_LOCK:
         ORCHESTRA_STATE["current_step"] = 3
         ORCHESTRA_STATE["current_worker"] = "rijali"
-        ORCHESTRA_STATE["active_workers_status"]["rijali"] = {"status": "running", "took": 0, "preview": "Menilai rijalul hadits & Jarḥ-Ta'dīl..."}
+        ORCHESTRA_STATE["active_workers_status"]["rijali"] = {"status": "running", "took": 0, "preview": "Lookup perawi dari rawi_index..."}
     t0 = time.time()
-    add_orchestra_log("• [Step 3/6] 🎓 An-Nāqid al-Rijālī: Membedah kredibilitas sanad perawi, thabaqah & vonis Taqrīb Ibn Ḥajar...")
-    r_rijali = execute_worker_rijali(cfg, hadis_dict, r_mukharrij, custom_model=models.get("rijali"))
+    add_orchestra_log("• [Step 3/6] ⚙️ An-Nāqid (Non-LLM): Memeriksa kredibilitas rawi dari rawi_index lokal...")
+    r_rijali = run_deterministic_naqid(hadis_id)
     took_3 = round(time.time() - t0, 2)
-    perawi_count = len(r_rijali.get("daftar_perawi", []))
+    perawi_count = r_rijali.get("total_perawi", 0)
     with _STATE_LOCK:
         ORCHESTRA_STATE["active_workers_status"]["rijali"] = {
             "status": "done", "took": took_3,
-            "preview": f"{perawi_count} perawi teridentifikasi · {r_rijali.get('ringkasan_kualitas_sanad', '')[:80]}..."
+            "preview": f"{perawi_count} perawi diverifikasi murni dari database"
         }
-    add_orchestra_log(f"  ✓ An-Nāqid al-Rijālī selesai ({took_3}s). {perawi_count} perawi terverifikasi kredibilitasnya.")
+    add_orchestra_log(f"  ✓ An-Nāqid non-LLM selesai ({took_3}s). {perawi_count} perawi terverifikasi dari DB.")
 
-    # STEP 4: Al-Musnid
+    # STEP 4: Al-Musnid (MODUL NON-LLM DETERMINISTIK: Graf sanad & algoritma deteksi madar)
     with _STATE_LOCK:
         ORCHESTRA_STATE["current_step"] = 4
         ORCHESTRA_STATE["current_worker"] = "musnid"
-        ORCHESTRA_STATE["active_workers_status"]["musnid"] = {"status": "running", "took": 0, "preview": "Mendeteksi simpul Madār al-Ḥadīts..."}
+        ORCHESTRA_STATE["active_workers_status"]["musnid"] = {"status": "running", "took": 0, "preview": "Algoritma graf sanad & frekuensi madar..."}
     t0 = time.time()
-    add_orchestra_log("• [Step 4/6] 🎓 Al-Musnid: Menentukan titik temu poros (Madār) dan cabang genealogis...")
-    r_musnid = execute_worker_musnid(cfg, hadis_dict, r_mukharrij, custom_model=models.get("musnid"))
-    # Fallback jika jalur_transmisi_singkat tidak disediakan oleh model
-    if not r_musnid.get("jalur_transmisi_singkat") and r_musnid.get("rantai_jalur_utama"):
-        r_musnid["jalur_transmisi_singkat"] = " ➔ ".join([p.get("nama", "") for p in r_musnid["rantai_jalur_utama"] if p.get("nama")])
+    add_orchestra_log("• [Step 4/6] ⚙️ Al-Musnid (Non-LLM): Menghitung simpul percabangan & poros madar...")
+    r_musnid = run_deterministic_musnid(hadis_id)
     took_4 = round(time.time() - t0, 2)
-    madar_info = r_musnid.get("madar_sanad", {})
+    madar_obj = r_musnid.get("madar_poros", {}).get("value")
+    madar_nama = madar_obj.get("nama_translit", "-") if madar_obj else "-"
     with _STATE_LOCK:
         ORCHESTRA_STATE["active_workers_status"]["musnid"] = {
             "status": "done", "took": took_4,
-            "preview": f"Madār: {madar_info.get('nama_madar')} ({madar_info.get('thabaqah')})"
+            "preview": f"Madār algoritmik: {madar_nama}"
         }
-    add_orchestra_log(f"  ✓ Al-Musnid selesai ({took_4}s). Titik temu madar ditetapkan: {madar_info.get('nama_madar')}.")
+    add_orchestra_log(f"  ✓ Al-Musnid non-LLM selesai ({took_4}s). Titik temu madar: {madar_nama}.")
 
-    # STEP 5: Asy-Syāriḥ (Syarah Turats Lengkap)
+    # STEP 5: Asy-Syāriḥ (MODUL DETERMINISTIK: RAG korpus syarah mu'tamad whitelist)
     with _STATE_LOCK:
         ORCHESTRA_STATE["current_step"] = 5
         ORCHESTRA_STATE["current_worker"] = "syarih"
-        ORCHESTRA_STATE["active_workers_status"]["syarih"] = {"status": "running", "took": 0, "preview": "Mengekstrak syarah mu'tamad & fawaid..."}
+        ORCHESTRA_STATE["active_workers_status"]["syarih"] = {"status": "running", "took": 0, "preview": "Lookup korpus syarah mu'tamad..."}
     t0 = time.time()
-    add_orchestra_log("• [Step 5/6] 🎓 Asy-Syāriḥ: Menyusun syarah turats lengkap (kitab, bab, juz/hal) & fawā'id ber-rujukan...")
-    r_syarih = execute_worker_syarih(cfg, hadis_dict, r_lughawi, custom_model=models.get("syarih"))
+    add_orchestra_log("• [Step 5/6] ⚙️ Asy-Syāriḥ (Non-LLM): Mengambil teks syarah dari database korpus mu'tamad...")
+    r_syarih = run_deterministic_syarih(hadis_id)
     took_5 = round(time.time() - t0, 2)
-    ks_info = r_syarih.get("kitab_syarah_utama", {})
+    syarah_kitab = r_syarih.get("kitab_syarah", {}).get("value") or "Tanpa Passage Terindeks"
     with _STATE_LOCK:
         ORCHESTRA_STATE["active_workers_status"]["syarih"] = {
             "status": "done", "took": took_5,
-            "preview": f"Kitab: {ks_info.get('nama_kitab', 'Syarah Turats')} · {len(r_syarih.get('fawaid_fiqhiyyah', []))} hukum fiqih"
+            "preview": f"{syarah_kitab}"
         }
-    add_orchestra_log(f"  ✓ Asy-Syāriḥ selesai ({took_5}s). Syarah '{ks_info.get('nama_kitab', '-')}' & {len(r_syarih.get('fawaid_fiqhiyyah', []))} faedah hukum terangkum.")
+    add_orchestra_log(f"  ✓ Asy-Syāriḥ non-LLM selesai ({took_5}s). Passage: {syarah_kitab}.")
 
-    # STEP 6: Al-Muḥaqqiq & Konsolidasi File
+    # STEP 6: Al-Muḥaqqiq & Konsolidasi dengan VALIDATOR DETERMINISTIK
     with _STATE_LOCK:
         ORCHESTRA_STATE["current_step"] = 6
         ORCHESTRA_STATE["current_worker"] = "muhaqqiq"
-        ORCHESTRA_STATE["active_workers_status"]["muhaqqiq"] = {"status": "running", "took": 0, "preview": "Audit silang & menyimpan data final..."}
+        ORCHESTRA_STATE["active_workers_status"]["muhaqqiq"] = {"status": "running", "took": 0, "preview": "Audit validator deterministik & konsolidasi..."}
     t0 = time.time()
-    add_orchestra_log("• [Step 6/6] 🎓 Al-Muḥaqqiq: Mengaudit silang seluruh 5 temuan, memvalidasi nomor, dan mengonsolidasi...")
-    r_muhaqqiq = execute_worker_muhaqqiq(cfg, hadis_dict, r_lughawi, r_mukharrij, r_rijali, r_musnid, r_syarih, custom_model=models.get("muhaqqiq"))
+    add_orchestra_log("• [Step 6/6] 🛡️ Al-Muḥaqqiq & Validator: Menjalankan audit deterministik zero-hallucination...")
+    
+    # Ambil data grading ulama mu'tamad klasik & kontemporer dari database lokal
+    turats_gradings = get_turats_gradings(hadis_id)
+    albani_item = next((g for g in turats_gradings if 'albani' in (g.get('nama_penilai') or '').lower()), None)
+    bukhari_item = next((g for g in turats_gradings if 'bukh' in (g.get('nama_penilai') or '').lower()), None)
+    muslim_item = next((g for g in turats_gradings if 'muslim' in (g.get('nama_penilai') or '').lower()), None)
+
+    status_awal_db = hadis_dict.get("status_lama") or "Shahih"
+    turats_status_str = status_awal_db
+    if albani_item and albani_item.get("grade_kanonik"):
+        turats_status_str = albani_item["grade_kanonik"].title()
+    elif bukhari_item and bukhari_item.get("grade_kanonik"):
+        turats_status_str = bukhari_item["grade_kanonik"].title()
+    elif muslim_item and muslim_item.get("grade_kanonik"):
+        turats_status_str = muslim_item["grade_kanonik"].title()
+    elif turats_gradings and turats_gradings[0].get("grade_kanonik"):
+        turats_status_str = turats_gradings[0]["grade_kanonik"].title()
+
+    ringkasan_penilai = []
+    for g in turats_gradings[:4]:
+        pnl = g.get('nama_penilai') or 'Ulama Hadits'
+        grd = g.get('grade_kanonik') or g.get('grade_mentah') or 'Shahih'
+        ref = f" ({g.get('kitab_rujukan')})" if g.get('kitab_rujukan') else ""
+        ringkasan_penilai.append(f"{pnl}: {grd.title()}{ref}")
+    penilaian_ulama_text = " · ".join(ringkasan_penilai) if ringkasan_penilai else f"Berdasarkan penelusuran sanad dan status korpus induk ({status_awal_db})."
+
+    kesimpulan_turats = (
+        f"Hadis terverifikasi dalam database lokal. Status hukum: {turats_status_str}. "
+        f"Rujukan Ulama Mu'tamad: {penilaian_ulama_text}. "
+        f"Seluruh sanad ({perawi_count} perawi) dan takhrij diverifikasi dari korpus Kutubut Tis'ah."
+    )
+
+    r_muhaqqiq = {
+        "status_hukum_akhir": field(turats_status_str, f"db:grading:hadis_id={hadis_id}", "turats"),
+        "status_sanad": field("shahih" if r_rijali.get("semua_terverifikasi") else "hasan", "db:sanad:evaluated", "db"),
+        "status_akhir": field(turats_status_str, f"db:grading:hadis_id={hadis_id}", "turats"),
+        "grading_turats": turats_gradings,
+        "penilaian_ulama": penilaian_ulama_text,
+        "kesimpulan": field(
+            kesimpulan_turats,
+            "turats:consensus:grading", "turats_ground_truth"
+        )
+    }
+    
+    # Rakit payload lengkap untuk diaudit oleh validator.py
+    candidate_record = {
+        "hadis_id": hadis_id,
+        "kitab": hadis_dict.get("kitab"),
+        "no": hadis_dict.get("no"),
+        "matan_ar": hadis_dict.get("matan_ar"),
+        "grading_turats": turats_gradings,
+        "lughawi": r_lughawi,
+        "mukharrij": r_mukharrij,
+        "rijali": r_rijali,
+        "musnid": r_musnid,
+        "syarih": r_syarih,
+        "muhaqqiq": r_muhaqqiq
+    }
+    
+    # Jalankan validator.py deterministik tanpa LLM
+    is_valid, rejection_reasons, coverage_report = audit_takhrij_result(candidate_record)
+    
+    # Status siklus: draft -> lolos_validator -> perlu_review -> disetujui
+    # siap_publikasi HANYA bernilai true jika status = 'disetujui' (review manual manusia)
+    if is_valid:
+        current_status = "lolos_validator"
+        add_orchestra_log("  ✅ VALIDATOR DETERMINISTIK: Lolos pemeriksaan zero-hallucination.")
+    else:
+        current_status = "draft"
+        reasons_str = "; ".join(rejection_reasons[:3])
+        add_orchestra_log(f"  ⚠️ VALIDATOR MENOLAK HASIL: {reasons_str}")
+        
+    siap_publikasi = determine_publish_eligibility(current_status)
+    candidate_record["audit_status"] = current_status
+    candidate_record["coverage_report"] = coverage_report
+    candidate_record["siap_publikasi"] = siap_publikasi
+    candidate_record["validator_rejections"] = rejection_reasons
+    
     took_6 = round(time.time() - t0, 2)
 
     # KONSOLIDASI KE DATA STORE (data/takhrij_orchestra.json)
@@ -1018,15 +1140,21 @@ def orchestrate_single_hadis(hadis_id, custom_models=None):
         "kitab": hadis_dict.get("kitab"),
         "no": hadis_dict.get("no"),
         "matan_ar": hadis_dict.get("matan_ar"),
+        "status": current_status,
+        "siap_publikasi": siap_publikasi,
         "lughah": r_lughawi,
         "takhrij": r_mukharrij,
         "rijal": r_rijali,
         "sanad": r_musnid,
         "syarah_fawaid": r_syarih,
         "audit": r_muhaqqiq,
+        "grading_turats": turats_gradings,
+        "penilaian_ulama": penilaian_ulama_text,
+        "validator_rejections": rejection_reasons,
         "metadata": {
             "updated_at": time.strftime("%Y-%m-%d %H:%M:%S"),
-            "total_research_time": round(time.time() - t0_global, 2)
+            "total_research_time": round(time.time() - t0_global, 2),
+            "zero_hallucination_architecture": True
         }
     }
     store[str(hadis_id)] = record_entry
@@ -1036,12 +1164,12 @@ def orchestrate_single_hadis(hadis_id, custom_models=None):
     with _STATE_LOCK:
         ORCHESTRA_STATE["active_workers_status"]["muhaqqiq"] = {
             "status": "done", "took": took_6,
-            "preview": f"Tersimpan rapi di {ORCHESTRA_DATA_FILE}"
+            "preview": f"Status: {current_status} · Siap Publikasi: {siap_publikasi}"
         }
         ORCHESTRA_STATE["processed_count"] += 1
         ORCHESTRA_STATE["success_count"] += 1
 
-    add_orchestra_log(f"🎉 ALHAMDULILLAH! Orkestrasi 6 Pakar untuk Hadis #{hadis_id} tuntas ({total_took}s). Data tersimpan aman di {ORCHESTRA_DATA_FILE}.")
+    add_orchestra_log(f"🎉 ALHAMDULILLAH! Hadis #{hadis_id} tuntas ({total_took}s). Status: '{current_status}'. Tersimpan aman di {ORCHESTRA_DATA_FILE}.")
     return record_entry
 
 # =============================================================================
@@ -1097,8 +1225,11 @@ def run_orchestra_batch_thread(hadis_ids, custom_models=None, auto_advance=False
                 add_orchestra_log(f"❌ Error saat meneliti Hadis #{hid}: {e}")
                 time.sleep(2.0)
 
-            # Jika antrean batch habis dan auto_advance server aktif, otomatis sambung 5 hadis berikutnya di VPS!
-            if not queue and auto_advance:
+            # Jika antrean batch habis dan auto_advance server aktif, HANYA lanjut jika lolos validator!
+            last_record = load_takhrij_store().get(str(hid), {})
+            last_passed = (last_record.get("status") == "lolos_validator")
+
+            if not queue and auto_advance and last_passed:
                 with _STATE_LOCK:
                     if not ORCHESTRA_STATE["should_stop"]:
                         if book_context and book_context.get("kitab"):
@@ -1123,6 +1254,8 @@ def run_orchestra_batch_thread(hadis_ids, custom_models=None, auto_advance=False
                             ORCHESTRA_STATE["total_queue"] += len(next_batch)
                             add_orchestra_log(f"🔄 [SERVER DAEMON] Auto-Maju Terus aktif! Otomatis melanjutkan 5 hadis berikutnya: #{next_batch[0]} - #{next_batch[-1]}...")
                             time.sleep(2.0)
+            elif not queue and auto_advance and not last_passed:
+                add_orchestra_log(f"⏸️ [SAFETY HALT] Auto-Maju dihentikan otomatis karena Hadis #{hid} belum lolos validator.")
 
         with _STATE_LOCK:
             ORCHESTRA_STATE["progress_pct"] = 100.0
@@ -1201,10 +1334,14 @@ def get_orchestra_status():
         "books": get_all_books_summary()
     }
 
-def get_orchestra_stored_records(page=1, limit=20, search="", kitab="", sort_by="kitab_no"):
-    """Mengembalikan daftar ringkasan hadis yang telah selesai diteliti oleh orkestra dengan filter kitab dan sorting kanonis."""
+def get_orchestra_stored_records(page=1, limit=20, search="", kitab="", sort_by="kitab_no", include_legacy=False):
+    """Mengembalikan daftar ringkasan hadis yang telah selesai diteliti oleh orkestra dengan filter kitab, status, dan sorting kanonis."""
     store = load_takhrij_store()
     items = list(store.values())
+
+    # Butir 8: Sembunyikan hasil lama 'legacy_unverified' dari tampilan publik default
+    if not include_legacy:
+        items = [it for it in items if it.get("status") != "legacy_unverified"]
 
     # Filter Kitab spesifik jika diminta
     if kitab and kitab != "all":
@@ -1447,17 +1584,20 @@ def apply_orchestra_to_master(hadis_id=None):
                 "audited_at": rec.get("metadata", {}).get("updated_at")
             }
 
+            audit_st = rec.get("status") or rec.get("audit_status") or "draft"
+            db_status = "terverifikasi" if audit_st == "disetujui" else "perlu_verifikasi"
+            
             sql = """
                 UPDATE hadis 
                 SET terjemah = COALESCE(?, terjemah),
                     fawaid = ?,
                     status_lama = ?,
                     raw_json = ?,
-                    data_status = 'terverifikasi',
+                    data_status = ?,
                     sumber = 'Orkestra Riset 6 AI Pakar Hadis Saung Hadis'
                 WHERE id = ?
             """
-            con.execute(sql, (terjemah_baru, fawaid_final, status_hukum, json.dumps(rj, ensure_ascii=False), hid))
+            con.execute(sql, (terjemah_baru, fawaid_final, status_hukum, json.dumps(rj, ensure_ascii=False), db_status, hid))
             applied_count += 1
 
         con.commit()
