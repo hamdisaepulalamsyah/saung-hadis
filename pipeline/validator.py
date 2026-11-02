@@ -18,11 +18,13 @@ Status Siklus Validasi:
 
 import re
 import sqlite3
+import os
 from typing import Dict, Any, List, Tuple
 from pipeline.verified_field import is_valid_fact_field
 from pipeline.deterministic_syarih import WHITELIST_SYARAH, normalize_kitab_syarah_key
 
-DB_PATH = 'data/saung_master.db'
+ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+DB_PATH = os.path.join(ROOT, 'data', 'saung_master.db')
 
 # Kata/frasa terlarang penanda ketidakpastian atau halusinasi LLM
 FORBIDDEN_HEDGING_PATTERNS = [
