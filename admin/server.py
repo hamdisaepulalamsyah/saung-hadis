@@ -1524,8 +1524,16 @@ function toggleTerminalBox(){
   if(t) t.style.display = (t.style.display === 'none') ? 'block' : 'none';
 }
 
+function unwrap(s){
+  if(s && typeof s === 'object'){
+    if('value' in s) return unwrap(s.value);
+  }
+  return s;
+}
+
 function esc(s){
-  return String(s || '').replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;');
+  const val = unwrap(s);
+  return String(val ?? '').replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;');
 }
 
 // DEWAN PAKAR TAKHRIJ STATE & ORCHESTRATION ENGINE
@@ -2142,6 +2150,8 @@ function muatOrchestraRecords(p = 1){
     })
     .catch(e => {
       console.warn('Gagal memuat daftar arsip:', e);
+      if(tbody) tbody.innerHTML = `<tr><td colspan="7" style="text-align:center; color:var(--err); padding:2rem;">Gagal memuat arsip: ${esc(e.message || e)}</td></tr>`;
+      if(mCards) mCards.innerHTML = `<div style="text-align:center; color:var(--err); padding:2rem;">Gagal memuat arsip: ${esc(e.message || e)}</div>`;
     });
 }
 

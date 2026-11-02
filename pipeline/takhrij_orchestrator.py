@@ -1348,13 +1348,20 @@ def get_orchestra_stored_records(page=1, limit=20, search="", kitab="", sort_by=
         k_target = normalize_kitab_kode(kitab)
         items = [it for it in items if normalize_kitab_kode(it.get("kitab")) == k_target]
 
+    def get_text(val, default=""):
+        if isinstance(val, dict):
+            return str(val.get("value", default) or "")
+        if val is None:
+            return default
+        return str(val)
+
     if search:
         s = search.lower()
         items = [it for it in items if (
             str(it.get("hadis_id")) == s or
             s in (it.get("kitab") or "").lower() or
             s in str(it.get("no") or "") or
-            s in (it.get("lughah", {}).get("terjemah_presisi") or "").lower() or
+            s in get_text(it.get("lughah", {}).get("terjemah_presisi")).lower() or
             s in (it.get("sanad", {}).get("madar_sanad", {}).get("nama_madar") or "").lower()
         )]
 
@@ -1387,17 +1394,20 @@ def get_orchestra_stored_records(page=1, limit=20, search="", kitab="", sort_by=
         mukhrij_list = it.get("takhrij", {}).get("katalog_mukhrij", [])
         rijal_list = it.get("rijal", {}).get("daftar_perawi", [])
         ks = it.get("syarah_fawaid", {}).get("kitab_syarah_utama", {})
+        terjemah_full = get_text(it.get("lughah", {}).get("terjemah_presisi"))
+        terjemah_singkat = (terjemah_full[:100] + "...") if len(terjemah_full) > 100 else (terjemah_full or "-")
+        status_hukum = get_text(it.get("audit", {}).get("status_hukum_akhir")) or "-"
         summary_list.append({
             "hadis_id": it.get("hadis_id"),
             "kitab": it.get("kitab"),
             "no": it.get("no"),
-            "terjemah_singkat": (it.get("lughah", {}).get("terjemah_presisi", "")[:100] + "..."),
+            "terjemah_singkat": terjemah_singkat,
             "madar": madar_info.get("nama_madar", "-"),
             "thabaqah_madar": madar_info.get("thabaqah", "-"),
             "mukhrij_count": len(mukhrij_list),
             "rijal_count": len(rijal_list),
             "syarah_kitab": ks.get("nama_kitab", "-"),
-            "status_hukum": it.get("audit", {}).get("status_hukum_akhir", "-"),
+            "status_hukum": status_hukum,
             "updated_at": it.get("metadata", {}).get("updated_at", "-")
         })
 
@@ -1523,8 +1533,12 @@ def apply_orchestra_to_master(hadis_id=None):
 
         for rec in targets:
             hid = rec.get("hadis_id")
-            terjemah_baru = normalize_islamic_terms(rec.get("lughah", {}).get("terjemah_presisi") or "")
-            status_hukum = rec.get("audit", {}).get("status_hukum_akhir", "Shahih")
+            t_raw = rec.get("lughah", {}).get("terjemah_presisi")
+            if isinstance(t_raw, dict): t_raw = t_raw.get("value")
+            terjemah_baru = normalize_islamic_terms(t_raw or "")
+            sh_raw = rec.get("audit", {}).get("status_hukum_akhir")
+            if isinstance(sh_raw, dict): sh_raw = sh_raw.get("value")
+            status_hukum = sh_raw or "Shahih"
 
             # Rakit rujukan kitab syarah dan fawaid berstandar turats lengkap
             syarah_data = rec.get("syarah_fawaid", {})
