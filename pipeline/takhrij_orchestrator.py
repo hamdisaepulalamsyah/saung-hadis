@@ -36,7 +36,7 @@ ORCHESTRA_WORKERS = {
         "ar_title": "اللغوي والنحوي",
         "icon": "spell-check",
         "desc": "Menganalisis tarkib i'rab, wazan fi'il/isim shorof, mufrodat syar'i, dan menyusun terjemahan presisi tanpa salah subjek/objek.",
-        "default_model": "ag/gemini-3.8-flash-high"
+        "default_model": "ag/gemini-3.8-flash-medium"
     },
     "mukharrij": {
         "id": "mukharrij",
@@ -44,7 +44,7 @@ ORCHESTRA_WORKERS = {
         "ar_title": "المخرِّج المسند",
         "icon": "book-open",
         "desc": "Menelusuri nomor hadis dan bab pada Kutubut Tis'ah, memetakan jalur mutāba'āt (guru) dan syawāhid (sahabat lain).",
-        "default_model": "ag/gemini-3.8-flash-high"
+        "default_model": "ag/gemini-3.8-flash-medium"
     },
     "rijali": {
         "id": "rijali",
@@ -52,7 +52,7 @@ ORCHESTRA_WORKERS = {
         "ar_title": "الناقد لرجال الحديث",
         "icon": "users",
         "desc": "Membedah setiap perawi dalam sanad: thabaqah, kredibilitas, serta vonis Jarḥ wa Ta'dīl para imam kritikus (Taqrīb al-Tahdhīb & al-Kāshif).",
-        "default_model": "ag/gemini-3.8-flash-high"
+        "default_model": "ag/gemini-3.8-flash-medium"
     },
     "musnid": {
         "id": "musnid",
@@ -60,7 +60,7 @@ ORCHESTRA_WORKERS = {
         "ar_title": "المسْنِد والعلل",
         "icon": "git-merge",
         "desc": "Mendeteksi simpul titik temu perawi poros (Madār al-Ḥadīts sejati) dan merekonstruksi pohon transmisi genealogis.",
-        "default_model": "ag/gemini-3.8-flash-high"
+        "default_model": "ag/gemini-3.8-flash-medium"
     },
     "syarih": {
         "id": "syarih",
@@ -68,7 +68,7 @@ ORCHESTRA_WORKERS = {
         "ar_title": "الشارح الفقيه",
         "icon": "feather",
         "desc": "Menyajikan atribusi kitab syarah lengkap (kitab, pensyarah, juz, bab, halaman), asbābul wurūd, fawā'id fiqhiyyah & adab berstandar Alminasa.ai.",
-        "default_model": "ag/gemini-3.8-flash-high"
+        "default_model": "ag/gemini-3.8-flash-medium"
     },
     "muhaqqiq": {
         "id": "muhaqqiq",
@@ -76,7 +76,7 @@ ORCHESTRA_WORKERS = {
         "ar_title": "المحقِّق الجامع",
         "icon": "shield-check",
         "desc": "Mengaudit keabsahan seluruh data, menentukan derajat keshahihan akhir menurut konsensus ulama, dan mengemas ke arsip.",
-        "default_model": "ag/gemini-3.8-flash-high"
+        "default_model": "ag/gemini-3.8-flash-medium"
     }
 }
 
@@ -1086,14 +1086,14 @@ def orchestrate_single_hadis(hadis_id, custom_models=None):
     )
 
     r_muhaqqiq = {
-        "status_hukum_akhir": field(turats_status_str, f"db:grading:hadis_id={hadis_id}", "turats"),
+        "status_hukum_akhir": field(turats_status_str, f"db:grading:hadis_id={hadis_id}", "db"),
         "status_sanad": field("shahih" if r_rijali.get("semua_terverifikasi") else "hasan", "db:sanad:evaluated", "db"),
-        "status_akhir": field(turats_status_str, f"db:grading:hadis_id={hadis_id}", "turats"),
+        "status_akhir": field(turats_status_str, f"db:grading:hadis_id={hadis_id}", "db"),
         "grading_turats": turats_gradings,
         "penilaian_ulama": penilaian_ulama_text,
         "kesimpulan": field(
             kesimpulan_turats,
-            "turats:consensus:grading", "turats_ground_truth"
+            "db:grading:consensus", "db"
         )
     }
     

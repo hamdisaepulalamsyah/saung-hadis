@@ -11,12 +11,14 @@ Zero hallucination — tidak memanggil LLM sama sekali.
 
 import sqlite3
 import re
+import os
 from typing import Dict, Any, List, Optional
 from collections import defaultdict
 from pipeline.verified_field import field
 from pipeline.build_fts import normalize_arabic
 
-DB_PATH = 'data/saung_master.db'
+ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+DB_PATH = os.path.join(ROOT, 'data', 'saung_master.db')
 
 KITAB_CANONICAL = {
     'bukhari': 'Shahih Bukhari',

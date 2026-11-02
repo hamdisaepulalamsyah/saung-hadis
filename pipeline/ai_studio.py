@@ -37,9 +37,9 @@ def load_config():
         with open(CONFIG_PATH, 'r', encoding='utf-8') as f:
             return json.load(f)
     return {
-        "endpoint": "https://pyxisaja.my.id/v1",
+        "endpoint": "http://127.0.0.1:20128/v1",
         "api_key": "***REMOVED***",
-        "default_model": "ag/gemini-3.5-flash-low",
+        "default_model": "ag/gemini-3.8-flash-medium",
         "timeout_seconds": 90,
         "temperature": 0.2
     }

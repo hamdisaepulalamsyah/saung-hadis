@@ -17,8 +17,8 @@ import re
 from typing import Dict, Any, List, Optional
 from pipeline.verified_field import field
 
-DB_PATH = 'data/saung_master.db'
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+DB_PATH = os.path.join(ROOT, 'data', 'saung_master.db')
 RAWI_BIOS_PATH = os.path.join(ROOT, 'data', 'rawi_bios.json')
 
 _RAWI_BIOS_CACHE = None
@@ -73,9 +73,13 @@ def run_deterministic_naqid(hadis_id: int, con: Optional[sqlite3.Connection] = N
         cur = con.cursor()
         bios = load_rawi_bios()
         
-        cur.execute("""
+        cur.execute("PRAGMA table_info(rawi)")
+        rawi_cols = [c[1] for c in cur.fetchall()]
+        asal_col = "r.asal" if "asal" in rawi_cols else "NULL as asal"
+        
+        cur.execute(f"""
             SELECT s.urutan, s.rawi_id, s.peran, r.kunci, r.nama_ar, r.nama_translit,
-                   r.status_kanonik, r.status_mentah, r.bio, r.bio_sumber, r.data_status, r.asal
+                   r.status_kanonik, r.status_mentah, r.bio, r.bio_sumber, r.data_status, {asal_col}
             FROM sanad s
             LEFT JOIN rawi r ON s.rawi_id = r.id
             WHERE s.hadis_id = ?

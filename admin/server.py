@@ -1070,7 +1070,8 @@ PAGE = r'''<!DOCTYPE html>
       <div style="display:flex; align-items:center; gap:8px; flex:1; min-width:280px;">
         <label style="font-size:12px; font-weight:600; color:var(--ink-secondary); white-space:nowrap;">Pilih Model:</label>
         <select id="orch-global-model-select" onchange="gantiGlobalOrchestraModel(this.value)" style="flex:1; max-width:420px;">
-          <option value="ag/gemini-3.8-flash-high" selected>Gemini 3.8 Flash High (Google Antigravity · Deep Critical Audit)</option>
+          <option value="ag/gemini-3.8-flash-medium" selected>Gemini 3.8 Flash Medium (Google Antigravity · Cepat &amp; Presisi)</option>
+          <option value="ag/gemini-3.8-flash-high">Gemini 3.8 Flash High (Google Antigravity · Deep Critical Audit)</option>
           <option value="ag/claude-sonnet-4-6">Claude Sonnet 4.6 (Anthropic · Sangat Teliti)</option>
           <option value="cbai/deepseek-v4.1-flash">DeepSeek V4.1 Flash (CodeBuddy · Cepat &amp; Presisi)</option>
         </select>
@@ -1088,7 +1089,7 @@ PAGE = r'''<!DOCTYPE html>
     <div id="orch-wrap-kustom" style="display:none; align-items:center; justify-content:space-between; flex-wrap:wrap; gap:8px;">
       <div style="display:flex; align-items:center; gap:6px; flex-wrap:wrap;">
         <span style="font-size:11.5px; font-weight:600; color:var(--mute);">Preset Kustom:</span>
-        <button type="button" class="btn btn-sm" onclick="terapkanPresetOrchestra('rekomendasi')">Gemini 3.8 Flash High (Default)</button>
+        <button type="button" class="btn btn-sm" onclick="terapkanPresetOrchestra('rekomendasi')">Gemini 3.8 Flash Medium (Default)</button>
         <button type="button" class="btn btn-sm" onclick="terapkanPresetOrchestra('sonnet')">Claude Sonnet + DeepSeek</button>
         <button type="button" class="btn btn-sm" onclick="terapkanPresetOrchestra('hemat')">Flash Low (Hemat)</button>
       </div>
@@ -1534,24 +1535,24 @@ let CURRENT_ORCH_DETAIL = null;
 let ORCHESTRA_LIVE_MODELS = null;
 let ORCHESTRA_MODEL_MODE = localStorage.getItem('orch_model_mode') || 'seragam';
 
-// DEFAULT MODEL SELECTIONS (100% cbai/deepseek-v4.1-flash)
+// DEFAULT MODEL SELECTIONS (Gemini 3.8 Flash Medium)
 const ORCHESTRA_DEFAULT_MODELS = {
-  lughawi: "ag/gemini-3.8-flash-high",
-  mukharrij: "ag/gemini-3.8-flash-high",
-  rijali: "ag/gemini-3.8-flash-high",
-  musnid: "ag/gemini-3.8-flash-high",
-  syarih: "ag/gemini-3.8-flash-high",
-  muhaqqiq: "ag/gemini-3.8-flash-high"
+  lughawi: "ag/gemini-3.8-flash-medium",
+  mukharrij: "ag/gemini-3.8-flash-medium",
+  rijali: "ag/gemini-3.8-flash-medium",
+  musnid: "ag/gemini-3.8-flash-medium",
+  syarih: "ag/gemini-3.8-flash-medium",
+  muhaqqiq: "ag/gemini-3.8-flash-medium"
 };
 
 const ORCHESTRA_PRESETS = {
   rekomendasi: {
-    lughawi: "ag/gemini-3.8-flash-high",
-    mukharrij: "ag/gemini-3.8-flash-high",
-    rijali: "ag/gemini-3.8-flash-high",
-    musnid: "ag/gemini-3.8-flash-high",
-    syarih: "ag/gemini-3.8-flash-high",
-    muhaqqiq: "ag/gemini-3.8-flash-high"
+    lughawi: "ag/gemini-3.8-flash-medium",
+    mukharrij: "ag/gemini-3.8-flash-medium",
+    rijali: "ag/gemini-3.8-flash-medium",
+    musnid: "ag/gemini-3.8-flash-medium",
+    syarih: "ag/gemini-3.8-flash-medium",
+    muhaqqiq: "ag/gemini-3.8-flash-medium"
   },
   sonnet: {
     lughawi: "ag/claude-sonnet-4-6",
@@ -1647,7 +1648,7 @@ function terapkanPresetOrchestra(presetKey){
     }
   }
   const labelMap = {
-    rekomendasi: 'Gemini 3.8 Flash High (Deep Audit)',
+    rekomendasi: 'Gemini 3.8 Flash Medium (Cepat & Presisi)',
     sonnet: 'Claude Sonnet + DeepSeek',
     hemat: 'Flash Low (Hemat)'
   };
@@ -1656,7 +1657,8 @@ function terapkanPresetOrchestra(presetKey){
 
 function renderOrchestraModelOptions(modelsData){
   const topRecommended = [
-    { id: "ag/gemini-3.8-flash-high", name: "Gemini 3.8 Flash High (Google · Deep Critical Audit & Manhaj Turats)" },
+    { id: "ag/gemini-3.8-flash-medium", name: "Gemini 3.8 Flash Medium (Google · Cepat & Presisi Turats)" },
+    { id: "ag/gemini-3.8-flash-high", name: "Gemini 3.8 Flash High (Google · Deep Critical Audit)" },
     { id: "cbai/deepseek-v4.1-flash", name: "DeepSeek V4.1 Flash (CodeBuddy · Super Cepat & Akurat)" },
     { id: "ag/claude-sonnet-4-6", name: "Claude Sonnet 4.6 (Anthropic · Sangat Teliti)" },
     { id: "ag/gemini-3.7-flash-high", name: "Gemini 3.7 Flash High (Google · High Reasoning)" },
@@ -1688,7 +1690,7 @@ function renderOrchestraModelOptions(modelsData){
   // Global select
   const gSel = document.getElementById('orch-global-model-select');
   if(gSel){
-    const prevGlobal = localStorage.getItem('orch_global_model') || "ag/gemini-3.8-flash-high";
+    const prevGlobal = localStorage.getItem('orch_global_model') || "ag/gemini-3.8-flash-medium";
     gSel.innerHTML = html;
     gSel.value = prevGlobal;
     gantiGlobalOrchestraModel(prevGlobal);

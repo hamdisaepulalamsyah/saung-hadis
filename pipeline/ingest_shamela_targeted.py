@@ -110,11 +110,22 @@ def build_kitab_hadis_index(kitab_name):
     return index_map
 
 def extract_hadis_number_from_text(body_text):
-    """Mendeteksi nomor hadis dalam teks Arab Shamela."""
-    # Pola: \n١٢٣ -  atau <span id=...>١٢٣ -  atau (١٢٣)
-    m = re.search(r'(?:^|\n|span[^>]*>)\s*([٠-٩]+|[0-9]+)\s*[-–—:]\s*', body_text)
+    """Mendeteksi nomor hadis dalam berbagai variasi format teks Arab Shamela."""
+    # 1. Pola khusus Fatḥ al-Bārī: [الحديث ٢ - أطرافه في: ...]
+    m_fb = re.search(r'\[الحديث\s*([٠-٩]+|[0-9]+)\s*[-–—:]', body_text)
+    if m_fb:
+        return to_int(m_fb.group(1))
+
+    # 2. Pola standar penomoran hadis: \n١٢٣ -  atau \n١٢٣ - حَدَّثَنَا / عَنْ
+    m = re.search(r'(?:^|[\r\n]|span[^>]*>)\s*([٠-٩]+|[0-9]+)\s*[-–—:]\s*(?:حَدَّثَنَا|أَخْبَرَنَا|عَنْ|عن|أن|قال)?', body_text)
     if m:
         return to_int(m.group(1))
+
+    # 3. Pola kurung: (١٢٣) حَدَّثَنَا / عَنْ
+    m_paren = re.search(r'\(([٠-٩]+|[0-9]+)\)\s*(?:حَدَّثَنَا|عَنْ|عن)', body_text)
+    if m_paren:
+        return to_int(m_paren.group(1))
+
     return None
 
 def ingest_book_targeted(book_key, max_pages=None, download_local=True):

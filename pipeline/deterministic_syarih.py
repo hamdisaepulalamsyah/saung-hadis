@@ -18,10 +18,12 @@ Aturan Zero-Hallucination:
 """
 
 import sqlite3
+import os
 from typing import Dict, Any, List, Optional
 from pipeline.verified_field import field
 
-DB_PATH = 'data/saung_master.db'
+ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+DB_PATH = os.path.join(ROOT, 'data', 'saung_master.db')
 
 # Whitelist 4 Kitab Syarah Mu'tamad
 WHITELIST_SYARAH = {
