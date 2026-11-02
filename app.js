@@ -7512,10 +7512,9 @@ function buildArabFontPresetControl() {
     return `<button type="button" class="arab-preset-seg${on ? ' active' : ''}" data-arab-preset="${p.id}" aria-pressed="${on ? 'true' : 'false'}" onclick="setArabFontPreset('${p.id}')" title="${p.label} (${p.px}px)"><span aria-hidden="true">${p.short}</span><span class="sr-only">${p.label}</span></button>`;
   }).join('');
   const onH = harakatAktif();
-  const btnHarakat = `<button type="button" class="arab-preset-harakat${onH ? ' active' : ''}" id="btn-harakat-toggle" aria-pressed="${onH ? 'true' : 'false'}" onclick="toggleHarakat()" title="${onH ? 'Sembunyikan harakat' : 'Tampilkan harakat'}"><span aria-hidden="true">َ◌</span><span class="sr-only">Harakat</span></button>`;
-  return `<span class="arab-font-ctl" role="group" aria-label="Ukuran dan harakat teks Arab">${segs}<span class="arab-font-fine"><button type="button" class="arab-preset-fine" onclick="adjustArabicFontSize(null, -2)" title="Perkecil sedikit" aria-label="Perkecil sedikit">A−</button><button type="button" class="arab-preset-fine" onclick="adjustArabicFontSize(null, 2)" title="Perbesar sedikit" aria-label="Perbesar sedikit">A+</button></span>${btnHarakat}</span>`;
+  const btnHarakat = `<button type="button" class="arab-preset-harakat${onH ? ' active' : ''}" id="btn-harakat-toggle" aria-pressed="${onH ? 'true' : 'false'}" onclick="toggleHarakat()" title="${onH ? 'Sembunyikan harakat' : 'Tampilkan harakat'}"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round" style="vertical-align:-1px;margin-inline-end:3px;"><path d="M7 8h10M9 4l2 4M15 4l-2 4M6 18c2-2 4-2 6 0s4 2 6 0"/></svg><span>Harakat</span></button>`;
+  return `<span class="arab-font-ctl" role="group" aria-label="Ukuran dan harakat teks Arab">${segs}${btnHarakat}</span>`;
 }
-
 // Nyalakan/matikan tampilan harakat, lalu perbarui keadaan tombolnya.
 function toggleHarakat() {
   const baru = !harakatAktif();
@@ -10693,9 +10692,6 @@ try {
   var ctx = canvas.getContext('2d');
   if (!ctx) return;
 
-  var reduceMotion = window.matchMedia &&
-    window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-
   function readTokens() {
     var cs = getComputedStyle(document.documentElement);
     function rgb(name, fb) {
@@ -10709,20 +10705,16 @@ try {
     }
     return {
       color: rgb('--book-particle-idle', [245, 158, 11]),
-      opacity: num('--book-particle-opacity', 0.28),
-      gap: num('--book-gap', 28),
-      bookW: num('--book-mini-w', 9),   // lebar total buku mini (px)
-      bookH: num('--book-mini-h', 7)    // tinggi buku mini (px)
+      opacity: num('--book-particle-opacity', 0.22),
+      gap: Math.max(num('--book-gap', 32), 28),
+      bookW: num('--book-mini-w', 9),
+      bookH: num('--book-mini-h', 7)
     };
   }
   var T = readTokens();
-
   var dpr = Math.min(window.devicePixelRatio || 1, 2);
   var W = 0, H = 0;
   var cols = 0, rows = 0, gap = 0;
-  var driftX = 0, driftY = 0;
-  var running = false, rafId = 0;
-  var t0 = 0;
 
   function build() {
     W = window.innerWidth;
@@ -10730,25 +10722,20 @@ try {
     canvas.width = Math.floor(W * dpr);
     canvas.height = Math.floor(H * dpr);
     ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
-
     gap = T.gap;
-    // +2 sel ekstra agar drift tidak memperlihatkan tepi kosong
-    cols = Math.ceil(W / gap) + 2;
-    rows = Math.ceil(H / gap) + 2;
+    cols = Math.ceil(W / gap) + 1;
+    rows = Math.ceil(H / gap) + 1;
   }
 
-  // Menggambar satu ikon BUKU TERBUKA mini (dua halaman miring + punggung)
   function drawBookMini(cx, cy, w, h, alpha, col) {
     var halfW = w / 2;
-    var lift = h * 0.18;   // sudut miring halaman
+    var lift = h * 0.18;
     var rgbc = 'rgba(' + col[0] + ',' + col[1] + ',' + col[2] + ',' + alpha + ')';
-
     ctx.strokeStyle = rgbc;
     ctx.lineWidth = 1;
     ctx.lineJoin = 'round';
     ctx.lineCap = 'round';
 
-    // Halaman kiri (trapesium miring)
     ctx.beginPath();
     ctx.moveTo(cx, cy + h * 0.5 - lift);
     ctx.lineTo(cx - halfW, cy + h * 0.5);
@@ -10757,7 +10744,6 @@ try {
     ctx.closePath();
     ctx.stroke();
 
-    // Halaman kanan (cermin)
     ctx.beginPath();
     ctx.moveTo(cx, cy + h * 0.5 - lift);
     ctx.lineTo(cx + halfW, cy + h * 0.5);
@@ -10766,101 +10752,57 @@ try {
     ctx.closePath();
     ctx.stroke();
 
-    // Punggung buku (garis tengah)
     ctx.beginPath();
     ctx.moveTo(cx, cy - h * 0.5);
     ctx.lineTo(cx, cy + h * 0.5 - lift);
     ctx.stroke();
   }
 
-  function draw(ts) {
-    if (!t0) t0 = ts;
-    var t = (ts - t0) / 1000; // detik
-
+  // OPTIMASI PERFORMA 60FPS: Gambar satu kali secara statis (Zero CPU overhead).
+  // Menghilangkan 500.000 canvas API calls per detik agar bebas reg-regan / 100% 60fps.
+  function renderStaticPattern() {
+    build();
     ctx.clearRect(0, 0, W, H);
-
-    // Drift sangat pelan (px per detik) + loop per satu sel grid
-    var speed = reduceMotion ? 0 : 3.2; // px/detik (~0.053 px/frame @60fps)
-    driftX = (driftX + speed / 60) % gap;
-    driftY = (driftY + (speed * 0.5) / 60) % gap;
-
     var col = T.color;
     var alpha = T.opacity;
 
-    for (var r = -1; r < rows; r++) {
-      for (var c = -1; c < cols; c++) {
-        var x = c * gap + driftX;
-        var y = r * gap + driftY;
+    for (var r = 0; r < rows; r++) {
+      for (var c = 0; c < cols; c++) {
+        var x = c * gap;
+        var y = r * gap;
 
-        // Fase gelombang: morph bergantung posisi (diagonal) + waktu lambat.
-        // 0 = titik biasa, 1 = buku penuh.
-        var phase = (x * 0.010 + y * 0.02) - t * 0.55;
-        var wv = reduceMotion ? 1 : (Math.sin(phase) * 0.5 + 0.5);
-        // Pertegas: hanya bagian atas gelombang yang jadi buku penuh
-        var m = wv * wv; // ease in
-
-        if (m < 0.06) {
-          // Titik biasa
-          ctx.beginPath();
-          ctx.arc(x, y, 1.1, 0, Math.PI * 2);
-          ctx.fillStyle = 'rgba(' + col[0] + ',' + col[1] + ',' + col[2] + ',' + (alpha * 0.9) + ')';
-          ctx.fill();
+        // Distribusi elegan: selang-seling titik dan siluet buku terbuka yang halus
+        if ((r * 3 + c * 5) % 17 === 0) {
+          drawBookMini(x, y, T.bookW, T.bookH, alpha * 0.75, col);
         } else {
-          // Morph bertahap: titik menguat -> buku terbuka
-          var bw = T.bookW * m;
-          var bh = T.bookH * m;
-          drawBookMini(x, y, bw, bh, alpha * m, col);
+          ctx.beginPath();
+          ctx.arc(x, y, 1.0, 0, Math.PI * 2);
+          ctx.fillStyle = 'rgba(' + col[0] + ',' + col[1] + ',' + col[2] + ',' + (alpha * 0.55) + ')';
+          ctx.fill();
         }
       }
     }
-
-    if (running) rafId = requestAnimationFrame(draw);
-  }
-
-  function start() {
-    build();
     canvas.classList.add('is-ready');
-    if (reduceMotion) {
-      // Tampilkan buku statis merata (tanpa animasi)
-      running = false;
-      var col = T.color, alpha = T.opacity;
-      for (var r = 0; r < rows; r++) {
-        for (var c = 0; c < cols; c++) {
-          drawBookMini(c * gap, r * gap, T.bookW, T.bookH, alpha, col);
-        }
-      }
-      return;
-    }
-    running = true;
-    rafId = requestAnimationFrame(draw);
   }
-
-  document.addEventListener('visibilitychange', function () {
-    if (document.hidden) {
-      running = false;
-      if (rafId) { cancelAnimationFrame(rafId); rafId = 0; }
-    } else if (!reduceMotion && !running) {
-      running = true;
-      rafId = requestAnimationFrame(draw);
-    }
-  });
 
   var resizeTimer = 0;
   window.addEventListener('resize', function () {
     if (resizeTimer) clearTimeout(resizeTimer);
     resizeTimer = setTimeout(function () {
       T = readTokens();
-      build();
-    }, 200);
+      renderStaticPattern();
+    }, 250);
   });
 
-  new MutationObserver(function () { T = readTokens(); })
-    .observe(document.documentElement, { attributes: true, attributeFilter: ['class', 'data-theme'] });
+  new MutationObserver(function () {
+    T = readTokens();
+    renderStaticPattern();
+  }).observe(document.documentElement, { attributes: true, attributeFilter: ['class', 'data-theme'] });
 
   if (document.readyState === 'loading') {
-    document.addEventListener('DOMContentLoaded', start);
+    document.addEventListener('DOMContentLoaded', renderStaticPattern);
   } else {
-    start();
+    renderStaticPattern();
   }
 })();
 

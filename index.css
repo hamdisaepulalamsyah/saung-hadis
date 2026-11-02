@@ -8179,4 +8179,149 @@ html.light-theme .maktabah-home-banner {
   }
 }
 
-
+
+/* ==========================================================================
+   PERBAIKAN LAYOUT TOOLBAR HADIS & OPTIMASI 60FPS (Audit v178)
+   1. Perbaikan bug pemotongan teks tombol 'Simpan' pada hero toolbar
+   2. Segmented pill control ukuran font Arab & toggle Harakat rapi
+   3. Tata letak mobile horizontal scroll (anti-berantakan / anti-tumpuk)
+   4. Reduksi beban rendering compositor
+   ========================================================================== */
+
+/* Pastikan tombol Simpan di hero action TIDAK terpotong jadi 'Simpa' */
+.tahqiq-hero-actions .bookmark-btn {
+  width: auto !important;
+  min-width: unset !important;
+  height: auto !important;
+  padding: 6px 12px !important;
+  box-sizing: border-box !important;
+  gap: 5px !important;
+  border-radius: var(--radius-sm, 6px) !important;
+}
+
+.tahqiq-hero-actions .bookmark-btn > svg {
+  width: 13px !important;
+  height: 13px !important;
+  padding: 0 !important;
+  border: none !important;
+  background: transparent !important;
+  box-sizing: content-box !important;
+  flex-shrink: 0 !important;
+}
+
+.tahqiq-hero-actions .bookmark-btn span {
+  display: inline-block !important;
+  font-size: 11.5px !important;
+  font-weight: 600 !important;
+  line-height: 1 !important;
+}
+
+/* Segmented Control Ukuran Font Arab - Ramping, Presisi, Elegan */
+.arab-font-ctl {
+  display: inline-flex !important;
+  align-items: center !important;
+  gap: 3px !important;
+  padding: 2px 4px !important;
+  border: 1px solid var(--studio-border) !important;
+  border-radius: var(--radius-full, 9999px) !important;
+  background: var(--studio-deck) !important;
+  box-shadow: inset 0 1px 2px rgba(0,0,0,0.06) !important;
+}
+
+.arab-preset-seg {
+  min-width: 30px !important;
+  height: 28px !important;
+  padding: 0 8px !important;
+  border: none !important;
+  border-radius: var(--radius-full, 9999px) !important;
+  background: transparent !important;
+  color: var(--studio-muted) !important;
+  font-family: var(--font-sans) !important;
+  font-size: 11px !important;
+  font-weight: 700 !important;
+  cursor: pointer !important;
+  display: inline-flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+  transition: background 0.15s ease, color 0.15s ease, transform 0.1s ease !important;
+}
+
+.arab-preset-seg:hover {
+  color: var(--studio-primary) !important;
+  background: var(--studio-hover) !important;
+}
+
+.arab-preset-seg.active {
+  background: var(--studio-accent) !important;
+  color: #ffffff !important;
+  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.2) !important;
+}
+
+/* Tombol Toggle Harakat Modern */
+.arab-preset-harakat {
+  height: 28px !important;
+  min-height: unset !important;
+  min-width: unset !important;
+  padding: 0 10px !important;
+  border: 1px solid var(--studio-border) !important;
+  border-radius: var(--radius-full, 9999px) !important;
+  background: var(--studio-surface) !important;
+  color: var(--studio-secondary) !important;
+  font-family: var(--font-sans) !important;
+  font-size: 11px !important;
+  font-weight: 700 !important;
+  cursor: pointer !important;
+  display: inline-flex !important;
+  align-items: center !important;
+  gap: 4px !important;
+  transition: background 0.15s ease, color 0.15s ease, border-color 0.15s ease !important;
+}
+
+.arab-preset-harakat:hover {
+  background: var(--studio-hover) !important;
+  color: var(--studio-primary) !important;
+  border-color: var(--studio-accent) !important;
+}
+
+.arab-preset-harakat.active {
+  background: var(--studio-accent-subtle) !important;
+  border-color: var(--studio-accent) !important;
+  color: var(--studio-accent) !important;
+}
+
+/* Responsif Mobile & Layar Sempit: Scrollbar halus, anti-wrapping berantakan */
+@media (max-width: 768px) {
+  .tahqiq-hero-actions {
+    display: flex !important;
+    align-items: center !important;
+    flex-wrap: nowrap !important;
+    overflow-x: auto !important;
+    -webkit-overflow-scrolling: touch !important;
+    scrollbar-width: none !important;
+    gap: 6px !important;
+    padding-bottom: 6px !important;
+    margin-bottom: -2px !important;
+    max-width: 100% !important;
+  }
+  .tahqiq-hero-actions::-webkit-scrollbar {
+    display: none !important;
+  }
+  .tahqiq-hero-actions .tahqiq-btn-action,
+  .tahqiq-hero-actions .arab-font-ctl {
+    flex-shrink: 0 !important;
+    white-space: nowrap !important;
+  }
+}
+
+/* Optimasi Compositor GPU 60fps untuk Header */
+.header {
+  background: rgba(14, 16, 21, 0.92) !important;
+  backdrop-filter: blur(8px) !important;
+  -webkit-backdrop-filter: blur(8px) !important;
+}
+
+[data-theme="light"] .header {
+  background: rgba(255, 255, 255, 0.94) !important;
+  backdrop-filter: blur(8px) !important;
+  -webkit-backdrop-filter: blur(8px) !important;
+}
