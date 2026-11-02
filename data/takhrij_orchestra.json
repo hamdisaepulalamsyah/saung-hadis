@@ -385,7 +385,9 @@
     "metadata": {
       "updated_at": "2026-10-06 14:55:32",
       "total_research_time": 51.03
-    }
+    },
+    "status": "legacy_unverified",
+    "siap_publikasi": false
   },
   "2": {
     "hadis_id": 2,
@@ -728,7 +730,9 @@
     "metadata": {
       "updated_at": "2026-10-06 14:56:30",
       "total_research_time": 57.05
-    }
+    },
+    "status": "legacy_unverified",
+    "siap_publikasi": false
   },
   "3": {
     "hadis_id": 3,
@@ -955,7 +959,9 @@
     "metadata": {
       "updated_at": "2026-10-06 14:57:36",
       "total_research_time": 64.93
-    }
+    },
+    "status": "legacy_unverified",
+    "siap_publikasi": false
   },
   "4": {
     "hadis_id": 4,
@@ -1317,7 +1323,9 @@
     "metadata": {
       "updated_at": "2026-10-06 14:58:35",
       "total_research_time": 58.01
-    }
+    },
+    "status": "legacy_unverified",
+    "siap_publikasi": false
   },
   "5": {
     "hadis_id": 5,
@@ -1581,7 +1589,9 @@
     "metadata": {
       "updated_at": "2026-10-06 14:59:31",
       "total_research_time": 54.26
-    }
+    },
+    "status": "legacy_unverified",
+    "siap_publikasi": false
   },
   "6": {
     "hadis_id": 6,
@@ -1878,7 +1888,9 @@
     "metadata": {
       "updated_at": "2026-10-06 16:25:26",
       "total_research_time": 378.65
-    }
+    },
+    "status": "legacy_unverified",
+    "siap_publikasi": false
   },
   "7": {
     "hadis_id": 7,
@@ -2179,7 +2191,9 @@
     "metadata": {
       "updated_at": "2026-10-06 16:31:20",
       "total_research_time": 53.47
-    }
+    },
+    "status": "legacy_unverified",
+    "siap_publikasi": false
   },
   "8": {
     "hadis_id": 8,
@@ -2496,7 +2510,9 @@
     "metadata": {
       "updated_at": "2026-10-06 16:51:43",
       "total_research_time": 45.65
-    }
+    },
+    "status": "legacy_unverified",
+    "siap_publikasi": false
   },
   "9": {
     "hadis_id": 9,
@@ -2841,7 +2857,9 @@
     "metadata": {
       "updated_at": "2026-10-06 16:52:44",
       "total_research_time": 54.01
-    }
+    },
+    "status": "legacy_unverified",
+    "siap_publikasi": false
   },
   "10": {
     "hadis_id": 10,
@@ -3133,7 +3151,9 @@
     "metadata": {
       "updated_at": "2026-10-06 16:53:38",
       "total_research_time": 52.56
-    }
+    },
+    "status": "legacy_unverified",
+    "siap_publikasi": false
   },
   "11": {
     "hadis_id": 11,
@@ -3464,7 +3484,9 @@
     "metadata": {
       "updated_at": "2026-10-06 16:54:27",
       "total_research_time": 48.78
-    }
+    },
+    "status": "legacy_unverified",
+    "siap_publikasi": false
   },
   "12": {
     "hadis_id": 12,
@@ -3761,7 +3783,9 @@
     "metadata": {
       "updated_at": "2026-10-06 16:55:14",
       "total_research_time": 45.85
-    }
+    },
+    "status": "legacy_unverified",
+    "siap_publikasi": false
   },
   "13": {
     "hadis_id": 13,
@@ -4079,7 +4103,9 @@
     "metadata": {
       "updated_at": "2026-10-06 16:56:04",
       "total_research_time": 48.31
-    }
+    },
+    "status": "legacy_unverified",
+    "siap_publikasi": false
   },
   "14": {
     "hadis_id": 14,
@@ -4386,7 +4412,9 @@
     "metadata": {
       "updated_at": "2026-10-06 16:56:54",
       "total_research_time": 45.58
-    }
+    },
+    "status": "legacy_unverified",
+    "siap_publikasi": false
   },
   "15": {
     "hadis_id": 15,
@@ -4686,7 +4714,9 @@
     "metadata": {
       "updated_at": "2026-10-06 16:57:45",
       "total_research_time": 49.95
-    }
+    },
+    "status": "legacy_unverified",
+    "siap_publikasi": false
   },
   "16": {
     "hadis_id": 16,
@@ -4958,7 +4988,9 @@
     "metadata": {
       "updated_at": "2026-10-06 16:58:29",
       "total_research_time": 42.86
-    }
+    },
+    "status": "legacy_unverified",
+    "siap_publikasi": false
   },
   "17": {
     "hadis_id": 17,
@@ -5317,7 +5349,9 @@
     "metadata": {
       "updated_at": "2026-10-06 16:59:27",
       "total_research_time": 57.2
-    }
+    },
+    "status": "legacy_unverified",
+    "siap_publikasi": false
   },
   "18": {
     "hadis_id": 18,
@@ -5618,7 +5652,9 @@
     "metadata": {
       "updated_at": "2026-10-06 17:00:17",
       "total_research_time": 48.82
-    }
+    },
+    "status": "legacy_unverified",
+    "siap_publikasi": false
   },
   "19": {
     "hadis_id": 19,
@@ -5919,7 +5955,9 @@
     "metadata": {
       "updated_at": "2026-10-06 17:01:15",
       "total_research_time": 52.58
-    }
+    },
+    "status": "legacy_unverified",
+    "siap_publikasi": false
   },
   "20": {
     "hadis_id": 20,
@@ -6253,7 +6291,9 @@
     "metadata": {
       "updated_at": "2026-10-06 17:02:08",
       "total_research_time": 52.3
-    }
+    },
+    "status": "legacy_unverified",
+    "siap_publikasi": false
   },
   "21": {
     "hadis_id": 21,
@@ -6559,7 +6599,9 @@
     "metadata": {
       "updated_at": "2026-10-06 17:02:59",
       "total_research_time": 49.68
-    }
+    },
+    "status": "legacy_unverified",
+    "siap_publikasi": false
   },
   "22": {
     "hadis_id": 22,
@@ -6868,7 +6910,9 @@
     "metadata": {
       "updated_at": "2026-10-06 17:03:53",
       "total_research_time": 52.56
-    }
+    },
+    "status": "legacy_unverified",
+    "siap_publikasi": false
   },
   "23": {
     "hadis_id": 23,
@@ -7193,7 +7237,9 @@
     "metadata": {
       "updated_at": "2026-10-06 17:04:45",
       "total_research_time": 51.12
-    }
+    },
+    "status": "legacy_unverified",
+    "siap_publikasi": false
   },
   "24": {
     "hadis_id": 24,
@@ -7621,6 +7667,8 @@
     "metadata": {
       "updated_at": "2026-10-06 17:40:41",
       "total_research_time": 315.16
-    }
+    },
+    "status": "legacy_unverified",
+    "siap_publikasi": false
   }
 }

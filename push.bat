@@ -1,26 +1,36 @@
 @echo off
-echo ======================================================
-echo   MENGUNGGAH PEMBARUAN SAUNG HADIS KE GITHUB (ONLINE)  
-echo ======================================================
+chcp 65001 > nul
+set "PATH=C:\Program Files\Git\cmd;C:\Program Files\Git\ucrt64\bin;%PATH%"
+title Update Saung Hadis ke Vercel (GitHub)
+cls
+echo ====================================================================
+echo      UPDATE WEBSITE SAUNG HADIS KE HOSTING VERCEL / GITHUB
+echo ====================================================================
 echo.
-echo Menambahkan file kode dan aset baru...
-git add index.html index.css tokens.css manifest.json app.js parallel_index.js test_takhrij_engine.js test_perawi_engine.js searchWorker.js sw.js rawi_bios.js rawi_bios.json status.json hadis_search_index_slim.json hadis_search_index_slim.js hadis_search_fts.js chunks/chunk_*.json chunks/chunk_*.js AGENTS.md brand/ push.bat
+cd /d "C:\Users\Kamila\Workspace_Hamdi\projects\saung-hadis"
 
+echo [1/2] Memeriksa commit pembaruan yang siap diunggah:
+git log -1 --oneline
 echo.
-echo Membuat commit perubahan...
-git commit -m "feat(perawi): perbaikan komprehensif ensiklopedia & profil perawi, multi-index biografi, jarh wa ta'dil, guru/murid & sinkronisasi dataset 20.446 perawi"
 
+echo [2/2] Mengirim commit ke GitHub (branch: main)...
+echo       Jika muncul jendela browser, silakan klik tombol 'Authorize'.
 echo.
-echo Mengirim ke GitHub (branch: main)...
 git push origin main
-if %errorlevel% neq 0 (
-    echo.
-    echo Mencoba mengirim ke branch master...
-    git push origin master
-)
 
+if %errorlevel% equ 0 (
+    echo.
+    echo ====================================================================
+    echo  BERHASIL! 
+    echo  Commit terbaru sudah terkirim ke GitHub.
+    echo  Vercel otomatis memperbarui saunghadis.com dalam 1-2 menit!
+    echo ====================================================================
+) else (
+    echo.
+    echo ====================================================================
+    echo  Pengiriman belum selesai. 
+    echo  Pastikan Bos sudah mengizinkan / authorize di browser.
+    echo ====================================================================
+)
 echo.
-echo ======================================================
-echo Selesai! Web Anda akan daring kembali dalam 1-2 menit.
-echo ======================================================
 pause

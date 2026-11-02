@@ -2504,7 +2504,7 @@ function renderOrchModalContent(tab){
             </div>
           `).join('') : `
             <div style="background:var(--surface-subtle); border:1px solid var(--border); border-radius:8px; padding:12px; font-size:12px; color:var(--ink-secondary);">
-              ${esc(au.penilaian_ulama || 'Berdasarkan penelusuran sanad dan status korpus induk Kutubut Tis'ah.')}
+              ${esc(au.penilaian_ulama || "Berdasarkan penelusuran sanad dan status korpus induk Kutubut Tis'ah.")}
             </div>
           `}
         </div>
