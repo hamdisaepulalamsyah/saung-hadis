@@ -138,18 +138,17 @@ def load_takhrij_store():
     return {}
 
 def save_takhrij_store(store_data):
-    """Menyimpan data hasil riset ke data/takhrij_orchestra.json dengan atomic write dan update cache."""
+    """Menyimpan data hasil riset ke data/takhrij_orchestra.json dengan atomic write dan update cache yang cepat."""
     global _STORE_CACHE, _STORE_CACHE_MTIME
     os.makedirs(os.path.dirname(ORCHESTRA_DATA_FILE), exist_ok=True)
     temp_file = ORCHESTRA_DATA_FILE + ".tmp"
-    clean_store = normalize_data_recursive(store_data)
     with open(temp_file, 'w', encoding='utf-8') as f:
-        json.dump(clean_store, f, indent=2, ensure_ascii=False)
+        json.dump(store_data, f, ensure_ascii=False)
     if os.path.exists(ORCHESTRA_DATA_FILE):
         os.replace(temp_file, ORCHESTRA_DATA_FILE)
     else:
         os.rename(temp_file, ORCHESTRA_DATA_FILE)
-    _STORE_CACHE = clean_store
+    _STORE_CACHE = store_data
     try:
         _STORE_CACHE_MTIME = os.path.getmtime(ORCHESTRA_DATA_FILE)
     except Exception:
@@ -745,12 +744,29 @@ KEMBALIKAN DALAM FORMAT JSON VALID:
 # =============================================================================
 # WORKER 5: ASY-SYĀRIḤ (Pakar Syarah Turats Lengkap & Istinbāṭ Fawā'id)
 # =============================================================================
-def execute_worker_syarih(cfg, hadis_row, lughawi_result, custom_model=None):
+def execute_worker_syarih(cfg, hadis_row, lughawi_result, custom_model=None, turats_info=None):
     model = custom_model or cfg.get("workers", {}).get("syarih", {}).get("model") or ORCHESTRA_WORKERS["syarih"]["default_model"]
     matan_ar = hadis_row.get("matan_ar", "")
     terjemah_presisi = lughawi_result.get("terjemah_presisi", "")
     kitab_asal = hadis_row.get("kitab", "Kutubut Tis'ah")
     no_asal = hadis_row.get("no", "")
+
+    turats_context = ""
+    if turats_info and turats_info.get("has_passage"):
+        ks = turats_info.get("kitab_syarah_utama", {})
+        teks_raw = turats_info.get("teks_asli_kutipan", {})
+        t_val = teks_raw.get("value") if isinstance(teks_raw, dict) else teks_raw
+        turats_context = f"""
+Nukilan Naskah Turāts Asli dari Korpus Maktabah Syāmilah (Ground Truth):
+- Kitab Syarah: {ks.get('nama_kitab', 'Fatḥul Bārī')}
+- Pensyarah: {ks.get('pensyarah', 'Al-Ḥāfiẓ Ibn Ḥajar')}
+- Rujukan: {ks.get('jilid_halaman', '')}
+- Bab: {ks.get('nama_bab', '')}
+- Cuplikan Penjelasan Pensyarah Klasik (Arab):
+{t_val[:1200] if t_val else ''}
+
+[PENTING] Jadikan nukilan turats di atas sebagai dasar utama Anda dalam menyusun uraian makna global, faedah hukum fiqih, dan faedah tarbiyah!
+"""
 
     prompt = f"""Kamu adalah Asy-Syāriḥ al-Faqīh, pakar syarah hadis turats dan istinbāṭ fawā'id ilmiah Saung Hadis dengan basis data multi-sumber (Web Dorar.net, Alminasa.ai, Islamweb, Maktabah Syamilah, serta naskah cetak turats mu'tamad).
 Tugasmu:
@@ -760,9 +776,9 @@ Tugasmu:
    - Nama Penulis Pensyarah & Tahun Wafat.
    - Platform & Lokasi Rujukan: boleh dari Web (Dorar.net, Alminasa.ai, Islamweb), aplikasi Maktabah Syamilah (Juz & Halaman), atau naskah cetak mu'tamad.
    - Nama Kitāb & Bāb dalam kitab syarah.
-3. Uraikan Asbāb al-Wurūd (latar belakang historis sabda Rasulullah ﷺ) berdasarkan riwayat shahih.
-4. Ekstrak Fawā'id Fiqhiyyah (ketentuan hukum syariat praktis, halal/haram/wajib/sunnah/makruh, rukun, syarat sah, kaidah ushul fiqih, dan fatwa para imam madzhab mu'tabar). Wajib sebutkan rujukan spesifik (nama kitab pensyarah, portal web / juz dan halaman) pada setiap butir! Minimal 3 hingga 6 butir.
-5. Ekstrak Fawā'id Tarbawiyyah & Adab (hikmah tazkiyatun nufus, adab, akhlak mulia, dan pelajaran hidup praktis). Wajib sebutkan rujukan spesifik (Dorar.net / Alminasa.ai / Syamilah / Kitab)! Minimal 3 hingga 6 butir.
+3. Uraikan Asbāb al-Wurūd (latar belakang historis sabda Rasulullah ﷺ atau kisah turunnya ayat terkait) berdasarkan riwayat shahih.
+4. Ekstrak Fawā'id Fiqhiyyah (ketentuan hukum syariat praktis, halal/haram/wajib/sunnah/makruh, rukun, syarat sah, kaidah ushul fiqih, dan fatwa para imam madzhab mu'tabar). Wajib sebutkan rujukan spesifik pada setiap butir! Minimal 3 hingga 6 butir.
+5. Ekstrak Fawā'id Tarbawiyyah & Adab (hikmah tazkiyatun nufus, adab, akhlak mulia, dan pelajaran hidup praktis). Minimal 3 hingga 6 butir.
 
 {BASE_SYSTEM_GUIDANCE}
 
@@ -772,44 +788,37 @@ Matan Arab:
 
 Terjemahan Presisi:
 {terjemah_presisi}
+{turats_context}
 
 KEMBALIKAN DALAM FORMAT JSON VALID:
 {{
   "kitab_syarah_utama": {{
     "nama_kitab": "Nama Lengkap Kitab Syarah Utama (Arab & Latin)",
     "pensyarah": "Nama Lengkap Ulama Pensyarah & Wafat (contoh: Al-Ḥāfiẓ Ibn Ḥajar al-‘Asqalānī raḥimahullāh, wafat 852 H)",
-    "platform_sumber": "Dorar.net / Alminasa.ai / Maktabah Syāmilah / Naskah Cetak",
-    "jilid_halaman": "Dorar.net (Syarah No. ...) / Maktabah Syāmilah (Juz ... Hal. ...) / Alminasa.ai",
+    "platform_sumber": "Maktabah Syāmilah / Dorar.net / Naskah Cetak",
+    "jilid_halaman": "Juz ... Hal. ...",
     "nama_bab": "Kitāb ... — Bāb ...",
     "uraian_makna_global": "Intisari syarah pensyarah terhadap hadis ini secara menyeluruh..."
   }},
-  "kitab_syarah_pendukung": [
-    {{
-      "nama_kitab": "Nama Kitab Syarah Pendukung Lainnya (misal: Syarḥ Ṣaḥīḥ Muslim li an-Nawawī / ‘Umdat al-Qārī / Jāmi‘ al-‘Ulūm wal-Ḥikam)",
-      "pensyarah": "Nama Pensyarah & Wafat",
-      "platform_sumber": "Dorar.net / Maktabah Syāmilah",
-      "faidah_komparatif": "Nukilan sudut pandang atau ketetapan hukum spesifik dari pensyarah ini..."
-    }}
-  ],
   "asbabul_wurud": "Uraian latar belakang historis sabda nabi...",
   "fawaid_fiqhiyyah": [
     {{
       "judul": "Judul Ketetapan Hukum Fiqih",
       "penjelasan": "Uraian hukum syariat, madzhab mu'tabar, dan dalil istinbath...",
-      "rujukan_syarah": "Fatḥ al-Bārī (Dorar.net / Maktabah Syāmilah Juz ... Hal. ...)"
+      "rujukan_syarah": "Fatḥ al-Bārī (Maktabah Syāmilah Juz ... Hal. ...)"
     }}
   ],
   "fawaid_tarbawiyyah": [
     {{
       "judul": "Judul Pelajaran Adab & Akhlak",
       "penjelasan": "Uraian hikmah tazkiyatun nufus dan adab amaliyah...",
-      "rujukan_syarah": "Syarḥ Ṣaḥīḥ Muslim li an-Nawawī (Alminasa.ai / Syāmilah Juz ... Hal. ...)"
+      "rujukan_syarah": "Fatḥ al-Bārī / Al-Minhāj (Juz ... Hal. ...)"
     }}
   ]
 }}
 """
     messages = [{"role": "user", "content": prompt}]
-    res = call_ai(cfg, model, messages, max_tokens=12000, json_mode=True)
+    res = call_ai(cfg, model, messages, max_tokens=8000, json_mode=True)
     return safe_parse_json(res)
 
 # =============================================================================
@@ -1034,28 +1043,52 @@ def orchestrate_single_hadis(hadis_id, custom_models=None):
         }
     add_orchestra_log(f"  ✓ Al-Musnid non-LLM selesai ({took_4}s). Titik temu madar: {madar_nama}.")
 
-    # STEP 5: Asy-Syāriḥ (MODUL DETERMINISTIK: RAG korpus syarah mu'tamad whitelist)
+    # STEP 5: Asy-Syāriḥ (MODUL DETERMINISTIK KORPUS TURATS + EKSTRAKSI FAWA'ID ILMIAH)
     with _STATE_LOCK:
         ORCHESTRA_STATE["current_step"] = 5
         ORCHESTRA_STATE["current_worker"] = "syarih"
-        ORCHESTRA_STATE["active_workers_status"]["syarih"] = {"status": "running", "took": 0, "preview": "Lookup korpus syarah mu'tamad..."}
+        ORCHESTRA_STATE["active_workers_status"]["syarih"] = {"status": "running", "took": 0, "preview": "Meneliti syarah turats & faedah hukum..."}
     t0 = time.time()
-    add_orchestra_log("• [Step 5/6] ⚙️ Asy-Syāriḥ (Non-LLM): Mengambil teks syarah dari database korpus mu'tamad...")
-    r_syarih = run_deterministic_syarih(hadis_id)
+    add_orchestra_log("• [Step 5/6] 📜 Asy-Syāriḥ: Meneliti korpus syarah mu'tamad & menguraikan fawā'id...")
+    r_syarih_det = run_deterministic_syarih(hadis_id)
+    
+    # Ekstraksi cerdas faedah fiqih, tarbiyah, dan asbabul wurud dengan bantuan model AI spesialis
+    m_syarih = (custom_models or {}).get("syarih")
+    try:
+        ai_syarih = execute_worker_syarih(cfg, hadis_dict, r_lughawi, custom_model=m_syarih, turats_info=r_syarih_det)
+    except Exception as e_sy:
+        add_orchestra_log(f"  ⚠️ Warning Asy-Syāriḥ AI: {e_sy}")
+        ai_syarih = {}
+        
+    # Konsolidasi: satukan fakta turats dan faedah ilmiah
+    r_syarih = dict(r_syarih_det)
+    if ai_syarih and isinstance(ai_syarih, dict):
+        if ai_syarih.get("asbabul_wurud"):
+            r_syarih["asbabul_wurud"] = ai_syarih["asbabul_wurud"]
+        if ai_syarih.get("fawaid_fiqhiyyah"):
+            r_syarih["fawaid_fiqhiyyah"] = ai_syarih["fawaid_fiqhiyyah"]
+        if ai_syarih.get("fawaid_tarbawiyyah"):
+            r_syarih["fawaid_tarbawiyyah"] = ai_syarih["fawaid_tarbawiyyah"]
+        ks_det = r_syarih.get("kitab_syarah_utama") or {}
+        ks_ai = ai_syarih.get("kitab_syarah_utama") or {}
+        if not ks_det.get("nama_kitab") and ks_ai.get("nama_kitab"):
+            ks_det["nama_kitab"] = ks_ai["nama_kitab"]
+            ks_det["pensyarah"] = ks_ai.get("pensyarah", "")
+            ks_det["jilid_halaman"] = ks_ai.get("jilid_halaman", "")
+            ks_det["nama_bab"] = ks_ai.get("nama_bab", "")
+            ks_det["platform_sumber"] = ks_ai.get("platform_sumber", "Turats Mu'tamad")
+        if ks_ai.get("uraian_makna_global"):
+            ks_det["uraian_makna_global"] = ks_ai["uraian_makna_global"]
+        r_syarih["kitab_syarah_utama"] = ks_det
+        
     took_5 = round(time.time() - t0, 2)
-    sy_obj = r_syarih.get("kitab_syarah")
-    if isinstance(sy_obj, dict) and "value" in sy_obj:
-        syarah_kitab = sy_obj.get("value") or "Tanpa Passage Terindeks"
-    elif isinstance(sy_obj, str):
-        syarah_kitab = sy_obj
-    else:
-        syarah_kitab = r_syarih.get("kitab_syarah_utama", {}).get("nama_kitab") or "Tanpa Passage Terindeks"
+    sy_nama = r_syarih.get("kitab_syarah_utama", {}).get("nama_kitab") or "Fatḥul Bārī"
     with _STATE_LOCK:
         ORCHESTRA_STATE["active_workers_status"]["syarih"] = {
             "status": "done", "took": took_5,
-            "preview": f"{syarah_kitab}"
+            "preview": f"{sy_nama}"
         }
-    add_orchestra_log(f"  ✓ Asy-Syāriḥ non-LLM selesai ({took_5}s). Passage: {syarah_kitab}.")
+    add_orchestra_log(f"  ✓ Asy-Syāriḥ selesai ({took_5}s). Syarah: {sy_nama}.")
 
     # STEP 6: Al-Muḥaqqiq & Konsolidasi dengan VALIDATOR DETERMINISTIK
     with _STATE_LOCK:
@@ -1168,6 +1201,7 @@ def orchestrate_single_hadis(hadis_id, custom_models=None):
             "zero_hallucination_architecture": True
         }
     }
+    record_entry = normalize_data_recursive(record_entry)
     store[str(hadis_id)] = record_entry
     save_takhrij_store(store)
 

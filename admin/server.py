@@ -2255,13 +2255,21 @@ function renderOrchModalContent(tab){
     let syawahid = unwrapArray(t.syawahid);
     if(syawahid.length === 0 && t.syawahid_field) syawahid = unwrapArray(t.syawahid_field);
 
+    kList = Array.isArray(kList) ? kList : [];
+    mutabaat = Array.isArray(mutabaat) ? mutabaat : [];
+    syawahid = Array.isArray(syawahid) ? syawahid : [];
+
+    const kLen = kList.length;
+    const mLen = mutabaat.length;
+    const sLen = syawahid.length;
+
     html = `
       <div style="margin-bottom:16px;">
         <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:8px;">
-          <h4 style="margin:0; font-size:13px; font-weight:700; color:var(--ink);">Daftar Mukhrij di Kutubut Tis'ah (${kList.length} Kitab):</h4>
-          <span class="badge-status ok" style="font-size:11px; font-family:var(--font-mono);">${kList.length} Kitab Rujukan</span>
+          <h4 style="margin:0; font-size:13px; font-weight:700; color:var(--ink);">Daftar Mukhrij di Kutubut Tis'ah (${kLen} Kitab):</h4>
+          <span class="badge-status ok" style="font-size:11px; font-family:var(--font-mono);">${kLen} Kitab Rujukan</span>
         </div>
-        ${kList.length > 0 ? `
+        ${kLen > 0 ? `
           <div style="display:grid; grid-template-columns:repeat(auto-fit, minmax(230px, 1fr)); gap:8px;">
             ${kList.map(k => `
               <div style="border:1px solid var(--border); border-radius:8px; padding:10px 12px; background:var(--surface);">
@@ -2279,11 +2287,11 @@ function renderOrchModalContent(tab){
 
       <div style="margin-bottom:16px;">
         <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:8px;">
-          <h4 style="margin:0; font-size:13px; font-weight:700; color:var(--ink);">Jalur Mutāba'āt (${mutabaat.length} Riwayat Pendukung Guru):</h4>
-          <span class="badge-status" style="font-size:11px; font-family:var(--font-mono);">${mutabaat.length} Jalur Guru</span>
+          <h4 style="margin:0; font-size:13px; font-weight:700; color:var(--ink);">Jalur Mutāba'āt (${mLen} Riwayat Pendukung Guru):</h4>
+          <span class="badge-status" style="font-size:11px; font-family:var(--font-mono);">${mLen} Jalur Guru</span>
         </div>
         <div style="display:flex; flex-direction:column; gap:8px;">
-          ${(mutabaat.length > 0) ? mutabaat.map(m => `
+          ${(mLen > 0) ? mutabaat.map(m => `
             <div style="background:var(--surface); border:1px solid var(--border); border-radius:8px; padding:10px 14px; display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:8px;">
               <div style="display:flex; align-items:center; gap:8px; font-size:12.5px;">
                 <span style="font-weight:700; color:var(--ink);">${esc(m.perawi_murid || m.guru || '-')}</span>
@@ -2298,11 +2306,11 @@ function renderOrchModalContent(tab){
 
       <div>
         <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:8px;">
-          <h4 style="margin:0; font-size:13px; font-weight:700; color:var(--ink);">Jalur Syawāhid (${syawahid.length} Riwayat Penguat Sahabat Lain):</h4>
-          <span class="badge-status ok" style="font-size:11px; font-family:var(--font-mono);">${syawahid.length} Sahabat Penguat</span>
+          <h4 style="margin:0; font-size:13px; font-weight:700; color:var(--ink);">Jalur Syawāhid (${sLen} Riwayat Penguat Sahabat Lain):</h4>
+          <span class="badge-status ok" style="font-size:11px; font-family:var(--font-mono);">${sLen} Sahabat Penguat</span>
         </div>
         <div style="display:flex; flex-direction:column; gap:8px;">
-          ${(syawahid.length > 0) ? syawahid.map(s => {
+          ${(sLen > 0) ? syawahid.map(s => {
             const shb = typeof s === 'string' ? s : (s.sahabat || s.nama || '-');
             const ktb = typeof s === 'string' ? '' : (s.kitab_rujukan || (s.kitab ? s.kitab + ' No. ' + s.no : ''));
             const mkn = typeof s === 'string' ? '' : (s.ringkasan_makna || s.cuplikan || s.matan || '');
@@ -2411,12 +2419,12 @@ function renderOrchModalContent(tab){
       </div>
     `;
   } else if(tab === 'syarah'){
-    const sy = rec.syarah_fawaid || {};
+    const sy = rec.syarah_fawaid || rec.syarih || {};
     const ks = unwrap(sy.kitab_syarah_utama) || {};
     const fFiqih = unwrapArray(sy.fawaid_fiqhiyyah);
     const fTarbiyah = unwrapArray(sy.fawaid_tarbawiyyah);
-    const platf = ks.platform_sumber || 'Turāts Mu\'tamad';
-    const kutipanAr = ks.kutipan_arab || ks.teks_kutipan_ar || '';
+    const platf = ks.platform_sumber || 'Maktabah Syāmilah (Turāts Mu\'tamad)';
+    const kutipanAr = ks.kutipan_arab || ks.teks_kutipan_ar || (sy.teks_asli_kutipan ? unwrap(sy.teks_asli_kutipan) : '');
     html = `
       <div style="background:var(--surface); border:1px solid var(--border); border-radius:10px; padding:16px; margin-bottom:14px;">
         <div style="display:flex; justify-content:space-between; align-items:flex-start; flex-wrap:wrap; gap:8px;">
