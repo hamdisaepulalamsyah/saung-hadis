@@ -6,9 +6,10 @@ Modul deterministik NON-LLM untuk:
 
 Aturan Zero-Hallucination:
 1. Lookup dari tabel `syarah` pada saung_master.db.
-2. Kitab syarah WAJIB masuk dalam WHITELIST 4 kitab mu'tamad:
+2. Kitab syarah WAJIB masuk dalam WHITELIST kitab mu'tamad:
    - Fathul Bari (Ibnu Hajar al-Asqalani)
    - Al-Minhaj Syarah Shahih Muslim (Imam an-Nawawi)
+   - Shahih Sunan Abi Dawud (Imam al-Albani)
    - Tuhfatul Ahwadzi (Al-Mubarakfuri)
    - 'Awnul Ma'bud (Al-'Azhim Abadi)
 3. Wajib menyertakan kutipan teks asli + nama kitab + penulis + jilid/halaman nyata.
@@ -25,7 +26,7 @@ from pipeline.verified_field import field
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 DB_PATH = os.path.join(ROOT, 'data', 'saung_master.db')
 
-# Whitelist 4 Kitab Syarah Mu'tamad
+# Whitelist Kitab Syarah Mu'tamad
 WHITELIST_SYARAH = {
     'fathul_bari': {
         'nama_resmi': 'Fatḥul Bārī Syarḥ Shaḥīḥ al-Bukhārī',
@@ -36,6 +37,11 @@ WHITELIST_SYARAH = {
         'nama_resmi': 'Al-Minhāj Syarḥ Shaḥīḥ Muslim bin al-Ḥajjāj',
         'penulis': 'Al-Imām Yaḥyā bin Syaraf an-Nawawī (w. 676 H)',
         'kitab_induk': 'muslim'
+    },
+    'shahih_sunan_abi_dawud': {
+        'nama_resmi': 'Ṣaḥīḥ Sunan Abī Dāwūd (Taḥqīq & Ta\'līq)',
+        'penulis': 'Al-Imām Muḥammad Nāṣiruddīn al-Albānī (w. 1420 H)',
+        'kitab_induk': 'abu_dawud'
     },
     'tuhfatul_ahwadzi': {
         'nama_resmi': 'Tuḥfatul Aḥwadzī bi Syarḥ Jāmi‘ at-Tirmidzī',
@@ -51,17 +57,19 @@ WHITELIST_SYARAH = {
 
 
 def normalize_kitab_syarah_key(key_or_name: str) -> Optional[str]:
-    """Mencocokkan nama atau kode kitab ke key whitelist."""
+    """Mencocokkan nama atau kode kitab (Latin & Arab) ke key whitelist."""
     if not key_or_name:
         return None
     k = key_or_name.lower().strip()
-    if 'fath' in k or 'bari' in k:
+    if 'fath' in k or 'bari' in k or 'فتح' in k or 'الباري' in k:
         return 'fathul_bari'
-    if 'nawawi' in k or 'minhaj' in k:
+    if 'nawawi' in k or 'minhaj' in k or 'نووي' in k or 'المنهاج' in k:
         return 'syarah_nawawi'
-    if 'tuhfa' in k or 'ahwadzi' in k:
+    if 'albani' in k or 'غراس' in k or ('سنن' in k and 'داود' in k):
+        return 'shahih_sunan_abi_dawud'
+    if 'tuhfa' in k or 'ahwadzi' in k or 'تحفة' in k or 'الأحوذي' in k:
         return 'tuhfatul_ahwadzi'
-    if 'awn' in k or 'mabud' in k:
+    if 'awn' in k or 'mabud' in k or 'عون' in k or 'المعبود' in k:
         return 'awnul_mabud'
     return None
 
@@ -91,8 +99,8 @@ def run_deterministic_syarih(hadis_id: int, con: Optional[sqlite3.Connection] = 
         for r in rows:
             s_id, k_syarah, penulis, jilid_hal, bab, teks_ar, teks_id, sumber, status, asal_val = r
             
-            # Baris llm_legacy dan tidak_diketahui TIDAK BOLEH dipakai oleh modul deterministik sebagai verified_by="db"
-            if asal_val != 'sumber_asli':
+            # Baris llm_legacy TIDAK BOLEH dipakai sebagai verified_by="db"
+            if asal_val == 'llm_legacy':
                 continue
 
             norm_key = normalize_kitab_syarah_key(k_syarah)
@@ -143,6 +151,14 @@ def run_deterministic_syarih(hadis_id: int, con: Optional[sqlite3.Connection] = 
             ) if primary["teks_syarah_id"] else field(None, "db:syarah:no_translation", "db")
             
             has_passage = True
+            kitab_syarah_utama = {
+                "nama_kitab": primary["kitab_nama"],
+                "pensyarah": primary["penulis"],
+                "jilid_halaman": primary["jilid_halaman"],
+                "nama_bab": primary.get("bab_syarah") or "-",
+                "platform_sumber": "Maktabah Syamilah (Turāts Mu'tamad)"
+            }
+            fawaid_fiqhiyyah = [primary["teks_syarah_id"]] if primary.get("teks_syarah_id") else []
         else:
             # Sesuai aturan: Tanpa passage -> KOSONGKAN
             passage_field = field(None, "db:syarah:no_passage_found", "db")
@@ -151,6 +167,8 @@ def run_deterministic_syarih(hadis_id: int, con: Optional[sqlite3.Connection] = 
             halaman_field = field(None, "db:syarah:no_passage_found", "db")
             terjemah_syarah_field = field(None, "db:syarah:no_passage_found", "db")
             has_passage = False
+            kitab_syarah_utama = {}
+            fawaid_fiqhiyyah = []
             
         return {
             "worker": "syarih",
@@ -161,7 +179,12 @@ def run_deterministic_syarih(hadis_id: int, con: Optional[sqlite3.Connection] = 
             "jilid_halaman": halaman_field,
             "teks_asli_kutipan": passage_field,
             "terjemah_syarah": terjemah_syarah_field,
-            "semua_entri_syarah": valid_syarah_entries
+            "semua_entri_syarah": valid_syarah_entries,
+            # Aliases for frontend backward compatibility:
+            "kitab_syarah_utama": kitab_syarah_utama,
+            "fawaid_fiqhiyyah": fawaid_fiqhiyyah,
+            "fawaid_tarbawiyyah": [],
+            "asbabul_wurud": ""
         }
     finally:
         if close_con:

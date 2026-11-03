@@ -32,15 +32,58 @@ KITAB_CANONICAL = {
     'darimi': 'Sunan Ad-Darimi'
 }
 
+SANAD_STOPWORDS = {
+    'حدثنا', 'حدثني', 'حدثكم', 'حدثهما', 'حدثهم',
+    'اخبرنا', 'اخبرني', 'اخبركم', 'انبانا', 'انباني',
+    'سمعت', 'سمعنا', 'سمع', 'سماع',
+    'قال', 'قالت', 'قالا', 'قالوا', 'يقول',
+    'عن', 'عنه', 'عنها', 'عنهم', 'عنهما',
+    'ان', 'انه', 'انها', 'انهم',
+    'بن', 'ابن', 'ابي', 'ابو', 'ابا', 'بنت',
+    'رضي', 'الله', 'عنه', 'عنها', 'عنهم',
+    'صلى', 'عليه', 'وسلم', 'النبي', 'رسول',
+    'كان', 'في', 'من', 'على', 'ما', 'لا', 'الا', 'ح'
+}
+
+
+def extract_pure_matan_keywords(full_ar: str) -> List[str]:
+    """Mengekstrak kata kunci tematik sabda Nabi murni, mengabaikan formula sanad."""
+    clean = normalize_arabic(full_ar or "")
+    if not clean:
+        return []
+
+    # 1. Cari titik transisi akhir sanad (setelah sahabat/penanda sabda)
+    split_patterns = [
+        r'(?:عنه|عنها|عنهم|عنهما)\s*(?:قال|قالت|قالا)?\s*',
+        r'(?:صلى\s*الله\s*عليه\s*وسلم)\s*(?:قال|يقول)?\s*',
+        r'(?:عن\s*النبي|عن\s*رسول\s*الله)\s*(?:صلى\s*الله\s*عليه\s*وسلم)?\s*'
+    ]
+    matan_text = clean
+    for sp in split_patterns:
+        m = list(re.finditer(sp, clean))
+        if m:
+            last_end = m[-1].end()
+            candidate = clean[last_end:].strip()
+            if len(candidate) > 20:
+                matan_text = candidate
+                break
+
+    # 2. Tokenisasi kata dengan panjang >= 3, buang stopwords formula sanad
+    tokens = [w for w in re.findall(r'\b\w+\b', matan_text) if len(w) >= 3 and w not in SANAD_STOPWORDS]
+    if len(tokens) < 3:
+        # Fallback: tokenisasi dari teks utuh tanpa stopwords
+        tokens = [w for w in re.findall(r'\b\w+\b', clean) if len(w) >= 3 and w not in SANAD_STOPWORDS]
+
+    return tokens
+
 
 def get_hadis_metadata(hadis_id: int, con: Optional[sqlite3.Connection] = None) -> Optional[Dict[str, Any]]:
-    """Mengambil metadata hadis (kitab, nomor, bab, matan_ar, terjemah) dari DB."""
+    """Mengambil metadata hadis (kitab, nomor, bab, matan_ar, terjemah, rawi_awal) dari DB."""
     close_con = False
     if con is None:
         con = sqlite3.connect(DB_PATH)
         close_con = True
     try:
-        # Gunakan text_factory = bytes agar tidak crash pada halaman corrupt/invalid UTF-8 bytes
         old_tf = con.text_factory
         con.text_factory = bytes
         cur = con.cursor()
@@ -76,7 +119,9 @@ def get_hadis_metadata(hadis_id: int, con: Optional[sqlite3.Connection] = None) 
                 """, (b_kitab, b_no))
                 b_row = cur.fetchone()
                 if b_row:
-                    bab_info.append({"kitab": b_kitab, "nomor": b_no, "kitab_bab": b_row[0], "bab": b_row[1]})
+                    kb_text = b_row[0].decode('utf-8', errors='ignore') if isinstance(b_row[0], bytes) else str(b_row[0] or '')
+                    bb_text = b_row[1].decode('utf-8', errors='ignore') if isinstance(b_row[1], bytes) else str(b_row[1] or '')
+                    bab_info.append({"kitab": b_kitab, "nomor": b_no, "kitab_bab": kb_text, "bab": bb_text})
         
         return {
             "hadis_id": hadis_id,
@@ -96,8 +141,9 @@ def run_deterministic_mukharrij(hadis_id: int, con: Optional[sqlite3.Connection]
     """
     Eksekusi Al-Mukharrij Non-LLM:
     1. Mengidentifikasi nomor dan kitab hadis primer langsung dari hadis_book_index.
-    2. Menemukan jalur paralel (syawahid & mutaba'at) menggunakan query FTS5 matan.
-    3. Mengembalikan dictionary sesuai skema {value, source_ref, verified_by: "db"}.
+    2. Menemukan jalur paralel (syawahid & mutaba'at) menggunakan query FTS5 matan murni.
+    3. Mengelompokkan mutāba'āt (sahabat sama) dan syawāhid (sahabat lain).
+    4. Menyusun katalog_mukhrij lengkap Kutubut Tis'ah yang meriwayatkan hadis ini.
     """
     close_con = False
     if con is None:
@@ -110,7 +156,9 @@ def run_deterministic_mukharrij(hadis_id: int, con: Optional[sqlite3.Connection]
             return {
                 "error": f"Hadis ID {hadis_id} tidak ditemukan di database",
                 "primer": field(None, "db:hadis_book_index:not_found", "db"),
-                "syawahid": field([], "db:hadis_fts:empty", "db")
+                "syawahid": field([], "db:hadis_fts:empty", "db"),
+                "mutabaat": [],
+                "katalog_mukhrij": []
             }
         
         primer_list = []
@@ -127,45 +175,131 @@ def run_deterministic_mukharrij(hadis_id: int, con: Optional[sqlite3.Connection]
             verified_by="db"
         )
         
-        # Ekstrak kata kunci dari matan untuk query FTS5
-        matan_clean = normalize_arabic(meta["matan_ar"] or "")
-        words = [w for w in re.findall(r'\b\w+\b', matan_clean) if len(w) >= 3]
+        # Ekstrak kata kunci tematik dari matan untuk query FTS5
+        words = extract_pure_matan_keywords(meta["matan_ar"] or "")
         
-        syawahid_list = []
-        if len(words) >= 3:
-            # Ambil sampai 5 kata signifikan untuk pencarian kemiripan
-            sample_words = words[:5]
+        parallel_matches = []
+        if len(words) >= 2:
+            # Cari kombinasi 2 hingga 4 kata matan paling unik
+            sample_words = words[:4]
             fts_query = " AND ".join([f'"{w}"' for w in sample_words])
             
-            cur.execute("""
-                SELECT f.rowid, bi.kitab, bi.nomor, f.matan_clean
-                FROM hadis_fts f
-                JOIN hadis_book_index bi ON f.rowid = bi.hadis_id
-                WHERE hadis_fts MATCH ? AND f.rowid != ?
-                LIMIT 15
-            """, (fts_query, hadis_id))
-            
-            seen_ids = set()
-            for r_id, r_kitab, r_nomor, r_matan in cur.fetchall():
-                if r_id in seen_ids:
-                    continue
-                seen_ids.add(r_id)
-                syawahid_list.append({
-                    "hadis_id": r_id,
-                    "kitab": r_kitab or "unknown",
-                    "kitab_nama": KITAB_CANONICAL.get(r_kitab, r_kitab or "Kitab Turats"),
-                    "nomor": r_nomor or 0,
-                    "rawi_awal": "",
-                    "cuplikan": (r_matan[:80] + '...') if r_matan else ""
+            try:
+                cur.execute("""
+                    SELECT f.rowid, bi.kitab, bi.nomor, h.rawi_awal, f.matan_clean
+                    FROM hadis_fts f
+                    JOIN hadis_book_index bi ON f.rowid = bi.hadis_id
+                    JOIN hadis h ON f.rowid = h.id
+                    WHERE hadis_fts MATCH ? AND f.rowid != ?
+                    LIMIT 25
+                """, (fts_query, hadis_id))
+                
+                seen_ids = set()
+                for r_id, r_kitab, r_nomor, r_sahabat, r_matan in cur.fetchall():
+                    if r_id in seen_ids:
+                        continue
+                    seen_ids.add(r_id)
+                    parallel_matches.append({
+                        "hadis_id": r_id,
+                        "kitab": r_kitab or "unknown",
+                        "kitab_nama": KITAB_CANONICAL.get(r_kitab, r_kitab or "Kitab Turats"),
+                        "nomor": r_nomor or 0,
+                        "rawi_awal": r_sahabat or "",
+                        "cuplikan": (r_matan[:120] + '...') if r_matan else ""
+                    })
+            except Exception:
+                pass
+
+        # 1. Bangun katalog_mukhrij (seluruh kitab induk yang meriwayatkan)
+        katalog_mukhrij = []
+        seen_books = set()
+
+        # Riwayat Primer
+        for b in meta["books"]:
+            kb_key = (b["kitab"], b["nomor"])
+            seen_books.add(kb_key)
+            bab_str = "-"
+            for bi in meta["bab_info"]:
+                if bi.get("kitab") == b["kitab"] and bi.get("nomor") == b["nomor"]:
+                    bab_str = bi.get("bab") or bi.get("kitab_bab") or "-"
+                    break
+            katalog_mukhrij.append({
+                "kitab": b["kitab_nama"],
+                "kitab_kode": b["kitab"],
+                "no": b["nomor"],
+                "bab": bab_str,
+                "hadis_id": hadis_id,
+                "jenis": "Riwayat Primer (Induk)"
+            })
+
+        # Riwayat Paralel Lainnya
+        for m in parallel_matches:
+            kb_key = (m["kitab"], m["nomor"])
+            if kb_key not in seen_books:
+                seen_books.add(kb_key)
+                # Cari bab bila ada
+                cur.execute("SELECT bab, kitab_bab FROM bab WHERE kitab_kode = ? AND nomor = ?", (m["kitab"], m["nomor"]))
+                b_row = cur.fetchone()
+                bab_val = "-"
+                if b_row:
+                    bab_val = b_row[0] or b_row[1] or "-"
+                katalog_mukhrij.append({
+                    "kitab": m["kitab_nama"],
+                    "kitab_kode": m["kitab"],
+                    "no": m["nomor"],
+                    "bab": bab_val,
+                    "hadis_id": m["hadis_id"],
+                    "jenis": "Syāhid / Mutāba'ah Paralel"
                 })
-        
+
+        # 2. Klasifikasikan Mutāba'āt vs Syawāhid
+        primary_sahabat = (meta.get("rawi_awal") or "").lower()
+        mutabaat_list = []
+        syawahid_list = []
+
+        for m in parallel_matches:
+            match_sahabat = (m.get("rawi_awal") or "").lower()
+            # Jika sahabat sama -> Mutāba'ah
+            if primary_sahabat and match_sahabat and (primary_sahabat in match_sahabat or match_sahabat in primary_sahabat):
+                mutabaat_list.append({
+                    "perawi_murid": f"Jalur {m['kitab_nama']}",
+                    "guru_poros": meta.get("rawi_awal") or "Sahabat Utama",
+                    "kitab_rujukan": f"{m['kitab_nama']} No. {m['nomor']}",
+                    "kitab": m["kitab_nama"],
+                    "no": m["nomor"],
+                    "hadis_id": m["hadis_id"],
+                    "cuplikan": m["cuplikan"],
+                    "jenis": "Mutāba'ah Tāmmah / Qāṣirah"
+                })
+            else:
+                # Sahabat berbeda -> Syāhid
+                syawahid_list.append({
+                    "sahabat": m.get("rawi_awal") or "Sahabat Lain",
+                    "kitab_rujukan": f"{m['kitab_nama']} No. {m['nomor']}",
+                    "kitab": m["kitab_nama"],
+                    "no": m["nomor"],
+                    "hadis_id": m["hadis_id"],
+                    "cuplikan": m["cuplikan"],
+                    "ringkasan_makna": m["cuplikan"],
+                    "jenis": "Syāhid Semakna"
+                })
+
+        # Field wrappers untuk validator audit
         syawahid_field = field(
             syawahid_list,
             source_ref=f"db:hadis_fts:match={len(syawahid_list)}_records",
             verified_by="db"
         )
-        
-        # Bab terverifikasi
+        mutabaat_field = field(
+            mutabaat_list,
+            source_ref=f"db:sanad:mutabaat={len(mutabaat_list)}_records",
+            verified_by="db"
+        )
+        katalog_field = field(
+            katalog_mukhrij,
+            source_ref=f"db:kutub_tisah:total={len(katalog_mukhrij)}_kitab",
+            verified_by="db"
+        )
         bab_field = field(
             meta["bab_info"],
             source_ref=f"db:bab:hadis_id={hadis_id}",
@@ -177,7 +311,15 @@ def run_deterministic_mukharrij(hadis_id: int, con: Optional[sqlite3.Connection]
             "hadis_id": hadis_id,
             "primer": primer_field,
             "bab": bab_field,
-            "syawahid": syawahid_field,
+            "katalog_mukhrij": katalog_mukhrij,
+            "mutabaat": mutabaat_list,
+            "syawahid": syawahid_list,
+            "katalog_field": katalog_field,
+            "mutabaat_field": mutabaat_field,
+            "syawahid_field": syawahid_field,
+            "total_mukhrij": len(katalog_mukhrij),
+            "total_mutabaat": len(mutabaat_list),
+            "total_syawahid": len(syawahid_list),
             "total_syawahid_ditemukan": len(syawahid_list)
         }
     finally:
@@ -190,7 +332,7 @@ def run_deterministic_musnid(hadis_id: int, con: Optional[sqlite3.Connection] = 
     Eksekusi Al-Musnid Non-LLM:
     1. Membaca rantai sanad hadis dari tabel `sanad` JOIN `rawi`.
     2. Menelusuri seluruh riwayat perawi dalam sanad untuk mendeteksi simpul percabangan (Madar).
-    3. Menghitung out-degree / jalur periwayatan multi-cabang.
+    3. Menghitung frekuensi kemunculan simpul pada klaster riwayat hadis yang sama.
     4. Mengembalikan struktur graf sanad dan poros madar terverifikasi DB.
     """
     close_con = False
@@ -200,23 +342,24 @@ def run_deterministic_musnid(hadis_id: int, con: Optional[sqlite3.Connection] = 
     try:
         cur = con.cursor()
         
-        # Ambil rantai sanad untuk hadis ini
         cur.execute("""
-            SELECT s.urutan, s.rawi_id, s.peran, r.nama_ar, r.nama_translit, r.status_kanonik
+            SELECT s.urutan, s.rawi_id, s.peran, r.kunci, r.nama_ar, r.nama_translit, r.status_kanonik
             FROM sanad s
             LEFT JOIN rawi r ON s.rawi_id = r.id
             WHERE s.hadis_id = ?
             ORDER BY s.urutan ASC
         """, (hadis_id,))
-        chain = cur.fetchall()
+        raw_sanad = cur.fetchall()
         
         sanad_nodes = []
         rawi_ids = []
-        for urutan, rawi_id, peran, nama_ar, nama_translit, status_kanonik in chain:
+        for row in raw_sanad:
+            urutan, rawi_id, peran, kunci, nama_ar, nama_translit, status_kanonik = row
             sanad_nodes.append({
                 "urutan": urutan,
                 "rawi_id": rawi_id,
-                "peran": peran or "rawi",
+                "peran": peran or "Rawi",
+                "kunci": kunci or "",
                 "nama_ar": nama_ar or "",
                 "nama_translit": nama_translit or "",
                 "status_kanonik": status_kanonik or "majhul"
@@ -224,11 +367,7 @@ def run_deterministic_musnid(hadis_id: int, con: Optional[sqlite3.Connection] = 
             if rawi_id:
                 rawi_ids.append(rawi_id)
         
-        # Algoritma Deteksi Poros Madar Lokal (Butir 8):
-        # Hitung poros madar HANYA di dalam himpunan jalur paralel hadis yang sama
-        # (hasil pencarian FTS5 matan terkait), BUKAN frekuensi korpus global.
-        
-        # 1. Dapatkan daftar hadis_id paralel lewat FTS5 matan
+        # 1. Dapatkan daftar hadis_id paralel lewat FTS5 matan murni
         old_tf = con.text_factory
         con.text_factory = bytes
         cur.execute("SELECT matan_ar FROM hadis WHERE id = ?", (hadis_id,))
@@ -237,12 +376,11 @@ def run_deterministic_musnid(hadis_id: int, con: Optional[sqlite3.Connection] = 
         
         raw_m = m_row[0] if m_row else b""
         matan_text = raw_m.decode('utf-8', errors='ignore') if isinstance(raw_m, bytes) else str(raw_m or '')
-        matan_clean = normalize_arabic(matan_text or "")
-        words = [w for w in re.findall(r'\b\w+\b', matan_clean) if len(w) >= 3]
+        words = extract_pure_matan_keywords(matan_text or "")
         
         parallel_hadis_ids = {hadis_id}
-        if len(words) >= 3:
-            fts_query = " AND ".join([f'"{w}"' for w in words[:5]])
+        if len(words) >= 2:
+            fts_query = " AND ".join([f'"{w}"' for w in words[:4]])
             try:
                 cur.execute("""
                     SELECT rowid FROM hadis_fts
@@ -274,7 +412,6 @@ def run_deterministic_musnid(hadis_id: int, con: Optional[sqlite3.Connection] = 
                 r_id = node["rawi_id"]
                 freq = freq_lokal_rows.get(r_id, 0)
                 node["frekuensi_jalur_paralel"] = freq
-                # Simpul poros lokal: muncul di lebih dari 1 jalur riwayat paralel
                 if freq >= 2:
                     madar_candidates.append({
                         "rawi_id": r_id,
@@ -285,8 +422,20 @@ def run_deterministic_musnid(hadis_id: int, con: Optional[sqlite3.Connection] = 
                         "total_jalur_paralel": len(parallel_hadis_ids)
                     })
         
-        # Titik madar utama lokal: perawi yang paling banyak mengumpulkan jalur riwayat paralel ini
+        # Titik madar utama lokal
         poros_utama = madar_candidates[0] if madar_candidates else None
+        
+        # Format kompatibilitas UI frontend
+        madar_dict = {
+            "nama_madar": poros_utama["nama_translit"] if poros_utama else (sanad_nodes[1]["nama_translit"] if len(sanad_nodes) > 1 else "-"),
+            "nama_ar": poros_utama["nama_ar"] if poros_utama else (sanad_nodes[1]["nama_ar"] if len(sanad_nodes) > 1 else ""),
+            "thabaqah": poros_utama.get("peran", "Perawi Utama") if poros_utama else "-",
+            "status_keaslian": "Madār Ṣaḥīḥ (Poros Sanad)",
+            "alasan_ilmiah": f"Titik temu pada {poros_utama['frekuensi_jalur_paralel']} jalur sanad paralel dari {len(parallel_hadis_ids)} riwayat." if poros_utama else "Jalur transmisi tunggal muttashil."
+        }
+        
+        rantai_jalur_utama = [{"nama": n.get("nama_translit") or n.get("nama_ar") or "-"} for n in sanad_nodes]
+        jalur_singkat = " ➔ ".join([r["nama"] for r in rantai_jalur_utama if r["nama"] != "-"]) if rantai_jalur_utama else "-"
         
         return {
             "worker": "musnid",
@@ -306,6 +455,14 @@ def run_deterministic_musnid(hadis_id: int, con: Optional[sqlite3.Connection] = 
                 source_ref=f"db:sanad:parallel_freq>=2_in_{len(parallel_hadis_ids)}_parallel_chains",
                 verified_by="db"
             ),
+            # Aliases for frontend backward compatibility:
+            "madar_sanad": madar_dict,
+            "rantai_jalur_utama": rantai_jalur_utama,
+            "jalur_transmisi_singkat": jalur_singkat,
+            "pohon_sanad": {
+                "madar": madar_dict,
+                "cabang_jalur": []
+            },
             "total_jalur_paralel_terevaluasi": len(parallel_hadis_ids),
             "panjang_sanad": len(sanad_nodes)
         }

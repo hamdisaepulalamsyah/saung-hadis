@@ -986,7 +986,8 @@ def orchestrate_single_hadis(hadis_id, custom_models=None):
     add_orchestra_log("• [Step 2/6] ⚙️ Al-Mukharrij (Non-LLM): Menelusuri nomor hadis & query FTS5 matan paralel...")
     r_mukharrij = run_deterministic_mukharrij(hadis_id)
     took_2 = round(time.time() - t0, 2)
-    syawahid_len = len(r_mukharrij.get("syawahid", {}).get("value", []))
+    sy_raw = r_mukharrij.get("syawahid")
+    syawahid_len = len(sy_raw) if isinstance(sy_raw, list) else (len(sy_raw.get("value", [])) if isinstance(sy_raw, dict) else 0)
     with _STATE_LOCK:
         ORCHESTRA_STATE["active_workers_status"]["mukharrij"] = {
             "status": "done", "took": took_2,
@@ -1020,8 +1021,12 @@ def orchestrate_single_hadis(hadis_id, custom_models=None):
     add_orchestra_log("• [Step 4/6] ⚙️ Al-Musnid (Non-LLM): Menghitung simpul percabangan & poros madar...")
     r_musnid = run_deterministic_musnid(hadis_id)
     took_4 = round(time.time() - t0, 2)
-    madar_obj = r_musnid.get("madar_poros", {}).get("value")
-    madar_nama = madar_obj.get("nama_translit", "-") if madar_obj else "-"
+    madar_obj = r_musnid.get("madar_poros")
+    if isinstance(madar_obj, dict) and "value" in madar_obj:
+        madar_obj = madar_obj.get("value")
+    if not madar_obj:
+        madar_obj = r_musnid.get("madar_sanad")
+    madar_nama = (madar_obj.get("nama_translit") or madar_obj.get("nama_madar") or "-") if isinstance(madar_obj, dict) else "-"
     with _STATE_LOCK:
         ORCHESTRA_STATE["active_workers_status"]["musnid"] = {
             "status": "done", "took": took_4,
@@ -1038,7 +1043,13 @@ def orchestrate_single_hadis(hadis_id, custom_models=None):
     add_orchestra_log("• [Step 5/6] ⚙️ Asy-Syāriḥ (Non-LLM): Mengambil teks syarah dari database korpus mu'tamad...")
     r_syarih = run_deterministic_syarih(hadis_id)
     took_5 = round(time.time() - t0, 2)
-    syarah_kitab = r_syarih.get("kitab_syarah", {}).get("value") or "Tanpa Passage Terindeks"
+    sy_obj = r_syarih.get("kitab_syarah")
+    if isinstance(sy_obj, dict) and "value" in sy_obj:
+        syarah_kitab = sy_obj.get("value") or "Tanpa Passage Terindeks"
+    elif isinstance(sy_obj, str):
+        syarah_kitab = sy_obj
+    else:
+        syarah_kitab = r_syarih.get("kitab_syarah_utama", {}).get("nama_kitab") or "Tanpa Passage Terindeks"
     with _STATE_LOCK:
         ORCHESTRA_STATE["active_workers_status"]["syarih"] = {
             "status": "done", "took": took_5,
