@@ -5361,9 +5361,28 @@ function buildCardDetailContent(h, q = "") {
             <span class="badge" style="background: var(--studio-accent-subtle); color: var(--studio-accent); border: 1px solid var(--studio-accent-border); font-size: 10px;">Syarah Mu‘tamad</span>
           </div>
         </div>
-        ${s.bab ? `<div style="font-size: 12px; font-weight: 600; color: var(--studio-muted); margin-bottom: 10px;">${escapeHtml(s.bab)}</div>` : ''}
-        ${s.teks_ar ? `<div class="matan-block arabic" style="font-size: 18px; line-height: 2.2; margin: 12px 0; color: var(--studio-primary);">${escapeHtml(s.teks_ar)}</div>` : ''}
-        ${s.teks_id ? `<div style="font-size: 13px; line-height: 1.7; color: var(--studio-primary); margin-top: 10px; padding-top: 10px; border-top: 1px dashed var(--studio-border);"><div style="font-size: 11px; text-transform: uppercase; font-weight: 700; color: var(--studio-muted); margin-bottom: 4px;">Uraian Makna:</div>${escapeHtml(s.teks_id)}</div>` : ''}
+        ${s.bab ? `<div style="font-size: 12px; font-weight: 600; color: var(--studio-muted); margin-bottom: 12px; display:flex; align-items:center; gap:6px;">
+          <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/></svg>
+          ${escapeHtml(s.bab)}
+        </div>` : ''}
+
+        ${s.teks_ar ? `
+        <div class="syarah-ar-card" style="background: var(--studio-deck); border: 1px solid var(--studio-border); border-radius: var(--radius-md); padding: 14px 16px; margin: 12px 0;">
+          <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 8px; border-bottom: 1px solid var(--studio-border); padding-bottom: 6px;">
+            <span style="font-size: 11px; font-weight: 700; text-transform: uppercase; color: var(--studio-accent); letter-spacing: 0.05em;">Naskah Syarah Turāts (Arab)</span>
+            <span style="font-size: 11px; color: var(--studio-muted);">Teks Asli Mu‘tamad</span>
+          </div>
+          <div class="matan-block arabic" dir="rtl" style="font-size: 18px; line-height: 2.2; color: var(--studio-primary); text-align: right; font-family: var(--font-arabic, 'Amiri', serif); font-feature-settings: 'cv01' on, 'cv02' on;">${escapeHtml(s.teks_ar)}</div>
+        </div>` : ''}
+
+        ${s.teks_id ? `
+        <div class="syarah-id-card" style="background: var(--studio-surface); border: 1px solid var(--studio-accent-border); border-radius: var(--radius-md); padding: 14px 16px; margin: 12px 0;">
+          <div style="font-size: 11px; text-transform: uppercase; font-weight: 700; color: var(--studio-accent); margin-bottom: 8px; letter-spacing: 0.05em; display:flex; align-items:center; gap:6px;">
+            <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><path d="M12 16v-4"/><path d="M12 8h.01"/></svg>
+            Terjemahan & Penjelasan Syarah (Bahasa Indonesia)
+          </div>
+          <div style="font-size: 13.5px; line-height: 1.8; color: var(--studio-primary); font-weight: 500;">${escapeHtml(s.teks_id)}</div>
+        </div>` : ''}
         <div style="font-size: 11px; color: var(--studio-muted); margin-top: 12px; padding-top: 6px;">
           Sumber naskah: <strong>${escapeHtml(s.sumber || 'Al-Maktabah asy-Syāmilah')}</strong>
         </div>
@@ -8319,8 +8338,13 @@ function formatTabaqahLabel(tab) {
   if (!tab) return '-';
   const raw = String(tab).trim();
   const dict = [
+    { ar: 'أحد العشرة', id: "Sahabat Nabi ﷺ (10 Sahabat yang Dijamin Masuk Surga)" },
+    { ar: 'من العشرة', id: "Sahabat Nabi ﷺ (10 Sahabat yang Dijamin Masuk Surga)" },
+    { ar: 'عشرة', id: "Sahabat Nabi ﷺ (10 Sahabat yang Dijamin Masuk Surga)" },
+    { ar: 'صحابي', id: "Generasi ke-1 (Sahabat Nabi ﷺ)" },
     { ar: 'الصحابة', id: "Generasi ke-1 (Sahabat Nabi ﷺ)" },
     { ar: 'الأولى', id: "Generasi ke-1 (Sahabat Nabi ﷺ)" },
+    { ar: 'كبار التابعين', id: "Generasi ke-2 (Tabi'in Senior)" },
     { ar: 'الثانية عشرة', id: "Generasi ke-12 (Murid Imam Mukharrij)" },
     { ar: 'الحادية عشرة', id: "Generasi ke-11 (Imam Mukharrij Kitab Hadis)" },
     { ar: 'العاشرة', id: "Generasi ke-10 (Kibar Murid Hadis)" },
@@ -8335,10 +8359,10 @@ function formatTabaqahLabel(tab) {
   ];
   for (const item of dict) {
     if (raw.includes(item.ar)) {
-      return `${item.id} <span style="font-size:11px; opacity:0.8; font-weight:normal;">(${raw})</span>`;
+      return item.id;
     }
   }
-  return escapeHtml(raw);
+  return raw;
 }
 
 function translateKota(arKota) {
@@ -8347,6 +8371,7 @@ function translateKota(arKota) {
   if (!raw || raw === '-') return '-';
 
   const kotaMap = [
+    { ar: 'العقيق', id: 'Madinah al-Munawwarah (Wafat di al-‘Aqīq)' },
     { ar: 'العراق ، المذين بالكوفة', id: 'Irak (Bermukim di Kufah)' },
     { ar: 'المذين بالكوفة', id: 'Bermukim di Kufah (Irak)' },
     { ar: 'الكوفة', id: 'Kufah (Irak)' },
@@ -8392,10 +8417,43 @@ function translateKota(arKota) {
 
   for (const item of kotaMap) {
     if (raw.includes(item.ar)) {
-      return `${item.id} <span style="font-size:11px; opacity:0.8; font-weight:normal;">(${escapeHtml(raw)})</span>`;
+      return item.id;
     }
   }
-  return escapeHtml(raw);
+  return raw;
+}
+
+function translateNasab(raw) {
+  if (!raw) return '';
+  let s = String(raw).trim();
+  const nasabMap = [
+    { ar: 'العدوي القرشي', id: 'Al-‘Adawī al-Qurasyī (Kabilah Banī ‘Adī, Suku Quraisy — Makkah)' },
+    { ar: 'القرشي', id: 'Al-Qurasyī (Suku Quraisy — Makkah)' },
+    { ar: 'الأنصاري الخزرجي', id: 'Al-Anṣārī al-Khazrajī (Kaum Anshar, Suku Khazraj — Madinah)' },
+    { ar: 'الأنصاري الأوسي', id: 'Al-Anṣārī al-Awsī (Kaum Anshar, Suku Aus — Madinah)' },
+    { ar: 'الأنصاري', id: 'Al-Anṣārī (Kaum Anshar — Madinah al-Munawwarah)' },
+    { ar: 'الزهري', id: 'Az-Zuhrī (Kabilah Banī Zuhrah, Quraisy)' },
+    { ar: 'التيمي', id: 'At-Taymī (Kabilah Banī Taym, Quraisy)' },
+    { ar: 'المخزومي', id: 'Al-Makhzūmī (Kabilah Banī Makhzūm, Quraisy)' },
+    { ar: 'الأموي', id: 'Al-Umawī (Bani Umayyah, Quraisy)' },
+    { ar: 'الهاشمي', id: 'Al-Hāsyimī (Bani Hasyim, Ahlul Bait / Quraisy)' },
+    { ar: 'الثقفي', id: 'Ats-Thaqafī (Bani Tsaqif — Thaif)' },
+    { ar: 'الدوسي', id: 'Ad-Dawsī (Bani Daws — Yaman)' },
+    { ar: 'الهذلي', id: 'Al-Hudzali (Kabilah Hudzail)' },
+    { ar: 'التميمي', id: 'At-Tamīmī (Kabilah Bani Tamim)' },
+    { ar: 'الكوفي', id: 'Al-Kūfī (Bermukim / Keturunan Kufah, Irak)' },
+    { ar: 'البصري', id: 'Al-Baṣrī (Bermukim / Keturunan Bashrah, Irak)' },
+    { ar: 'المدني', id: 'Al-Madanī (Penduduk Madinah al-Munawwarah)' },
+    { ar: 'المكي', id: 'Al-Makkī (Penduduk Makkah al-Mukarramah)' },
+    { ar: 'الشامي', id: 'Asy-Syāmī (Wilayah Syam / Suriah)' },
+    { ar: 'المصري', id: 'Al-Miṣrī (Wilayah Mesir)' }
+  ];
+  for (const item of nasabMap) {
+    if (s.includes(item.ar)) {
+      return item.id;
+    }
+  }
+  return s;
 }
 
 function translateGradeIndo(arGrade) {
@@ -8424,7 +8482,11 @@ function translateGradeIndo(arGrade) {
     { ar: 'ضعيف', id: 'Ḍa‘īf — Lemah hafalannya / riwayatnya perlu diteliti lebih lanjut' },
     { ar: 'متروك', id: 'Matrūk — Ditinggalkan periwayatannya oleh para kritikus hadis' },
     { ar: 'مجهول', id: 'Majhūl — Tidak dikenal kredibilitasnya secara mendalam' },
-    { ar: 'صحابي', id: "Ṣaḥābī — Sahabat Nabi ﷺ (Seluruh sahabat dinilai 'udul / adil menurut ijma' ulama)" }
+    { ar: 'أحد العشرة', id: "Ṣaḥābī Jalīl — Sahabat Nabi ﷺ (Salah satu dari sepuluh sahabat mulia yang dijamin masuk surga)" },
+    { ar: 'من العشرة', id: "Ṣaḥābī Jalīl — Sahabat Nabi ﷺ (Salah satu dari sepuluh sahabat mulia yang dijamin masuk surga)" },
+    { ar: 'عشرة', id: "Ṣaḥābī Jalīl — Sahabat Nabi ﷺ (Salah satu dari sepuluh sahabat mulia yang dijamin masuk surga)" },
+    { ar: 'صحابي', id: "Ṣaḥābī — Sahabat Nabi ﷺ (Seluruh sahabat dinilai 'udūl / adil menurut ijma' ulama)" },
+    { ar: 'الصحابة', id: "Ṣaḥābī — Sahabat Nabi ﷺ (Seluruh sahabat dinilai 'udūl / adil menurut ijma' ulama)" }
   ];
 
   let indText = '';
@@ -8679,19 +8741,25 @@ function showRawiDetail(nameTr, nameAr, role, status, harfId = null) {
 
     // 1. Data Ekstraksi Terpadu (Harmonisasi Turats Harf + Kutubul Rijal Bios)
     const tabaqaLabel = formatTabaqahLabel(turats?.tabaqa || b?.tabaqa || b?.generasi || role);
-    const displayKunyah = turats?.kunyah || turats?.laqab 
+    let displayKunyah = turats?.kunyah || turats?.laqab 
       || (b?.sebutan && b.sebutan.includes('Kunyah:') ? b.sebutan.split('Kunyah:')[1].split(/[)—]/)[0].trim() : '')
       || (b?.bio && b.bio.includes('(Kunyah:') ? b.bio.split('(Kunyah:')[1].split(')')[0].trim() : '')
       || '-';
+    if (displayKunyah !== '-') {
+      displayKunyah = displayKunyah
+        .replace(/وفي كتاب ابن الأثير وقيل/g, '· Catatan Ibnul Atsir:')
+        .replace(/وقيل/g, '· Pendapat lain:');
+    }
     const displayWafat = turats?.wafat ? (turats.wafat + ' H') 
       : (b?.wafat || (b?.bio && b.bio.includes('Wafat:') ? b.bio.split('Wafat:')[1].split('|')[0].trim() : '-'));
     const displayKotaRaw = turats?.kota_wafat || turats?.kota_tinggal 
       || (b?.bio && b.bio.includes('Negeri Tinggal:') ? b.bio.split('Negeri Tinggal:')[1].split('|')[0].trim() : '-');
     const displayKota = translateKota(displayKotaRaw);
-    const displayNasab = turats?.nasab 
+    const displayNasabRaw = turats?.nasab 
       || (b?.sebutan && b.sebutan.includes('Nasab:') ? b.sebutan.split('Nasab:')[1].trim() : '')
       || (b?.bio && b.bio.includes('(Nasab:') ? b.bio.split('(Nasab:')[1].split(')')[0].trim() : '')
       || b?.sebutan || '';
+    const displayNasab = translateNasab(displayNasabRaw);
 
     // 1. Render Tab 1: Bio & Nasab
     if (bioEl) {
@@ -8699,7 +8767,7 @@ function showRawiDetail(nameTr, nameAr, role, status, harfId = null) {
         <div class="rawi-bio-meta-row">
           <div class="rawi-bio-meta-item">
             <div class="rawi-bio-meta-label">Tabaqah (Generasi)</div>
-            <div class="rawi-bio-meta-val">${tabaqaLabel}</div>
+            <div class="rawi-bio-meta-val">${escapeHtml(tabaqaLabel)}</div>
           </div>
           <div class="rawi-bio-meta-item">
             <div class="rawi-bio-meta-label">Kunyah / Laqab</div>
