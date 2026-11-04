@@ -696,6 +696,12 @@ async function ensureBabDbLoaded() {
   return BAB_DB;
 }
 let activePage = 'beranda';
+let PERPUSTAKAAN_DATA = (typeof window !== 'undefined' && window.PERPUSTAKAAN_STATIC_DATA) ? window.PERPUSTAKAAN_STATIC_DATA : null;
+let perpustakaanFilter = 'all';
+let perpustakaanSearchQuery = '';
+let currentReaderBook = null;
+let currentReaderJilid = 1;
+let currentReaderMode = 'flipbook';
 let activeFilter = 'all';
 let currentSearchResults = [];
 let currentSearchPage = 1;
@@ -11149,11 +11155,7 @@ try {
 // ==========================================================================
 // MAKTABAH / PERPUSTAKAAN DIGITAL KITAB TURATS (v181)
 // ==========================================================================
-let PERPUSTAKAAN_DATA = null;
-let perpustakaanFilter = 'all';
-let perpustakaanSearchQuery = '';
-let currentReaderBook = null;
-let currentReaderJilid = 1;
+// Variabel state perpustakaan diinisialisasi di baris 700+ untuk mencegah Temporal Dead Zone (TDZ)
 
 async function initPerpustakaanPage() {
   if (!PERPUSTAKAAN_DATA) {
@@ -11341,7 +11343,7 @@ function renderPerpustakaanGrid() {
   grid.innerHTML = cardsHtml;
 }
 
-let currentReaderMode = 'pdfnative'; // 'pdfnative' atau 'flipbook'
+// currentReaderMode dideklarasikan di awal file
 
 function extractPdfSlug(itemOrUrl) {
   if (!itemOrUrl) return '';
@@ -11455,7 +11457,7 @@ function bukaReaderKitab(bookId, jilidNomor = 1) {
 
   currentReaderBook = book;
   currentReaderJilid = parseInt(jilidNomor, 10) || 1;
-  currentReaderMode = 'pdfnative'; // Default stabil dan bebas hambatan cross-site
+  currentReaderMode = 'flipbook'; // Mode Flipbook instan & hemat memori, tidak membekukan browser
 
   updateReaderFrame();
 
