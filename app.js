@@ -1912,7 +1912,7 @@ function findHadithByMukhrij(m) {
   return null;
 }
 
-let PARALLEL_INDEX = (typeof window !== 'undefined' && window.PARALLEL_INDEX) ? window.PARALLEL_INDEX : null;
+var PARALLEL_INDEX = (typeof window !== 'undefined' && window.PARALLEL_INDEX) ? window.PARALLEL_INDEX : null;
 let PARALLEL_INDEX_LOADING = null;
 function ensureParallelIndexLoaded() {
   if (typeof PARALLEL_INDEX !== 'undefined' && PARALLEL_INDEX) return Promise.resolve(PARALLEL_INDEX);
@@ -7756,7 +7756,7 @@ async function openHadithFromJelajah(id, skipPush = false) {
       } catch (bgErr) {
         console.warn('[openHadithFromJelajah] background enrichment error:', bgErr);
       }
-    })();
+    }, 50);
   }
   isOpeningHadithDetail = false;
 }
