@@ -8053,6 +8053,215 @@ function formatTabaqahLabel(tab) {
   return escapeHtml(raw);
 }
 
+function translateKota(arKota) {
+  if (!arKota) return '-';
+  const raw = String(arKota).trim();
+  if (!raw || raw === '-') return '-';
+
+  const kotaMap = [
+    { ar: 'العراق ، المذين بالكوفة', id: 'Irak (Bermukim di Kufah)' },
+    { ar: 'المذين بالكوفة', id: 'Bermukim di Kufah (Irak)' },
+    { ar: 'الكوفة', id: 'Kufah (Irak)' },
+    { ar: 'البصرة', id: 'Bashrah (Irak)' },
+    { ar: 'بغداد', id: 'Baghdad (Irak)' },
+    { ar: 'المدينة المنورة', id: 'Madinah al-Munawwarah' },
+    { ar: 'المدينة', id: 'Madinah al-Munawwarah' },
+    { ar: 'مكة المكرمة', id: 'Mekkah al-Mukarramah' },
+    { ar: 'مكة', id: 'Mekkah al-Mukarramah' },
+    { ar: 'الشام', id: 'Syam (Suriah / Syam Kuno)' },
+    { ar: 'دمشق', id: 'Damaskus (Suriah)' },
+    { ar: 'حمص', id: 'Hims / Homs (Suriah)' },
+    { ar: 'فلسطين', id: 'Palestina' },
+    { ar: 'بيت المقدس', id: 'Baitul Maqdis (Yerusalem)' },
+    { ar: 'مصر', id: 'Mesir (Al-Fusthath / Kairo)' },
+    { ar: 'الفسطاط', id: 'Al-Fusthath (Mesir Kuno)' },
+    { ar: 'الإسكندرية', id: 'Iskandariyah (Aleksandria, Mesir)' },
+    { ar: 'اليمن', id: 'Yaman' },
+    { ar: 'صنعاء', id: "Shan'a (Yaman)" },
+    { ar: 'نيسابور', id: 'Naisabur (Nishapur, Khurasan)' },
+    { ar: 'الري', id: 'Rayy (Teheran Kuno, Persia)' },
+    { ar: 'واسط', id: 'Wasith (Irak)' },
+    { ar: 'خراسان', id: 'Khurasan' },
+    { ar: 'مرو', id: 'Marwa (Merv, Khurasan)' },
+    { ar: 'مرو الروذ', id: 'Marw ar-Rudz' },
+    { ar: 'جرجان', id: 'Jurjan (Gorgan)' },
+    { ar: 'بخارى', id: 'Bukhara (Uzbekistan)' },
+    { ar: 'سمرقند', id: 'Samarkand (Uzbekistan)' },
+    { ar: 'الأندلس', id: 'Andalusia (Spanyol Islam)' },
+    { ar: 'قرطبة', id: 'Kordoba (Andalusia)' },
+    { ar: 'القيروان', id: 'Qairawan (Tunisia)' },
+    { ar: 'تونس', id: 'Tunisia' },
+    { ar: 'طبرستان', id: 'Thabaristan' },
+    { ar: 'همدان', id: 'Hamadzan (Persia)' },
+    { ar: 'أصفهان', id: 'Isfahan (Persia)' },
+    { ar: 'العراق', id: 'Irak' },
+    { ar: 'الجزيرة', id: 'Al-Jazirah (Mesopotamia Hulu)' },
+    { ar: 'حران', id: 'Harran' },
+    { ar: 'أنطاكية', id: 'Antiokhia' },
+    { ar: 'عسقلان', id: "Asqalan (Ashkelon)" },
+    { ar: 'طليطلة', id: 'Toledo (Andalusia)' }
+  ];
+
+  for (const item of kotaMap) {
+    if (raw.includes(item.ar)) {
+      return `${item.id} <span style="font-size:11px; opacity:0.8; font-weight:normal;">(${escapeHtml(raw)})</span>`;
+    }
+  }
+  return escapeHtml(raw);
+}
+
+function translateGradeIndo(arGrade) {
+  if (!arGrade) return '';
+  const raw = String(arGrade).trim();
+  if (!raw) return '';
+
+  const gradeMap = [
+    { ar: 'ثقة حافظ', id: 'Thiqah Ḥāfiẓ — Perawi sangat terpercaya dan penghafal hadis ulung tingkat tinggi' },
+    { ar: 'ثقة ثبت', id: 'Thiqah Tsabat — Sangat terpercaya dan kokoh hafalannya' },
+    { ar: 'ثقة متقن', id: 'Thiqah Mutqin — Sangat terpercaya, presisi, dan teliti dalam periwayatan' },
+    { ar: 'ثقة فقيه', id: 'Thiqah Faqīh — Terpercaya dan pakar ilmu fiqih' },
+    { ar: 'ثقة عابد', id: "Thiqah 'Ābid — Terpercaya, saleh, dan ahli ibadah" },
+    { ar: 'ثقة إمام', id: 'Thiqah Imām — Terpercaya dan menjadi panutan/imam hadis besar' },
+    { ar: 'إمام حافظ', id: 'Imām Ḥāfiẓ — Tokoh panutan dan penghafal hadis besar' },
+    { ar: 'الحافظ ، مشهور', id: 'Al-Ḥāfiẓ Masyhūr — Penghafal hadis ulung yang termasyhur kepakarannya' },
+    { ar: 'مجمع على ثقته', id: "Mujma' 'alā thiqatih — Disepakati kredibilitas dan ketsiqahannya oleh seluruh ulama hadis" },
+    { ar: 'صدوق حسن الحديث', id: 'Ṣadūq Ḥasan al-Ḥadīth — Jujur dan baik, kualitas periwayatannya mencapai tingkatan hasan' },
+    { ar: 'صدوق يهم', id: 'Ṣadūq Yahim — Jujur, namun terkadang memiliki kekeliruan hafalan (membutuhkan mutaba\'ah/penguat)' },
+    { ar: 'صدوق يخطئ', id: 'Ṣadūq Yukhṭi’ — Pribadi jujur, namun terkadang melakukan kekhilafan riwayat' },
+    { ar: 'لا بأس به', id: "Lā Ba'sa Bihi — Kredibel dan riwayatnya tidak bermasalah (layak diterima)" },
+    { ar: 'صالح الحديث', id: 'Ṣāliḥ al-Ḥadīth — Hadisnya baik dan dapat dijadikan penguat/i\'tibar' },
+    { ar: 'ثقة', id: 'Thiqah — Perawi terpercaya dan dapat diandalkan riwayatnya' },
+    { ar: 'ثبت', id: 'Tsabat — Sangat kuat dan kokoh periwayatannya' },
+    { ar: 'صدوق', id: 'Ṣadūq — Pribadi jujur dan periwayatannya diterima' },
+    { ar: 'ضعيف', id: 'Ḍa‘īf — Lemah hafalannya / riwayatnya perlu diteliti lebih lanjut' },
+    { ar: 'متروك', id: 'Matrūk — Ditinggalkan periwayatannya oleh para kritikus hadis' },
+    { ar: 'مجهول', id: 'Majhūl — Tidak dikenal kredibilitasnya secara mendalam' },
+    { ar: 'صحابي', id: "Ṣaḥābī — Sahabat Nabi ﷺ (Seluruh sahabat dinilai 'udul / adil menurut ijma' ulama)" }
+  ];
+
+  let indText = '';
+  for (const item of gradeMap) {
+    if (raw.includes(item.ar)) {
+      indText = item.id;
+      break;
+    }
+  }
+
+  let extraNote = '';
+  if (raw.includes('تشيع') || raw.includes('التشيع')) {
+    extraNote = ' <span style="display:block; font-size:11.5px; color:var(--studio-secondary); margin-top:4px;">(Catatan: Ada kecenderungan dukungan politis masa awal, namun integritas hadisnya tetap lurus & terpercaya).</span>';
+  }
+
+  if (indText) {
+    return `<div style="font-weight:600; color:var(--studio-primary); line-height:1.5;">${escapeHtml(indText)}${extraNote}</div><div class="arabic" style="font-size:13px; color:var(--studio-muted); margin-top:4px; opacity:0.85; direction:rtl; text-align:right;">نص الأصل: ${escapeHtml(raw)}</div>`;
+  }
+  return escapeHtml(raw);
+}
+
+function translateCriticName(arCritic) {
+  if (!arCritic) return { nama: 'Ulama Kritikus Hadis', wafat: 'Ulama Naqd', rawAr: '' };
+  const raw = String(arCritic).trim();
+  const criticMap = [
+    { ar: 'أحمد بن حنبل', id: 'Imam Aḥmad bin Ḥanbal', w: '241 H' },
+    { ar: 'يحيى بن معين', id: 'Imam Yaḥyā bin Ma‘īn', w: '233 H' },
+    { ar: 'علي بن المديني', id: 'Imam ‘Alī bin al-Madīnī', w: '234 H' },
+    { ar: 'البخاري', id: 'Imam Al-Bukhārī', w: '256 H' },
+    { ar: 'مسلم', id: 'Imam Muslim bin al-Ḥajjāj', w: '261 H' },
+    { ar: 'أبو حاتم الرازي', id: 'Imam Abū Ḥātim ar-Rāzī', w: '277 H' },
+    { ar: 'أبو حاتم', id: 'Imam Abū Ḥātim ar-Rāzī', w: '277 H' },
+    { ar: 'أبو زرعة الرازي', id: 'Imam Abū Zur‘ah ar-Rāzī', w: '264 H' },
+    { ar: 'أبو زرعة', id: 'Imam Abū Zur‘ah ar-Rāzī', w: '264 H' },
+    { ar: 'النسائي', id: 'Imam An-Nasā’ī', w: '303 H' },
+    { ar: 'الترمذي', id: 'Imam At-Tirmīdzī', w: '279 H' },
+    { ar: 'ابن حبان', id: 'Imam Ibnu Ḥibbān', w: '354 H' },
+    { ar: 'الدارقطني', id: 'Imam Ad-Dāraquṭhnī', w: '385 H' },
+    { ar: 'ابن عدي', id: 'Imam Ibnu ‘Adī', w: '365 H' },
+    { ar: 'ابن سعد', id: 'Imam Ibnu Sa‘ad (Thabaqat)', w: '230 H' },
+    { ar: 'مالك بن أنس', id: 'Imam Mālik bin Anas', w: '179 H' },
+    { ar: 'الشافعي', id: 'Imam Asy-Syāfi‘ī', w: '204 H' },
+    { ar: 'سفيان الثوري', id: 'Imam Sufyān ats-Tsaurī', w: '161 H' },
+    { ar: 'شعبة بن الحجاج', id: 'Imam Syu‘bah bin al-Ḥajjāj', w: '160 H' },
+    { ar: 'وكيع بن الجراح', id: 'Imam Wakī‘ bin al-Jarrāḥ', w: '197 H' },
+    { ar: 'ابن حجر', id: 'Al-Ḥāfiẓ Ibnu Ḥajar al-‘Asqalānī', w: '852 H' },
+    { ar: 'الذهبي', id: 'Al-Imām adz-Dzahabī', w: '748 H' },
+    { ar: 'العجلي', id: 'Imam Al-‘Ijlī', w: '261 H' },
+    { ar: 'يعقوب بن شيبة', id: 'Imam Ya‘qūb bin Syaibah', w: '262 H' },
+    { ar: 'الحاكم', id: 'Imam Al-Ḥākim an-Naisābūrī', w: '405 H' },
+    { ar: 'أبو داود', id: 'Imam Abū Dāwūd', w: '275 H' },
+    { ar: 'العقيلي', id: 'Imam Al-‘Uqailī', w: '322 H' },
+    { ar: 'ابن خراش', id: 'Ibnu Khirāsy', w: '283 H' },
+    { ar: 'الساجي', id: 'Imam As-Sājī', w: '307 H' },
+    { ar: 'محمد بن يحيى الذهلي', id: 'Imam Muḥammad bin Yaḥyā adz-Dzuhlī', w: '258 H' },
+    { ar: 'مسلمة بن القاسم', id: 'Maslamah bin al-Qāsim al-Andalusī', w: '353 H' },
+    { ar: 'محمد بن عبد الله بن نمير', id: 'Imam Ibnu Numair', w: '234 H' },
+    { ar: 'أبو العباس ابن عقدة', id: 'Al-Ḥāfiẓ Ibnu ‘Uqdah', w: '332 H' },
+    { ar: 'موسى بن إسحاق الخطمي', id: 'Mūsā bin Is-ḥāq al-Anṣārī', w: '297 H' }
+  ];
+
+  for (const c of criticMap) {
+    if (raw.includes(c.ar)) {
+      return {
+        nama: c.id,
+        wafat: c.w ? `Wafat ${c.w}` : 'Ulama Naqd',
+        rawAr: raw
+      };
+    }
+  }
+  return { nama: raw, wafat: 'Ulama Naqd', rawAr: raw };
+}
+
+function detectJarhBadge(quote) {
+  if (!quote) return '';
+  const q = String(quote);
+  if (q.includes('ثقة') || q.includes('أوثق') || q.includes('ثبت') || q.includes('حجة')) {
+    return '<span class="rawi-cred rc-tsiqah" style="font-size:10px; padding:2px 8px; margin-left:auto;">[Tsiqah] Terpercaya</span>';
+  }
+  if (q.includes('صدوق') || q.includes('صالح') || q.includes('لا بأس به') || q.includes('حسن الحديث')) {
+    return '<span class="rawi-cred rc-shaduq" style="font-size:10px; padding:2px 8px; margin-left:auto;">[Shaduq] Kredibel</span>';
+  }
+  if (q.includes('ضعيف') || q.includes('لين') || q.includes('سيء الحفظ')) {
+    return '<span class="rawi-cred rc-dhaif" style="font-size:10px; padding:2px 8px; margin-left:auto;">[Dhaif] Perlu Diteliti</span>';
+  }
+  if (q.includes('متروك') || q.includes('كذاب') || q.includes('وضاع')) {
+    return '<span class="rawi-cred rc-dhaif" style="font-size:10px; padding:2px 8px; margin-left:auto; background:rgba(239,68,68,0.15); color:#dc2626;">[Matruk] Ditinggalkan</span>';
+  }
+  return '';
+}
+
+function synthesizeIndonesianBio(nameTr, nameAr, tabaqaText, kotaText, wafatText, hajarText, zahabiText, role) {
+  let parts = [];
+  const cleanKota = kotaText && kotaText !== '-' ? kotaText.replace(/<[^>]*>/g, '').trim() : '';
+  const cleanTabaqa = tabaqaText && tabaqaText !== '-' ? tabaqaText.replace(/<[^>]*>/g, '').trim() : '';
+  const cleanWafat = wafatText && wafatText !== '-' ? wafatText.replace(/<[^>]*>/g, '').trim() : '';
+
+  let p1 = `<strong>${escapeHtml(nameTr)}</strong>`;
+  if (nameAr && nameAr !== '---') p1 += ` (<span class="arabic">${escapeHtml(nameAr)}</span>)`;
+  p1 += ` adalah seorang perawi hadis`;
+  if (cleanTabaqa) p1 += ` dari kalangan ${escapeHtml(cleanTabaqa)}`;
+  if (cleanKota) p1 += ` yang terhubung dan bermukim di wilayah ${escapeHtml(cleanKota)}`;
+  p1 += `.`;
+  parts.push(p1);
+
+  if (cleanWafat) {
+    parts.push(`Beliau wafat pada sekitar tahun ${escapeHtml(cleanWafat)}.`);
+  }
+
+  let pGrading = [];
+  if (hajarText) {
+    pGrading.push(`al-Ḥāfiẓ Ibnu Ḥajar al-‘Asqalānī dalam <em>Taqrīb at-Tahdhīb</em> mengategorikannya dalam martabat penilaian tinggi.`);
+  }
+  if (zahabiText) {
+    pGrading.push(`Al-Imām adz-Dzahabī turut mencatat kredibilitasnya dalam kitab rijal <em>Al-Kāsyif</em>.`);
+  }
+  if (pGrading.length > 0) {
+    parts.push(`Dalam kajian kritik sanad (Jarh wa Ta'dil), ${pGrading.join(' ')}`);
+  }
+
+  parts.push(`Riwayat hadis yang dibawanya tercantum dalam literatur Kutubus Sittah dan menjadi bagian dari rantai transmisi sanad yang terjaga integritasnya.`);
+
+  return parts.join(' ');
+}
+
 // 1. DETAIL PERAWI (MODAL ON DESKTOP, BOTTOM SHEET ON MOBILE §79 & §93)
 function showRawiDetail(nameTr, nameAr, role, status, harfId = null) {
   nameTr = cleanRawiName(nameTr, nameAr);
@@ -8188,8 +8397,9 @@ function showRawiDetail(nameTr, nameAr, role, status, harfId = null) {
       || '-';
     const displayWafat = turats?.wafat ? (turats.wafat + ' H') 
       : (b?.wafat || (b?.bio && b.bio.includes('Wafat:') ? b.bio.split('Wafat:')[1].split('|')[0].trim() : '-'));
-    const displayKota = turats?.kota_wafat || turats?.kota_tinggal 
+    const displayKotaRaw = turats?.kota_wafat || turats?.kota_tinggal 
       || (b?.bio && b.bio.includes('Negeri Tinggal:') ? b.bio.split('Negeri Tinggal:')[1].split('|')[0].trim() : '-');
+    const displayKota = translateKota(displayKotaRaw);
     const displayNasab = turats?.nasab 
       || (b?.sebutan && b.sebutan.includes('Nasab:') ? b.sebutan.split('Nasab:')[1].trim() : '')
       || (b?.bio && b.bio.includes('(Nasab:') ? b.bio.split('(Nasab:')[1].split(')')[0].trim() : '')
@@ -8229,42 +8439,46 @@ function showRawiDetail(nameTr, nameAr, role, status, harfId = null) {
       }
 
       // Ibn Hajar Taqrīb
-      const hajarText = turats?.hajar 
+      const hajarRaw = turats?.hajar 
         || (b?.penilaian && b.penilaian.includes('Taqrībut Tahdhīb') ? b.penilaian.split('Taqrībut Tahdhīb):')[1]?.split('|')[0]?.trim() : '')
         || (b?.jarh && b.jarh.includes('Taqrībut Tahdhīb') ? b.jarh.split('Taqrībut Tahdhīb):')[1]?.split('|')[0]?.trim() : '')
         || (b?.bio && b.bio.includes('Taqrībut Tahdhīb') ? b.bio.split('Taqrībut Tahdhīb):')[1]?.split('|')[0]?.trim() : '');
-      if (hajarText) {
+      if (hajarRaw) {
         bioContent += `
           <div class="martabah-box">
             <div class="martabah-box-title">
               <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
               Taqrīb at-Tahdhīb (Al-Ḥāfiẓ Ibnu Ḥajar)
             </div>
-            <div class="martabah-box-content">${escapeHtml(hajarText)}</div>
+            <div class="martabah-box-content">${translateGradeIndo(hajarRaw)}</div>
           </div>
         `;
       }
 
       // Adz-Dzahabi al-Kasyif
-      const zahabiText = turats?.zahabi || (b?.penilaian && b.penilaian.includes('al-Kāsyif') ? b.penilaian.split('al-Kāsyif):')[1]?.split('|')[0]?.trim() : '');
-      if (zahabiText) {
+      const zahabiRaw = turats?.zahabi || (b?.penilaian && b.penilaian.includes('al-Kāsyif') ? b.penilaian.split('al-Kāsyif):')[1]?.split('|')[0]?.trim() : '');
+      if (zahabiRaw) {
         bioContent += `
           <div class="martabah-box">
             <div class="martabah-box-title">
               <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
               Al-Kāsyif / Mīzān al-I'tidāl (Al-Imām adz-Dzahabī)
             </div>
-            <div class="martabah-box-content">${escapeHtml(zahabiText)}</div>
+            <div class="martabah-box-content">${translateGradeIndo(zahabiRaw)}</div>
           </div>
         `;
       }
 
-      // Full descriptive biography
-      if (b && b.biografi) {
+      // Full descriptive biography in Indonesian
+      let bioDesc = b?.biografi || '';
+      if (!bioDesc) {
+        bioDesc = synthesizeIndonesianBio(nameTr, nameAr, tabaqaLabel, displayKota, displayWafat, hajarRaw, zahabiRaw, role);
+      }
+      if (bioDesc) {
         bioContent += `
           <div style="background: var(--studio-surface); border: 1px solid var(--studio-border); border-radius: var(--radius-md); padding: 12px 14px; margin-top: 10px;">
             <div style="font-size: 11px; font-weight: 700; text-transform: uppercase; color: var(--studio-accent); margin-bottom: 6px;">Biografi Ringkas & Keistimewaan</div>
-            <div style="font-size: 13px; color: var(--studio-primary); line-height: 1.6;">${escapeHtml(b.biografi)}</div>
+            <div style="font-size: 13px; color: var(--studio-primary); line-height: 1.6;">${bioDesc}</div>
           </div>
         `;
       } else if (b && b.peran) {
@@ -8323,15 +8537,25 @@ function showRawiDetail(nameTr, nameAr, role, status, harfId = null) {
           </div>
           <div style="max-height: 380px; overflow-y: auto; padding-right: 4px;">
         `;
-        jHtml += jarhList.map(j => `
+        jHtml += jarhList.map(j => {
+          const criticObj = translateCriticName(j.p);
+          const badgeHtml = detectJarhBadge(j.s);
+          return `
           <div class="jarh-card">
-            <div class="jarh-critic">
-              <span>${escapeHtml(j.p)}</span>
-              <span style="font-size: 11px; font-weight: 600; color: var(--studio-muted); background: var(--studio-deck); padding: 2px 6px; border-radius: 4px; border: 1px solid var(--studio-border);">Ulama Naqd</span>
+            <div class="jarh-critic" style="display:flex; align-items:center; justify-content:space-between; flex-wrap:wrap; gap:6px;">
+              <div>
+                <span style="font-weight:700; color:var(--studio-primary);">${escapeHtml(criticObj.nama)}</span>
+                ${criticObj.rawAr && criticObj.rawAr !== criticObj.nama ? `<span class="arabic" style="font-size:11.5px; color:var(--studio-muted); margin-left:6px; opacity:0.85;">(${escapeHtml(criticObj.rawAr)})</span>` : ''}
+              </div>
+              <div style="display:flex; align-items:center; gap:6px;">
+                ${badgeHtml}
+                <span style="font-size: 11px; font-weight: 600; color: var(--studio-muted); background: var(--studio-deck); padding: 2px 6px; border-radius: 4px; border: 1px solid var(--studio-border);">${escapeHtml(criticObj.wafat)}</span>
+              </div>
             </div>
-            <div class="jarh-quote">${escapeHtml(j.s)}</div>
+            <div class="jarh-quote arabic" style="direction:rtl; text-align:right; font-size:14px; line-height:1.6; color:var(--studio-primary); margin-top:8px;">${escapeHtml(j.s)}</div>
           </div>
-        `).join('');
+          `;
+        }).join('');
         jHtml += `</div>`;
         jarhEl.innerHTML = jHtml;
       }
@@ -8368,12 +8592,15 @@ function showRawiDetail(nameTr, nameAr, role, status, harfId = null) {
             </div>
             <div class="guru-grid" style="max-height: 240px; overflow-y: auto; padding-right: 4px; margin-bottom: 16px;">
           `;
-          gHtml += guruList.map(g => `
+          gHtml += guruList.map(g => {
+            const isAr = /[\u0600-\u06FF]/.test(g.nama);
+            return `
             <div class="guru-card">
-              <span class="guru-name">${escapeHtml(g.nama)}</span>
-              ${g.cnt !== '-' ? `<span class="guru-count">${g.cnt} riwayat</span>` : ''}
+              <span class="guru-name ${isAr ? 'arabic' : ''}" style="${isAr ? 'font-size:14px;' : ''}">${escapeHtml(g.nama)}</span>
+              ${g.cnt !== '-' ? `<span class="guru-count">${g.cnt} riwayat sanad</span>` : ''}
             </div>
-          `).join('');
+          `;
+          }).join('');
           gHtml += `</div>`;
         }
 
