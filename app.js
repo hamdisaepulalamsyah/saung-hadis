@@ -1846,11 +1846,10 @@ async function ensureHadithDetails(h) {
       }
     });
     // Data etalase (grading beratribusi, takhrij layak tampil, takhrij Dorar).
-    // Non-fatal: bila gagal, tab tetap dirender dengan data lama.
-    try {
-      const eta = await loadEtaScript(chunkIdx);
-      h._eta = eta[String(h.id)] || {};
-    } catch (e) { h._eta = {}; }
+    // Non-fatal & non-blocking: muat di background agar render kartu hadis langsung instan.
+    loadEtaScript(chunkIdx).then(eta => {
+      h._eta = (eta && eta[String(h.id)]) ? eta[String(h.id)] : {};
+    }).catch(() => { h._eta = {}; });
   }
   return h;
 }
@@ -7648,10 +7647,24 @@ async function openHadithFromJelajah(id, skipPush = false) {
     }
   }
 
+  if (!hadis) {
+    // Jalur langsung: jika hadis belum tercatat di HADIS_ID_MAP, coba muat langsung dari chunk
+    if (!isNaN(numId)) {
+      try {
+        const full = await ensureHadithDetails({ id: numId });
+        if (full && (full.arabic || full.terjemah)) {
+          hadis = full;
+          HADIS_ID_MAP[numId] = full;
+        }
+      } catch (e) {
+        console.warn("Direct chunk load fallback failed:", e);
+      }
+    }
+  }
+
   if (!hadis && !isDatabaseLoaded) {
-    await loadHadisDatabase();
-    hadis = findHadith(id);
-    if (hadis) await ensureHadithDetails(hadis).catch(() => null);
+    // Jalur cadangan non-blocking: muat database di latar belakang tanpa menahan layar
+    loadHadisDatabase();
   }
 
   if (!hadis) {
@@ -7723,8 +7736,8 @@ async function openHadithFromJelajah(id, skipPush = false) {
     }
     renderMukhrijVerification(hadis, det);
 
-    // Muat data pengayaan sekunder (Jalur Paralel, Silsilah Harf, Jarh wa Ta'dil) di background
-    (async () => {
+    // Muat data pengayaan sekunder (Jalur Paralel, Silsilah Harf, Jarh wa Ta'dil) di background (dijeda agar kartu utama tampil mulus)
+    setTimeout(async () => {
       try {
         await ensureParallelIndexLoaded().catch(() => null);
         await muatDetailJalurParalel(hadis, 8).catch(() => null);
@@ -10251,18 +10264,35 @@ function initializeApp() {
   };
   window.triggerDbLoad = triggerDbLoad;
 
-  // Trigger immediately on user interaction with search or filters
+  // Trigger cerdas: muat database HANYA saat pengguna benar-benar mengetik pencarian atau submit
   const homeInput = document.getElementById('q-home');
   const searchInput = document.getElementById('q-search');
-  ['focus', 'click', 'keydown', 'touchstart', 'input'].forEach(evt => {
-    if (homeInput) homeInput.addEventListener(evt, triggerDbLoad, { once: true, passive: true });
-    if (searchInput) searchInput.addEventListener(evt, triggerDbLoad, { once: true, passive: true });
-  });
+  const handleSearchIntent = (e) => {
+    const val = (e.target && e.target.value) ? e.target.value.trim() : '';
+    if (val.length >= 2 || e.key === 'Enter') {
+      triggerDbLoad();
+    }
+  };
+  if (homeInput) {
+    homeInput.addEventListener('input', handleSearchIntent, { passive: true });
+    homeInput.addEventListener('keydown', handleSearchIntent, { passive: true });
+  }
+  if (searchInput) {
+    searchInput.addEventListener('input', handleSearchIntent, { passive: true });
+    searchInput.addEventListener('keydown', handleSearchIntent, { passive: true });
+  }
 
-  // Also trigger when user clicks any filter chip, search button, or quick card
-  document.querySelectorAll('.chip, .search-btn, .quick-card').forEach(btn => {
+  // Muat jika tombol cari ditekan
+  document.querySelectorAll('.search-btn').forEach(btn => {
     btn.addEventListener('click', triggerDbLoad, { once: true, passive: true });
   });
+
+  // Muat dengan santai saat browser menganggur (idle), tanpa menyandera interaksi klik
+  if ('requestIdleCallback' in window) {
+    requestIdleCallback(() => triggerDbLoad(), { timeout: 6000 });
+  } else {
+    setTimeout(triggerDbLoad, 4000);
+  }
 
   // Deep-link: jika ada rute aktif (/hadis/..., /kitab/...), jalankan rute segera
   const hasInitialRoute = (location.pathname && location.pathname !== '/' && location.pathname !== '/index.html') 
