@@ -1771,10 +1771,7 @@ async function ensureHadithDetails(h) {
   if (typeof h.id === 'string' && h.id.startsWith('dyn_')) {
     return h;
   }
-  // Metadata detail lengkap sudah tersedia; hukum_detail boleh kosong pada data lama.
-  const hasLoadedDetail = Array.isArray(h.sanad) && Array.isArray(h.ulama) && Array.isArray(h.mukhrij)
-    && (h.sanad.length > 0 || h.ulama.length > 0 || h.mukhrij.length > 0 || h.hukum_detail);
-  if (hasLoadedDetail) {
+  if (h._fullChunkLoaded && h.fawaid) {
     return h;
   }
   const chunkIdx = Math.floor((h.id - 1) / 500);
@@ -1828,6 +1825,7 @@ async function ensureHadithDetails(h) {
   const fullHadith = items.find(item => String(item.id) === String(h.id));
   if (fullHadith) {
     Object.assign(h, fullHadith);
+    h._fullChunkLoaded = true;
     h.sanad = fullHadith.sanad || [];
     h.ulama = fullHadith.ulama || [];
     h.mukhrij = fullHadith.mukhrij || [];
