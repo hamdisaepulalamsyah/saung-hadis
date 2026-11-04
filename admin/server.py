@@ -2236,13 +2236,18 @@ function renderOrchModalContent(tab){
       <div style="background:var(--surface); border:1px solid var(--border); border-radius:10px; padding:16px;">
         <div style="font-size:11px; font-weight:700; color:var(--mute); text-transform:uppercase; letter-spacing:0.05em; margin-bottom:10px;">Wazan Shorof &amp; Mufrodat Kunci:</div>
         <div style="display:grid; grid-template-columns:repeat(auto-fit, minmax(220px, 1fr)); gap:10px;">
-          ${((l.mufrodat_kunci && l.mufrodat_kunci.length > 0) ? l.mufrodat_kunci : (l.wazan_shorof || [])).map(m => `
-            <div style="border:1px solid var(--border); border-radius:8px; padding:10px 12px; background:var(--surface-subtle);">
-              <div class="arabic" style="font-size:16px; font-weight:700; color:var(--ink);" dir="rtl">${esc(m.istilah_ar || m.lafaz || '')}</div>
-              <div style="font-size:11.5px; color:var(--ink); font-weight:600; font-family:var(--font-mono); margin-top:2px;">${esc(m.transliterasi || m.wazan || '')}</div>
-              <div style="font-size:12px; color:var(--mute); margin-top:4px; line-height:1.45;">${esc(m.makna_syar_i || m.makna_gramatikal || '')}</div>
-            </div>
-          `).join('') || '<div style="color:var(--mute); font-size:12px;">Tercakup dalam uraian analisis nahwu di atas.</div>'}
+          ${(() => {
+            let mList = unwrapArray(l.mufrodat_kunci);
+            if(mList.length === 0) mList = unwrapArray(l.wazan_shorof);
+            if(mList.length === 0) return '<div style="color:var(--mute); font-size:12px;">Tercakup dalam uraian analisis nahwu di atas.</div>';
+            return mList.map(m => `
+              <div style="border:1px solid var(--border); border-radius:8px; padding:10px 12px; background:var(--surface-subtle);">
+                <div class="arabic" style="font-size:16px; font-weight:700; color:var(--ink);" dir="rtl">${esc(m.istilah_ar || m.lafaz || '')}</div>
+                <div style="font-size:11.5px; color:var(--ink); font-weight:600; font-family:var(--font-mono); margin-top:2px;">${esc(m.transliterasi || m.wazan || '')}</div>
+                <div style="font-size:12px; color:var(--mute); margin-top:4px; line-height:1.45;">${esc(m.makna_syar_i || m.makna_gramatikal || '')}</div>
+              </div>
+            `).join('');
+          })()}
         </div>
       </div>
     `;
@@ -2404,7 +2409,7 @@ function renderOrchModalContent(tab){
             <div style="background:var(--surface-subtle); border:1px solid var(--border); border-radius:8px; padding:10px 12px; font-size:12px;">
               <div style="font-weight:700; color:var(--ink); margin-bottom:4px;">Cabang ${idx+1}: ${esc(cb.kitab || '-')}</div>
               <div style="color:var(--ink-secondary); line-height:1.6; font-family:var(--font-mono); font-size:11.5px;">
-                ${(cb.jalur_dari_madar || []).map(p => esc(p)).join(' ➔ ')}
+                ${unwrapArray(cb.jalur_dari_madar).map(p => esc(p)).join(' ➔ ')}
               </div>
             </div>
           `).join('') : `

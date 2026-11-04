@@ -26,18 +26,21 @@ from pipeline.deterministic_syarih import WHITELIST_SYARAH, normalize_kitab_syar
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 DB_PATH = os.path.join(ROOT, 'data', 'saung_master.db')
 
-# Kata/frasa terlarang penanda ketidakpastian atau halusinasi LLM
+# Kata/frasa terlarang penanda ketidakpastian atau halusinasi LLM (Zero-Hallucination)
+# Catatan: Tanda tanya tunggal di akhir kalimat tanya sah TIDAK dilarang (karena sabda nabi/dialog bisa berupa istifham).
+# Yang dilarang adalah tanda tanya indikasi keraguan ragu-ragu: (?) atau ??
 FORBIDDEN_HEDGING_PATTERNS = [
-    r'\?',
-    r'perlu\s+verifikasi',
-    r'kemungkinan',
-    r'mungkin',
-    r'diduga',
-    r'tampaknya',
-    r'belum\s+pasti',
+    r'\(\?\)',
+    r'\?\s*\?',
+    r'\bperlu\s+verifikasi\b',
+    r'\bkemungkinan\b',
+    r'\bmungkin\b',
+    r'\bdiduga\b',
+    r'\btampaknya\b',
+    r'\bbelum\s+pasti\b',
     r'wallahu\s+a[\'’]lam\s+mungkin',
-    r'kurang\s+jelas',
-    r'kurang\s+pasti'
+    r'\bkurang\s+jelas\b',
+    r'\bkurang\s+pasti\b'
 ]
 
 STATUS_HIERARCHY = {
