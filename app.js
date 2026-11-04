@@ -4655,6 +4655,9 @@ function cleanFawaidText(s) {
   // 4. Bersihkan emoji residual yang mungkin tersisa dari bot AI (misal 🌐, ⚖️, 🧬, 📚, 📖, 🕵️)
   text = text.replace(/\p{Extended_Pictographic}/gu, '').trim();
 
+  // 5. Perbaiki teks terpotong historis 'tsiqah oleh pa' -> 'tsiqah oleh para ulama hadits.'
+  text = text.replace(/tsiqah oleh pa(?:r|ra)?(?:\.?)$/i, 'tsiqah oleh para ulama hadits.');
+
   return text;
 }
 
@@ -5379,19 +5382,38 @@ function buildCardDetailContent(h, q = "") {
 
   const isGenericFawaidList = (list) => {
     if (!list || list.length === 0) return true;
-    if (typeof list === 'string') {
-      const txt = list.trim().toLowerCase();
-      if (txt.includes('terdapat dalam shahih') || txt.includes('terdapat dalam sunan') || txt.includes('terdapat dalam musnad') || txt.length < 35) {
+    const items = Array.isArray(list) ? list : [list];
+    if (items.length === 1) {
+      const txt = (typeof items[0] === 'string' ? items[0] : (items[0].teks || items[0].text || '')).trim().toLowerCase();
+      if (
+        txt.includes('terdapat dalam shahih') ||
+        txt.includes('terdapat dalam sunan') ||
+        txt.includes('terdapat dalam musnad') ||
+        txt.includes('dinilai sahih oleh muhadditsin') ||
+        txt.includes('dinilai hasan oleh muhadditsin') ||
+        txt.includes('dinilai dhaif oleh muhadditsin') ||
+        txt.includes('seluruh perawinya dinilai tsiqah') ||
+        txt.startsWith('hadits ini dinilai') ||
+        txt.startsWith('hadis ini dinilai') ||
+        txt.length < 35
+      ) {
         return true;
       }
-      return false;
     }
-    if (list.length === 1) {
-      const txt = (typeof list[0] === 'string' ? list[0] : (list[0].teks || '')).trim().toLowerCase();
-      if (txt.includes('terdapat dalam shahih') || txt.includes('terdapat dalam sunan') || txt.includes('terdapat dalam musnad') || txt.length < 35) {
-        return true;
-      }
-    }
+
+    const allGeneric = items.every(it => {
+      const txt = (typeof it === 'string' ? it : (it.teks || it.text || '')).trim().toLowerCase();
+      return (
+        txt.includes('dinilai sahih oleh muhadditsin') ||
+        txt.includes('dinilai hasan oleh muhadditsin') ||
+        txt.includes('seluruh perawinya dinilai tsiqah') ||
+        txt.startsWith('hadits ini dinilai') ||
+        txt.startsWith('hadis ini dinilai') ||
+        txt.length < 35
+      );
+    });
+    if (allGeneric) return true;
+
     return false;
   };
 
@@ -12188,9 +12210,13 @@ async function shareHadithCardNative() {
 
 
 
-// Fallback contract function for carousel navigation
-function advanceKutubCard(delta, manual) {
-  const vp = document.getElementById('kutub-carousel-viewport');
-  if (vp) vp.scrollBy({ left: delta * 320, behavior: 'smooth' });
+// Fallback contract function for carousel navigation (only if anim.js not present)
+if (typeof window.advanceKutubCard !== 'function') {
+  window.advanceKutubCard = function(delta, manual) {
+    const vp = document.getElementById('kutub-carousel-viewport');
+    if (vp) {
+      const slideWidth = vp.clientWidth || 640;
+      vp.scrollBy({ left: delta * slideWidth, behavior: 'smooth' });
+    }
+  };
 }
-window.advanceKutubCard = advanceKutubCard;
