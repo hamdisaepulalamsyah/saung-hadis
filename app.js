@@ -7623,8 +7623,8 @@ async function openHadithFromJelajah(id, skipPush = false) {
       <div style="font-size: 14px; font-weight: 600; color: var(--studio-muted);">Memuat Hadis #${id}...</div>
     </div>`;
 
-  // Pastikan data detail chunk lengkap termuat (sanad, mukhrij, ulama, hukum_detail)
-  if (!hadis || !hadis.sanad || hadis.sanad.length === 0) {
+  // Pastikan data detail chunk lengkap termuat (sanad, mukhrij, ulama, hukum_detail, fawaid)
+  if (!hadis || !hadis._fullChunkLoaded || !hadis.fawaid) {
     const dummy = hadis || { id: numId };
     try {
       const full = await ensureHadithDetails(dummy);
