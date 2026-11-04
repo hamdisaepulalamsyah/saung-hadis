@@ -683,17 +683,22 @@ let SOURCE_LOOKUP = {};
 let HADIS_ID_MAP = {};
 let currentBookViewMode = 'bab';
 let BAB_DB = null;
+let BAB_DB_LOADING = null;
 async function ensureBabDbLoaded() {
   if (BAB_DB) return BAB_DB;
-  try {
-    const res = await fetch(getAppRoot() + 'etalase/bab.json');
-    if (res.ok) {
-      BAB_DB = await res.json();
+  if (BAB_DB_LOADING) return BAB_DB_LOADING;
+  BAB_DB_LOADING = (async () => {
+    try {
+      const res = await fetch(getAppRoot() + 'etalase/bab.json');
+      if (res.ok) {
+        BAB_DB = await res.json();
+      }
+    } catch (e) {
+      console.warn('[ensureBabDbLoaded] Gagal memuat etalase/bab.json:', e);
     }
-  } catch (e) {
-    console.warn('[ensureBabDbLoaded] Gagal memuat etalase/bab.json:', e);
-  }
-  return BAB_DB;
+    return BAB_DB;
+  })();
+  return BAB_DB_LOADING;
 }
 let activePage = 'beranda';
 let PERPUSTAKAAN_DATA = (typeof window !== 'undefined' && window.PERPUSTAKAAN_STATIC_DATA) ? window.PERPUSTAKAAN_STATIC_DATA : null;
@@ -6208,14 +6213,18 @@ let AI_TRANSLATIONS_BY_ID = (typeof window !== 'undefined' && window.AI_TRANSLAT
 let rawiFilter = 'all';
 let rawiSearchQ = '';
 
-// Terjemah AI lazy-load (dipanggil saat dibutuhkan; non-blocking)
-let AI_TRANS_LOADING = null;
-function ensureAiTranslationsLoaded() {
-  if (AI_TRANSLATIONS_BY_ID) return Promise.resolve();
-  if (AI_TRANS_LOADING) return AI_TRANS_LOADING;
-  AI_TRANS_LOADING = new Promise((resolve) => {
+// Biografi Perawi lazy-load (rawi_bios.js - non-blocking)
+let RAWI_BIOS_LOADING = null;
+function ensureRawiBiosLoaded() {
+  if (RAWI_BIOS && RAWI_BIOS_INDEXED) return Promise.resolve(RAWI_BIOS);
+  if (RAWI_BIOS && !RAWI_BIOS_INDEXED) {
+    try { buildRawiBiosIndex(); } catch (e) {}
+    return Promise.resolve(RAWI_BIOS);
+  }
+  if (RAWI_BIOS_LOADING) return RAWI_BIOS_LOADING;
+  RAWI_BIOS_LOADING = new Promise((resolve) => {
     const s = document.createElement('script');
-    s.src = getAppRoot() + 'ai_translations_by_id.js';
+    s.src = getAppRoot() + 'rawi_bios.js';
     s.onload = () => {
       RAWI_BIOS = (typeof window !== 'undefined' && (window.RAWI_BIOS || window.RAWI_BIOS_DATA))
         ? (window.RAWI_BIOS || window.RAWI_BIOS_DATA) : null;
@@ -6226,10 +6235,35 @@ function ensureAiTranslationsLoaded() {
       if (RAWI_BIOS && !RAWI_BIOS_INDEXED) buildRawiBiosIndex();
       resolve(RAWI_BIOS);
     };
-    s.onerror = () => { RAWI_BIOS = {}; resolve(RAWI_BIOS); };
+    s.onerror = (err) => {
+      console.warn('Gagal memuat rawi_bios.js:', err);
+      RAWI_BIOS = {};
+      resolve(RAWI_BIOS);
+    };
     document.head.appendChild(s);
   });
   return RAWI_BIOS_LOADING;
+}
+
+// Terjemah AI lazy-load (ai_translations_by_id.js - non-blocking)
+let AI_TRANS_LOADING = null;
+function ensureAiTranslationsLoaded() {
+  if (AI_TRANSLATIONS_BY_ID) return Promise.resolve(AI_TRANSLATIONS_BY_ID);
+  if (AI_TRANS_LOADING) return AI_TRANS_LOADING;
+  AI_TRANS_LOADING = new Promise((resolve) => {
+    const s = document.createElement('script');
+    s.src = getAppRoot() + 'ai_translations_by_id.js';
+    s.onload = () => {
+      AI_TRANSLATIONS_BY_ID = (typeof window !== 'undefined' && window.AI_TRANSLATIONS_BY_ID) ? window.AI_TRANSLATIONS_BY_ID : null;
+      resolve(AI_TRANSLATIONS_BY_ID);
+    };
+    s.onerror = (err) => {
+      console.warn('Gagal memuat ai_translations_by_id.js:', err);
+      resolve(null);
+    };
+    document.head.appendChild(s);
+  });
+  return AI_TRANS_LOADING;
 }
 
 function ensureRawiIndexLoaded() {
@@ -6594,35 +6628,41 @@ function findBio(nameTr, nameAr = null, harfId = null) {
 function renderRawiBio(nama) {
   const sec = document.getElementById('rawi-bio-section');
   if (!sec) return;
-  ensureRawiBiosLoaded().then(() => {
-    const b = findBio(nama);
-    if (!b) {
-      sec.innerHTML = '<div style="font-size:11px; color:var(--studio-muted); ">(Belum ada biografi otomatis untuk perawi ini)</div>';
-      return;
-    }
-    if (b.raw) {
-      sec.innerHTML = `<div style="font-size:13px; color:var(--studio-primary); line-height:1.6; background:var(--studio-accent-subtle); border:1px solid var(--studio-accent-subtle); border-radius: var(--radius-lg); padding:10px 12px;">${escapeHtml(String(b.raw))}</div>`;
-      return;
-    }
-    if (b.error) {
-      sec.innerHTML = '<div style="font-size:11px; color:var(--studio-muted); ">(Biografi gagal dimuat)</div>';
-      return;
-    }
-    let bioHtml = `<div style="background:var(--studio-accent-subtle); border:1px solid var(--studio-accent-subtle); border-radius: var(--radius-lg); padding:12px 14px;">
-      <div style="font-size:11px; font-weight:700; text-transform:uppercase; letter-spacing:.5px; color:var(--studio-accent); margin-bottom:8px;">Tarājim ar-Rijāl (Biografi Perawi)</div>`;
-    if (b.sebutan) bioHtml += `<div style="font-size:13px; color:var(--studio-primary); line-height:1.6; margin-bottom:8px;">${escapeHtml(String(b.sebutan))}</div>`;
-    const rows = [
-      ['Wafat', b.wafat],
-      ['Generasi', b.generasi],
-      ['Guru', b.guru],
-      ['Murid', b.murid],
-      ['Penilaian', b.penilaian],
-      ['Peran', b.peran],
-    ];
-    bioHtml += rows.filter(r => r[1]).map(([lbl, val]) => `<div style="display:flex; gap:8px; margin-top:5px; font-size:12px;"><span style="color:var(--studio-accent); font-weight:700; min-width:64px;">${lbl}:</span><span style="color:var(--studio-secondary); line-height:1.5;">${escapeHtml(String(val))}</span></div>`).join('');
-    bioHtml += `<div style="font-size:10px; color:var(--studio-muted); margin-top:8px;">Kompilasi ringkas bersumber dari Kutub ar-Rijāl (Tahdhīb al-Kamāl & Siyar A‘lām an-Nubalā’).</div></div>`;
-    sec.innerHTML = bioHtml;
-  });
+  try {
+    ensureRawiBiosLoaded().then(() => {
+      const b = findBio(nama);
+      if (!b) {
+        sec.innerHTML = '<div style="font-size:11px; color:var(--studio-muted); ">(Belum ada biografi otomatis untuk perawi ini)</div>';
+        return;
+      }
+      if (b.raw) {
+        sec.innerHTML = `<div style="font-size:13px; color:var(--studio-primary); line-height:1.6; background:var(--studio-accent-subtle); border:1px solid var(--studio-accent-subtle); border-radius: var(--radius-lg); padding:10px 12px;">${escapeHtml(String(b.raw))}</div>`;
+        return;
+      }
+      if (b.error) {
+        sec.innerHTML = '<div style="font-size:11px; color:var(--studio-muted); ">(Biografi gagal dimuat)</div>';
+        return;
+      }
+      let bioHtml = `<div style="background:var(--studio-accent-subtle); border:1px solid var(--studio-accent-subtle); border-radius: var(--radius-lg); padding:12px 14px;">
+        <div style="font-size:11px; font-weight:700; text-transform:uppercase; letter-spacing:.5px; color:var(--studio-accent); margin-bottom:8px;">Tarājim ar-Rijāl (Biografi Perawi)</div>`;
+      if (b.sebutan) bioHtml += `<div style="font-size:13px; color:var(--studio-primary); line-height:1.6; margin-bottom:8px;">${escapeHtml(String(b.sebutan))}</div>`;
+      const rows = [
+        ['Wafat', b.wafat],
+        ['Generasi', b.generasi],
+        ['Guru', b.guru],
+        ['Murid', b.murid],
+        ['Penilaian', b.penilaian],
+        ['Peran', b.peran],
+      ];
+      bioHtml += rows.filter(r => r[1]).map(([lbl, val]) => `<div style="display:flex; gap:8px; margin-top:5px; font-size:12px;"><span style="color:var(--studio-accent); font-weight:700; min-width:64px;">${lbl}:</span><span style="color:var(--studio-secondary); line-height:1.5;">${escapeHtml(String(val))}</span></div>`).join('');
+      bioHtml += `<div style="font-size:10px; color:var(--studio-muted); margin-top:8px;">Kompilasi ringkas bersumber dari Kutub ar-Rijāl (Tahdhīb al-Kamāl & Siyar A‘lām an-Nubalā’).</div></div>`;
+      sec.innerHTML = bioHtml;
+    }).catch(err => {
+      console.warn('renderRawiBio async error:', err);
+    });
+  } catch (err) {
+    console.warn('renderRawiBio sync error:', err);
+  }
 }
 
 function closeRawiProfile() {
@@ -6886,37 +6926,43 @@ function renderBookImamBio(dBookInfo, bookName) {
   if (!dBookInfo) return;
   const imamName = dBookInfo.imam || '';
   const namesToTry = [imamName, bookName];
-  ensureRawiBiosLoaded().then(() => {
-    const sec = document.getElementById('book-imam-bio');
-    if (!sec) return;
-    let b = null;
-    for (const n of namesToTry) {
-      b = findBio(n);
-      if (b) break;
-    }
-    if (!b) { 
-      sec.innerHTML = `<p style="font-size:13px; color:var(--studio-secondary); margin:0;">Biografi mendalam untuk mushannif ini sedang dilengkapi.</p>`; 
-      return; 
-    }
-    
-    let html = `<div class="mushannif-bio-grid">`;
-    if (b.sebutan) {
-      html += `<div class="mushannif-bio-row full"><span class="mushannif-lbl">Gelar / Julukan</span><span class="mushannif-val">${escapeHtml(String(b.sebutan))}</span></div>`;
-    }
-    const rows = [
-      ['Wafat', b.wafat],
-      ['Guru Utama', b.guru],
-      ['Murid Terkemuka', b.murid],
-      ['Penilaian Ulama', b.penilaian],
-      ['Peran & Metodologi', b.peran]
-    ];
-    rows.filter(r => r[1]).forEach(([lbl, val]) => {
-      html += `<div class="mushannif-bio-row"><span class="mushannif-lbl">${lbl}</span><span class="mushannif-val">${escapeHtml(String(val))}</span></div>`;
+  try {
+    ensureRawiBiosLoaded().then(() => {
+      const sec = document.getElementById('book-imam-bio');
+      if (!sec) return;
+      let b = null;
+      for (const n of namesToTry) {
+        b = findBio(n);
+        if (b) break;
+      }
+      if (!b) { 
+        sec.innerHTML = `<p style="font-size:13px; color:var(--studio-secondary); margin:0;">Biografi mendalam untuk mushannif ini sedang dilengkapi.</p>`; 
+        return; 
+      }
+      
+      let html = `<div class="mushannif-bio-grid">`;
+      if (b.sebutan) {
+        html += `<div class="mushannif-bio-row full"><span class="mushannif-lbl">Gelar / Julukan</span><span class="mushannif-val">${escapeHtml(String(b.sebutan))}</span></div>`;
+      }
+      const rows = [
+        ['Wafat', b.wafat],
+        ['Guru Utama', b.guru],
+        ['Murid Terkemuka', b.murid],
+        ['Penilaian Ulama', b.penilaian],
+        ['Peran & Metodologi', b.peran]
+      ];
+      rows.filter(r => r[1]).forEach(([lbl, val]) => {
+        html += `<div class="mushannif-bio-row"><span class="mushannif-lbl">${lbl}</span><span class="mushannif-val">${escapeHtml(String(val))}</span></div>`;
+      });
+      html += `</div>
+      <div class="mushannif-bio-footer">Kompilasi ringkas bersumber dari Kutub at-Tarājim wa ar-Rijāl.</div>`;
+      sec.innerHTML = html;
+    }).catch(err => {
+      console.warn('renderBookImamBio catch:', err);
     });
-    html += `</div>
-    <div class="mushannif-bio-footer">Kompilasi ringkas bersumber dari Kutub at-Tarājim wa ar-Rijāl.</div>`;
-    sec.innerHTML = html;
-  });
+  } catch (err) {
+    console.warn('renderBookImamBio sync error:', err);
+  }
 }
 
 function escapeJsString(str) {
@@ -6937,8 +6983,21 @@ function selectBook(bookName) {
   selectedBookName = bookName;
   bookSearchQuery = "";
   // Inisialisasi daftar nomor hadis terfilter agar langsung siap di tab nomor
-  filterBookHadiths('', true);
-  renderJelajah();
+  try {
+    filterBookHadiths('', true);
+  } catch(e) {
+    console.warn('filterBookHadiths err:', e);
+  }
+  try {
+    renderJelajah();
+  } catch(e) {
+    console.warn('renderJelajah err:', e);
+  }
+  try {
+    showPage('jelajah', true);
+  } catch(e) {
+    console.warn('showPage err:', e);
+  }
   const kode = kitabKodeDari(bookName);
   if (kode) pushRoute('/kitab/' + kode);
 }
