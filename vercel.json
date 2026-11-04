@@ -29,7 +29,7 @@
         },
         {
           "key": "Content-Security-Policy",
-          "value": "default-src 'self'; script-src 'self' 'unsafe-inline' https://static.cloudflareinsights.com https://cdn.jsdelivr.net; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com; img-src 'self' data: https:; media-src 'self' https: blob:; connect-src 'self' https://static.cloudflareinsights.com https://cdn.jsdelivr.net; frame-src 'self' https://perpustakaanislamdigital.com https://*.perpustakaanislamdigital.com https://archive.org https://*.archive.org blob: data:; frame-ancestors 'self'; object-src 'self' blob: data:;"
+          "value": "default-src 'self'; script-src 'self' 'unsafe-inline' https://static.cloudflareinsights.com https://cdn.jsdelivr.net; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com; img-src 'self' data: https:; media-src 'self' https: blob:; connect-src 'self' https://static.cloudflareinsights.com https://cdn.jsdelivr.net; frame-src 'self' https://saunghadis.com https://www.saunghadis.com https://perpustakaanislamdigital.com https://*.perpustakaanislamdigital.com https://archive.org https://*.archive.org blob: data:; frame-ancestors 'self' https://saunghadis.com https://www.saunghadis.com; object-src 'self' blob: data:;"
         }
       ]
     },

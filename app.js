@@ -834,7 +834,7 @@ let perpustakaanFilter = 'all';
 let perpustakaanSearchQuery = '';
 let currentReaderBook = null;
 let currentReaderJilid = 1;
-let currentReaderMode = 'flipbook';
+let currentReaderMode = 'pdfnative';
 let activeFilter = 'all';
 let currentSearchResults = [];
 let currentSearchPage = 1;
@@ -11629,14 +11629,27 @@ function renderPerpustakaanGrid() {
 
 function extractPdfSlug(itemOrUrl) {
   if (!itemOrUrl) return '';
-  const raw = (typeof itemOrUrl === 'string') 
-    ? itemOrUrl 
-    : (itemOrUrl.url_download || itemOrUrl.url_baca || '');
-  if (!raw) return '';
-  const clean = raw.split('?')[0].split('#')[0];
+  let url = '';
+  if (typeof itemOrUrl === 'object' && itemOrUrl) {
+    if (itemOrUrl.url_baca && itemOrUrl.url_baca.includes('/flip/')) {
+      url = itemOrUrl.url_baca;
+    } else if (itemOrUrl.url_download && itemOrUrl.url_download.endsWith('.pdf')) {
+      url = itemOrUrl.url_download;
+    } else {
+      url = itemOrUrl.url_baca || itemOrUrl.url_download || '';
+    }
+  } else {
+    url = String(itemOrUrl);
+  }
+
+  const clean = url.split('?')[0].split('#')[0];
+  if (clean.includes('/flip/')) {
+    const slug = clean.split('/flip/').pop() || '';
+    return slug.replace(/\.pdf$/i, '').trim();
+  }
   const parts = clean.split('/');
   const last = parts.pop() || '';
-  return last.replace(/\.pdf$/i, '');
+  return last.replace(/\.pdf$/i, '').trim();
 }
 
 function getDirectPdfUrl(itemOrUrl, customFilename = '', isView = false) {
@@ -11716,7 +11729,7 @@ function updateReaderFrame() {
   }
 
   if (modeLabel) {
-    modeLabel.textContent = currentReaderMode === 'pdfnative' ? 'Mode Flipbook' : 'Mode PDF Cepat';
+    modeLabel.textContent = currentReaderMode === 'pdfnative' ? 'Buka Flipbook' : 'Buka PDF Cepat';
   }
 
   // Pilih target embed: PDF native viewer same-origin atau flipbook asli
@@ -11739,7 +11752,7 @@ function bukaReaderKitab(bookId, jilidNomor = 1) {
 
   currentReaderBook = book;
   currentReaderJilid = parseInt(jilidNomor, 10) || 1;
-  currentReaderMode = 'flipbook'; // Mode Flipbook instan & hemat memori, tidak membekukan browser
+  currentReaderMode = 'pdfnative'; // Mode Flipbook instan & hemat memori, tidak membekukan browser
 
   updateReaderFrame();
 

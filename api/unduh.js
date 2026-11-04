@@ -25,8 +25,12 @@ module.exports = async function handler(req, res) {
     return;
   }
 
-  // Jika hanya berupa nama berkas atau slug (mis. "hadis_april2109_802.pdf" atau "hadis_april2109_802")
-  if (!fileTarget.startsWith('http://') && !fileTarget.startsWith('https://')) {
+  // Jika berupa URL flipbook PKH, ubah ke file PDF langsung
+  if (fileTarget.includes('/flip/')) {
+    const slug = fileTarget.split('/flip/').pop().split('?')[0].split('#')[0].replace(/\.pdf$/i, '');
+    fileTarget = `https://perpustakaanislamdigital.com/pdf/${slug}.pdf`;
+  } else if (!fileTarget.startsWith('http://') && !fileTarget.startsWith('https://')) {
+    // Jika hanya berupa nama berkas atau slug (mis. "hadis_april2109_802.pdf" atau "hadis_april2109_802")
     const slug = fileTarget.replace(/\.pdf$/i, '');
     fileTarget = `https://perpustakaanislamdigital.com/pdf/${slug}.pdf`;
   }
@@ -85,6 +89,8 @@ module.exports = async function handler(req, res) {
     res.setHeader('Content-Disposition', `${dispositionType}; filename="${cleanFilename}"; filename*=UTF-8''${encodedFilename}`);
     res.setHeader('Access-Control-Allow-Origin', '*');
     res.setHeader('Cache-Control', 'public, max-age=604800, s-maxage=604800, stale-while-revalidate=86400');
+    res.setHeader('Content-Security-Policy', "frame-ancestors 'self' https://saunghadis.com https://www.saunghadis.com;");
+    res.setHeader('X-Frame-Options', 'ALLOWALL');
     
     if (upstreamRes.headers['content-length']) {
       res.setHeader('Content-Length', upstreamRes.headers['content-length']);
