@@ -16,6 +16,7 @@ data/*.gz
 data/*.db-shm
 data/*.db-wal
 data/models_cache.json
+data/takhrij_orchestra.json
 data/etalase/
 pipeline/*.log
 pipeline/batch_checkpoint.json
