@@ -7937,32 +7937,9 @@ const CRED_EXPLANATION = {
 // ==========================================================================
 
 function fetchRawiJarhData(nameTr, nameAr, harfId) {
-  // Bila harfId disertakan langsung dari silsilah sanad Harf (prioritas tertinggi)
-  if (harfId && !isNaN(parseInt(harfId, 10)) && parseInt(harfId, 10) > 0) {
-    const hid = parseInt(harfId, 10);
-    const bucket = hid % 10;
-    if (JARH_CHUNKS[bucket]) {
-      const item = JARH_CHUNKS[bucket][`harf_${hid}`] || JARH_CHUNKS[bucket][String(hid)] || null;
-      if (item) return Promise.resolve(item);
-    }
-    return fetch(`${getAppRoot()}chunks/jarh_${bucket}.json`)
-      .then(r => {
-        if (!r.ok) throw new Error(`Gagal unduh chunk jarh_${bucket}`);
-        return r.json();
-      })
-      .then(chunkData => {
-        JARH_CHUNKS[bucket] = chunkData;
-        return chunkData[`harf_${hid}`] || chunkData[String(hid)] || null;
-      })
-      .catch(err => {
-        console.warn("Gagal memuat chunk jarh by harfId:", err);
-        return null;
-      });
-  }
-
   return ensureJarhPetaLoaded().then(peta => {
     if (!peta) return null;
-    
+
     const normAr = s => {
       if (!s) return "";
       return s.replace(/[\u064B-\u065F\u0670]/g, '')
@@ -7979,26 +7956,45 @@ function fetchRawiJarhData(nameTr, nameAr, harfId) {
     };
 
     let loc = null;
-    if (nameTr) {
+    // 1. Cek langsung via ID sanad / harfId
+    if (harfId && peta[String(harfId)]) {
+      loc = peta[String(harfId)];
+    }
+    // 2. Cek nama transliterasi
+    if (!loc && nameTr) {
       const trClean = nameTr.toLowerCase().trim();
       const trNorm = normTr(nameTr);
       if (peta[trClean]) loc = peta[trClean];
       else if (peta[trNorm]) loc = peta[trNorm];
     }
+    // 3. Cek nama Arab
     if (!loc && nameAr) {
       const arClean = nameAr.trim();
       const arNorm = normAr(nameAr);
       if (peta[arClean]) loc = peta[arClean];
       else if (peta[arNorm]) loc = peta[arNorm];
     }
-    
+    // 4. Cek awalan 3-kata Arab
+    if (!loc && nameAr) {
+      const words = nameAr.trim().split(/\s+/);
+      if (words.length >= 3) {
+        const w3 = words.slice(0, 3).join(' ');
+        if (peta[w3]) loc = peta[w3];
+      }
+    }
+    // 5. Fallback harfId riil
+    if (!loc && harfId && !isNaN(parseInt(harfId, 10)) && parseInt(harfId, 10) > 0) {
+      const hid = parseInt(harfId, 10);
+      loc = [hid % 10, hid];
+    }
+
     if (!loc) return null;
     const [bucket, rawiId] = loc;
-    
+
     if (JARH_CHUNKS[bucket]) {
       return JARH_CHUNKS[bucket][`harf_${rawiId}`] || JARH_CHUNKS[bucket][String(rawiId)] || JARH_CHUNKS[bucket][`rawi_${rawiId}`] || null;
     }
-    
+
     return fetch(`${getAppRoot()}chunks/jarh_${bucket}.json`)
       .then(r => {
         if (!r.ok) throw new Error(`Gagal unduh chunk jarh_${bucket}`);
@@ -8168,10 +8164,8 @@ function showRawiDetail(nameTr, nameAr, role, status, harfId = null) {
   }
 
   // Muat data turats & database biografi secara paralel
-  Promise.all([
-    fetchRawiJarhData(nameTr, nameAr, harfId),
-    ensureRawiBiosLoaded()
-  ]).then(([turats, biosData]) => {
+  fetchRawiJarhData(nameTr, nameAr, harfId).then(turats => {
+    let biosData = (typeof window !== 'undefined' && window.RAWI_BIOS) ? window.RAWI_BIOS : null;
     if (thisReq !== currentRawiModalReq) return;
     
     const countJarhEl = document.getElementById('rawi-tab-jarh-count');
@@ -10193,6 +10187,9 @@ function initDynamicHeroTitle() {
 
 // ==========================================================================
 function initializeApp() {
+  if (typeof window !== 'undefined' && window.PERPUSTAKAAN_STATIC_DATA && !PERPUSTAKAAN_DATA) {
+    PERPUSTAKAAN_DATA = window.PERPUSTAKAAN_STATIC_DATA;
+  }
   initTheme();
   initDynamicHeroTitle();
   
@@ -10346,6 +10343,30 @@ function kitabKodeDari(nama) {
   return Object.keys(KITAB_DISPLAY).find(k => KITAB_DISPLAY[k] === nama) || null;
 }
 function openRoute() {
+  const rawPath = (location.pathname || '').replace(/\/+$/, '');
+  if (rawPath === '/perpustakaan' || rawPath === '/maktabah' || (location.search && location.search.includes('tab=perpustakaan'))) {
+    if (typeof window !== 'undefined' && window.PERPUSTAKAAN_STATIC_DATA && !PERPUSTAKAAN_DATA) {
+      PERPUSTAKAAN_DATA = window.PERPUSTAKAAN_STATIC_DATA;
+    }
+    showPage('perpustakaan', true);
+    return;
+  }
+  if (rawPath === '/jelajah') {
+    showPage('jelajah', true);
+    return;
+  }
+  if (rawPath === '/perawi') {
+    showPage('perawi', true);
+    return;
+  }
+  if (rawPath === '/kajian' || rawPath === '/favorit') {
+    showPage('favorit', true);
+    return;
+  }
+  if (rawPath === '/metodologi' || rawPath === '/tentang') {
+    showPage('tentang', true);
+    return;
+  }
   // Sumber rute: window.__BOOT (halaman SEO), query string (?hadis=1), atau pathname (/hadis/:id)
   let boot = (typeof window !== 'undefined' && window.__BOOT) || null;
   if (!boot) {
