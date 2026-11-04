@@ -264,10 +264,10 @@ def call_ai(cfg, model, messages, max_tokens=16384, json_mode=False):
     """Mengirim prompt ke 9router API menggunakan streaming SSE anti-hang dan live dynamic failover."""
     url = f"{cfg['endpoint'].rstrip('/')}/chat/completions"
     
-    preferred = model or cfg.get('default_model', 'ag/gemini-3.7-flash-low')
+    preferred = model or cfg.get('default_model', 'ag/gemini-3.8-flash-medium')
     models_to_try = [preferred]
     # Siapkan fallback cadangan yang terbukti 100% aktif dan teruji jika preferred gagal
-    for fb in ['cbai/deepseek-v4.1-flash', 'ag/claude-sonnet-4-6', 'ag/gemini-3.7-flash-low', 'ag/gemini-3.7-flash-high']:
+    for fb in ['riverai/deepseek-ai/DeepSeek-V4.1-Flash', 'ag/claude-sonnet-4-6', 'ag/gemini-3.8-flash-medium', 'ag/gemini-3.7-flash-high']:
         if fb not in models_to_try:
             models_to_try.append(fb)
 
