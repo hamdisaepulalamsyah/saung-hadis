@@ -2355,7 +2355,7 @@ function bangunPohonTasyjir(chainUtama, cabangList, mukhrijList) {
           imam: !!r.__imam__,
           tingkat: t,
           jalur: new Set(),
-          harfId: r.harf_id || r.harfId || null
+          harfId: r.harf_id || r.harfId || r.id || r.rawi_id || null
         });
       }
       diTingkat.get(k).jalur.add(j.idx);
@@ -3503,6 +3503,7 @@ function showPage(id, keepState = false) {
   if (!keepState) {
     if (id === 'beranda') pushRoute('/');
     else if (id === 'jelajah') pushRoute('/jelajah');
+    else if (id === 'perpustakaan') pushRoute('/perpustakaan');
     else if (id === 'cari' && (typeof isOpeningHadithDetail === 'undefined' || !isOpeningHadithDetail)) pushRoute('/cari');
     else if (id === 'perawi') pushRoute('/perawi');
     else if (id === 'favorit') pushRoute('/kajian');
@@ -4315,7 +4316,7 @@ function resolveSanadNode(chain, i, weakestIndex) {
     status: r.status || '',
     penilai: r.penilai || (i === 0 ? "Kalamullāh & Wahyu" : (i === 1 ? "Ijmā‘ Ahlus Sunnah (‘Udūl)" : (i === chain.length - 1 ? "Kutub at-Turāts" : "Ulama Rijāl Turāts"))),
     statusTurats: r.status_turats || '',
-    harfId: r.harf_id || null,
+    harfId: r.harf_id || r.id || r.rawi_id || null,
     kind, glyph, credClass, tabaqah, isWeakest,
     level: i + 1,
     isLast: i === chain.length - 1
@@ -4540,35 +4541,28 @@ function countFawaidPoints(rawFawaid) {
 }
 
 function formatFawaidHTML(rawFawaid, options = {}) {
-  if (!rawFawaid) return "";
-  let text = "";
-
+  if (!rawFawaid) return '';
+  let text = '';
+  
   if (Array.isArray(rawFawaid)) {
-    if (rawFawaid.length === 1 && typeof rawFawaid[0] === 'string') {
-      text = cleanFawaidText(rawFawaid[0]);
-    } else {
-      const isSimplePoints = rawFawaid.every(x => {
-        if (typeof x === 'string') return !x.trim().startsWith('##');
-        if (typeof x === 'object' && x !== null) {
-          const s = (x.teks || x.text || '').trim();
-          return !s.startsWith('##');
-        }
-        return false;
-      });
-      if (isSimplePoints) {
-        const list = options.preview ? rawFawaid.slice(0, 3) : rawFawaid;
-        const items = list.map((pt, idx) => {
-          let rawStr = typeof pt === 'string' ? pt.trim() : (pt.teks || pt.text || '');
-          rawStr = rawStr.replace(/^(?:\d+[\.\)]|[\*\-•])\s+/, '');
-          const no = (typeof pt === 'object' && pt && pt.no) ? pt.no : (idx + 1);
-          const ptClean = parseInlineMarkdown(escapeHtml(cleanFawaidText(rawStr)));
-          const refInfo = (typeof pt === 'object' && pt && pt.kitab) ? `<div style="font-size:11px; color:var(--studio-muted); margin-top:4px;">Rujukan: <em>${escapeHtml(pt.kitab)}</em>${pt.penulis ? ' &middot; ' + escapeHtml(pt.penulis) : ''}</div>` : '';
-          return `<div class="fawaid-point-row"><span class="fawaid-badge">${no}</span><div class="fawaid-point-content">${ptClean}${refInfo}</div></div>`;
-        }).join('');
-        return `<div class="fawaid-structured-wrap"><div class="fawaid-card-section"><div class="fawaid-points-list">${items}</div></div></div>`;
-      }
-      text = rawFawaid.map(x => cleanFawaidText(typeof x === 'string' ? x : (x.teks || x.text || ''))).join('\n\n');
+    if (rawFawaid.length === 0) return '';
+    const isSimplePoints = rawFawaid.every(x => {
+      const s = (typeof x === 'string' ? x : (x.teks || x.text || '')).trim();
+      return !s.startsWith('#');
+    });
+    if (isSimplePoints) {
+      const list = options.preview ? rawFawaid.slice(0, 3) : rawFawaid;
+      const items = list.map((pt, idx) => {
+        let rawStr = typeof pt === 'string' ? pt.trim() : (pt.teks || pt.text || '');
+        rawStr = rawStr.replace(/^(?:\d+[\.\)]|[\*\-•])\s+/, '');
+        const no = (typeof pt === 'object' && pt && pt.no) ? pt.no : (idx + 1);
+        const ptClean = parseInlineMarkdown(escapeHtml(cleanFawaidText(rawStr)));
+        const refInfo = (typeof pt === 'object' && pt && pt.kitab) ? `<div style="font-size:11px; color:var(--studio-muted); margin-top:4px;">Rujukan: <em>${escapeHtml(pt.kitab)}</em>${pt.penulis ? ' &middot; ' + escapeHtml(pt.penulis) : ''}</div>` : '';
+        return `<div class="fawaid-point-row"><span class="fawaid-badge">${no}</span><div class="fawaid-point-content">${ptClean}${refInfo}</div></div>`;
+      }).join('');
+      return `<div class="fawaid-structured-wrap"><div class="fawaid-card-section"><div class="fawaid-points-list">${items}</div></div></div>`;
     }
+    text = rawFawaid.map(x => cleanFawaidText(typeof x === 'string' ? x : (x.teks || x.text || ''))).join('\n\n');
   } else {
     text = cleanFawaidText(rawFawaid);
   }
@@ -4580,8 +4574,8 @@ function formatFawaidHTML(rawFawaid, options = {}) {
     } catch(e) {}
   }
 
-  // Jika teks TIDAK mengandung header subbagian '##', jangan telan baris pertama sebagai judul
-  const hasSections = /^##\s+/m.test(text);
+  // Cek apakah teks memiliki header subbagian '#'
+  const hasSections = /^#{1,4}\s+/m.test(text);
 
   if (!hasSections) {
     const lines = text.split(/\n+/).filter(l => l.trim());
@@ -4591,7 +4585,7 @@ function formatFawaidHTML(rawFawaid, options = {}) {
       let points = [];
       let count = 0;
       for (const line of lines) {
-        const cleanLine = line.replace(/^(?:\d+[\.\)]|[\*\-•])\s+/, '').trim();
+        const cleanLine = line.replace(/^(?:\d+[\.\)]|[\*\-•])\s+/, '').replace(/^#{1,4}\s+/, '').trim();
         if (!cleanLine) continue;
         count++;
         if (options.preview && count > 3) break;
@@ -4606,56 +4600,72 @@ function formatFawaidHTML(rawFawaid, options = {}) {
     return `<div class="fawaid-structured-wrap"><div class="fawaid-card-section"><div class="fawaid-body-plain">${parasHtml}</div></div></div>`;
   }
 
-  // Jika teks memiliki header '##' (Asbab al-Wurud, Fawaid Fiqhiyyah, Tarbawiyyah)
-  const rawSections = text.split(/^##\s+/m).filter(s => s.trim());
+  // Pisahkan berdasarkan header Markdown '#' (## atau ###)
+  const rawSections = text.split(/^#{1,4}\s+/m).filter(s => s.trim());
   const targetSections = options.preview ? rawSections.slice(0, 3) : rawSections;
   let htmlParts = [];
+
   for (const sec of targetSections) {
     const lines = sec.split('\n');
-    const titleLine = lines[0].trim();
+    let titleLine = lines[0].replace(/^#{1,4}\s+/, '').trim();
     const content = lines.slice(1).join('\n').trim();
 
     let iconSvg = '<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="flex-shrink:0; color:var(--studio-accent);"><path d="M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2z"></path><path d="M22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z"></path></svg>';
     const titleLower = titleLine.toLowerCase();
-    if (titleLower.includes('asbab') || titleLower.includes('sebab') || titleLower.includes('latar') || titleLower.includes('wurud')) {
+    
+    let isRujukanSection = titleLower.includes('rujukan') || titleLower.includes('syarah mu');
+    let isAsbabSection = titleLower.includes('asbab') || titleLower.includes('sebab') || titleLower.includes('latar') || titleLower.includes('wurud');
+    let isFiqhSection = titleLower.includes('fiqh') || titleLower.includes('hukum') || titleLower.includes('madzhab') || titleLower.includes('istinb');
+    let isTarbiyahSection = titleLower.includes('tarbaw') || titleLower.includes('adab') || titleLower.includes('akhlak') || titleLower.includes('jiwa');
+
+    if (isAsbabSection) {
       iconSvg = '<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="flex-shrink:0; color:var(--studio-accent);"><circle cx="12" cy="12" r="10"></circle><polyline points="12 6 12 12 16 14"></polyline></svg>';
-    } else if (titleLower.includes('fiqh') || titleLower.includes('hukum') || titleLower.includes('madzhab') || titleLower.includes('istinb')) {
+    } else if (isFiqhSection) {
       iconSvg = '<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="flex-shrink:0; color:var(--studio-accent);"><path d="M12 3v18"></path><rect x="4" y="7" width="4" height="12" rx="1"></rect><rect x="16" y="7" width="4" height="12" rx="1"></rect><path d="M4 10h16"></path></svg>';
-    } else if (titleLower.includes('tarbaw') || titleLower.includes('adab') || titleLower.includes('akhlak') || titleLower.includes('jiwa')) {
+    } else if (isTarbiyahSection) {
       iconSvg = '<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="flex-shrink:0; color:var(--studio-accent);"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"></path></svg>';
     }
 
-    let headerHtml = '';
-    const mTitle = titleLine.match(/^(.*?)\s*\((.*?)\)$/);
-    if (mTitle) {
-      headerHtml = `<div class="fawaid-sec-header" style="display:flex; align-items:center; gap:8px;">${iconSvg}<span class="fawaid-sec-title">${escapeHtml(mTitle[1].trim())}</span> <span class="fawaid-sec-sub">(${escapeHtml(mTitle[2].trim())})</span></div>`;
-    } else {
-      headerHtml = `<div class="fawaid-sec-header" style="display:flex; align-items:center; gap:8px;">${iconSvg}<span class="fawaid-sec-title">${escapeHtml(titleLine)}</span></div>`;
-    }
-
+    let headerHtml = `<div class="fawaid-sec-header" style="display:flex; align-items:center; gap:8px;">${iconSvg}<span class="fawaid-sec-title">${escapeHtml(titleLine)}</span></div>`;
     let bodyHtml = '';
-    const contentLines = content.split(/\n+/).filter(l => l.trim());
-    const hasListItems = contentLines.some(l => /^(?:\d+[\.\)]|[\*\-•])\s+/.test(l));
 
-    if (hasListItems) {
-      let count = 0;
-      let points = [];
-      for (const cl of contentLines) {
-        const cleanLine = cl.replace(/^(?:\d+[\.\)]|[\*\-•])\s+/, '').trim();
-        if (!cleanLine) continue;
-        count++;
-        if (options.preview && count > 2) break;
-        const parsed = parseInlineMarkdown(escapeHtml(cleanLine));
-        points.push(`<div class="fawaid-point-row"><span class="fawaid-badge">${count}</span><div class="fawaid-point-content">${parsed}</div></div>`);
-      }
-      bodyHtml = `<div class="fawaid-points-list">${points.join('')}</div>`;
-    } else if (content) {
+    // Khusus Rujukan Syarah Mu'tamad: tampilkan sebagai kartu info rapi (bukan numbered list)
+    if (isRujukanSection) {
+      const rLines = content.split('\n').filter(l => l.trim());
+      const rItems = rLines.map(rl => {
+        const cl = rl.replace(/^[\*\-•]\s+/, '').trim();
+        return `<div style="font-size:12.5px; line-height:1.6; color:var(--studio-secondary); padding:3px 0;">${parseInlineMarkdown(escapeHtml(cl))}</div>`;
+      }).join('');
+      bodyHtml = `<div style="background:var(--studio-surface); border:1px solid var(--studio-border); border-radius:var(--radius-md); padding:10px 14px; margin-top:6px;">${rItems}</div>`;
+    } else if (isAsbabSection) {
+      // Khusus Asbab al-Wurud: tampilkan paragraf naratif yang nyaman dibaca
       const paras = content.split(/\n\n+/).filter(p => p.trim());
-      const parasHtml = (options.preview ? paras.slice(0, 1) : paras).map(p => `<p class="fawaid-para">${parseInlineMarkdown(escapeHtml(p.trim()))}</p>`).join('');
-      bodyHtml = `<div class="fawaid-body-plain">${parasHtml}</div>`;
+      const parasHtml = paras.map(p => `<p class="fawaid-para" style="font-size:13px; line-height:1.65; color:var(--studio-secondary); margin:0 0 8px 0;">${parseInlineMarkdown(escapeHtml(p.trim()))}</p>`).join('');
+      bodyHtml = `<div style="background:var(--studio-surface); border:1px solid var(--studio-border); border-radius:var(--radius-md); padding:12px 14px; margin-top:6px;">${parasHtml}</div>`;
+    } else {
+      // Fiqh & Tarbiyah: parse bullet points (- **) dengan nomor urut rapi
+      let bulletItems = [];
+      const rawBullets = content.split(/\n(?=[\*\-•]\s+)/).filter(b => b.trim());
+      
+      if (rawBullets.length > 0 && rawBullets.some(b => /^[\*\-•]\s+/.test(b.trim()))) {
+        let count = 0;
+        for (const b of rawBullets) {
+          const cleanB = b.replace(/^[\*\-•]\s+/, '').trim();
+          if (!cleanB) continue;
+          count++;
+          if (options.preview && count > 2) break;
+          const parsed = parseInlineMarkdown(escapeHtml(cleanB));
+          bulletItems.push(`<div class="fawaid-point-row"><span class="fawaid-badge">${count}</span><div class="fawaid-point-content" style="line-height:1.6; font-size:13px;">${parsed}</div></div>`);
+        }
+        bodyHtml = `<div class="fawaid-points-list" style="margin-top:8px;">${bulletItems.join('')}</div>`;
+      } else if (content) {
+        const paras = content.split(/\n\n+/).filter(p => p.trim());
+        const parasHtml = (options.preview ? paras.slice(0, 1) : paras).map(p => `<p class="fawaid-para">${parseInlineMarkdown(escapeHtml(p.trim()))}</p>`).join('');
+        bodyHtml = `<div class="fawaid-body-plain">${parasHtml}</div>`;
+      }
     }
 
-    htmlParts.push(`<div class="fawaid-card-section">${headerHtml}${bodyHtml}</div>`);
+    htmlParts.push(`<div class="fawaid-card-section" style="margin-bottom:16px;">${headerHtml}${bodyHtml}</div>`);
   }
 
   return `<div class="fawaid-structured-wrap">${htmlParts.join('')}</div>`;
@@ -6162,12 +6172,21 @@ function buildRawiBiosIndex() {
 
   for (const [k, v] of Object.entries(RAWI_BIOS)) {
     if (!v) continue;
+    if (/^\d+$/.test(k)) {
+      BIOS_BY_HARF.set(String(k), v);
+    }
     if (v.harf_id) {
       BIOS_BY_HARF.set(String(v.harf_id), v);
     }
-    if (v.nama_ar) {
-      const nar = normAr(v.nama_ar);
+    const arName = v.arabic || v.nama_ar;
+    if (arName) {
+      const nar = normAr(arName);
       if (nar && !BIOS_BY_AR.has(nar)) BIOS_BY_AR.set(nar, v);
+    }
+    const latName = v.name || v.nama;
+    if (latName) {
+      const nlat = normLat(latName);
+      if (nlat && !BIOS_BY_LAT.has(nlat)) BIOS_BY_LAT.set(nlat, v);
     }
     const isArKey = /[\u0600-\u06FF]/.test(k);
     if (isArKey) {
@@ -6175,10 +6194,6 @@ function buildRawiBiosIndex() {
       if (nar && !BIOS_BY_AR.has(nar)) BIOS_BY_AR.set(nar, v);
     } else {
       const nlat = normLat(k);
-      if (nlat && !BIOS_BY_LAT.has(nlat)) BIOS_BY_LAT.set(nlat, v);
-    }
-    if (v.nama) {
-      const nlat = normLat(v.nama);
       if (nlat && !BIOS_BY_LAT.has(nlat)) BIOS_BY_LAT.set(nlat, v);
     }
   }
@@ -6198,42 +6213,13 @@ function ensureAiTranslationsLoaded() {
     const s = document.createElement('script');
     s.src = getAppRoot() + 'ai_translations_by_id.js';
     s.onload = () => {
-      AI_TRANSLATIONS_BY_ID = (typeof window !== 'undefined' && window.AI_TRANSLATIONS_BY_ID)
-        ? window.AI_TRANSLATIONS_BY_ID : AI_TRANSLATIONS_BY_ID;
-      resolve();
-    };
-    s.onerror = () => { console.warn('Gagal memuat ai_translations_by_id.js'); resolve(); };
-    document.head.appendChild(s);
-  });
-  return AI_TRANS_LOADING;
-}
-
-// Sinkron: kembalikan terjemah AI utk hadis ini kalau sudah dimuat (jangan blok render)
-function getAiTranslationSync(h) {
-  if (!h || h.id == null) return null;
-  if (AI_TRANSLATIONS_BY_ID && AI_TRANSLATIONS_BY_ID[String(h.id)]) {
-    return AI_TRANSLATIONS_BY_ID[String(h.id)];
-  }
-  return null;
-}
-
-let RAWI_BIOS_LOADING = null;
-function ensureRawiBiosLoaded() {
-  if (RAWI_BIOS && RAWI_BIOS_INDEXED) return Promise.resolve(RAWI_BIOS);
-  if (typeof window !== 'undefined' && (window.RAWI_BIOS || window.RAWI_BIOS_DATA)) {
-    RAWI_BIOS = window.RAWI_BIOS || window.RAWI_BIOS_DATA;
-    buildRawiBiosIndex();
-    return Promise.resolve(RAWI_BIOS);
-  }
-  if (RAWI_BIOS_LOADING) return RAWI_BIOS_LOADING;
-  RAWI_BIOS_LOADING = new Promise((resolve) => {
-    const s = document.createElement('script');
-    s.src = getAppRoot() + 'rawi_bios.js?v=2';
-    s.onload = () => {
       RAWI_BIOS = (typeof window !== 'undefined' && (window.RAWI_BIOS || window.RAWI_BIOS_DATA))
         ? (window.RAWI_BIOS || window.RAWI_BIOS_DATA) : null;
-      if (!RAWI_BIOS) { try { const x = eval('RAWI_BIOS_DATA'); RAWI_BIOS = x; } catch(e) {} }
-      buildRawiBiosIndex();
+      if (!RAWI_BIOS) {
+        try { const x = eval('RAWI_BIOS'); RAWI_BIOS = x; } catch(e) {}
+        try { if (!RAWI_BIOS) { const y = eval('RAWI_BIOS_DATA'); RAWI_BIOS = y; } } catch(e) {}
+      }
+      if (RAWI_BIOS && !RAWI_BIOS_INDEXED) buildRawiBiosIndex();
       resolve(RAWI_BIOS);
     };
     s.onerror = () => { RAWI_BIOS = {}; resolve(RAWI_BIOS); };
@@ -8201,11 +8187,19 @@ function showRawiDetail(nameTr, nameAr, role, status, harfId = null) {
     }
 
     // 1. Data Ekstraksi Terpadu (Harmonisasi Turats Harf + Kutubul Rijal Bios)
-    const tabaqaLabel = formatTabaqahLabel(turats?.tabaqa || b?.generasi || role);
-    const displayKunyah = turats?.kunyah || turats?.laqab || (b?.sebutan && b.sebutan.includes('Kunyah:') ? b.sebutan.split('Kunyah:')[1].split(/[)—]/)[0].trim() : '-');
-    const displayWafat = turats?.wafat ? (turats.wafat + ' H') : (b?.wafat || '-');
-    const displayKota = turats?.kota_wafat || turats?.kota_tinggal || '-';
-    const displayNasab = turats?.nasab || (b?.sebutan && b.sebutan.includes('Nasab:') ? b.sebutan.split('Nasab:')[1].trim() : (b?.sebutan || ''));
+    const tabaqaLabel = formatTabaqahLabel(turats?.tabaqa || b?.tabaqa || b?.generasi || role);
+    const displayKunyah = turats?.kunyah || turats?.laqab 
+      || (b?.sebutan && b.sebutan.includes('Kunyah:') ? b.sebutan.split('Kunyah:')[1].split(/[)—]/)[0].trim() : '')
+      || (b?.bio && b.bio.includes('(Kunyah:') ? b.bio.split('(Kunyah:')[1].split(')')[0].trim() : '')
+      || '-';
+    const displayWafat = turats?.wafat ? (turats.wafat + ' H') 
+      : (b?.wafat || (b?.bio && b.bio.includes('Wafat:') ? b.bio.split('Wafat:')[1].split('|')[0].trim() : '-'));
+    const displayKota = turats?.kota_wafat || turats?.kota_tinggal 
+      || (b?.bio && b.bio.includes('Negeri Tinggal:') ? b.bio.split('Negeri Tinggal:')[1].split('|')[0].trim() : '-');
+    const displayNasab = turats?.nasab 
+      || (b?.sebutan && b.sebutan.includes('Nasab:') ? b.sebutan.split('Nasab:')[1].trim() : '')
+      || (b?.bio && b.bio.includes('(Nasab:') ? b.bio.split('(Nasab:')[1].split(')')[0].trim() : '')
+      || b?.sebutan || '';
 
     // 1. Render Tab 1: Bio & Nasab
     if (bioEl) {
@@ -8241,7 +8235,10 @@ function showRawiDetail(nameTr, nameAr, role, status, harfId = null) {
       }
 
       // Ibn Hajar Taqrīb
-      const hajarText = turats?.hajar || (b?.penilaian && b.penilaian.includes('Taqrībut Tahdhīb') ? b.penilaian.split('Taqrībut Tahdhīb):')[1]?.split('|')[0]?.trim() : '');
+      const hajarText = turats?.hajar 
+        || (b?.penilaian && b.penilaian.includes('Taqrībut Tahdhīb') ? b.penilaian.split('Taqrībut Tahdhīb):')[1]?.split('|')[0]?.trim() : '')
+        || (b?.jarh && b.jarh.includes('Taqrībut Tahdhīb') ? b.jarh.split('Taqrībut Tahdhīb):')[1]?.split('|')[0]?.trim() : '')
+        || (b?.bio && b.bio.includes('Taqrībut Tahdhīb') ? b.bio.split('Taqrībut Tahdhīb):')[1]?.split('|')[0]?.trim() : '');
       if (hajarText) {
         bioContent += `
           <div class="martabah-box">
@@ -8289,6 +8286,17 @@ function showRawiDetail(nameTr, nameAr, role, status, harfId = null) {
 
     // 2. Render Tab 2: Jarh wa Ta'dil
     let jarhList = (turats && Array.isArray(turats.jarh)) ? [...turats.jarh] : [];
+    if (b && b.jarh) {
+      const parts = b.jarh.split('|').map(s => s.trim()).filter(Boolean);
+      for (const part of parts) {
+        const colonIdx = part.indexOf(':');
+        const critic = colonIdx !== -1 ? part.slice(0, colonIdx).trim() : "Kutub Rijāl Turats";
+        const quote = colonIdx !== -1 ? part.slice(colonIdx + 1).trim() : part;
+        if (!jarhList.some(j => (j.s && j.s.includes(quote)) || (j.p && j.p.includes(critic)))) {
+          jarhList.push({ p: critic, s: quote });
+        }
+      }
+    }
     if (b && b.penilaian) {
       const parts = b.penilaian.split('|').map(s => s.trim()).filter(Boolean);
       for (const part of parts) {
@@ -10901,6 +10909,11 @@ let currentReaderJilid = 1;
 
 async function initPerpustakaanPage() {
   if (!PERPUSTAKAAN_DATA) {
+    if (typeof window !== 'undefined' && window.PERPUSTAKAAN_STATIC_DATA && Array.isArray(window.PERPUSTAKAAN_STATIC_DATA) && window.PERPUSTAKAAN_STATIC_DATA.length > 0) {
+      PERPUSTAKAAN_DATA = window.PERPUSTAKAAN_STATIC_DATA;
+      renderPerpustakaanGrid();
+      return;
+    }
     await loadPerpustakaanData();
   } else {
     renderPerpustakaanGrid();
@@ -10908,6 +10921,11 @@ async function initPerpustakaanPage() {
 }
 
 async function loadPerpustakaanData() {
+  if (!PERPUSTAKAAN_DATA && typeof window !== 'undefined' && window.PERPUSTAKAAN_STATIC_DATA && Array.isArray(window.PERPUSTAKAAN_STATIC_DATA) && window.PERPUSTAKAAN_STATIC_DATA.length > 0) {
+    PERPUSTAKAAN_DATA = window.PERPUSTAKAAN_STATIC_DATA;
+    renderPerpustakaanGrid();
+    return;
+  }
   const countInfo = document.getElementById('perpustakaan-count-info');
   const grid = document.getElementById('perpustakaan-grid');
   if (countInfo) countInfo.textContent = 'Memuat katalog perpustakaan…';
@@ -10925,6 +10943,11 @@ async function loadPerpustakaanData() {
     PERPUSTAKAAN_DATA = await res.json();
     renderPerpustakaanGrid();
   } catch (err) {
+    if (typeof window !== 'undefined' && window.PERPUSTAKAAN_STATIC_DATA && Array.isArray(window.PERPUSTAKAAN_STATIC_DATA) && window.PERPUSTAKAAN_STATIC_DATA.length > 0) {
+      PERPUSTAKAAN_DATA = window.PERPUSTAKAAN_STATIC_DATA;
+      renderPerpustakaanGrid();
+      return;
+    }
     console.error('Gagal memuat perpustakaan_db.json:', err);
     if (grid) {
       grid.innerHTML = `
