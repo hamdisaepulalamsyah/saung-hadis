@@ -178,10 +178,39 @@ def find_syarah_in_shamela_corpus(hadis_id: int, con: sqlite3.Connection) -> Opt
     raw_body = matched_page.get("body", "")
     
     m_bab = re.search(r"<span data-type='title'[^>]*>(.*?)</span>", raw_body)
-    bab_text = m_bab.group(1).strip() if m_bab else f"Bab Terkait Hadis No. {nomor_kitab or hadis_id}"
-    
+    if m_bab:
+        bab_text = re.sub(r'<[^>]+>', '', m_bab.group(1)).strip()
+    else:
+        cur.execute("SELECT kitab_bab, bab FROM bab WHERE kitab_kode = ? AND nomor = ?", (kitab_kode, str(nomor_kitab or hadis_id)))
+        b_row = cur.fetchone()
+        if b_row and (b_row[0] or b_row[1]):
+            kb_title = (b_row[0] or '').strip()
+            b_title = (b_row[1] or '').strip()
+            if b_title and b_title != 'باب':
+                bab_text = f"{kb_title} - {b_title}" if kb_title else b_title
+            elif kb_title:
+                bab_text = kb_title
+            else:
+                bab_text = f"Bab Terkait Hadis No. {nomor_kitab or hadis_id}"
+        else:
+            bab_text = f"Bab Terkait Hadis No. {nomor_kitab or hadis_id}"
+
     clean_body = re.sub(r'<[^>]+>', '', raw_body).strip()
-    excerpt = clean_body[:3500]
+    first_kw_pos = len(clean_body)
+    for kw in keywords:
+        pos = clean_body.find(kw)
+        if pos != -1 and pos < first_kw_pos:
+            first_kw_pos = pos
+
+    start_pos = 0
+    if first_kw_pos > 80 and first_kw_pos < len(clean_body):
+        prefix_window = clean_body[max(0, first_kw_pos - 120):first_kw_pos]
+        m_start = list(re.finditer(r'(?:[٠-٩0-9]+\s*[-–]\s*|حَدَّثَنَا|أَخْبَرَنَا|حَدَّثَنِي|أَخْبَرَنِي)', prefix_window))
+        if m_start:
+            start_pos = max(0, first_kw_pos - 120) + m_start[-1].start()
+        else:
+            start_pos = max(0, first_kw_pos - 40)
+    excerpt = clean_body[start_pos:start_pos + 3500].strip()
     
     info = WHITELIST_SYARAH[target_norm_key]
     

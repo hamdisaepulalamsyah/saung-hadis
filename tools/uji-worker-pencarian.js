@@ -8,7 +8,7 @@ const fs = require('fs');
 const path = require('path');
 const vm = require('vm');
 
-const ROOT = 'C:/Users/Pyxis/Documents/saung-hadis';
+const ROOT = path.resolve(__dirname, '..');
 
 // --- muat data nyata ---
 const files = fs.readdirSync(path.join(ROOT, 'chunks')).filter(f => f.endsWith('.json')).slice(0, 10);

@@ -6,7 +6,7 @@
 'use strict';
 const fs = require('fs');
 const path = require('path');
-const ROOT = 'C:/Users/Pyxis/Documents/saung-hadis';
+const ROOT = path.resolve(__dirname, '..');
 
 const files = fs.readdirSync(path.join(ROOT, 'chunks')).filter(f => f.endsWith('.json'));
 

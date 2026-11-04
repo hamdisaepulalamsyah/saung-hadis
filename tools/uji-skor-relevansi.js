@@ -17,7 +17,7 @@
 'use strict';
 const fs = require('fs');
 const path = require('path');
-const ROOT = 'C:/Users/Pyxis/Documents/saung-hadis';
+const ROOT = path.resolve(__dirname, '..');
 
 const nAr = (t) => String(t || '').trim()
   .replace(/[\u064B-\u0652]/g, "").replace(/[أإآ]/g, "ا")

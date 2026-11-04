@@ -24,7 +24,7 @@ const path = require('path');
 const ROOT = path.resolve(__dirname, '..');
 const read = (f) => fs.readFileSync(path.join(ROOT, f), 'utf8');
 
-const app = read('app.js');
+const app = read('app.js') + '\n' + (fs.existsSync(path.join(ROOT, 'anim.js')) ? read('anim.js') : '');
 const html = read('index.html');
 const css = read('index.css');
 

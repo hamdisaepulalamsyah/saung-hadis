@@ -2,7 +2,7 @@
 'use strict';
 const path = require('path');
 global.window = global;
-require(path.join('C:/Users/Pyxis/Documents/saung-hadis', 'saranEjaan.js'));
+require(path.join(__dirname, '..', 'saranEjaan.js'));
 const S = global.SaungSaranEjaan;
 
 let pass = 0, fail = 0;

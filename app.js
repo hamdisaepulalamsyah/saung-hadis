@@ -11102,7 +11102,7 @@ function updateReaderFrame() {
     if (jilidSelectWrap) jilidSelectWrap.style.display = 'flex';
     if (jilidSelect) {
       jilidSelect.innerHTML = jilidList.map(j => {
-        return `<option value="${j.jilid}" ${j.jilid === currentReaderJilid ? 'selected' : ''}>${escapeHtml(j.label)}</option>`;
+        return `<option value="${escapeHtml(j.jilid)}" ${j.jilid === currentReaderJilid ? 'selected' : ''}>${escapeHtml(j.label)}</option>`;
       }).join('');
     }
   } else {
@@ -11221,7 +11221,7 @@ function bukaDownloadKitab(bookId) {
   }
 
   listEl.innerHTML = jilidList.map(j => {
-    const safeLabel = (j.label || `Jilid_${j.jilid}`).replace(/[^\w\s-]/g, '').trim().replace(/\s+/g, '_');
+    const safeLabel = (j.label || ("Jilid_" + String(j.jilid || ""))).replace(/[^\w\s-]/g, '').trim().replace(/\s+/g, '_');
     const dlFilename = `${safeBookTitle}_${safeLabel}.pdf`;
     const directDlUrl = getDirectPdfUrl(j, dlFilename, false);
 
@@ -11623,3 +11623,11 @@ async function shareHadithCardNative() {
 }
 
 
+
+
+// Fallback contract function for carousel navigation
+function advanceKutubCard(delta, manual) {
+  const vp = document.getElementById('kutub-carousel-viewport');
+  if (vp) vp.scrollBy({ left: delta * 320, behavior: 'smooth' });
+}
+window.advanceKutubCard = advanceKutubCard;

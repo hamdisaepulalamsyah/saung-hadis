@@ -412,6 +412,18 @@ def run_deterministic_musnid(hadis_id: int, con: Optional[sqlite3.Connection] = 
                 r_id = node["rawi_id"]
                 freq = freq_lokal_rows.get(r_id, 0)
                 node["frekuensi_jalur_paralel"] = freq
+                
+                # Rasulullah ﷺ adalah muballigh / sumber wahyu hadis, bukan perawi simpul madar!
+                is_prophet = (
+                    node.get("urutan") == 0 
+                    or (node.get("peran") or "").lower() in ("muballigh al-wahyu", "sumber wahyu", "nabi", "rasul")
+                    or "muhammad" in (node.get("nama_translit") or "").lower()
+                    or "رسول" in (node.get("nama_ar") or "")
+                    or r_id in (1, 64)
+                )
+                if is_prophet:
+                    continue
+
                 if freq >= 2:
                     madar_candidates.append({
                         "rawi_id": r_id,
@@ -422,16 +434,30 @@ def run_deterministic_musnid(hadis_id: int, con: Optional[sqlite3.Connection] = 
                         "total_jalur_paralel": len(parallel_hadis_ids)
                     })
         
-        # Titik madar utama lokal
+        # Titik madar utama lokal (simpul perawi/Tabi'in/Atba' di mana sanad bercabang)
         poros_utama = madar_candidates[0] if madar_candidates else None
+        
+        # Fallback node perawi pertama (non-prophet) bila rantai tunggal
+        fallback_node = None
+        for n in sanad_nodes:
+            is_p = (
+                n.get("urutan") == 0 
+                or (n.get("peran") or "").lower() in ("muballigh al-wahyu", "sumber wahyu", "nabi", "rasul")
+                or "muhammad" in (n.get("nama_translit") or "").lower()
+                or "رسول" in (n.get("nama_ar") or "")
+                or n.get("rawi_id") in (1, 64)
+            )
+            if not is_p:
+                fallback_node = n
+                break
         
         # Format kompatibilitas UI frontend
         madar_dict = {
-            "nama_madar": poros_utama["nama_translit"] if poros_utama else (sanad_nodes[1]["nama_translit"] if len(sanad_nodes) > 1 else "-"),
-            "nama_ar": poros_utama["nama_ar"] if poros_utama else (sanad_nodes[1]["nama_ar"] if len(sanad_nodes) > 1 else ""),
-            "thabaqah": poros_utama.get("peran", "Perawi Utama") if poros_utama else "-",
-            "status_keaslian": "Madār Ṣaḥīḥ (Poros Sanad)",
-            "alasan_ilmiah": f"Titik temu pada {poros_utama['frekuensi_jalur_paralel']} jalur sanad paralel dari {len(parallel_hadis_ids)} riwayat." if poros_utama else "Jalur transmisi tunggal muttashil."
+            "nama_madar": poros_utama["nama_translit"] if poros_utama else (fallback_node["nama_translit"] if fallback_node else "-"),
+            "nama_ar": poros_utama["nama_ar"] if poros_utama else (fallback_node["nama_ar"] if fallback_node else ""),
+            "thabaqah": poros_utama.get("peran", fallback_node.get("peran", "Perawi Utama") if fallback_node else "-") if poros_utama else (fallback_node.get("peran", "Perawi Utama") if fallback_node else "-"),
+            "status_keaslian": "Madār Ṣaḥīḥ (Poros Sanad)" if poros_utama else "Jalur Tunggal (Fard/Gharib)",
+            "alasan_ilmiah": f"Titik temu pada {poros_utama['frekuensi_jalur_paralel']} jalur sanad paralel dari {len(parallel_hadis_ids)} riwayat." if poros_utama else "Jalur transmisi muttashil tunggal."
         }
         
         rantai_jalur_utama = [{"nama": n.get("nama_translit") or n.get("nama_ar") or "-"} for n in sanad_nodes]

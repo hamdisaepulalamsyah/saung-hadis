@@ -11,7 +11,7 @@
 const fs = require('fs');
 const path = require('path');
 
-const ROOT = 'C:/Users/Pyxis/Documents/saung-hadis';
+const ROOT = path.resolve(__dirname, '..');
 
 // ---------- logika ASLI dari searchWorker.js (disalin apa adanya) ----------
 function normalizeArabic(text) {

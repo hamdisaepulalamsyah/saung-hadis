@@ -2264,9 +2264,9 @@ function renderOrchModalContent(tab){
     mutabaat = Array.isArray(mutabaat) ? mutabaat : [];
     syawahid = Array.isArray(syawahid) ? syawahid : [];
 
-    const kLen = kList.length;
-    const mLen = mutabaat.length;
-    const sLen = syawahid.length;
+    const kLen = Number(kList.length) || 0;
+    const mLen = Number(mutabaat.length) || 0;
+    const sLen = Number(syawahid.length) || 0;
 
     html = `
       <div style="margin-bottom:16px;">
