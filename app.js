@@ -682,6 +682,124 @@ let GROUPED_BOOKS = {};
 let SOURCE_LOOKUP = {};
 let HADIS_ID_MAP = {};
 let currentBookViewMode = 'bab';
+const IMAM_PRESET_BIOS = {
+  "Ṣaḥīḥ al-Bukhārī": {
+    sebutan: "Amirul Mukminin fil Hadits, al-Imām Abū 'Abdillāh Muḥammad ibn Ismā'īl al-Ju'fī al-Bukhārī",
+    wafat: "256 H (Khartank, dekat Samarqand)",
+    guru: "Al-Humaidi, Ishaq ibn Rahawayh, Ali ibn al-Madini, Yahya ibn Ma'in",
+    murid: "Imam Muslim, at-Tirmidhi, an-Nasa'i, Muhammad ibn Yusuf al-Farbari",
+    penilaian: "Disepakati puncak tertinggi ketsiqahan, keilmuan jarh wa ta'dil, dan daya ingat (Ashahh al-Kutub)",
+    peran: "Penyusun Jami' ash-Shahih, karya paling shahih setelah Kitabullah."
+  },
+  "Ṣaḥīḥ Muslim": {
+    sebutan: "Al-Imām al-Hafizh Hujjatul Islam Abul Husayn Muslim ibn al-Hajjaj an-Naysaburi",
+    wafat: "261 H (Naisabur)",
+    guru: "Yahya ibn Yahya at-Tamimi, Ishaq ibn Rahawayh, Imam al-Bukhari, Ahmad ibn Hanbal",
+    murid: "Abu Isa at-Tirmidhi, Yahya ibn Sa'id, Abu Bakr ibn Khuzaimah",
+    penilaian: "Imam hadits tsiqah jali, pelopor sistematika sanad dan matan hadits termurni tanpa pengulangan terpisah",
+    peran: "Penyusun Shahih Muslim, rujukan shahih mutlak kedua dalam Islam."
+  },
+  "Jāmi‘ at-Tirmidhī": {
+    sebutan: "Al-Imām al-Hafizh al-'Allamah Abu 'Isa Muhammad ibn 'Isa at-Tirmidhi",
+    wafat: "279 H (Tirmidz)",
+    guru: "Al-Bukhari, Muslim, Abu Dawud, Qutaibah ibn Sa'id",
+    murid: "Abu Bakr Ahmad ibn Isma'il as-Samarqandi, al-Haitsam ibn Kulaib",
+    penilaian: "Imam penghafal hadis, perintis klasifikasi hadits Hasan Shahih dan komentar fiqih madzhab",
+    peran: "Penyusun Jami' at-Tirmidhi dan Kitab asy-Syama'il al-Muhammadiyyah."
+  },
+  "Sunan Abī Dāwud": {
+    sebutan: "Al-Imām al-Hafizh Syaikhus Sunnah Abu Dawud Sulaiman ibn al-Asy'ats as-Sijistani",
+    wafat: "275 H (Bashrah)",
+    guru: "Ahmad ibn Hanbal, Yahya ibn Ma'in, Ishaq ibn Rahawayh, Musaddad",
+    murid: "At-Tirmidhi, an-Nasa'i, Abu Bakr ibn Abi Dawud",
+    penilaian: "Tsiqah hafizh mutqin, rujukan induk hadits-hadits hukum fiqih Islam",
+    peran: "Penyusun as-Sunan (Sunan Abi Dawud), dipuji Imam Ahmad sebagai tambang hukum syariat."
+  },
+  "Sunan an-Nasā’ī": {
+    sebutan: "Al-Imām Syaikhul Islam Abu 'Abdirrahman Ahmad ibn Syu'aib an-Nasa'i",
+    wafat: "303 H (Damaskus / Makkah)",
+    guru: "Qutaibah ibn Sa'id, Ishaq ibn Rahawayh, Abu Dawud, Hisyam ibn 'Ammar",
+    murid: "Abu al-Qasim at-Thabarani, Abu Ja'far ath-Thahawi, Ibn as-Sunni",
+    penilaian: "Imam mutqin luar biasa, persyaratan sanadnya dinilai sebagian ulama lebih ketat dari Muslim",
+    peran: "Penyusun as-Sunan al-Kubra dan al-Mujtaba (Sunan an-Nasa'i)."
+  },
+  "Sunan Ibn Mājah": {
+    sebutan: "Al-Imām al-Hafizh al-Kabir Abu 'Abdillah Muhammad ibn Yazid Ibn Majah al-Qazwini",
+    wafat: "273 H (Qazwin)",
+    guru: "Abu Bakr ibn Abi Syaibah, Muhammad ibn Basysyar (Bandar), Hisyam ibn 'Ammar",
+    murid: "Ali ibn Ibrahim al-Qattan, Sulaiman ibn Yazid",
+    penilaian: "Imam hafizh tsiqah, kitab Sunan-nya melengkapi Kutubus Sittah dengan bab fiqih sistematis",
+    peran: "Penyusun Sunan Ibn Majah dan Tafsir al-Qur'an al-Adzim."
+  },
+  "Muwaṭṭa’ Mālik": {
+    sebutan: "Imam Darul Hijrah, al-Imām Abu 'Abdillah Malik ibn Anas al-Ashbahi al-Madani",
+    wafat: "179 H (Madinah)",
+    guru: "Nafi' Maula Ibn 'Umar, az-Zuhri, Yahya ibn Sa'id al-Anshari, Rabi'ah ar-Ra'yi",
+    murid: "Al-Imam asy-Syafi'i, Abdullah ibn Wahb, Abdurrahman ibn al-Qasim",
+    penilaian: "Bintang para ulama (Najm ats-Tsaqib), hujjah umat, disepakati keagungannya di Madinah",
+    peran: "Penyusun al-Muwaththa', karya hadits dan atsar shahih pertama paling otoritatif."
+  },
+  "Musnad Aḥmad": {
+    sebutan: "Imam Ahlus Sunnah wal Jama'ah, al-Imām Abu 'Abdillah Ahmad ibn Muhammad ibn Hanbal asy-Syaibani",
+    wafat: "241 H (Baghdad)",
+    guru: "Sufyan ibn 'Uyaynah, Asy-Syafi'i, Waki' ibn al-Jarrah, Abdurrazzaq ash-Shan'ani",
+    murid: "Al-Bukhari, Muslim, Abu Dawud, Abdullah ibn Ahmad, Abu Zur'ah",
+    penilaian: "Puncak keteguhan (Mihnah), hafizh sejuta hadits, rujukan akidah dan hadits sedunia",
+    peran: "Penyusun al-Musnad, ensiklopedia hadits terlengkap yang menghimpun puluhan ribu riwayat."
+  },
+  "Sunan ad-Dārimī": {
+    sebutan: "Al-Imām al-Hafizh Syaikhul Islam Abu Muhammad 'Abdullah ibn 'Abdirrahman ad-Darimi as-Samarqandi",
+    wafat: "255 H (Samarqand)",
+    guru: "Yazid ibn Harun, Abu 'Ashim an-Nabil, Ja'far ibn 'Aun",
+    murid: "Muslim, Abu Dawud, at-Tirmidhi, al-Bazar",
+    penilaian: "Imam hafizh tsiqah terkemuka di Khurasan, terkenal dengan sifat wara' dan ketelitian sanad",
+    peran: "Penyusun Musnad / Sunan ad-Darimi."
+  }
+};
+
+function getBabDbFromIndexedDB() {
+  if (typeof openIndexedDB !== 'function') return Promise.resolve(null);
+  return openIndexedDB().then(db => {
+    return new Promise((resolve) => {
+      try {
+        const tx = db.transaction(STORE_NAME, 'readonly');
+        const store = tx.objectStore(STORE_NAME);
+        const req = store.get('bab_data_v1');
+        req.onsuccess = (e) => {
+          const val = e.target.result;
+          if (val) {
+            try {
+              const parsed = (typeof val === 'string') ? JSON.parse(val) : val;
+              if (parsed && typeof parsed === 'object') return resolve(parsed);
+            } catch(e) {}
+          }
+          resolve(null);
+        };
+        req.onerror = () => resolve(null);
+      } catch(err) {
+        resolve(null);
+      }
+    });
+  }).catch(() => null);
+}
+
+function saveBabDbToIndexedDB(data) {
+  if (typeof openIndexedDB !== 'function') return Promise.resolve(false);
+  return openIndexedDB().then(db => {
+    return new Promise((resolve) => {
+      try {
+        const tx = db.transaction(STORE_NAME, 'readwrite');
+        const store = tx.objectStore(STORE_NAME);
+        store.put(data, 'bab_data_v1');
+        tx.oncomplete = () => resolve(true);
+        tx.onerror = () => resolve(false);
+      } catch(err) {
+        resolve(false);
+      }
+    });
+  }).catch(() => false);
+}
+
 let BAB_DB = null;
 let BAB_DB_LOADING = null;
 async function ensureBabDbLoaded() {
@@ -689,9 +807,19 @@ async function ensureBabDbLoaded() {
   if (BAB_DB_LOADING) return BAB_DB_LOADING;
   BAB_DB_LOADING = (async () => {
     try {
+      const cached = await getBabDbFromIndexedDB();
+      if (cached && typeof cached === 'object' && Object.keys(cached).length > 0) {
+        BAB_DB = cached;
+        return BAB_DB;
+      }
+    } catch (cErr) {
+      console.warn('[ensureBabDbLoaded] IndexedDB read err:', cErr);
+    }
+    try {
       const res = await fetch(getAppRoot() + 'etalase/bab.json');
       if (res.ok) {
         BAB_DB = await res.json();
+        try { saveBabDbToIndexedDB(BAB_DB); } catch (sErr) {}
       }
     } catch (e) {
       console.warn('[ensureBabDbLoaded] Gagal memuat etalase/bab.json:', e);
@@ -6835,7 +6963,22 @@ function renderJelajah() {
         <div class="book-detail-hero-content">
           <div class="book-detail-hero-badges">
             <span class="hero-badge-gold">Kutubut Tis‘ah</span>
-            <span class="hero-badge-meta" id="book-filtered-count">${list.length.toLocaleString('id-ID')} Hadis Terindeks</span>
+            ${(() => {
+        const staticBooksFallback = [
+          { name: "Ṣaḥīḥ al-Bukhārī", count: 7009 },
+          { name: "Ṣaḥīḥ Muslim", count: 4930 },
+          { name: "Jāmi‘ at-Tirmidhī", count: 3891 },
+          { name: "Sunan Abī Dāwud", count: 5274 },
+          { name: "Sunan an-Nasā’ī", count: 5662 },
+          { name: "Sunan Ibn Mājah", count: 4341 },
+          { name: "Musnad Aḥmad", count: 4305 },
+          { name: "Muwaṭṭa’ Mālik", count: 1587 },
+          { name: "Sunan ad-Dārimī", count: 2949 }
+        ];
+        const fb = staticBooksFallback.find(b => b.name === selectedBookName);
+        const finalCount = (list.length > 2 ? list.length : (fb ? fb.count : list.length));
+        return `<span class="hero-badge-meta" id="book-filtered-count">${finalCount.toLocaleString('id-ID')} Hadis Terindeks</span>`;
+      })()}
           </div>
           <h1 class="book-hero-title">${escapedBookName}</h1>
           ${dBookInfo ? `<p class="book-hero-author">Dihimpun oleh <strong>${escapeHtml(dBookInfo.imam)}</strong> <span class="hero-wafat-pill">Wafat ${escapeHtml(dBookInfo.wafat)}</span></p>` : ''}
@@ -6924,39 +7067,61 @@ function clearBookSearch() {
 
 function renderBookImamBio(dBookInfo, bookName) {
   if (!dBookInfo) return;
+  const sec = document.getElementById('book-imam-bio');
+  if (!sec) return;
+
+  // 1. Prioritaskan render instan dari IMAM_PRESET_BIOS (0ms, tanpa unduh 10MB)
+  let b = IMAM_PRESET_BIOS[bookName] || null;
+  if (!b) {
+    const normBName = (bookName || '').replace(/[-'’‘`]/g, '').trim();
+    for (const [k, v] of Object.entries(IMAM_PRESET_BIOS)) {
+      if (k.replace(/[-'’‘`]/g, '').trim() === normBName) {
+        b = v;
+        break;
+      }
+    }
+  }
+
+  const renderBioObj = (bioData) => {
+    let html = `<div class="mushannif-bio-grid">`;
+    if (bioData.sebutan) {
+      html += `<div class="mushannif-bio-row full"><span class="mushannif-lbl">Gelar / Julukan</span><span class="mushannif-val">${escapeHtml(String(bioData.sebutan))}</span></div>`;
+    }
+    const rows = [
+      ['Wafat', bioData.wafat],
+      ['Guru Utama', bioData.guru],
+      ['Murid Terkemuka', bioData.murid],
+      ['Penilaian Ulama', bioData.penilaian],
+      ['Peran & Metodologi', bioData.peran]
+    ];
+    rows.filter(r => r[1]).forEach(([lbl, val]) => {
+      html += `<div class="mushannif-bio-row"><span class="mushannif-lbl">${lbl}</span><span class="mushannif-val">${escapeHtml(String(val))}</span></div>`;
+    });
+    html += `</div>
+    <div class="mushannif-bio-footer">Kompilasi ringkas bersumber dari Kutub at-Tarājim wa ar-Rijāl.</div>`;
+    sec.innerHTML = html;
+  };
+
+  if (b) {
+    renderBioObj(b);
+    return;
+  }
+
+  // Fallback lazy load jika bukan Kutubut Tis'ah
   const imamName = dBookInfo.imam || '';
   const namesToTry = [imamName, bookName];
   try {
     ensureRawiBiosLoaded().then(() => {
-      const sec = document.getElementById('book-imam-bio');
-      if (!sec) return;
-      let b = null;
+      let bLazy = null;
       for (const n of namesToTry) {
-        b = findBio(n);
-        if (b) break;
+        bLazy = findBio(n);
+        if (bLazy) break;
       }
-      if (!b) { 
+      if (!bLazy) { 
         sec.innerHTML = `<p style="font-size:13px; color:var(--studio-secondary); margin:0;">Biografi mendalam untuk mushannif ini sedang dilengkapi.</p>`; 
         return; 
       }
-      
-      let html = `<div class="mushannif-bio-grid">`;
-      if (b.sebutan) {
-        html += `<div class="mushannif-bio-row full"><span class="mushannif-lbl">Gelar / Julukan</span><span class="mushannif-val">${escapeHtml(String(b.sebutan))}</span></div>`;
-      }
-      const rows = [
-        ['Wafat', b.wafat],
-        ['Guru Utama', b.guru],
-        ['Murid Terkemuka', b.murid],
-        ['Penilaian Ulama', b.penilaian],
-        ['Peran & Metodologi', b.peran]
-      ];
-      rows.filter(r => r[1]).forEach(([lbl, val]) => {
-        html += `<div class="mushannif-bio-row"><span class="mushannif-lbl">${lbl}</span><span class="mushannif-val">${escapeHtml(String(val))}</span></div>`;
-      });
-      html += `</div>
-      <div class="mushannif-bio-footer">Kompilasi ringkas bersumber dari Kutub at-Tarājim wa ar-Rijāl.</div>`;
-      sec.innerHTML = html;
+      renderBioObj(bLazy);
     }).catch(err => {
       console.warn('renderBookImamBio catch:', err);
     });
@@ -7356,7 +7521,40 @@ function filterBookHadiths(value, forceUpdate = false) {
   const countLabel = document.getElementById('book-filtered-count');
   if (!grid) return;
   
-  const list = GROUPED_BOOKS[selectedBookName] || [];
+  let list = GROUPED_BOOKS[selectedBookName];
+  if (!list || list.length <= 2) {
+    const kode = kitabKodeDari(selectedBookName);
+    if (BAB_DB && BAB_DB[kode]) {
+      const babEntries = BAB_DB[kode];
+      list = Object.keys(babEntries).sort((a,b) => parseInt(a,10) - parseInt(b,10)).map(no => ({
+        id: SOURCE_LOOKUP[buildSourceKey(kode, no)] || null,
+        no: no,
+        hadis: null,
+        kitab_bab: babEntries[no].kitab_bab,
+        bab: babEntries[no].bab
+      }));
+    } else {
+      const staticBooksFallback = [
+        { name: "Ṣaḥīḥ al-Bukhārī", count: 7009 },
+        { name: "Ṣaḥīḥ Muslim", count: 4930 },
+        { name: "Jāmi‘ at-Tirmidhī", count: 3891 },
+        { name: "Sunan Abī Dāwud", count: 5274 },
+        { name: "Sunan an-Nasā’ī", count: 5662 },
+        { name: "Sunan Ibn Mājah", count: 4341 },
+        { name: "Musnad Aḥmad", count: 4305 },
+        { name: "Muwaṭṭa’ Mālik", count: 1587 },
+        { name: "Sunan ad-Dārimī", count: 2949 }
+      ];
+      const fb = staticBooksFallback.find(b => b.name === selectedBookName);
+      if (fb) {
+        list = [];
+        for (let i = 1; i <= Math.min(fb.count, 500); i++) {
+          list.push({ id: null, no: String(i), hadis: null });
+        }
+      }
+    }
+  }
+  if (!list) list = [];
   const query = value.toLowerCase().trim();
   const normQuery = normalizeIndonesian(query);
   const normArQuery = normalizeArabic(query);
@@ -7405,9 +7603,14 @@ function renderBookHadithsGrid(grid, totalCount) {
   const endIdx = currentBookPage * BOOK_PAGE_SIZE;
   const paginatedList = currentBookFilteredList.slice(0, endIdx);
   
-  let html = paginatedList.map(item => `
-    <button class="hadith-num-btn" onclick="openHadithFromJelajah('${item.id}')">No. ${item.no}</button>
-  `).join('');
+  let html = paginatedList.map(item => {
+    if (item.id) {
+      return `<button class="hadith-num-btn" onclick="openHadithFromJelajah('${item.id}')">No. ${item.no}</button>`;
+    } else {
+      const kode = kitabKodeDari(selectedBookName);
+      return `<button class="hadith-num-btn" onclick="openHadithDynamic('${kode}', '${item.no}', '${escapeJsString(selectedBookName)}')">No. ${item.no}</button>`;
+    }
+  }).join('');
   
   if (endIdx < currentBookFilteredList.length) {
     html += `
