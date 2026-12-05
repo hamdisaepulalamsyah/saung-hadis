@@ -2,6 +2,19 @@
 
 Platform referensi & takhrij hadis berbahasa Indonesia: pencarian hadis, silsilah sanad, status hukum, katalog mukhrij, riwayat paralel (syāhid & mutāba'ah), jelajah perawi, dan perbandingan matan.
 
+Situs live: https://saunghadis.web.id
+
+## Fitur utama
+
+- Pencarian hadis teks penuh, Arab dan Indonesia, dari 38.932 hadis
+- Takhrij dan status hukum hadis
+- Silsilah sanad dan katalog mukhrij (periwayat kitab)
+- Riwayat paralel: syahid dan mutaba'ah, plus perbandingan matan
+- Jelajah perawi lengkap dengan biografi dan penilaian ulama
+- Perpustakaan syarah turats dan faidah (faedah ilmiah) per hadis
+- Terjemahan terbantu AI sebagai cadangan untuk hadis yang belum diterjemahkan
+- Web statis plus PWA, bisa dipasang dan dibuka cepat tanpa framework
+
 ## Cara kerja singkat
 
 - **Web statis + PWA** (tanpa framework): `index.html` + `app.js` + `index.css`, di-deploy ke **Vercel**.
