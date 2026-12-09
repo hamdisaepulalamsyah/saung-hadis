@@ -966,7 +966,7 @@ function initSearchWorker() {
   if (typeof Worker === 'undefined') return;
   try {
     if (searchWorker) return;
-    searchWorker = new Worker(getAppRoot() + 'searchWorker.js?v=227');
+    searchWorker = new Worker(getAppRoot() + 'searchWorker.js?v=228');
     searchWorker.onmessage = function(event) {
       const data = event.data;
       if (!data) return;
@@ -2148,7 +2148,7 @@ function ensureFtsIndexLoaded() {
   if (HADIS_FTS_LOADING) return HADIS_FTS_LOADING;
   HADIS_FTS_LOADING = new Promise((resolve) => {
     const script = document.createElement('script');
-    script.src = getAppRoot() + 'hadis_search_fts.js?v=1';
+    script.src = getAppRoot() + 'hadis_search_fts.js?v=228';
     script.onload = () => {
       HADIS_FTS = (typeof window !== 'undefined' && window.HADIS_FTS) ? window.HADIS_FTS : null;
       console.log('Index teks-penuh dimuat:', HADIS_FTS ? Object.keys(HADIS_FTS).length : 0, 'hadits');
@@ -6477,7 +6477,7 @@ function ensureRawiBiosLoaded() {
   if (RAWI_BIOS_LOADING) return RAWI_BIOS_LOADING;
   RAWI_BIOS_LOADING = new Promise((resolve) => {
     const s = document.createElement('script');
-    s.src = getAppRoot() + 'rawi_bios.js';
+    s.src = getAppRoot() + 'rawi_bios.js?v=228';
     s.onload = () => {
       RAWI_BIOS = (typeof window !== 'undefined' && (window.RAWI_BIOS || window.RAWI_BIOS_DATA))
         ? (window.RAWI_BIOS || window.RAWI_BIOS_DATA) : null;
@@ -8542,24 +8542,48 @@ function translateNasab(raw) {
 
 function translateGradeIndo(arGrade) {
   if (!arGrade) return '';
-  const raw = String(arGrade).trim();
-  if (!raw) return '';
+  const rawStr = String(arGrade).trim();
+  if (!rawStr) return '';
+
+  // Jika sudah berisi pemisah pre-translated "<Arab> — <Indonesia>", pisahkan agar tidak terulang di kotak Arab
+  let raw = rawStr;
+  let preIndo = '';
+  if (rawStr.includes(' — ')) {
+    const parts = rawStr.split(' — ');
+    if (/[\u0600-\u06FF]/.test(parts[0])) {
+      raw = parts[0].trim();
+      preIndo = parts.slice(1).join(' — ').trim();
+    }
+  }
 
   const gradeMap = [
     { ar: 'ثقة حافظ', id: 'Thiqah Ḥāfiẓ — Perawi sangat terpercaya dan penghafal hadis ulung tingkat tinggi' },
     { ar: 'ثقة ثبت', id: 'Thiqah Tsabat — Sangat terpercaya dan kokoh hafalannya' },
     { ar: 'ثقة متقن', id: 'Thiqah Mutqin — Sangat terpercaya, presisi, dan teliti dalam periwayatan' },
-    { ar: 'ثقة فقيه', id: 'Thiqah Faqīh — Terpercaya dan pakar ilmu fiqih' },
+    { ar: 'ثقة فقيه', id: 'Thiqah Faqīh — Terpercaya dan pakar ilmu fikih' },
     { ar: 'ثقة عابد', id: "Thiqah 'Ābid — Terpercaya, saleh, dan ahli ibadah" },
     { ar: 'ثقة إمام', id: 'Thiqah Imām — Terpercaya dan menjadi panutan/imam hadis besar' },
+    { ar: 'ثقة فاضل', id: 'Thiqah Fāḍil — Terpercaya dan mulia kedudukan serta akhlaknya' },
+    { ar: 'ثقة حجة', id: 'Thiqah Ḥujjah — Sangat terpercaya dan riwayatnya menjadi hujah' },
     { ar: 'إمام حافظ', id: 'Imām Ḥāfiẓ — Tokoh panutan dan penghafal hadis besar' },
     { ar: 'الحافظ ، مشهور', id: 'Al-Ḥāfiẓ Masyhūr — Penghafal hadis ulung yang termasyhur kepakarannya' },
     { ar: 'مجمع على ثقته', id: "Mujma' 'alā thiqatih — Disepakati kredibilitas dan ketsiqahannya oleh seluruh ulama hadis" },
-    { ar: 'صدوق حسن الحديث', id: 'Ṣadūq Ḥasan al-Ḥadīth — Jujur dan baik, kualitas periwayatannya mencapai tingkatan hasan' },
+    { ar: 'صدوق حسن الحديث', id: 'Ṣadūq Ḥasan al-Ḥadīts — Jujur dan baik, kualitas periwayatannya mencapai tingkatan hasan' },
+    { ar: 'صدوق له أوهام', id: 'Ṣadūq Lahu Awhām — Jujur, namun memiliki beberapa kekeliruan hafalan' },
+    { ar: 'صدوق ربما وهم', id: 'Ṣadūq Rubbamā Wahima — Jujur, barangkali sesekali keliru hafalan' },
     { ar: 'صدوق يهم', id: 'Ṣadūq Yahim — Jujur, namun terkadang memiliki kekeliruan hafalan (membutuhkan mutaba\'ah/penguat)' },
     { ar: 'صدوق يخطئ', id: 'Ṣadūq Yukhṭi’ — Pribadi jujur, namun terkadang melakukan kekhilafan riwayat' },
+    { ar: 'محله الصدق', id: 'Maḥalluhu aṣ-Ṣidq — Jujur dan terpercaya (setara ṣadūq)' },
     { ar: 'لا بأس به', id: "Lā Ba'sa Bihi — Kredibel dan riwayatnya tidak bermasalah (layak diterima)" },
-    { ar: 'صالح الحديث', id: 'Ṣāliḥ al-Ḥadīth — Hadisnya baik dan dapat dijadikan penguat/i\'tibar' },
+    { ar: 'صالح الحديث', id: 'Ṣāliḥ al-Ḥadīts — Hadisnya baik dan dapat dijadikan penguat/i\'tibar' },
+    { ar: 'منكر الحديث', id: 'Munkar al-Ḥadīts — Hadisnya dinilai munkar oleh kritikus hadis' },
+    { ar: 'لين الحديث', id: 'Layyin al-Ḥadīts — Hafalannya agak lemah' },
+    { ar: 'ليس بالقوي', id: 'Laisa bil-Qawī — Hafalannya tidak kuat' },
+    { ar: 'مجهول الحال', id: 'Majhūl al-Ḥāl — Tidak dikenal keadaannya secara rinci' },
+    { ar: 'مجهول العين', id: 'Majhūl al-‘Ain — Identitas keperawiannya tidak dikenal' },
+    { ar: 'مقبول', id: 'Maqbūl — Diterima bila ada penguat (mutāba‘ah); bila menyendiri dinilai layyin' },
+    { ar: 'مستور', id: 'Mastūr — Keadaannya belum tersingkap mendalam (majhūl al-ḥāl)' },
+    { ar: 'صويلح', id: 'Ṣuwailiḥ — Saleh/cukup baik (di bawah derajat ṣadūq)' },
     { ar: 'ثقة', id: 'Thiqah — Perawi terpercaya dan dapat diandalkan riwayatnya' },
     { ar: 'ثبت', id: 'Tsabat — Sangat kuat dan kokoh periwayatannya' },
     { ar: 'صدوق', id: 'Ṣadūq — Pribadi jujur dan periwayatannya diterima' },
@@ -8570,14 +8594,17 @@ function translateGradeIndo(arGrade) {
     { ar: 'من العشرة', id: "Ṣaḥābī Jalīl — Sahabat Nabi ﷺ (Salah satu dari sepuluh sahabat mulia yang dijamin masuk surga)" },
     { ar: 'عشرة', id: "Ṣaḥābī Jalīl — Sahabat Nabi ﷺ (Salah satu dari sepuluh sahabat mulia yang dijamin masuk surga)" },
     { ar: 'صحابي', id: "Ṣaḥābī — Sahabat Nabi ﷺ (Seluruh sahabat dinilai 'udūl / adil menurut ijma' ulama)" },
+    { ar: 'صحابية', id: "Ṣaḥābiyyah — Sahabat perempuan Nabi ﷺ (Seluruh sahabat dinilai 'udūl)" },
     { ar: 'الصحابة', id: "Ṣaḥābī — Sahabat Nabi ﷺ (Seluruh sahabat dinilai 'udūl / adil menurut ijma' ulama)" }
   ];
 
-  let indText = '';
-  for (const item of gradeMap) {
-    if (raw.includes(item.ar)) {
-      indText = item.id;
-      break;
+  let indText = preIndo;
+  if (!indText) {
+    for (const item of gradeMap) {
+      if (raw.includes(item.ar)) {
+        indText = item.id;
+        break;
+      }
     }
   }
 
@@ -8587,9 +8614,9 @@ function translateGradeIndo(arGrade) {
   }
 
   if (indText) {
-    return `<div style="font-weight:600; color:var(--studio-primary); line-height:1.5;">${escapeHtml(indText)}${extraNote}</div><div class="arabic" style="font-size:13px; color:var(--studio-muted); margin-top:4px; opacity:0.85; direction:rtl; text-align:right;">نص الأصل: ${escapeHtml(raw)}</div>`;
+    return `<div style="font-weight:600; color:var(--studio-primary); line-height:1.5;">${escapeHtml(indText)}${extraNote}</div>${/[\u0600-\u06FF]/.test(raw) ? `<div class="arabic" style="font-size:13px; color:var(--studio-muted); margin-top:4px; opacity:0.85; direction:rtl; text-align:right;">نص الأصل: ${escapeHtml(raw)}</div>` : ''}`;
   }
-  return escapeHtml(raw);
+  return escapeHtml(rawStr);
 }
 
 function translateCriticName(arCritic) {
@@ -8647,17 +8674,19 @@ function translateCriticName(arCritic) {
 function detectJarhBadge(quote) {
   if (!quote) return '';
   const q = String(quote);
-  if (q.includes('ثقة') || q.includes('أوثق') || q.includes('ثبت') || q.includes('حجة')) {
-    return '<span class="rawi-cred rc-tsiqah" style="font-size:10px; padding:2px 8px; margin-left:auto;">[Tsiqah] Terpercaya</span>';
+  const arPart = q.split(' — ')[0];
+  const low = q.toLowerCase();
+  if (arPart.includes('متروك') || arPart.includes('كذاب') || arPart.includes('وضاع') || low.includes('matrūk') || low.includes('kadzdzāb')) {
+    return '<span class="rawi-cred rc-dhaif" style="font-size:10px; padding:2px 8px; margin-left:auto; background:rgba(239,68,68,0.15); color:#dc2626;">[Matruk] Ditinggalkan</span>';
   }
-  if (q.includes('صدوق') || q.includes('صالح') || q.includes('لا بأس به') || q.includes('حسن الحديث')) {
-    return '<span class="rawi-cred rc-shaduq" style="font-size:10px; padding:2px 8px; margin-left:auto;">[Shaduq] Kredibel</span>';
-  }
-  if (q.includes('ضعيف') || q.includes('لين') || q.includes('سيء الحفظ')) {
+  if (arPart.includes('ليس بثقة') || arPart.includes('غير ثقة') || arPart.includes('ضعيف') || /(?<![\u0600-\u06FF])لين(?![\u0600-\u06FF])/.test(arPart) || arPart.includes('سيء الحفظ') || arPart.includes('سيئ الحفظ') || low.includes('ḍa‘īf') || low.includes('laisa bi-tsiqah')) {
     return '<span class="rawi-cred rc-dhaif" style="font-size:10px; padding:2px 8px; margin-left:auto;">[Dhaif] Perlu Diteliti</span>';
   }
-  if (q.includes('متروك') || q.includes('كذاب') || q.includes('وضاع')) {
-    return '<span class="rawi-cred rc-dhaif" style="font-size:10px; padding:2px 8px; margin-left:auto; background:rgba(239,68,68,0.15); color:#dc2626;">[Matruk] Ditinggalkan</span>';
+  if (arPart.includes('ثقة') || arPart.includes('أوثق') || arPart.includes('ثبت') || arPart.includes('حجة') || low.includes('tsiqah')) {
+    return '<span class="rawi-cred rc-tsiqah" style="font-size:10px; padding:2px 8px; margin-left:auto;">[Tsiqah] Terpercaya</span>';
+  }
+  if (arPart.includes('صدوق') || arPart.includes('صالح') || arPart.includes('لا بأس به') || arPart.includes('حسن الحديث') || low.includes('ṣadūq')) {
+    return '<span class="rawi-cred rc-shaduq" style="font-size:10px; padding:2px 8px; margin-left:auto;">[Shaduq] Kredibel</span>';
   }
   return '';
 }
@@ -8910,7 +8939,7 @@ function showRawiDetail(nameTr, nameAr, role, status, harfId = null) {
       }
 
       // Full descriptive biography in Indonesian
-      let bioDesc = b?.biografi || '';
+      let bioDesc = b?.biografi ? escapeHtml(b.biografi) : '';
       if (!bioDesc) {
         bioDesc = synthesizeIndonesianBio(nameTr, nameAr, tabaqaLabel, displayKota, displayWafat, hajarRaw, zahabiRaw, role);
       }
@@ -8934,13 +8963,22 @@ function showRawiDetail(nameTr, nameAr, role, status, harfId = null) {
 
     // 2. Render Tab 2: Jarh wa Ta'dil
     let jarhList = (turats && Array.isArray(turats.jarh)) ? [...turats.jarh] : [];
+    const isDuplicateJarh = (critic, quote) => {
+      const normCrit = translateCriticName(critic).nama;
+      const quoteCore = String(quote || '').split(' — ')[0].trim();
+      return jarhList.some(j => {
+        const jCore = String(j.s || '').split(' — ')[0].trim();
+        const jCrit = translateCriticName(j.p).nama;
+        return (quoteCore && jCore && (jCore.includes(quoteCore) || quoteCore.includes(jCore))) || (normCrit && jCrit === normCrit);
+      });
+    };
     if (b && b.jarh) {
       const parts = b.jarh.split('|').map(s => s.trim()).filter(Boolean);
       for (const part of parts) {
         const colonIdx = part.indexOf(':');
         const critic = colonIdx !== -1 ? part.slice(0, colonIdx).trim() : "Kutub Rijāl Turats";
         const quote = colonIdx !== -1 ? part.slice(colonIdx + 1).trim() : part;
-        if (!jarhList.some(j => (j.s && j.s.includes(quote)) || (j.p && j.p.includes(critic)))) {
+        if (!isDuplicateJarh(critic, quote)) {
           jarhList.push({ p: critic, s: quote });
         }
       }
@@ -8951,7 +8989,7 @@ function showRawiDetail(nameTr, nameAr, role, status, harfId = null) {
         const colonIdx = part.indexOf(':');
         const critic = colonIdx !== -1 ? part.slice(0, colonIdx).trim() : "Kutub Rijāl Turats";
         const quote = colonIdx !== -1 ? part.slice(colonIdx + 1).trim() : part;
-        if (!jarhList.some(j => (j.s && j.s.includes(quote)) || (j.p && j.p.includes(critic)))) {
+        if (!isDuplicateJarh(critic, quote)) {
           jarhList.push({ p: critic, s: quote });
         }
       }
@@ -8980,6 +9018,11 @@ function showRawiDetail(nameTr, nameAr, role, status, harfId = null) {
         jHtml += jarhList.map(j => {
           const criticObj = translateCriticName(j.p);
           const badgeHtml = detectJarhBadge(j.s);
+          const rawQuoteStr = String(j.s || '').trim();
+          const hasSplit = rawQuoteStr.includes(' — ');
+          const arQuote = hasSplit ? rawQuoteStr.split(' — ')[0].trim() : rawQuoteStr;
+          const indoGloss = hasSplit ? rawQuoteStr.split(' — ').slice(1).join(' — ').trim() : '';
+          const isArQuote = /[\u0600-\u06FF]/.test(arQuote);
           return `
           <div class="jarh-card">
             <div class="jarh-critic" style="display:flex; align-items:center; justify-content:space-between; flex-wrap:wrap; gap:6px;">
@@ -8992,7 +9035,10 @@ function showRawiDetail(nameTr, nameAr, role, status, harfId = null) {
                 <span style="font-size: 11px; font-weight: 600; color: var(--studio-muted); background: var(--studio-deck); padding: 2px 6px; border-radius: 4px; border: 1px solid var(--studio-border);">${escapeHtml(criticObj.wafat)}</span>
               </div>
             </div>
-            <div class="jarh-quote arabic" style="direction:rtl; text-align:right; font-size:14px; line-height:1.6; color:var(--studio-primary); margin-top:8px;">${escapeHtml(j.s)}</div>
+            ${isArQuote
+              ? `<div class="jarh-quote arabic" style="direction:rtl; text-align:right; font-size:14px; line-height:1.6; color:var(--studio-primary); margin-top:8px;">${escapeHtml(arQuote)}</div>${indoGloss ? `<div style="font-size:12.5px; color:var(--studio-secondary); line-height:1.5; margin-top:6px;">${escapeHtml(indoGloss)}</div>` : ''}`
+              : `<div class="jarh-quote" style="font-size:13px; line-height:1.55; color:var(--studio-primary); margin-top:8px;">${escapeHtml(rawQuoteStr)}</div>`
+            }
           </div>
           `;
         }).join('');
@@ -10350,7 +10396,7 @@ function groupHadithsByBook() {
 // INDEXEDDB DATABASE CACHING & PROGRESSIVE LOADING LOGIC
 // ==========================================================================
 const DB_NAME = 'saung_hadis_offline_db';
-const DB_VERSION = 4;
+const DB_VERSION = 5;
 const STORE_NAME = 'hadis_store';
 
 function openIndexedDB() {
@@ -10371,7 +10417,7 @@ function openIndexedDB() {
             const tx = e.target.transaction;
             const store = tx.objectStore(STORE_NAME);
             store.clear();
-            console.log('Old hadis cache cleared on DB upgrade to v4.');
+            console.log('Old hadis cache cleared on DB upgrade to v5.');
           } catch(ignore) {}
         }
       };
@@ -10501,9 +10547,12 @@ function processSearchIndex(indexData) {
       const srcList = x.s ? [x.s] : [];
       let st = 'sahih';
       if (x.c === 'hs') st = 'hasan_sahih';
+      else if (x.c === 'sh') st = 'sahih_atau_hasan';
       else if (x.c === 'h') st = 'hasan';
+      else if (x.c === 'mk') st = 'munkar';
       else if (x.c === 'd') st = 'dhaif';
       else if (x.c === 'm') st = 'maudu';
+      else if (x.c === 'pv') st = 'perlu_verifikasi';
       return {
         id: x.i,
         status: st,
@@ -10519,18 +10568,30 @@ function processSearchIndex(indexData) {
     });
     console.log("processSearchIndex: format V185 terintegrasi terdeteksi, total:", HADIS_DB.length);
   } else if (isCompact) {
-    HADIS_DB = indexData.map(x => ({
-      id: x.i,
-      status: x.s === 's' ? 'sahih' : (x.s === 'h' ? 'hasan' : (x.s === 'd' ? 'dhaif' : (x.s === 'm' ? 'maudu' : 'hasan_sahih'))),
-      rawi_awal: x.r,
-      sources: x.c,
-      arabic: x.a,
-      terjemah: x.t,
-      _normArabic: x.a,
-      _normTerjemah: null,
-      _normRawiAwal: null,
-      _normSources: null
-    }));
+    HADIS_DB = indexData.map(x => {
+      const stCode = Array.isArray(x.c) ? x.s : (x.c || x.s);
+      const srcList = Array.isArray(x.c) ? x.c : (typeof x.s === 'string' && x.s.length > 2 ? [x.s] : []);
+      let st = 'perlu_verifikasi';
+      if (stCode === 's') st = 'sahih';
+      else if (stCode === 'hs') st = 'hasan_sahih';
+      else if (stCode === 'sh') st = 'sahih_atau_hasan';
+      else if (stCode === 'h') st = 'hasan';
+      else if (stCode === 'mk') st = 'munkar';
+      else if (stCode === 'd') st = 'dhaif';
+      else if (stCode === 'm') st = 'maudu';
+      return {
+        id: x.i,
+        status: st,
+        rawi_awal: x.r || '',
+        sources: srcList,
+        arabic: x.a || '',
+        terjemah: x.t || '',
+        _normArabic: x.a || '',
+        _normTerjemah: null,
+        _normRawiAwal: null,
+        _normSources: srcList.length ? srcList.map(s => normalizeIndonesian(s)) : null
+      };
+    });
     console.log("processSearchIndex: format compact terdeteksi, total:", HADIS_DB.length);
   } else if (isSlimJson) {
     HADIS_DB = indexData.map(x => {
@@ -10633,7 +10694,7 @@ async function loadHadisDatabase() {
   try {
     setLoadProgress(15, "Menghubungkan ke server database...");
     setLoadProgress(40, "Mengambil database hadis (versi ringan)...");
-    const response = await fetch(getAppRoot() + 'hadis_search_index_slim.json');
+    const response = await fetch(getAppRoot() + 'hadis_search_index_slim.json?v=228');
     if (response.ok) {
       // Use ReadableStream to monitor progress
       const reader = response.body.getReader();
@@ -10723,7 +10784,7 @@ async function loadHadisDatabase() {
   
   setLoadProgress(90, "Memuat berkas cadangan lokal (versi ringan)...");
   const script = document.createElement('script');
-  script.src = getAppRoot() + "hadis_search_index_slim.js";
+  script.src = getAppRoot() + "hadis_search_index_slim.js?v=228";
   script.onload = () => {
     if (typeof DYNAMIC_HADIS_INDEX !== 'undefined' && Array.isArray(DYNAMIC_HADIS_INDEX) && DYNAMIC_HADIS_INDEX.length > 0) {
       processSearchIndex(DYNAMIC_HADIS_INDEX);

@@ -33,30 +33,39 @@ def norm_ar(s):
     out = []
     for ch in str(s).strip():
         o = ord(ch)
-        if 0x64B <= o <= 0x652:
+        # Hapus tatweel (U+0640), harakat, mad, shaddah, hamza atas/bawah, dan dagger alif
+        if ch == '\u0640' or (0x64B <= o <= 0x65F) or o == 0x670:
             continue
-        if ch in 'أإآ':
+        if ch in 'أإآٱء':
             ch = 'ا'
-        elif ch == 'ى':
+        elif ch in 'ىئ':
             ch = 'ي'
+        elif ch == 'ؤ':
+            ch = 'و'
         elif ch == 'ة':
             ch = 'ه'
         out.append(ch.lower())
-    return ''.join(out)
+    return ' '.join(''.join(out).split())
 
 def norm_id(s):
     if not s:
         return ''
-    t = str(s)
-    for c in ['-', "'", '`', '\u2019', '\u2018']:
-        t = t.replace(c, '')
-    t = t.lower()
+    t = str(s).lower()
     t = unicodedata.normalize('NFD', t)
     t = ''.join(ch for ch in t if not unicodedata.combining(ch))
     for a, b in [('ṣ','s'),('ḥ','h'),('ṭ','t'),('ḍ','d'),('ẓ','z'),('ā','a'),('ī','i'),('ū','u'),
                  ('ş','s'),('ţ','t'),('ṉ','n'),('ṃ','m'),('ś','s'),('ź','z')]:
         t = t.replace(a, b)
+    t = re.sub(r"[-'`’‘\"()\[\];:!?.,]", ' ', t)
+    t = re.sub(r'\b(sholat|solat|salat)\b', 'shalat', t)
+    t = re.sub(r'\bramadhan\b', 'ramadan', t)
     return ' '.join(t.split())
+
+def slice_words_clean(s, start, max_chars):
+    sub = s[start:start + max_chars]
+    if start + max_chars < len(s) and s[start + max_chars] != ' ' and ' ' in sub:
+        sub = sub.rsplit(' ', 1)[0]
+    return sub.strip()
 
 def extract_smart_translation_snippet(tr, max_len=480):
     if not tr:
@@ -67,9 +76,9 @@ def extract_smart_translation_snippet(tr, max_len=480):
 
     # Cari pemisah sabda/perkataan nabi dari isnad
     patterns = [
-        r'(?:bersabda|berkata|mengatakan)\s*:\s*',
-        r'nabi\s+(?:saw|shallallahu.*?wasallam)?\s*:\s*',
-        r'rasulullah\s+(?:saw|shallallahu.*?wasallam)?\s*:\s*'
+        r'(?:bersabda|berkata|mengatakan)\s+',
+        r'nabi\s+(?:saw|shallallahu.*?wasallam)?\s+',
+        r'rasulullah\s+(?:saw|shallallahu.*?wasallam)?\s+'
     ]
 
     best_pos = -1
@@ -79,11 +88,11 @@ def extract_smart_translation_snippet(tr, max_len=480):
                 best_pos = m.end()
 
     if best_pos > 120:
-        isnad_lead = tr_norm[:100]
-        matan_content = tr_norm[best_pos:best_pos + 360]
+        isnad_lead = slice_words_clean(tr_norm, 0, 100)
+        matan_content = slice_words_clean(tr_norm, best_pos, 360)
         return isnad_lead + ' ... ' + matan_content
 
-    return tr_norm[:max_len]
+    return slice_words_clean(tr_norm, 0, max_len)
 
 def extract_smart_arabic_snippet(ar, max_len=240):
     if not ar:
@@ -93,8 +102,8 @@ def extract_smart_arabic_snippet(ar, max_len=240):
         return clean
 
     patterns = [
-        r'(?:قال|سمعت|يقول)\s*(?:رسول الله|النبي)?\s*(?:صلي الله عليه وسلم)?\s*(?:يقول|قال)?\s*:\s*',
-        r'رسول الله\s*صلي الله عليه وسلم\s*:\s*'
+        r'(?:قال|سمعت|يقول)\s*(?:رسول الله|النبي)?\s*(?:صلي الله عليه وسلم)?\s*(?:يقول|قال)?\s*',
+        r'رسول الله\s*صلي الله عليه وسلم\s*'
     ]
     best_pos = -1
     for p in patterns:
@@ -103,11 +112,11 @@ def extract_smart_arabic_snippet(ar, max_len=240):
                 best_pos = m.end()
 
     if best_pos > 50:
-        lead = clean[:50]
-        matan = clean[best_pos:best_pos + 180]
+        lead = slice_words_clean(clean, 0, 50)
+        matan = slice_words_clean(clean, best_pos, 180)
         return lead + ' ... ' + matan
 
-    return clean[:max_len]
+    return slice_words_clean(clean, 0, max_len)
 
 def main():
     print("=" * 65)
@@ -134,18 +143,22 @@ def main():
             raw_tr = (h.get('terjemah') or '').strip()
             sources = h.get('sources') or []
             src_str = sources[0] if sources else ''
-            status = (h.get('status') or 'sahih').lower()
+            status = (h.get('status') or 'perlu_verifikasi').lower().strip()
 
-            st_code = 's'
-            if 'hasan' in status and 'shahih' in status:
+            st_code = 'pv'
+            if status in ('sahih_atau_hasan', 'sahih / hasan', 'shahih / hasan') or 'sahih atau hasan' in status:
+                st_code = 'sh'
+            elif 'hasan' in status and ('shahih' in status or 'sahih' in status):
                 st_code = 'hs'
             elif 'shahih' in status or 'sahih' in status:
                 st_code = 's'
             elif 'hasan' in status:
                 st_code = 'h'
-            elif 'dhaif' in status or 'daif' in status:
+            elif 'munkar' in status:
+                st_code = 'mk'
+            elif 'dhaif' in status or 'daif' in status or "dha'if" in status or 'lemah' in status or 'matruk' in status or 'syadz' in status:
                 st_code = 'd'
-            elif 'maudu' in status or 'palsu' in status:
+            elif 'maudu' in status or 'maudhu' in status or 'mawdu' in status or 'palsu' in status:
                 st_code = 'm'
 
             snip_ar = extract_smart_arabic_snippet(raw_ar)
