@@ -178,14 +178,20 @@ function cleanAscii(str) {
 }
 
 function normalizeStatus(status) {
-  if (!status || typeof status !== 'string') return 'sahih';
-  const norm = status.toLowerCase().trim().replace(/[-_]/g, ' ');
-  if (norm.includes('hasan shahih') || norm.includes('hasan sahih')) return 'hasan_sahih';
+  if (!status || typeof status !== 'string') return 'perlu_verifikasi';
+  const norm = status.toLowerCase()
+    .normalize('NFD').replace(/[\u0300-\u036f]/g, '')
+    .replace(/['’‘ʿʾ`]/g, '')
+    .replace(/[-_]/g, ' ')
+    .trim();
+  if (norm === 'sahih atau hasan' || norm === 'sahih / hasan') return 'sahih_atau_hasan';
+  if (norm.includes('hasan') && (norm.includes('shahih') || norm.includes('sahih'))) return 'hasan_sahih';
+  if (norm.includes('maudhu') || norm.includes('maudu') || norm.includes('mawdu') || norm.includes('palsu') || norm.includes('fabricated')) return 'maudu';
+  if (norm.includes('munkar')) return 'munkar';
+  if (norm.includes('dhaif') || norm.includes('daif') || norm.includes('lemah') || norm.includes('jiddan') || norm.includes('syadz') || norm.includes('shadh') || norm.includes('matruk') || norm.includes('weak')) return 'dhaif';
   if (norm.includes('shahih') || norm.includes('sahih')) return 'sahih';
   if (norm.includes('hasan')) return 'hasan';
-  if (norm.includes('dhaif') || norm.includes('daif')) return 'dhaif';
-  if (norm.includes('maudhu') || norm.includes('palsu') || norm.includes('mawdhu')) return 'maudu';
-  return 'sahih';
+  return 'perlu_verifikasi';
 }
 
 function parseBookNumberQuery(q) {
@@ -336,11 +342,11 @@ self.addEventListener('message', (event) => {
           const normStatus = normalizeStatus(h.status);
           let matchF = false;
           if (activeFilter === 'sahih') {
-            matchF = (normStatus === 'sahih' || normStatus === 'hasan_sahih');
+            matchF = (normStatus === 'sahih' || normStatus === 'hasan_sahih' || normStatus === 'sahih_atau_hasan');
           } else if (activeFilter === 'hasan') {
-            matchF = (normStatus === 'hasan' || normStatus === 'hasan_sahih');
+            matchF = (normStatus === 'hasan' || normStatus === 'hasan_sahih' || normStatus === 'sahih_atau_hasan');
           } else if (activeFilter === 'dhaif') {
-            matchF = (normStatus === 'dhaif');
+            matchF = (normStatus === 'dhaif' || normStatus === 'munkar');
           } else if (activeFilter === 'maudu') {
             matchF = (normStatus === 'maudu');
           }

@@ -51,6 +51,11 @@ const TRANSLIT_REGISTRY = {
       translit: "Ḥasan Ṣaḥīḥ",
       definition: "Istilah Imam At-Tirmidzi: hadis yang memiliki jalur hasan dan shahih, atau dinilai hasan oleh sebagian ulama dan shahih oleh ulama lain."
     },
+    sahih_atau_hasan: {
+      ar: "صَحِيحٌ أَوْ حَسَنٌ",
+      translit: "Ṣaḥīḥ / Ḥasan",
+      definition: "Klasifikasi awal korpus yang berkisar pada derajat Ṣaḥīḥ atau Ḥasan; menunggu verifikasi kitab tahqiq rinci."
+    },
     hasan: {
       ar: "حَسَنٌ",
       translit: "Ḥasan",
@@ -61,10 +66,20 @@ const TRANSLIT_REGISTRY = {
       translit: "Ḍa‘īf",
       definition: "Hadis yang tidak memenuhi salah satu syarat hadis maqbul (shahih/hasan), misalnya karena sanad terputus atau perawinya dhaif."
     },
+    munkar: {
+      ar: "مُنْكَرٌ",
+      translit: "Munkar (Ḍa‘īf)",
+      definition: "Hadis lemah yang diriwayatkan perawi ḍa‘īf dan menyelisihi riwayat perawi tsiqah; termasuk kategori hadis lemah tertolak, bukan otomatis mawḍū‘ (palsu)."
+    },
     maudhu: {
       ar: "مَوْضُوعٌ",
       translit: "Mawḍū‘",
       definition: "Hadis palsu yang dinisbatkan secara dusta kepada Rasulullah ﷺ."
+    },
+    perlu_verifikasi: {
+      ar: "قَيْدُ التَّحْقِيقِ",
+      translit: "Perlu Verifikasi",
+      definition: "Derajat resmi hadis ini belum terpetakan dari sumber mu‘tamad dan sedang menunggu proses verifikasi."
     },
     muttafaq: {
       ar: "مُتَّفَقٌ عَلَيْهِ",
@@ -206,7 +221,12 @@ function formatAcademicScholarName(name) {
     return `<span class="penilai-tak-tercatat" title="${escapeHtml('Tercatat pada dataset sebagai: ' + l.asli)}">` +
       escapeHtml(l.teks) + `</span>`;
   }
-  const clean = String(name).toLowerCase().trim();
+  const clean = String(name).toLowerCase()
+    .normalize('NFD').replace(/[\u0300-\u036f]/g, '')
+    .replace(/['’‘ʿʾ`]/g, '').trim();
+  if (clean.includes('albani')) return `${escapeHtml(TRANSLIT_REGISTRY.scholars['al-albani'].translit)} <span class="arabic" style="font-size:12px; opacity:0.8;">(${escapeHtml(TRANSLIT_REGISTRY.scholars['al-albani'].ar)})</span>`;
+  if (clean.includes('arnaut')) return `${escapeHtml(TRANSLIT_REGISTRY.scholars['arnauth'].translit)} <span class="arabic" style="font-size:12px; opacity:0.8;">(${escapeHtml(TRANSLIT_REGISTRY.scholars['arnauth'].ar)})</span>`;
+  if (clean.includes('syakir') || clean.includes('shakir')) return `${escapeHtml(TRANSLIT_REGISTRY.scholars['ahmad syakir'].translit)} <span class="arabic" style="font-size:12px; opacity:0.8;">(${escapeHtml(TRANSLIT_REGISTRY.scholars['ahmad syakir'].ar)})</span>`;
   for (const [k, v] of Object.entries(TRANSLIT_REGISTRY.scholars)) {
     if (clean.includes(k)) return `${escapeHtml(v.translit)} <span class="arabic" style="font-size:12px; opacity:0.8;">(${escapeHtml(v.ar)})</span>`;
   }
@@ -498,7 +518,18 @@ function toggleTasyjirLang(btn) {
   }
 }
 
-function isMuttafaqAlayh(h) {
+function normalizeSahabatForMuttafaq(name) {
+  if (!name) return '';
+  return String(name).toLowerCase()
+    .replace(/رضي الله عن[ههاهم]+/g, '')
+    .replace(/\brad[hl]iy?all[aā]hu\s+['‘`]?anh[au]?(?:m[aā])?/g, '')
+    .normalize('NFD').replace(/[\u0300-\u036f]/g, '')
+    .replace(/['’‘ʿʾ`\-]/g, ' ')
+    .replace(/\b(bin|ibn|ibnu|binti)\b/g, 'ibn')
+    .replace(/\s+/g, ' ').trim();
+}
+
+function hasBukhariAndMuslimMention(h) {
   if (!h) return false;
   const sourcesStr = (h.sources || []).map(s => String(s).toLowerCase()).join(' ');
   const mukhrijStr = (h.mukhrij || []).map(m => String(m.n_translit || m.n_ar || '').toLowerCase()).join(' ');
@@ -506,6 +537,36 @@ function isMuttafaqAlayh(h) {
   const hasBukhari = allStr.includes('bukhari') || allStr.includes('بخاري');
   const hasMuslim = allStr.includes('muslim') || allStr.includes('مسلم');
   return hasBukhari && hasMuslim;
+}
+
+function isMuttafaqAlayh(h) {
+  if (!h) return false;
+  const primary = getPrimaryBookKey(h);
+  if (primary !== 'bukhari' && primary !== 'muslim') return false;
+  if (!hasBukhariAndMuslimMention(h)) return false;
+
+  // Pastikan rawi awal (sahabat) tersedia & bukan istilah mubham/kosong
+  const r1 = normalizeSahabatForMuttafaq(h.rawi_awal || (Array.isArray(h.sanad) && h.sanad.length > 1 ? h.sanad[1].name_translit : ''));
+  if (!r1 || r1.includes('mubham') || r1.includes('seorang') || r1.includes('tidak diketahui')) return false;
+
+  // Jika pasangan hadis di kitab pembanding (Bukhari <-> Muslim) tersedia di HADIS_ID_MAP, cocokkan rawi awalnya
+  const otherBook = primary === 'bukhari' ? 'muslim' : 'bukhari';
+  const otherMukh = (h.mukhrij || []).find(m => {
+    const nm = String(m.n_translit || m.n_ar || '').toLowerCase();
+    return otherBook === 'muslim' ? (nm.includes('muslim') || nm.includes('مسلم')) : (nm.includes('bukhari') || nm.includes('بخاري'));
+  });
+  if (otherMukh && otherMukh.no && typeof SOURCE_LOOKUP !== 'undefined' && typeof HADIS_ID_MAP !== 'undefined') {
+    const key = typeof buildSourceKey === 'function' ? buildSourceKey(otherBook, otherMukh.no) : (otherBook + '_' + otherMukh.no);
+    const otherId = SOURCE_LOOKUP[key];
+    const otherHadith = otherId ? HADIS_ID_MAP[otherId] : null;
+    if (otherHadith && otherHadith.rawi_awal) {
+      const r2 = normalizeSahabatForMuttafaq(otherHadith.rawi_awal);
+      if (r2 && r1 !== r2 && !r1.includes(r2.split(' ')[0]) && !r2.includes(r1.split(' ')[0])) {
+        return false;
+      }
+    }
+  }
+  return true;
 }
 
 function getPrimaryBookKey(h) {
@@ -905,7 +966,7 @@ function initSearchWorker() {
   if (typeof Worker === 'undefined') return;
   try {
     if (searchWorker) return;
-    searchWorker = new Worker(getAppRoot() + 'searchWorker.js?v=186');
+    searchWorker = new Worker(getAppRoot() + 'searchWorker.js?v=227');
     searchWorker.onmessage = function(event) {
       const data = event.data;
       if (!data) return;
@@ -3781,12 +3842,27 @@ function quickSearch(q, id = null) {
   }
 }
 
-// Status Normalizer for robust mapping of variants (e.g. hasan sahih, dhaif jiddan)
+// Status Normalizer for robust mapping of variants (e.g. hasan sahih, dha'if, munkar, maudu)
 function normalizeStatus(status) {
-  if (!status) return 'maudu';
-  const norm = status.toLowerCase().trim();
+  if (!status) return 'perlu_verifikasi';
+  const norm = String(status).toLowerCase()
+    .normalize('NFD').replace(/[\u0300-\u036f]/g, '')
+    .replace(/['’‘ʿʾ`]/g, '')
+    .trim();
+  if (norm === 'sahih_atau_hasan' || norm === 'sahih / hasan' || norm.includes('sahih atau hasan')) {
+    return 'sahih_atau_hasan';
+  }
   if (norm.includes('hasan') && (norm.includes('sahih') || norm.includes('shahih') || norm.includes('sahiih') || norm.includes('shohih'))) {
     return 'hasan_sahih';
+  }
+  if (norm.includes('maudu') || norm.includes('mawdu') || norm.includes('maudhu') || norm.includes('palsu') || norm.includes('fabricated')) {
+    return 'maudu';
+  }
+  if (norm.includes('munkar')) {
+    return 'munkar';
+  }
+  if (norm.includes('dhaif') || norm.includes('daif') || norm.includes('lemah') || norm.includes('jiddan') || norm.includes('syadz') || norm.includes('shadh') || norm.includes('matruk') || norm.includes('weak')) {
+    return 'dhaif';
   }
   if (norm.includes('sahih') || norm.includes('shahih') || norm.includes('sahiih') || norm.includes('shohih') || norm.includes('diterima') || norm.includes('maqbul')) {
     return 'sahih';
@@ -3794,25 +3870,25 @@ function normalizeStatus(status) {
   if (norm.includes('hasan')) {
     return 'hasan';
   }
-  if (norm.includes('dhaif') || norm.includes('daif') || norm.includes('lemah') || norm.includes('jiddan')) {
-    return 'dhaif';
-  }
-  return 'maudu';
+  return 'perlu_verifikasi';
 }
 
 // Map the readable status keys to their exact ALA-LC transliterations
 function getBadgeTranslitLabel(status, withArabic = false) {
   const norm = normalizeStatus(status);
-  const info = TRANSLIT_REGISTRY.grades[norm];
+  const info = TRANSLIT_REGISTRY.grades[norm === 'maudu' ? 'maudhu' : norm];
   if (withArabic && info && info.ar) {
     return `${info.translit} (${info.ar})`;
   }
   if (info) return info.translit;
+  if (norm === 'sahih_atau_hasan') return 'Ṣaḥīḥ / Ḥasan';
   if (norm === 'hasan_sahih') return 'Ḥasan Ṣaḥīḥ';
   if (norm === 'sahih') return 'Ṣaḥīḥ';
   if (norm === 'hasan') return 'Ḥasan';
+  if (norm === 'munkar') return 'Munkar (Ḍa‘īf)';
   if (norm === 'dhaif') return 'Ḍa‘īf';
-  return 'Mawḍū‘';
+  if (norm === 'maudu') return 'Mawḍū‘';
+  return 'Perlu Verifikasi';
 }
 
 // Badge derajat + tooltip penjelasan singkat untuk pembaca awam.
@@ -3820,7 +3896,7 @@ function getBadgeTranslitLabel(status, withArabic = false) {
 // di tooltip agar pembaca yang belum mengenal istilah bisa memahaminya.
 function getBadgeWithTooltip(status, withArabic = false) {
   const norm = normalizeStatus(status);
-  const info = TRANSLIT_REGISTRY.grades[norm] || {};
+  const info = TRANSLIT_REGISTRY.grades[norm === 'maudu' ? 'maudhu' : norm] || TRANSLIT_REGISTRY.grades[norm] || {};
   const label = getBadgeTranslitLabel(status, withArabic);
   const def = info.definition || 'Derajat hadis menurut penilaian para ulama hadis.';
   const searchTerm = norm === 'muttafaq' ? 'muttafaqun' : (norm === 'dhaif' ? 'daif' : (norm || 'shahih'));
@@ -4020,11 +4096,11 @@ function runSearchMainThread(q) {
         if (matchQ && !matchF) {
           const normStatus = normalizeStatus(h.status);
           if (activeFilter === 'sahih') {
-            matchF = (normStatus === 'sahih' || normStatus === 'hasan_sahih');
+            matchF = (normStatus === 'sahih' || normStatus === 'hasan_sahih' || normStatus === 'sahih_atau_hasan');
           } else if (activeFilter === 'hasan') {
-            matchF = (normStatus === 'hasan' || normStatus === 'hasan_sahih');
+            matchF = (normStatus === 'hasan' || normStatus === 'hasan_sahih' || normStatus === 'sahih_atau_hasan');
           } else if (activeFilter === 'dhaif') {
-            matchF = (normStatus === 'dhaif');
+            matchF = (normStatus === 'dhaif' || normStatus === 'munkar');
           } else if (activeFilter === 'maudu') {
             matchF = (normStatus === 'maudu');
           }
@@ -4262,11 +4338,12 @@ function loadMoreResults() {
 
 function getBadgeClass(status) {
   const norm = normalizeStatus(status);
-  if (norm === 'hasan_sahih') return 'b-hasan-sahih';
+  if (norm === 'hasan_sahih' || norm === 'sahih_atau_hasan') return 'b-hasan-sahih';
   if (norm === 'sahih') return 'b-sahih';
   if (norm === 'hasan') return 'b-hasan';
-  if (norm === 'dhaif') return 'b-dhaif';
-  return 'b-maudu';
+  if (norm === 'dhaif' || norm === 'munkar') return 'b-dhaif';
+  if (norm === 'maudu') return 'b-maudu';
+  return 'b-hasan';
 }
 
 function getCredNodeClass(cred) {
@@ -5244,12 +5321,12 @@ function buildCardDetailContent(h, q = "") {
 
   let statusSanadBadge = "";
   if (sanadAnalysis.isAllTsiqah) {
-    statusSanadBadge = `<span class="spec-val status-ittisal" title="Sanad bersambung dan seluruh perawi tsiqah/shaduq"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" style="display:inline-block; vertical-align:middle; margin-inline-end:3px;"><polyline points="20 6 9 17 4 12"></polyline></svg>Ittiṣāl (Kulluhum Tsiqāt)</span>`;
+    statusSanadBadge = `<span class="spec-val status-ittisal" title="Analisis sistem: indikasi keterhubungan rantai &amp; kredibilitas perawi berdasarkan data korpus. Penilaian derajat resmi tetap merujuk pada tahqīq ulama yang tercatat sumbernya."><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" style="display:inline-block; vertical-align:middle; margin-inline-end:3px;"><polyline points="20 6 9 17 4 12"></polyline></svg>Analisis Sistem: Indikasi Ittiṣāl</span>`;
   } else if (sanadAnalysis.weakestNode) {
     const wName = sanadAnalysis.weakestNode.name_translit || 'Perawi';
     statusSanadBadge = `<span class="spec-val status-weakest" title="Titik kritis: terdapat perawi yang diperbincangkan dalam rantai periwayatan"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" style="display:inline-block; vertical-align:middle; margin-inline-end:3px;"><path d="M10.29 3.86L1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0z"/><line x1="12" y1="9" x2="12" y2="13"/><line x1="12" y1="17" x2="12.01" y2="17"/></svg>Titik Kritis: ${escapeHtml(wName)}</span>`;
   } else {
-    statusSanadBadge = `<span class="spec-val status-ittisal">Ittiṣāl (Bersambung)</span>`;
+    statusSanadBadge = `<span class="spec-val status-ittisal" title="Analisis sistem: rantai sanad tercatat tersambung pada data korpus.">Analisis Sistem: Terindikasi Bersambung</span>`;
   }
 
   // State jujur untuk hadis yang memang tidak punya data sanad
@@ -5311,6 +5388,7 @@ function buildCardDetailContent(h, q = "") {
   sanadTreeHtml += '</div>';
 
   const isMuttafaq = isMuttafaqAlayh(h);
+  const bothBukhariMuslim = !isMuttafaq && hasBukhariAndMuslimMention(h);
   const primaryBook = getPrimaryBookKey(h);
   let authTitle = "";
   let authArabic = "";
@@ -5323,6 +5401,12 @@ function buildCardDetailContent(h, q = "") {
     authArabic = "مُتَّفَقٌ عَلَيْهِ (الصَّحِيحَيْنِ)";
     authBadgeClass = "badge-sahih b-muttafaq";
     authKaidah = "Derajat otentisitas tertinggi dalam transmisi hadis nabawi berdasarkan konsensus (ijmā‘) para ulama hadis lintas generasi. Diriwayatkan secara bersamaan oleh Al-Imām al-Bukhārī dan Al-Imām Muslim dalam kedua kitab Ṣaḥīḥ mereka dari sahabat yang sama.";
+    authRujukan = "Ṣaḥīḥ al-Bukhārī &amp; Ṣaḥīḥ Muslim";
+  } else if (bothBukhariMuslim && (primaryBook === 'bukhari' || primaryBook === 'muslim')) {
+    authTitle = "Diriwayatkan al-Bukhārī & Muslim";
+    authArabic = "رَوَاهُ الْبُخَارِيُّ وَمُسْلِمٌ";
+    authBadgeClass = "badge-sahih";
+    authKaidah = "Tercatat dalam rujukan Ṣaḥīḥ al-Bukhārī dan Ṣaḥīḥ Muslim; kesamaan rāwī al-a‘lā (sahabat) dan matan untuk penyematan istilah Muttafaqun ‘Alayh memerlukan pemeriksaan silang jalur.";
     authRujukan = "Ṣaḥīḥ al-Bukhārī &amp; Ṣaḥīḥ Muslim";
   } else if (primaryBook === 'bukhari') {
     authTitle = "Ṣaḥīḥ al-Bukhārī";
@@ -10266,7 +10350,7 @@ function groupHadithsByBook() {
 // INDEXEDDB DATABASE CACHING & PROGRESSIVE LOADING LOGIC
 // ==========================================================================
 const DB_NAME = 'saung_hadis_offline_db';
-const DB_VERSION = 3;
+const DB_VERSION = 4;
 const STORE_NAME = 'hadis_store';
 
 function openIndexedDB() {
@@ -10282,13 +10366,12 @@ function openIndexedDB() {
         if (!db.objectStoreNames.contains(STORE_NAME)) {
           db.createObjectStore(STORE_NAME);
         } else {
-          // Clear old stale data on version upgrade
+          // Clear old stale chunks & index on version upgrade so Tahap 1 fixes appear immediately
           try {
             const tx = e.target.transaction;
             const store = tx.objectStore(STORE_NAME);
-            store.delete('hadis_data_string');
-            store.delete('hadis_index_string');
-            console.log('Old hadis cache cleared on DB upgrade to v3.');
+            store.clear();
+            console.log('Old hadis cache cleared on DB upgrade to v4.');
           } catch(ignore) {}
         }
       };
