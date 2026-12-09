@@ -19,7 +19,22 @@ import gzip
 import json
 import os
 import re
+import time
 from collections import Counter
+
+
+def safe_write_text(target_path, content):
+    tmp_path = target_path + ".tmp"
+    with open(tmp_path, "w", encoding="utf-8") as fw:
+        fw.write(content)
+    for attempt in range(5):
+        try:
+            os.replace(tmp_path, target_path)
+            return
+        except OSError:
+            if attempt == 4:
+                raise
+            time.sleep(0.1 * (attempt + 1))
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 CHUNKS_DIR = os.path.join(ROOT, "chunks")
@@ -31,7 +46,7 @@ THINK_RE = re.compile(
     re.I,
 )
 INTRO_RE = re.compile(
-    r"(?:Teks hadis tersebut|Teks matan hadis|Berikut(?: ini)? (?:adalah )?terjemah|"
+    r"(?:Teks hadis tersebut|Teks matan hadis|Teks Arab\s*\(matan hadis\)\s*:|Berikut(?: ini)? (?:adalah )?terjemah|"
     r"\*\*Teks Arab|\*\*Terjemahan|\*\*Catatan Istilah|adalah rangkaian sanad|"
     r"Anda meminta terjemahan|^\s*(?:Tentu(?: saja)?,|Baiklah,|Baik,\s*(?:berikut|ini)|Saya akan menerjemahkan|Here is|Sure,))",
     re.I | re.M,
@@ -57,9 +72,10 @@ def is_clean_rt(rt):
 
 def strip_residual_tr(text):
     t = text.strip()
-    # Remove leading AI chat lines before actual quote/translation
+    # Remove explicit AI intro / Teks Arab preamble and appended glossary
     t = re.sub(
         r"^(?:Teks (?:hadis|matan hadis) tersebut[^\n:]*:\s*\n*|"
+        r"Teks Arab\s*\(matan hadis\)\s*:\s*\n*|"
         r"Berikut(?: ini)? (?:adalah )?terjemah[^\n:]*:\s*\n*|"
         r"(?:Tentu(?: saja)?,|Baiklah,|Saya (?:akan|perlu))[^\n:]*:\s*\n*)",
         "",
@@ -185,6 +201,25 @@ def main():
                         chunk_changed = True
                         stats["fw_stripped_bot_opener"] += 1
 
+            # Clean U+FFFD replacement chars in final fawaid state
+            fw_cur_after = h.get("fawaid")
+            fw_after_flat = " ".join(str(x or "") for x in (fw_cur_after if isinstance(fw_cur_after, list) else [fw_cur_after])).strip()
+            if "\ufffd" in fw_after_flat:
+                def _fix_fffd_str(s):
+                    t = str(s)
+                    t = t.replace("Nabi \ufffdul", "Rasulullah ﷺ")
+                    t = t.replace("Nabi \ufffd", "Nabi ﷺ")
+                    t = t.replace("Allah \ufffdswt", "Allah ﷻ")
+                    t = t.replace("Allah \ufffd", "Allah ﷻ")
+                    t = t.replace("\ufffd", "")
+                    return t
+                if isinstance(fw_cur_after, list):
+                    h["fawaid"] = [_fix_fffd_str(x) for x in fw_cur_after]
+                else:
+                    h["fawaid"] = _fix_fffd_str(fw_cur_after or "")
+                chunk_changed = True
+                stats["fw_cleaned_fffd"] += 1
+
             # Ensure generic boilerplate fawaid doesn't contradict actual h['status']
             fw_cur = h.get("fawaid")
             fw_cur_str = " ".join(str(x) for x in fw_cur) if isinstance(fw_cur, list) else str(fw_cur or "")
@@ -216,12 +251,11 @@ def main():
 
         if chunk_changed:
             json_str = json.dumps(arr, ensure_ascii=False)
-            with open(json_path, "w", encoding="utf-8") as fj:
-                fj.write(json_str)
-            with open(js_path, "w", encoding="utf-8") as fjs:
-                fjs.write(
-                    f"if (typeof LOADED_HADITH_CHUNKS === 'undefined') LOADED_HADITH_CHUNKS = {{}}; LOADED_HADITH_CHUNKS[{cidx}] = {json_str};"
-                )
+            safe_write_text(json_path, json_str)
+            safe_write_text(
+                js_path,
+                f"if (typeof LOADED_HADITH_CHUNKS === 'undefined') LOADED_HADITH_CHUNKS = {{}}; LOADED_HADITH_CHUNKS[{cidx}] = {json_str};",
+            )
             stats["chunks_updated"] += 1
 
     print("=== TAHAP 2A TERJEMAH & FAWAID FIX SUMMARY ===")

@@ -307,7 +307,7 @@ function periksaChunks() {
     lapor('ringan', 'Folder chunks/ tidak ada', 'Tidak ada: ' + DIR_CHUNKS, []);
     return;
   }
-  const berkas = fs.readdirSync(DIR_CHUNKS).filter(f => f.endsWith('.json'));
+  const berkas = fs.readdirSync(DIR_CHUNKS).filter(f => /^chunk_\d+\.json$/.test(f));
   let totalHadis = 0, tanpaMukhrij = 0, tanpaBAr = 0, sumberAneh = 0, babPalsu = 0;
   const contohSumberAneh = [];
   const contohBabPalsu = [];

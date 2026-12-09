@@ -966,7 +966,7 @@ function initSearchWorker() {
   if (typeof Worker === 'undefined') return;
   try {
     if (searchWorker) return;
-    searchWorker = new Worker(getAppRoot() + 'searchWorker.js?v=228');
+    searchWorker = new Worker(getAppRoot() + 'searchWorker.js?v=229');
     searchWorker.onmessage = function(event) {
       const data = event.data;
       if (!data) return;
@@ -1908,7 +1908,7 @@ function loadChunkScript(chunkIdx) {
       return;
     }
     const script = document.createElement('script');
-    script.src = `${getAppRoot()}chunks/chunk_${chunkIdx}.js`;
+    script.src = `${getAppRoot()}chunks/chunk_${chunkIdx}.js?v=229`;
     
     const timeoutId = setTimeout(() => {
       script.onload = null;
@@ -1988,7 +1988,7 @@ async function ensureHadithDetails(h) {
         // tidak boleh langsung digugurkan (dulu 1,5s → sering "Gagal memuat detail")
         const controller = new AbortController();
         const timeoutId = setTimeout(() => controller.abort(), 10000);
-        const response = await fetch(`${getAppRoot()}chunks/chunk_${chunkIdx}.json`, {
+        const response = await fetch(`${getAppRoot()}chunks/chunk_${chunkIdx}.json?v=229`, {
           signal: controller.signal
         });
         clearTimeout(timeoutId);
@@ -2148,7 +2148,7 @@ function ensureFtsIndexLoaded() {
   if (HADIS_FTS_LOADING) return HADIS_FTS_LOADING;
   HADIS_FTS_LOADING = new Promise((resolve) => {
     const script = document.createElement('script');
-    script.src = getAppRoot() + 'hadis_search_fts.js?v=228';
+    script.src = getAppRoot() + 'hadis_search_fts.js?v=229';
     script.onload = () => {
       HADIS_FTS = (typeof window !== 'undefined' && window.HADIS_FTS) ? window.HADIS_FTS : null;
       console.log('Index teks-penuh dimuat:', HADIS_FTS ? Object.keys(HADIS_FTS).length : 0, 'hadits');
@@ -4710,7 +4710,7 @@ function parseInlineMarkdown(s) {
   if (!s) return "";
   return s
     .replace(/\*\*(.*?)\*\*/g, '<strong class="fawaid-bold">$1</strong>')
-    .replace(/(?<!\*)\*(?!\*)(.*?)(?<!\*)\*/g, '<em>$1</em>');
+    .replace(/(^|[^*])\*(?!\*)([^*]+?)\*/g, '$1<em>$2</em>');
 }
 
 // Sanitasi Residu Chatbot AI, Bot Headers, Model Names & Meta Leakage
@@ -6477,7 +6477,7 @@ function ensureRawiBiosLoaded() {
   if (RAWI_BIOS_LOADING) return RAWI_BIOS_LOADING;
   RAWI_BIOS_LOADING = new Promise((resolve) => {
     const s = document.createElement('script');
-    s.src = getAppRoot() + 'rawi_bios.js?v=228';
+    s.src = getAppRoot() + 'rawi_bios.js?v=229';
     s.onload = () => {
       RAWI_BIOS = (typeof window !== 'undefined' && (window.RAWI_BIOS || window.RAWI_BIOS_DATA))
         ? (window.RAWI_BIOS || window.RAWI_BIOS_DATA) : null;
@@ -6931,7 +6931,7 @@ function loadRawiProfileHadiths(ids, rawiName) {
   loadingEl.style.display = 'block';
   const chunkPromises = ids.slice(0, 40).map(id => {
     const ci = Math.floor((id - 1) / 500);
-    const url = `${getAppRoot()}chunks/chunk_${ci}.json`;
+    const url = `${getAppRoot()}chunks/chunk_${ci}.json?v=229`;
     return fetch(url).then(r => r.json()).then(arr => {
       const found = arr.find(x => x.id === id);
       if (!found) return null;
@@ -8599,6 +8599,19 @@ function translateGradeIndo(arGrade) {
   ];
 
   let indText = preIndo;
+  const hasMultiClause = /[،,.]/.test(raw);
+  if (!indText && !hasMultiClause) {
+    for (const item of gradeMap) {
+      if (raw === item.ar) {
+        indText = item.id;
+        break;
+      }
+    }
+  }
+  if (!indText && /[\u0600-\u06FF]/.test(raw)) {
+    const multiIndo = translateJarhQuoteIndo(raw);
+    if (multiIndo) indText = multiIndo;
+  }
   if (!indText) {
     for (const item of gradeMap) {
       if (raw.includes(item.ar)) {
@@ -8617,6 +8630,164 @@ function translateGradeIndo(arGrade) {
     return `<div style="font-weight:600; color:var(--studio-primary); line-height:1.5;">${escapeHtml(indText)}${extraNote}</div>${/[\u0600-\u06FF]/.test(raw) ? `<div class="arabic" style="font-size:13px; color:var(--studio-muted); margin-top:4px; opacity:0.85; direction:rtl; text-align:right;">نص الأصل: ${escapeHtml(raw)}</div>` : ''}`;
   }
   return escapeHtml(rawStr);
+}
+
+function hasArBoundaryMatch(text, term) {
+  const esc = term.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
+  const rx = new RegExp(`(?:^|[^\\u0600-\\u06FF])(${esc})(?=$|[^\\u0600-\\u06FF])`);
+  return rx.exec(text);
+}
+
+function translateJarhQuoteIndo(arText) {
+  if (!arText) return '';
+  const raw = String(arText).split(' — ')[0].replace(/[\u064B-\u065F\u0670\u0640]/g, '').trim();
+  if (!raw || !/[\u0600-\u06FF]/.test(raw)) return '';
+
+  const schMap = {
+    'أحمد': 'Imam Aḥmad', 'أحمد بن حنبل': 'Imam Aḥmad',
+    'ابن معين': 'Yaḥyā bin Ma‘īn', 'يحيى بن معين': 'Yaḥyā bin Ma‘īn', 'يحيى': 'Yaḥyā bin Ma‘īn',
+    'أبو حاتم': 'Abū Ḥātim ar-Rāzī', 'أبو زرعة': 'Abū Zur‘ah ar-Rāzī',
+    'البخاري': 'Imam al-Bukhārī', 'مسلم': 'Imam Muslim',
+    'النسائي': 'Imam an-Nasā’ī', 'أبو داود': 'Imam Abū Dāwūd',
+    'الترمذي': 'Imam at-Tirmidzī', 'ابن حبان': 'Ibnu Ḥibbān',
+    'ابن عدي': 'Ibnu ‘Adī', 'الدارقطني': 'ad-Dāraquṭnī',
+    'العجلي': 'al-‘Ijlī', 'ابن سعد': 'Ibnu Sa‘d',
+    'العقيلي': 'al-‘Uqailī', 'الحاكم': 'al-Ḥākim',
+    'علي': '‘Alī bin al-Madīnī', 'ابن المديني': '‘Alī bin al-Madīnī',
+    'شعبة': 'Syu‘bah', 'سفيان': 'Sufyān', 'الشافعي': 'Imam asy-Syāfi‘ī'
+  };
+
+  const negExplicitTerms = [
+    ['ليس بثقة', 'Laisa bi-Tsiqah (tidak dinilai tsiqah)'],
+    ['وليس بثقة', 'Laisa bi-Tsiqah (tidak dinilai tsiqah)'],
+    ['ليس ثقة', 'Laisa Tsiqah (tidak dinilai tsiqah)'],
+    ['وليس ثقة', 'Laisa Tsiqah (tidak dinilai tsiqah)'],
+    ['غير ثقة', 'Ghairu Tsiqah (bukan perawi tsiqah)'],
+    ['ليس بحجة', 'Laisa bi-Ḥujjah (tidak dijadikan hujah)'],
+    ['وليس بحجة', 'Laisa bi-Ḥujjah (tidak dijadikan hujah)'],
+    ['لا بأس به', 'Lā ba’sa bihi (kredibel / tidak bermasalah)'],
+    ['ليس به بأس', 'Laisa bihi ba’s (kredibel / tidak bermasalah)'],
+    ['ما أعلم به بأسا', 'Mā a‘lamu bihi ba’san (tidak diketahui ada cacat padanya)'],
+    ['ليس بالقوي', 'Laisa bil-Qawī (tidak kuat hafalannya)'],
+    ['لا يحتج به', 'Lā yuḥtajju bihi (riwayatnya tidak dijadikan hujah)'],
+    ['لا يتابع', 'Lā yutāba‘ (tidak ada penguat yang menyertainya)'],
+    ['لا يدلس', 'Lā yudallis (tidak melakukan tadlīs)'],
+  ];
+
+  const posTerms = [
+    ['أمير المؤمنين في الحديث', 'Amīrul Mu’minīn fil-Ḥadīts (derajat keilmuan tertinggi)'],
+    ['أمير المؤمنين', 'Amīrul Mu’minīn'],
+    ['جم المناقب', 'sangat banyak keutamaan & manaqibnya'],
+    ['له صحبة وهجرة', 'Sahabat Nabi ﷺ dan ikut berhijrah'],
+    ['له صحبة', 'memiliki keutamaan Sahabat Nabi ﷺ'],
+    ['لها صحبة', 'memiliki keutamaan Sahabiyyah Nabi ﷺ'],
+    ['أحد العشرة', 'salah satu dari 10 Sahabat yang dijamin masuk surga'],
+    ['من السابقين الأولين', 'termasuk as-Sābiqūn al-Awwalūn'],
+    ['أحد الأعلام', 'salah satu tokoh ulama terkemuka'],
+    ['ثقة حافظ فقيه', 'Tsiqah Ḥāfiẓ Faqīh (sangat terpercaya, penghafal ulung & ahli fikih)'],
+    ['ثقة حافظ', 'Tsiqah Ḥāfiẓ (sangat terpercaya & penghafal hadis ulung)'],
+    ['ثقة ثبت', 'Tsiqah Tsabat (sangat terpercaya & kokoh hafalannya)'],
+    ['ثقة متقن', 'Tsiqah Mutqin (sangat terpercaya, teliti & presisi)'],
+    ['ثقة حجة', 'Tsiqah Ḥujjah (sangat terpercaya & menjadi hujah)'],
+    ['ثقة فقيه', 'Tsiqah Faqīh (terpercaya & ahli fikih)'],
+    ['ثقة عابد', 'Tsiqah ‘Ābid (terpercaya & ahli ibadah)'],
+    ['ثقة مأمون', 'Tsiqah Ma’mūn (sangat terpercaya & amanah)'],
+    ['إمام حجة', 'Imam besar yang menjadi hujah'],
+    ['تغير حفظه بأخرة', 'hafalannya melemah di akhir hayat'],
+    ['تغير بآخره', 'hafalannya berubah di akhir hayat'],
+    ['اختلط بأخرة', 'mengalami ikhtilāṭ di akhir hayat'],
+    ['اختلط بآخره', 'mengalami ikhtilāṭ di akhir hayat'],
+    ['ربما دلس', 'terkadang melakukan tadlīs'],
+    ['عن الثقات', 'periwayatannya dari para perawi tsiqah'],
+    ['صدوق حسن الحديث', 'Ṣadūq Ḥasan al-Ḥadīts (jujur & hadisnya hasan)'],
+    ['صدوق له أوهام', 'Ṣadūq Lahu Awhām (jujur namun punya kekeliruan)'],
+    ['صدوق يخطئ', 'Ṣadūq Yukhṭi’ (jujur namun terkadang keliru)'],
+    ['صدوق يهم', 'Ṣadūq Yahim (jujur namun sesekali keliru)'],
+    ['صدوق', 'Ṣadūq (jujur & periwayatannya diterima)'],
+    ['صالح الحديث', 'Ṣāliḥ al-Ḥadīts (layak dijadikan penguat)'],
+    ['منكر الحديث', 'Munkar al-Ḥadīts (riwayatnya munkar)'],
+    ['لين الحديث', 'Layyin al-Ḥadīts (hafalannya agak lemah)'],
+    ['مجهول الحال', 'Majhūl al-Ḥāl (tidak diketahui detail kredibilitasnya)'],
+    ['مجهول العين', 'Majhūl al-‘Ain (identitas keperawiannya tidak dikenal)'],
+    ['مجهول', 'Majhūl (tidak dikenal kredibilitasnya)'],
+    ['مستور', 'Mastūr (keadaannya belum tersingkap mendalam)'],
+    ['مقبول', 'Maqbūl (diterima bila ada penguat)'],
+    ['متروك', 'Matrūk (ditinggalkan riwayatnya)'],
+    ['ضعيف جدا', 'Ḍa‘īf Jiddan (sangat lemah)'],
+    ['ضعيف', 'Ḍa‘īf (lemah)'],
+    ['ثقة', 'Tsiqah (terpercaya & kredibel)'],
+    ['ثبت', 'Tsabat (kokoh hafalannya)'],
+    ['حافظ', 'Ḥāfiẓ (penghafal hadis ulung)'],
+    ['إمام', 'Imām (tokoh panutan)'],
+    ['فقيه', 'Faqīh (ahli fikih)'],
+    ['مشهور', 'termasyhur keutamaannya'],
+    ['صحابي', 'Ṣaḥābī (Sahabat Nabi ﷺ; ‘udūl)'],
+    ['صحابية', 'Ṣaḥābiyyah (Sahabat perempuan Nabi ﷺ)'],
+    ['بدري', 'Ahli Perang Badr'],
+    ['قواه', 'dikuatkan kredibilitasnya'],
+    ['وثقوه', 'dinilai tsiqah oleh para ulama'],
+    ['ضعفوه', 'dilemahkan oleh para ulama'],
+    ['تركوه', 'ditinggalkan oleh para ulama']
+  ];
+
+  const immediateNegSuffix = /(?:^|[^\u0600-\u06FF])[وفب]?(?:ليس|ليست|غير|لا|لم|ما)\s*(?:ب)?$/;
+  const clauses = raw.split(/[،,۔.]+/).map(s => s.trim()).filter(Boolean);
+  const out = [];
+
+  for (const cl of clauses) {
+    let prefixNote = '';
+    let body = cl;
+
+    const mW = body.match(/^و?وثقه\s*:?\s*(.+)$/);
+    if (mW) {
+      const sch = schMap[mW[1].trim()] || mW[1].trim();
+      out.push(!/[\u0600-\u06FF]/.test(sch) ? `Dinilai tsiqah oleh ${sch}` : `Dinilai tsiqah (${sch})`);
+      continue;
+    }
+    const mD = body.match(/^و?ضعفه\s*:?\s*(.+)$/);
+    if (mD) {
+      const sch = schMap[mD[1].trim()] || mD[1].trim();
+      out.push(`Dilemahkan oleh ${sch}`);
+      continue;
+    }
+    const mQ = body.match(/^و?قال\s+([^:]+?)\s*:\s*(.+)$/);
+    if (mQ) {
+      const sch = schMap[mQ[1].trim()] || '';
+      if (sch) prefixNote = `${sch} berkata: `;
+      body = mQ[2].trim();
+    }
+
+    const matched = [];
+    let rem = body;
+
+    // 1. Cocokkan frasa negasi eksplisit terlebih dahulu dan hapus agar tidak tertimpa istilah positif
+    for (const [ar, id] of negExplicitTerms) {
+      const m = hasArBoundaryMatch(rem, ar);
+      if (m) {
+        if (!matched.includes(id)) matched.push(id);
+        rem = (rem.slice(0, m.index + m[0].length - m[1].length) + ' ' + rem.slice(m.index + m[0].length)).trim();
+      }
+    }
+
+    // 2. Cocokkan frasa positif hanya jika tidak didahului kata negasi tepat sebelumnya
+    for (const [ar, id] of posTerms) {
+      const m = hasArBoundaryMatch(rem, ar);
+      if (m) {
+        const termStart = m.index + m[0].length - m[1].length;
+        const beforeCtx = rem.slice(Math.max(0, termStart - 10), termStart).trim();
+        if (immediateNegSuffix.test(beforeCtx)) continue;
+        if (!matched.includes(id)) matched.push(id);
+        rem = (rem.slice(0, termStart) + ' ' + rem.slice(termStart + m[1].length)).trim();
+        if (matched.length >= 4) break;
+      }
+    }
+
+    if (matched.length > 0) {
+      out.push(prefixNote + matched.join('; '));
+    }
+  }
+
+  return out.join(' · ');
 }
 
 function translateCriticName(arCritic) {
@@ -8679,7 +8850,7 @@ function detectJarhBadge(quote) {
   if (arPart.includes('متروك') || arPart.includes('كذاب') || arPart.includes('وضاع') || low.includes('matrūk') || low.includes('kadzdzāb')) {
     return '<span class="rawi-cred rc-dhaif" style="font-size:10px; padding:2px 8px; margin-left:auto; background:rgba(239,68,68,0.15); color:#dc2626;">[Matruk] Ditinggalkan</span>';
   }
-  if (arPart.includes('ليس بثقة') || arPart.includes('غير ثقة') || arPart.includes('ضعيف') || /(?<![\u0600-\u06FF])لين(?![\u0600-\u06FF])/.test(arPart) || arPart.includes('سيء الحفظ') || arPart.includes('سيئ الحفظ') || low.includes('ḍa‘īf') || low.includes('laisa bi-tsiqah')) {
+  if (arPart.includes('ليس بثقة') || arPart.includes('وليس بثقة') || arPart.includes('ليس ثقة') || arPart.includes('غير ثقة') || arPart.includes('ليس بحجة') || arPart.includes('ضعيف') || /(?:^|[^\u0600-\u06FF])لين(?=$|[^\u0600-\u06FF])/.test(arPart) || arPart.includes('سيء الحفظ') || arPart.includes('سيئ الحفظ') || low.includes('ḍa‘īf') || low.includes('laisa bi-tsiqah')) {
     return '<span class="rawi-cred rc-dhaif" style="font-size:10px; padding:2px 8px; margin-left:auto;">[Dhaif] Perlu Diteliti</span>';
   }
   if (arPart.includes('ثقة') || arPart.includes('أوثق') || arPart.includes('ثبت') || arPart.includes('حجة') || low.includes('tsiqah')) {
@@ -9021,8 +9192,9 @@ function showRawiDetail(nameTr, nameAr, role, status, harfId = null) {
           const rawQuoteStr = String(j.s || '').trim();
           const hasSplit = rawQuoteStr.includes(' — ');
           const arQuote = hasSplit ? rawQuoteStr.split(' — ')[0].trim() : rawQuoteStr;
-          const indoGloss = hasSplit ? rawQuoteStr.split(' — ').slice(1).join(' — ').trim() : '';
+          const preGloss = hasSplit ? rawQuoteStr.split(' — ').slice(1).join(' — ').trim() : '';
           const isArQuote = /[\u0600-\u06FF]/.test(arQuote);
+          const indoGloss = preGloss || (isArQuote ? translateJarhQuoteIndo(arQuote) : '');
           return `
           <div class="jarh-card">
             <div class="jarh-critic" style="display:flex; align-items:center; justify-content:space-between; flex-wrap:wrap; gap:6px;">
@@ -9036,7 +9208,7 @@ function showRawiDetail(nameTr, nameAr, role, status, harfId = null) {
               </div>
             </div>
             ${isArQuote
-              ? `<div class="jarh-quote arabic" style="direction:rtl; text-align:right; font-size:14px; line-height:1.6; color:var(--studio-primary); margin-top:8px;">${escapeHtml(arQuote)}</div>${indoGloss ? `<div style="font-size:12.5px; color:var(--studio-secondary); line-height:1.5; margin-top:6px;">${escapeHtml(indoGloss)}</div>` : ''}`
+              ? `<div class="jarh-quote arabic" style="direction:rtl; text-align:right; font-size:14px; line-height:1.6; color:var(--studio-primary); margin-top:8px;">${escapeHtml(arQuote)}</div>${indoGloss ? `<div style="font-size:12.5px; color:var(--studio-secondary); line-height:1.5; margin-top:6px;"><strong style="color:var(--studio-accent); font-weight:600;">Ringkasan:</strong> ${escapeHtml(indoGloss)}</div>` : ''}`
               : `<div class="jarh-quote" style="font-size:13px; line-height:1.55; color:var(--studio-primary); margin-top:8px;">${escapeHtml(rawQuoteStr)}</div>`
             }
           </div>
@@ -10396,7 +10568,7 @@ function groupHadithsByBook() {
 // INDEXEDDB DATABASE CACHING & PROGRESSIVE LOADING LOGIC
 // ==========================================================================
 const DB_NAME = 'saung_hadis_offline_db';
-const DB_VERSION = 5;
+const DB_VERSION = 6;
 const STORE_NAME = 'hadis_store';
 
 function openIndexedDB() {
@@ -10417,7 +10589,7 @@ function openIndexedDB() {
             const tx = e.target.transaction;
             const store = tx.objectStore(STORE_NAME);
             store.clear();
-            console.log('Old hadis cache cleared on DB upgrade to v5.');
+            console.log('Old hadis cache cleared on DB upgrade to v6.');
           } catch(ignore) {}
         }
       };
@@ -10694,7 +10866,7 @@ async function loadHadisDatabase() {
   try {
     setLoadProgress(15, "Menghubungkan ke server database...");
     setLoadProgress(40, "Mengambil database hadis (versi ringan)...");
-    const response = await fetch(getAppRoot() + 'hadis_search_index_slim.json?v=228');
+    const response = await fetch(getAppRoot() + 'hadis_search_index_slim.json?v=229');
     if (response.ok) {
       // Use ReadableStream to monitor progress
       const reader = response.body.getReader();
@@ -10784,7 +10956,7 @@ async function loadHadisDatabase() {
   
   setLoadProgress(90, "Memuat berkas cadangan lokal (versi ringan)...");
   const script = document.createElement('script');
-  script.src = getAppRoot() + "hadis_search_index_slim.js?v=228";
+  script.src = getAppRoot() + "hadis_search_index_slim.js?v=229";
   script.onload = () => {
     if (typeof DYNAMIC_HADIS_INDEX !== 'undefined' && Array.isArray(DYNAMIC_HADIS_INDEX) && DYNAMIC_HADIS_INDEX.length > 0) {
       processSearchIndex(DYNAMIC_HADIS_INDEX);
