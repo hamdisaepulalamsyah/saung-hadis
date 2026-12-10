@@ -1,0 +1,295 @@
+import json, re
+
+def safe_read_json(path):
+    with open(path, 'rb') as f:
+        return json.loads(f.read().decode('utf-8'))
+
+ar_re = re.compile(r'[\u0600-\u06FF]')
+
+TRANS_MAP = {
+    "قال ابن سعد : كان فقيها عالما كثير الحديث ثبتا مأمونا": "Ibnu Sa‘d berkata: beliau seorang ahli fikih, berilmu luas, banyak meriwayatkan hadis, tsabat (kokoh), dan tepercaya",
+    "ليس بحجة": "Bukan hujah (riwayatnya tidak dapat dijadikan dalil mandiri)",
+    "قال يعقوب بن شيبة : هو أثبت من أبي بكر بن أبي شيبة": "Ya‘qūb ibn Syaibah berkata: beliau lebih tsabat (kokoh) daripada Abū Bakr ibn Abī Syaibah",
+    "قال ابن المديني : لم يكن بالكوفة بعد الثوري أثبت منه ، انتهى إليه العلم بعد الثوري ، وقال العجلي : هو ممن جمع له الفقه والحديث ، وله تصانيف": "Ibn al-Madīnī berkata: tidak ada di Kufah setelah ats-Tsaurī yang lebih tsabat darinya; keilmuan bermuara kepadanya setelah ats-Tsaurī. Al-‘Ijlī berkata: ia termasuk orang yang menghimpun fikih dan hadis serta memiliki karya tulis",
+    "وثقت": "Dinilai tsiqah (perawi wanita yang tepercaya)",
+    "قال البخاري : لم يصح حديثه": "Al-Bukhārī berkata: hadisnya tidak sahih",
+    "قال أحمد : إليه المنتهى في التثبت بالبصرة": "Imam Aḥmad berkata: kepadanya bermuara ketelitian (tatsabbut) di Basrah",
+    "أسلم قبيل أبيه ، وكان من العلماء العباد ، قال شفي بن ماتع عنه : إنه حفظ عن رسول الله صلى الله عليه وسلم ألف مثل": "Masuk Islam sedikit sebelum ayahnya dan termasuk ulama ahli ibadah. Syufayy ibn Māti‘ berkata tentangnya: ia menghafal seribu perumpamaan dari Rasulullah ﷺ",
+    "قال ابن عبد البر : أجمعوا على ثقته": "Ibnu ‘Abdil Barr berkata: para ulama bersepakat atas ketsiqahannya",
+    "من أئمة التابعين وأعلامهم": "Termasuk imam dan tokoh terkemuka kalangan Tābi‘īn",
+    "صاحب السر ، منعه وأباه شهود بدر استحلاف المشركين لهما": "Pemegang rahasia Nabi ﷺ; beliau dan ayahnya terhalang mengikuti Perang Badr karena sumpah kaum musyrikin terhadap keduanya",
+    "كان من كبار التابعين وعلمائهم": "Termasuk pembesar dan ulama kalangan Tābi‘īn",
+    "قال الطيالسي : هشام أمير المؤمنين في الحديث": "Ath-Ṭayālisī berkata: Hisyām adalah Amīrul Mu’minīn dalam ilmu hadis",
+    "الثقة": "Tsiqah (sangat tepercaya & kredibel)",
+    "قال ابن سيرين : هو أفقه أهل البصرة": "Ibnu Sīrīn berkata: beliau adalah penduduk Basrah yang paling mendalam fikihnya",
+    "قال الحميدي : قال لي سفيان : لم تر عيناك مثله": "Al-Ḥumaidī berkata: Sufyān berkata kepadaku: kedua matamu belum pernah melihat orang sepertinya",
+    "لا يدرى من هو": "Tidak diketahui siapa jati dirinya (majhūl)",
+    "أحد السابقين الأولين والخلفاء الأربعة ، والعشرة المبشرة": "Salah seorang as-Sābiqūn al-Awwalūn, Khulafā’ur Rāsyidīn yang empat, dan sepuluh sahabat yang dijamin masuk surga",
+    "كان رأسا في العلم  والعمل": "Tokoh utama dalam ilmu dan amal",
+    "قال أبو داود : ما رأيت أحفظ منه ، وكان أحمد يعظمه  وقال ابن واره : هو من أركان الدين": "Abū Dāwūd berkata: aku belum pernah melihat yang lebih kuat hafalannya darinya, dan Imam Aḥmad sangat memuliakannya. Ibnu Wārah berkata: beliau termasuk pilar agama",
+    "من أئمة الكوفة ، قال : ما كتبت حديثا قط ، ومناقبه جمة": "Termasuk imam kota Kufah; ia berkata: aku tidak pernah menulis hadis sama sekali, dan keutamaannya sangat banyak",
+    "شهد خيبر": "Ikut menyaksikan Perang Khaibar",
+    "من مسلمة الفتح": "Termasuk sahabat yang masuk Islam pada peristiwa Fathu Makkah",
+    "كان رأسا في العلم والعبادة كأبيه": "Tokoh utama dalam ilmu dan ibadah sebagaimana ayahnya",
+    "الزاهد": "Ahli zuhud (az-Zāhid)",
+    "مختلف في توثيقه ، وحديثه حسن": "Diperselisihkan status ketsiqahannya, namun hadisnya bernilai ḥasan",
+    "له وفادة": "Pernah datang sebagai utusan menemui Nabi ﷺ",
+    "قال أحمد : تركوا حديثه": "Imam Aḥmad berkata: para ulama meninggalkan hadisnya (matrūk)",
+    "نكرة": "Nakirah / tidak dikenal dalam periwayatan (majhūl)",
+    "الحافظ": "Al-Ḥāfiẓ (pakar penghafal hadis)",
+    "عالم عامل": "Ulama yang mengamalkan ilmunya",
+    "مجهولة": "Majhūlah (perawi wanita yang tidak dikenal keadaannya)",
+    "قال فرج بن فضالة : كان يفضل على مكحول": "Faraj ibn Faḍālah berkata: ia dahulu lebih diutamakan daripada Makḥūl",
+    "ليس بالحجة": "Bukan hujah (tidak dapat dijadikan sandaran hukum mandiri)",
+    "من المهاجرات": "Termasuk sahabiyah dari kalangan Muhājirāt",
+    "قال : أدركت الجاهلية ، وعده البغوي وغيره في الصحابة ، وابن حبان في ثقات التابعين": "Ia berkata: aku sempat mengalami masa Jahiliyah; al-Baghawī dan lainnya menggolongkannya ke dalam Sahabat, sedangkan Ibnu Ḥibbān memasukkannya dalam Tsiqāt at-Tābi‘īn",
+    "صدقه أبو حاتم": "Dinilai ṣadūq (jujur) oleh Abū Ḥātim",
+    "يجهل": "Majhūl (tidak dikenal keadaannya)",
+    "من حفاظ البصرة": "Termasuk para ḥuffāẓ (penghafal hadis) kota Basrah",
+    "فارس الإسلام ، وأحد العشرة ، و أسلم سابع سبعة ، ومناقبه جمة": "Kesatria Islam, salah seorang dari sepuluh sahabat yang dijamin surga, masuk Islam sebagai orang ketujuh dari tujuh pemeluk awal, dan keutamaannya sangat banyak",
+    "وكان عجبا في الورع ، والخير متوقيا للشهرة ، رأسا في العلم": "Sangat mengagumkan dalam sifat wara‘ dan kebaikan, menjauhi ketenaran, serta tokoh utama dalam ilmu",
+    "من جلة العلماء والزهاد": "Termasuk ulama besar dan ahli zuhud",
+    "من أئمة الإسلام وفيه إرجاء": "Termasuk imam Islam, namun terdapat kecenderungan irjā’ (Murji’ah)",
+    "من بقايا الصحابة بحمص": "Termasuk sahabat Nabi ﷺ yang tersisa di kota Homs",
+    "قال ابن معين : صدوق ليس بحجة": "Ibnu Ma‘īn berkata: ṣadūq (jujur), namun bukan hujah",
+    "قال قتادة : ما كانوا يفضلون أحدا عليه في العلم": "Qatādah berkata: mereka tidak mengutamakan seorang pun di atasnya dalam hal ilmu",
+    "حسن الترمذي حديثها": "At-Tirmidzī menghasankan hadisnya (perawi wanita)",
+    "كان شعبة يثني عليه ، وقال ابن معين : ليس بشيء  وقال أبو حاتم : ليس بقوي ومحله الصدق  وقال ابن عدي : عامة رواياته مستقيمة": "Syu‘bah memujinya; Ibnu Ma‘īn berkata: tidak bernilai (lemah); Abū Ḥātim berkata: tidak kuat, kedudukannya jujur; Ibnu ‘Adī berkata: umumnya riwayatnya lurus",
+    "قال أبو حاتم : هو أعلمهم بحديث ابن عون": "Abū Ḥātim berkata: ia adalah orang yang paling mengetahui hadis Ibnu ‘Aun",
+    "عالم عامل نبيل مقرئ معمر": "Ulama yang mengamalkan ilmunya, mulia, ahli qira’at, dan berumur panjang",
+    "وهاه أبو زرعة ، ومشاه ابن عدي": "Abū Zur‘ah melemahkannya, sedangkan Ibnu ‘Adī meluluskan/menerima riwayatnya",
+    "ذكره ابن حبان في ثقات التابعين": "Ibnu Ḥibbān menyebutnya dalam kitab Ats-Tsiqāt (kalangan Tābi‘īn)",
+    "شهد العقبة الثانية": "Ikut menghadiri Bai‘at ‘Aqabah Kedua",
+    "أحد الأثبات": "Salah seorang perawi yang sangat tsabat (kokoh)",
+    "من كبار الصحابة": "Termasuk kalangan Sahabat senior",
+    "قال أبو حاتم : ليس بالمتقن": "Abū Ḥātim berkata: bukan perawi yang mutqin (kurang teliti)",
+    "أم المؤمنين": "Ummul Mu’minīn (istri Nabi ﷺ)",
+    "توقف فيه أحمد": "Imam Aḥmad bersikap tawaqquf (menahan penilaian) terhadapnya",
+    "كذب": "Dituduh berdusta (kadzdzāb)",
+    "قال أبو حاتم : ليس بقوي": "Abū Ḥātim berkata: tidak kuat (ḍa‘īf)",
+    "قال الفلاس : ما رأيت أحفظ منه  وقال صالح جزرة : هو أحفظ من أدركنا عند المناظرة": "Al-Fallās berkata: aku belum pernah melihat yang lebih kuat hafalannya darinya. Ṣāliḥ Jazarah berkata: beliau yang paling kuat hafalannya saat berdiskusi di antara yang kami jumpai",
+    "كان يعد من الأبدال": "Dahulu tergolong sebagai wali abdāl (orang saleh pilihan)",
+    "صدقه أبو زرعة": "Dinilai ṣadūq (jujur) oleh Abū Zur‘ah",
+    "لا يعرف حاله": "Tidak diketahui keadaannya (majhūl al-ḥāl)",
+    "قال أحمد : كان محدث البصرة ، وقال أبو حاتم : تغير حفظه قبل موته ، وهو حسن الحديث": "Imam Aḥmad berkata: beliau adalah ahli hadis kota Basrah. Abū Ḥātim berkata: hafalannya berubah sebelum wafat, namun hadisnya ḥasan",
+    "أحد الحفاظ ، وليس بالثبت ، قال الدارقطني : لا يزال عندي فيه لين": "Salah seorang ḥāfiẓ namun kurang tsabat; ad-Dāraquṭnī berkata: menurutku padanya masih ada kelemahan (layyin)",
+    "كان يصلي كل يوم ستمائة ركعة": "Dahulu mengerjakan salat sunah enam ratus rakaat setiap hari",
+    "كان إذا رئي ذكر الله تعالى": "Apabila dilihat, orang yang memandangnya langsung teringat kepada Allah Ta‘ālā",
+    "من نبلاء العلماء": "Termasuk ulama yang mulia dan terhormat",
+    "قال ابن معين : ليس بشيء ، وقال أبو داود : رافضي": "Ibnu Ma‘īn berkata: tidak bernilai (sangat lemah); Abū Dāwūd berkata: penganut Rāfiḍah",
+    "من جلة العلماء الأعلام": "Termasuk ulama besar yang terkemuka",
+    "قال عمر بن شبة : والله ما رأيت مثله ، وقال أبو عاصم : ما دلست قط ، وما اغتبت أحدا منذ عقلت أن الغيبة حرام": "‘Umar ibn Syabbah berkata: demi Allah aku belum pernah melihat orang sepertinya. Abū ‘Āṣim berkata: aku tidak pernah melakukan tadlīs sedikit pun, dan tidak pernah menggunjing siapa pun sejak aku mengerti bahwa ghibah itu haram",
+    "ولا يعرف": "Dan ia tidak dikenal (majhūl)",
+    "لقهيد صحبة": "Memiliki kedudukan sebagai sahabat Nabi ﷺ",
+    "وكان ثبتا في أحكام الجرح والتعديل": "Beliau sangat tsabat (kokoh) dalam menetapkan hukum al-jarḥ wa at-ta‘dīl",
+    "مختلف فيه , قال ابن معين : عنده مناكير": "Diperselisihkan; Ibnu Ma‘īn berkata: ia memiliki riwayat-riwayat munkar",
+    "قال ابن معين وغيره : ليس بشيء ،  وحسن الترمذي له": "Ibnu Ma‘īn dan lainnya berkata: tidak bernilai; namun at-Tirmidzī menghasankan riwayatnya",
+    "قال البخاري : في حديثه نظر": "Al-Bukhārī berkata: pada hadisnya ada catatan kritis (fī ḥadītsihi naẓar)",
+    "وهوه": "Para ulama melemahkannya",
+    "لا يثبت حديثه": "Hadisnya tidak tsabit (tidak kuat)",
+    "وسط": "Wasaṭ (pertengahan / cukup baik)",
+    "لم يذكر في النبل": "Tidak disebutkan dalam jajaran perawi unggul",
+    "قال ابن عدي : يسرق الحديث": "Ibnu ‘Adī berkata: ia mencuri hadis (memalsukan sanad)",
+    "كان حافظا متثبتا ذكيا مفتيا ، صاحب صيام وقيام ، قال عكرمة : كان يسبح في اليوم اثني عشر ألف تسبيحة": "Seorang ḥāfiẓ yang teliti, cerdas, mufti, serta ahli puasa dan salat malam. ‘Ikrimah berkata: ia bertasbih dua belas ribu kali setiap hari",
+    "قال ابن معين : ما بقي في الموطأ أوثق من ابن يوسف": "Ibnu Ma‘īn berkata: tidak tersisa dalam periwayatan al-Muwaṭṭa’ yang lebih tepercaya daripada Ibnu Yūsuf",
+    "مختلف في حاله": "Keadaannya diperselisihkan oleh para ulama",
+    "خليفة رسول الله صلى الله عليه وسلم": "Khalifah Rasulullah ﷺ",
+    "حواري رسول الله صلى الله عليه وسلم": "Ḥawārī (pembela setia) Rasulullah ﷺ",
+    "قال ابن عباس : لو نزل أهل البصرة عند قوله لأوسعهم علما من كتاب الله": "Ibnu ‘Abbās berkata: seandainya penduduk Basrah merujuk pendapatnya, niscaya ilmunya tentang Kitabullah sudah mencukupi mereka semua",
+    "أحد النقباء وسيد الخزرج ، وأحد الأجواد": "Salah seorang pemimpin (naqīb), pemuka suku Khazraj, dan termasuk orang yang sangat dermawan",
+    "وكان من بحور العلم لولا دعابة فيه ، تكلم فيه": "Termasuk lautan ilmu andai tidak ada sifat suka bercanda padanya; ia diperbincangkan (dalam kritik rijāl)",
+    "صاحب شرطة النبي صلى الله عليه وسلم": "Kepala pasukan penjaga/keamanan Nabi ﷺ",
+    "وله رحلة ومعرفة": "Memiliki perjalanan menuntut ilmu (riḥlah) dan wawasan luas",
+    "مستقيم الحديث": "Hadisnya lurus (mustaqīm al-ḥadīts)",
+    "كان من كبار الأئمة": "Termasuk kalangan imam besar",
+    "كان شيعيا متألها": "Seorang Syi‘ah yang tekun beribadah",
+    "قال البخاري : ديلم بن الهوشع ، أبو وهب الجيشاني ، في إسناده نظر": "Al-Bukhārī berkata: Dailam ibn al-Hausya‘, Abū Wahb al-Jaisyānī, pada sanadnya ada catatan kritis",
+    "تأخر إسلامه إلى قبيل الفتح ، وشهد اليمامة والفتوح": "Masuk Islam agak belakangan menjelang Fathu Makkah, serta ikut dalam Perang Yamamah dan penaklukan Islam",
+    "قال الشاذكوني : كان يعد من الأبدال": "Asy-Syādzakūnī berkata: ia tergolong sebagai wali abdāl",
+    "قال البخاري : يتكلمون فيه ، ومشاه ابن عدي": "Al-Bukhārī berkata: para ulama memperbincangkannya, sedangkan Ibnu ‘Adī menerima riwayatnya",
+    "ليّن": "Layyin (agak lemah dalam hafalan)",
+    "قال البخاري : لا يتابع على حديثه ، وحسن الترمذي له": "Al-Bukhārī berkata: hadisnya tidak diikuti oleh perawi lain, namun at-Tirmidzī menghasankannya",
+    "ليس بمشهور وقد وثق": "Tidak terkenal (kurang dikenal), namun telah dinilai tsiqah",
+    "ووثقه": "Dan beliau menilainya tsiqah",
+    "من أهل الصفة": "Termasuk Ahlush Shuffah (penghuni serambi Masjid Nabawi)",
+    "اتهمه أبو زرعة": "Abū Zur‘ah menuduhnya (berdusta)",
+    "لهما صحبة ؛ له ولاخيه": "Keduanya memiliki status sahabat Nabi ﷺ (ia dan saudaranya)",
+    "هجره سعيد بن جبير لإرجائه ، موثق": "Sa‘īd ibn Jubair memboikotnya karena paham irjā’-nya, namun ia dinilai tsiqah",
+    "صحح الترمذي له": "At-Tirmidzī mensahihkan riwayatnya",
+    "قال البخاري : لا يكتب حديثه": "Al-Bukhārī berkata: hadisnya tidak ditulis (sangat lemah)",
+    "من المهاجرين": "Termasuk kalangan Muhājirīn",
+    "شريف مطاع ، من المؤلفة": "Tokoh mulia yang ditaati kaumnya, termasuk muallaf yang dijinakkan hatinya",
+    "قال أبو حاتم : شيخ أعرابي لم يرو عنه إلا النضر": "Abū Ḥātim berkata: seorang syaikh Arab Badui yang tidak ada yang meriwayatkan darinya selain an-Naḍr",
+    "أعرابي نكرة": "Seorang Arab Badui yang tidak dikenal (majhūl)",
+    "كذبوه": "Para ulama menilainya berdusta (kadzdzāb)",
+    "كذبه أحمد": "Imam Aḥmad menilainya berdusta",
+    "بنت رسول الله صلى الله عليه وسلم ، سيدة نساء هذه الأمة": "Putri Rasulullah ﷺ, penghulu wanita umat ini",
+    "ابنة النبي صلى الله عليه وسلم ومناقبها مشهورة": "Putri Nabi ﷺ dan keutamaannya sangat masyhur",
+    "ليس بمعروف": "Tidak dikenal (majhūl)",
+    "جهل": "Majhūl (tidak dikenal)",
+    "لم يثبت": "Tidak tsabit (tidak kuat)",
+    "قال أحمد : ما رأيت أفضل منه ، ومن سعيد بن عامر": "Imam Aḥmad berkata: aku belum pernah melihat yang lebih utama darinya dan dari Sa‘īd ibn ‘Āmir",
+    "من الأجواد الأشراف الرفعاء": "Termasuk tokoh yang dermawan, mulia, dan berkedudukan tinggi",
+    "غير حجة": "Bukan hujah",
+    "حديثه مضطرب ، والظاهر إرساله ، وإنما الصحبة لابنه": "Hadisnya muḍṭarib (goncang) dan tampak mursal; status sahabat sebenarnya dimiliki oleh putranya",
+    "متماسك": "Mutamāsik (cukup kuat / masih bisa bertahan)",
+    "قال الدارقطني : لا يعتبر به": "Ad-Dāraquṭnī berkata: riwayatnya tidak dijadikan i‘tibār (penguat)",
+    "متهم": "Muttaham (tertuduh berdusta)",
+    "كذبه أبو زرعة": "Abū Zur‘ah menilainya berdusta",
+    "كذبه أبو زرعة وغيره": "Abū Zur‘ah dan ulama lainnya menilainya berdusta",
+    "واعظ قانت متبتل صادق": "Pemberi nasihat, ahli ibadah, tekun berbakti, dan jujur",
+    "قال المقرئ : هو أحفظ مني ، خرج له البخاري مقرونا": "Al-Muqri’ berkata: ia lebih kuat hafalannya dariku; al-Bukhārī meriwayatkan darinya secara maqrūn (digandeng dengan perawi lain)",
+    "مهاجرية": "Sahabiyah yang ikut berhijrah (Muhājirah)",
+    "له معرفة ورحلة": "Memiliki pengetahuan hadis dan perjalanan menuntut ilmu",
+    "وكان من أولياء الله العباد ، حسن الحديث": "Termasuk wali Allah yang ahli ibadah dan hadisnya ḥasan",
+    "بايع تحت الشجرة": "Ikut berbaiat di bawah pohon (Bai‘at ar-Riḍwān)",
+    "جُهِّل": "Dinilai majhūl (tidak dikenal)",
+    "أحدي": "Ikut menyaksikan Perang Uhud",
+    "من ثقات الأمراء ، وكان عارفا بالحرب ، فكان أعداؤه يرمونه بالكذب ، من الثانية ، وله رواية مرسلة": "Termasuk pemimpin yang tepercaya dan ahli strategi perang sehingga musuh-musuhnya memfitnahnya berdusta; termasuk tabaqat kedua dan memiliki riwayat mursal",
+    "قال أبو حاتم : ما أرى به بأسا": "Abū Ḥātim berkata: menurutku tidak ada masalah padanya (lā ba’sa bih)",
+    "حسنوا أمره": "Para ulama menilai baik keadaannya",
+    "قال ابن معين : حديثه في الكحل منكر": "Ibnu Ma‘īn berkata: hadisnya tentang celak adalah munkar",
+    "قال شعبة : كان سيد بني تميم وشريفهم": "Syu‘bah berkata: beliau adalah pemimpin dan tokoh mulia Bani Tamim",
+    "من فقهاء التابعين": "Termasuk ahli fikih kalangan Tābi‘īn",
+    "لم يصح خبره في صيدوج ، قاله البخاري": "Khabarnya mengenai perburuan di Wajj tidak sahih, demikian kata al-Bukhārī",
+    "المجدد أمر الدين على رأس المائتين": "Mujaddid (pembaru) urusan agama pada awal abad kedua Hijriah",
+    "اختلف قول ابن معين فيه": "Pendapat Ibnu Ma‘īn tentangnya berbeda-beda",
+    "قال أبو حاتم وغيره : ليس بقوي": "Abū Ḥātim dan lainnya berkata: tidak kuat (ḍa‘īf)",
+    "صحح الترمذي حديثها : إنها من الطوافين عليكم": "At-Tirmidzī mensahihkan hadisnya: sesungguhnya kucing itu termasuk binatang yang sering berkeliling di sekitar kalian",
+    "لها رؤية": "Memiliki ru’yah (pernah melihat Nabi ﷺ saat kecil)",
+    "قال أحمد الدورقي : لم أر بالبصرة أفضل منه": "Aḥmad ad-Dauraqī berkata: aku belum pernah melihat di Basrah orang yang lebih utama darinya",
+    "من العباد الثقات": "Termasuk ahli ibadah yang tsiqah",
+    "قال أبو حاتم : خلط ثم رجع  وقال ابن عدي : رأيت شيوخ المصريين مجمعين على ضعفه ، وكل ما أنكروا عليه فمحتمل ، لعل عمه خصه به": "Abū Ḥātim berkata: hafalannya sempat rancu lalu membaik. Ibnu ‘Adī berkata: aku melihat para syaikh Mesir sepakat atas kelemahannya, namun semua yang diingkari darinya masih mungkin diterima karena barangkali pamannya mengkhususkannya",
+    "قال ابن أبي شيبة : قل من رأيت مثله": "Ibnu Abī Syaibah berkata: jarang sekali aku melihat orang sepertinya",
+    "قال رجاء بن حيوة : إن فخر علينا أهل المدينة بابن عمر فإنا نفخر بعابدنا ابن محيريز ، إن كنت لأعد بقاءه أمانا لأهل الأرض": "Rajā’ ibn Ḥaiwah berkata: jika penduduk Madinah berbangga dengan Ibnu ‘Umar, maka kami berbangga dengan ahli ibadah kami Ibnu Muḥairīz; sungguh aku menganggap hidupnya menjadi pengaman bagi penduduk bumi",
+    "أحد الحفاظ ، له غرائب": "Salah seorang ḥāfiẓ, namun memiliki riwayat-riwayat gharīb (asing)",
+    "كان من كبار العلماء": "Termasuk kalangan ulama besar",
+    "أم المؤمنين ، وهي أفقه نساء الأمة ، ومناقبها جمة": "Ummul Mu’minīn, beliau adalah wanita yang paling faqīh (paham agama) di umat ini dan keutamaannya sangat banyak",
+    "أحد الأعلام": "Salah seorang tokoh ulama terkemuka",
+    "شهد الأحزاب والحديبية": "Ikut menyaksikan Perang Ahzab (Khandaq) dan Perjanjian Hudaibiyah",
+    "شيخ  لا يعرف": "Seorang syaikh yang tidak dikenal (majhūl)",
+    "لم يضعف": "Tidak dilemahkan oleh ulama",
+    "وقال أحمد : لا تضم معمرا إلى أحد إلا وجدته يتقدمه ، كان من أطلب أهل زمانه للعلم": "Imam Aḥmad berkata: tidaklah engkau bandingkan Ma‘mar dengan siapa pun melainkan ia mengunggulinya; ia termasuk orang yang paling gigih menuntut ilmu di zamannya",
+    "أم المؤمنين ، أفقه النساء مطلقا": "Ummul Mu’minīn, wanita yang paling mendalam fikihnya secara mutlak",
+    "صدق": "Dinilai jujur (ṣadūq)",
+    "كان أول مولود في الإسلام بالمدينة من المهاجرين": "Bayi pertama yang lahir dalam Islam di Madinah dari kalangan Muhājirīn",
+    "من نبلاء الأئمة": "Termasuk imam yang mulia dan terhormat",
+    "قال أحمد : ما كان أضبطه ، وأشد تعاهده للحروف ، ورفع من أمره جدا ، وقال أبو داود : بلغني أن ابن معين كتب عنه نحوا من خمسين ألف حديث": "Imam Aḥmad berkata: betapa kuat hafalan (ḍabṭ)-nya dan sangat teliti menjaga huruf, lalu beliau sangat memujinya. Abū Dāwūd berkata: sampai berita kepadaku bahwa Ibnu Ma‘īn menulis sekitar lima puluh ribu hadis darinya",
+    "رأى النبي صلى الله عليه وسلم": "Pernah melihat Nabi ﷺ",
+    "كان عابدا ، صلى عليه أبو موسى": "Seorang ahli ibadah, jenazahnya disalatkan oleh Abū Mūsā",
+    "قال ابن معين : رافضي ليس بشيء": "Ibnu Ma‘īn berkata: penganut Rāfiḍah, riwayatnya tidak bernilai",
+    "مكثر مغرب": "Banyak meriwayatkan hadis sekaligus banyak membawa riwayat gharīb",
+    "وهاه ابن معين ، وقال غيره : متهم": "Ibnu Ma‘īn melemahkannya, sedangkan ulama lain berkata: tertuduh berdusta",
+    "إسناده مضطرب": "Sanadnya muḍṭarib (goncang)",
+    "كان جوادا ممدحا": "Sosok yang dermawan dan banyak dipuji",
+    "صحح له س": "An-Nasā’ī mensahihkan riwayatnya",
+    "قال البخاري : ذاهب الحديث": "Al-Bukhārī berkata: hadisnya gugur (dzāhib al-ḥadīts)",
+    "يقال : كان ممن بعث به المقوقس مع مارية ، فعلى هذا فله صحبة": "Dikatakan ia termasuk orang yang diutus al-Muqauqis bersama Māriyah; atas dasar itu ia berstatus sahabat",
+    "قال بندار : ما رأيت أحفظ منه": "Bundār berkata: aku belum pernah melihat yang lebih kuat hafalannya darinya",
+    "قال أبو حاتم : هو أثبت أصحاب مالك": "Abū Ḥātim berkata: ia adalah murid Imam Mālik yang paling tsabat (kokoh)",
+    "فقيهة": "Faqīhah (ahli fikih wanita)",
+    "حديبي": "Ikut serta dalam peristiwa Hudaibiyah",
+    "كان صدوقا من بحور العلم ، وله غرائب في سعة ما روى تستنكر ، واختلف في الاحتجاج به ، وحديثه حسن ، وقد صححه جماعة": "Seorang yang ṣadūq dan lautan ilmu, memiliki riwayat gharīb yang diingkari dalam keluasan riwayatnya; diperselisihkan untuk berhujah dengannya, hadisnya ḥasan dan disahihkan oleh sekelompok ulama",
+    "قال لوين : قال لي أبو أحمد الزبيري : لو اختلفت إليه لكفاك أهل الدنيا": "Luwain berkata: Abū Aḥmad az-Zubairī berkata kepadaku: andai engkau rutin belajar kepadanya, niscaya ia sudah mencukupimu dari penduduk dunia",
+    "من البكائين ومن أهل الصفة": "Termasuk al-Bakkā’īn (sahabat yang menangis karena tak punya kendaraan perang) dan Ahlush Shuffah",
+    "أراه الدالاني وإلا فمجهول": "Aku menduga ia ad-Dālānī, jika bukan maka majhūl",
+    "تركه الدارقطني": "Ad-Dāraquṭnī meninggalkannya (matrūk)",
+    "الحافظ ،  أحد الأعلام": "Al-Ḥāfiẓ, salah seorang tokoh ulama terkemuka",
+    "الحافظ ، أحد الأعلام ، صنف التصانيف": "Al-Ḥāfiẓ, salah seorang tokoh terkemuka, banyak menyusun kitab",
+    "أحد الأعلام ، ثقة ، ثبت ، حافظ ، إمام": "Salah seorang tokoh terkemuka, tsiqah, tsabat, ḥāfiẓ, dan imam",
+    "قال أحمد : حافظ متقن ، وقال ابن  المديني : ما رأيت أحفظ منه ، وقال العجلي : ثبت متعبد حسن الصلاة جدا ، يصلي الضحى ست عشرة ركعة ، وقد عمي": "Imam Aḥmad berkata: seorang ḥāfiẓ yang mutqin. Ibn al-Madīnī berkata: aku belum pernah melihat yang lebih kuat hafalannya darinya. Al-‘Ijlī berkata: tsabat, ahli ibadah, sangat bagus salatnya, salat Dhuha 16 rakaat, dan mengalami kebutaan di akhir hayat",
+    "قال أحمد : هو  ثبت في كل المشايخ": "Imam Aḥmad berkata: beliau tsabat (kokoh) dalam meriwayatkan dari seluruh gurunya",
+    "الإمام ، وقال شعبة : ما رأيت مثله ، كان سيد الفقهاء": "Al-Imām; Syu‘bah berkata: aku belum pernah melihat orang sepertinya, ia adalah pemuka para ahli fikih",
+    "ثقة متقن لكتابه": "Tsiqah dan sangat teliti menjaga catatannya",
+    "أمير المؤمنين في الحديث , ثبت حجة ويخطئ في الأسماء قليلا": "Amīrul Mu’minīn dalam ilmu hadis, tsabat dan menjadi hujah, meski sedikit keliru dalam penyebutan nama",
+    "إمام في القراءة والتفسير ، حجة": "Imam dalam bidang qira’at dan tafsir, serta menjadi hujah",
+    "كان ثبتا عابدا فاضلا ، كان يشبه بأبيه في الهدي والسمت": "Seorang yang tsabat, ahli ibadah, dan utama; menyerupai ayahnya dalam petunjuk dan ketenangan sikap",
+    "أحد فقهاء التابعين": "Salah seorang ahli fikih kalangan Tābi‘īn",
+    "إمام ثقة مدلس": "Imam yang tsiqah, namun melakukan tadlīs",
+    "قال النسائي : ثقة مأمون حافظ": "An-Nasā’ī berkata: tsiqah, tepercaya, dan ḥāfiẓ",
+    "أحد الأعلام ، وقال ابن خزيمة  : ثقة ، لم يكن في زمانه مثله": "Salah seorang tokoh terkemuka; Ibnu Khuzaimah berkata: tsiqah, tidak ada yang sepertinya pada zamannya",
+    "ثقة ثبت": "Tsiqah tsabat (sangat tepercaya dan kokoh)",
+    "شيخ الإسلام ، الحافظ الفقيه الزاهد ،  وكان رأسا في العلم والعبادة": "Syaikhul Islām, al-Ḥāfiẓ, al-Faqīh, az-Zāhid, dan tokoh utama dalam ilmu serta ibadah",
+    "الفقيه": "Al-Faqīh (ahli fikih)",
+    "من أئمة التابعين": "Termasuk imam kalangan Tābi‘īn",
+    "وثقوه": "Para ulama menilainya tsiqah",
+    "أحد العلماء الأثبات الفقهاء الكبار": "Salah seorang ulama yang tsabat dan ahli fikih senior",
+    "الإمام ، أحد الأعلام ، وسيد التابعين ، ثقة ، حجة ، فقيه ، رفيع الذكر ، رأس في العلم والعمل": "Al-Imām, salah seorang tokoh terkemuka, pemuka Tābi‘īn, tsiqah, hujah, ahli fikih, mulia sebutannya, dan pemimpin dalam ilmu serta amal",
+    "حافظ صاحب كتاب": "Seorang ḥāfiẓ yang memiliki kitab catatan",
+    "حافظ ثقة ، قال أبو حاتم : لا يحتج به ، وكان مدلسا ، واسع العلم": "Ḥāfiẓ yang tsiqah; Abū Ḥātim berkata: tidak dijadikan hujah mandiri karena melakukan tadlīs, namun ilmunya sangat luas",
+    "ثقة ، إمام": "Tsiqah dan imam",
+    "مخضرم ، من العلماء العاملين": "Mukhaḍram (hidup di masa Nabi namun tak sempat bertemu), termasuk ulama yang mengamalkan ilmunya",
+    "من الأئمة الثقات عند الأعمش عنه ألف حديث": "Termasuk imam yang tsiqah; al-A‘masy memiliki seribu hadis darinya",
+    "قال ابن مهدي : كان من أبصرهم بالحديث والرجال  وقال أبو حاتم : ثقة  يقال : لم يكن بعد شعبة أعلم بالرجال منه": "Ibnu Mahdī berkata: ia termasuk yang paling paham tentang hadis dan rijāl. Abū Ḥātim berkata: tsiqah; dikatakan tidak ada setelah Syu‘bah yang lebih alim tentang rijāl darinya",
+    "حافظ فقيه حجة": "Ḥāfiẓ, ahli fikih, dan hujah",
+    "ثقة حجة": "Tsiqah dan hujah",
+    "ثقة": "Tsiqah (tepercaya & kredibel)",
+    "ثقة ، ثبت صاحب سنة": "Tsiqah, tsabat, dan pembela Sunnah",
+    "صدوق": "Ṣadūq (jujur, derajat ḥasan)",
+    "كذبه مالك وغيره": "Imam Mālik dan ulama lainnya menilainya berdusta",
+    "ترك": "Matrūk (riwayatnya ditinggalkan)",
+    "أحد المكثرين من الصحابة والعبادلة ، وكان من أشد الناس اتباعا للأثر": "Salah seorang perawi terbanyak dari kalangan Sahabat dan al-‘Abādilah, dan termasuk orang yang paling kuat mengikuti atsar",
+    "الصحابي": "Aṣ-Ṣaḥābī (Sahabat Nabi ﷺ)",
+    "له ولأبيه صحبة": "Ia dan ayahnya sama-sama berstatus Sahabat Nabi ﷺ",
+    "من أصحاب الشجرة ، فقيه نبيل": "Termasuk peserta Bai‘at ar-Riḍwān di bawah pohon, serta ahli fikih yang mulia",
+    "ثبت من نظراء مالك ، قيل : كان مغله في العام ثمانين ألف دينار ، فما وجبت عليه زكاة": "Tsabat dan setara dengan Imam Mālik; konon penghasilan tahunannya delapan puluh ribu dinar namun habis disedekahkan sebelum wajib zakat",
+    "هو كالزهري في الكثرة ، وكان صواما قواما": "Setara dengan az-Zuhrī dalam banyaknya riwayat, serta ahli puasa dan salat malam",
+    "الفقيه ، أحد الأعلام ، قال ابن عيينة : سمعته يقول : ما دون العلم تدويني أحد ، وكان يبيح المتعة ويفعلها": "Al-Faqīh, salah seorang tokoh terkemuka; Ibnu ‘Uyainah berkata: aku mendengarnya berkata bahwa tak seorang pun membukukan ilmu seperti pembukuanku, dan dahulu ia berpendapat bolehnya nikah mut‘ah",
+    "أحد الأعلام ، قال أبو حاتم : ثقة إمام في الحديث": "Salah seorang tokoh terkemuka; Abū Ḥātim berkata: tsiqah dan imam dalam hadis",
+    "الإمام ، عالم خراسان": "Al-Imām, ulama terkemuka negeri Khurasan",
+    "ثبت لكنه إباضي ، يرى السيف": "Tsabat (kokoh), namun berpaham Ibāḍiyyah dan berpendapat boleh mengangkat senjata",
+    "حجة عالم أخباري": "Hujah, ulama, dan ahli riwayat sejarah",
+    "ثبت في الأعمش وكان مرجئا": "Tsabat dalam meriwayatkan dari al-A‘masy, namun berpaham Murji’ah",
+    "أحد الأعلام ، قال أحمد : ما رأيت أوعى للعلم منه ولا أحفظ ، كان أحفظ من ابن مهدي ، وقال حماد بن زيد : لو شئت لقلت : إنه أرجح من سفيان  وقال أحمد : لما ولي حفص بن غياث القضاء هجره وكيع": "Salah seorang tokoh terkemuka; Imam Aḥmad berkata: aku belum pernah melihat yang lebih menghimpun ilmu dan lebih kuat hafalannya darinya, lebih kuat dari Ibnu Mahdī. Ḥammād ibn Zaid berkata: andai aku mau, niscaya kukatakan ia lebih unggul dari Sufyān. Imam Aḥmad berkata: ketika Ḥafṣ ibn Ghiyāts menjabat hakim, Wakī‘ menjauhinya",
+    "ثقه عابد ، أثبت الناس في ثابت ، وتغير حفظه بآخره": "Tsiqah dan ahli ibadah, paling tsabat dalam meriwayatkan dari Tsābit, namun hafalannya berubah di akhir hayat",
+    "أحد الأعلام ، ثقة صدوق يغلط ، وليس في قوة مالك": "Salah seorang tokoh terkemuka, tsiqah/ṣadūq namun terkadang keliru, dan tidak sekuat Imam Mālik",
+    "أحد الأعلام أضر ، وكان يحفظ حديثه كالماء ، قال ابن مهدي : ما رأيت أحدا لم يكتب أحفظ منه ، وما رأيت بالبصرة أفقه منه ، ولم أر أعلم بالسنة منه": "Salah seorang tokoh terkemuka yang mengalami kebutaan, namun hafal hadisnya mengalir bagaikan air; Ibnu Mahdī berkata: aku belum pernah melihat orang yang tidak menulis namun hafalannya sekuat dia, tak ada yang lebih faqīh dan lebih paham Sunnah di Basrah selainnya",
+}
+
+bios = safe_read_json('rawi_bios.json')
+translated_segs = 0
+updated_entries = 0
+missing = set()
+
+for k, v in bios.items():
+    pen = (v.get('penilaian') or '').strip()
+    if not pen:
+        continue
+    segs = [s.strip() for s in pen.split('|')]
+    new_segs = []
+    changed = False
+    for seg in segs:
+        if ar_re.search(seg) and '—' not in seg and ' - ' not in seg:
+            if ': ' in seg:
+                prefix, ar_part = seg.split(': ', 1)
+                ar_part_s = ar_part.strip()
+                if ar_part_s in TRANS_MAP:
+                    new_segs.append(f"{prefix}: {ar_part_s} — {TRANS_MAP[ar_part_s]}")
+                    translated_segs += 1
+                    changed = True
+                else:
+                    missing.add(ar_part_s)
+                    new_segs.append(seg)
+            else:
+                if seg in TRANS_MAP:
+                    new_segs.append(f"{seg} — {TRANS_MAP[seg]}")
+                    translated_segs += 1
+                    changed = True
+                else:
+                    missing.add(seg)
+                    new_segs.append(seg)
+        else:
+            new_segs.append(seg)
+    if changed:
+        v['penilaian'] = ' | '.join(new_segs)
+        updated_entries += 1
+
+with open('rawi_bios.json', 'wb') as f:
+    f.write(json.dumps(bios, ensure_ascii=False, separators=(',', ':')).encode('utf-8'))
+
+with open('rawi_bios.js', 'wb') as f:
+    f.write(('const RAWI_BIOS = ' + json.dumps(bios, ensure_ascii=False, separators=(',', ':')) + ';').encode('utf-8'))
+
+print(f"updated_entries={updated_entries}, translated_segs={translated_segs}, missing={len(missing)}")
+if missing:
+    print("Missing sample:", list(missing)[:5])
