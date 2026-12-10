@@ -966,7 +966,7 @@ function initSearchWorker() {
   if (typeof Worker === 'undefined') return;
   try {
     if (searchWorker) return;
-    searchWorker = new Worker(getAppRoot() + 'searchWorker.js?v=242');
+    searchWorker = new Worker(getAppRoot() + 'searchWorker.js?v=243');
     searchWorker.onmessage = function(event) {
       const data = event.data;
       if (!data) return;
@@ -1908,7 +1908,7 @@ function loadChunkScript(chunkIdx) {
       return;
     }
     const script = document.createElement('script');
-    script.src = `${getAppRoot()}chunks/chunk_${chunkIdx}.js?v=242`;
+    script.src = `${getAppRoot()}chunks/chunk_${chunkIdx}.js?v=243`;
     
     const timeoutId = setTimeout(() => {
       script.onload = null;
@@ -1988,7 +1988,7 @@ async function ensureHadithDetails(h) {
         // tidak boleh langsung digugurkan (dulu 1,5s → sering "Gagal memuat detail")
         const controller = new AbortController();
         const timeoutId = setTimeout(() => controller.abort(), 10000);
-        const response = await fetch(`${getAppRoot()}chunks/chunk_${chunkIdx}.json?v=242`, {
+        const response = await fetch(`${getAppRoot()}chunks/chunk_${chunkIdx}.json?v=243`, {
           signal: controller.signal
         });
         clearTimeout(timeoutId);
@@ -2148,7 +2148,7 @@ function ensureFtsIndexLoaded() {
   if (HADIS_FTS_LOADING) return HADIS_FTS_LOADING;
   HADIS_FTS_LOADING = new Promise((resolve) => {
     const script = document.createElement('script');
-    script.src = getAppRoot() + 'hadis_search_fts.js?v=242';
+    script.src = getAppRoot() + 'hadis_search_fts.js?v=243';
     script.onload = () => {
       HADIS_FTS = (typeof window !== 'undefined' && window.HADIS_FTS) ? window.HADIS_FTS : null;
       console.log('Index teks-penuh dimuat:', HADIS_FTS ? Object.keys(HADIS_FTS).length : 0, 'hadits');
@@ -2956,9 +2956,21 @@ function extractCleanGrade(hajar, zahabi) {
   if (comb.includes('مقبول') || comb.includes('صالح')) {
     return 'Maqbūl (ق)';
   }
-  if (h) return potongDiBatasKata(h, 24);
-  if (z) return potongDiBatasKata(z, 24);
-  return 'Thiqah (ث)';
+  if (comb.includes('لا بأس به') || comb.includes('ليس به بأس')) {
+    return 'Lā Ba’sa Bih (ص)';
+  }
+  if (comb.includes('له صحبة') || comb.includes('صحابي') || comb.includes('شهد بدر') || comb.includes('شهد أحد')) {
+    return 'Ṣaḥābī (صحابي)';
+  }
+  if (comb.includes('مجهول') || comb.includes('مستور')) {
+    return 'Majhūl / Mastūr';
+  }
+  if (comb.includes('في حديثه') || comb.includes('مختلف فيه') || comb.includes('فيه نظر')) {
+    return 'Mukhtalaf fīh';
+  }
+  if (h && !/[\u0600-\u06FF]/.test(h)) return potongDiBatasKata(h, 24);
+  if (z && !/[\u0600-\u06FF]/.test(z)) return potongDiBatasKata(z, 24);
+  return 'Rāwī Turāts';
 }
 
 // Cache & loader silsilah sanad Harf (Tasyjir Turuq)
@@ -4479,6 +4491,9 @@ function resolveSanadNode(chain, i, weakestIndex) {
     r.name_ar = "الرسول محمد ﷺ";
     r.role = "Muballigh Al-Wahyu";
     r.status = "ma'shum";
+    r.status_turats = "Ma‘ṣūm (م)";
+    r.penilai = "Kalamullāh & Wahyu";
+    r.harf_id = 0;
   } else if (i === 1) {
     if ((r.name_translit || '').toLowerCase() === 'malik bin anas' || rNameL === 'malik') {
       r.name_translit = "Mālik ibn al-Ḥuwayrīts";
@@ -6477,7 +6492,7 @@ function ensureRawiBiosLoaded() {
   if (RAWI_BIOS_LOADING) return RAWI_BIOS_LOADING;
   RAWI_BIOS_LOADING = new Promise((resolve) => {
     const s = document.createElement('script');
-    s.src = getAppRoot() + 'rawi_bios.js?v=242';
+    s.src = getAppRoot() + 'rawi_bios.js?v=243';
     s.onload = () => {
       RAWI_BIOS = (typeof window !== 'undefined' && (window.RAWI_BIOS || window.RAWI_BIOS_DATA))
         ? (window.RAWI_BIOS || window.RAWI_BIOS_DATA) : null;
@@ -6931,7 +6946,7 @@ function loadRawiProfileHadiths(ids, rawiName) {
   loadingEl.style.display = 'block';
   const chunkPromises = ids.slice(0, 40).map(id => {
     const ci = Math.floor((id - 1) / 500);
-    const url = `${getAppRoot()}chunks/chunk_${ci}.json?v=242`;
+    const url = `${getAppRoot()}chunks/chunk_${ci}.json?v=243`;
     return fetch(url).then(r => r.json()).then(arr => {
       const found = arr.find(x => x.id === id);
       if (!found) return null;
@@ -10568,7 +10583,7 @@ function groupHadithsByBook() {
 // INDEXEDDB DATABASE CACHING & PROGRESSIVE LOADING LOGIC
 // ==========================================================================
 const DB_NAME = 'saung_hadis_offline_db';
-const DB_VERSION = 19;
+const DB_VERSION = 20;
 const STORE_NAME = 'hadis_store';
 
 function openIndexedDB() {
@@ -10866,7 +10881,7 @@ async function loadHadisDatabase() {
   try {
     setLoadProgress(15, "Menghubungkan ke server database...");
     setLoadProgress(40, "Mengambil database hadis (versi ringan)...");
-    const response = await fetch(getAppRoot() + 'hadis_search_index_slim.json?v=242');
+    const response = await fetch(getAppRoot() + 'hadis_search_index_slim.json?v=243');
     if (response.ok) {
       // Use ReadableStream to monitor progress
       const reader = response.body.getReader();
@@ -10956,7 +10971,7 @@ async function loadHadisDatabase() {
   
   setLoadProgress(90, "Memuat berkas cadangan lokal (versi ringan)...");
   const script = document.createElement('script');
-  script.src = getAppRoot() + "hadis_search_index_slim.js?v=242";
+  script.src = getAppRoot() + "hadis_search_index_slim.js?v=243";
   script.onload = () => {
     if (typeof DYNAMIC_HADIS_INDEX !== 'undefined' && Array.isArray(DYNAMIC_HADIS_INDEX) && DYNAMIC_HADIS_INDEX.length > 0) {
       processSearchIndex(DYNAMIC_HADIS_INDEX);
