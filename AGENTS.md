@@ -62,6 +62,16 @@ Host machine memiliki spesifikasi hemat daya (Dual-Core AMD A4, 4 GB RAM). Setia
 3. **Jangan Membuka Banyak Sesi Paralel**:
    - Jalankan tugas pengujian secara sequential (satu per satu), jangan biarkan proses lama menggantung sebelum melangkah ke proses berikutnya.
 
+## Gerbang Audit Wajib (Quality Gate — Anti-Kelewat)
+
+Setiap agen/AI **WAJIB** menjalankan 1 perintah gerbang audit terpadu berikut ini secara otomatis **sebelum** menyatakan pekerjaan selesai, commit, atau push (tanpa menunggu disuruh user):
+
+```powershell
+powershell -ExecutionPolicy Bypass -File tools/run_all_gates.ps1
+```
+
+Gerbang ini memeriksa 10 hal sekaligus: sinkronisasi lintas-lapisan (`chunks/` ↔ `hadis_search_index_slim.json` ↔ `rawi_bios.json` via `tools/audit_crosscheck.py`), integritas hadis, artefak matan, engine perawi & takhrij, audit web (SEO/A11y/PWA), serta akurasi & relevansi pencarian. **Dilarang commit/push jika salah satu gerbang gagal (`EXIT != 0`).**
+
 <!-- ngodingpakeai:skill:start -->
 # NgodingPakeAI — Codebase Sync
 
