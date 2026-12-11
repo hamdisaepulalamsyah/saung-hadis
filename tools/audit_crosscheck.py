@@ -26,6 +26,7 @@ STATUS_CODE_MAP = {
     'perlu_verifikasi': 'pv',
 }
 AR_RE = re.compile(r'[\u0600-\u06FF]')
+LLM_LEAK_RE = re.compile(r'Hmm,|pengguna meminta|Format output|standar thurath|standar keilmuan', re.I)
 
 
 def main():
@@ -42,6 +43,8 @@ def main():
             for fld in ('arabic', 'terjemah', 'status', 'rawi_awal'):
                 if not (h.get(fld) or '').strip():
                     errors.append(f'Hadis #{hid}: field {fld} kosong')
+            if LLM_LEAK_RE.search(h.get('terjemah') or ''):
+                errors.append(f'Hadis #{hid}: terjemah mengandung kebocoran prompt LLM')
             if not h.get('sanad'):
                 errors.append(f'Hadis #{hid}: sanad kosong')
             if not h.get('mukhrij'):
