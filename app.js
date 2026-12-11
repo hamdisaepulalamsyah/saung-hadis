@@ -825,7 +825,7 @@ function getBabDbFromIndexedDB() {
       try {
         const tx = db.transaction(STORE_NAME, 'readonly');
         const store = tx.objectStore(STORE_NAME);
-        const req = store.get('bab_data_v2');
+        const req = store.get('bab_data_v3');
         req.onsuccess = (e) => {
           const val = e.target.result;
           if (val) {
@@ -851,7 +851,7 @@ function saveBabDbToIndexedDB(data) {
       try {
         const tx = db.transaction(STORE_NAME, 'readwrite');
         const store = tx.objectStore(STORE_NAME);
-        store.put(data, 'bab_data_v2');
+        store.put(data, 'bab_data_v3');
         tx.oncomplete = () => resolve(true);
         tx.onerror = () => resolve(false);
       } catch(err) {
@@ -877,7 +877,7 @@ async function ensureBabDbLoaded() {
       console.warn('[ensureBabDbLoaded] IndexedDB read err:', cErr);
     }
     try {
-      const res = await fetch(getAppRoot() + 'etalase/bab.json?v=264');
+      const res = await fetch(getAppRoot() + 'etalase/bab.json?v=265');
       if (res.ok) {
         BAB_DB = await res.json();
         try { saveBabDbToIndexedDB(BAB_DB); } catch (sErr) {}
@@ -966,7 +966,7 @@ function initSearchWorker() {
   if (typeof Worker === 'undefined') return;
   try {
     if (searchWorker) return;
-    searchWorker = new Worker(getAppRoot() + 'searchWorker.js?v=264');
+    searchWorker = new Worker(getAppRoot() + 'searchWorker.js?v=265');
     searchWorker.onmessage = function(event) {
       const data = event.data;
       if (!data) return;
@@ -1912,7 +1912,7 @@ function loadChunkScript(chunkIdx) {
       return;
     }
     const script = document.createElement('script');
-    script.src = `${getAppRoot()}chunks/chunk_${chunkIdx}.js?v=264`;
+    script.src = `${getAppRoot()}chunks/chunk_${chunkIdx}.js?v=265`;
     
     const timeoutId = setTimeout(() => {
       script.onload = null;
@@ -1992,7 +1992,7 @@ async function ensureHadithDetails(h) {
         // tidak boleh langsung digugurkan (dulu 1,5s → sering "Gagal memuat detail")
         const controller = new AbortController();
         const timeoutId = setTimeout(() => controller.abort(), 10000);
-        const response = await fetch(`${getAppRoot()}chunks/chunk_${chunkIdx}.json?v=264`, {
+        const response = await fetch(`${getAppRoot()}chunks/chunk_${chunkIdx}.json?v=265`, {
           signal: controller.signal
         });
         clearTimeout(timeoutId);
@@ -2152,7 +2152,7 @@ function ensureFtsIndexLoaded() {
   if (HADIS_FTS_LOADING) return HADIS_FTS_LOADING;
   HADIS_FTS_LOADING = new Promise((resolve) => {
     const script = document.createElement('script');
-    script.src = getAppRoot() + 'hadis_search_fts.js?v=264';
+    script.src = getAppRoot() + 'hadis_search_fts.js?v=265';
     script.onload = () => {
       HADIS_FTS = (typeof window !== 'undefined' && window.HADIS_FTS) ? window.HADIS_FTS : null;
       console.log('Index teks-penuh dimuat:', HADIS_FTS ? Object.keys(HADIS_FTS).length : 0, 'hadits');
@@ -6496,7 +6496,7 @@ function ensureRawiBiosLoaded() {
   if (RAWI_BIOS_LOADING) return RAWI_BIOS_LOADING;
   RAWI_BIOS_LOADING = new Promise((resolve) => {
     const s = document.createElement('script');
-    s.src = getAppRoot() + 'rawi_bios.js?v=264';
+    s.src = getAppRoot() + 'rawi_bios.js?v=265';
     s.onload = () => {
       RAWI_BIOS = (typeof window !== 'undefined' && (window.RAWI_BIOS || window.RAWI_BIOS_DATA))
         ? (window.RAWI_BIOS || window.RAWI_BIOS_DATA) : null;
@@ -6950,7 +6950,7 @@ function loadRawiProfileHadiths(ids, rawiName) {
   loadingEl.style.display = 'block';
   const chunkPromises = ids.slice(0, 40).map(id => {
     const ci = Math.floor((id - 1) / 500);
-    const url = `${getAppRoot()}chunks/chunk_${ci}.json?v=264`;
+    const url = `${getAppRoot()}chunks/chunk_${ci}.json?v=265`;
     return fetch(url).then(r => r.json()).then(arr => {
       const found = arr.find(x => x.id === id);
       if (!found) return null;
@@ -10595,7 +10595,7 @@ function groupHadithsByBook() {
 // INDEXEDDB DATABASE CACHING & PROGRESSIVE LOADING LOGIC
 // ==========================================================================
 const DB_NAME = 'saung_hadis_offline_db';
-const DB_VERSION = 41;
+const DB_VERSION = 42;
 const STORE_NAME = 'hadis_store';
 
 function openIndexedDB() {
@@ -10893,7 +10893,7 @@ async function loadHadisDatabase() {
   try {
     setLoadProgress(15, "Menghubungkan ke server database...");
     setLoadProgress(40, "Mengambil database hadis (versi ringan)...");
-    const response = await fetch(getAppRoot() + 'hadis_search_index_slim.json?v=264');
+    const response = await fetch(getAppRoot() + 'hadis_search_index_slim.json?v=265');
     if (response.ok) {
       // Use ReadableStream to monitor progress
       const reader = response.body.getReader();
@@ -10983,7 +10983,7 @@ async function loadHadisDatabase() {
   
   setLoadProgress(90, "Memuat berkas cadangan lokal (versi ringan)...");
   const script = document.createElement('script');
-  script.src = getAppRoot() + "hadis_search_index_slim.js?v=264";
+  script.src = getAppRoot() + "hadis_search_index_slim.js?v=265";
   script.onload = () => {
     if (typeof DYNAMIC_HADIS_INDEX !== 'undefined' && Array.isArray(DYNAMIC_HADIS_INDEX) && DYNAMIC_HADIS_INDEX.length > 0) {
       processSearchIndex(DYNAMIC_HADIS_INDEX);
@@ -11245,12 +11245,7 @@ function initializeApp() {
   // Muat index teks-penuh di belakang layar (pelengkap pencarian, opsional)
   scheduleFtsLoad();
   
-  // Unregister any active service worker to prevent stale caching
-  if ('serviceWorker' in navigator) {
-    navigator.serviceWorker.getRegistrations().then(function(regs) {
-      for (var r of regs) r.unregister();
-    });
-  }
+  // Service worker registration is handled cleanly in index.html (sw.js)
 }
 
 

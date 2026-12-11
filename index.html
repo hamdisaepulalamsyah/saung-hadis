@@ -28,17 +28,12 @@
       } catch(e) {}
     })();
 
-    // 2. Instant Service Worker Unregister & Cache Purge Kill-Switch
+    // 2. Register PWA Service Worker (Network-First + Offline Cache)
     (function() {
       try {
         if ('serviceWorker' in navigator) {
-          navigator.serviceWorker.getRegistrations().then(function(regs) {
-            for (var r of regs) r.unregister();
-          });
-        }
-        if ('caches' in window) {
-          caches.keys().then(function(keys) {
-            keys.forEach(function(k) { caches.delete(k); });
+          window.addEventListener('load', function() {
+            navigator.serviceWorker.register('./sw.js').catch(function() {});
           });
         }
       } catch(e) {}
@@ -195,7 +190,7 @@
   </style>
 
   <link rel="stylesheet" href="/tokens.css?v=207">
-  <link rel="stylesheet" href="/index.css?v=264">
+  <link rel="stylesheet" href="/index.css?v=265">
   
   <!-- PWA & Apple Web App support -->
   <link rel="manifest" href="/manifest.json">
@@ -1127,8 +1122,8 @@
 
 <script src="/anim.js?v=200" defer></script>
 <script src="/saranEjaan.js?v=200" defer></script>
-<script src="/perpustakaan_db.js?v=264" defer></script>
-<script src="/app.js?v=264" defer></script>
+<script src="/perpustakaan_db.js?v=265" defer></script>
+<script src="/app.js?v=265" defer></script>
 
 <!-- Mobile Bottom Navigation (Streamlined 5 Core Tabs) -->
 <nav class="mobile-bottom-nav">
