@@ -3569,6 +3569,7 @@ html.light-theme .kutub-card.kutub-compact .kutub-count {
   padding: 4px 12px;
   gap: 6px;
   flex: 1;
+  min-width: 220px;
   max-width: 360px;
 }
 /* Penanda fokus keyboard (v138) — input di dalamnya mematikan outline,
@@ -4603,7 +4604,7 @@ html.light-theme .kutub-card.kutub-compact .kutub-count {
   }
 
   body {
-    padding-bottom: calc(72px + env(safe-area-inset-bottom, 0px));
+    padding-bottom: calc(88px + env(safe-area-inset-bottom, 0px));
   }
 
   .hero {

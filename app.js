@@ -966,7 +966,7 @@ function initSearchWorker() {
   if (typeof Worker === 'undefined') return;
   try {
     if (searchWorker) return;
-    searchWorker = new Worker(getAppRoot() + 'searchWorker.js?v=251');
+    searchWorker = new Worker(getAppRoot() + 'searchWorker.js?v=252');
     searchWorker.onmessage = function(event) {
       const data = event.data;
       if (!data) return;
@@ -1089,6 +1089,8 @@ function popNavigationStack() {
     resultsNavigationStack = [];
     if (selectedBookName !== null) {
       showPage('jelajah', true);
+      const kd = typeof kitabKodeDari === 'function' ? kitabKodeDari(selectedBookName) : null;
+      if (kd) try { history.replaceState({ route: '/kitab/' + kd }, '', '/kitab/' + kd); } catch (e) {}
     } else {
       showPage('beranda');
     }
@@ -1105,6 +1107,8 @@ function restoreState(state) {
     currentSearchQuery = state.query;
     currentSearchPage = state.page;
     showPage('cari', true);
+    const cariPath = state.query ? '/cari?q=' + encodeURIComponent(state.query) : '/cari';
+    try { history.replaceState({ route: cariPath }, '', cariPath); } catch (e) {}
     const container = document.getElementById('results-container');
     renderResults(container);
   } else if (state.type === 'detail') {
@@ -1908,7 +1912,7 @@ function loadChunkScript(chunkIdx) {
       return;
     }
     const script = document.createElement('script');
-    script.src = `${getAppRoot()}chunks/chunk_${chunkIdx}.js?v=251`;
+    script.src = `${getAppRoot()}chunks/chunk_${chunkIdx}.js?v=252`;
     
     const timeoutId = setTimeout(() => {
       script.onload = null;
@@ -1988,7 +1992,7 @@ async function ensureHadithDetails(h) {
         // tidak boleh langsung digugurkan (dulu 1,5s → sering "Gagal memuat detail")
         const controller = new AbortController();
         const timeoutId = setTimeout(() => controller.abort(), 10000);
-        const response = await fetch(`${getAppRoot()}chunks/chunk_${chunkIdx}.json?v=251`, {
+        const response = await fetch(`${getAppRoot()}chunks/chunk_${chunkIdx}.json?v=252`, {
           signal: controller.signal
         });
         clearTimeout(timeoutId);
@@ -2148,7 +2152,7 @@ function ensureFtsIndexLoaded() {
   if (HADIS_FTS_LOADING) return HADIS_FTS_LOADING;
   HADIS_FTS_LOADING = new Promise((resolve) => {
     const script = document.createElement('script');
-    script.src = getAppRoot() + 'hadis_search_fts.js?v=251';
+    script.src = getAppRoot() + 'hadis_search_fts.js?v=252';
     script.onload = () => {
       HADIS_FTS = (typeof window !== 'undefined' && window.HADIS_FTS) ? window.HADIS_FTS : null;
       console.log('Index teks-penuh dimuat:', HADIS_FTS ? Object.keys(HADIS_FTS).length : 0, 'hadits');
@@ -6492,7 +6496,7 @@ function ensureRawiBiosLoaded() {
   if (RAWI_BIOS_LOADING) return RAWI_BIOS_LOADING;
   RAWI_BIOS_LOADING = new Promise((resolve) => {
     const s = document.createElement('script');
-    s.src = getAppRoot() + 'rawi_bios.js?v=251';
+    s.src = getAppRoot() + 'rawi_bios.js?v=252';
     s.onload = () => {
       RAWI_BIOS = (typeof window !== 'undefined' && (window.RAWI_BIOS || window.RAWI_BIOS_DATA))
         ? (window.RAWI_BIOS || window.RAWI_BIOS_DATA) : null;
@@ -6946,7 +6950,7 @@ function loadRawiProfileHadiths(ids, rawiName) {
   loadingEl.style.display = 'block';
   const chunkPromises = ids.slice(0, 40).map(id => {
     const ci = Math.floor((id - 1) / 500);
-    const url = `${getAppRoot()}chunks/chunk_${ci}.json?v=251`;
+    const url = `${getAppRoot()}chunks/chunk_${ci}.json?v=252`;
     return fetch(url).then(r => r.json()).then(arr => {
       const found = arr.find(x => x.id === id);
       if (!found) return null;
@@ -7161,7 +7165,7 @@ function renderJelajah() {
         </div>
         <div class="book-search-container">
           <svg class="book-search-icon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
-          <input type="text" id="book-search-input" class="book-search-input" placeholder="Cari bab atau nomor hadis (mis. wudhu, sholat, 12)..." value="${escapeHtml(bookSearchQuery)}" oninput="onBookSearchInput(this.value)">
+          <input type="text" id="book-search-input" class="book-search-input" placeholder="Cari bab atau no. hadis..." value="${escapeHtml(bookSearchQuery)}" oninput="onBookSearchInput(this.value)">
           <button class="book-search-clear" id="book-search-clear-btn" onclick="clearBookSearch()" style="display: ${bookSearchQuery ? 'inline-flex' : 'none'};">✕</button>
         </div>
       </div>
@@ -10583,7 +10587,7 @@ function groupHadithsByBook() {
 // INDEXEDDB DATABASE CACHING & PROGRESSIVE LOADING LOGIC
 // ==========================================================================
 const DB_NAME = 'saung_hadis_offline_db';
-const DB_VERSION = 28;
+const DB_VERSION = 29;
 const STORE_NAME = 'hadis_store';
 
 function openIndexedDB() {
@@ -10881,7 +10885,7 @@ async function loadHadisDatabase() {
   try {
     setLoadProgress(15, "Menghubungkan ke server database...");
     setLoadProgress(40, "Mengambil database hadis (versi ringan)...");
-    const response = await fetch(getAppRoot() + 'hadis_search_index_slim.json?v=251');
+    const response = await fetch(getAppRoot() + 'hadis_search_index_slim.json?v=252');
     if (response.ok) {
       // Use ReadableStream to monitor progress
       const reader = response.body.getReader();
@@ -10971,7 +10975,7 @@ async function loadHadisDatabase() {
   
   setLoadProgress(90, "Memuat berkas cadangan lokal (versi ringan)...");
   const script = document.createElement('script');
-  script.src = getAppRoot() + "hadis_search_index_slim.js?v=251";
+  script.src = getAppRoot() + "hadis_search_index_slim.js?v=252";
   script.onload = () => {
     if (typeof DYNAMIC_HADIS_INDEX !== 'undefined' && Array.isArray(DYNAMIC_HADIS_INDEX) && DYNAMIC_HADIS_INDEX.length > 0) {
       processSearchIndex(DYNAMIC_HADIS_INDEX);
