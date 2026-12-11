@@ -8401,6 +8401,49 @@ html.light-theme .maktabah-home-banner {
     display: inline-block;
     margin-inline-start: 6px;
   }
+  .bab-kitab-header {
+    flex-direction: column;
+    align-items: stretch;
+    gap: 10px;
+    padding: 14px 16px;
+  }
+  .bab-header-main {
+    align-items: flex-start;
+    gap: 10px;
+  }
+  .bab-kitab-title-ar {
+    font-size: 17px;
+    line-height: 2.0;
+  }
+  .bab-header-side {
+    width: 100%;
+    justify-content: space-between;
+    padding-top: 8px;
+    border-top: 1px dashed var(--studio-border);
+  }
+  .bab-kitab-body {
+    padding: 12px 14px;
+  }
+  .bab-sub-title {
+    font-size: 14.5px;
+    line-height: 1.9;
+    padding-bottom: 6px;
+    border-bottom: 1px solid var(--studio-border);
+    margin-bottom: 10px;
+  }
+  .bab-hadith-chips {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 6px;
+  }
+  .bab-hadith-chip {
+    width: 100%;
+    text-align: center;
+    justify-content: center;
+    padding: 6px 4px;
+    display: inline-flex;
+    align-items: center;
+  }
 }
 
 /* Optimasi Compositor GPU 60fps untuk Header */
