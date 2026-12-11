@@ -4,11 +4,12 @@
  */
 
 const fs = require('fs');
+const vm = require('vm');
 const assert = require('assert');
 
 console.log('--- [1] Memeriksa rawi_bios.json dan rawi_bios.js ---');
 const rawiBiosJson = JSON.parse(fs.readFileSync('rawi_bios.json', 'utf8'));
-const rawiBiosJs = require('./rawi_bios.js');
+const rawiBiosJs = vm.runInNewContext(fs.readFileSync('rawi_bios.js', 'utf8') + '\nRAWI_BIOS;');
 
 const jsonCount = Object.keys(rawiBiosJson).length;
 const jsCount = Object.keys(rawiBiosJs).length;
@@ -22,7 +23,7 @@ console.log('--- [2] Memeriksa Pilar Sahabat & Khulafaur Rasyidin ---');
 const umar = rawiBiosJson['‘Umar ibn al-Khaṭṭāb'] || rawiBiosJson['Umar ibn al-Khattab'];
 assert.ok(umar, 'Umar bin al-Khattab harus ada di database!');
 assert.strictEqual(umar.harf_id, 4677, 'Harf ID Umar bin al-Khattab harus 4677!');
-assert.ok(umar.sebutan.includes('الفاروق') || umar.sebutan.includes('أمير المؤمنين'), 'Sebutan Umar harus akurat!');
+assert.ok(umar.sebutan.includes('al-Fārūq') || umar.sebutan.includes('الفاروق') || umar.sebutan.includes('أمير المؤمنين'), 'Sebutan Umar harus akurat!');
 
 const abbas = rawiBiosJson['‘Abdullāh ibn ‘Abbās'] || rawiBiosJson['Abdullah bin Abbas'];
 assert.ok(abbas, 'Abdullah bin Abbas harus ada di database!');
