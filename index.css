@@ -727,6 +727,26 @@ html.light-theme .logo-mark {
   background: var(--studio-accent-hover);
 }
 
+@media (max-width: 520px) {
+  .search-box {
+    padding: 4px 5px 4px 10px;
+    gap: 4px;
+  }
+  .search-input {
+    font-size: 14px;
+  }
+  .clear-btn, .kb-trigger-btn {
+    min-width: 34px !important;
+    min-height: 36px !important;
+    padding: 4px !important;
+  }
+  .search-btn {
+    min-height: 36px;
+    padding: 8px 11px;
+    font-size: 12.5px;
+  }
+}
+
 .clear-btn, .kb-trigger-btn {
   background: transparent;
   border: none;
@@ -3801,17 +3821,35 @@ html.light-theme .kutub-card.kutub-compact .kutub-count {
 .bab-title-block {
   min-width: 0;
   flex: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  gap: 2px;
 }
 
 .bab-kitab-title-ar {
   font-family: var(--font-arabic);
-  font-size: 18px;
+  font-size: 19px;
   color: var(--studio-primary);
   direction: rtl;
   text-align: right;
-  line-height: 2.2;
+  line-height: 1.7;
   word-break: break-word;
   overflow-wrap: break-word;
+  width: 100%;
+}
+
+.bab-kitab-title-id {
+  font-size: 12.5px;
+  font-weight: 600;
+  color: var(--studio-secondary);
+  text-align: right;
+  line-height: 1.4;
+  width: 100%;
+}
+
+.bab-kitab-card.expanded .bab-kitab-header {
+  border-bottom: 1px solid var(--studio-border);
 }
 
 .bab-header-side {
@@ -7740,6 +7778,43 @@ html.light-theme .maktabah-home-banner {
   flex-direction: column !important;
   padding: 0 !important;
   overflow: hidden !important;
+  box-sizing: border-box !important;
+}
+
+.reader-jilid-strip {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  overflow-x: auto;
+  padding: 6px 0 2px;
+  scrollbar-width: thin;
+  -webkit-overflow-scrolling: touch;
+  width: 100%;
+}
+
+.reader-jilid-pill {
+  flex-shrink: 0;
+  padding: 5px 11px;
+  border-radius: 999px;
+  font-size: 11.5px;
+  font-weight: 600;
+  border: 1px solid var(--studio-border);
+  background: var(--studio-bg);
+  color: var(--studio-secondary);
+  cursor: pointer;
+  transition: all 0.16s ease;
+  white-space: nowrap;
+}
+
+.reader-jilid-pill:hover {
+  border-color: var(--studio-accent);
+  color: var(--studio-primary);
+}
+
+.reader-jilid-pill.active {
+  background: var(--studio-accent);
+  border-color: var(--studio-accent);
+  color: #ffffff;
 }
 
 @media (min-width: 768px) {
@@ -7927,6 +8002,10 @@ html.light-theme .maktabah-home-banner {
 .kitab-reader-frame-container {
   flex: 1;
   position: relative;
+  position: relative;
+  width: 100%;
+  flex: 1 1 auto;
+  overflow: hidden;
   background: #0d0f14;
   display: flex;
   flex-direction: column;

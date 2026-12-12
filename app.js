@@ -877,7 +877,7 @@ async function ensureBabDbLoaded() {
       console.warn('[ensureBabDbLoaded] IndexedDB read err:', cErr);
     }
     try {
-      const res = await fetch(getAppRoot() + 'etalase/bab.json?v=303');
+      const res = await fetch(getAppRoot() + 'etalase/bab.json?v=304');
       if (res.ok) {
         BAB_DB = await res.json();
         try { saveBabDbToIndexedDB(BAB_DB); } catch (sErr) {}
@@ -966,7 +966,7 @@ function initSearchWorker() {
   if (typeof Worker === 'undefined') return;
   try {
     if (searchWorker) return;
-    searchWorker = new Worker(getAppRoot() + 'searchWorker.js?v=303');
+    searchWorker = new Worker(getAppRoot() + 'searchWorker.js?v=304');
     searchWorker.onmessage = function(event) {
       const data = event.data;
       if (!data) return;
@@ -1918,7 +1918,7 @@ function loadChunkScript(chunkIdx) {
       return;
     }
     const script = document.createElement('script');
-    script.src = `${getAppRoot()}chunks/chunk_${chunkIdx}.js?v=303`;
+    script.src = `${getAppRoot()}chunks/chunk_${chunkIdx}.js?v=304`;
     
     const timeoutId = setTimeout(() => {
       script.onload = null;
@@ -1998,7 +1998,7 @@ async function ensureHadithDetails(h) {
         // tidak boleh langsung digugurkan (dulu 1,5s → sering "Gagal memuat detail")
         const controller = new AbortController();
         const timeoutId = setTimeout(() => controller.abort(), 10000);
-        const response = await fetch(`${getAppRoot()}chunks/chunk_${chunkIdx}.json?v=303`, {
+        const response = await fetch(`${getAppRoot()}chunks/chunk_${chunkIdx}.json?v=304`, {
           signal: controller.signal
         });
         clearTimeout(timeoutId);
@@ -2158,7 +2158,7 @@ function ensureFtsIndexLoaded() {
   if (HADIS_FTS_LOADING) return HADIS_FTS_LOADING;
   HADIS_FTS_LOADING = new Promise((resolve) => {
     const script = document.createElement('script');
-    script.src = getAppRoot() + 'hadis_search_fts.js?v=303';
+    script.src = getAppRoot() + 'hadis_search_fts.js?v=304';
     script.onload = () => {
       HADIS_FTS = (typeof window !== 'undefined' && window.HADIS_FTS) ? window.HADIS_FTS : null;
       console.log('Index teks-penuh dimuat:', HADIS_FTS ? Object.keys(HADIS_FTS).length : 0, 'hadits');
@@ -2945,7 +2945,7 @@ let currentRawiModalReq = 0;
 function ensureJarhPetaLoaded() {
   if (JARH_PETA) return Promise.resolve(JARH_PETA);
   if (JARH_PETA_LOADING) return JARH_PETA_LOADING;
-  JARH_PETA_LOADING = fetch(`${getAppRoot()}chunks/jarh_peta.json?v=303`)
+  JARH_PETA_LOADING = fetch(`${getAppRoot()}chunks/jarh_peta.json?v=304`)
     .then(r => {
       if (!r.ok) throw new Error("Gagal mengunduh peta Jarh");
       return r.json();
@@ -6021,8 +6021,8 @@ function switchTab(tab, btn) {
 // SEARCH DYNAMIC HIGHLIGHTER (Stabilo) & VIRTUAL ARABIC KEYBOARD HANDLERS
 // ==========================================================================
 function escapeHtml(str) {
-  if (!str) return "";
-  return str
+  if (str === null || str === undefined) return "";
+  return String(str)
     .replace(/&/g, "&amp;")
     .replace(/</g, "&lt;")
     .replace(/>/g, "&gt;")
@@ -6563,7 +6563,7 @@ function standardizeBookName(name) {
 // RAWI EXPLORER (Jelajah Perawi)
 // ==========================================================================
 let RAWI_INDEX = (typeof RAWI_INDEX_COMPACT !== 'undefined') ? RAWI_INDEX_COMPACT : (typeof window !== 'undefined' && window.RAWI_INDEX_COMPACT ? window.RAWI_INDEX_COMPACT : null);
-let RAWI_BIOS = (typeof window !== 'undefined' && (window.RAWI_BIOS || window.RAWI_BIOS_DATA)) ? (window.RAWI_BIOS || window.RAWI_BIOS_DATA) : null;
+var RAWI_BIOS = (typeof window !== 'undefined' && (window.RAWI_BIOS || window.RAWI_BIOS_DATA)) ? (window.RAWI_BIOS || window.RAWI_BIOS_DATA) : null;
 let RAWI_BIOS_INDEXED = false;
 let BIOS_BY_HARF = new Map();
 let BIOS_BY_AR = new Map();
@@ -6633,7 +6633,7 @@ function ensureRawiBiosLoaded() {
   if (RAWI_BIOS_LOADING) return RAWI_BIOS_LOADING;
   RAWI_BIOS_LOADING = new Promise((resolve) => {
     const s = document.createElement('script');
-    s.src = getAppRoot() + 'rawi_bios.js?v=303';
+    s.src = getAppRoot() + 'rawi_bios.js?v=304';
     s.onload = () => {
       RAWI_BIOS = (typeof window !== 'undefined' && (window.RAWI_BIOS || window.RAWI_BIOS_DATA))
         ? (window.RAWI_BIOS || window.RAWI_BIOS_DATA) : null;
@@ -6679,7 +6679,7 @@ function ensureRawiIndexLoaded() {
   if (RAWI_INDEX) return Promise.resolve();
   return new Promise((resolve, reject) => {
     const s = document.createElement('script');
-    s.src = getAppRoot() + 'rawi_index_compact.js?v=303';
+    s.src = getAppRoot() + 'rawi_index_compact.js?v=304';
     s.onload = () => {
       RAWI_INDEX = (typeof RAWI_INDEX_COMPACT !== 'undefined')
         ? RAWI_INDEX_COMPACT
@@ -6768,7 +6768,7 @@ function renderRawiExplorer() {
 
   // Update label chip "Semua (N)" dinamis
   const allChip = document.querySelector('.rawi-filter-chip[data-filter="all"]');
-  if (allChip) allChip.textContent = `Semua (${entries.length.toLocaleString()})`;
+  if (allChip) allChip.textContent = `Semua (${entries.length.toLocaleString('id-ID')})`;
 
   let html = `<div style="margin-bottom:0.75rem; font-size:12px; color:var(--studio-muted);">Menampilkan ${Math.min(top.length, list.length).toLocaleString('id-ID')} dari ${list.length.toLocaleString('id-ID')} perawi${rawiFilter !== 'all' ? ' (filter: ' + rawiFilter + ')' : ''}</div>`;
   if (!top.length) {
@@ -6876,33 +6876,41 @@ function openRawiProfile(keyEnc) {
         </div>
         <div style="flex:1;">
           <div style="font-size:16px; font-weight:700; color:var(--studio-primary); line-height:1.35;">${escapeHtml(name)}</div>
-          <div style="font-size:13px; color:var(--studio-muted); margin-top:4px; display:flex; align-items:center; gap:6px;">
+          <div style="font-size:13px; color:var(--studio-muted); margin-top:4px; display:flex; align-items:center; gap:6px; flex-wrap:wrap;">
             <span class="rawi-tabaqah-badge tabaqah-${role.toLowerCase().replace(/[^a-z]/g, '')}">${role}</span>
             <span>·</span>
-            <span>${cnt} riwayat dalam database</span>
+            <span>${cnt.toLocaleString('id-ID')} riwayat dalam korpus</span>
           </div>
         </div>
-        <button onclick="closeRawiProfile()" style="background:none; border:none; font-size:18px; cursor:pointer; color:var(--studio-muted); padding:4px;">✕</button>
+        <button onclick="closeRawiProfile()" style="background:none; border:none; font-size:18px; cursor:pointer; color:var(--studio-muted); padding:4px;" aria-label="Tutup Profil Perawi">✕</button>
       </div>
       <div id="rawi-bio-section" style="margin-bottom:1rem;"></div>
       <div id="rawi-jarh-action-section"></div>
-      <div style="display:flex; gap:6px; flex-wrap:wrap; margin-bottom:1.25rem;">
+      <div style="display:flex; gap:6px; flex-wrap:wrap; margin-bottom:1rem;">
         ${books.map(b => `<span style="font-size:11px; padding:3px 10px; border-radius: var(--radius-2xl); background:var(--studio-accent-subtle); color:var(--studio-accent); font-weight:600;">${escapeHtml(b)}</span>`).join('')}
       </div>
-      <div style="display:flex; gap:16px; margin-bottom:1.25rem;">
-        <div class="fs-12"><span style="color:var(--grade-shahih-text); font-weight:700;">Ṣaḥīḥ ${grades[0]}</span></div>
-        <div class="fs-12"><span style="color: var(--grade-dhaif-text); font-weight:700;">Ḥasan ${grades[1]}</span></div>
-        <div class="fs-12"><span style="color:var(--grade-maudu-text); font-weight:700;">Ḍa'īf ${grades[2]}</span></div>
-        <div class="fs-12"><span style="color:var(--studio-muted); font-weight:700;">Lain ${grades[3]}</span></div>
+      <div style="display:flex; gap:14px; flex-wrap:wrap; margin-bottom:1rem;">
+        <div class="fs-12"><span style="color:var(--grade-shahih-text); font-weight:700;">Ṣaḥīḥ ${grades[0].toLocaleString('id-ID')}</span></div>
+        <div class="fs-12"><span style="color: var(--grade-dhaif-text); font-weight:700;">Ḥasan ${grades[1].toLocaleString('id-ID')}</span></div>
+        <div class="fs-12"><span style="color:var(--grade-maudu-text); font-weight:700;">Ḍa‘īf ${grades[2].toLocaleString('id-ID')}</span></div>
+        <div class="fs-12"><span style="color:var(--studio-muted); font-weight:700;">Lain ${grades[3].toLocaleString('id-ID')}</span></div>
       </div>
-      <div style="font-size:12px; font-weight:600; color:var(--studio-primary); margin-bottom:8px;">Daftar hadis yang diriwayatkan (${ids.length} ditampilkan)</div>
-      <div id="rawi-profile-hadith-list" style="display:flex; flex-direction:column; gap:6px;"></div>
-      <div id="rawi-profile-loading" style="text-align:center; color:var(--studio-muted); font-size:13px; padding:1rem;">Memuat…</div>
+      ${ids.length ? `
+        <details class="rawi-hadith-collapse" style="border-top:1px solid var(--studio-border); padding-top:10px; margin-top:6px;" ontoggle="if(this.open && !this.dataset.loaded){this.dataset.loaded='1'; loadRawiProfileHadiths(window._pendingRawiIds||[], window._pendingRawiName||'');}">
+          <summary style="cursor:pointer; font-size:12.5px; font-weight:600; color:var(--studio-secondary); list-style:none; display:flex; align-items:center; justify-content:space-between;">
+            <span>Lihat sampel hadis yang diriwayatkan (${ids.length})</span>
+            <span style="font-size:11px; color:var(--studio-accent);">Buka ▾</span>
+          </summary>
+          <div id="rawi-profile-hadith-list" style="display:flex; flex-direction:column; gap:6px; margin-top:10px;"></div>
+          <div id="rawi-profile-loading" style="text-align:center; color:var(--studio-muted); font-size:13px; padding:0.75rem;">Memuat sampel riwayat…</div>
+        </details>
+      ` : ''}
     </div>`;
+  window._pendingRawiIds = ids;
+  window._pendingRawiName = name;
   const overlay = document.getElementById('rawi-profile-overlay');
   overlay.innerHTML = `<div class="modal-backdrop" onclick="closeRawiProfile()" style="position:fixed; inset:0; background:rgba(0,0,0,0.45); z-index:9998;"></div><div class="rawi-profile-modal" style="position:fixed; top:50%; left:50%; transform:translate(-50%,-50%); z-index:9999; width:min(640px,92vw); max-height:82vh; overflow-y:auto; background:var(--studio-surface); border-radius: var(--radius-xl); padding:20px; box-shadow:0 12px 40px rgba(0,0,0,.3); border:1px solid var(--studio-border);">${html}</div>`;
   overlay.style.display = 'block';
-  loadRawiProfileHadiths(ids, name);
   renderRawiBio(name);
   const bioMatch = (typeof findBio === 'function') ? findBio(name) : null;
   fetchRawiJarhData(name, (bioMatch && bioMatch.nama_ar) || '', (bioMatch && bioMatch.harf_id) || null).then(turats => {
@@ -7129,7 +7137,7 @@ function loadRawiProfileHadiths(ids, rawiName) {
   loadingEl.style.display = 'block';
   const chunkPromises = ids.slice(0, 40).map(id => {
     const ci = Math.floor((id - 1) / 500);
-    const url = `${getAppRoot()}chunks/chunk_${ci}.json?v=303`;
+    const url = `${getAppRoot()}chunks/chunk_${ci}.json?v=304`;
     return fetch(url).then(r => r.json()).then(arr => {
       const found = arr.find(x => x.id === id);
       if (!found) return null;
@@ -7162,15 +7170,15 @@ function loadRawiProfileHadiths(ids, rawiName) {
 
 function getBookCoverUrl(bookName) {
   const map = {
-    "Ṣaḥīḥ al-Bukhārī": "assets/covers/bukhari.jpg?v=303",
-    "Ṣaḥīḥ Muslim": "assets/covers/muslim.jpg?v=303",
-    "Sunan Abī Dāwud": "assets/covers/abidawud.jpg?v=303",
-    "Jāmi‘ at-Tirmidhī": "assets/covers/tirmidzi.jpg?v=303",
-    "Sunan an-Nasā’ī": "assets/covers/nasai.jpg?v=303",
-    "Sunan Ibn Mājah": "assets/covers/ibnumajah.jpg?v=303",
-    "Muwaṭṭa’ Mālik": "assets/covers/muwatta.jpg?v=303",
-    "Musnad Aḥmad": "assets/covers/ahmad.jpg?v=303",
-    "Sunan ad-Dārimī": "assets/covers/darimi.jpg?v=303"
+    "Ṣaḥīḥ al-Bukhārī": "assets/covers/bukhari.jpg?v=304",
+    "Ṣaḥīḥ Muslim": "assets/covers/muslim.jpg?v=304",
+    "Sunan Abī Dāwud": "assets/covers/abidawud.jpg?v=304",
+    "Jāmi‘ at-Tirmidhī": "assets/covers/tirmidzi.jpg?v=304",
+    "Sunan an-Nasā’ī": "assets/covers/nasai.jpg?v=304",
+    "Sunan Ibn Mājah": "assets/covers/ibnumajah.jpg?v=304",
+    "Muwaṭṭa’ Mālik": "assets/covers/muwatta.jpg?v=304",
+    "Musnad Aḥmad": "assets/covers/ahmad.jpg?v=304",
+    "Sunan ad-Dārimī": "assets/covers/darimi.jpg?v=304"
   };
   return map[bookName] || "";
 }
@@ -7376,9 +7384,6 @@ function renderJelajah() {
         </div>
       </div>
 
-      <div style="display:flex;justify-content:flex-end;margin-bottom:8px;">
-        <button type="button" class="ui-btn-quiet" style="font-size:12px;padding:6px 12px;" onclick="toggleAllBabCards()">Buka / Tutup Semua Bab</button>
-      </div>
       <div id="book-bab-container" class="bab-list-container" style="display: ${currentBookViewMode === 'bab' ? 'block' : 'none'};">
         <!-- Rendered dynamically by renderBookBabView -->
       </div>
@@ -9377,10 +9382,16 @@ function showRawiDetail(nameTr, nameAr, role, status, harfId = null) {
   const cleanNameEscaped = escapeJsString(nameTr);
   const thisReq = ++currentRawiModalReq;
 
+  const shortNameAr = (() => {
+    const raw = String(nameAr || "---").trim();
+    const cut = raw.split(/\s+وقيل|\s*[،;؛]/)[0].trim();
+    return cut.length > 48 ? cut.slice(0, 48).trim() + "…" : cut;
+  })();
+
   const rawiHtml = `
     <div style="text-align: center; padding-top: 6px; margin-bottom: 16px;">
       <div style="font-size: 11px; font-weight: 700; color: var(--studio-muted); text-transform: uppercase; letter-spacing: 0.08em; margin-bottom: 8px;">Profil Perawi Jalur Sanad</div>
-      <div class="arabic" style="font-size: 30px; color: var(--studio-accent); margin-bottom: 6px; font-weight: normal; line-height: 1.3;">${escapeHtml(nameAr || "---")}</div>
+      <div class="arabic" style="font-size: 26px; color: var(--studio-accent); margin-bottom: 6px; font-weight: normal; line-height: 1.4;">${escapeHtml(shortNameAr)}</div>
       <h3 style="font-size: 18px; font-weight: 700; color: var(--studio-primary); margin: 0 0 6px 0; letter-spacing: -0.02em;">${escapeHtml(nameTr)}</h3>
       <div style="display: flex; align-items: center; justify-content: center; gap: 8px; flex-wrap: wrap;">
         <span class="rawi-cred ${badgeClass}" style="margin: 0; font-size: 11px; padding: 3px 10px; font-weight: 700;">${getCredLabel(status)}</span>
@@ -11055,7 +11066,7 @@ function groupHadithsByBook() {
 // INDEXEDDB DATABASE CACHING & PROGRESSIVE LOADING LOGIC
 // ==========================================================================
 const DB_NAME = 'saung_hadis_offline_db';
-const DB_VERSION = 80;
+const DB_VERSION = 81;
 const STORE_NAME = 'hadis_store';
 
 function openIndexedDB() {
@@ -11353,7 +11364,7 @@ async function loadHadisDatabase() {
   try {
     setLoadProgress(15, "Menghubungkan ke server database...");
     setLoadProgress(40, "Mengambil database hadis (versi ringan)...");
-    const response = await fetch(getAppRoot() + 'hadis_search_index_slim.json?v=303');
+    const response = await fetch(getAppRoot() + 'hadis_search_index_slim.json?v=304');
     if (response.ok) {
       // Use ReadableStream to monitor progress
       const reader = response.body.getReader();
@@ -11443,7 +11454,7 @@ async function loadHadisDatabase() {
   
   setLoadProgress(90, "Memuat berkas cadangan lokal (versi ringan)...");
   const script = document.createElement('script');
-  script.src = getAppRoot() + "hadis_search_index_slim.js?v=303";
+  script.src = getAppRoot() + "hadis_search_index_slim.js?v=304";
   script.onload = () => {
     if (typeof DYNAMIC_HADIS_INDEX !== 'undefined' && Array.isArray(DYNAMIC_HADIS_INDEX) && DYNAMIC_HADIS_INDEX.length > 0) {
       processSearchIndex(DYNAMIC_HADIS_INDEX);
@@ -12396,10 +12407,11 @@ function renderPerpustakaanGrid() {
     if (perpustakaanFilter !== 'all' && item.kategori !== perpustakaanFilter) {
       return false;
     }
-    // 2. Query filter
+    // 2. Query filter (diacritic-insensitive)
     if (perpustakaanSearchQuery) {
-      const q = perpustakaanSearchQuery;
-      const haystack = [
+      const normP = s => String(s || '').normalize('NFD').replace(/[\u0300-\u036f]/g, '').replace(/[‘’'`ʻʿʾ]/g, '').toLowerCase();
+      const q = normP(perpustakaanSearchQuery);
+      const haystack = normP([
         item.judul_ar || '',
         item.judul_id || '',
         item.muallif_ar || '',
@@ -12407,7 +12419,7 @@ function renderPerpustakaanGrid() {
         item.tahqiq || '',
         item.penerbit || '',
         item.deskripsi || ''
-      ].join(' ').toLowerCase();
+      ].join(' '));
       if (!haystack.includes(q)) return false;
     }
     return true;
@@ -12571,16 +12583,30 @@ function updateReaderFrame() {
   if (authorEl) authorEl.textContent = book.muallif_id || book.muallif_ar || '';
   if (kickerEl) kickerEl.textContent = `${book.kategori_label || 'Kitab Turats'} · ${book.jilid_total} Jilid`;
 
-  // Populate Jilid Selector
+  // Populate Jilid Selector (dropdown + quick-tap pill strip)
+  const jilidStrip = document.getElementById('reader-jilid-strip');
   if (jilidList.length > 1) {
     if (jilidSelectWrap) jilidSelectWrap.style.display = 'flex';
     if (jilidSelect) {
       jilidSelect.innerHTML = jilidList.map(j => {
-        return `<option value="${escapeHtml(j.jilid)}" ${j.jilid === currentReaderJilid ? 'selected' : ''}>${escapeHtml(j.label)}</option>`;
+        const jNum = Number(j.jilid);
+        return `<option value="${escapeHtml(jNum)}" ${jNum === currentReaderJilid ? 'selected' : ''}>${escapeHtml(j.label || ('Jilid ' + jNum))}</option>`;
+      }).join('');
+    }
+    if (jilidStrip) {
+      jilidStrip.style.display = 'flex';
+      jilidStrip.innerHTML = jilidList.map(j => {
+        const jNum = Number(j.jilid);
+        const isActive = jNum === currentReaderJilid;
+        return `<button type="button" class="reader-jilid-pill ${isActive ? 'active' : ''}" onclick="gantiJilidReaderSelect(${jNum})">${escapeHtml(j.label || ('Jilid ' + jNum))}</button>`;
       }).join('');
     }
   } else {
     if (jilidSelectWrap) jilidSelectWrap.style.display = 'none';
+    if (jilidStrip) {
+      jilidStrip.style.display = 'none';
+      jilidStrip.innerHTML = '';
+    }
   }
 
   const safeTitle = (book.judul_id || 'Kitab').normalize('NFD').replace(/[\u0300-\u036f]/g, '').replace(/[^\w\s-]/g, '').trim().replace(/\s+/g, '_');
@@ -12639,7 +12665,7 @@ function bukaReaderKitab(bookId, jilidNomor = 1) {
 
   currentReaderBook = book;
   currentReaderJilid = parseInt(jilidNomor, 10) || 1;
-  currentReaderMode = 'flipbook'; // Langsung buka mode Flipbook agar instan & tampil penuh
+  currentReaderMode = 'pdfnative'; // Default stream PDF same-origin agar tidak terblokir X-Frame-Options flipbook
 
   updateReaderFrame();
 
