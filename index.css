@@ -458,9 +458,15 @@ html.light-theme .logo-mark {
   transition: opacity var(--dur-base) ease-in-out;
 }
 
+@keyframes pageFadeIn {
+  from { opacity: 0; transform: translateY(4px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
 .page.active {
   display: block;
   opacity: 1;
+  animation: pageFadeIn 0.18s cubic-bezier(0.22, 1, 0.36, 1);
 }
 
 .main {
@@ -1588,7 +1594,8 @@ html.light-theme .kutub-card.kutub-compact .kutub-count {
   border: 1px solid var(--studio-border);
   border-radius: var(--radius-lg);
   margin-bottom: 16px;
-  transition: border-color var(--dur-base), box-shadow var(--dur-base);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.05), 0 2px 6px rgba(0, 0, 0, 0.10), 0 8px 20px -6px rgba(0, 0, 0, 0.14);
+  transition: transform 0.2s cubic-bezier(0.22, 1, 0.36, 1), border-color var(--dur-base), box-shadow var(--dur-base);
   /* clip-path menggantikan overflow:hidden. Aturan repo melarang
      overflow:hidden pada pembungkus langsung teks Arab: teks Arab dipaksa
      patah kata sehingga baris terakhir matan sering tertinggal satu kata
@@ -1602,9 +1609,14 @@ html.light-theme .kutub-card.kutub-compact .kutub-count {
   contain-intrinsic-size: auto 220px;
 }
 
-/* Border aksen bergerak saat hover (Fase 7 v117) — garis amber menyapu tepi atas */
+.result-card:hover {
+  border-color: rgba(255, 255, 255, 0.14);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.08), 0 6px 14px rgba(0, 0, 0, 0.14), 0 14px 28px -8px rgba(0, 0, 0, 0.22);
+}
+
+/* Efek garis aksen atas dihapus agar kartu tampil bersih dengan depth shadow */
 .result-card::after {
-  content: "";
+  content: none;
   position: absolute;
   inset-block-start: 0;
   inset-inline-start: 0;
@@ -2956,6 +2968,8 @@ html.light-theme .kutub-card.kutub-compact .kutub-count {
   display: flex;
   flex-direction: column;
   gap: 9px;
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.05), 0 2px 6px rgba(0, 0, 0, 0.10);
+  transition: border-color 0.2s ease, box-shadow 0.2s ease;
 }
 .sumber-kartu-head {
   display: flex;
@@ -3646,7 +3660,8 @@ html.light-theme .kutub-card.kutub-compact .kutub-count {
   border: 1px solid var(--studio-border);
   border-radius: var(--radius-lg);
   overflow: hidden;
-  transition: border-color 0.15s;
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.05), 0 2px 6px rgba(0, 0, 0, 0.10);
+  transition: border-color 0.18s ease, box-shadow 0.18s ease;
 }
 
 .bab-kitab-card.expanded {
@@ -3862,7 +3877,8 @@ html.light-theme .kutub-card.kutub-compact .kutub-count {
   border-radius: var(--radius-lg);
   padding: var(--space-4);
   cursor: pointer;
-  transition: background-color 0.15s, border-color 0.15s, color 0.15s, box-shadow 0.15s, transform 0.15s;
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.05), 0 2px 6px rgba(0, 0, 0, 0.10), 0 8px 18px -6px rgba(0, 0, 0, 0.14);
+  transition: background-color 0.15s, border-color 0.18s, color 0.15s, box-shadow 0.2s cubic-bezier(0.22, 1, 0.36, 1), transform 0.2s cubic-bezier(0.22, 1, 0.36, 1);
   display: flex;
   flex-direction: column;
   justify-content: space-between;
@@ -3872,9 +3888,9 @@ html.light-theme .kutub-card.kutub-compact .kutub-count {
 }
 
 .rawi-card:hover {
-  border-color: var(--studio-accent);
+  border-color: rgba(255, 255, 255, 0.16);
   transform: translateY(-2px);
-  box-shadow: var(--shadow-sm);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.08), 0 6px 14px rgba(0, 0, 0, 0.14), 0 14px 28px -8px rgba(0, 0, 0, 0.22);
 }
 
 .rawi-card-name {

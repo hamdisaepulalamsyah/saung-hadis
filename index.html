@@ -190,7 +190,7 @@
   </style>
 
   <link rel="stylesheet" href="/tokens.css?v=207">
-  <link rel="stylesheet" href="/index.css?v=294">
+  <link rel="stylesheet" href="/index.css?v=295">
   
   <!-- PWA & Apple Web App support -->
   <link rel="manifest" href="/manifest.json">
@@ -1131,8 +1131,8 @@
 
 <script src="/anim.js?v=200" defer></script>
 <script src="/saranEjaan.js?v=200" defer></script>
-<script src="/perpustakaan_db.js?v=294" defer></script>
-<script src="/app.js?v=294" defer></script>
+<script src="/perpustakaan_db.js?v=295" defer></script>
+<script src="/app.js?v=295" defer></script>
 
 <!-- Mobile Bottom Navigation (Streamlined 5 Core Tabs) -->
 <nav class="mobile-bottom-nav">
@@ -1448,7 +1448,8 @@
     var topBtn = document.getElementById('back-to-top-btn');
     if (topBtn) {
       window.addEventListener('scroll', function() {
-        topBtn.style.display = (window.scrollY > 500) ? 'flex' : 'none';
+        var modalOpen = document.querySelector('.modal-overlay.active, .universal-bottom-sheet.open');
+        topBtn.style.display = (!modalOpen && window.scrollY > 500) ? 'flex' : 'none';
       }, { passive: true });
     }
     document.addEventListener('keydown', function(e) {
