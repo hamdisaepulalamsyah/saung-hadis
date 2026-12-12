@@ -120,6 +120,11 @@ EXACT_SANAD_FIX = {
     'عبيد الله بن عمر بن حافص بن اصيم بن عمر بن خاتطاب': ('عبيد الله بن عمر بن حفص بن عاصم بن عمر بن الخطاب', 'Ubaidullah bin Umar bin Hafsh bin Ashim bin Umar bin Khatthab'),
     'يعقوب بن اصيم بن ورواح بن ماسود اث ثاقافي': ('يعقوب بن عاصم بن عروة بن مسعود الثقفي', "Ya'qub bin Ashim bin Urwah bin Mas'ud Ats-Tsaqafi"),
     'يعقوب بن اصيم بن ورواح بن ماسود': ('يعقوب بن عاصم بن عروة بن مسعود', "Ya'qub bin Ashim bin Urwah bin Mas'ud"),
+    'ابن أبي فديک': ('ابن أبي فديك', 'Ibn Abī Fudaik'),
+    'نبیشة': ('نبيشة', 'Nubaisyah al-Hudzali'),
+    'حبیش بن مبشر': ('حبيش بن مبشر', 'Ḥubaisy bin Mubashshir'),
+    'تلاه منجاباركان كباداكواب بن ماليك': ('كعب بن مالك', "Ka'b bin Malik"),
+    'ران يان مناباركان حال ترسبوت كاداكو': ('رجل (من أخبره)', 'Rāwī Mubham (orang yang mengabarkan kepadanya)'),
 }
 
 # ============================================================
