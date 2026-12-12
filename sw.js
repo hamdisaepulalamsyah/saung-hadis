@@ -1,7 +1,7 @@
 // ==========================================================================
 // SAUNG HADIS — PWA SERVICE WORKER (Network-First App Shell + Offline Cache)
 // ==========================================================================
-const CACHE_NAME = 'saung-hadis-v322';
+const CACHE_NAME = 'saung-hadis-v323';
 const PRECACHE_URLS = [
   './',
   './index.html',
