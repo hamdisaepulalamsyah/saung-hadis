@@ -895,7 +895,7 @@ async function ensureBabDbLoaded() {
       console.warn('[ensureBabDbLoaded] IndexedDB read err:', cErr);
     }
     try {
-      const res = await fetch(getAppRoot() + 'etalase/bab.json?v=307');
+      const res = await fetch(getAppRoot() + 'etalase/bab.json?v=308');
       if (res.ok) {
         BAB_DB = await res.json();
         try { saveBabDbToIndexedDB(BAB_DB); } catch (sErr) {}
@@ -984,7 +984,7 @@ function initSearchWorker() {
   if (typeof Worker === 'undefined') return;
   try {
     if (searchWorker) return;
-    searchWorker = new Worker(getAppRoot() + 'searchWorker.js?v=307');
+    searchWorker = new Worker(getAppRoot() + 'searchWorker.js?v=308');
     searchWorker.onmessage = function(event) {
       const data = event.data;
       if (!data) return;
@@ -1936,7 +1936,7 @@ function loadChunkScript(chunkIdx) {
       return;
     }
     const script = document.createElement('script');
-    script.src = `${getAppRoot()}chunks/chunk_${chunkIdx}.js?v=307`;
+    script.src = `${getAppRoot()}chunks/chunk_${chunkIdx}.js?v=308`;
     
     const timeoutId = setTimeout(() => {
       script.onload = null;
@@ -2016,7 +2016,7 @@ async function ensureHadithDetails(h) {
         // tidak boleh langsung digugurkan (dulu 1,5s → sering "Gagal memuat detail")
         const controller = new AbortController();
         const timeoutId = setTimeout(() => controller.abort(), 10000);
-        const response = await fetch(`${getAppRoot()}chunks/chunk_${chunkIdx}.json?v=307`, {
+        const response = await fetch(`${getAppRoot()}chunks/chunk_${chunkIdx}.json?v=308`, {
           signal: controller.signal
         });
         clearTimeout(timeoutId);
@@ -2176,7 +2176,7 @@ function ensureFtsIndexLoaded() {
   if (HADIS_FTS_LOADING) return HADIS_FTS_LOADING;
   HADIS_FTS_LOADING = new Promise((resolve) => {
     const script = document.createElement('script');
-    script.src = getAppRoot() + 'hadis_search_fts.js?v=307';
+    script.src = getAppRoot() + 'hadis_search_fts.js?v=308';
     script.onload = () => {
       HADIS_FTS = (typeof window !== 'undefined' && window.HADIS_FTS) ? window.HADIS_FTS : null;
       console.log('Index teks-penuh dimuat:', HADIS_FTS ? Object.keys(HADIS_FTS).length : 0, 'hadits');
@@ -2963,7 +2963,7 @@ let currentRawiModalReq = 0;
 function ensureJarhPetaLoaded() {
   if (JARH_PETA) return Promise.resolve(JARH_PETA);
   if (JARH_PETA_LOADING) return JARH_PETA_LOADING;
-  JARH_PETA_LOADING = fetch(`${getAppRoot()}chunks/jarh_peta.json?v=307`)
+  JARH_PETA_LOADING = fetch(`${getAppRoot()}chunks/jarh_peta.json?v=308`)
     .then(r => {
       if (!r.ok) throw new Error("Gagal mengunduh peta Jarh");
       return r.json();
@@ -6651,7 +6651,7 @@ function ensureRawiBiosLoaded() {
   if (RAWI_BIOS_LOADING) return RAWI_BIOS_LOADING;
   RAWI_BIOS_LOADING = new Promise((resolve) => {
     const s = document.createElement('script');
-    s.src = getAppRoot() + 'rawi_bios.js?v=307';
+    s.src = getAppRoot() + 'rawi_bios.js?v=308';
     s.onload = () => {
       RAWI_BIOS = (typeof window !== 'undefined' && (window.RAWI_BIOS || window.RAWI_BIOS_DATA))
         ? (window.RAWI_BIOS || window.RAWI_BIOS_DATA) : null;
@@ -6697,7 +6697,7 @@ function ensureRawiIndexLoaded() {
   if (RAWI_INDEX) return Promise.resolve();
   return new Promise((resolve, reject) => {
     const s = document.createElement('script');
-    s.src = getAppRoot() + 'rawi_index_compact.js?v=307';
+    s.src = getAppRoot() + 'rawi_index_compact.js?v=308';
     s.onload = () => {
       RAWI_INDEX = (typeof RAWI_INDEX_COMPACT !== 'undefined')
         ? RAWI_INDEX_COMPACT
@@ -6803,7 +6803,9 @@ function renderRawiExplorer() {
       const roleCls = role.toLowerCase().replace(/[^a-z]/g, '');
       const fmtG = n => (n >= 1000 ? (n / 1000).toFixed(1).replace('.0', '') + 'rb' : String(n || 0));
       const bioInfo = (typeof findBio === 'function') ? findBio(name) : null;
-      const arName = bioInfo && bioInfo.nama_ar ? bioInfo.nama_ar : '';
+      const arNameRaw = bioInfo && bioInfo.nama_ar ? String(bioInfo.nama_ar).trim() : '';
+      const arNameCut = arNameRaw.split(/\s+وقيل|\s*[،;؛]/)[0].trim();
+      const arName = arNameCut.length > 36 ? arNameCut.slice(0, 36).trim() + '…' : arNameCut;
       const wafatShort = bioInfo && bioInfo.wafat && !/tidak diketahui/i.test(bioInfo.wafat)
         ? String(bioInfo.wafat).split('(')[0].trim()
         : '';
@@ -7147,7 +7149,7 @@ function loadRawiProfileHadiths(ids, rawiName) {
   loadingEl.style.display = 'block';
   const chunkPromises = ids.slice(0, 40).map(id => {
     const ci = Math.floor((id - 1) / 500);
-    const url = `${getAppRoot()}chunks/chunk_${ci}.json?v=307`;
+    const url = `${getAppRoot()}chunks/chunk_${ci}.json?v=308`;
     return fetch(url).then(r => r.json()).then(arr => {
       const found = arr.find(x => x.id === id);
       if (!found) return null;
@@ -7180,15 +7182,15 @@ function loadRawiProfileHadiths(ids, rawiName) {
 
 function getBookCoverUrl(bookName) {
   const map = {
-    "Ṣaḥīḥ al-Bukhārī": "assets/covers/bukhari.jpg?v=307",
-    "Ṣaḥīḥ Muslim": "assets/covers/muslim.jpg?v=307",
-    "Sunan Abī Dāwud": "assets/covers/abidawud.jpg?v=307",
-    "Jāmi‘ at-Tirmidhī": "assets/covers/tirmidzi.jpg?v=307",
-    "Sunan an-Nasā’ī": "assets/covers/nasai.jpg?v=307",
-    "Sunan Ibn Mājah": "assets/covers/ibnumajah.jpg?v=307",
-    "Muwaṭṭa’ Mālik": "assets/covers/muwatta.jpg?v=307",
-    "Musnad Aḥmad": "assets/covers/ahmad.jpg?v=307",
-    "Sunan ad-Dārimī": "assets/covers/darimi.jpg?v=307"
+    "Ṣaḥīḥ al-Bukhārī": "assets/covers/bukhari.jpg?v=308",
+    "Ṣaḥīḥ Muslim": "assets/covers/muslim.jpg?v=308",
+    "Sunan Abī Dāwud": "assets/covers/abidawud.jpg?v=308",
+    "Jāmi‘ at-Tirmidhī": "assets/covers/tirmidzi.jpg?v=308",
+    "Sunan an-Nasā’ī": "assets/covers/nasai.jpg?v=308",
+    "Sunan Ibn Mājah": "assets/covers/ibnumajah.jpg?v=308",
+    "Muwaṭṭa’ Mālik": "assets/covers/muwatta.jpg?v=308",
+    "Musnad Aḥmad": "assets/covers/ahmad.jpg?v=308",
+    "Sunan ad-Dārimī": "assets/covers/darimi.jpg?v=308"
   };
   return map[bookName] || "";
 }
@@ -7360,16 +7362,14 @@ function renderJelajah() {
               <div class="mushannif-icon">
                 <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/></svg>
               </div>
-              <div>
-                <div class="mushannif-card-title">Tarājim al-A’immah · Biografi Mushannif</div>
-                <div class="mushannif-card-sub">${escapeHtml(dBookInfo.desc)}</div>
-              </div>
+              <div class="mushannif-card-title">Tarājim al-A’immah · Biografi Mushannif</div>
             </div>
             <button type="button" class="mushannif-toggle-btn" id="mushannif-toggle-btn">
               <span id="mushannif-toggle-txt">Detail Biografi</span>
               <svg id="mushannif-chevron" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 12 15 18 9"/></svg>
             </button>
           </div>
+          <div class="mushannif-card-sub" onclick="toggleMushannifBio()">${escapeHtml(dBookInfo.desc)}</div>
           <div id="mushannif-collapsible" style="display:none;" class="mushannif-collapsible">
             <div id="book-imam-bio"></div>
           </div>
@@ -7977,6 +7977,19 @@ function getBabIndoHint(arTitle) {
     ['الجنه', 'Surga & Kenikmatannya'],
     ['الحروف', 'Huruf & Qira’at Al-Qur’an'],
     ['الحمام', 'Adab Pemandian'],
+    ['بدء الوحي', 'Permulaan Wahyu'],
+    ['الوضوء', 'Wudhu & Bersuci'],
+    ['الاستسقاء', 'Shalat Istisqa (Meminta Hujan)'],
+    ['الجنائز', 'Pengurusan Jenazah'],
+    ['فضائل المدينه', 'Keutamaan Kota Madinah'],
+    ['المغازي', 'Peperangan & Ekspedisi Nabi ﷺ'],
+    ['التفسير', 'Tafsir Al-Qur’an'],
+    ['الرقاق', 'Kelembutan Hati & Zuhud'],
+    ['الفتن', 'Fitnah & Tanda Kiamat'],
+    ['الاحكام', 'Hukum & Peradilan'],
+    ['التمني', 'Harapan & Angan-Angan'],
+    ['الاعتصام', 'Berpegang Teguh pada Kitab & Sunnah'],
+    ['التوحيد', 'Tauhid & Keesaan Allah'],
     ['الخاتم', 'Cincin & Stempel Nabi ﷺ'],
     ['الخيل', 'Kuda & Perlengkapan Jihad'],
     ['الدعاء', 'Doa & Dzikir'],
@@ -11081,7 +11094,7 @@ function groupHadithsByBook() {
 // INDEXEDDB DATABASE CACHING & PROGRESSIVE LOADING LOGIC
 // ==========================================================================
 const DB_NAME = 'saung_hadis_offline_db';
-const DB_VERSION = 84;
+const DB_VERSION = 85;
 const STORE_NAME = 'hadis_store';
 
 function openIndexedDB() {
@@ -11379,7 +11392,7 @@ async function loadHadisDatabase() {
   try {
     setLoadProgress(15, "Menghubungkan ke server database...");
     setLoadProgress(40, "Mengambil database hadis (versi ringan)...");
-    const response = await fetch(getAppRoot() + 'hadis_search_index_slim.json?v=307');
+    const response = await fetch(getAppRoot() + 'hadis_search_index_slim.json?v=308');
     if (response.ok) {
       // Use ReadableStream to monitor progress
       const reader = response.body.getReader();
@@ -11469,7 +11482,7 @@ async function loadHadisDatabase() {
   
   setLoadProgress(90, "Memuat berkas cadangan lokal (versi ringan)...");
   const script = document.createElement('script');
-  script.src = getAppRoot() + "hadis_search_index_slim.js?v=307";
+  script.src = getAppRoot() + "hadis_search_index_slim.js?v=308";
   script.onload = () => {
     if (typeof DYNAMIC_HADIS_INDEX !== 'undefined' && Array.isArray(DYNAMIC_HADIS_INDEX) && DYNAMIC_HADIS_INDEX.length > 0) {
       processSearchIndex(DYNAMIC_HADIS_INDEX);

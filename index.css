@@ -3631,14 +3631,14 @@ html.light-theme .kutub-card.kutub-compact .kutub-count {
 .mushannif-card-header {
   display: flex;
   justify-content: space-between;
-  align-items: flex-start;
+  align-items: center;
   gap: 10px;
   cursor: pointer;
 }
 
 .mushannif-header-left {
   display: flex;
-  align-items: flex-start;
+  align-items: center;
   gap: 10px;
   flex: 1;
   min-width: 0;
@@ -3655,7 +3655,6 @@ html.light-theme .kutub-card.kutub-compact .kutub-count {
   align-items: center;
   justify-content: center;
   flex-shrink: 0;
-  margin-top: 2px;
 }
 
 .mushannif-card-title {
@@ -3663,13 +3662,14 @@ html.light-theme .kutub-card.kutub-compact .kutub-count {
   font-weight: 700;
   color: var(--studio-primary);
   line-height: 1.35;
-  margin-bottom: 3px;
 }
 
 .mushannif-card-sub {
-  font-size: 12.5px;
-  color: var(--studio-muted);
-  line-height: 1.5;
+  font-size: 13px;
+  color: var(--studio-secondary);
+  line-height: 1.6;
+  margin-top: 10px;
+  cursor: pointer;
 }
 
 .mushannif-toggle-btn {
