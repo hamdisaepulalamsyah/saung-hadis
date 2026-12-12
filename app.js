@@ -486,13 +486,10 @@ function cleanRawiName(nameTr, nameAr) {
 function namaDalamAr(nama) {
   const s = String(nama || '').trim();
   if (/رسول|نبي|صلى الله عليه وسلم/i.test(s)) return 'الرسول محمد ﷺ';
-  let inti = s.replace(/\s+(?:بن|ابن|بنت)\s+.*$/i, '').trim();
-  const tokens = (inti || s).split(/\s+/);
-  if (tokens.length > 2 && (tokens[0] === 'أبو' || tokens[0] === 'أبي' || tokens[0] === 'أبا' || tokens[0] === 'أم' || tokens[0] === 'عبد')) {
-    inti = tokens.slice(0, 2).join(' ');
-  }
-  const pakai = inti || s;
-  return pakai.length > 20 ? pakai.slice(0, 19) + '…' : pakai;
+  if (s.length <= 32) return s;
+  const parts = s.split(/\s+(?=بن\b|ابن\b|بنت\b)/i);
+  const pakai = parts.slice(0, 3).join(' ').trim() || s;
+  return pakai.length > 34 ? pakai.slice(0, 33) + '…' : pakai;
 }
 
 // Registry pohon untuk re-render instan saat toggle bahasa diklik
@@ -895,7 +892,7 @@ async function ensureBabDbLoaded() {
       console.warn('[ensureBabDbLoaded] IndexedDB read err:', cErr);
     }
     try {
-      const res = await fetch(getAppRoot() + 'etalase/bab.json?v=315');
+      const res = await fetch(getAppRoot() + 'etalase/bab.json?v=316');
       if (res.ok) {
         BAB_DB = await res.json();
         try { saveBabDbToIndexedDB(BAB_DB); } catch (sErr) {}
@@ -984,7 +981,7 @@ function initSearchWorker() {
   if (typeof Worker === 'undefined') return;
   try {
     if (searchWorker) return;
-    searchWorker = new Worker(getAppRoot() + 'searchWorker.js?v=315');
+    searchWorker = new Worker(getAppRoot() + 'searchWorker.js?v=316');
     searchWorker.onmessage = function(event) {
       const data = event.data;
       if (!data) return;
@@ -1936,7 +1933,7 @@ function loadChunkScript(chunkIdx) {
       return;
     }
     const script = document.createElement('script');
-    script.src = `${getAppRoot()}chunks/chunk_${chunkIdx}.js?v=315`;
+    script.src = `${getAppRoot()}chunks/chunk_${chunkIdx}.js?v=316`;
     
     const timeoutId = setTimeout(() => {
       script.onload = null;
@@ -2016,7 +2013,7 @@ async function ensureHadithDetails(h) {
         // tidak boleh langsung digugurkan (dulu 1,5s → sering "Gagal memuat detail")
         const controller = new AbortController();
         const timeoutId = setTimeout(() => controller.abort(), 10000);
-        const response = await fetch(`${getAppRoot()}chunks/chunk_${chunkIdx}.json?v=315`, {
+        const response = await fetch(`${getAppRoot()}chunks/chunk_${chunkIdx}.json?v=316`, {
           signal: controller.signal
         });
         clearTimeout(timeoutId);
@@ -2176,7 +2173,7 @@ function ensureFtsIndexLoaded() {
   if (HADIS_FTS_LOADING) return HADIS_FTS_LOADING;
   HADIS_FTS_LOADING = new Promise((resolve) => {
     const script = document.createElement('script');
-    script.src = getAppRoot() + 'hadis_search_fts.js?v=315';
+    script.src = getAppRoot() + 'hadis_search_fts.js?v=316';
     script.onload = () => {
       HADIS_FTS = (typeof window !== 'undefined' && window.HADIS_FTS) ? window.HADIS_FTS : null;
       console.log('Index teks-penuh dimuat:', HADIS_FTS ? Object.keys(HADIS_FTS).length : 0, 'hadits');
@@ -2651,6 +2648,31 @@ function bangunPohonTasyjir(chainUtama, cabangList, mukhrijList) {
     });
   });
 
+  // ---- 6b. Urutkan simpul per tingkat berdasar posisi induk (barycenter) ----
+  // Meminimalkan garis saling menyilang (edge crossings) antar cabang.
+  for (let t = 1; t <= tingkatMaks; t++) {
+    const prevRow = tingkat[t - 1] || [];
+    const prevIdxMap = new Map();
+    prevRow.forEach((pNode, idx) => prevIdxMap.set(pNode.kunci, idx));
+    const curRow = tingkat[t] || [];
+    const parentIndices = new Map();
+    curRow.forEach(s => parentIndices.set(s.kunci, []));
+    busur.forEach(b => {
+      if (b.ke.tingkat === t && b.dari.tingkat === t - 1 && prevIdxMap.has(b.dari.kunci)) {
+        const arr = parentIndices.get(b.ke.kunci);
+        if (arr) arr.push(prevIdxMap.get(b.dari.kunci));
+      }
+    });
+    curRow.sort((a, b) => {
+      const pa = parentIndices.get(a.kunci) || [];
+      const pb = parentIndices.get(b.kunci) || [];
+      const avgA = pa.length ? pa.reduce((x, y) => x + y, 0) / pa.length : 999;
+      const avgB = pb.length ? pb.reduce((x, y) => x + y, 0) / pb.length : 999;
+      if (Math.abs(avgA - avgB) > 0.05) return avgA - avgB;
+      return b.jalur.size - a.jalur.size;
+    });
+  }
+
   // ---- 7. Ringkas Titik Temu (Madār as-Sanad) -------------------------------
   const titikTemu = [];
   tingkat.forEach(baris => baris.forEach(s => {
@@ -2693,14 +2715,15 @@ function gambarPohonTasyjir(pohon, langMode = null) {
 
   // Nama kini ditulis DI DALAM simpul (kotak membulat berisi nama), bukan lagi
   // sebagai label di bawahnya.
-  const GAP_X = 26;                  // sela antar tepi simpul (kiri-kanan)
-  const GAP_Y = 72;                  // jarak antar tingkat (pusat ke pusat)
-  const TINGGI_SIMPUL = 38;          // tinggi simpul seragam (semua sama)
-  const PAD = 38;
+  const GAP_X = 30;                  // sela antar tepi simpul (kiri-kanan)
+  const GAP_Y = 82;                  // jarak antar tingkat (pusat ke pusat) lebih lega
+  const TINGGI_SIMPUL = 40;          // tinggi simpul seragam
+  const PAD = 46;
+  const PAD_LEFT = 76;               // ruang kiri untuk label Tabaqah (Nabi / Sahabat / T2.. / Mukharrij)
   const MAX_SIMPUL_TINGKAT = 6;      // batasi agar tidak melebar & tetap terbaca
   const FS_NAMA = isAr ? 13.5 : 12.5; // ukuran font nama di dalam simpul
   const PAD_NAMA = isAr ? 20 : 22;   // ruang kiri-kanan nama di dalam simpul
-  const LEBAR_MIN = isAr ? 58 : 54;  // lebar minimum simpul
+  const LEBAR_MIN = isAr ? 64 : 60;  // lebar minimum simpul
 
   // Lebar perkiraan sebuah teks pada ukuran font tertentu.
   // Faktor rata-rata: Arab 0,65, Latin 0,58
@@ -2745,21 +2768,25 @@ function gambarPohonTasyjir(pohon, langMode = null) {
     if (lebar > tingkatTerlebar) tingkatTerlebar = lebar;
   });
 
-  const W = Math.max(520, PAD * 2 + tingkatTerlebar);
+  const W = Math.max(560, PAD_LEFT + PAD + tingkatTerlebar);
   const H = PAD * 2 + (pohon.tingkat.length - 1) * GAP_Y + TINGGI_SIMPUL;
 
   // Posisi tiap simpul: {x, y} per (tingkat, kunci).
   const posisi = new Map();
+  const rowBounds = [];
   pohon.tingkat.forEach((baris, t) => {
     const tampil = baris.slice(0, MAX_SIMPUL_TINGKAT);
     const n = tampil.length || 1;
     const lebarTotal = tampil.reduce((a, s) => a + lebarSimpul(s), 0) + Math.max(0, n - 1) * GAP_X;
-    let x = (W - lebarTotal) / 2;
+    const availW = W - PAD_LEFT - PAD;
+    let x = PAD_LEFT + Math.max(0, (availW - lebarTotal) / 2);
+    const minX = x;
     tampil.forEach((s) => {
       const lebar = lebarSimpul(s);
       posisi.set(t + '|' + s.kunci, { x: x + lebar / 2, y: PAD + t * GAP_Y + TINGGI_SIMPUL / 2, lebar });
       x += lebar + GAP_X;
     });
+    rowBounds[t] = { minX, maxX: x - GAP_X };
   });
 
   // ---- warna per CABANG ----
@@ -2773,21 +2800,48 @@ function gambarPohonTasyjir(pohon, langMode = null) {
   ];
   const warnaJalur = (idx) => PALET_JALUR[idx % PALET_JALUR.length];
 
-  // ---- garis (siku / ortogonal) ----
+  // ---- garis (kurva Bézier halus anti-tumpang-tindih & anti-tembus simpul) ----
   let garis = '';
+  const drawnEdges = new Set();
   pohon.busur.forEach(b => {
+    const edgeKey = `${b.dari.tingkat}|${b.dari.kunci}->${b.ke.tingkat}|${b.ke.kunci}`;
+    if (drawnEdges.has(edgeKey) && b.mode !== 'utama') return;
+    drawnEdges.add(edgeKey);
     const p1 = posisi.get(b.dari.tingkat + '|' + b.dari.kunci);
     const p2 = posisi.get(b.ke.tingkat + '|' + b.ke.kunci);
     if (!p1 || !p2) return;
     const y1 = p1.y + TINGGI_SIMPUL / 2;   // bawah simpul atas
     const y2 = p2.y - TINGGI_SIMPUL / 2;   // atas simpul bawah
-    const yTengah = (y1 + y2) / 2;         // titik belok
-    const w = b.mode === 'utama' ? 2.2 : 1.6;
-    const op = b.mode === 'utama' ? 0.9 : 0.65;
+    const w = b.mode === 'utama' ? 2.4 : 1.7;
+    const op = b.mode === 'utama' ? 0.92 : 0.7;
     const wrn = warnaJalur(b.jalur);
-    const d = Math.abs(p1.x - p2.x) < 0.5
-      ? `M${p1.x.toFixed(1)},${y1.toFixed(1)} L${p2.x.toFixed(1)},${y2.toFixed(1)}`
-      : `M${p1.x.toFixed(1)},${y1.toFixed(1)} L${p1.x.toFixed(1)},${yTengah.toFixed(1)} L${p2.x.toFixed(1)},${yTengah.toFixed(1)} L${p2.x.toFixed(1)},${y2.toFixed(1)}`;
+    const laneOffset = ((b.jalur % 5) - 2) * 3.5;
+    const levelDiff = b.ke.tingkat - b.dari.tingkat;
+
+    let d = '';
+    if (levelDiff > 1) {
+      // Lewati tingkat perantara melalui kanal luar agar garis tidak menembus kotak perawi lain
+      const goRight = (p1.x + p2.x) / 2 >= (PAD_LEFT + (W - PAD_LEFT - PAD) / 2);
+      let channelX = goRight ? p1.x : p1.x;
+      for (let tt = b.dari.tingkat + 1; tt < b.ke.tingkat; tt++) {
+        const rb = rowBounds[tt];
+        if (rb) {
+          channelX = goRight
+            ? Math.max(channelX, rb.maxX + 18 + (b.jalur % 3) * 6)
+            : Math.min(channelX, rb.minX - 18 - (b.jalur % 3) * 6);
+        }
+      }
+      channelX = Math.max(PAD_LEFT - 10, Math.min(W - 14, channelX));
+      const cy1 = y1 + 26;
+      const cy2 = y2 - 26;
+      d = `M${p1.x.toFixed(1)},${y1.toFixed(1)} C${p1.x.toFixed(1)},${cy1.toFixed(1)} ${channelX.toFixed(1)},${cy1.toFixed(1)} ${channelX.toFixed(1)},${((y1 + y2) / 2).toFixed(1)} S${p2.x.toFixed(1)},${cy2.toFixed(1)} ${p2.x.toFixed(1)},${y2.toFixed(1)}`;
+    } else if (Math.abs(p1.x - p2.x) < 1) {
+      d = `M${p1.x.toFixed(1)},${y1.toFixed(1)} L${p2.x.toFixed(1)},${y2.toFixed(1)}`;
+    } else {
+      const cy1 = y1 + (y2 - y1) * 0.48 + laneOffset;
+      const cy2 = y1 + (y2 - y1) * 0.52 + laneOffset;
+      d = `M${p1.x.toFixed(1)},${y1.toFixed(1)} C${p1.x.toFixed(1)},${cy1.toFixed(1)} ${p2.x.toFixed(1)},${cy2.toFixed(1)} ${p2.x.toFixed(1)},${y2.toFixed(1)}`;
+    }
     garis += `<path d="${d}" fill="none" stroke="${wrn}" stroke-width="${w}" stroke-opacity="${op}" stroke-linecap="round" stroke-linejoin="round"/>`;
   });
 
@@ -2854,15 +2908,25 @@ function gambarPohonTasyjir(pohon, langMode = null) {
         `<text x="${x.toFixed(1)}" y="${(y + yOffset).toFixed(1)}" text-anchor="middle" font-size="${FS_NAMA}" font-family="${fontFam}" font-weight="${isImam || isTemu || isNabi ? 700 : 500}" fill="${warnaTeks}" dir="${isAr ? 'rtl' : 'ltr'}">${escapeHtml(teksSimpul)}</text>` +
         `</g>`;
 
-      // Lencana jumlah jalur
+      // Lencana jumlah jalur / Poros Madār
       if (isTemu) {
-        const bx = (x + lebar / 2 - 2).toFixed(1), by = (y - TINGGI_SIMPUL / 2 + 2).toFixed(1);
-        simpul += `<circle cx="${bx}" cy="${by}" r="8.5" fill="var(--studio-surface)" stroke="${tepi}" stroke-width="1.8"/>` +
-          `<text x="${bx}" y="${(Number(by) + 3.6).toFixed(1)}" text-anchor="middle" font-size="10.5" font-weight="800" fill="var(--studio-primary)">${jml}</text>`;
+        const isPorosUtama = jml >= 3;
+        const badgeText = isPorosUtama ? `Poros ×${jml}` : `×${jml}`;
+        const bw = isPorosUtama ? 54 : 26;
+        const bx = (x + lebar / 2 - bw / 2 - 4).toFixed(1);
+        const by = (y - TINGGI_SIMPUL / 2 - 2).toFixed(1);
+        const bFill = isPorosUtama ? 'var(--studio-gold)' : 'var(--studio-surface)';
+        const bTxt = isPorosUtama ? 'var(--studio-bg)' : 'var(--studio-primary)';
+        const bStroke = isPorosUtama ? 'var(--studio-gold)' : tepi;
+        simpul += `<rect x="${(Number(bx) - bw / 2).toFixed(1)}" y="${(Number(by) - 8).toFixed(1)}" width="${bw}" height="16" rx="8" fill="${bFill}" stroke="${bStroke}" stroke-width="1.5"/>` +
+          `<text x="${bx}" y="${(Number(by) + 3.5).toFixed(1)}" text-anchor="middle" font-size="9.5" font-weight="800" fill="${bTxt}">${badgeText}</text>`;
       }
     });
-    // penanda tingkat di sisi kiri
-    simpul += `<text x="8" y="${(PAD + t * GAP_Y + TINGGI_SIMPUL / 2 + 4).toFixed(1)}" font-size="11.5" fill="var(--studio-muted)" opacity="0.75">T${t}</text>`;
+    // penanda tingkat generasi di sisi kiri sesuai ilmu hadis
+    const tabLabel = t === 0 ? 'Nabi ﷺ'
+      : (t === 1 ? 'Ṣaḥābat'
+        : (t === pohon.tingkat.length - 1 && baris.some(x => x.imam) ? 'Mukharrij' : `T${t}`));
+    simpul += `<text x="10" y="${(PAD + t * GAP_Y + TINGGI_SIMPUL / 2 + 4).toFixed(1)}" font-size="11" font-weight="600" fill="var(--studio-muted)" opacity="0.82">${tabLabel}</text>`;
   });
 
   const lebih = kolomMaks > MAX_SIMPUL_TINGKAT
@@ -2979,7 +3043,7 @@ let currentRawiModalReq = 0;
 function ensureJarhPetaLoaded() {
   if (JARH_PETA) return Promise.resolve(JARH_PETA);
   if (JARH_PETA_LOADING) return JARH_PETA_LOADING;
-  JARH_PETA_LOADING = fetch(`${getAppRoot()}chunks/jarh_peta.json?v=315`)
+  JARH_PETA_LOADING = fetch(`${getAppRoot()}chunks/jarh_peta.json?v=316`)
     .then(r => {
       if (!r.ok) throw new Error("Gagal mengunduh peta Jarh");
       return r.json();
@@ -5299,7 +5363,7 @@ function buildCardDetailContent(h, q = "") {
                   return `<button type="button" class="tasyjir-madar-pill ${isUtama ? 'is-utama' : ''}" onclick="event.stopPropagation(); openRawiInExplorer('${escapeJsString(tm.nama)}')" title="Telusuri biografi dan riwayat perawi ini">
                     <span class="madar-dot"></span>
                     <span class="madar-name">${escapeHtml(tm.nama)}</span>
-                    <span class="madar-count">${tm.jumlahJalur} jalur · T${tm.tingkat}</span>
+                    <span class="madar-count">${isUtama ? 'Poros Utama' : 'Titik Temu'} · ${tm.jumlahJalur} jalur · T${tm.tingkat}</span>
                   </button>`;
                 }).join('')}
               </div>
@@ -6802,7 +6866,7 @@ function ensureRawiBiosLoaded() {
   if (RAWI_BIOS_LOADING) return RAWI_BIOS_LOADING;
   RAWI_BIOS_LOADING = new Promise((resolve) => {
     const s = document.createElement('script');
-    s.src = getAppRoot() + 'rawi_bios.js?v=315';
+    s.src = getAppRoot() + 'rawi_bios.js?v=316';
     s.onload = () => {
       RAWI_BIOS = (typeof window !== 'undefined' && (window.RAWI_BIOS || window.RAWI_BIOS_DATA))
         ? (window.RAWI_BIOS || window.RAWI_BIOS_DATA) : null;
@@ -6848,7 +6912,7 @@ function ensureRawiIndexLoaded() {
   if (RAWI_INDEX) return Promise.resolve();
   return new Promise((resolve, reject) => {
     const s = document.createElement('script');
-    s.src = getAppRoot() + 'rawi_index_compact.js?v=315';
+    s.src = getAppRoot() + 'rawi_index_compact.js?v=316';
     s.onload = () => {
       RAWI_INDEX = (typeof RAWI_INDEX_COMPACT !== 'undefined')
         ? RAWI_INDEX_COMPACT
@@ -7409,7 +7473,7 @@ function loadRawiProfileHadiths(ids, rawiName) {
   loadingEl.style.display = 'block';
   const chunkPromises = ids.slice(0, 40).map(id => {
     const ci = Math.floor((id - 1) / 500);
-    const url = `${getAppRoot()}chunks/chunk_${ci}.json?v=315`;
+    const url = `${getAppRoot()}chunks/chunk_${ci}.json?v=316`;
     return fetch(url).then(r => r.json()).then(arr => {
       const found = arr.find(x => x.id === id);
       if (!found) return null;
@@ -7442,15 +7506,15 @@ function loadRawiProfileHadiths(ids, rawiName) {
 
 function getBookCoverUrl(bookName) {
   const map = {
-    "Ṣaḥīḥ al-Bukhārī": "assets/covers/bukhari.jpg?v=315",
-    "Ṣaḥīḥ Muslim": "assets/covers/muslim.jpg?v=315",
-    "Sunan Abī Dāwud": "assets/covers/abidawud.jpg?v=315",
-    "Jāmi‘ at-Tirmidhī": "assets/covers/tirmidzi.jpg?v=315",
-    "Sunan an-Nasā’ī": "assets/covers/nasai.jpg?v=315",
-    "Sunan Ibn Mājah": "assets/covers/ibnumajah.jpg?v=315",
-    "Muwaṭṭa’ Mālik": "assets/covers/muwatta.jpg?v=315",
-    "Musnad Aḥmad": "assets/covers/ahmad.jpg?v=315",
-    "Sunan ad-Dārimī": "assets/covers/darimi.jpg?v=315"
+    "Ṣaḥīḥ al-Bukhārī": "assets/covers/bukhari.jpg?v=316",
+    "Ṣaḥīḥ Muslim": "assets/covers/muslim.jpg?v=316",
+    "Sunan Abī Dāwud": "assets/covers/abidawud.jpg?v=316",
+    "Jāmi‘ at-Tirmidhī": "assets/covers/tirmidzi.jpg?v=316",
+    "Sunan an-Nasā’ī": "assets/covers/nasai.jpg?v=316",
+    "Sunan Ibn Mājah": "assets/covers/ibnumajah.jpg?v=316",
+    "Muwaṭṭa’ Mālik": "assets/covers/muwatta.jpg?v=316",
+    "Musnad Aḥmad": "assets/covers/ahmad.jpg?v=316",
+    "Sunan ad-Dārimī": "assets/covers/darimi.jpg?v=316"
   };
   return map[bookName] || "";
 }
@@ -11365,7 +11429,7 @@ function groupHadithsByBook() {
 // INDEXEDDB DATABASE CACHING & PROGRESSIVE LOADING LOGIC
 // ==========================================================================
 const DB_NAME = 'saung_hadis_offline_db';
-const DB_VERSION = 92;
+const DB_VERSION = 93;
 const STORE_NAME = 'hadis_store';
 
 function openIndexedDB() {
@@ -11663,7 +11727,7 @@ async function loadHadisDatabase() {
   try {
     setLoadProgress(15, "Menghubungkan ke server database...");
     setLoadProgress(40, "Mengambil database hadis (versi ringan)...");
-    const response = await fetch(getAppRoot() + 'hadis_search_index_slim.json?v=315');
+    const response = await fetch(getAppRoot() + 'hadis_search_index_slim.json?v=316');
     if (response.ok) {
       // Use ReadableStream to monitor progress
       const reader = response.body.getReader();
@@ -11753,7 +11817,7 @@ async function loadHadisDatabase() {
   
   setLoadProgress(90, "Memuat berkas cadangan lokal (versi ringan)...");
   const script = document.createElement('script');
-  script.src = getAppRoot() + "hadis_search_index_slim.js?v=315";
+  script.src = getAppRoot() + "hadis_search_index_slim.js?v=316";
   script.onload = () => {
     if (typeof DYNAMIC_HADIS_INDEX !== 'undefined' && Array.isArray(DYNAMIC_HADIS_INDEX) && DYNAMIC_HADIS_INDEX.length > 0) {
       processSearchIndex(DYNAMIC_HADIS_INDEX);
