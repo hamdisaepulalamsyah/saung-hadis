@@ -895,7 +895,7 @@ async function ensureBabDbLoaded() {
       console.warn('[ensureBabDbLoaded] IndexedDB read err:', cErr);
     }
     try {
-      const res = await fetch(getAppRoot() + 'etalase/bab.json?v=309');
+      const res = await fetch(getAppRoot() + 'etalase/bab.json?v=310');
       if (res.ok) {
         BAB_DB = await res.json();
         try { saveBabDbToIndexedDB(BAB_DB); } catch (sErr) {}
@@ -984,7 +984,7 @@ function initSearchWorker() {
   if (typeof Worker === 'undefined') return;
   try {
     if (searchWorker) return;
-    searchWorker = new Worker(getAppRoot() + 'searchWorker.js?v=309');
+    searchWorker = new Worker(getAppRoot() + 'searchWorker.js?v=310');
     searchWorker.onmessage = function(event) {
       const data = event.data;
       if (!data) return;
@@ -1936,7 +1936,7 @@ function loadChunkScript(chunkIdx) {
       return;
     }
     const script = document.createElement('script');
-    script.src = `${getAppRoot()}chunks/chunk_${chunkIdx}.js?v=309`;
+    script.src = `${getAppRoot()}chunks/chunk_${chunkIdx}.js?v=310`;
     
     const timeoutId = setTimeout(() => {
       script.onload = null;
@@ -2016,7 +2016,7 @@ async function ensureHadithDetails(h) {
         // tidak boleh langsung digugurkan (dulu 1,5s → sering "Gagal memuat detail")
         const controller = new AbortController();
         const timeoutId = setTimeout(() => controller.abort(), 10000);
-        const response = await fetch(`${getAppRoot()}chunks/chunk_${chunkIdx}.json?v=309`, {
+        const response = await fetch(`${getAppRoot()}chunks/chunk_${chunkIdx}.json?v=310`, {
           signal: controller.signal
         });
         clearTimeout(timeoutId);
@@ -2176,7 +2176,7 @@ function ensureFtsIndexLoaded() {
   if (HADIS_FTS_LOADING) return HADIS_FTS_LOADING;
   HADIS_FTS_LOADING = new Promise((resolve) => {
     const script = document.createElement('script');
-    script.src = getAppRoot() + 'hadis_search_fts.js?v=309';
+    script.src = getAppRoot() + 'hadis_search_fts.js?v=310';
     script.onload = () => {
       HADIS_FTS = (typeof window !== 'undefined' && window.HADIS_FTS) ? window.HADIS_FTS : null;
       console.log('Index teks-penuh dimuat:', HADIS_FTS ? Object.keys(HADIS_FTS).length : 0, 'hadits');
@@ -2967,7 +2967,7 @@ let currentRawiModalReq = 0;
 function ensureJarhPetaLoaded() {
   if (JARH_PETA) return Promise.resolve(JARH_PETA);
   if (JARH_PETA_LOADING) return JARH_PETA_LOADING;
-  JARH_PETA_LOADING = fetch(`${getAppRoot()}chunks/jarh_peta.json?v=309`)
+  JARH_PETA_LOADING = fetch(`${getAppRoot()}chunks/jarh_peta.json?v=310`)
     .then(r => {
       if (!r.ok) throw new Error("Gagal mengunduh peta Jarh");
       return r.json();
@@ -5246,6 +5246,25 @@ function buildCardDetailContent(h, q = "") {
               : `Tasyjir ini digambar dari <strong>jalur sanad yang tersedia di korpus Saung Hadis</strong> saja. Dataset ini belum memetakan seluruh jalur per kitab di luar korpus.<br><span class="tasyjir-disclaimer-note"><em>Catatan Metodologi:</em> Persimpangan jalur merupakan titik temu struktural data riwayat paralel (common link candidate), bukan hukum mutlak autentisitas hadis.</span>`)
           : `Bagan ini menggambarkan <strong>mata rantai ketersambungan sanad (ittiṣāl)</strong> riwayat hadis ini secara vertikal dari Rasulullah ﷺ hingga Imam Penyusun Kitab (Mushannif). Ketuk simpul nama perawi untuk menelaah biografi dan derajat Jarḥ wa Ta‘dīl.`;
 
+        const madarHtml = (pohon.titikTemu && pohon.titikTemu.length > 0)
+          ? `<div class="tasyjir-madar-box">
+              <div class="tasyjir-madar-head">
+                <span class="tasyjir-madar-title">Kandidat Titik Temu Sanad (Madār al-Isnād)</span>
+                <span class="tasyjir-madar-meta">${pohon.jumlahJalur} Jalur · ${pohon.jumlahTingkat} Tingkat</span>
+              </div>
+              <div class="tasyjir-madar-pills">
+                ${pohon.titikTemu.slice(0, 6).map(tm => {
+                  const isUtama = tm.jenis === 'utama';
+                  return `<button type="button" class="tasyjir-madar-pill ${isUtama ? 'is-utama' : ''}" onclick="event.stopPropagation(); openRawiInExplorer('${escapeJsString(tm.nama)}')" title="Telusuri biografi dan riwayat perawi ini">
+                    <span class="madar-dot"></span>
+                    <span class="madar-name">${escapeHtml(tm.nama)}</span>
+                    <span class="madar-count">${tm.jumlahJalur} jalur · T${tm.tingkat}</span>
+                  </button>`;
+                }).join('')}
+              </div>
+            </div>`
+          : '';
+
         blokTasyjir = `
           <div class="tasyjir-blok">
             <div class="tasyjir-judul">
@@ -5253,6 +5272,7 @@ function buildCardDetailContent(h, q = "") {
               <span class="tasyjir-sub">${subJudul}</span>
             </div>
             ${svgPohon}
+            ${madarHtml}
             <div class="tasyjir-catatan-jujur">
               ${catatanJujur}
             </div>
@@ -5355,7 +5375,7 @@ function buildCardDetailContent(h, q = "") {
         const arPreview = arWords.length > 12 ? arWords.slice(0, 12).join(" ") + " …" : (ph.arabic || "");
 
         return `
-          <div class="mukhrij-item clickable-mukhrij takhrij-row takhrij-hitung-card" onclick="event.stopPropagation(); openHadithFromJelajah('${ph.id}', false)">
+          <div class="mukhrij-item clickable-mukhrij takhrij-row takhrij-hitung-card" data-chain="${chainKey}" onclick="event.stopPropagation(); openHadithFromJelajah('${ph.id}', false)">
             <div class="takhrij-hitung-head">
               <strong class="takhrij-book-title">${otherBook}${noLabel}</strong>
               <div class="takhrij-action-controls-wrap">
@@ -5398,6 +5418,18 @@ function buildCardDetailContent(h, q = "") {
           </div>
         </div>` : '';
 
+    const cntMutabaah = parallel.filter(p => (p.chain || (p.tipe === 'sesumber' ? 'sesumber' : 'syahid')) === 'mutabaah').length;
+    const cntSyahid = parallel.filter(p => (p.chain || (p.tipe === 'sesumber' ? 'sesumber' : 'syahid')) === 'syahid').length;
+    const cntSesumber = parallel.filter(p => (p.chain || (p.tipe === 'sesumber' ? 'sesumber' : 'syahid')) === 'sesumber').length;
+    const activeTypesCount = (cntMutabaah > 0 ? 1 : 0) + (cntSyahid > 0 ? 1 : 0) + (cntSesumber > 0 ? 1 : 0);
+    const takhrijFilterBar = activeTypesCount > 1 ? `
+      <div class="takhrij-filter-row" role="group" aria-label="Filter jenis riwayat paralel">
+        <button type="button" class="takhrij-filter-chip active" onclick="filterTakhrijCards(this, 'all')">Semua (${parallel.length})</button>
+        ${cntMutabaah > 0 ? `<button type="button" class="takhrij-filter-chip" onclick="filterTakhrijCards(this, 'mutabaah')">Mutāba‘ah (${cntMutabaah})</button>` : ''}
+        ${cntSyahid > 0 ? `<button type="button" class="takhrij-filter-chip" onclick="filterTakhrijCards(this, 'syahid')">Syāhid (${cntSyahid})</button>` : ''}
+        ${cntSesumber > 0 ? `<button type="button" class="takhrij-filter-chip" onclick="filterTakhrijCards(this, 'sesumber')">Sesumber (${cntSesumber})</button>` : ''}
+      </div>` : '';
+
     parallelRiwayatHtml = `
       <div class="takhrij-blok">
         ${blokTasyjir}
@@ -5415,9 +5447,10 @@ function buildCardDetailContent(h, q = "") {
             </span>
           </div>
           <div style="font-size:11.5px; color:var(--studio-muted); margin-bottom:10px; line-height:1.5;">
-            Riwayat pembanding dengan redaksi matan semakna atau dari bab senada pada kitab-kitab hadis induk.
+            Riwayat pembanding dengan redaksi matan semakna (Mutāba‘ah / Syāhid) atau pada kitab induk terkait.
           </div>
-          <div style="display:flex; flex-direction:column; gap:10px;">
+          ${takhrijFilterBar}
+          <div class="takhrij-cards-stack" style="display:flex; flex-direction:column; gap:10px;">
             ${takhrijHitungCardsHtml}
           </div>
         </div>
@@ -5945,6 +5978,17 @@ function bukaTabTakhrij(btn) {
   } catch (e) {
     console.warn('Gagal membuka tab Takhrij:', e);
   }
+}
+
+function filterTakhrijCards(btn, type) {
+  const sec = btn && btn.closest ? btn.closest('.takhrij-seksi-hitung') : null;
+  if (!sec) return;
+  sec.querySelectorAll('.takhrij-filter-chip').forEach(c => c.classList.remove('active'));
+  btn.classList.add('active');
+  sec.querySelectorAll('.takhrij-hitung-card').forEach(card => {
+    const ch = card.getAttribute('data-chain') || '';
+    card.style.display = (type === 'all' || ch === type) ? 'block' : 'none';
+  });
 }
 
 function toggleNuqqadRows(id, btn) {  const moreBox = document.getElementById('nuqqad-more-' + id);
@@ -6670,7 +6714,7 @@ function ensureRawiBiosLoaded() {
   if (RAWI_BIOS_LOADING) return RAWI_BIOS_LOADING;
   RAWI_BIOS_LOADING = new Promise((resolve) => {
     const s = document.createElement('script');
-    s.src = getAppRoot() + 'rawi_bios.js?v=309';
+    s.src = getAppRoot() + 'rawi_bios.js?v=310';
     s.onload = () => {
       RAWI_BIOS = (typeof window !== 'undefined' && (window.RAWI_BIOS || window.RAWI_BIOS_DATA))
         ? (window.RAWI_BIOS || window.RAWI_BIOS_DATA) : null;
@@ -6716,7 +6760,7 @@ function ensureRawiIndexLoaded() {
   if (RAWI_INDEX) return Promise.resolve();
   return new Promise((resolve, reject) => {
     const s = document.createElement('script');
-    s.src = getAppRoot() + 'rawi_index_compact.js?v=309';
+    s.src = getAppRoot() + 'rawi_index_compact.js?v=310';
     s.onload = () => {
       RAWI_INDEX = (typeof RAWI_INDEX_COMPACT !== 'undefined')
         ? RAWI_INDEX_COMPACT
@@ -7168,7 +7212,7 @@ function loadRawiProfileHadiths(ids, rawiName) {
   loadingEl.style.display = 'block';
   const chunkPromises = ids.slice(0, 40).map(id => {
     const ci = Math.floor((id - 1) / 500);
-    const url = `${getAppRoot()}chunks/chunk_${ci}.json?v=309`;
+    const url = `${getAppRoot()}chunks/chunk_${ci}.json?v=310`;
     return fetch(url).then(r => r.json()).then(arr => {
       const found = arr.find(x => x.id === id);
       if (!found) return null;
@@ -7201,15 +7245,15 @@ function loadRawiProfileHadiths(ids, rawiName) {
 
 function getBookCoverUrl(bookName) {
   const map = {
-    "Ṣaḥīḥ al-Bukhārī": "assets/covers/bukhari.jpg?v=309",
-    "Ṣaḥīḥ Muslim": "assets/covers/muslim.jpg?v=309",
-    "Sunan Abī Dāwud": "assets/covers/abidawud.jpg?v=309",
-    "Jāmi‘ at-Tirmidhī": "assets/covers/tirmidzi.jpg?v=309",
-    "Sunan an-Nasā’ī": "assets/covers/nasai.jpg?v=309",
-    "Sunan Ibn Mājah": "assets/covers/ibnumajah.jpg?v=309",
-    "Muwaṭṭa’ Mālik": "assets/covers/muwatta.jpg?v=309",
-    "Musnad Aḥmad": "assets/covers/ahmad.jpg?v=309",
-    "Sunan ad-Dārimī": "assets/covers/darimi.jpg?v=309"
+    "Ṣaḥīḥ al-Bukhārī": "assets/covers/bukhari.jpg?v=310",
+    "Ṣaḥīḥ Muslim": "assets/covers/muslim.jpg?v=310",
+    "Sunan Abī Dāwud": "assets/covers/abidawud.jpg?v=310",
+    "Jāmi‘ at-Tirmidhī": "assets/covers/tirmidzi.jpg?v=310",
+    "Sunan an-Nasā’ī": "assets/covers/nasai.jpg?v=310",
+    "Sunan Ibn Mājah": "assets/covers/ibnumajah.jpg?v=310",
+    "Muwaṭṭa’ Mālik": "assets/covers/muwatta.jpg?v=310",
+    "Musnad Aḥmad": "assets/covers/ahmad.jpg?v=310",
+    "Sunan ad-Dārimī": "assets/covers/darimi.jpg?v=310"
   };
   return map[bookName] || "";
 }
@@ -10576,11 +10620,15 @@ async function openParallelCompare(mainId, otherId) {
   const rawiAwalA = mainHadith.rawi_awal || (mainHadith.sanad && mainHadith.sanad.length > 1 ? mainHadith.sanad[1].name_translit : '-');
   const rawiAwalB = otherHadith.rawi_awal || (otherHadith.sanad && otherHadith.sanad.length > 1 ? otherHadith.sanad[1].name_translit : '-');
   
+  const isSameSahabat = (rawiAwalA !== '-' && rawiAwalB !== '-' && rawiSamePerson(normalizeRawiAwal(rawiAwalA), normalizeRawiAwal(rawiAwalB)));
+  const relLabel = isSameSahabat ? 'Mutāba‘ah (Sahabat Sama)' : 'Syāhid (Sahabat Berbeda)';
+
   bodyEl.innerHTML = `
     <div class="matan-diff-card">
       <div class="matan-diff-stats-bar">
         <div style="display:flex; align-items:center; gap:8px; flex-wrap:wrap;">
-          <span style="font-weight:700; color:var(--studio-primary);">Tingkat Kemiripan Redaksi:</span>
+          <span class="badge badge-kemiripan" style="font-size:10.5px; font-weight:700;">${relLabel}</span>
+          <span style="font-weight:700; color:var(--studio-primary);">Kemiripan Redaksi:</span>
           <span style="font-weight:700; color:var(--studio-accent);">${diff.similarityScore}%</span>
           <span style="color:var(--studio-muted);">(${diff.sameCount} lafaz bersesuaian)</span>
         </div>
@@ -11113,7 +11161,7 @@ function groupHadithsByBook() {
 // INDEXEDDB DATABASE CACHING & PROGRESSIVE LOADING LOGIC
 // ==========================================================================
 const DB_NAME = 'saung_hadis_offline_db';
-const DB_VERSION = 86;
+const DB_VERSION = 87;
 const STORE_NAME = 'hadis_store';
 
 function openIndexedDB() {
@@ -11411,7 +11459,7 @@ async function loadHadisDatabase() {
   try {
     setLoadProgress(15, "Menghubungkan ke server database...");
     setLoadProgress(40, "Mengambil database hadis (versi ringan)...");
-    const response = await fetch(getAppRoot() + 'hadis_search_index_slim.json?v=309');
+    const response = await fetch(getAppRoot() + 'hadis_search_index_slim.json?v=310');
     if (response.ok) {
       // Use ReadableStream to monitor progress
       const reader = response.body.getReader();
@@ -11501,7 +11549,7 @@ async function loadHadisDatabase() {
   
   setLoadProgress(90, "Memuat berkas cadangan lokal (versi ringan)...");
   const script = document.createElement('script');
-  script.src = getAppRoot() + "hadis_search_index_slim.js?v=309";
+  script.src = getAppRoot() + "hadis_search_index_slim.js?v=310";
   script.onload = () => {
     if (typeof DYNAMIC_HADIS_INDEX !== 'undefined' && Array.isArray(DYNAMIC_HADIS_INDEX) && DYNAMIC_HADIS_INDEX.length > 0) {
       processSearchIndex(DYNAMIC_HADIS_INDEX);

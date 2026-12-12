@@ -2681,6 +2681,96 @@ html.light-theme .kutub-card.kutub-compact .kutub-count {
   background: var(--studio-deck);
 }
 
+.tasyjir-madar-box {
+  margin-top: 12px;
+  padding: 12px 14px;
+  border: 1px solid var(--studio-border);
+  border-radius: var(--radius-md);
+  background: var(--studio-surface);
+}
+.tasyjir-madar-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  flex-wrap: wrap;
+  margin-bottom: 9px;
+}
+.tasyjir-madar-title {
+  font-size: 12px;
+  font-weight: 700;
+  color: var(--studio-primary);
+}
+.tasyjir-madar-meta {
+  font-size: 11px;
+  font-weight: 600;
+  color: var(--studio-muted);
+}
+.tasyjir-madar-pills {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 7px;
+}
+.tasyjir-madar-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 5px 10px;
+  border-radius: 999px;
+  border: 1px solid var(--studio-border);
+  background: var(--studio-deck);
+  color: var(--studio-primary);
+  font-size: 11.5px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: border-color 0.15s ease, background 0.15s ease;
+}
+.tasyjir-madar-pill:hover {
+  border-color: var(--studio-accent);
+  background: var(--studio-accent-subtle);
+}
+.tasyjir-madar-pill.is-utama {
+  border-color: var(--studio-accent-border);
+}
+.tasyjir-madar-pill .madar-dot {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: var(--studio-accent);
+  flex-shrink: 0;
+}
+.tasyjir-madar-pill .madar-count {
+  font-size: 10.5px;
+  color: var(--studio-muted);
+  font-weight: 500;
+}
+.takhrij-filter-row {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  flex-wrap: wrap;
+  margin-bottom: 12px;
+}
+.takhrij-filter-chip {
+  padding: 5px 11px;
+  border-radius: 999px;
+  border: 1px solid var(--studio-border);
+  background: var(--studio-surface);
+  color: var(--studio-secondary);
+  font-size: 11.5px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.15s ease;
+}
+.takhrij-filter-chip:hover {
+  border-color: var(--studio-accent);
+  color: var(--studio-primary);
+}
+.takhrij-filter-chip.active {
+  background: var(--studio-accent);
+  border-color: var(--studio-accent);
+  color: #ffffff;
+}
 .tasyjir-legenda {
   display: flex;
   flex-wrap: wrap;
