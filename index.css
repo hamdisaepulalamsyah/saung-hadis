@@ -3690,10 +3690,11 @@ html.light-theme .kutub-card.kutub-compact .kutub-count {
 }
 
 .mushannif-source-note {
-  margin-top: 10px;
-  padding-top: 8px;
+  margin-top: 12px;
+  padding: 10px 4px 2px;
   border-top: 1px solid var(--studio-border);
-  font-size: 11px;
+  font-size: 11.5px;
+  line-height: 1.55;
   color: var(--studio-muted);
   font-style: italic;
 }
@@ -5895,9 +5896,9 @@ html.light-theme .kutub-card.kutub-compact .kutub-count {
 .mushannif-bio-row {
   display: grid;
   grid-template-columns: minmax(120px, 34%) 1fr;
-  gap: 4px 16px;
+  gap: 6px 16px;
   min-width: 0;
-  padding: 10px 14px;
+  padding: 12px 16px;
   border-bottom: 1px solid var(--studio-border);
 }
 .mushannif-bio-row:last-child {
@@ -5935,8 +5936,8 @@ html.light-theme .kutub-card.kutub-compact .kutub-count {
 @media (max-width: 560px) {
   .mushannif-bio-row {
     grid-template-columns: 1fr;
-    gap: 2px;
-    padding: var(--space-3) var(--space-4);
+    gap: 4px;
+    padding: 12px 14px;
   }
   .mushannif-lbl { padding-top: 0; }
 }
@@ -6262,6 +6263,9 @@ html.light-theme .kutub-card.kutub-compact .kutub-count {
   flex-shrink: 0;
 }
 .mushannif-collapsible {
+  margin-top: 12px;
+  padding: 14px;
+  background: var(--studio-surface);
   border: 1px solid var(--studio-border);
   border-radius: var(--radius-md);
   overflow: hidden;

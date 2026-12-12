@@ -895,7 +895,7 @@ async function ensureBabDbLoaded() {
       console.warn('[ensureBabDbLoaded] IndexedDB read err:', cErr);
     }
     try {
-      const res = await fetch(getAppRoot() + 'etalase/bab.json?v=306');
+      const res = await fetch(getAppRoot() + 'etalase/bab.json?v=307');
       if (res.ok) {
         BAB_DB = await res.json();
         try { saveBabDbToIndexedDB(BAB_DB); } catch (sErr) {}
@@ -984,7 +984,7 @@ function initSearchWorker() {
   if (typeof Worker === 'undefined') return;
   try {
     if (searchWorker) return;
-    searchWorker = new Worker(getAppRoot() + 'searchWorker.js?v=306');
+    searchWorker = new Worker(getAppRoot() + 'searchWorker.js?v=307');
     searchWorker.onmessage = function(event) {
       const data = event.data;
       if (!data) return;
@@ -1936,7 +1936,7 @@ function loadChunkScript(chunkIdx) {
       return;
     }
     const script = document.createElement('script');
-    script.src = `${getAppRoot()}chunks/chunk_${chunkIdx}.js?v=306`;
+    script.src = `${getAppRoot()}chunks/chunk_${chunkIdx}.js?v=307`;
     
     const timeoutId = setTimeout(() => {
       script.onload = null;
@@ -2016,7 +2016,7 @@ async function ensureHadithDetails(h) {
         // tidak boleh langsung digugurkan (dulu 1,5s → sering "Gagal memuat detail")
         const controller = new AbortController();
         const timeoutId = setTimeout(() => controller.abort(), 10000);
-        const response = await fetch(`${getAppRoot()}chunks/chunk_${chunkIdx}.json?v=306`, {
+        const response = await fetch(`${getAppRoot()}chunks/chunk_${chunkIdx}.json?v=307`, {
           signal: controller.signal
         });
         clearTimeout(timeoutId);
@@ -2176,7 +2176,7 @@ function ensureFtsIndexLoaded() {
   if (HADIS_FTS_LOADING) return HADIS_FTS_LOADING;
   HADIS_FTS_LOADING = new Promise((resolve) => {
     const script = document.createElement('script');
-    script.src = getAppRoot() + 'hadis_search_fts.js?v=306';
+    script.src = getAppRoot() + 'hadis_search_fts.js?v=307';
     script.onload = () => {
       HADIS_FTS = (typeof window !== 'undefined' && window.HADIS_FTS) ? window.HADIS_FTS : null;
       console.log('Index teks-penuh dimuat:', HADIS_FTS ? Object.keys(HADIS_FTS).length : 0, 'hadits');
@@ -2963,7 +2963,7 @@ let currentRawiModalReq = 0;
 function ensureJarhPetaLoaded() {
   if (JARH_PETA) return Promise.resolve(JARH_PETA);
   if (JARH_PETA_LOADING) return JARH_PETA_LOADING;
-  JARH_PETA_LOADING = fetch(`${getAppRoot()}chunks/jarh_peta.json?v=306`)
+  JARH_PETA_LOADING = fetch(`${getAppRoot()}chunks/jarh_peta.json?v=307`)
     .then(r => {
       if (!r.ok) throw new Error("Gagal mengunduh peta Jarh");
       return r.json();
@@ -6535,15 +6535,15 @@ function importKajianBackup(event) {
 }
 
 const BOOK_INFO = {
-  "Ṣaḥīḥ al-Bukhārī": { imam: "al-Imām Muḥammad ibn Ismā'īl al-Bukhārī", wafat: "256 H / 870 M", desc: "Kitab hadis paling sahih (Ashahh al-Kutub), memuat ±7.300 hadis dengan pengulangan. Disusun selama 16 tahun." },
-  "Ṣaḥīḥ Muslim": { imam: "al-Imām Muslim ibn al-Ḥajjāj al-Naysābūrī", wafat: "261 H / 875 M", desc: "Kitab sahih kedua setelah Bukhari. Terkenal dengan sistematika penyusunan yang rapi dan pemilihan hadis yang ketat." },
-  "Jāmi‘ at-Tirmidhī": { imam: "al-Imām Abū 'Īsā Muḥammad al-Tirmidhī", wafat: "279 H / 892 M", desc: "Sunan dengan pembahasan fiqih dan penjelasan derajat hadis (sahih/hasan/gharib). Unik karena mencantumkan komentar ulama." },
-  "Sunan Abī Dāwud": { imam: "al-Imām Abū Dāwud Sulaymān al-Sijistānī", wafat: "275 H / 889 M", desc: "Kitab hadis hukum yang menjadi rujukan utama fiqih. Imam Ahmad memujinya sebagai kitab paling bermanfaat." },
-  "Sunan an-Nasā'ī": { imam: "al-Imām Aḥmad ibn Shu'ayb al-Nasā'ī", wafat: "303 H / 915 M", desc: "Disebut 'as-Sunan al-Mujtabā' (terpilih); dinilai paling sedikit hadis dha'ifnya di antara sunan empat." },
-  "Sunan Ibn Mājah": { imam: "al-Imām Muḥammad ibn Yazīd Ibn Mājah", wafat: "273 H / 887 M", desc: "Melengkapi kutubus sittah. Memuat hadis-hadis hukum tambahan yang tidak ada di kitab lain." },
-  "Musnad Aḥmad": { imam: "al-Imām Aḥmad ibn Ḥanbal", wafat: "241 H / 855 M", desc: "Kitab hadis terbesar dari 6 kitab utama (±28.000 hadis), disusun berdasarkan nama sahabat (musnad)." },
-  "Sunan ad-Dārimī": { imam: "al-Imām 'Abd Allāh ibn 'Abd al-Raḥmān al-Dārimī", wafat: "255 H / 869 M", desc: "Musnad-sunan karya al-Dārimī, berisi hadis-hadis yang disertai penjelasan fiqih para tabi'in." },
-  "Muwaṭṭa' Mālik": { imam: "al-Imām Mālik ibn Anas", wafat: "179 H / 795 M", desc: "Kitab hadis+fiqih paling awal yang lengkap. Disusun ±40 tahun; Imam Syafi'i menyebutnya kitab paling sahih di zamannya." }
+  "Ṣaḥīḥ al-Bukhārī": { imam: "al-Imām Muḥammad ibn Ismā‘īl al-Bukhārī", wafat: "256 H / 870 M", desc: "Kitab hadis tersahih setelah Al-Qur’an (Aṣaḥḥ al-Kutub), disusun selama 16 tahun dengan syarat pertemuan langsung (liqā’) antar-perawi." },
+  "Ṣaḥīḥ Muslim": { imam: "al-Imām Muslim ibn al-Ḥajjāj an-Naisābūrī", wafat: "261 H / 875 M", desc: "Kitab hadis sahih utama kedua setelah Ṣaḥīḥ al-Bukhārī, terkenal dengan pengelompokan seluruh jalur sanad dalam satu bab secara sistematis." },
+  "Jāmi‘ at-Tirmidhī": { imam: "al-Imām Abū ‘Īsā Muḥammad ibn ‘Īsā at-Tirmidzī", wafat: "279 H / 892 M", desc: "Kitab al-Jāmi‘ yang memelopori penyebutan derajat hadis secara eksplisit (ṣaḥīḥ, ḥasan, gharīb) beserta perbandingan pendapat mazhab fiqih." },
+  "Sunan Abī Dāwud": { imam: "al-Imām Abū Dāwud Sulaimān ibn al-Asy‘ats as-Sijistānī", wafat: "275 H / 889 M", desc: "Kitab Sunan yang berfokus menghimpun hadis-hadis hukum syariat (aḥkām) beserta catatan penting atas ‘ilal dan jalur periwayatannya." },
+  "Sunan an-Nasā’ī": { imam: "al-Imām Aḥmad ibn Syu‘aib an-Nasā’ī", wafat: "303 H / 915 M", desc: "Dikenal sebagai al-Mujtabā (as-Sunan aṣ-Ṣughrā), ringkasan pilihan dari as-Sunan al-Kubrā dengan seleksi perawi yang sangat ketat." },
+  "Sunan Ibn Mājah": { imam: "al-Imām Muḥammad ibn Yazīd ibn Mājah al-Qazwīnī", wafat: "273 H / 887 M", desc: "Melengkapi Kutubut Sittah dengan susunan bab fiqih yang ringkas dan runtut serta memuat tambahan riwayat hukum (zawā’id)." },
+  "Musnad Aḥmad": { imam: "al-Imām Aḥmad ibn Muḥammad ibn Ḥanbal", wafat: "241 H / 855 M", desc: "Ensiklopedia hadis besar dalam Kutubut Tis‘ah yang disusun berdasarkan nama Sahabat perawi pertamanya (metode musnad)." },
+  "Sunan ad-Dārimī": { imam: "al-Imām ‘Abdullāh ibn ‘Abdirraḥmān ad-Dārimī", wafat: "255 H / 869 M", desc: "Kitab al-Musnad al-Jāmi‘ dengan banyak jalur sanad tinggi (‘ālī) serta Muqaddimah terkenal tentang sunnah dan adab menuntut ilmu." },
+  "Muwaṭṭa’ Mālik": { imam: "al-Imām Mālik ibn Anas al-Madanī", wafat: "179 H / 795 M", desc: "Karya hadis, atsar sahabat, dan amalan penduduk Madinah yang disusun ±40 tahun; dipuji Imām asy-Syāfi‘ī sebagai kitab tersahih di masanya." }
 };
 
 function _normBookKey(s) {
@@ -6651,7 +6651,7 @@ function ensureRawiBiosLoaded() {
   if (RAWI_BIOS_LOADING) return RAWI_BIOS_LOADING;
   RAWI_BIOS_LOADING = new Promise((resolve) => {
     const s = document.createElement('script');
-    s.src = getAppRoot() + 'rawi_bios.js?v=306';
+    s.src = getAppRoot() + 'rawi_bios.js?v=307';
     s.onload = () => {
       RAWI_BIOS = (typeof window !== 'undefined' && (window.RAWI_BIOS || window.RAWI_BIOS_DATA))
         ? (window.RAWI_BIOS || window.RAWI_BIOS_DATA) : null;
@@ -6697,7 +6697,7 @@ function ensureRawiIndexLoaded() {
   if (RAWI_INDEX) return Promise.resolve();
   return new Promise((resolve, reject) => {
     const s = document.createElement('script');
-    s.src = getAppRoot() + 'rawi_index_compact.js?v=306';
+    s.src = getAppRoot() + 'rawi_index_compact.js?v=307';
     s.onload = () => {
       RAWI_INDEX = (typeof RAWI_INDEX_COMPACT !== 'undefined')
         ? RAWI_INDEX_COMPACT
@@ -7147,7 +7147,7 @@ function loadRawiProfileHadiths(ids, rawiName) {
   loadingEl.style.display = 'block';
   const chunkPromises = ids.slice(0, 40).map(id => {
     const ci = Math.floor((id - 1) / 500);
-    const url = `${getAppRoot()}chunks/chunk_${ci}.json?v=306`;
+    const url = `${getAppRoot()}chunks/chunk_${ci}.json?v=307`;
     return fetch(url).then(r => r.json()).then(arr => {
       const found = arr.find(x => x.id === id);
       if (!found) return null;
@@ -7180,15 +7180,15 @@ function loadRawiProfileHadiths(ids, rawiName) {
 
 function getBookCoverUrl(bookName) {
   const map = {
-    "Ṣaḥīḥ al-Bukhārī": "assets/covers/bukhari.jpg?v=306",
-    "Ṣaḥīḥ Muslim": "assets/covers/muslim.jpg?v=306",
-    "Sunan Abī Dāwud": "assets/covers/abidawud.jpg?v=306",
-    "Jāmi‘ at-Tirmidhī": "assets/covers/tirmidzi.jpg?v=306",
-    "Sunan an-Nasā’ī": "assets/covers/nasai.jpg?v=306",
-    "Sunan Ibn Mājah": "assets/covers/ibnumajah.jpg?v=306",
-    "Muwaṭṭa’ Mālik": "assets/covers/muwatta.jpg?v=306",
-    "Musnad Aḥmad": "assets/covers/ahmad.jpg?v=306",
-    "Sunan ad-Dārimī": "assets/covers/darimi.jpg?v=306"
+    "Ṣaḥīḥ al-Bukhārī": "assets/covers/bukhari.jpg?v=307",
+    "Ṣaḥīḥ Muslim": "assets/covers/muslim.jpg?v=307",
+    "Sunan Abī Dāwud": "assets/covers/abidawud.jpg?v=307",
+    "Jāmi‘ at-Tirmidhī": "assets/covers/tirmidzi.jpg?v=307",
+    "Sunan an-Nasā’ī": "assets/covers/nasai.jpg?v=307",
+    "Sunan Ibn Mājah": "assets/covers/ibnumajah.jpg?v=307",
+    "Muwaṭṭa’ Mālik": "assets/covers/muwatta.jpg?v=307",
+    "Musnad Aḥmad": "assets/covers/ahmad.jpg?v=307",
+    "Sunan ad-Dārimī": "assets/covers/darimi.jpg?v=307"
   };
   return map[bookName] || "";
 }
@@ -11081,7 +11081,7 @@ function groupHadithsByBook() {
 // INDEXEDDB DATABASE CACHING & PROGRESSIVE LOADING LOGIC
 // ==========================================================================
 const DB_NAME = 'saung_hadis_offline_db';
-const DB_VERSION = 83;
+const DB_VERSION = 84;
 const STORE_NAME = 'hadis_store';
 
 function openIndexedDB() {
@@ -11379,7 +11379,7 @@ async function loadHadisDatabase() {
   try {
     setLoadProgress(15, "Menghubungkan ke server database...");
     setLoadProgress(40, "Mengambil database hadis (versi ringan)...");
-    const response = await fetch(getAppRoot() + 'hadis_search_index_slim.json?v=306');
+    const response = await fetch(getAppRoot() + 'hadis_search_index_slim.json?v=307');
     if (response.ok) {
       // Use ReadableStream to monitor progress
       const reader = response.body.getReader();
@@ -11469,7 +11469,7 @@ async function loadHadisDatabase() {
   
   setLoadProgress(90, "Memuat berkas cadangan lokal (versi ringan)...");
   const script = document.createElement('script');
-  script.src = getAppRoot() + "hadis_search_index_slim.js?v=306";
+  script.src = getAppRoot() + "hadis_search_index_slim.js?v=307";
   script.onload = () => {
     if (typeof DYNAMIC_HADIS_INDEX !== 'undefined' && Array.isArray(DYNAMIC_HADIS_INDEX) && DYNAMIC_HADIS_INDEX.length > 0) {
       processSearchIndex(DYNAMIC_HADIS_INDEX);
@@ -12598,16 +12598,10 @@ function updateReaderFrame() {
   if (authorEl) authorEl.textContent = book.muallif_id || book.muallif_ar || '';
   if (kickerEl) kickerEl.textContent = `${book.kategori_label || 'Kitab Turats'} · ${book.jilid_total} Jilid`;
 
-  // Populate Jilid Selector (dropdown + quick-tap pill strip)
+  // Populate Jilid Selector (hanya gunakan strip slide agar tidak ganda dengan dropdown)
   const jilidStrip = document.getElementById('reader-jilid-strip');
+  if (jilidSelectWrap) jilidSelectWrap.style.display = 'none';
   if (jilidList.length > 1) {
-    if (jilidSelectWrap) jilidSelectWrap.style.display = 'flex';
-    if (jilidSelect) {
-      jilidSelect.innerHTML = jilidList.map(j => {
-        const jNum = Number(j.jilid);
-        return `<option value="${escapeHtml(jNum)}" ${jNum === currentReaderJilid ? 'selected' : ''}>${escapeHtml(j.label || ('Jilid ' + jNum))}</option>`;
-      }).join('');
-    }
     if (jilidStrip) {
       jilidStrip.style.display = 'flex';
       jilidStrip.innerHTML = jilidList.map(j => {
@@ -12617,7 +12611,6 @@ function updateReaderFrame() {
       }).join('');
     }
   } else {
-    if (jilidSelectWrap) jilidSelectWrap.style.display = 'none';
     if (jilidStrip) {
       jilidStrip.style.display = 'none';
       jilidStrip.innerHTML = '';
