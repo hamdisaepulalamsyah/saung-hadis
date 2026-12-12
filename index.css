@@ -2736,6 +2736,48 @@ html.light-theme .kutub-card.kutub-compact .kutub-count {
   background: var(--studio-accent-subtle);
   color: var(--studio-accent);
 }
+.tasyjir-single-notice {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 12px 14px;
+  border: 1px dashed var(--studio-border);
+  border-radius: var(--radius-md);
+  background: var(--studio-surface);
+}
+.tasyjir-single-text {
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+  flex: 1 1 240px;
+}
+.tasyjir-single-text strong {
+  font-size: 13px;
+  color: var(--studio-primary);
+}
+.tasyjir-single-text span {
+  font-size: 12px;
+  color: var(--studio-secondary);
+  line-height: 1.5;
+}
+.tasyjir-single-btn {
+  padding: 7px 14px;
+  border-radius: 999px;
+  border: 1px solid var(--studio-accent);
+  background: var(--studio-accent-subtle);
+  color: var(--studio-accent);
+  font-size: 12px;
+  font-weight: 600;
+  cursor: pointer;
+  white-space: nowrap;
+  transition: background 0.15s ease, color 0.15s ease;
+}
+.tasyjir-single-btn:hover {
+  background: var(--studio-accent);
+  color: #fff;
+}
 .tasyjir-madar-box {
   margin-top: 12px;
   padding: 12px 14px;

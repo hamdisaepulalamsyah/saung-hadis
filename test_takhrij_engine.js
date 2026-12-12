@@ -202,13 +202,13 @@ async function runTests() {
   const p5 = findParallelRiwayat(h5);
   console.log(`  Hadis #5 (Cinta Sesama Muslim): ditemukan ${p5.length} riwayat paralel.`);
   const cardHtmlH5 = buildCardDetailContent(h5, "");
-  if (!cardHtmlH5.includes('Pohon Silsilah Jalur Riwayat')) throw new Error('Pohon sanad hadis 5 gagal');
+  if (!cardHtmlH5.includes('Pohon Silsilah Jalur Riwayat') && !cardHtmlH5.includes('tasyjir-single-notice')) throw new Error('Pohon sanad hadis 5 gagal');
 
   const h7 = findHadith(7);
   const p7 = findParallelRiwayat(h7);
   console.log(`  Hadis #7 (Kisah Heraklius): ditemukan ${p7.length} riwayat paralel.`);
   const cardHtmlH7 = buildCardDetailContent(h7, "");
-  if (!cardHtmlH7.includes('Pohon Silsilah Jalur Riwayat')) throw new Error('Pohon sanad hadis 7 gagal');
+  if (!cardHtmlH7.includes('Pohon Silsilah Jalur Riwayat') && !cardHtmlH7.includes('tasyjir-single-notice')) throw new Error('Pohon sanad hadis 7 gagal');
   console.log('  [OK] Hadis #5 dan #7 terverifikasi sukses menampilkan silsilah & takhrij!');
 
   console.log('\n======================================================');

@@ -895,7 +895,7 @@ async function ensureBabDbLoaded() {
       console.warn('[ensureBabDbLoaded] IndexedDB read err:', cErr);
     }
     try {
-      const res = await fetch(getAppRoot() + 'etalase/bab.json?v=312');
+      const res = await fetch(getAppRoot() + 'etalase/bab.json?v=313');
       if (res.ok) {
         BAB_DB = await res.json();
         try { saveBabDbToIndexedDB(BAB_DB); } catch (sErr) {}
@@ -984,7 +984,7 @@ function initSearchWorker() {
   if (typeof Worker === 'undefined') return;
   try {
     if (searchWorker) return;
-    searchWorker = new Worker(getAppRoot() + 'searchWorker.js?v=312');
+    searchWorker = new Worker(getAppRoot() + 'searchWorker.js?v=313');
     searchWorker.onmessage = function(event) {
       const data = event.data;
       if (!data) return;
@@ -1936,7 +1936,7 @@ function loadChunkScript(chunkIdx) {
       return;
     }
     const script = document.createElement('script');
-    script.src = `${getAppRoot()}chunks/chunk_${chunkIdx}.js?v=312`;
+    script.src = `${getAppRoot()}chunks/chunk_${chunkIdx}.js?v=313`;
     
     const timeoutId = setTimeout(() => {
       script.onload = null;
@@ -2016,7 +2016,7 @@ async function ensureHadithDetails(h) {
         // tidak boleh langsung digugurkan (dulu 1,5s → sering "Gagal memuat detail")
         const controller = new AbortController();
         const timeoutId = setTimeout(() => controller.abort(), 10000);
-        const response = await fetch(`${getAppRoot()}chunks/chunk_${chunkIdx}.json?v=312`, {
+        const response = await fetch(`${getAppRoot()}chunks/chunk_${chunkIdx}.json?v=313`, {
           signal: controller.signal
         });
         clearTimeout(timeoutId);
@@ -2176,7 +2176,7 @@ function ensureFtsIndexLoaded() {
   if (HADIS_FTS_LOADING) return HADIS_FTS_LOADING;
   HADIS_FTS_LOADING = new Promise((resolve) => {
     const script = document.createElement('script');
-    script.src = getAppRoot() + 'hadis_search_fts.js?v=312';
+    script.src = getAppRoot() + 'hadis_search_fts.js?v=313';
     script.onload = () => {
       HADIS_FTS = (typeof window !== 'undefined' && window.HADIS_FTS) ? window.HADIS_FTS : null;
       console.log('Index teks-penuh dimuat:', HADIS_FTS ? Object.keys(HADIS_FTS).length : 0, 'hadits');
@@ -2271,7 +2271,7 @@ function findParallelRiwayat(h) {
 // tidak perlu seluruh 40+ jalur. Kegagalan satu hadis tidak menggagalkan
 // yang lain.
 async function muatDetailJalurParalel(h, batas) {
-  const max = batas || 8;
+  const max = batas || 12;
   if (!h) return [];
   let daftar = [];
   try {
@@ -2967,7 +2967,7 @@ let currentRawiModalReq = 0;
 function ensureJarhPetaLoaded() {
   if (JARH_PETA) return Promise.resolve(JARH_PETA);
   if (JARH_PETA_LOADING) return JARH_PETA_LOADING;
-  JARH_PETA_LOADING = fetch(`${getAppRoot()}chunks/jarh_peta.json?v=312`)
+  JARH_PETA_LOADING = fetch(`${getAppRoot()}chunks/jarh_peta.json?v=313`)
     .then(r => {
       if (!r.ok) throw new Error("Gagal mengunduh peta Jarh");
       return r.json();
@@ -5203,12 +5203,16 @@ function buildCardDetailContent(h, q = "") {
         for (const p of parallels) {
           if (p && p.hadith && Array.isArray(p.hadith.sanad) && p.hadith.sanad.length >= 2) {
             const otherBookKey = getPrimaryBookKey(p.hadith);
-            if (myBookKey && otherBookKey && myBookKey === otherBookKey) {
-              const src = p.source;
-              const label = src ? `${getIndoBookName(src.n_translit, src.n_ar)} No. ${src.no}` : `Hadis #${p.hadith.id}`;
-              branchChains.push({ chain: p.hadith.sanad, label, mode: p.chain || 'sesumber', sim: p.sim });
-              if (branchChains.length >= 4) break;
-            }
+            const isSameBook = Boolean(myBookKey && otherBookKey && myBookKey === otherBookKey);
+            const src = p.source;
+            const label = src ? `${getIndoBookName(src.n_translit, src.n_ar)} No. ${src.no}` : `Hadis #${p.hadith.id}`;
+            branchChains.push({
+              chain: p.hadith.sanad,
+              label,
+              mode: p.chain || (isSameBook ? 'sesumber' : 'syahid'),
+              sim: p.sim
+            });
+            if (branchChains.length >= 10) break;
           }
         }
       }
@@ -5218,12 +5222,16 @@ function buildCardDetailContent(h, q = "") {
       for (const p of parallels) {
         if (p && p.hadith && Array.isArray(p.hadith.sanad) && p.hadith.sanad.length >= 2) {
           const otherBookKey = getPrimaryBookKey(p.hadith);
-          if (myBookKey && otherBookKey && myBookKey === otherBookKey) {
-            const src = p.source;
-            const label = src ? `${getIndoBookName(src.n_translit, src.n_ar)} No. ${src.no}` : `Hadis #${p.hadith.id}`;
-            branchChains.push({ chain: p.hadith.sanad, label, mode: p.chain || 'sesumber', sim: p.sim });
-            if (branchChains.length >= 4) break;
-          }
+          const isSameBook = Boolean(myBookKey && otherBookKey && myBookKey === otherBookKey);
+          const src = p.source;
+          const label = src ? `${getIndoBookName(src.n_translit, src.n_ar)} No. ${src.no}` : `Hadis #${p.hadith.id}`;
+          branchChains.push({
+            chain: p.hadith.sanad,
+            label,
+            mode: p.chain || (isSameBook ? 'sesumber' : 'syahid'),
+            sim: p.sim
+          });
+          if (branchChains.length >= 10) break;
         }
       }
     }
@@ -5244,13 +5252,23 @@ function buildCardDetailContent(h, q = "") {
         };
       });
       const pohon = bangunPohonTasyjir(mainChainForTree, branchChains, daftarMukhrij);
-      const svgPohon = pohon ? gambarPohonTasyjir(pohon) : '';
-      if (svgPohon) {
-        const subJudul = (pohon.jumlahJalur > 1)
-          ? (isHarfTasyjir
-              ? `Pohon Percabangan Sanad · ${pohon.jumlahJalur} jalur periwayatan · Titik temu poros sanad (kandidat madār)`
-              : `Tasyjīr al-Ṭuruq · ${pohon.jumlahJalur} jalur paralel (Mutāba‘ah / Syāhid)`)
-          : `Bagan Jalur Tunggal · Belum ada jalur pembanding lain di korpus`;
+      if (pohon && pohon.jumlahJalur <= 1) {
+        blokTasyjir = `
+          <div class="tasyjir-blok tasyjir-blok-single">
+            <div class="tasyjir-single-notice">
+              <div class="tasyjir-single-text">
+                <strong>Belum Ada Percabangan Jalur di Korpus</strong>
+                <span>Hadis ini hanya memiliki 1 jalur sanad yang terindeks saat ini, sehingga diagram percabangan (Tasyjīr) tidak digambar ulang.</span>
+              </div>
+              <button type="button" class="tasyjir-single-btn" onclick="bukaTabSanad(this)">Lihat Silsilah Sanad →</button>
+            </div>
+          </div>`;
+      } else {
+        const svgPohon = pohon ? gambarPohonTasyjir(pohon) : '';
+        if (svgPohon) {
+          const subJudul = isHarfTasyjir
+            ? `Pohon Percabangan Sanad · ${pohon.jumlahJalur} jalur periwayatan · Titik temu poros sanad (kandidat madār)`
+            : `Tasyjīr al-Ṭuruq · ${pohon.jumlahJalur} jalur lintas kitab & paralel (Mutāba‘ah / Syāhid)`;
         const catatanJujur = (pohon.jumlahJalur > 1)
           ? (isHarfTasyjir
               ? `Pohon silsilah ini memetakan percabangan dari <strong>${pohon.jumlahJalur} jalur sanad</strong> (berbeda dengan tab <em>Silsilah Sanad</em> yang fokus pada rantai tunggal beserta lafal <em>taḥammul</em> &amp; <em>jarḥ wa ta‘dīl</em>).<br><span class="tasyjir-disclaimer-note"><em>Catatan Metodologi:</em> Simpul persimpangan (poros/cabang) dideteksi secara komputasional dari irisan perawi pada jalur paralel, bukan penetapan fatwa derajat autentisitas hadis.</span>`
@@ -5293,6 +5311,7 @@ function buildCardDetailContent(h, q = "") {
               <span class="tasyjir-legenda-item"><span class="tasyjir-dot tasyjir-dot-biasa"></span>Jalur Tunggal (Ittiṣāl)</span>
             </div>
           </div>`;
+        }
       }
     }
   } catch (e) {
@@ -6007,6 +6026,19 @@ function buildCardDetailContent(h, q = "") {
 // Dipisah menjadi fungsi sendiri (bukan inline) agar bisa diberi pengaman:
 // dulu tombolnya mencari atribut data-tab yang tidak pernah ada di HTML,
 // sehingga tidak berfungsi sama sekali.
+function bukaTabSanad(btn) {
+  const detail = btn.closest('.card-detail');
+  if (!detail) return;
+  const tabBtns = detail.querySelectorAll('.detail-tab-btn');
+  for (const b of tabBtns) {
+    if (/sanad/i.test(b.textContent || '')) {
+      b.click();
+      detail.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+      break;
+    }
+  }
+}
+
 function bukaTabTakhrij(btn) {
   try {
     const detail = btn && btn.closest ? btn.closest('.card-detail') : null;
@@ -6119,7 +6151,7 @@ function switchTab(tab, btn) {
         if (h) {
           await ensureParallelIndexLoaded().catch(() => null);
           await Promise.all([
-            muatDetailJalurParalel(h, 8).catch(() => null),
+            muatDetailJalurParalel(h, 12).catch(() => null),
             muatSilsilahHarf(h).catch(() => null),
             muatJarhSanadHadis(h).catch(() => null)
           ]);
@@ -6758,7 +6790,7 @@ function ensureRawiBiosLoaded() {
   if (RAWI_BIOS_LOADING) return RAWI_BIOS_LOADING;
   RAWI_BIOS_LOADING = new Promise((resolve) => {
     const s = document.createElement('script');
-    s.src = getAppRoot() + 'rawi_bios.js?v=312';
+    s.src = getAppRoot() + 'rawi_bios.js?v=313';
     s.onload = () => {
       RAWI_BIOS = (typeof window !== 'undefined' && (window.RAWI_BIOS || window.RAWI_BIOS_DATA))
         ? (window.RAWI_BIOS || window.RAWI_BIOS_DATA) : null;
@@ -6804,7 +6836,7 @@ function ensureRawiIndexLoaded() {
   if (RAWI_INDEX) return Promise.resolve();
   return new Promise((resolve, reject) => {
     const s = document.createElement('script');
-    s.src = getAppRoot() + 'rawi_index_compact.js?v=312';
+    s.src = getAppRoot() + 'rawi_index_compact.js?v=313';
     s.onload = () => {
       RAWI_INDEX = (typeof RAWI_INDEX_COMPACT !== 'undefined')
         ? RAWI_INDEX_COMPACT
@@ -7264,7 +7296,7 @@ function loadRawiProfileHadiths(ids, rawiName) {
   loadingEl.style.display = 'block';
   const chunkPromises = ids.slice(0, 40).map(id => {
     const ci = Math.floor((id - 1) / 500);
-    const url = `${getAppRoot()}chunks/chunk_${ci}.json?v=312`;
+    const url = `${getAppRoot()}chunks/chunk_${ci}.json?v=313`;
     return fetch(url).then(r => r.json()).then(arr => {
       const found = arr.find(x => x.id === id);
       if (!found) return null;
@@ -7297,15 +7329,15 @@ function loadRawiProfileHadiths(ids, rawiName) {
 
 function getBookCoverUrl(bookName) {
   const map = {
-    "Ṣaḥīḥ al-Bukhārī": "assets/covers/bukhari.jpg?v=312",
-    "Ṣaḥīḥ Muslim": "assets/covers/muslim.jpg?v=312",
-    "Sunan Abī Dāwud": "assets/covers/abidawud.jpg?v=312",
-    "Jāmi‘ at-Tirmidhī": "assets/covers/tirmidzi.jpg?v=312",
-    "Sunan an-Nasā’ī": "assets/covers/nasai.jpg?v=312",
-    "Sunan Ibn Mājah": "assets/covers/ibnumajah.jpg?v=312",
-    "Muwaṭṭa’ Mālik": "assets/covers/muwatta.jpg?v=312",
-    "Musnad Aḥmad": "assets/covers/ahmad.jpg?v=312",
-    "Sunan ad-Dārimī": "assets/covers/darimi.jpg?v=312"
+    "Ṣaḥīḥ al-Bukhārī": "assets/covers/bukhari.jpg?v=313",
+    "Ṣaḥīḥ Muslim": "assets/covers/muslim.jpg?v=313",
+    "Sunan Abī Dāwud": "assets/covers/abidawud.jpg?v=313",
+    "Jāmi‘ at-Tirmidhī": "assets/covers/tirmidzi.jpg?v=313",
+    "Sunan an-Nasā’ī": "assets/covers/nasai.jpg?v=313",
+    "Sunan Ibn Mājah": "assets/covers/ibnumajah.jpg?v=313",
+    "Muwaṭṭa’ Mālik": "assets/covers/muwatta.jpg?v=313",
+    "Musnad Aḥmad": "assets/covers/ahmad.jpg?v=313",
+    "Sunan ad-Dārimī": "assets/covers/darimi.jpg?v=313"
   };
   return map[bookName] || "";
 }
@@ -8723,7 +8755,7 @@ async function openHadithFromJelajah(id, skipPush = false) {
     setTimeout(async () => {
       try {
         await ensureParallelIndexLoaded().catch(() => null);
-        await muatDetailJalurParalel(hadis, 8).catch(() => null);
+        await muatDetailJalurParalel(hadis, 12).catch(() => null);
         await muatSilsilahHarf(hadis).catch(() => null);
         await muatJarhSanadHadis(hadis).catch(() => null);
 
@@ -11213,7 +11245,7 @@ function groupHadithsByBook() {
 // INDEXEDDB DATABASE CACHING & PROGRESSIVE LOADING LOGIC
 // ==========================================================================
 const DB_NAME = 'saung_hadis_offline_db';
-const DB_VERSION = 89;
+const DB_VERSION = 90;
 const STORE_NAME = 'hadis_store';
 
 function openIndexedDB() {
@@ -11511,7 +11543,7 @@ async function loadHadisDatabase() {
   try {
     setLoadProgress(15, "Menghubungkan ke server database...");
     setLoadProgress(40, "Mengambil database hadis (versi ringan)...");
-    const response = await fetch(getAppRoot() + 'hadis_search_index_slim.json?v=312');
+    const response = await fetch(getAppRoot() + 'hadis_search_index_slim.json?v=313');
     if (response.ok) {
       // Use ReadableStream to monitor progress
       const reader = response.body.getReader();
@@ -11601,7 +11633,7 @@ async function loadHadisDatabase() {
   
   setLoadProgress(90, "Memuat berkas cadangan lokal (versi ringan)...");
   const script = document.createElement('script');
-  script.src = getAppRoot() + "hadis_search_index_slim.js?v=312";
+  script.src = getAppRoot() + "hadis_search_index_slim.js?v=313";
   script.onload = () => {
     if (typeof DYNAMIC_HADIS_INDEX !== 'undefined' && Array.isArray(DYNAMIC_HADIS_INDEX) && DYNAMIC_HADIS_INDEX.length > 0) {
       processSearchIndex(DYNAMIC_HADIS_INDEX);
