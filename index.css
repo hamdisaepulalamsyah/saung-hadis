@@ -2791,6 +2791,43 @@ html.light-theme .kutub-card.kutub-compact .kutub-count {
   background: var(--studio-accent);
   color: #fff;
 }
+.tahqiq-adj-nav {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  margin-top: 14px;
+  padding-top: 12px;
+  border-top: 1px solid var(--studio-border);
+}
+.tahqiq-adj-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 7px 12px;
+  border-radius: var(--radius-sm);
+  border: 1px solid var(--studio-border);
+  background: var(--studio-surface);
+  color: var(--studio-secondary);
+  font-size: 12.5px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: border-color 0.15s ease, color 0.15s ease, background 0.15s ease;
+}
+.tahqiq-adj-btn:hover {
+  border-color: var(--studio-accent);
+  color: var(--studio-accent);
+  background: var(--studio-accent-subtle);
+}
+@media (max-width: 400px) {
+  .tahqiq-hero-well {
+    padding: 14px 12px;
+  }
+  .tahqiq-adj-btn {
+    padding: 7px 10px;
+    font-size: 12px;
+  }
+}
 .tasyjir-madar-box {
   margin-top: 12px;
   padding: 12px 14px;
