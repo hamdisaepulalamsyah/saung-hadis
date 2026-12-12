@@ -190,7 +190,7 @@
   </style>
 
   <link rel="stylesheet" href="/tokens.css?v=207">
-  <link rel="stylesheet" href="/index.css?v=267">
+  <link rel="stylesheet" href="/index.css?v=268">
   
   <!-- PWA & Apple Web App support -->
   <link rel="manifest" href="/manifest.json">
@@ -1131,8 +1131,8 @@
 
 <script src="/anim.js?v=200" defer></script>
 <script src="/saranEjaan.js?v=200" defer></script>
-<script src="/perpustakaan_db.js?v=267" defer></script>
-<script src="/app.js?v=267" defer></script>
+<script src="/perpustakaan_db.js?v=268" defer></script>
+<script src="/app.js?v=268" defer></script>
 
 <!-- Mobile Bottom Navigation (Streamlined 5 Core Tabs) -->
 <nav class="mobile-bottom-nav">
@@ -1430,6 +1430,36 @@
     }
   }
 })();
+</script>
+<!-- Back to Top Floating Button & Global Keyboard Shortcuts (/, Esc) -->
+<button id="back-to-top-btn" type="button" aria-label="Kembali ke atas" title="Kembali ke atas" onclick="window.scrollTo({top:0,behavior:'smooth'})" style="display:none;position:fixed;right:16px;bottom:78px;z-index:900;width:40px;height:40px;border-radius:999px;border:1px solid var(--studio-border);background:var(--studio-surface);color:var(--studio-primary);box-shadow:0 4px 12px rgba(0,0,0,0.22);cursor:pointer;align-items:center;justify-content:center;">
+  <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="18 15 12 9 6 15"/></svg>
+</button>
+<script>
+  (function() {
+    var topBtn = document.getElementById('back-to-top-btn');
+    if (topBtn) {
+      window.addEventListener('scroll', function() {
+        topBtn.style.display = (window.scrollY > 500) ? 'flex' : 'none';
+      }, { passive: true });
+    }
+    document.addEventListener('keydown', function(e) {
+      if (e.key === '/' && !e.ctrlKey && !e.metaKey && !e.altKey) {
+        var tag = (document.activeElement && document.activeElement.tagName || '').toLowerCase();
+        if (tag === 'input' || tag === 'textarea' || (document.activeElement && document.activeElement.isContentEditable)) return;
+        e.preventDefault();
+        if (typeof showPage === 'function') showPage('cari');
+        var si = document.getElementById('search-input');
+        if (si) { si.focus(); si.select(); }
+      } else if (e.key === 'Escape') {
+        if (typeof closeBottomSheet === 'function') closeBottomSheet();
+        if (typeof closeModal === 'function') closeModal();
+        if (typeof closeRawiModal === 'function') closeRawiModal();
+        if (typeof closeFocusMode === 'function') closeFocusMode();
+        if (typeof closeCitationSheet === 'function') closeCitationSheet();
+      }
+    });
+  })();
 </script>
 </body>
 </html>

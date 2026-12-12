@@ -164,7 +164,12 @@ function normalizeIndonesian(text) {
   t = t.replace(/\bsholat\b/g, 'shalat')
        .replace(/\bsolat\b/g, 'shalat')
        .replace(/\bsalat\b/g, 'shalat')
-       .replace(/\bramadhan\b/g, 'ramadan');
+       .replace(/\bramadhan\b/g, 'ramadan')
+       .replace(/\bwudu\b/g, 'wudhu')
+       .replace(/\bzikir\b/g, 'dzikir')
+       .replace(/\bhadits\b/g, 'hadis')
+       .replace(/\bsunah\b/g, 'sunnah')
+       .replace(/\bjumat\b|\bjum'at\b|\bjumaat\b/g, 'jumat');
   return t.replace(/\s+/g, " ").trim();
 }
 
@@ -255,6 +260,12 @@ self.addEventListener('message', (event) => {
     }
 
     const normQ = normalizeArabic(query);
+    const normQSpaced = normQ
+      ? normQ
+          .replace(/(عبد)(الله|الرحمن|الرحيم|العزيز|الملك|الكريم|الجبار|الوهاب|الرزاق|العليم|الحكيم|القادر|الغفور|المجيد|السميع|البصير|اللطيف|الخبير|الحليم|العظيم|العلي|الكبير|الحفيظ|الوكيل|القوي|المتين|الولي|الحميد|الواحد|الصمد)/g, '$1 $2')
+          .replace(/(رسول)(الله)/g, '$1 $2')
+          .replace(/(صلي)(الله)/g, '$1 $2')
+      : '';
     const normIdQ = normalizeIndonesian(query);
     const hasArabic = /[\u0600-\u06FF]/.test(query);
     const hasIndonesian = !hasArabic || /[a-zA-Z0-9]/.test(query);
@@ -302,14 +313,17 @@ self.addEventListener('message', (event) => {
         }
       }
 
-      // 2. Pencocokan teks Arab langsung
+      // 2. Pencocokan teks Arab langsung (termasuk variasi spasi kata majemuk seperti عبدالله)
       if (!matchQ && hasArabic && normQ) {
-        if (h._normArabic && h._normArabic.includes(normQ)) {
-          matchQ = true;
-        } else if (h.arabic && normalizeArabic(h.arabic).includes(normQ)) {
-          matchQ = true;
-        } else if (FTS_STORE && FTS_STORE[h.id] && FTS_STORE[h.id][0] && FTS_STORE[h.id][0].includes(normQ)) {
-          matchQ = true;
+        const arCandidates = (normQSpaced && normQSpaced !== normQ) ? [normQ, normQSpaced] : [normQ];
+        const arField = h._normArabic || (h.arabic ? normalizeArabic(h.arabic) : '') || (FTS_STORE && FTS_STORE[h.id] && FTS_STORE[h.id][0] ? FTS_STORE[h.id][0] : '');
+        if (arField) {
+          for (let ci = 0; ci < arCandidates.length; ci++) {
+            if (arField.includes(arCandidates[ci])) {
+              matchQ = true;
+              break;
+            }
+          }
         }
       }
 
