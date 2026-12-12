@@ -2681,6 +2681,25 @@ html.light-theme .kutub-card.kutub-compact .kutub-count {
   background: var(--studio-deck);
 }
 
+.rawi-chain-jump-btn {
+  display: inline-flex;
+  align-items: center;
+  padding: 2px 8px;
+  margin: 2px 4px 2px 0;
+  border-radius: 999px;
+  border: 1px solid var(--studio-border);
+  background: var(--studio-surface);
+  color: var(--studio-primary);
+  font-size: 11.5px;
+  font-weight: 500;
+  cursor: pointer;
+  transition: border-color 0.15s ease, background 0.15s ease, color 0.15s ease;
+}
+.rawi-chain-jump-btn:hover {
+  border-color: var(--studio-accent);
+  background: var(--studio-accent-subtle);
+  color: var(--studio-accent);
+}
 .tasyjir-madar-box {
   margin-top: 12px;
   padding: 12px 14px;
