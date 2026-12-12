@@ -895,7 +895,7 @@ async function ensureBabDbLoaded() {
       console.warn('[ensureBabDbLoaded] IndexedDB read err:', cErr);
     }
     try {
-      const res = await fetch(getAppRoot() + 'etalase/bab.json?v=313');
+      const res = await fetch(getAppRoot() + 'etalase/bab.json?v=314');
       if (res.ok) {
         BAB_DB = await res.json();
         try { saveBabDbToIndexedDB(BAB_DB); } catch (sErr) {}
@@ -984,7 +984,7 @@ function initSearchWorker() {
   if (typeof Worker === 'undefined') return;
   try {
     if (searchWorker) return;
-    searchWorker = new Worker(getAppRoot() + 'searchWorker.js?v=313');
+    searchWorker = new Worker(getAppRoot() + 'searchWorker.js?v=314');
     searchWorker.onmessage = function(event) {
       const data = event.data;
       if (!data) return;
@@ -1936,7 +1936,7 @@ function loadChunkScript(chunkIdx) {
       return;
     }
     const script = document.createElement('script');
-    script.src = `${getAppRoot()}chunks/chunk_${chunkIdx}.js?v=313`;
+    script.src = `${getAppRoot()}chunks/chunk_${chunkIdx}.js?v=314`;
     
     const timeoutId = setTimeout(() => {
       script.onload = null;
@@ -2016,7 +2016,7 @@ async function ensureHadithDetails(h) {
         // tidak boleh langsung digugurkan (dulu 1,5s → sering "Gagal memuat detail")
         const controller = new AbortController();
         const timeoutId = setTimeout(() => controller.abort(), 10000);
-        const response = await fetch(`${getAppRoot()}chunks/chunk_${chunkIdx}.json?v=313`, {
+        const response = await fetch(`${getAppRoot()}chunks/chunk_${chunkIdx}.json?v=314`, {
           signal: controller.signal
         });
         clearTimeout(timeoutId);
@@ -2176,7 +2176,7 @@ function ensureFtsIndexLoaded() {
   if (HADIS_FTS_LOADING) return HADIS_FTS_LOADING;
   HADIS_FTS_LOADING = new Promise((resolve) => {
     const script = document.createElement('script');
-    script.src = getAppRoot() + 'hadis_search_fts.js?v=313';
+    script.src = getAppRoot() + 'hadis_search_fts.js?v=314';
     script.onload = () => {
       HADIS_FTS = (typeof window !== 'undefined' && window.HADIS_FTS) ? window.HADIS_FTS : null;
       console.log('Index teks-penuh dimuat:', HADIS_FTS ? Object.keys(HADIS_FTS).length : 0, 'hadits');
@@ -2374,15 +2374,15 @@ function hitungTitikTemu(chainUtama, cabangList) {
 // ==========================================================================
 // Kamus dan deteksi 9 Imam penyusun kitab (Mushannif / Mukharrij)
 const TASYJIR_IMAM_DEF = {
-  bukhari: { hid: 5495, nama: 'Al-Imām al-Bukhārī', nama_ar: 'الإمام البخاري', key: 'imam_bukhari' },
-  muslim: { hid: 6116, nama: 'Al-Imām Muslim', nama_ar: 'الإمام مسلم', key: 'imam_muslim' },
-  tirmidhi: { hid: 10859, nama: 'Al-Imām at-Tirmidhī', nama_ar: 'الإمام الترمذي', key: 'imam_tirmidhi' },
-  abi_dawud: { hid: 2577, nama: 'Al-Imām Abū Dāwud', nama_ar: 'الإمام أبو داود', key: 'imam_abi_dawud' },
-  an_nasai: { hid: 9712, nama: 'Al-Imām an-Nasā’ī', nama_ar: 'الإمام النسائي', key: 'imam_an_nasai' },
-  ibn_majah: { hid: 10935, nama: 'Al-Imām Ibn Mājah', nama_ar: 'الإمام ابن ماجه', key: 'imam_ibn_majah' },
-  ahmad: { hid: 484, nama: 'Al-Imām Aḥmad bin Ḥanbal', nama_ar: 'الإمام أحمد بن حنبل', key: 'imam_ahmad' },
-  malik: { hid: 5361, nama: 'Al-Imām Mālik bin Anas', nama_ar: 'الإمام مالك بن أنس', key: 'imam_malik' },
-  darimi: { hid: 3741, nama: 'Al-Imām ad-Dārimī', nama_ar: 'الإمام الدارمي', key: 'imam_darimi' }
+  bukhari: { hid: 5495, nama: 'Al-Imām al-Bukhārī', nama_ar: 'الإمام البخاري', kitab: 'Ṣaḥīḥ al-Bukhārī', key: 'imam_bukhari' },
+  muslim: { hid: 6116, nama: 'Al-Imām Muslim', nama_ar: 'الإمام مسلم', kitab: 'Ṣaḥīḥ Muslim', key: 'imam_muslim' },
+  tirmidhi: { hid: 10859, nama: 'Al-Imām at-Tirmidhī', nama_ar: 'الإمام الترمذي', kitab: 'Jāmi‘ at-Tirmidhī', key: 'imam_tirmidhi' },
+  abi_dawud: { hid: 2577, nama: 'Al-Imām Abū Dāwud', nama_ar: 'الإمام أبو داود', kitab: 'Sunan Abī Dāwud', key: 'imam_abi_dawud' },
+  an_nasai: { hid: 9712, nama: 'Al-Imām an-Nasā’ī', nama_ar: 'الإمام النسائي', kitab: 'Sunan an-Nasā’ī', key: 'imam_an_nasai' },
+  ibn_majah: { hid: 10935, nama: 'Al-Imām Ibn Mājah', nama_ar: 'الإمام ابن ماجه', kitab: 'Sunan Ibn Mājah', key: 'imam_ibn_majah' },
+  ahmad: { hid: 484, nama: 'Al-Imām Aḥmad bin Ḥanbal', nama_ar: 'الإمام أحمد بن حنبل', kitab: 'Musnad Aḥmad', key: 'imam_ahmad' },
+  malik: { hid: 5361, nama: 'Al-Imām Mālik bin Anas', nama_ar: 'الإمام مالك بن أنس', kitab: 'Muwaṭṭa’ Mālik', key: 'imam_malik' },
+  darimi: { hid: 3741, nama: 'Al-Imām ad-Dārimī', nama_ar: 'الإمام الدارمي', kitab: 'Sunan ad-Dārimī', key: 'imam_darimi' }
 };
 
 const TASYJIR_HARF_TO_IMAM = {
@@ -2541,23 +2541,35 @@ function bangunPohonTasyjir(chainUtama, cabangList, mukhrijList) {
   jalur.forEach(j => {
     const lastIdx = j.chain.length - 1;
     const lastRawi = j.chain[lastIdx];
-    const imamFound = deteksiImamTasyjir(lastRawi);
-    if (imamFound) {
-      // Jalur ini SUDAH berakhir di Imam penyusun (mis. Harf hid 5495 / 9712 atau Dorar)
+    const imamFromLast = deteksiImamTasyjir(lastRawi);
+    const imamFromLabel = (j.idx > 0 && j.label)
+      ? deteksiImamTasyjir({ name_translit: j.label, name_ar: '' })
+      : null;
+    // Untuk jalur utama atau cabang internal (turats/sesumber), prioritaskan defaultImam.
+    // Untuk jalur takhrij lintas kitab, pertahankan Imam/Mukhrij milik cabang itu sendiri!
+    const isInternal = (j.idx === 0 || j.mode === 'turats' || j.mode === 'sesumber');
+    const targetImam = isInternal
+      ? (defaultImam || imamFromLast)
+      : (imamFromLabel || imamFromLast || defaultImam);
+
+    if (imamFromLast) {
+      const chosen = targetImam || imamFromLast;
       lastRawi.__imam__ = true;
-      lastRawi.__imam_key__ = defaultImam ? defaultImam.key : imamFound.key;
+      lastRawi.__imam_key__ = chosen.key;
       lastRawi.role = 'Penyusun kitab';
-      lastRawi.name_translit = defaultImam ? defaultImam.nama : imamFound.nama;
-      lastRawi.name_ar = defaultImam ? defaultImam.nama_ar : imamFound.nama_ar;
-    } else if (defaultImam) {
+      lastRawi.name_translit = chosen.kitab ? `${chosen.nama} (${chosen.kitab})` : chosen.nama;
+      lastRawi.name_ar = chosen.nama_ar;
+      if (chosen.hid && !lastRawi.harf_id) lastRawi.harf_id = chosen.hid;
+    } else if (targetImam) {
       // Jalur ini berhenti di Guru Mushannif, sematkan simpul Imam penyusun
       j.chain.push({
-        name_translit: defaultImam.nama,
-        name_ar: defaultImam.nama_ar,
+        name_translit: targetImam.kitab ? `${targetImam.nama} (${targetImam.kitab})` : targetImam.nama,
+        name_ar: targetImam.nama_ar,
         role: 'Penyusun kitab',
         status: '',
+        harf_id: targetImam.hid || undefined,
         __imam__: true,
-        __imam_key__: defaultImam.key
+        __imam_key__: targetImam.key
       });
     }
   });
@@ -2694,13 +2706,13 @@ function gambarPohonTasyjir(pohon, langMode = null) {
   // Faktor rata-rata: Arab 0,65, Latin 0,58
   const lebarTeks = (t, fs) => isAr ? String(t || '').length * fs * 0.65 : String(t || '').length * fs * 0.58;
 
-  // Nama ringkas di dalam bentuk simpul (pertahankan "Nama ibn Ayah" agar tidak tertukar antar perawi)
+  // Nama lengkap namun tetap proporsional di dalam simpul (hindari pemotongan 1 kata)
   const namaDalam = (nama) => {
     const s = String(nama || '').trim();
-    if (s.length <= 24) return s;
+    if (s.length <= 36) return s;
     const parts = s.split(/\s+(?=ibn\b|bin\b|binti\b)/i);
-    const pakai = parts.slice(0, 2).join(' ').trim() || s;
-    return pakai.length > 25 ? pakai.slice(0, 24) + '…' : pakai;
+    const pakai = parts.slice(0, 3).join(' ').trim() || s;
+    return pakai.length > 38 ? pakai.slice(0, 37) + '…' : pakai;
   };
 
   const simpulNamaTeks = (s) => {
@@ -2967,7 +2979,7 @@ let currentRawiModalReq = 0;
 function ensureJarhPetaLoaded() {
   if (JARH_PETA) return Promise.resolve(JARH_PETA);
   if (JARH_PETA_LOADING) return JARH_PETA_LOADING;
-  JARH_PETA_LOADING = fetch(`${getAppRoot()}chunks/jarh_peta.json?v=313`)
+  JARH_PETA_LOADING = fetch(`${getAppRoot()}chunks/jarh_peta.json?v=314`)
     .then(r => {
       if (!r.ok) throw new Error("Gagal mengunduh peta Jarh");
       return r.json();
@@ -5782,8 +5794,8 @@ function buildCardDetailContent(h, q = "") {
   const babHint = (rawBabText && typeof getBabIndoHint === 'function') ? getBabIndoHint(rawBabText) : '';
   const babDisplayHtml = rawBabText
     ? `<div class="tahqiq-hero-bab-line">
-         <span class="tahqiq-bab-kicker">Bab:</span>
-         <span class="tahqiq-bab-ar arabic" dir="rtl">${escapeHtml(rawBabText)}</span>
+         <span class="tahqiq-bab-kicker">Bab</span>
+         <bdi class="tahqiq-bab-ar arabic" dir="rtl">${escapeHtml(rawBabText)}</bdi>
          ${babHint ? `<span class="tahqiq-bab-id">(${escapeHtml(babHint)})</span>` : ''}
        </div>`
     : '';
@@ -6790,7 +6802,7 @@ function ensureRawiBiosLoaded() {
   if (RAWI_BIOS_LOADING) return RAWI_BIOS_LOADING;
   RAWI_BIOS_LOADING = new Promise((resolve) => {
     const s = document.createElement('script');
-    s.src = getAppRoot() + 'rawi_bios.js?v=313';
+    s.src = getAppRoot() + 'rawi_bios.js?v=314';
     s.onload = () => {
       RAWI_BIOS = (typeof window !== 'undefined' && (window.RAWI_BIOS || window.RAWI_BIOS_DATA))
         ? (window.RAWI_BIOS || window.RAWI_BIOS_DATA) : null;
@@ -6836,7 +6848,7 @@ function ensureRawiIndexLoaded() {
   if (RAWI_INDEX) return Promise.resolve();
   return new Promise((resolve, reject) => {
     const s = document.createElement('script');
-    s.src = getAppRoot() + 'rawi_index_compact.js?v=313';
+    s.src = getAppRoot() + 'rawi_index_compact.js?v=314';
     s.onload = () => {
       RAWI_INDEX = (typeof RAWI_INDEX_COMPACT !== 'undefined')
         ? RAWI_INDEX_COMPACT
@@ -7141,6 +7153,107 @@ function findBio(nameTr, nameAr = null, harfId = null) {
     };
   }
 
+  // 0.2) 9 Imam Penyusun Kitab (Mushannif / Mukharrij) — pastikan profil lengkap selalu ditemukan
+  const IMAM_BIOS_FALLBACK = [
+    {
+      re: /\bbukh[aā]r[iī]\b|البخاري/,
+      key: "Muḥammad ibn Ismā'īl al-Bukhārī",
+      def: {
+        harf_id: 5495, nama: "Muḥammad ibn Ismā‘īl al-Bukhārī", nama_ar: "محمد بن إسماعيل البخاري",
+        sebutan: "Abū ‘Abdillāh Muḥammad ibn Ismā‘īl ibn Ibrāhīm ibn al-Mughīrah al-Ju‘fī al-Bukhārī",
+        generasi: "Ulama Pentakhrij (Mushannif Kutubut Tis‘ah)", wafat: "256 H / 870 M", kota: "Bukhara / Khartank (Samarqand)",
+        penilaian: "Amīrul Mu’minīn fil-Ḥadīts; Tsiqah Ḥāfiẓ; disepakati keagungan dan kehati-hatiannya dalam hadis",
+        peran: "Penyusun al-Jāmi‘ al-Ṣaḥīḥ (Ṣaḥīḥ al-Bukhārī), kitab hadis paling sahih setelah Al-Qur'an"
+      }
+    },
+    {
+      re: /\bmuslim\b|مسلم/,
+      exclude: /zuhri|الزهري|makhzum|قشيري.*غير/,
+      key: "Muslim ibn al-Ḥajjāj",
+      def: {
+        harf_id: 6116, nama: "Muslim ibn al-Ḥajjāj al-Qushayrī", nama_ar: "مسلم بن الحجاج القشيري النيسابوري",
+        sebutan: "Abū al-Ḥusayn Muslim ibn al-Ḥajjāj ibn Muslim al-Qushayrī an-Naysābūrī",
+        generasi: "Ulama Pentakhrij (Mushannif Kutubut Tis‘ah)", wafat: "261 H / 875 M", kota: "Naisabur (Khurasan)",
+        penilaian: "Imām Ḥāfiẓ Tsiqah; disepakati keunggulan dan ketelitiannya dalam ilmu rijāl serta penyusunan sanad",
+        peran: "Penyusun al-Musnad aṣ-Ṣaḥīḥ (Ṣaḥīḥ Muslim), salah satu dari dua kitab tersahih (Ṣaḥīḥayn)"
+      }
+    },
+    {
+      re: /\btirmidh[iī]\b|\btirmidz[iī]\b|الترمذي/,
+      key: "Muḥammad ibn ʿĪsā al-Tirmidhī",
+      def: {
+        harf_id: 10859, nama: "Muḥammad ibn ‘Īsā at-Tirmidhī", nama_ar: "محمد بن عيسى الترمذي",
+        sebutan: "Abū ‘Īsā Muḥammad ibn ‘Īsā ibn Sawrah as-Sulamī at-Tirmidhī",
+        generasi: "Ulama Pentakhrij (Mushannif Kutubut Tis‘ah)", wafat: "279 H / 892 M", kota: "Tirmidz",
+        penilaian: "Tsiqah Ḥāfiẓ; disebut al-Amīn aṣ-Ṣādiq oleh Ibn Ḥibbān; imam dalam ilmu ‘ilal dan fikih hadis",
+        peran: "Penyusun al-Jāmi‘ al-Mukhtaṣar (Jāmi‘ at-Tirmidhī / Sunan at-Tirmidhī)"
+      }
+    },
+    {
+      re: /\bab[uū]\s*d[aā]w[uū]d\b|\babi\s*dawud\b|\bsijist[aā]n[iī]\b|أبو داود|السجستاني/,
+      exclude: /tayalis|طيالسي|hafari|حفري|mazini|مازني|sulaiman/,
+      key: "Abū Dāwūd al-Sijistānī",
+      def: {
+        harf_id: 2577, nama: "Abū Dāwūd as-Sijistānī", nama_ar: "أبو داود سليمان بن الأشعث السجستاني",
+        sebutan: "Abū Dāwūd Sulaymān ibn al-Asy‘ats al-Azdī as-Sijistānī",
+        generasi: "Ulama Pentakhrij (Mushannif Kutubut Tis‘ah)", wafat: "275 H / 889 M", kota: "Basrah",
+        penilaian: "Tsiqah Ḥāfiẓ Tsabat Ḥujjah Imām (Taqrībut Tahdhīb & al-Kāsyif)",
+        peran: "Penyusun Kitab as-Sunan (Sunan Abī Dāwūd), rujukan utama hadis-hadis hukum"
+      }
+    },
+    {
+      re: /\bnas[aā][’'ʾ]?[iī]\b|النسائي/,
+      key: "Aḥmad ibn Shuʿayb al-Nasāʾī",
+      def: {
+        harf_id: 9712, nama: "Aḥmad ibn Syu‘ayb an-Nasā’ī", nama_ar: "أحمد بن شعيب النسائي",
+        sebutan: "Abū ‘Abdirraḥmān Aḥmad ibn Syu‘ayb ibn ‘Alī al-Khurāsānī an-Nasā’ī",
+        generasi: "Ulama Pentakhrij (Mushannif Kutubut Tis‘ah)", wafat: "303 H / 915 M", kota: "Ramlah / Makkah",
+        penilaian: "Imām Ḥāfiẓ Tsiqah Tsabat; kritikus perawi yang sangat ketat syaratnya",
+        peran: "Penyusun as-Sunan aṣ-Ṣughrā (al-Mujtabā / Sunan an-Nasā’ī) dan as-Sunan al-Kubrā"
+      }
+    },
+    {
+      re: /\bibn\s*m[aā]jah\b|\bibnu\s*majah\b|ابن ماجه/,
+      key: "Ibn Mājah",
+      def: {
+        harf_id: 10935, nama: "Muḥammad ibn Yazīd Ibn Mājah", nama_ar: "محمد بن يزيد ابن ماجه القزويني",
+        sebutan: "Abū ‘Abdillāh Muḥammad ibn Yazīd ar-Raba‘ī al-Qazwīnī (Ibn Mājah)",
+        generasi: "Ulama Pentakhrij (Mushannif Kutubut Tis‘ah)", wafat: "273 H / 887 M", kota: "Qazwin",
+        penilaian: "Ḥāfiẓ Kabīr Nāqid Ṣādiq; salah satu imam besar penyusun Kutubus Sittah",
+        peran: "Penyusun Kitab as-Sunan (Sunan Ibn Mājah)"
+      }
+    },
+    {
+      re: /\bd[aā]rim[iī]\b|الدارمي/,
+      key: "'Abdullah bin 'Abdur Rahman Ad Darimi",
+      def: {
+        harf_id: 3741, nama: "‘Abdullāh ibn ‘Abdirraḥmān ad-Dārimī", nama_ar: "عبد الله بن عبد الرحمن الدارمي السمرقندي",
+        sebutan: "Abū Muḥammad ‘Abdullāh ibn ‘Abdirraḥmān ibn al-Faḍl ad-Dārimī at-Tamīmī as-Samarqandī",
+        generasi: "Ulama Pentakhrij (Mushannif Kutubut Tis‘ah)", wafat: "255 H / 869 M", kota: "Samarqand",
+        penilaian: "Imām Ḥāfiẓ Tsiqah Rabbānī; guru bagi Imam Muslim, Abū Dāwūd, dan at-Tirmidhī",
+        peran: "Penyusun al-Musnad al-Jāmi‘ (Sunan ad-Dārimī)"
+      }
+    }
+  ];
+  const combinedImamQ = `${nAlias} ${arAlias}`.toLowerCase();
+  const isMushannifQuery = Number(harfId) > 0 && [5495, 6116, 10859, 2577, 9712, 10935, 3741].includes(Number(harfId));
+  if (isMushannifQuery || /\bim[aā]m\b|\bṣaḥīḥ\b|\bsahih\b|\bsunan\b|\bjāmi\b|\bjami\b|الإمام/.test(combinedImamQ) || ['bukhari', 'muslim', 'at-tirmidzi', 'at-tirmidhi', 'abu dawud', 'an-nasai', 'ibn majah', 'ad-darimi'].includes(nAlias)) {
+    for (const im of IMAM_BIOS_FALLBACK) {
+      if ((harfId && Number(harfId) === im.def.harf_id) || (im.re.test(combinedImamQ) && !(im.exclude && im.exclude.test(combinedImamQ)))) {
+        const baseBio = bios[im.key] || {};
+        const merged = { ...im.def, ...baseBio };
+        if (!merged.nama_ar) merged.nama_ar = im.def.nama_ar;
+        if (!merged.harf_id) merged.harf_id = im.def.harf_id;
+        if (!merged.kota) merged.kota = im.def.kota;
+        if (!merged.wafat || /Masa Periwayatan/i.test(merged.wafat)) merged.wafat = im.def.wafat;
+        if (!merged.penilaian || /Tercatat dalam silsilah/i.test(merged.penilaian)) merged.penilaian = im.def.penilaian;
+        if (!merged.peran || merged.peran === 'Perawi Hadis') merged.peran = im.def.peran;
+        if (!merged.sebutan) merged.sebutan = im.def.sebutan;
+        return merged;
+      }
+    }
+  }
+
   // 1) Lookup by harfId if provided
   if (harfId && BIOS_BY_HARF.has(String(harfId))) {
     return BIOS_BY_HARF.get(String(harfId));
@@ -7296,7 +7409,7 @@ function loadRawiProfileHadiths(ids, rawiName) {
   loadingEl.style.display = 'block';
   const chunkPromises = ids.slice(0, 40).map(id => {
     const ci = Math.floor((id - 1) / 500);
-    const url = `${getAppRoot()}chunks/chunk_${ci}.json?v=313`;
+    const url = `${getAppRoot()}chunks/chunk_${ci}.json?v=314`;
     return fetch(url).then(r => r.json()).then(arr => {
       const found = arr.find(x => x.id === id);
       if (!found) return null;
@@ -7329,15 +7442,15 @@ function loadRawiProfileHadiths(ids, rawiName) {
 
 function getBookCoverUrl(bookName) {
   const map = {
-    "Ṣaḥīḥ al-Bukhārī": "assets/covers/bukhari.jpg?v=313",
-    "Ṣaḥīḥ Muslim": "assets/covers/muslim.jpg?v=313",
-    "Sunan Abī Dāwud": "assets/covers/abidawud.jpg?v=313",
-    "Jāmi‘ at-Tirmidhī": "assets/covers/tirmidzi.jpg?v=313",
-    "Sunan an-Nasā’ī": "assets/covers/nasai.jpg?v=313",
-    "Sunan Ibn Mājah": "assets/covers/ibnumajah.jpg?v=313",
-    "Muwaṭṭa’ Mālik": "assets/covers/muwatta.jpg?v=313",
-    "Musnad Aḥmad": "assets/covers/ahmad.jpg?v=313",
-    "Sunan ad-Dārimī": "assets/covers/darimi.jpg?v=313"
+    "Ṣaḥīḥ al-Bukhārī": "assets/covers/bukhari.jpg?v=314",
+    "Ṣaḥīḥ Muslim": "assets/covers/muslim.jpg?v=314",
+    "Sunan Abī Dāwud": "assets/covers/abidawud.jpg?v=314",
+    "Jāmi‘ at-Tirmidhī": "assets/covers/tirmidzi.jpg?v=314",
+    "Sunan an-Nasā’ī": "assets/covers/nasai.jpg?v=314",
+    "Sunan Ibn Mājah": "assets/covers/ibnumajah.jpg?v=314",
+    "Muwaṭṭa’ Mālik": "assets/covers/muwatta.jpg?v=314",
+    "Musnad Aḥmad": "assets/covers/ahmad.jpg?v=314",
+    "Sunan ad-Dārimī": "assets/covers/darimi.jpg?v=314"
   };
   return map[bookName] || "";
 }
@@ -9672,6 +9785,12 @@ function showRawiDetail(nameTr, nameAr, role, status, harfId = null) {
     if (!b && turats) {
       b = findBio(turats.nama_singkat || turats.nama_ar, turats.nama_ar, turats.harf_id);
     }
+    if (b && b.nama_ar && (!nameAr || nameAr === '---')) {
+      const modalWrap = document.querySelector('#rawi-modal-body .arabic, #bottom-sheet-body .arabic');
+      if (modalWrap && modalWrap.textContent.trim() === '---') {
+        modalWrap.textContent = b.nama_ar;
+      }
+    }
 
     // 1. Data Ekstraksi Terpadu (Harmonisasi Turats Harf + Kutubul Rijal Bios)
     const tabaqaLabel = formatTabaqahLabel(turats?.tabaqa || b?.tabaqa || b?.generasi || role);
@@ -9686,7 +9805,8 @@ function showRawiDetail(nameTr, nameAr, role, status, harfId = null) {
     }
     const displayWafat = turats?.wafat ? (turats.wafat + ' H') 
       : (b?.wafat || (b?.bio && b.bio.includes('Wafat:') ? b.bio.split('Wafat:')[1].split('|')[0].trim() : '-'));
-    const displayKotaRaw = turats?.kota_wafat || turats?.kota_tinggal 
+    const displayKotaRaw = turats?.kota_wafat || turats?.kota_tinggal
+      || b?.kota
       || (b?.bio && b.bio.includes('Negeri Tinggal:') ? b.bio.split('Negeri Tinggal:')[1].split('|')[0].trim() : '-');
     const displayKota = translateKota(displayKotaRaw);
     const displayNasabRaw = turats?.nasab 
@@ -11245,7 +11365,7 @@ function groupHadithsByBook() {
 // INDEXEDDB DATABASE CACHING & PROGRESSIVE LOADING LOGIC
 // ==========================================================================
 const DB_NAME = 'saung_hadis_offline_db';
-const DB_VERSION = 90;
+const DB_VERSION = 91;
 const STORE_NAME = 'hadis_store';
 
 function openIndexedDB() {
@@ -11543,7 +11663,7 @@ async function loadHadisDatabase() {
   try {
     setLoadProgress(15, "Menghubungkan ke server database...");
     setLoadProgress(40, "Mengambil database hadis (versi ringan)...");
-    const response = await fetch(getAppRoot() + 'hadis_search_index_slim.json?v=313');
+    const response = await fetch(getAppRoot() + 'hadis_search_index_slim.json?v=314');
     if (response.ok) {
       // Use ReadableStream to monitor progress
       const reader = response.body.getReader();
@@ -11633,7 +11753,7 @@ async function loadHadisDatabase() {
   
   setLoadProgress(90, "Memuat berkas cadangan lokal (versi ringan)...");
   const script = document.createElement('script');
-  script.src = getAppRoot() + "hadis_search_index_slim.js?v=313";
+  script.src = getAppRoot() + "hadis_search_index_slim.js?v=314";
   script.onload = () => {
     if (typeof DYNAMIC_HADIS_INDEX !== 'undefined' && Array.isArray(DYNAMIC_HADIS_INDEX) && DYNAMIC_HADIS_INDEX.length > 0) {
       processSearchIndex(DYNAMIC_HADIS_INDEX);
