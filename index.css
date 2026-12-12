@@ -7549,6 +7549,71 @@ html.light-theme .maktabah-home-banner {
   border-radius: 6px;
 }
 
+.kitab-header-cover-row {
+  display: flex;
+  align-items: flex-start;
+  gap: 12px;
+  margin-bottom: 10px;
+}
+
+.kitab-header-titles {
+  flex: 1;
+  min-width: 0;
+}
+
+.kitab-mini-cover {
+  width: 56px;
+  height: 76px;
+  border-radius: 7px;
+  padding: 4px;
+  flex-shrink: 0;
+  display: flex;
+  align-items: stretch;
+  box-shadow: -2px 0 0 rgba(255, 255, 255, 0.08) inset, 0 4px 12px rgba(0, 0, 0, 0.28);
+  border: 1px solid rgba(255, 255, 255, 0.12);
+}
+
+.kitab-mini-cover.cat-matan { background: linear-gradient(155deg, #0f3d2e, #09241b); }
+.kitab-mini-cover.cat-syarah { background: linear-gradient(155deg, #163156, #0d1d35); }
+.kitab-mini-cover.cat-musthalah { background: linear-gradient(155deg, #4a3110, #291b07); }
+.kitab-mini-cover.cat-rijal { background: linear-gradient(155deg, #3b1e4d, #21102c); }
+
+.kitab-mini-cover-frame {
+  width: 100%;
+  border: 1px solid rgba(212, 175, 55, 0.45);
+  border-radius: 4px;
+  padding: 4px 3px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: space-between;
+  text-align: center;
+  overflow: hidden;
+}
+
+.kitab-mini-cover-ar {
+  font-size: 9.5px;
+  line-height: 1.35;
+  color: #f3d478;
+  font-weight: 700;
+  display: -webkit-box;
+  -webkit-line-clamp: 3;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}
+
+.kitab-mini-cover-cat {
+  font-size: 6.5px;
+  letter-spacing: 0.3px;
+  text-transform: uppercase;
+  color: rgba(255, 255, 255, 0.72);
+  font-weight: 700;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  max-width: 100%;
+}
+
 .kitab-title-ar {
   font-family: var(--font-arabic, 'Amiri', serif);
   font-size: clamp(1.15rem, 4.5vw, 1.35rem);
