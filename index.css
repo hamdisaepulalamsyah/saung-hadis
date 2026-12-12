@@ -3353,17 +3353,18 @@ html.light-theme .kutub-card.kutub-compact .kutub-count {
 
 .book-detail-hero-flex {
   display: flex;
-  align-items: center;
-  gap: 18px;
+  align-items: flex-start;
+  text-align: left;
+  gap: 20px;
 }
 
 .book-detail-cover {
-  width: 72px;
-  height: 96px;
+  width: 92px;
+  height: 124px;
   border-radius: 10px;
   overflow: hidden;
-  border: 1px solid rgba(255, 255, 255, 0.14);
-  box-shadow: 0 8px 20px rgba(0, 0, 0, 0.30);
+  border: 1px solid rgba(255, 255, 255, 0.16);
+  box-shadow: -3px 0 0 rgba(255, 255, 255, 0.08) inset, 0 10px 24px rgba(0, 0, 0, 0.36);
   flex-shrink: 0;
   background: var(--studio-deck);
 }
@@ -3376,12 +3377,16 @@ html.light-theme .kutub-card.kutub-compact .kutub-count {
 }
 
 @media (max-width: 520px) {
+  .book-detail-hero {
+    padding: 16px;
+  }
   .book-detail-hero-flex {
     gap: 14px;
+    align-items: flex-start;
   }
   .book-detail-cover {
-    width: 60px;
-    height: 80px;
+    width: 72px;
+    height: 98px;
     border-radius: 8px;
   }
 }
@@ -3569,17 +3574,20 @@ html.light-theme .kutub-card.kutub-compact .kutub-count {
 .book-detail-hero-badges {
   display: flex;
   align-items: center;
-  gap: 8px;
-  margin-bottom: 10px;
+  justify-content: flex-start;
+  flex-wrap: wrap;
+  gap: 6px 8px;
+  margin-bottom: 2px;
 }
 
 .hero-badge-gold {
-  font-size: 11px;
+  font-size: 10.5px;
   font-weight: 700;
   text-transform: uppercase;
+  letter-spacing: 0.04em;
   color: var(--studio-accent);
   background: var(--studio-accent-subtle);
-  padding: 4px 10px;
+  padding: 3px 9px;
   border-radius: var(--radius-xs);
   border: 1px solid var(--studio-accent-border);
 }
@@ -3587,18 +3595,24 @@ html.light-theme .kutub-card.kutub-compact .kutub-count {
 .hero-badge-meta {
   font-size: 12px;
   color: var(--studio-muted);
+  line-height: 1.35;
 }
 
 .book-hero-title {
-  font-size: 1.85rem;
+  font-size: clamp(1.3rem, 5vw, 1.85rem);
   font-weight: 800;
   color: var(--studio-primary);
-  margin-bottom: 8px;
+  line-height: 1.2;
+  margin: 0;
+  text-align: left;
 }
 
 .book-hero-author {
   font-size: 13px;
   color: var(--studio-secondary);
+  line-height: 1.5;
+  margin: 0;
+  text-align: left;
 }
 
 .hero-wafat-pill {
@@ -3610,47 +3624,78 @@ html.light-theme .kutub-card.kutub-compact .kutub-count {
   background: var(--studio-deck);
   border: 1px solid var(--studio-border);
   border-radius: var(--radius-lg);
-  padding: var(--space-4);
-  margin-bottom: 20px;
+  padding: 14px 16px;
+  margin-bottom: 18px;
 }
 
 .mushannif-card-header {
   display: flex;
   justify-content: space-between;
-  align-items: center;
+  align-items: flex-start;
+  gap: 10px;
   cursor: pointer;
 }
 
 .mushannif-header-left {
   display: flex;
+  align-items: flex-start;
+  gap: 10px;
+  flex: 1;
+  min-width: 0;
+}
+
+.mushannif-icon {
+  width: 32px;
+  height: 32px;
+  border-radius: 8px;
+  background: var(--studio-accent-subtle);
+  border: 1px solid var(--studio-accent-border);
+  color: var(--studio-accent);
+  display: flex;
   align-items: center;
-  gap: 12px;
+  justify-content: center;
+  flex-shrink: 0;
+  margin-top: 2px;
 }
 
 .mushannif-card-title {
-  font-size: 13px;
+  font-size: 13.5px;
   font-weight: 700;
   color: var(--studio-primary);
+  line-height: 1.35;
+  margin-bottom: 3px;
 }
 
 .mushannif-card-sub {
-  font-size: 12px;
+  font-size: 12.5px;
   color: var(--studio-muted);
+  line-height: 1.5;
 }
 
 .mushannif-toggle-btn {
-  background: transparent;
+  background: var(--studio-surface);
   border: 1px solid var(--studio-border);
   color: var(--studio-accent);
-  padding: 4px 10px;
-  min-height: 44px;
+  padding: 6px 10px;
+  min-height: 34px;
   border-radius: var(--radius-sm);
-  font-size: 11px;
+  font-size: 11.5px;
   font-weight: 600;
-  display: flex;
+  display: inline-flex;
   align-items: center;
   gap: 4px;
   cursor: pointer;
+  flex-shrink: 0;
+  white-space: nowrap;
+}
+
+.mushannif-source-note {
+  margin-top: 10px;
+  padding-top: 8px;
+  border-top: 1px solid var(--studio-border);
+  font-size: 11px;
+  color: var(--studio-muted);
+  font-style: italic;
 }
 
 .jelajah-controls-card {
@@ -6255,7 +6300,11 @@ html.light-theme .kutub-card.kutub-compact .kutub-count {
 .book-detail-hero-content {
   display: flex;
   flex-direction: column;
-  gap: 12px;
+  align-items: flex-start;
+  text-align: left;
+  gap: 6px;
+  flex: 1;
+  min-width: 0;
 }
 .book-search-icon {
   color: var(--studio-muted);
@@ -7600,15 +7649,41 @@ html.light-theme .maktabah-home-banner {
 }
 
 .kitab-mini-cover {
-  width: 56px;
-  height: 76px;
+  position: relative;
+  width: 58px;
+  height: 78px;
   border-radius: 7px;
-  padding: 4px;
+  padding: 4px 4px 4px 7px;
   flex-shrink: 0;
   display: flex;
   align-items: stretch;
-  box-shadow: -2px 0 0 rgba(255, 255, 255, 0.08) inset, 0 4px 12px rgba(0, 0, 0, 0.28);
-  border: 1px solid rgba(255, 255, 255, 0.12);
+  box-shadow:
+    inset 4px 0 8px rgba(0, 0, 0, 0.42),
+    inset 1px 0 0 rgba(255, 255, 255, 0.14),
+    inset -1px 0 2px rgba(255, 255, 255, 0.08),
+    0 6px 14px rgba(0, 0, 0, 0.34),
+    0 2px 4px rgba(0, 0, 0, 0.22);
+  border: 1px solid rgba(255, 255, 255, 0.14);
+  overflow: hidden;
+}
+
+.kitab-mini-cover::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(135deg, rgba(255, 255, 255, 0.16) 0%, rgba(255, 255, 255, 0.03) 38%, rgba(0, 0, 0, 0.22) 100%);
+  pointer-events: none;
+}
+
+.kitab-mini-cover::after {
+  content: "";
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  left: 4px;
+  width: 2px;
+  background: linear-gradient(to bottom, rgba(255, 255, 255, 0.16), rgba(0, 0, 0, 0.35), rgba(255, 255, 255, 0.10));
+  pointer-events: none;
 }
 
 .kitab-mini-cover.cat-matan { background: linear-gradient(155deg, #0f3d2e, #09241b); }
@@ -8682,9 +8757,9 @@ html.light-theme .maktabah-home-banner {
     padding: 8px 18px !important;
   }
   .mushannif-card-header {
-    flex-direction: column !important;
+    flex-direction: row !important;
     align-items: flex-start !important;
-    gap: 12px !important;
+    gap: 10px !important;
   }
   .hero-wafat-pill {
     display: inline-block;
@@ -8708,7 +8783,7 @@ html.light-theme .maktabah-home-banner {
     width: 100%;
     justify-content: space-between;
     padding-top: 8px;
-    border-top: 1px dashed var(--studio-border);
+    border-top: 1px solid var(--studio-border);
   }
   .bab-kitab-body {
     padding: 12px 14px;

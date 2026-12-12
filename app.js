@@ -745,76 +745,94 @@ let HADIS_ID_MAP = {};
 let currentBookViewMode = 'bab';
 const IMAM_PRESET_BIOS = {
   "Ṣaḥīḥ al-Bukhārī": {
-    sebutan: "Amirul Mukminin fil Hadits, al-Imām Abū 'Abdillāh Muḥammad ibn Ismā'īl al-Ju'fī al-Bukhārī",
-    wafat: "256 H (Khartank, dekat Samarqand)",
-    guru: "Al-Humaidi, Ishaq ibn Rahawayh, Ali ibn al-Madini, Yahya ibn Ma'in",
-    murid: "Imam Muslim, at-Tirmidhi, an-Nasa'i, Muhammad ibn Yusuf al-Farbari",
-    penilaian: "Disepakati puncak tertinggi ketsiqahan, keilmuan jarh wa ta'dil, dan daya ingat (Ashahh al-Kutub)",
-    peran: "Penyusun Jami' ash-Shahih, karya paling shahih setelah Kitabullah."
+    sebutan: "Amīrul Mu’minīn fil-Ḥadīts, Abū ‘Abdillāh Muḥammad ibn Ismā‘īl ibn Ibrāhīm al-Ju‘fī al-Bukhārī",
+    lahir: "13 Syawwal 194 H / 810 M di Bukhārā (Khurāsān)",
+    wafat: "Malam Idul Fitri, 1 Syawwal 256 H / 870 M di Khartank (dekat Samarqand)",
+    guru: "‘Alī ibn al-Madīnī, Aḥmad ibn Ḥanbal, Isḥāq ibn Rāhawaih, Yaḥyā ibn Ma‘īn, al-Ḥumaidī (riḥlah ke Makkah, Madinah, Bagdad, Basrah, Kufah, Syam, Mesir)",
+    murid: "Imam Muslim ibn al-Ḥajjāj, Abū ‘Īsā at-Tirmidzī, an-Nasā’ī, Muḥammad ibn Yūsuf al-Firabrī, Ibnu Khuzaimah",
+    penilaian: "Puncak tertinggi ketelitian sanad dan ‘ilal hadis. Ibnu Khuzaimah berkata: 'Di kolong langit ini tidak ada orang yang lebih mengetahui hadis Rasulullah ﷺ daripada Muḥammad ibn Ismā‘īl.'",
+    peran: "Menyusun al-Jāmi‘ al-Musnad aṣ-Ṣaḥīḥ (Ṣaḥīḥ al-Bukhārī) selama 16 tahun dengan syarat liqā’ (pertemuan langsung antar-perawi) dan seleksi dari ratusan ribu riwayat; disepakati ulama sebagai kitab tersahih setelah Al-Qur’an.",
+    sumber: "Adz-Dzahabī, Siyar A‘lām an-Nubalā’ (12/391); Ibnu Ḥajar, Hadyu as-Sārī Muqaddimah Fatḥul Bārī"
   },
   "Ṣaḥīḥ Muslim": {
-    sebutan: "Al-Imām al-Hafizh Hujjatul Islam Abul Husayn Muslim ibn al-Hajjaj an-Naysaburi",
-    wafat: "261 H (Naisabur)",
-    guru: "Yahya ibn Yahya at-Tamimi, Ishaq ibn Rahawayh, Imam al-Bukhari, Ahmad ibn Hanbal",
-    murid: "Abu Isa at-Tirmidhi, Yahya ibn Sa'id, Abu Bakr ibn Khuzaimah",
-    penilaian: "Imam hadits tsiqah jali, pelopor sistematika sanad dan matan hadits termurni tanpa pengulangan terpisah",
-    peran: "Penyusun Shahih Muslim, rujukan hadis shahih utama kedua setelah Shahih al-Bukhari."
+    sebutan: "Al-Imām al-Ḥāfiẓ Ḥujjatul Islām, Abul Ḥusain Muslim ibn al-Ḥajjāj al-Qusyairī an-Naisābūrī",
+    lahir: "204 H / 819 M (atau 206 H) di Naisābūr",
+    wafat: "25 Rajab 261 H / 875 M di Naṣrābādz, pinggiran Naisābūr",
+    guru: "Yaḥyā ibn Yaḥyā at-Tamīmī, Isḥāq ibn Rāhawaih, Aḥmad ibn Ḥanbal, Imām al-Bukhārī, Qutaibah ibn Sa‘īd",
+    murid: "Abū ‘Īsā at-Tirmidzī, Abū Ḥātim ar-Rāzī, Ibnu Khuzaimah, Abū ‘Awānah al-Isfarāyīnī, Ibrāhīm ibn Muḥammad ibn Sufyān",
+    penilaian: "Imam besar yang tsiqah, mutqin, dan sangat teliti dalam menghimpun jalur sanad. Al-Khaṭīb al-Baghdādī memuji ketelitiannya menyusun seluruh jalur periwayatan suatu hadis dalam satu tempat.",
+    peran: "Menyusun al-Musnad aṣ-Ṣaḥīḥ (Ṣaḥīḥ Muslim) beserta Muqaddimah kaidah kritik hadisnya yang terkenal; kitab hadis tersahih kedua setelah Ṣaḥīḥ al-Bukhārī.",
+    sumber: "Adz-Dzahabī, Siyar A‘lām an-Nubalā’ (12/557); al-Mizzī, Tahdzīb al-Kamāl (27/499)"
   },
   "Jāmi‘ at-Tirmidhī": {
-    sebutan: "Al-Imām al-Hafizh al-'Allamah Abu 'Isa Muhammad ibn 'Isa at-Tirmidhi",
-    wafat: "279 H (Tirmidz)",
-    guru: "Al-Bukhari, Muslim, Abu Dawud, Qutaibah ibn Sa'id",
-    murid: "Abu Bakr Ahmad ibn Isma'il as-Samarqandi, al-Haitsam ibn Kulaib",
-    penilaian: "Imam penghafal hadis, perintis klasifikasi hadits Hasan Shahih dan komentar fiqih madzhab",
-    peran: "Penyusun Jami' at-Tirmidhi dan Kitab asy-Syama'il al-Muhammadiyyah."
+    sebutan: "Al-Imām al-Ḥāfiẓ an-Nāqid, Abū ‘Īsā Muḥammad ibn ‘Īsā ibn Saurah at-Tirmidzī as-Sulamī",
+    lahir: "209 H / 824 M di Būgh (wilayah Tirmidz, Uzbekistan)",
+    wafat: "13 Rajab 279 H / 892 M di Tirmidz",
+    guru: "Imām al-Bukhārī, Imām Muslim, Abū Dāwud as-Sijistānī, Qutaibah ibn Sa‘īd, Maḥmūd ibn Ghailān",
+    murid: "Al-Haiṯam ibn Kulaib asy-Syāsyī, Maḥbūb ibn al-Qāsim al-Maḥbūbī, Abū al-‘Abbās al-Maḥbūbī",
+    penilaian: "Ulama besar dalam ilmu hadis, ‘ilal, dan fiqih perbandingan. Al-Ḥāfiẓ al-Mizzī menyebutnya salah seorang imam terkemuka yang Allah beri manfaat luas melalui karyanya.",
+    peran: "Menyusun al-Jāmi‘ al-Kabīr (Sunan at-Tirmidzī) yang memelopori penyebutan derajat hadis secara eksplisit (ṣaḥīḥ, ḥasan, gharīb) dan komparasi pendapat mazhab fiqih, serta kitab asy-Syamā’il al-Muḥammadiyyah.",
+    sumber: "Adz-Dzahabī, Siyar A‘lām an-Nubalā’ (13/270); al-Mizzī, Tahdzīb al-Kamāl (26/250)"
   },
   "Sunan Abī Dāwud": {
-    sebutan: "Al-Imām al-Hafizh Syaikhus Sunnah Abu Dawud Sulaiman ibn al-Asy'ats as-Sijistani",
-    wafat: "275 H (Bashrah)",
-    guru: "Ahmad ibn Hanbal, Yahya ibn Ma'in, Ishaq ibn Rahawayh, Musaddad",
-    murid: "At-Tirmidhi, an-Nasa'i, Abu Bakr ibn Abi Dawud",
-    penilaian: "Tsiqah hafizh mutqin, rujukan induk hadits-hadits hukum fiqih Islam",
-    peran: "Penyusun as-Sunan (Sunan Abi Dawud), dipuji Imam Ahmad sebagai tambang hukum syariat."
+    sebutan: "Al-Imām al-Ḥāfiẓ Syaikhus Sunnah, Abū Dāwud Sulaimān ibn al-Asy‘ats al-Azdī as-Sijistānī",
+    lahir: "202 H / 817 M di Sijistān",
+    wafat: "16 Syawwal 275 H / 889 M di Basrah",
+    guru: "Aḥmad ibn Ḥanbal, Yaḥyā ibn Ma‘īn, Isḥāq ibn Rāhawaih, Musaddad ibn Musarhad, ‘Utsmān ibn Abī Syaibah",
+    murid: "Abū ‘Īsā at-Tirmidzī, Aḥmad ibn Syu‘aib an-Nasā’ī, putranya Abū Bakr ibn Abī Dāwud, Abū ‘Awānah",
+    penilaian: "Al-Khaṭṭābī dalam Ma‘ālim as-Sunan menegaskan belum pernah ada kitab ilmu agama yang disusun seperti as-Sunan karya Abū Dāwud dalam menghimpun hadis-hadis hukum.",
+    peran: "Menyusun Sunan Abī Dāwud (sekitar 4.800–5.274 hadis pilihan dari 500.000 riwayat) yang berfokus pada hadis-hadis ahkam (hukum syariat) beserta catatan penting atas perawi dan ‘ilal-nya.",
+    sumber: "Adz-Dzahabī, Siyar A‘lām an-Nubalā’ (13/203); al-Khaṭīb al-Baghdādī, Tārīkh Baghdād (10/75)"
   },
   "Sunan an-Nasā’ī": {
-    sebutan: "Al-Imām Syaikhul Islam Abu 'Abdirrahman Ahmad ibn Syu'aib an-Nasa'i",
-    wafat: "303 H (Damaskus / Makkah)",
-    guru: "Qutaibah ibn Sa'id, Ishaq ibn Rahawayh, Abu Dawud, Hisyam ibn 'Ammar",
-    murid: "Abu al-Qasim at-Thabarani, Abu Ja'far ath-Thahawi, Ibn as-Sunni",
-    penilaian: "Imam mutqin luar biasa, persyaratan sanadnya dinilai sebagian ulama lebih ketat dari Muslim",
-    peran: "Penyusun as-Sunan al-Kubra dan al-Mujtaba (Sunan an-Nasa'i)."
+    sebutan: "Al-Imām al-Ḥāfiẓ Syaikhul Islām, Abū ‘Abdirraḥmān Aḥmad ibn Syu‘aib ibn ‘Alī an-Nasā’ī",
+    lahir: "215 H / 830 M di Nasā (Khurāsān)",
+    wafat: "13 Shafar 303 H / 915 M (wafat di Ramlah/Makkah setelah musibah di Damaskus)",
+    guru: "Qutaibah ibn Sa‘īd, Isḥāq ibn Rāhawaih, Abū Dāwud as-Sijistānī, Hārūn ibn Sa‘īd al-Aylī, al-Ḥārits ibn Miskīn",
+    murid: "Abū al-Qāsim aṭ-Ṭabarānī, Abū Ja‘far aṭ-Ṭaḥāwī, Ibnu as-Sunnī, Abū ‘Awānah",
+    penilaian: "Al-Ḥākim dan ad-Dāraquṭnī menegaskan an-Nasā’ī adalah imam hadis paling faqih dan paling ketat dalam syarat seleksi perawi di zamannya.",
+    peran: "Menyusun as-Sunan al-Kubrā lalu meringkas hadis-hadis terbaiknya dalam al-Mujtabā (Sunan aṣ-Ṣughrā / Sunan an-Nasā’ī) yang menjadi bagian inti Kutubus Sittah.",
+    sumber: "Adz-Dzahabī, Siyar A‘lām an-Nubalā’ (14/125); al-Mizzī, Tahdzīb al-Kamāl (1/328)"
   },
   "Sunan Ibn Mājah": {
-    sebutan: "Al-Imām al-Hafizh al-Kabir Abu 'Abdillah Muhammad ibn Yazid Ibn Majah al-Qazwini",
-    wafat: "273 H (Qazwin)",
-    guru: "Abu Bakr ibn Abi Syaibah, Muhammad ibn Basysyar (Bandar), Hisyam ibn 'Ammar",
-    murid: "Ali ibn Ibrahim al-Qattan, Sulaiman ibn Yazid",
-    penilaian: "Imam hafizh tsiqah, kitab Sunan-nya melengkapi Kutubus Sittah dengan bab fiqih sistematis",
-    peran: "Penyusun Sunan Ibn Majah dan Tafsir al-Qur'an al-Adzim."
+    sebutan: "Al-Imām al-Ḥāfiẓ al-Mufassir, Abū ‘Abdillāh Muḥammad ibn Yazīd ibn Mājah al-Qazwīnī",
+    lahir: "209 H / 824 M di Qazwīn (Iran)",
+    wafat: "22 Ramadhan 273 H / 887 M di Qazwīn",
+    guru: "Abū Bakr ibn Abī Syaibah, Muḥammad ibn Basysyār (Bundār), Hisyām ibn ‘Ammār, Muḥammad ibn ‘Abdillāh ibn Numair",
+    murid: "‘Alī ibn Ibrāhīm al-Qaṭṭān, Sulaimān ibn Yazīd al-Fāmī, Muḥammad ibn ‘Īsā al-Abharī",
+    penilaian: "Ibnu Katsīr menyebutnya imam hadis terpercaya dan penulis kitab as-Sunan yang sangat tertib susunan babnya serta banyak manfaatnya.",
+    peran: "Menyusun Sunan Ibn Mājah dengan sistematika bab fiqih yang ringkas dan runtut; memuat tambahan riwayat (zawā’id) yang melengkapi lima kitab pokok Kutubus Sittah.",
+    sumber: "Adz-Dzahabī, Siyar A‘lām an-Nubalā’ (13/277); Ibnu Katsīr, al-Bidāyah wan-Nihāyah (11/52)"
   },
   "Muwaṭṭa’ Mālik": {
-    sebutan: "Imam Darul Hijrah, al-Imām Abu 'Abdillah Malik ibn Anas al-Ashbahi al-Madani",
-    wafat: "179 H (Madinah)",
-    guru: "Nafi' Maula Ibn 'Umar, az-Zuhri, Yahya ibn Sa'id al-Anshari, Rabi'ah ar-Ra'yi",
-    murid: "Al-Imam asy-Syafi'i, Abdullah ibn Wahb, Abdurrahman ibn al-Qasim",
-    penilaian: "Bintang para ulama (Najm ats-Tsaqib), hujjah umat, disepakati keagungannya di Madinah",
-    peran: "Penyusun al-Muwaththa', karya hadits dan atsar shahih pertama paling otoritatif."
+    sebutan: "Imām Dār al-Hijrah, Abū ‘Abdillāh Mālik ibn Anas ibn Mālik al-Aṣbaḥī al-Madanī",
+    lahir: "93 H / 711 M di Madinah al-Munawwarah",
+    wafat: "14 Rabiul Awal 179 H / 795 M di Madinah (dimakamkan di Baqī‘)",
+    guru: "Nāfi‘ Mawlā Ibn ‘Umar, Ibnu Syihāb az-Zuhrī, Yaḥyā ibn Sa‘īd al-Anṣārī, Rabī‘ah ar-Ra’yi, Abū az-Zinād",
+    murid: "Al-Imām asy-Syāfi‘ī, ‘Abdullāh ibn Wahb, ‘Abdurraḥmān ibn al-Qāsim, Yaḥyā ibn Yaḥyā al-Laitsī, ‘Abdullāh ibn al-Mubārak",
+    penilaian: "Imam asy-Syāfi‘ī berkata: 'Bila disebut nama para ulama, maka Mālik adalah bintangnya.' Al-Bukhārī menyebut sanad Mālik dari Nāfi‘ dari Ibnu ‘Umar sebagai silsilah emas (Silsilah adz-Dzahab).",
+    peran: "Menyusun al-Muwaṭṭa’ (karya hadis dan atsar paling awal yang masih utuh hingga kini), menghimpun hadis marfū‘, fatwa sahabat, dan amalan penduduk Madinah.",
+    sumber: "Adz-Dzahabī, Siyar A‘lām an-Nubalā’ (8/48); al-Qāḍī ‘Iyāḍ, Tartīb al-Madārik"
   },
   "Musnad Aḥmad": {
-    sebutan: "Imam Ahlus Sunnah wal Jama'ah, al-Imām Abu 'Abdillah Ahmad ibn Muhammad ibn Hanbal asy-Syaibani",
-    wafat: "241 H (Baghdad)",
-    guru: "Sufyan ibn 'Uyaynah, Asy-Syafi'i, Waki' ibn al-Jarrah, Abdurrazzaq ash-Shan'ani",
-    murid: "Al-Bukhari, Muslim, Abu Dawud, Abdullah ibn Ahmad, Abu Zur'ah",
-    penilaian: "Puncak keteguhan (Mihnah), hafizh sejuta hadits, rujukan akidah dan hadits sedunia",
-    peran: "Penyusun al-Musnad, himpunan besar hadis berdasarkan nama sahabat yang memuat puluhan ribu riwayat."
+    sebutan: "Imām Ahlis Sunnah wal-Jamā‘ah, Abū ‘Abdillāh Aḥmad ibn Muḥammad ibn Ḥanbal asy-Syaibānī",
+    lahir: "Rabiul Awal 164 H / 780 M di Bagdad",
+    wafat: "12 Rabiul Awal 241 H / 855 M di Bagdad",
+    guru: "Sufyān ibn ‘Uyainah, Imām asy-Syāfi‘ī, Wakī‘ ibn al-Jarrāḥ, ‘Abdurrazzāq aṣ-Ṣan‘ānī, Yaḥyā ibn Sa‘īd al-Qaṭṭān",
+    murid: "Imām al-Bukhārī, Imām Muslim, Abū Dāwud, putranya ‘Abdullāh ibn Aḥmad, Abū Zur‘ah ar-Rāzī, Abū Ḥātim ar-Rāzī",
+    penilaian: "Abū Zur‘ah ar-Rāzī menyaksikan Imam Aḥmad menghafal sejuta hadis. Dikenal karena keteguhan akidahnya saat peristiwa Miḥnah dan kedalaman ilmunya dalam ‘ilal hadis.",
+    peran: "Menghimpun al-Musnad (kemudian disusun dan diriwayatkan putranya ‘Abdullāh), ensiklopedia besar hadis yang dikelompokkan menurut nama sahabat perawi pertamanya.",
+    sumber: "Adz-Dzahabī, Siyar A‘lām an-Nubalā’ (11/177); Ibnu al-Jauzī, Manāqib al-Imām Aḥmad"
   },
   "Sunan ad-Dārimī": {
-    sebutan: "Al-Imām al-Hafizh Syaikhul Islam Abu Muhammad 'Abdullah ibn 'Abdirrahman ad-Darimi as-Samarqandi",
-    wafat: "255 H (Samarqand)",
-    guru: "Yazid ibn Harun, Abu 'Ashim an-Nabil, Ja'far ibn 'Aun",
-    murid: "Muslim, Abu Dawud, at-Tirmidhi, al-Bazar",
-    penilaian: "Imam hafizh tsiqah terkemuka di Khurasan, terkenal dengan sifat wara' dan ketelitian sanad",
-    peran: "Penyusun Musnad / Sunan ad-Darimi."
+    sebutan: "Al-Imām al-Ḥāfiẓ Syaikhul Islām, Abū Muḥammad ‘Abdullāh ibn ‘Abdirraḥmān ad-Dārimī at-Tamīmī",
+    lahir: "181 H / 797 M di Samarqand",
+    wafat: "8 Dzulhijjah 255 H / 869 M di Marwa / Samarqand",
+    guru: "Yazīd ibn Hārūn, Abū ‘Āṣim an-Nabīl, Ja‘far ibn ‘Aun, Yaḥyā ibn Ḥassān, Marwān ibn Muḥammad",
+    murid: "Imām Muslim, Abū Dāwud, at-Tirmidzī, Abū Zur‘ah ar-Rāzī, ‘Īsā ibn ‘Umar as-Samarqandī",
+    penilaian: "Al-Khaṭīb al-Baghdādī dan adz-Dzahabī memujinya sebagai imam penghafal hadis yang tsiqah, wara‘, faqih, dan memiliki banyak jalur sanad tinggi (‘ālī).",
+    peran: "Menyusun al-Musnad al-Jāmi‘ (masyhur disebut Sunan ad-Dārimī) yang memiliki Muqaddimah terkenal tentang sunnah Nabi ﷺ, adab menuntut ilmu, dan fatwa.",
+    sumber: "Adz-Dzahabī, Siyar A‘lām an-Nubalā’ (12/224); al-Mizzī, Tahdzīb al-Kamāl (15/210)"
   }
 };
 
@@ -877,7 +895,7 @@ async function ensureBabDbLoaded() {
       console.warn('[ensureBabDbLoaded] IndexedDB read err:', cErr);
     }
     try {
-      const res = await fetch(getAppRoot() + 'etalase/bab.json?v=305');
+      const res = await fetch(getAppRoot() + 'etalase/bab.json?v=306');
       if (res.ok) {
         BAB_DB = await res.json();
         try { saveBabDbToIndexedDB(BAB_DB); } catch (sErr) {}
@@ -966,7 +984,7 @@ function initSearchWorker() {
   if (typeof Worker === 'undefined') return;
   try {
     if (searchWorker) return;
-    searchWorker = new Worker(getAppRoot() + 'searchWorker.js?v=305');
+    searchWorker = new Worker(getAppRoot() + 'searchWorker.js?v=306');
     searchWorker.onmessage = function(event) {
       const data = event.data;
       if (!data) return;
@@ -1918,7 +1936,7 @@ function loadChunkScript(chunkIdx) {
       return;
     }
     const script = document.createElement('script');
-    script.src = `${getAppRoot()}chunks/chunk_${chunkIdx}.js?v=305`;
+    script.src = `${getAppRoot()}chunks/chunk_${chunkIdx}.js?v=306`;
     
     const timeoutId = setTimeout(() => {
       script.onload = null;
@@ -1998,7 +2016,7 @@ async function ensureHadithDetails(h) {
         // tidak boleh langsung digugurkan (dulu 1,5s → sering "Gagal memuat detail")
         const controller = new AbortController();
         const timeoutId = setTimeout(() => controller.abort(), 10000);
-        const response = await fetch(`${getAppRoot()}chunks/chunk_${chunkIdx}.json?v=305`, {
+        const response = await fetch(`${getAppRoot()}chunks/chunk_${chunkIdx}.json?v=306`, {
           signal: controller.signal
         });
         clearTimeout(timeoutId);
@@ -2158,7 +2176,7 @@ function ensureFtsIndexLoaded() {
   if (HADIS_FTS_LOADING) return HADIS_FTS_LOADING;
   HADIS_FTS_LOADING = new Promise((resolve) => {
     const script = document.createElement('script');
-    script.src = getAppRoot() + 'hadis_search_fts.js?v=305';
+    script.src = getAppRoot() + 'hadis_search_fts.js?v=306';
     script.onload = () => {
       HADIS_FTS = (typeof window !== 'undefined' && window.HADIS_FTS) ? window.HADIS_FTS : null;
       console.log('Index teks-penuh dimuat:', HADIS_FTS ? Object.keys(HADIS_FTS).length : 0, 'hadits');
@@ -2945,7 +2963,7 @@ let currentRawiModalReq = 0;
 function ensureJarhPetaLoaded() {
   if (JARH_PETA) return Promise.resolve(JARH_PETA);
   if (JARH_PETA_LOADING) return JARH_PETA_LOADING;
-  JARH_PETA_LOADING = fetch(`${getAppRoot()}chunks/jarh_peta.json?v=305`)
+  JARH_PETA_LOADING = fetch(`${getAppRoot()}chunks/jarh_peta.json?v=306`)
     .then(r => {
       if (!r.ok) throw new Error("Gagal mengunduh peta Jarh");
       return r.json();
@@ -6633,7 +6651,7 @@ function ensureRawiBiosLoaded() {
   if (RAWI_BIOS_LOADING) return RAWI_BIOS_LOADING;
   RAWI_BIOS_LOADING = new Promise((resolve) => {
     const s = document.createElement('script');
-    s.src = getAppRoot() + 'rawi_bios.js?v=305';
+    s.src = getAppRoot() + 'rawi_bios.js?v=306';
     s.onload = () => {
       RAWI_BIOS = (typeof window !== 'undefined' && (window.RAWI_BIOS || window.RAWI_BIOS_DATA))
         ? (window.RAWI_BIOS || window.RAWI_BIOS_DATA) : null;
@@ -6679,7 +6697,7 @@ function ensureRawiIndexLoaded() {
   if (RAWI_INDEX) return Promise.resolve();
   return new Promise((resolve, reject) => {
     const s = document.createElement('script');
-    s.src = getAppRoot() + 'rawi_index_compact.js?v=305';
+    s.src = getAppRoot() + 'rawi_index_compact.js?v=306';
     s.onload = () => {
       RAWI_INDEX = (typeof RAWI_INDEX_COMPACT !== 'undefined')
         ? RAWI_INDEX_COMPACT
@@ -6806,11 +6824,6 @@ function renderRawiExplorer() {
           <div class="rawi-books-wrap">
             ${(books || []).map(b => `<span class="rawi-book-tag">${escapeHtml(b)}</span>`).join('')}
           </div>
-          <div class="rawi-grades-row">
-            <span class="rawi-grade-pill sahih">Ṣaḥīḥ ${fmtG(grades[0])}</span>
-            <span class="rawi-grade-pill hasan">Ḥasan ${fmtG(grades[1])}</span>
-            <span class="rawi-grade-pill dhaif">Ḍa‘īf ${fmtG(grades[2])}</span>
-          </div>
         </div>`;
     }
     html += '</div>';
@@ -6868,37 +6881,34 @@ function openRawiProfile(keyEnc) {
   const grades = v[4] || [0,0,0,0];
   const ids = v[5] || [];
 
+  const credSummaryText = role === 'Nabi'
+    ? 'Ma‘ṣūm (Muballigh al-Waḥyi) · Sumber utama syariat dan sunnah nabawiyah'
+    : role === 'Sahabat'
+      ? '‘Udūl (Terpercaya) · Seluruh Sahabat Nabi ﷺ disepakati keadilannya dalam ilmu hadis'
+      : 'Rujukan penilaian kredibilitas & ṭabaqah berdasarkan kitab al-jarḥ wa at-ta‘dīl';
+
   let html = `
     <div class="rawi-profile" style="padding: 0;">
       <div style="display:flex; align-items:flex-start; gap:14px; margin-bottom:1rem;">
-        <div class="rawi-tabaqah-avatar" style="width:38px; height:38px; border-radius: var(--radius-md); background:var(--studio-accent-subtle); border:1px solid var(--studio-accent-border); display:flex; align-items:center; justify-content:center; font-family:'Amiri', serif; font-size:16px; color:var(--studio-accent); font-weight:700; flex-shrink:0;">
+        <div class="rawi-tabaqah-avatar" style="width:40px; height:40px; border-radius: var(--radius-md); background:var(--studio-accent-subtle); border:1px solid var(--studio-accent-border); display:flex; align-items:center; justify-content:center; font-family:'Amiri', serif; font-size:16px; color:var(--studio-accent); font-weight:700; flex-shrink:0;">
           ${role === 'Nabi' ? 'رسول' : role === 'Sahabat' ? 'صح' : 'رو'}
         </div>
-        <div style="flex:1;">
+        <div style="flex:1; min-width:0;">
           <div style="font-size:16px; font-weight:700; color:var(--studio-primary); line-height:1.35;">${escapeHtml(name)}</div>
-          <div style="font-size:13px; color:var(--studio-muted); margin-top:4px; display:flex; align-items:center; gap:6px; flex-wrap:wrap;">
+          <div style="font-size:12.5px; color:var(--studio-muted); margin-top:4px; display:flex; align-items:center; gap:6px; flex-wrap:wrap;">
             <span class="rawi-tabaqah-badge tabaqah-${role.toLowerCase().replace(/[^a-z]/g, '')}">${role}</span>
             <span>·</span>
-            <span>${cnt.toLocaleString('id-ID')} riwayat dalam korpus</span>
+            <span>${credSummaryText}</span>
           </div>
         </div>
         <button onclick="closeRawiProfile()" style="background:none; border:none; font-size:18px; cursor:pointer; color:var(--studio-muted); padding:4px;" aria-label="Tutup Profil Perawi">✕</button>
       </div>
       <div id="rawi-bio-section" style="margin-bottom:1rem;"></div>
       <div id="rawi-jarh-action-section"></div>
-      <div style="display:flex; gap:6px; flex-wrap:wrap; margin-bottom:1rem;">
-        ${books.map(b => `<span style="font-size:11px; padding:3px 10px; border-radius: var(--radius-2xl); background:var(--studio-accent-subtle); color:var(--studio-accent); font-weight:600;">${escapeHtml(b)}</span>`).join('')}
-      </div>
-      <div style="display:flex; gap:14px; flex-wrap:wrap; margin-bottom:1rem;">
-        <div class="fs-12"><span style="color:var(--grade-shahih-text); font-weight:700;">Ṣaḥīḥ ${grades[0].toLocaleString('id-ID')}</span></div>
-        <div class="fs-12"><span style="color: var(--grade-dhaif-text); font-weight:700;">Ḥasan ${grades[1].toLocaleString('id-ID')}</span></div>
-        <div class="fs-12"><span style="color:var(--grade-maudu-text); font-weight:700;">Ḍa‘īf ${grades[2].toLocaleString('id-ID')}</span></div>
-        <div class="fs-12"><span style="color:var(--studio-muted); font-weight:700;">Lain ${grades[3].toLocaleString('id-ID')}</span></div>
-      </div>
       ${ids.length ? `
         <details class="rawi-hadith-collapse" style="border-top:1px solid var(--studio-border); padding-top:10px; margin-top:6px;" ontoggle="if(this.open && !this.dataset.loaded){this.dataset.loaded='1'; loadRawiProfileHadiths(window._pendingRawiIds||[], window._pendingRawiName||'');}">
           <summary style="cursor:pointer; font-size:12.5px; font-weight:600; color:var(--studio-secondary); list-style:none; display:flex; align-items:center; justify-content:space-between;">
-            <span>Lihat sampel hadis yang diriwayatkan (${ids.length})</span>
+            <span>Lihat sampel hadis di korpus (${ids.length})</span>
             <span style="font-size:11px; color:var(--studio-accent);">Buka ▾</span>
           </summary>
           <div id="rawi-profile-hadith-list" style="display:flex; flex-direction:column; gap:6px; margin-top:10px;"></div>
@@ -7137,7 +7147,7 @@ function loadRawiProfileHadiths(ids, rawiName) {
   loadingEl.style.display = 'block';
   const chunkPromises = ids.slice(0, 40).map(id => {
     const ci = Math.floor((id - 1) / 500);
-    const url = `${getAppRoot()}chunks/chunk_${ci}.json?v=305`;
+    const url = `${getAppRoot()}chunks/chunk_${ci}.json?v=306`;
     return fetch(url).then(r => r.json()).then(arr => {
       const found = arr.find(x => x.id === id);
       if (!found) return null;
@@ -7170,15 +7180,15 @@ function loadRawiProfileHadiths(ids, rawiName) {
 
 function getBookCoverUrl(bookName) {
   const map = {
-    "Ṣaḥīḥ al-Bukhārī": "assets/covers/bukhari.jpg?v=305",
-    "Ṣaḥīḥ Muslim": "assets/covers/muslim.jpg?v=305",
-    "Sunan Abī Dāwud": "assets/covers/abidawud.jpg?v=305",
-    "Jāmi‘ at-Tirmidhī": "assets/covers/tirmidzi.jpg?v=305",
-    "Sunan an-Nasā’ī": "assets/covers/nasai.jpg?v=305",
-    "Sunan Ibn Mājah": "assets/covers/ibnumajah.jpg?v=305",
-    "Muwaṭṭa’ Mālik": "assets/covers/muwatta.jpg?v=305",
-    "Musnad Aḥmad": "assets/covers/ahmad.jpg?v=305",
-    "Sunan ad-Dārimī": "assets/covers/darimi.jpg?v=305"
+    "Ṣaḥīḥ al-Bukhārī": "assets/covers/bukhari.jpg?v=306",
+    "Ṣaḥīḥ Muslim": "assets/covers/muslim.jpg?v=306",
+    "Sunan Abī Dāwud": "assets/covers/abidawud.jpg?v=306",
+    "Jāmi‘ at-Tirmidhī": "assets/covers/tirmidzi.jpg?v=306",
+    "Sunan an-Nasā’ī": "assets/covers/nasai.jpg?v=306",
+    "Sunan Ibn Mājah": "assets/covers/ibnumajah.jpg?v=306",
+    "Muwaṭṭa’ Mālik": "assets/covers/muwatta.jpg?v=306",
+    "Musnad Aḥmad": "assets/covers/ahmad.jpg?v=306",
+    "Sunan ad-Dārimī": "assets/covers/darimi.jpg?v=306"
   };
   return map[bookName] || "";
 }
@@ -7446,17 +7456,22 @@ function renderBookImamBio(dBookInfo, bookName) {
       html += `<div class="mushannif-bio-row full"><span class="mushannif-lbl">Gelar / Julukan</span><span class="mushannif-val">${escapeHtml(String(bioData.sebutan))}</span></div>`;
     }
     const rows = [
+      ['Lahir', bioData.lahir],
       ['Wafat', bioData.wafat],
       ['Guru Utama', bioData.guru],
       ['Murid Terkemuka', bioData.murid],
       ['Penilaian Ulama', bioData.penilaian],
-      ['Peran & Metodologi', bioData.peran]
+      ['Manhaj & Peran', bioData.peran]
     ];
     rows.filter(r => r[1]).forEach(([lbl, val]) => {
       html += `<div class="mushannif-bio-row"><span class="mushannif-lbl">${lbl}</span><span class="mushannif-val">${escapeHtml(String(val))}</span></div>`;
     });
-    html += `</div>
-    <div class="mushannif-bio-footer">Kompilasi ringkas bersumber dari Kutub at-Tarājim wa ar-Rijāl.</div>`;
+    html += `</div>`;
+    if (bioData.sumber) {
+      html += `<div class="mushannif-source-note">Sumber rujukan: ${escapeHtml(String(bioData.sumber))}</div>`;
+    } else {
+      html += `<div class="mushannif-bio-footer">Kompilasi ringkas bersumber dari Kutub at-Tarājim wa ar-Rijāl.</div>`;
+    }
     sec.innerHTML = html;
   };
 
@@ -11066,7 +11081,7 @@ function groupHadithsByBook() {
 // INDEXEDDB DATABASE CACHING & PROGRESSIVE LOADING LOGIC
 // ==========================================================================
 const DB_NAME = 'saung_hadis_offline_db';
-const DB_VERSION = 82;
+const DB_VERSION = 83;
 const STORE_NAME = 'hadis_store';
 
 function openIndexedDB() {
@@ -11364,7 +11379,7 @@ async function loadHadisDatabase() {
   try {
     setLoadProgress(15, "Menghubungkan ke server database...");
     setLoadProgress(40, "Mengambil database hadis (versi ringan)...");
-    const response = await fetch(getAppRoot() + 'hadis_search_index_slim.json?v=305');
+    const response = await fetch(getAppRoot() + 'hadis_search_index_slim.json?v=306');
     if (response.ok) {
       // Use ReadableStream to monitor progress
       const reader = response.body.getReader();
@@ -11454,7 +11469,7 @@ async function loadHadisDatabase() {
   
   setLoadProgress(90, "Memuat berkas cadangan lokal (versi ringan)...");
   const script = document.createElement('script');
-  script.src = getAppRoot() + "hadis_search_index_slim.js?v=305";
+  script.src = getAppRoot() + "hadis_search_index_slim.js?v=306";
   script.onload = () => {
     if (typeof DYNAMIC_HADIS_INDEX !== 'undefined' && Array.isArray(DYNAMIC_HADIS_INDEX) && DYNAMIC_HADIS_INDEX.length > 0) {
       processSearchIndex(DYNAMIC_HADIS_INDEX);
@@ -12665,7 +12680,7 @@ function bukaReaderKitab(bookId, jilidNomor = 1) {
 
   currentReaderBook = book;
   currentReaderJilid = parseInt(jilidNomor, 10) || 1;
-  currentReaderMode = 'pdfnative'; // Default stream PDF same-origin agar tidak terblokir X-Frame-Options flipbook
+  currentReaderMode = 'flipbook'; // Langsung buka mode Flipbook agar tampil langsung di HP maupun desktop
 
   updateReaderFrame();
 
