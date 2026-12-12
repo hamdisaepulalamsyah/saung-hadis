@@ -3,6 +3,18 @@ import json, glob, re, sys
 print("=== GERBANG 11: STRICT ZERO-DEFECT DATA AUDIT ===")
 errors = []
 
+FAKE_AR_WORDS = {
+    'قاتاداه', 'هاسان', 'ابباس', 'هاججاج', 'كاككنيا', 'باماننيا', 'يبونيا', 'ساودارا',
+    'اناك', 'ماولا', 'ومار', 'بيشر', 'سوهايل', 'قاسيم', 'يازيد', 'ماليك', 'سولايمان',
+    'هوساين', 'اوتسمان', 'جوبير', 'مووسى', 'اسمايل', 'هارب', 'فارواه', 'سينان', 'هافص',
+    'داستاواي', 'ساللام', 'هاشيم', 'موفادلدلال', 'سابراه', 'بوجايد', 'وماراه', 'غازياه',
+    'نادلير', 'وبايدوللاه', 'شيهاب', 'هانناد', 'سورايج', 'ساهال', 'مونذير', 'تايمي',
+    'شايباني', 'ثاقافي', 'باصري', 'انصاري', 'داريمي', 'تارميذي', 'ماخلاد', 'الباررا',
+    'ابول', 'حاشيم', 'ميقسام', 'حاوذاح', 'كااب', 'ماباد', 'نومان', 'جارياه', 'زوباير',
+    'شوبا', 'مانصور', 'سوفياان', 'يمران', 'خاليد', 'زاكاريا', 'يونوس', 'فازاري',
+    'هامداني', 'مايساراه', 'حارمالاح', 'قوتايباح', 'خاتطاب', 'وممو'
+}
+
 # 1. CHUNKS AUDIT
 chunk_files = sorted(glob.glob('chunks/chunk_*.json'))
 for p in chunk_files:
@@ -40,6 +52,7 @@ for p in chunk_files:
             if (not na.strip()
                     or re.search(r'[^\u0600-\u06FF\sﷺ\(\)/]', na)
                     or re.search(r'[پچژگیکۀ]', na)
+                    or (set(na.split()) & FAKE_AR_WORDS)
                     or '  ' in na or len(na) > 105):
                 errors.append(f"[sanad.name_ar] ID={hid} idx={i}: {repr(na)} ({nt})")
             if (not nt.strip()
@@ -54,7 +67,7 @@ for k, v in rawi.items():
     nar = str(v.get('nama_ar', ''))
     if (not nm.strip() or re.search(r'[\[\]\?\;<>{}"\\_\*\~\|»«\u0600-\u06FF]', nm) or '  ' in nm):
         errors.append(f"[rawi_bios.nama] {repr(k)}: {repr(nm)}")
-    if nar and (re.search(r'[^\u0600-\u06FF\sﷺ\(\)/]', nar) or re.search(r'[پچژگیکۀ]', nar) or '  ' in nar):
+    if nar and (re.search(r'[^\u0600-\u06FF\sﷺ\(\)/]', nar) or re.search(r'[پچژگیکۀ]', nar) or (set(nar.split()) & FAKE_AR_WORDS) or '  ' in nar):
         errors.append(f"[rawi_bios.nama_ar] {repr(k)}: {repr(nar)}")
     for f in ('generasi', 'wafat', 'sebutan', 'penilaian'):
         val = str(v.get(f, ''))
