@@ -7113,12 +7113,16 @@ button svg,
   gap: 6px;
 }
 .martabah-box-content {
+  font-family: inherit;
+  font-size: 13.5px;
+  line-height: 1.65;
+  direction: ltr;
+  text-align: left;
+  color: var(--studio-primary);
+}
+.martabah-box-content .arabic {
   font-family: var(--font-arabic, 'Amiri', serif);
   font-size: 16px;
-  line-height: 1.6;
-  direction: rtl;
-  text-align: right;
-  color: var(--studio-primary);
 }
 
 /* ==========================================================================

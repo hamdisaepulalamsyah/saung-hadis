@@ -190,7 +190,7 @@
   </style>
 
   <link rel="stylesheet" href="/tokens.css?v=207">
-  <link rel="stylesheet" href="/index.css?v=296">
+  <link rel="stylesheet" href="/index.css?v=297">
   
   <!-- PWA & Apple Web App support -->
   <link rel="manifest" href="/manifest.json">
@@ -1131,8 +1131,8 @@
 
 <script src="/anim.js?v=200" defer></script>
 <script src="/saranEjaan.js?v=200" defer></script>
-<script src="/perpustakaan_db.js?v=296" defer></script>
-<script src="/app.js?v=296" defer></script>
+<script src="/perpustakaan_db.js?v=297" defer></script>
+<script src="/app.js?v=297" defer></script>
 
 <!-- Mobile Bottom Navigation (Streamlined 5 Core Tabs) -->
 <nav class="mobile-bottom-nav">
@@ -1308,24 +1308,6 @@
         <span id="reader-loading-sub" style="font-size:11px; color:var(--studio-secondary); margin-top:4px;">Ukuran berkas asli turats berkisar 10–30 MB.</span>
       </div>
       <iframe id="reader-iframe" class="reader-iframe" src="about:blank" allowfullscreen onload="const l=document.getElementById('reader-loading'); if(l) l.style.display='none';"></iframe>
-      
-      <!-- Smart Fallback Banner di Bawah Frame -->
-      <div class="kitab-reader-fallback-banner">
-        <span class="fallback-banner-txt">Naskah belum muncul sempurna?</span>
-        <div class="kitab-reader-fallback-links">
-          <button type="button" class="fallback-link-btn" onclick="toggleReaderMode()">
-            Ganti Mode Tampilan (PDF / Flipbook)
-          </button>
-          <span class="fallback-sep">·</span>
-          <a id="reader-fallback-tab" href="#" target="_blank" rel="noopener noreferrer" class="fallback-link-a">
-            Buka Tab Baru ↗
-          </a>
-          <span class="fallback-sep">·</span>
-          <a id="reader-fallback-dl" href="#" class="fallback-link-a" style="color:var(--studio-accent); font-weight:700;">
-            Unduh PDF Langsung 📥
-          </a>
-        </div>
-      </div>
     </div>
   </div>
 </div>

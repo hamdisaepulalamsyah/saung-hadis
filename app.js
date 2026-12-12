@@ -877,7 +877,7 @@ async function ensureBabDbLoaded() {
       console.warn('[ensureBabDbLoaded] IndexedDB read err:', cErr);
     }
     try {
-      const res = await fetch(getAppRoot() + 'etalase/bab.json?v=296');
+      const res = await fetch(getAppRoot() + 'etalase/bab.json?v=297');
       if (res.ok) {
         BAB_DB = await res.json();
         try { saveBabDbToIndexedDB(BAB_DB); } catch (sErr) {}
@@ -895,7 +895,7 @@ let perpustakaanFilter = 'all';
 let perpustakaanSearchQuery = '';
 let currentReaderBook = null;
 let currentReaderJilid = 1;
-let currentReaderMode = 'pdfnative';
+let currentReaderMode = 'flipbook';
 let activeFilter = 'all';
 let currentSearchResults = [];
 let currentSearchPage = 1;
@@ -966,7 +966,7 @@ function initSearchWorker() {
   if (typeof Worker === 'undefined') return;
   try {
     if (searchWorker) return;
-    searchWorker = new Worker(getAppRoot() + 'searchWorker.js?v=296');
+    searchWorker = new Worker(getAppRoot() + 'searchWorker.js?v=297');
     searchWorker.onmessage = function(event) {
       const data = event.data;
       if (!data) return;
@@ -1918,7 +1918,7 @@ function loadChunkScript(chunkIdx) {
       return;
     }
     const script = document.createElement('script');
-    script.src = `${getAppRoot()}chunks/chunk_${chunkIdx}.js?v=296`;
+    script.src = `${getAppRoot()}chunks/chunk_${chunkIdx}.js?v=297`;
     
     const timeoutId = setTimeout(() => {
       script.onload = null;
@@ -1998,7 +1998,7 @@ async function ensureHadithDetails(h) {
         // tidak boleh langsung digugurkan (dulu 1,5s → sering "Gagal memuat detail")
         const controller = new AbortController();
         const timeoutId = setTimeout(() => controller.abort(), 10000);
-        const response = await fetch(`${getAppRoot()}chunks/chunk_${chunkIdx}.json?v=296`, {
+        const response = await fetch(`${getAppRoot()}chunks/chunk_${chunkIdx}.json?v=297`, {
           signal: controller.signal
         });
         clearTimeout(timeoutId);
@@ -2158,7 +2158,7 @@ function ensureFtsIndexLoaded() {
   if (HADIS_FTS_LOADING) return HADIS_FTS_LOADING;
   HADIS_FTS_LOADING = new Promise((resolve) => {
     const script = document.createElement('script');
-    script.src = getAppRoot() + 'hadis_search_fts.js?v=296';
+    script.src = getAppRoot() + 'hadis_search_fts.js?v=297';
     script.onload = () => {
       HADIS_FTS = (typeof window !== 'undefined' && window.HADIS_FTS) ? window.HADIS_FTS : null;
       console.log('Index teks-penuh dimuat:', HADIS_FTS ? Object.keys(HADIS_FTS).length : 0, 'hadits');
@@ -2945,7 +2945,7 @@ let currentRawiModalReq = 0;
 function ensureJarhPetaLoaded() {
   if (JARH_PETA) return Promise.resolve(JARH_PETA);
   if (JARH_PETA_LOADING) return JARH_PETA_LOADING;
-  JARH_PETA_LOADING = fetch(`${getAppRoot()}chunks/jarh_peta.json?v=296`)
+  JARH_PETA_LOADING = fetch(`${getAppRoot()}chunks/jarh_peta.json?v=297`)
     .then(r => {
       if (!r.ok) throw new Error("Gagal mengunduh peta Jarh");
       return r.json();
@@ -6612,7 +6612,7 @@ function ensureRawiBiosLoaded() {
   if (RAWI_BIOS_LOADING) return RAWI_BIOS_LOADING;
   RAWI_BIOS_LOADING = new Promise((resolve) => {
     const s = document.createElement('script');
-    s.src = getAppRoot() + 'rawi_bios.js?v=296';
+    s.src = getAppRoot() + 'rawi_bios.js?v=297';
     s.onload = () => {
       RAWI_BIOS = (typeof window !== 'undefined' && (window.RAWI_BIOS || window.RAWI_BIOS_DATA))
         ? (window.RAWI_BIOS || window.RAWI_BIOS_DATA) : null;
@@ -6658,7 +6658,7 @@ function ensureRawiIndexLoaded() {
   if (RAWI_INDEX) return Promise.resolve();
   return new Promise((resolve, reject) => {
     const s = document.createElement('script');
-    s.src = getAppRoot() + 'rawi_index_compact.js?v=296';
+    s.src = getAppRoot() + 'rawi_index_compact.js?v=297';
     s.onload = () => {
       RAWI_INDEX = (typeof RAWI_INDEX_COMPACT !== 'undefined') ? RAWI_INDEX_COMPACT : {};
       resolve();
@@ -6704,9 +6704,25 @@ function renderRawiExplorer() {
     list = list.filter(([, v]) => canonRole(v[1]) === rawiFilter);
   }
   if (rawiSearchQ) {
+    const normRawiStr = (s) => String(s || '')
+      .normalize('NFD').replace(/[\u0300-\u036f]/g, '')
+      .toLowerCase()
+      .replace(/[‘’'`ʻʿʾ-]/g, ' ')
+      .replace(/\b(ibn|ibnu)\b/g, 'bin')
+      .replace(/aa/g, 'a').replace(/ii/g, 'i').replace(/uu/g, 'u')
+      .replace(/\s+/g, ' ').trim();
+    const normQ = normRawiStr(rawiSearchQ);
+    const qTokens = normQ.split(' ').filter(w => w.length >= 3 && !['bin', 'abu', 'abi', 'al', 'an', 'as', 'ar', 'ash', 'adh', 'ath'].includes(w));
     list = list.filter(([k, v]) => {
       const nm = (v[0] || k).toLowerCase();
-      return nm.includes(rawiSearchQ) || k.includes(rawiSearchQ);
+      if (nm.includes(rawiSearchQ) || k.toLowerCase().includes(rawiSearchQ)) return true;
+      const nNm = normRawiStr(v[0] || k);
+      const nKey = normRawiStr(k);
+      if (nNm.includes(normQ) || nKey.includes(normQ)) return true;
+      if (qTokens.length >= 2) {
+        return qTokens.slice(0, 2).every(t => nNm.includes(t) || nKey.includes(t));
+      }
+      return false;
     });
   }
   // Sort by frequency desc
@@ -7067,7 +7083,7 @@ function loadRawiProfileHadiths(ids, rawiName) {
   loadingEl.style.display = 'block';
   const chunkPromises = ids.slice(0, 40).map(id => {
     const ci = Math.floor((id - 1) / 500);
-    const url = `${getAppRoot()}chunks/chunk_${ci}.json?v=296`;
+    const url = `${getAppRoot()}chunks/chunk_${ci}.json?v=297`;
     return fetch(url).then(r => r.json()).then(arr => {
       const found = arr.find(x => x.id === id);
       if (!found) return null;
@@ -10867,7 +10883,7 @@ function groupHadithsByBook() {
 // INDEXEDDB DATABASE CACHING & PROGRESSIVE LOADING LOGIC
 // ==========================================================================
 const DB_NAME = 'saung_hadis_offline_db';
-const DB_VERSION = 73;
+const DB_VERSION = 74;
 const STORE_NAME = 'hadis_store';
 
 function openIndexedDB() {
@@ -11165,7 +11181,7 @@ async function loadHadisDatabase() {
   try {
     setLoadProgress(15, "Menghubungkan ke server database...");
     setLoadProgress(40, "Mengambil database hadis (versi ringan)...");
-    const response = await fetch(getAppRoot() + 'hadis_search_index_slim.json?v=296');
+    const response = await fetch(getAppRoot() + 'hadis_search_index_slim.json?v=297');
     if (response.ok) {
       // Use ReadableStream to monitor progress
       const reader = response.body.getReader();
@@ -11255,7 +11271,7 @@ async function loadHadisDatabase() {
   
   setLoadProgress(90, "Memuat berkas cadangan lokal (versi ringan)...");
   const script = document.createElement('script');
-  script.src = getAppRoot() + "hadis_search_index_slim.js?v=296";
+  script.src = getAppRoot() + "hadis_search_index_slim.js?v=297";
   script.onload = () => {
     if (typeof DYNAMIC_HADIS_INDEX !== 'undefined' && Array.isArray(DYNAMIC_HADIS_INDEX) && DYNAMIC_HADIS_INDEX.length > 0) {
       processSearchIndex(DYNAMIC_HADIS_INDEX);
@@ -12280,10 +12296,6 @@ function renderPerpustakaanGrid() {
         </div>
 
         <div>
-          <div class="kitab-tahqiq-box" title="${escapeHtml(item.tahqiq || item.penerbit || '')}">
-            ${escapeHtml(item.tahqiq || item.penerbit || 'Rujukan Turats Mu‘tamad')}
-          </div>
-
           <div class="kitab-card-actions">
             <button class="kitab-btn-baca" onclick="bukaReaderKitab('${safeId}', 1)">
               <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2z"></path><path d="M22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z"></path></svg>
@@ -12368,8 +12380,11 @@ function updateReaderFrame() {
   const loading = document.getElementById('reader-loading');
   const modeLabel = document.getElementById('reader-mode-label');
 
-  if (titleEl) titleEl.textContent = book.judul_id + (book.judul_ar ? ` (${book.judul_ar})` : '');
-  if (authorEl) authorEl.textContent = `${book.muallif_id || ''} · ${book.tahqiq || ''}`;
+  if (titleEl) {
+    titleEl.innerHTML = `<span>${escapeHtml(book.judul_id || '')}</span>` +
+      (book.judul_ar ? `<span class="arabic" dir="rtl" style="display:block;font-size:15px;font-weight:500;color:var(--studio-accent);margin-top:2px;line-height:1.5;">${escapeHtml(book.judul_ar)}</span>` : '');
+  }
+  if (authorEl) authorEl.textContent = book.muallif_id || book.muallif_ar || '';
   if (kickerEl) kickerEl.textContent = `${book.kategori_label || 'Kitab Turats'} · ${book.jilid_total} Jilid`;
 
   // Populate Jilid Selector
@@ -12440,7 +12455,7 @@ function bukaReaderKitab(bookId, jilidNomor = 1) {
 
   currentReaderBook = book;
   currentReaderJilid = parseInt(jilidNomor, 10) || 1;
-  currentReaderMode = 'pdfnative'; // Mode Flipbook instan & hemat memori, tidak membekukan browser
+  currentReaderMode = 'flipbook'; // Langsung buka mode Flipbook agar instan & tampil penuh
 
   updateReaderFrame();
 
