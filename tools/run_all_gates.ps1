@@ -3,6 +3,7 @@
 
 $gates = @(
     "python tools/audit_crosscheck.py",
+    "python tools/audit_zero_defect.py",
     "node tools/periksa-integritas-hadis.js --chunks-only",
     "node tools/periksa-artefak-data.js",
     "node test_perawi_engine.js",
@@ -15,7 +16,7 @@ $gates = @(
 )
 
 Write-Host "==========================================================" -ForegroundColor Cyan
-Write-Host "  SAUNG HADIS — GERBANG AUDIT WAJIB (10 PEMERIKSAAN)" -ForegroundColor Cyan
+Write-Host "  SAUNG HADIS — GERBANG AUDIT WAJIB (11 PEMERIKSAAN)" -ForegroundColor Cyan
 Write-Host "==========================================================" -ForegroundColor Cyan
 
 foreach ($cmd in $gates) {
@@ -28,6 +29,6 @@ foreach ($cmd in $gates) {
 }
 
 Write-Host "`n==========================================================" -ForegroundColor Green
-Write-Host "  SEMUA 10 GERBANG AUDIT LULUS 100%!" -ForegroundColor Green
+Write-Host "  SEMUA 11 GERBANG AUDIT LULUS 100%!" -ForegroundColor Green
 Write-Host "==========================================================" -ForegroundColor Green
 exit 0
