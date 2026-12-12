@@ -877,7 +877,7 @@ async function ensureBabDbLoaded() {
       console.warn('[ensureBabDbLoaded] IndexedDB read err:', cErr);
     }
     try {
-      const res = await fetch(getAppRoot() + 'etalase/bab.json?v=287');
+      const res = await fetch(getAppRoot() + 'etalase/bab.json?v=288');
       if (res.ok) {
         BAB_DB = await res.json();
         try { saveBabDbToIndexedDB(BAB_DB); } catch (sErr) {}
@@ -966,7 +966,7 @@ function initSearchWorker() {
   if (typeof Worker === 'undefined') return;
   try {
     if (searchWorker) return;
-    searchWorker = new Worker(getAppRoot() + 'searchWorker.js?v=287');
+    searchWorker = new Worker(getAppRoot() + 'searchWorker.js?v=288');
     searchWorker.onmessage = function(event) {
       const data = event.data;
       if (!data) return;
@@ -1918,7 +1918,7 @@ function loadChunkScript(chunkIdx) {
       return;
     }
     const script = document.createElement('script');
-    script.src = `${getAppRoot()}chunks/chunk_${chunkIdx}.js?v=287`;
+    script.src = `${getAppRoot()}chunks/chunk_${chunkIdx}.js?v=288`;
     
     const timeoutId = setTimeout(() => {
       script.onload = null;
@@ -1998,7 +1998,7 @@ async function ensureHadithDetails(h) {
         // tidak boleh langsung digugurkan (dulu 1,5s → sering "Gagal memuat detail")
         const controller = new AbortController();
         const timeoutId = setTimeout(() => controller.abort(), 10000);
-        const response = await fetch(`${getAppRoot()}chunks/chunk_${chunkIdx}.json?v=287`, {
+        const response = await fetch(`${getAppRoot()}chunks/chunk_${chunkIdx}.json?v=288`, {
           signal: controller.signal
         });
         clearTimeout(timeoutId);
@@ -2158,7 +2158,7 @@ function ensureFtsIndexLoaded() {
   if (HADIS_FTS_LOADING) return HADIS_FTS_LOADING;
   HADIS_FTS_LOADING = new Promise((resolve) => {
     const script = document.createElement('script');
-    script.src = getAppRoot() + 'hadis_search_fts.js?v=287';
+    script.src = getAppRoot() + 'hadis_search_fts.js?v=288';
     script.onload = () => {
       HADIS_FTS = (typeof window !== 'undefined' && window.HADIS_FTS) ? window.HADIS_FTS : null;
       console.log('Index teks-penuh dimuat:', HADIS_FTS ? Object.keys(HADIS_FTS).length : 0, 'hadits');
@@ -2466,8 +2466,17 @@ function bangunPohonTasyjir(chainUtama, cabangList, mukhrijList) {
     if (/^عمر\s+بن\s+الخطاب/.test(arRaw) || arRaw === 'عمر' || /^umar(\s+bin\s+(al-)?khat[t]?ab)?$/.test(trRaw)) return 'canon_umar_khattab';
     if (/^علقمة(\s+|$)/.test(arRaw) || /^(al-?q[ao]mah|lqmah|iqmah)(\s+|$)/.test(trRaw)) return 'canon_alqamah_waqqas';
     if (r.harf_id || r.harfId) return 'h_' + (r.harf_id || r.harfId);
-    if (arRaw && arRaw.length >= 3) return 'ar_' + arRaw;
-    return normalizeRawiAwal(r.name_translit) || trRaw ||
+    // Kanonisasi umum nama Arab & Latin agar perawi tanpa harf_id tetap menyatu
+    if (arRaw && arRaw.length >= 3) {
+      const arFold = arRaw.replace(/\bبن\b/g, 'ابن').replace(/\s+/g, ' ').trim();
+      return 'ar_' + arFold;
+    }
+    const trCanon = trRaw
+      .replace(/\b(abu|abi|aba)\b/g, 'abu')
+      .replace(/\b(bin|ibnu)\b/g, 'ibn')
+      .replace(/([a-z])\1+/g, '$1')
+      .trim();
+    return normalizeRawiAwal(r.name_translit) || trCanon ||
       String(r.name_translit || '').toLowerCase();
   };
 
@@ -2932,7 +2941,7 @@ let currentRawiModalReq = 0;
 function ensureJarhPetaLoaded() {
   if (JARH_PETA) return Promise.resolve(JARH_PETA);
   if (JARH_PETA_LOADING) return JARH_PETA_LOADING;
-  JARH_PETA_LOADING = fetch(`${getAppRoot()}chunks/jarh_peta.json?v=287`)
+  JARH_PETA_LOADING = fetch(`${getAppRoot()}chunks/jarh_peta.json?v=288`)
     .then(r => {
       if (!r.ok) throw new Error("Gagal mengunduh peta Jarh");
       return r.json();
@@ -6593,7 +6602,7 @@ function ensureRawiBiosLoaded() {
   if (RAWI_BIOS_LOADING) return RAWI_BIOS_LOADING;
   RAWI_BIOS_LOADING = new Promise((resolve) => {
     const s = document.createElement('script');
-    s.src = getAppRoot() + 'rawi_bios.js?v=287';
+    s.src = getAppRoot() + 'rawi_bios.js?v=288';
     s.onload = () => {
       RAWI_BIOS = (typeof window !== 'undefined' && (window.RAWI_BIOS || window.RAWI_BIOS_DATA))
         ? (window.RAWI_BIOS || window.RAWI_BIOS_DATA) : null;
@@ -6639,7 +6648,7 @@ function ensureRawiIndexLoaded() {
   if (RAWI_INDEX) return Promise.resolve();
   return new Promise((resolve, reject) => {
     const s = document.createElement('script');
-    s.src = getAppRoot() + 'rawi_index_compact.js?v=287';
+    s.src = getAppRoot() + 'rawi_index_compact.js?v=288';
     s.onload = () => {
       RAWI_INDEX = (typeof RAWI_INDEX_COMPACT !== 'undefined') ? RAWI_INDEX_COMPACT : {};
       resolve();
@@ -7048,7 +7057,7 @@ function loadRawiProfileHadiths(ids, rawiName) {
   loadingEl.style.display = 'block';
   const chunkPromises = ids.slice(0, 40).map(id => {
     const ci = Math.floor((id - 1) / 500);
-    const url = `${getAppRoot()}chunks/chunk_${ci}.json?v=287`;
+    const url = `${getAppRoot()}chunks/chunk_${ci}.json?v=288`;
     return fetch(url).then(r => r.json()).then(arr => {
       const found = arr.find(x => x.id === id);
       if (!found) return null;
@@ -8674,6 +8683,10 @@ function formatTabaqahLabel(tab) {
     { ar: 'الصحابة', id: "Generasi ke-1 (Sahabat Nabi ﷺ)" },
     { ar: 'الأولى', id: "Generasi ke-1 (Sahabat Nabi ﷺ)" },
     { ar: 'كبار التابعين', id: "Generasi ke-2 (Tabi'in Senior)" },
+    { ar: 'صغار التابعين', id: "Generasi ke-4 (Tabi'in Muda)" },
+    { ar: 'كبار أتباع التابعين', id: "Generasi ke-5 (Kibar Atba' at-Tabi'in)" },
+    { ar: 'أتباع التابعين', id: "Generasi ke-6 (Atba' at-Tabi'in)" },
+    { ar: 'الوسطى', id: "Generasi Pertengahan (al-Wusthā)" },
     { ar: 'الثانية عشرة', id: "Generasi ke-12 (Murid Imam Mukharrij)" },
     { ar: 'الحادية عشرة', id: "Generasi ke-11 (Imam Mukharrij Kitab Hadis)" },
     { ar: 'العاشرة', id: "Generasi ke-10 (Kibar Murid Hadis)" },
@@ -10832,7 +10845,7 @@ function groupHadithsByBook() {
 // INDEXEDDB DATABASE CACHING & PROGRESSIVE LOADING LOGIC
 // ==========================================================================
 const DB_NAME = 'saung_hadis_offline_db';
-const DB_VERSION = 64;
+const DB_VERSION = 65;
 const STORE_NAME = 'hadis_store';
 
 function openIndexedDB() {
@@ -11130,7 +11143,7 @@ async function loadHadisDatabase() {
   try {
     setLoadProgress(15, "Menghubungkan ke server database...");
     setLoadProgress(40, "Mengambil database hadis (versi ringan)...");
-    const response = await fetch(getAppRoot() + 'hadis_search_index_slim.json?v=287');
+    const response = await fetch(getAppRoot() + 'hadis_search_index_slim.json?v=288');
     if (response.ok) {
       // Use ReadableStream to monitor progress
       const reader = response.body.getReader();
@@ -11220,7 +11233,7 @@ async function loadHadisDatabase() {
   
   setLoadProgress(90, "Memuat berkas cadangan lokal (versi ringan)...");
   const script = document.createElement('script');
-  script.src = getAppRoot() + "hadis_search_index_slim.js?v=287";
+  script.src = getAppRoot() + "hadis_search_index_slim.js?v=288";
   script.onload = () => {
     if (typeof DYNAMIC_HADIS_INDEX !== 'undefined' && Array.isArray(DYNAMIC_HADIS_INDEX) && DYNAMIC_HADIS_INDEX.length > 0) {
       processSearchIndex(DYNAMIC_HADIS_INDEX);
@@ -12378,8 +12391,19 @@ function updateReaderFrame() {
   // Pilih target embed: PDF native viewer same-origin atau flipbook asli
   const targetSrc = (currentReaderMode === 'pdfnative') ? directViewUrl : (origFlipUrl || directViewUrl);
   if (iframe) {
-    if (loading) loading.style.display = 'flex';
+    if (loading) {
+      loading.style.display = 'flex';
+      const subEl = document.getElementById('reader-loading-sub');
+      if (subEl) subEl.textContent = 'Ukuran berkas asli turats berkisar 10–30 MB.';
+    }
     iframe.src = targetSrc;
+    clearTimeout(window._readerFallbackTimer);
+    window._readerFallbackTimer = setTimeout(() => {
+      const subEl = document.getElementById('reader-loading-sub');
+      if (subEl && loading && loading.style.display !== 'none') {
+        subEl.innerHTML = 'Pratinjau PDF membutuhkan waktu atau dibatasi peramban. Gunakan tombol <strong>Buka di Tab Baru</strong> atau <strong>Unduh PDF</strong> di bawah.';
+      }
+    }, 6000);
   }
 }
 
