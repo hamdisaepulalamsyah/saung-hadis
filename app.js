@@ -877,7 +877,7 @@ async function ensureBabDbLoaded() {
       console.warn('[ensureBabDbLoaded] IndexedDB read err:', cErr);
     }
     try {
-      const res = await fetch(getAppRoot() + 'etalase/bab.json?v=292');
+      const res = await fetch(getAppRoot() + 'etalase/bab.json?v=293');
       if (res.ok) {
         BAB_DB = await res.json();
         try { saveBabDbToIndexedDB(BAB_DB); } catch (sErr) {}
@@ -966,7 +966,7 @@ function initSearchWorker() {
   if (typeof Worker === 'undefined') return;
   try {
     if (searchWorker) return;
-    searchWorker = new Worker(getAppRoot() + 'searchWorker.js?v=292');
+    searchWorker = new Worker(getAppRoot() + 'searchWorker.js?v=293');
     searchWorker.onmessage = function(event) {
       const data = event.data;
       if (!data) return;
@@ -1918,7 +1918,7 @@ function loadChunkScript(chunkIdx) {
       return;
     }
     const script = document.createElement('script');
-    script.src = `${getAppRoot()}chunks/chunk_${chunkIdx}.js?v=292`;
+    script.src = `${getAppRoot()}chunks/chunk_${chunkIdx}.js?v=293`;
     
     const timeoutId = setTimeout(() => {
       script.onload = null;
@@ -1998,7 +1998,7 @@ async function ensureHadithDetails(h) {
         // tidak boleh langsung digugurkan (dulu 1,5s → sering "Gagal memuat detail")
         const controller = new AbortController();
         const timeoutId = setTimeout(() => controller.abort(), 10000);
-        const response = await fetch(`${getAppRoot()}chunks/chunk_${chunkIdx}.json?v=292`, {
+        const response = await fetch(`${getAppRoot()}chunks/chunk_${chunkIdx}.json?v=293`, {
           signal: controller.signal
         });
         clearTimeout(timeoutId);
@@ -2158,7 +2158,7 @@ function ensureFtsIndexLoaded() {
   if (HADIS_FTS_LOADING) return HADIS_FTS_LOADING;
   HADIS_FTS_LOADING = new Promise((resolve) => {
     const script = document.createElement('script');
-    script.src = getAppRoot() + 'hadis_search_fts.js?v=292';
+    script.src = getAppRoot() + 'hadis_search_fts.js?v=293';
     script.onload = () => {
       HADIS_FTS = (typeof window !== 'undefined' && window.HADIS_FTS) ? window.HADIS_FTS : null;
       console.log('Index teks-penuh dimuat:', HADIS_FTS ? Object.keys(HADIS_FTS).length : 0, 'hadits');
@@ -2941,7 +2941,7 @@ let currentRawiModalReq = 0;
 function ensureJarhPetaLoaded() {
   if (JARH_PETA) return Promise.resolve(JARH_PETA);
   if (JARH_PETA_LOADING) return JARH_PETA_LOADING;
-  JARH_PETA_LOADING = fetch(`${getAppRoot()}chunks/jarh_peta.json?v=292`)
+  JARH_PETA_LOADING = fetch(`${getAppRoot()}chunks/jarh_peta.json?v=293`)
     .then(r => {
       if (!r.ok) throw new Error("Gagal mengunduh peta Jarh");
       return r.json();
@@ -6180,8 +6180,9 @@ function toggleArabicKeyboard(inputId, event) {
   ];
   
   let html = '';
-  rows.forEach(row => {
-    html += `<div class="kb-row">`;
+  rows.forEach((row, rIdx) => {
+    const isActionRow = rIdx === rows.length - 1;
+    html += `<div class="kb-row${isActionRow ? ' kb-row-actions' : ''}">`;
     row.forEach(key => {
       let keyClass = 'kb-key';
       let keyText = key;
@@ -6189,7 +6190,7 @@ function toggleArabicKeyboard(inputId, event) {
       const isMobile = window.innerWidth <= 576;
       if (key === 'Space') { keyClass += ' kb-key-space'; keyText = isMobile ? 'Spasi' : 'Space ⎵'; }
       else if (key === 'Backspace') { keyClass += ' kb-key-backspace'; keyText = '⌫'; }
-      else if (key === 'Clear') { keyClass += ' kb-key-clear'; keyText = isMobile ? 'Batal' : 'Clear'; }
+      else if (key === 'Clear') { keyClass += ' kb-key-clear'; keyText = isMobile ? 'Hapus' : 'Clear'; }
       else if (key === 'Close') { keyClass += ' kb-key-close'; keyText = isMobile ? '✕' : 'Tutup ✕'; }
       else if (['َ', 'ُ', 'ِ', 'ْ', 'ّ', 'ً', 'ٌ', 'ٍ'].includes(key)) { keyClass += ' kb-key-harakat arabic'; }
       else { keyClass += ' arabic'; }
@@ -6607,7 +6608,7 @@ function ensureRawiBiosLoaded() {
   if (RAWI_BIOS_LOADING) return RAWI_BIOS_LOADING;
   RAWI_BIOS_LOADING = new Promise((resolve) => {
     const s = document.createElement('script');
-    s.src = getAppRoot() + 'rawi_bios.js?v=292';
+    s.src = getAppRoot() + 'rawi_bios.js?v=293';
     s.onload = () => {
       RAWI_BIOS = (typeof window !== 'undefined' && (window.RAWI_BIOS || window.RAWI_BIOS_DATA))
         ? (window.RAWI_BIOS || window.RAWI_BIOS_DATA) : null;
@@ -6653,7 +6654,7 @@ function ensureRawiIndexLoaded() {
   if (RAWI_INDEX) return Promise.resolve();
   return new Promise((resolve, reject) => {
     const s = document.createElement('script');
-    s.src = getAppRoot() + 'rawi_index_compact.js?v=292';
+    s.src = getAppRoot() + 'rawi_index_compact.js?v=293';
     s.onload = () => {
       RAWI_INDEX = (typeof RAWI_INDEX_COMPACT !== 'undefined') ? RAWI_INDEX_COMPACT : {};
       resolve();
@@ -7062,7 +7063,7 @@ function loadRawiProfileHadiths(ids, rawiName) {
   loadingEl.style.display = 'block';
   const chunkPromises = ids.slice(0, 40).map(id => {
     const ci = Math.floor((id - 1) / 500);
-    const url = `${getAppRoot()}chunks/chunk_${ci}.json?v=292`;
+    const url = `${getAppRoot()}chunks/chunk_${ci}.json?v=293`;
     return fetch(url).then(r => r.json()).then(arr => {
       const found = arr.find(x => x.id === id);
       if (!found) return null;
@@ -9531,7 +9532,7 @@ function showRawiDetail(nameTr, nameAr, role, status, harfId = null) {
         if (guruList.length > 0) {
           gHtml += `
             <div style="font-size: 11px; font-weight: 700; text-transform: uppercase; color: var(--studio-muted); margin-bottom: 8px;">
-              Guru Talaqqi Utama (Asy-Syuyūkh) — ${guruList.length} Guru
+              Guru Talaqqi Utama (Asy-Syuyūkh): ${guruList.length} Guru
             </div>
             <div class="guru-grid" style="max-height: 240px; overflow-y: auto; padding-right: 4px; margin-bottom: 16px;">
           `;
@@ -9551,7 +9552,7 @@ function showRawiDetail(nameTr, nameAr, role, status, harfId = null) {
         if (muridList.length > 0) {
           gHtml += `
             <div style="font-size: 11px; font-weight: 700; text-transform: uppercase; color: var(--studio-muted); margin-bottom: 8px; border-top: 1px solid var(--studio-border); padding-top: 12px;">
-              Murid Periwayatan (At-Talāmīdz) — ${muridList.length} Murid Terkenal
+              Murid Periwayatan (At-Talāmīdz): ${muridList.length} Murid Terkenal
             </div>
             <div class="guru-grid" style="max-height: 240px; overflow-y: auto; padding-right: 4px;">
           `;
@@ -10862,7 +10863,7 @@ function groupHadithsByBook() {
 // INDEXEDDB DATABASE CACHING & PROGRESSIVE LOADING LOGIC
 // ==========================================================================
 const DB_NAME = 'saung_hadis_offline_db';
-const DB_VERSION = 69;
+const DB_VERSION = 70;
 const STORE_NAME = 'hadis_store';
 
 function openIndexedDB() {
@@ -11160,7 +11161,7 @@ async function loadHadisDatabase() {
   try {
     setLoadProgress(15, "Menghubungkan ke server database...");
     setLoadProgress(40, "Mengambil database hadis (versi ringan)...");
-    const response = await fetch(getAppRoot() + 'hadis_search_index_slim.json?v=292');
+    const response = await fetch(getAppRoot() + 'hadis_search_index_slim.json?v=293');
     if (response.ok) {
       // Use ReadableStream to monitor progress
       const reader = response.body.getReader();
@@ -11250,7 +11251,7 @@ async function loadHadisDatabase() {
   
   setLoadProgress(90, "Memuat berkas cadangan lokal (versi ringan)...");
   const script = document.createElement('script');
-  script.src = getAppRoot() + "hadis_search_index_slim.js?v=292";
+  script.src = getAppRoot() + "hadis_search_index_slim.js?v=293";
   script.onload = () => {
     if (typeof DYNAMIC_HADIS_INDEX !== 'undefined' && Array.isArray(DYNAMIC_HADIS_INDEX) && DYNAMIC_HADIS_INDEX.length > 0) {
       processSearchIndex(DYNAMIC_HADIS_INDEX);

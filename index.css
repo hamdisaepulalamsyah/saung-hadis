@@ -4769,36 +4769,40 @@ html.light-theme .kutub-card.kutub-compact .kutub-count {
     padding: 4px;
   }
 
-  /* Keyboard Arab: diperkecil lagi agar compact di mobile (v121).
-     11 tombol harakat: 11x24 + 10x2 = 284px -> muat nyaman di 360px. */
+  /* Keyboard Arab: tata letak rapi tanpa meluber ke bawah di mobile (v293) */
   .arabic-keyboard-panel {
-    padding: 8px;
-    gap: 4px;
+    padding: 8px 6px;
+    gap: 5px;
     border-radius: var(--radius-md);
   }
-  /* Aksesibilitas (WCAG 2.1 AA): touch target minimal 44x44px. Sebelumnya
-     dikecilkan jadi 24x30px di layar <=480px — justru di perangkat sentuh,
-     tempat ukuran kecil paling berisiko salah pencet. Tombol keyboard Arab
-     berdekatan, jadi ini koreksi penting. .kb-row memakai flex-wrap, sehingga
-     baris yang tidak muat akan turun, bukan terpotong. */
-  .kb-key {
-    min-width: 44px;
-    min-height: 44px;
-    height: 44px;
-    padding: 0 6px;
-    font-size: 15px;
-    border-radius: var(--radius-sm);
+  .arabic-keyboard-panel .kb-row:not(.kb-row-actions) {
+    display: flex;
+    flex-wrap: nowrap;
+    justify-content: center;
+    gap: 3px;
+    width: 100%;
   }
-  .kb-key-space {
-    min-width: 72px;
+  .arabic-keyboard-panel .kb-row:not(.kb-row-actions) .kb-key {
+    flex: 1 1 0;
+    min-width: 0;
+    min-height: 40px;
+    height: 40px;
+    padding: 0;
+    font-size: 16px;
+    border-radius: 6px;
   }
-  .kb-key-backspace,
-  .kb-key-clear,
-  .kb-key-close {
-    min-width: 56px;
-  }
-  .kb-row {
+  .arabic-keyboard-panel .kb-row-actions {
+    display: grid;
+    grid-template-columns: 2fr 1fr 1fr 0.9fr;
     gap: 4px;
+    width: 100%;
+  }
+  .arabic-keyboard-panel .kb-row-actions .kb-key {
+    min-width: 0;
+    min-height: 38px;
+    height: 38px;
+    padding: 0 6px;
+    font-size: 12px;
   }
 
   .card-detail {
@@ -4934,6 +4938,11 @@ html.light-theme .kutub-card.kutub-compact .kutub-count {
 /* --------------------------------------------------------------------------
    22. VIRTUAL ARABIC KEYBOARD
    -------------------------------------------------------------------------- */
+@keyframes kbSlideIn {
+  from { opacity: 0; transform: translateY(-4px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
 .arabic-keyboard-panel {
   background: var(--studio-surface);
   border: 1px solid var(--studio-border);
@@ -4945,6 +4954,7 @@ html.light-theme .kutub-card.kutub-compact .kutub-count {
   flex-direction: column;
   gap: 6px;
   user-select: none;
+  animation: kbSlideIn 0.16s cubic-bezier(0.22, 1, 0.36, 1);
 }
 
 .kb-row {
@@ -7345,16 +7355,18 @@ html.light-theme .maktabah-home-banner {
 .kitab-card {
   background: var(--studio-surface);
   border: 1px solid var(--studio-border);
+  border-top: 2.5px solid var(--studio-accent-border);
   border-radius: var(--radius-xl, 14px);
   padding: 16px;
   display: flex;
   flex-direction: column;
   justify-content: space-between;
-  transition: transform 0.2s ease, border-color 0.2s ease, box-shadow 0.2s ease;
+  transition: transform 0.22s cubic-bezier(0.22, 1, 0.36, 1), border-color 0.2s ease, box-shadow 0.22s ease;
   position: relative;
   overflow: hidden;
   width: 100%;
   box-sizing: border-box;
+  overflow-wrap: break-word;
 }
 
 @media (min-width: 640px) {
