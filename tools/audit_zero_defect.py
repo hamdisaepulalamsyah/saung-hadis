@@ -88,6 +88,18 @@ for fname in ('chunks/jarh_peta.json', 'perpustakaan_db.json'):
     if '\ufffd' in txt or re.search(r'&(amp|quot|lt|gt);', txt):
         errors.append(f"[{fname}] entity/ufffd found")
 
+# 4. RAWI_INDEX_COMPACT.JSON AUDIT (anti-fragmentasi & kebersihan)
+ri = json.load(open('rawi_index_compact.json', encoding='utf-8'))
+hur_main = ri.get('abu hurayrah ad-dausi')
+ais_main = ri.get('aisyah bint abu bakr')
+if not hur_main or hur_main[2] < 4500:
+    errors.append(f"[rawi_index] Abu Hurairah utama terpecah/kurang: {hur_main[2] if hur_main else 0}")
+if not ais_main or ais_main[2] < 3000:
+    errors.append(f"[rawi_index] Aisyah utama terpecah/kurang: {ais_main[2] if ais_main else 0}")
+for rk, rv in ri.items():
+    if re.search(r'[\[\]\?\ufffd]', str(rk) + str(rv[0])):
+        errors.append(f"[rawi_index] artefak pada key/nama: {rk}")
+
 print(f"Total temuan strict zero-defect: {len(errors)}")
 for e in errors[:20]:
     print(" ", e)
