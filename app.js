@@ -877,7 +877,7 @@ async function ensureBabDbLoaded() {
       console.warn('[ensureBabDbLoaded] IndexedDB read err:', cErr);
     }
     try {
-      const res = await fetch(getAppRoot() + 'etalase/bab.json?v=299');
+      const res = await fetch(getAppRoot() + 'etalase/bab.json?v=300');
       if (res.ok) {
         BAB_DB = await res.json();
         try { saveBabDbToIndexedDB(BAB_DB); } catch (sErr) {}
@@ -966,7 +966,7 @@ function initSearchWorker() {
   if (typeof Worker === 'undefined') return;
   try {
     if (searchWorker) return;
-    searchWorker = new Worker(getAppRoot() + 'searchWorker.js?v=299');
+    searchWorker = new Worker(getAppRoot() + 'searchWorker.js?v=300');
     searchWorker.onmessage = function(event) {
       const data = event.data;
       if (!data) return;
@@ -1918,7 +1918,7 @@ function loadChunkScript(chunkIdx) {
       return;
     }
     const script = document.createElement('script');
-    script.src = `${getAppRoot()}chunks/chunk_${chunkIdx}.js?v=299`;
+    script.src = `${getAppRoot()}chunks/chunk_${chunkIdx}.js?v=300`;
     
     const timeoutId = setTimeout(() => {
       script.onload = null;
@@ -1998,7 +1998,7 @@ async function ensureHadithDetails(h) {
         // tidak boleh langsung digugurkan (dulu 1,5s → sering "Gagal memuat detail")
         const controller = new AbortController();
         const timeoutId = setTimeout(() => controller.abort(), 10000);
-        const response = await fetch(`${getAppRoot()}chunks/chunk_${chunkIdx}.json?v=299`, {
+        const response = await fetch(`${getAppRoot()}chunks/chunk_${chunkIdx}.json?v=300`, {
           signal: controller.signal
         });
         clearTimeout(timeoutId);
@@ -2158,7 +2158,7 @@ function ensureFtsIndexLoaded() {
   if (HADIS_FTS_LOADING) return HADIS_FTS_LOADING;
   HADIS_FTS_LOADING = new Promise((resolve) => {
     const script = document.createElement('script');
-    script.src = getAppRoot() + 'hadis_search_fts.js?v=299';
+    script.src = getAppRoot() + 'hadis_search_fts.js?v=300';
     script.onload = () => {
       HADIS_FTS = (typeof window !== 'undefined' && window.HADIS_FTS) ? window.HADIS_FTS : null;
       console.log('Index teks-penuh dimuat:', HADIS_FTS ? Object.keys(HADIS_FTS).length : 0, 'hadits');
@@ -2945,7 +2945,7 @@ let currentRawiModalReq = 0;
 function ensureJarhPetaLoaded() {
   if (JARH_PETA) return Promise.resolve(JARH_PETA);
   if (JARH_PETA_LOADING) return JARH_PETA_LOADING;
-  JARH_PETA_LOADING = fetch(`${getAppRoot()}chunks/jarh_peta.json?v=299`)
+  JARH_PETA_LOADING = fetch(`${getAppRoot()}chunks/jarh_peta.json?v=300`)
     .then(r => {
       if (!r.ok) throw new Error("Gagal mengunduh peta Jarh");
       return r.json();
@@ -6612,7 +6612,7 @@ function ensureRawiBiosLoaded() {
   if (RAWI_BIOS_LOADING) return RAWI_BIOS_LOADING;
   RAWI_BIOS_LOADING = new Promise((resolve) => {
     const s = document.createElement('script');
-    s.src = getAppRoot() + 'rawi_bios.js?v=299';
+    s.src = getAppRoot() + 'rawi_bios.js?v=300';
     s.onload = () => {
       RAWI_BIOS = (typeof window !== 'undefined' && (window.RAWI_BIOS || window.RAWI_BIOS_DATA))
         ? (window.RAWI_BIOS || window.RAWI_BIOS_DATA) : null;
@@ -6658,7 +6658,7 @@ function ensureRawiIndexLoaded() {
   if (RAWI_INDEX) return Promise.resolve();
   return new Promise((resolve, reject) => {
     const s = document.createElement('script');
-    s.src = getAppRoot() + 'rawi_index_compact.js?v=299';
+    s.src = getAppRoot() + 'rawi_index_compact.js?v=300';
     s.onload = () => {
       RAWI_INDEX = (typeof RAWI_INDEX_COMPACT !== 'undefined') ? RAWI_INDEX_COMPACT : {};
       resolve();
@@ -7101,7 +7101,7 @@ function loadRawiProfileHadiths(ids, rawiName) {
   loadingEl.style.display = 'block';
   const chunkPromises = ids.slice(0, 40).map(id => {
     const ci = Math.floor((id - 1) / 500);
-    const url = `${getAppRoot()}chunks/chunk_${ci}.json?v=299`;
+    const url = `${getAppRoot()}chunks/chunk_${ci}.json?v=300`;
     return fetch(url).then(r => r.json()).then(arr => {
       const found = arr.find(x => x.id === id);
       if (!found) return null;
@@ -7846,7 +7846,95 @@ function getBabIndoHint(arTitle) {
     ['السنه', 'Sunnah'],
     ['الامثال', 'Perumpamaan'],
     ['قصر الصلاه', 'Qashar Shalat'],
-    ['الاستعاذه', 'Memohon Perlindungan']
+    ['الاستعاذه', 'Memohon Perlindungan'],
+    ['الرويا', 'Mimpi (Ta‘bīr ar-Ru’yā)'],
+    ['الرضاع', 'Persusuan (Raḍā‘)'],
+    ['السير', 'Ekspedisi & Hukum Perang (Siyar)'],
+    ['الصيد والذبائح', 'Berburu & Sembelihan'],
+    ['الصيد', 'Berburu & Hewan Buruan'],
+    ['الذبائح', 'Sembelihan'],
+    ['القراءات', 'Qira’at Al-Qur’an'],
+    ['تفسير القران', 'Tafsir Al-Qur’an'],
+    ['تفسير', 'Tafsir Al-Qur’an'],
+    ['صفه الجنه', 'Sifat Surga & Kenikmatannya'],
+    ['صفه القيامه', 'Sifat Hari Kiamat & Kelembutan Hati'],
+    ['صفه جهنم', 'Sifat Neraka Jahannam'],
+    ['مسند ابي اسحاق', 'Musnad Sa‘d bin Abī Waqqāṣ'],
+    ['مسند ابي بكر', 'Musnad Abū Bakr aṣ-Ṣiddīq'],
+    ['مسند ابي محمد طلحه', 'Musnad Ṭalḥah bin ‘Ubaidillāh'],
+    ['مسند اهل البيت', 'Musnad Ahlul Bait Nabi ﷺ'],
+    ['مسند الزبير', 'Musnad az-Zubair bin al-‘Awwām'],
+    ['مسند الفضل بن عباس', 'Musnad al-Faḍl bin ‘Abbās'],
+    ['مسند المكثرين', 'Musnad Sahabat Terbanyak Riwayat'],
+    ['مسند سعيد بن زيد', 'Musnad Sa‘īd bin Zaid'],
+    ['مسند عبد الرحمن بن عوف', 'Musnad ‘Abdurraḥmān bin ‘Auf'],
+    ['مسند عبد الله بن العباس', 'Musnad ‘Abdullāh bin ‘Abbās'],
+    ['مسند عثمان', 'Musnad ‘Utsmān bin ‘Affān'],
+    ['مسند علي', 'Musnad ‘Alī bin Abī Ṭālib'],
+    ['مسند بني هاشم', 'Musnad Bani Hāsyim'],
+    ['احاديث متفرقه', 'Hadis-Hadis Pilihan Musnad Ahmad'],
+    ['السجود', 'Sujud Tilawah dalam Al-Qur’an'],
+    ['شهر رمضان', 'Puasa & Keutamaan Ramadhan'],
+    ['صلاه السفر', 'Shalat Musafir'],
+    ['اداب القضاه', 'Etika Peradilan & Hakim'],
+    ['اصحاب النبي', 'Keutamaan Para Sahabat Nabi ﷺ'],
+    ['الاداب', 'Adab & Akhlak'],
+    ['الاحباس', 'Wakaf (al-Aḥbās)'],
+    ['الاقضيه', 'Putusan Hukum & Peradilan'],
+    ['الامامه', 'Imamah Shalat'],
+    ['الافتتاح', 'Doa Iftitah & Pembukaan Shalat'],
+    ['البيعه', 'Baiat & Kesetiaan'],
+    ['التجارات', 'Perdagangan & Jual Beli'],
+    ['الترجل', 'Merapikan Rambut & Penampilan'],
+    ['التطبيق', 'Tata Cara Ruku (Taṭbīq)'],
+    ['الجامع', 'Himpunan Adab & Doa (al-Jāmi‘)'],
+    ['الجنه', 'Surga & Kenikmatannya'],
+    ['الحروف', 'Huruf & Qira’at Al-Qur’an'],
+    ['الحمام', 'Adab Pemandian'],
+    ['الخاتم', 'Cincin & Stempel Nabi ﷺ'],
+    ['الخيل', 'Kuda & Perlengkapan Jihad'],
+    ['الدعاء', 'Doa & Dzikir'],
+    ['الرقبى', 'Pemberian Bersyarat (Ruqbā)'],
+    ['الرهون', 'Gadai (Rahn)'],
+    ['الزينه', 'Berhias & Penampilan'],
+    ['السلام', 'Adab Salam'],
+    ['الشعر', 'Syair & Sastra'],
+    ['الصدقات', 'Sedekah & Zakat'],
+    ['الضحايا', 'Kurban (Uḍḥiyah)'],
+    ['العقول', 'Diyat & Denda Jiwa (‘Uqūl)'],
+    ['العمرى', 'Pemberian Seumur Hidup (‘Umrā)'],
+    ['الفرع والعتيره', 'Sembelihan Fara‘ & ‘Atīrah'],
+    ['الفضائل', 'Keutamaan & Manaqib'],
+    ['القبله', 'Kiblat Shalat'],
+    ['القران', 'Al-Qur’an & Keutamaannya'],
+    ['القراض', 'Bagi Hasil (Qirāḍ / Muḍārabah)'],
+    ['القسامه', 'Sumpah Pembunuhan (Qasāmah)'],
+    ['الكفارات', 'Kafarat (Denda Pelanggaran)'],
+    ['المدبر', 'Budak Mudabbar'],
+    ['المكاتب', 'Budak Mukātab'],
+    ['الملاحم', 'Peristiwa Besar & Fitnah Akhir Zaman'],
+    ['المناسك', 'Manasik Haji & Umrah'],
+    ['المهدي', 'Kisah al-Mahdī'],
+    ['المواقيت', 'Waktu-Waktu Shalat & Miqat'],
+    ['المياه', 'Air & Hukum Bersuci'],
+    ['النحل', 'Pemberian (Niḥlah)'],
+    ['النذر', 'Nazar'],
+    ['الهبات', 'Hibah & Pemberian'],
+    ['الوصيه', 'Wasiat'],
+    ['تحريم الدم', 'Kehormatan Jiwa & Larangan Membunuh'],
+    ['تعبير الرؤيا', 'Ta‘bīr Mimpi'],
+    ['صفات المنافقين', 'Sifat Kaum Munafik'],
+    ['صلاه الجماعه', 'Shalat Berjamaah'],
+    ['صلاه الليل', 'Shalat Malam (Tahajjud)'],
+    ['قيام الليل', 'Qiyamul Lail & Shalat Sunnah'],
+    ['صلاه المسافرين', 'Shalat Musafir & Qashar'],
+    ['عشره النساء', 'Pergaulan Baik terhadap Istri'],
+    ['فضائل الصحابه', 'Keutamaan Para Sahabat'],
+    ['قسم الفيء', 'Pembagian Harta Fai’'],
+    ['قطع السارق', 'Hukuman Pencurian'],
+    ['كراء الارض', 'Sewa Lahan Pertanian'],
+    ['مقدمه الامام مسلم', 'Muqaddimah Ṣaḥīḥ Muslim'],
+    ['مناقب الانصار', 'Keutamaan Kaum Anshar']
   ];
   for (let i = 0; i < rules.length; i++) {
     if (rules[i][2]) {
@@ -10901,7 +10989,7 @@ function groupHadithsByBook() {
 // INDEXEDDB DATABASE CACHING & PROGRESSIVE LOADING LOGIC
 // ==========================================================================
 const DB_NAME = 'saung_hadis_offline_db';
-const DB_VERSION = 76;
+const DB_VERSION = 77;
 const STORE_NAME = 'hadis_store';
 
 function openIndexedDB() {
@@ -11199,7 +11287,7 @@ async function loadHadisDatabase() {
   try {
     setLoadProgress(15, "Menghubungkan ke server database...");
     setLoadProgress(40, "Mengambil database hadis (versi ringan)...");
-    const response = await fetch(getAppRoot() + 'hadis_search_index_slim.json?v=299');
+    const response = await fetch(getAppRoot() + 'hadis_search_index_slim.json?v=300');
     if (response.ok) {
       // Use ReadableStream to monitor progress
       const reader = response.body.getReader();
@@ -11289,7 +11377,7 @@ async function loadHadisDatabase() {
   
   setLoadProgress(90, "Memuat berkas cadangan lokal (versi ringan)...");
   const script = document.createElement('script');
-  script.src = getAppRoot() + "hadis_search_index_slim.js?v=299";
+  script.src = getAppRoot() + "hadis_search_index_slim.js?v=300";
   script.onload = () => {
     if (typeof DYNAMIC_HADIS_INDEX !== 'undefined' && Array.isArray(DYNAMIC_HADIS_INDEX) && DYNAMIC_HADIS_INDEX.length > 0) {
       processSearchIndex(DYNAMIC_HADIS_INDEX);

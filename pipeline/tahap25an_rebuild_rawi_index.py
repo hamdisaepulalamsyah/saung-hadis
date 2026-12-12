@@ -120,7 +120,7 @@ for p in sorted(glob.glob('chunks/chunk_*.json')):
         books_in_h = [s.split(' No. ')[0].strip() for s in h.get('sources', []) if ' No. ' in s]
 
         seen_in_hadith = set()
-        for n in h.get('sanad', []):
+        for idx_n, n in enumerate(h.get('sanad', [])):
             na = str(n.get('name_ar', '')).strip()
             nt = str(n.get('name_translit', '')).strip()
             if not nt or 'tidak disebut' in nt.lower() or 'mubham' in nt.lower():
@@ -150,16 +150,22 @@ for p in sorted(glob.glob('chunks/chunk_*.json')):
             g = groups[ck]
             if nhid and not g['harf_id']:
                 g['harf_id'] = nhid
+            elif not g['harf_id'] and nar in bio_by_ar:
+                g['harf_id'] = bio_by_ar[nar]
+            elif not g['harf_id'] and nlat in bio_by_lat:
+                g['harf_id'] = bio_by_lat[nlat]
             # Clean display candidate
             disp_clean = re.sub(r"\s+ra[ḍd]i?[iy]all[aā]hu?\s*'?anh[um]*", '', nt, flags=re.I).strip()
             if disp_clean and not re.search(r'[\[\]\?]', disp_clean):
                 g['names'][disp_clean] += 1
             bio_gen = ''
-            if nhid and nhid in bio_by_harf:
-                bio_gen = bio_by_harf[nhid].get('generasi', '')
-            elif nar in bio_by_ar and bio_by_ar[nar] in bio_by_harf:
-                bio_gen = bio_by_harf[bio_by_ar[nar]].get('generasi', '')
-            g['roles'][canon_role(n.get('role'), n.get('status'), bio_gen)] += 1
+            resolved_hid = nhid or g['harf_id']
+            if resolved_hid and resolved_hid in bio_by_harf:
+                bio_gen = bio_by_harf[resolved_hid].get('generasi', '')
+            inferred_role = n.get('role')
+            if idx_n == 1 and ('radiyallahu' in nt.lower() or 'radliallahu' in nt.lower() or 'umm al-mu' in nt.lower()):
+                inferred_role = 'Sahabat'
+            g['roles'][canon_role(inferred_role, n.get('status'), bio_gen)] += 1
 
             if ck not in seen_in_hadith:
                 seen_in_hadith.add(ck)
