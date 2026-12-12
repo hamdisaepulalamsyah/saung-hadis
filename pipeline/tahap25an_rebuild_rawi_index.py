@@ -223,9 +223,9 @@ for ck, g in sorted(groups.items(), key=lambda x: -len(x[1]['hadith_ids'])):
 with open('rawi_index_compact.json', 'w', encoding='utf-8') as f:
     json.dump(compact, f, ensure_ascii=False, separators=(',', ':'))
 with open('rawi_index_compact.js', 'w', encoding='utf-8') as f:
-    f.write('var RAWI_INDEX = ')
+    f.write('var RAWI_INDEX_COMPACT = ')
     json.dump(compact, f, ensure_ascii=False, separators=(',', ':'))
-    f.write(';\nif (typeof window !== "undefined") window.RAWI_INDEX = RAWI_INDEX;\n')
+    f.write(';\nif (typeof window !== "undefined") window.RAWI_INDEX_COMPACT = RAWI_INDEX_COMPACT;\n')
 
 print(f"Rebuilt rawi_index_compact: {len(compact)} canonical entries!")
 for test_k in ('abu hurayrah ad dausi', 'aisyah bint abi bakr', 'abdullah bin umar', 'anas bin malik'):
