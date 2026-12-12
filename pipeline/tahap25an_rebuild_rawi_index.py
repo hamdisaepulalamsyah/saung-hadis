@@ -46,6 +46,8 @@ for k, v in rawi_bios.items():
 # Canonical folding for major Sahabat & Nabi so short/long variants never fragment
 MAJOR_CANON = [
     ('canon_nabi', ['الرسول محمد', 'النبي محمد', 'رسول الله'], ['al rasul muhammad', 'rasulullah', 'nabi muhammad']),
+    ('canon_nafi_mawla', ['نافع مولى ابن عمر', 'نافع'], ['nafi bin umar', 'nafi mawla ibn umar', 'nafi maula ibn umar', 'nafi un mawla abni umara', 'nafi']),
+    ('canon_zuhri', ['ابن شهاب', 'الزهري', 'محمد بن مسلم بن شهاب الزهري'], ['bin syihab', 'ibnu syihab', 'az zuhri', 'al zuhri', 'ibnu syihab az zuhri', 'muhammad bin muslim bin syihab al zuhri']),
     ('canon_abu_hurairah', ['ابو هريره', 'ابو هريره الدوسي', 'ابو هريره عبد الرحمن بن صخر'], ['abu hurayrah', 'abu hurairah', 'abu hurairah ad dausi', 'abu hurayrah ad-dausi', 'abu hurayrah abd al-rahman bin sakhr al-dawsi', 'abu hurayrah abd al rahman bin sakhr al dawsi', 'abu hurairan', 'abu abu hurayrah']),
     ('canon_aisyah', ['عائشه', 'عائشه بنت ابي بكر', 'عائشه ام المؤمنين', 'عائشه زوج النبي'], ['aisyah', 'aishah', 'aisyah bint abi bakr', 'aishah bint abu bakr', 'aishah bint abi bakr', 'aisyah umm al muminin', 'aishah umm al-muminin', 'aishah zawj al-nabi', 'aisyah ummul mukminin', 'aishah bint abu bakr al-siddiq', 'aishah bint abi bakr al-siddiq']),
     ('canon_ibn_umar', ['عبد الله بن عمر', 'ابن عمر', 'عبد الله بن عمر بن الخطاب'], ['abdullah bin umar', 'abd allah bin umar', 'ibn umar', 'ibnu umar', 'abdullah bin umar bin al khattab']),
@@ -69,7 +71,9 @@ for cid, ars, lats in MAJOR_CANON:
     for l in lats: MAJOR_LAT_MAP[l] = cid
 
 MAJOR_DISPLAY = {
-    'canon_nabi': ('al-Rasūl Muḥammad ﷺ', 'Nabi'),
+    'canon_nabi': ('Nabi Muḥammad ﷺ', 'Nabi'),
+    'canon_nafi_mawla': ('Nāfi‘ Mawlā Ibn ‘Umar', "Tabi'in"),
+    'canon_zuhri': ('Ibnu Syihāb az-Zuhrī', "Tabi'in"),
     'canon_abu_hurairah': ('Abū Hurayrah ad-Dausī', 'Sahabat'),
     'canon_aisyah': ("‘Ā’isyah bint Abī Bakr", 'Sahabat'),
     'canon_ibn_umar': ('‘Abdullāh ibn ‘Umar', 'Sahabat'),
@@ -86,12 +90,15 @@ MAJOR_DISPLAY = {
     'canon_ummu_salamah': ('Ummu Salamah', 'Sahabat'),
 }
 
-def canon_role(r, status=''):
+def canon_role(r, status='', bio_gen=''):
     rs = str(r or '').lower()
     st = str(status or '').lower()
+    bg = str(bio_gen or '').lower()
     if rs == 'nabi' or st == "ma'sum": return 'Nabi'
-    if 'sahabat' in rs or 'صحابي' in rs or st == 'sahabat': return 'Sahabat'
-    if 'mukhrij' in rs or 'imam' in rs: return 'Mukhrij'
+    if 'sahabat' in rs or 'صحابي' in rs or st == 'sahabat' or 'sahabat' in bg or 'الصحابة' in bg or 'أحد العشرة' in bg: return 'Sahabat'
+    if 'mukhrij' in rs or 'imam' in rs or 'mukharrij' in bg or 'thabaqat ke-11' in bg: return 'Mukhrij'
+    if "tabi'ut" in bg or 'atba' in bg or 'thabaqat ke-5' in bg or 'thabaqat ke-6' in bg or 'thabaqat ke-7' in bg or 'thabaqat ke-8' in bg or 'thabaqat ke-9' in bg or 'أتباع التابعين' in bg: return "Tabi'ut Tabi'in"
+    if "tabi'in" in bg or 'tabi’in' in bg or 'thabaqat ke-2' in bg or 'thabaqat ke-3' in bg or 'thabaqat ke-4' in bg or 'التابعين' in bg: return "Tabi'in"
     if "tabi'ut" in rs or 'tabiut' in rs: return "Tabi'ut Tabi'in"
     if "tabi'in" in rs or 'tabiin' in rs or "tab'i" in rs: return "Tabi'in"
     return 'Rawi'
@@ -147,7 +154,12 @@ for p in sorted(glob.glob('chunks/chunk_*.json')):
             disp_clean = re.sub(r"\s+ra[ḍd]i?[iy]all[aā]hu?\s*'?anh[um]*", '', nt, flags=re.I).strip()
             if disp_clean and not re.search(r'[\[\]\?]', disp_clean):
                 g['names'][disp_clean] += 1
-            g['roles'][canon_role(n.get('role'), n.get('status'))] += 1
+            bio_gen = ''
+            if nhid and nhid in bio_by_harf:
+                bio_gen = bio_by_harf[nhid].get('generasi', '')
+            elif nar in bio_by_ar and bio_by_ar[nar] in bio_by_harf:
+                bio_gen = bio_by_harf[bio_by_ar[nar]].get('generasi', '')
+            g['roles'][canon_role(n.get('role'), n.get('status'), bio_gen)] += 1
 
             if ck not in seen_in_hadith:
                 seen_in_hadith.add(ck)
@@ -174,8 +186,12 @@ for ck, g in sorted(groups.items(), key=lambda x: -len(x[1]['hadith_ids'])):
             disp = g['names'].most_common(1)[0][0]
         else:
             continue
-        # Pick highest-priority role if seen consistently, else most common
+        # Ensure MAJOR_DISPLAY role or bio_gen role wins cleanly
         role = max(g['roles'].items(), key=lambda r: (r[1], ROLE_PRIO.get(r[0], 0)))[0]
+        if hid and hid in bio_by_harf and bio_by_harf[hid].get('generasi'):
+            bg_role = canon_role('', '', bio_by_harf[hid]['generasi'])
+            if bg_role != 'Rawi':
+                role = bg_role
 
     key_str = norm_latin(disp)
     if not key_str:

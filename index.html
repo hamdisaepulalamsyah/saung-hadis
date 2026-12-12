@@ -190,7 +190,7 @@
   </style>
 
   <link rel="stylesheet" href="/tokens.css?v=207">
-  <link rel="stylesheet" href="/index.css?v=298">
+  <link rel="stylesheet" href="/index.css?v=299">
   
   <!-- PWA & Apple Web App support -->
   <link rel="manifest" href="/manifest.json">
@@ -634,8 +634,12 @@
       <p>Telusuri 20.439 profil perawi hadis beserta catatan Jarh wa Ta'dil serta relasi guru dan muridnya.</p>
     </div>
     <div class="main" style="padding: 0;">
-      <div class="rawi-search-box">
-        <input type="text" id="rawi-search-input" placeholder="Cari nama perawi (mis. Malik, az-Zuhri)..." oninput="renderRawiExplorer()" class="rawi-search-input">
+      <div class="rawi-search-box" style="display:flex;gap:8px;flex-wrap:wrap;align-items:center;">
+        <input type="text" id="rawi-search-input" placeholder="Cari nama perawi (mis. Malik, az-Zuhri)..." oninput="renderRawiExplorer()" class="rawi-search-input" style="flex:1;min-width:200px;">
+        <select id="rawi-sort-select" aria-label="Urutkan daftar perawi" onchange="renderRawiExplorer()" style="height:42px;padding:0 12px;border-radius:var(--radius-md);border:1px solid var(--studio-border);background:var(--studio-surface);color:var(--studio-primary);font-size:13px;cursor:pointer;">
+          <option value="freq">Terbanyak Riwayat</option>
+          <option value="az">Abjad (A-Z)</option>
+        </select>
       </div>
       <div class="rawi-filter-row" id="rawi-filter-row">
         <button class="rawi-filter-chip active" data-filter="all" onclick="filterRawiExplorer('all', this)">Semua (26.351)</button>
@@ -1131,8 +1135,8 @@
 
 <script src="/anim.js?v=200" defer></script>
 <script src="/saranEjaan.js?v=200" defer></script>
-<script src="/perpustakaan_db.js?v=298" defer></script>
-<script src="/app.js?v=298" defer></script>
+<script src="/perpustakaan_db.js?v=299" defer></script>
+<script src="/app.js?v=299" defer></script>
 
 <!-- Mobile Bottom Navigation (Streamlined 5 Core Tabs) -->
 <nav class="mobile-bottom-nav">

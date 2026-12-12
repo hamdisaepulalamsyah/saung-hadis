@@ -877,7 +877,7 @@ async function ensureBabDbLoaded() {
       console.warn('[ensureBabDbLoaded] IndexedDB read err:', cErr);
     }
     try {
-      const res = await fetch(getAppRoot() + 'etalase/bab.json?v=298');
+      const res = await fetch(getAppRoot() + 'etalase/bab.json?v=299');
       if (res.ok) {
         BAB_DB = await res.json();
         try { saveBabDbToIndexedDB(BAB_DB); } catch (sErr) {}
@@ -966,7 +966,7 @@ function initSearchWorker() {
   if (typeof Worker === 'undefined') return;
   try {
     if (searchWorker) return;
-    searchWorker = new Worker(getAppRoot() + 'searchWorker.js?v=298');
+    searchWorker = new Worker(getAppRoot() + 'searchWorker.js?v=299');
     searchWorker.onmessage = function(event) {
       const data = event.data;
       if (!data) return;
@@ -1918,7 +1918,7 @@ function loadChunkScript(chunkIdx) {
       return;
     }
     const script = document.createElement('script');
-    script.src = `${getAppRoot()}chunks/chunk_${chunkIdx}.js?v=298`;
+    script.src = `${getAppRoot()}chunks/chunk_${chunkIdx}.js?v=299`;
     
     const timeoutId = setTimeout(() => {
       script.onload = null;
@@ -1998,7 +1998,7 @@ async function ensureHadithDetails(h) {
         // tidak boleh langsung digugurkan (dulu 1,5s → sering "Gagal memuat detail")
         const controller = new AbortController();
         const timeoutId = setTimeout(() => controller.abort(), 10000);
-        const response = await fetch(`${getAppRoot()}chunks/chunk_${chunkIdx}.json?v=298`, {
+        const response = await fetch(`${getAppRoot()}chunks/chunk_${chunkIdx}.json?v=299`, {
           signal: controller.signal
         });
         clearTimeout(timeoutId);
@@ -2158,7 +2158,7 @@ function ensureFtsIndexLoaded() {
   if (HADIS_FTS_LOADING) return HADIS_FTS_LOADING;
   HADIS_FTS_LOADING = new Promise((resolve) => {
     const script = document.createElement('script');
-    script.src = getAppRoot() + 'hadis_search_fts.js?v=298';
+    script.src = getAppRoot() + 'hadis_search_fts.js?v=299';
     script.onload = () => {
       HADIS_FTS = (typeof window !== 'undefined' && window.HADIS_FTS) ? window.HADIS_FTS : null;
       console.log('Index teks-penuh dimuat:', HADIS_FTS ? Object.keys(HADIS_FTS).length : 0, 'hadits');
@@ -2945,7 +2945,7 @@ let currentRawiModalReq = 0;
 function ensureJarhPetaLoaded() {
   if (JARH_PETA) return Promise.resolve(JARH_PETA);
   if (JARH_PETA_LOADING) return JARH_PETA_LOADING;
-  JARH_PETA_LOADING = fetch(`${getAppRoot()}chunks/jarh_peta.json?v=298`)
+  JARH_PETA_LOADING = fetch(`${getAppRoot()}chunks/jarh_peta.json?v=299`)
     .then(r => {
       if (!r.ok) throw new Error("Gagal mengunduh peta Jarh");
       return r.json();
@@ -6612,7 +6612,7 @@ function ensureRawiBiosLoaded() {
   if (RAWI_BIOS_LOADING) return RAWI_BIOS_LOADING;
   RAWI_BIOS_LOADING = new Promise((resolve) => {
     const s = document.createElement('script');
-    s.src = getAppRoot() + 'rawi_bios.js?v=298';
+    s.src = getAppRoot() + 'rawi_bios.js?v=299';
     s.onload = () => {
       RAWI_BIOS = (typeof window !== 'undefined' && (window.RAWI_BIOS || window.RAWI_BIOS_DATA))
         ? (window.RAWI_BIOS || window.RAWI_BIOS_DATA) : null;
@@ -6658,7 +6658,7 @@ function ensureRawiIndexLoaded() {
   if (RAWI_INDEX) return Promise.resolve();
   return new Promise((resolve, reject) => {
     const s = document.createElement('script');
-    s.src = getAppRoot() + 'rawi_index_compact.js?v=298';
+    s.src = getAppRoot() + 'rawi_index_compact.js?v=299';
     s.onload = () => {
       RAWI_INDEX = (typeof RAWI_INDEX_COMPACT !== 'undefined') ? RAWI_INDEX_COMPACT : {};
       resolve();
@@ -6700,6 +6700,10 @@ function renderRawiExplorer() {
 
   const entries = Object.entries(RAWI_INDEX);
   let list = entries;
+  if (!rawiSearchQ) {
+    const KINSHIP_ONLY = /^(ayahnya|bapaknya|bapakku|ibunya|kakeknya|neneknya|pamannya|saudaranya|anak saudaraku)$/i;
+    list = list.filter(([k, v]) => !KINSHIP_ONLY.test(String(v[0] || k).trim()));
+  }
   if (rawiFilter !== 'all') {
     list = list.filter(([, v]) => canonRole(v[1]) === rawiFilter);
   }
@@ -6725,8 +6729,13 @@ function renderRawiExplorer() {
       return false;
     });
   }
-  // Sort by frequency desc
-  list.sort((a, b) => (b[1][2] || 0) - (a[1][2] || 0));
+  // Sort by frequency desc or A-Z
+  const sortMode = (document.getElementById('rawi-sort-select') || {}).value || 'freq';
+  if (sortMode === 'az') {
+    list.sort((a, b) => String(a[1][0] || a[0]).localeCompare(String(b[1][0] || b[0]), 'id'));
+  } else {
+    list.sort((a, b) => (b[1][2] || 0) - (a[1][2] || 0));
+  }
   const top = list.slice(0, rawiExplorerLimit);
 
   // Update label chip "Semua (N)" dinamis
@@ -6747,14 +6756,23 @@ function renderRawiExplorer() {
       const grades = v[4] || [0,0,0,0];
       const roleCls = role.toLowerCase().replace(/[^a-z]/g, '');
       const fmtG = n => (n >= 1000 ? (n / 1000).toFixed(1).replace('.0', '') + 'rb' : String(n || 0));
+      const bioInfo = (typeof findBio === 'function') ? findBio(name) : null;
+      const arName = bioInfo && bioInfo.nama_ar ? bioInfo.nama_ar : '';
+      const wafatShort = bioInfo && bioInfo.wafat && !/tidak diketahui/i.test(bioInfo.wafat)
+        ? String(bioInfo.wafat).split('(')[0].trim()
+        : '';
       html += `
         <div class="rawi-card" onclick="openRawiProfile('${encodeURIComponent(k)}')">
           <div class="rawi-card-top">
-            <div class="rawi-card-name">${escapeHtml(name)}</div>
+            <div style="display:flex;justify-content:space-between;align-items:flex-start;gap:8px;">
+              <div class="rawi-card-name">${escapeHtml(name)}</div>
+              ${arName ? `<div class="arabic" dir="rtl" style="font-size:13.5px;color:var(--studio-accent);line-height:1.4;text-align:right;flex-shrink:0;max-width:44%;">${escapeHtml(arName)}</div>` : ''}
+            </div>
             <div class="rawi-card-meta">
               <span class="rawi-tabaqah-badge tabaqah-${roleCls}">${escapeHtml(role || 'Perawi')}</span>
               <span class="rawi-dot">·</span>
               <span class="rawi-count">${cnt.toLocaleString('id-ID')} riwayat</span>
+              ${wafatShort ? `<span class="rawi-dot">·</span><span class="rawi-count">w. ${escapeHtml(wafatShort)}</span>` : ''}
             </div>
           </div>
           <div class="rawi-books-wrap">
@@ -7083,7 +7101,7 @@ function loadRawiProfileHadiths(ids, rawiName) {
   loadingEl.style.display = 'block';
   const chunkPromises = ids.slice(0, 40).map(id => {
     const ci = Math.floor((id - 1) / 500);
-    const url = `${getAppRoot()}chunks/chunk_${ci}.json?v=298`;
+    const url = `${getAppRoot()}chunks/chunk_${ci}.json?v=299`;
     return fetch(url).then(r => r.json()).then(arr => {
       const found = arr.find(x => x.id === id);
       if (!found) return null;
@@ -10883,7 +10901,7 @@ function groupHadithsByBook() {
 // INDEXEDDB DATABASE CACHING & PROGRESSIVE LOADING LOGIC
 // ==========================================================================
 const DB_NAME = 'saung_hadis_offline_db';
-const DB_VERSION = 75;
+const DB_VERSION = 76;
 const STORE_NAME = 'hadis_store';
 
 function openIndexedDB() {
@@ -11181,7 +11199,7 @@ async function loadHadisDatabase() {
   try {
     setLoadProgress(15, "Menghubungkan ke server database...");
     setLoadProgress(40, "Mengambil database hadis (versi ringan)...");
-    const response = await fetch(getAppRoot() + 'hadis_search_index_slim.json?v=298');
+    const response = await fetch(getAppRoot() + 'hadis_search_index_slim.json?v=299');
     if (response.ok) {
       // Use ReadableStream to monitor progress
       const reader = response.body.getReader();
@@ -11271,7 +11289,7 @@ async function loadHadisDatabase() {
   
   setLoadProgress(90, "Memuat berkas cadangan lokal (versi ringan)...");
   const script = document.createElement('script');
-  script.src = getAppRoot() + "hadis_search_index_slim.js?v=298";
+  script.src = getAppRoot() + "hadis_search_index_slim.js?v=299";
   script.onload = () => {
     if (typeof DYNAMIC_HADIS_INDEX !== 'undefined' && Array.isArray(DYNAMIC_HADIS_INDEX) && DYNAMIC_HADIS_INDEX.length > 0) {
       processSearchIndex(DYNAMIC_HADIS_INDEX);
