@@ -190,7 +190,7 @@
   </style>
 
   <link rel="stylesheet" href="/tokens.css?v=207">
-  <link rel="stylesheet" href="/index.css?v=268">
+  <link rel="stylesheet" href="/index.css?v=269">
   
   <!-- PWA & Apple Web App support -->
   <link rel="manifest" href="/manifest.json">
@@ -365,7 +365,7 @@
             <div class="kshowcase-card" role="button" tabindex="0" onclick="selectBook('Ṣaḥīḥ al-Bukhārī'); showPage('jelajah', true);" onkeydown="if(event.key==='Enter'||event.key===' '){selectBook('Ṣaḥīḥ al-Bukhārī'); showPage('jelajah', true);}" aria-label="Buka Ṣaḥīḥ al-Bukhārī">
               <div class="kcard-header-row">
                 <span class="kcard-num-badge">01 · KUTUBUT TIS‘AH</span>
-                <span class="kcard-count-pill">7.009 Hadis</span>
+                <span class="kcard-count-pill">7.008 Hadis</span>
               </div>
               <div class="kcard-body-wrap">
                 <div class="kcard-ar-title arabic">صَحِيحُ البُخَارِيِّ</div>
@@ -422,7 +422,7 @@
             <div class="kshowcase-card" role="button" tabindex="0" onclick="selectBook('Jāmi‘ at-Tirmidhī'); showPage('jelajah', true);" onkeydown="if(event.key==='Enter'||event.key===' '){selectBook('Jāmi‘ at-Tirmidhī'); showPage('jelajah', true);}" aria-label="Buka Jāmi‘ at-Tirmidhī">
               <div class="kcard-header-row">
                 <span class="kcard-num-badge">04 · KUTUBUT TIS‘AH</span>
-                <span class="kcard-count-pill">3.891 Hadis</span>
+                <span class="kcard-count-pill">3.890 Hadis</span>
               </div>
               <div class="kcard-body-wrap">
                 <div class="kcard-ar-title arabic">جَامِعُ التِّرْمِذِيِّ</div>
@@ -441,7 +441,7 @@
             <div class="kshowcase-card" role="button" tabindex="0" onclick="selectBook('Sunan an-Nasā’ī'); showPage('jelajah', true);" onkeydown="if(event.key==='Enter'||event.key===' '){selectBook('Sunan an-Nasā’ī'); showPage('jelajah', true);}" aria-label="Buka Sunan an-Nasā’ī">
               <div class="kcard-header-row">
                 <span class="kcard-num-badge">05 · KUTUBUT TIS‘AH</span>
-                <span class="kcard-count-pill">5.662 Hadis</span>
+                <span class="kcard-count-pill">4.842 Hadis</span>
               </div>
               <div class="kcard-body-wrap">
                 <div class="kcard-ar-title arabic">سُنَنُ النَّسَائِيِّ</div>
@@ -581,7 +581,7 @@
   <div class="about-wrap jelajah-wrap">
     <div class="about-header jelajah-header-global" id="jelajah-global-header">
       <h1>Mau Belajar Tema Apa Hari Ini?</h1>
-      <p>Temukan hadis yang relevan dengan keseharianmu dari 19.821 bab fiqih, muamalah, ibadah, hingga adab dan akhlak mulia.</p>
+      <p>Temukan hadis berdasarkan kitab, bab, atau nomor hadis dari 9 kitab utama (Kutubut Tis‘ah) dalam korpus Saung Hadis.</p>
     </div>
     
     <div class="main" style="padding: 0; max-width: 100%;">
@@ -1131,8 +1131,8 @@
 
 <script src="/anim.js?v=200" defer></script>
 <script src="/saranEjaan.js?v=200" defer></script>
-<script src="/perpustakaan_db.js?v=268" defer></script>
-<script src="/app.js?v=268" defer></script>
+<script src="/perpustakaan_db.js?v=269" defer></script>
+<script src="/app.js?v=269" defer></script>
 
 <!-- Mobile Bottom Navigation (Streamlined 5 Core Tabs) -->
 <nav class="mobile-bottom-nav">
@@ -1449,7 +1449,7 @@
         if (tag === 'input' || tag === 'textarea' || (document.activeElement && document.activeElement.isContentEditable)) return;
         e.preventDefault();
         if (typeof showPage === 'function') showPage('cari');
-        var si = document.getElementById('search-input');
+        var si = document.getElementById('q-search') || document.getElementById('q-home');
         if (si) { si.focus(); si.select(); }
       } else if (e.key === 'Escape') {
         if (typeof closeBottomSheet === 'function') closeBottomSheet();

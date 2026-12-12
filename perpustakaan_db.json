@@ -23,7 +23,7 @@
   {
     "id": "pkh_hadis_2",
     "judul_ar": "الجامع لأخلاق الراوي وآداب السامع (ط. الرسالة)",
-    "judul_id": "Al-Jāmi' li-Akhlāq ar-Rāwī wa Ādāb as-Sāmi'",
+    "judul_id": "Al-Jāmi‘ li-Akhlāq ar-Rāwī wa Ādāb as-Sāmi‘ (Cet. ar-Risālah)",
     "muallif_ar": "الإمام الخطيب البغدادي",
     "muallif_id": "الإمام الخطيب البغدادي",
     "kategori": "musthalah",
@@ -50,7 +50,7 @@
   {
     "id": "pkh_hadis_3",
     "judul_ar": "الجامع لأخلاق الراوي وآداب السامع (ط. المعارف)",
-    "judul_id": "Al-Jāmi' li-Akhlāq ar-Rāwī wa Ādāb as-Sāmi'",
+    "judul_id": "Al-Jāmi‘ li-Akhlāq ar-Rāwī wa Ādāb as-Sāmi‘ (Cet. al-Ma‘ārif)",
     "muallif_ar": "الإمام الخطيب البغدادي",
     "muallif_id": "الإمام الخطيب البغدادي",
     "kategori": "musthalah",
@@ -77,7 +77,7 @@
   {
     "id": "pkh_hadis_4",
     "judul_ar": "الكفاية في علم الرواية (ط. الهند)",
-    "judul_id": "Al-Kifāyah fī 'Ilm ar-Riwāyah",
+    "judul_id": "Al-Kifāyah fī ‘Ilm ar-Riwāyah (Cet. India)",
     "muallif_ar": "الإمام الخطيب البغدادي",
     "muallif_id": "الإمام الخطيب البغدادي",
     "kategori": "musthalah",
@@ -98,7 +98,7 @@
   {
     "id": "pkh_hadis_5",
     "judul_ar": "الكفاية في علم الرواية (ط. دار الكتب)",
-    "judul_id": "Al-Kifāyah fī 'Ilm ar-Riwāyah",
+    "judul_id": "Al-Kifāyah fī ‘Ilm ar-Riwāyah (Cet. Dār al-Kutub)",
     "muallif_ar": "الإمام الخطيب البغدادي",
     "muallif_id": "الإمام الخطيب البغدادي",
     "kategori": "musthalah",
@@ -119,7 +119,7 @@
   {
     "id": "pkh_hadis_6",
     "judul_ar": "معرفة علوم الحديث",
-    "judul_id": "Ma'rifat 'Ulūm al-Ḥadīth",
+    "judul_id": "Ma‘rifat ‘Ulūm al-Ḥadīth",
     "muallif_ar": "الإمام الحاكم النيسابوري",
     "muallif_id": "الإمام الحاكم النيسابوري",
     "kategori": "musthalah",
@@ -293,7 +293,7 @@
   {
     "id": "pkh_hadis_14",
     "judul_ar": "مقدمة النووي في علوم الحديث",
-    "judul_id": "'Ulūm al-Ḥadīth (Muqaddimah Ibn aṣ-Ṣalāḥ)",
+    "judul_id": "Muqaddimah an-Nawawī fī ‘Ulūm al-Ḥadīth (At-Taqrīb)",
     "muallif_ar": "الإمام النووي",
     "muallif_id": "الإمام النووي",
     "kategori": "musthalah",
@@ -356,7 +356,7 @@
   {
     "id": "pkh_hadis_17",
     "judul_ar": "معرفة علوم الحديث وكمية أجناسه بتحقيقات الحافظين المؤتمن الساجي وتقي الدين ابن الصلاح",
-    "judul_id": "Ma'rifat 'Ulūm al-Ḥadīth",
+    "judul_id": "Ma‘rifat ‘Ulūm al-Ḥadīth wa Kammiyat Ajnāsihi (Taḥqīq as-Sājī & Ibn aṣ-Ṣalāḥ)",
     "muallif_ar": "محمد بن عبد الله الحاكم أبو عبد الله",
     "muallif_id": "محمد بن عبد الله الحاكم أبو عبد الله",
     "kategori": "musthalah",
@@ -398,7 +398,7 @@
   {
     "id": "pkh_hadis_19",
     "judul_ar": "الموقظة في علم مصطلح الحديث (ت: أبو غدة)",
-    "judul_id": "Al-Mūqiẓah fī 'Ilm Muṣṭalaḥ al-Ḥadīth",
+    "judul_id": "Al-Mūqiẓah fī ‘Ilm Muṣṭalaḥ al-Ḥadīth (Taḥqīq Abū Ghuddah)",
     "muallif_ar": "الحافظ الذهبي",
     "muallif_id": "الحافظ الذهبي",
     "kategori": "musthalah",
@@ -419,7 +419,7 @@
   {
     "id": "pkh_hadis_20",
     "judul_ar": "الموقظة في علم مصطلح الحديث (ت: الرازحي)",
-    "judul_id": "Al-Mūqiẓah fī 'Ilm Muṣṭalaḥ al-Ḥadīth",
+    "judul_id": "Al-Mūqiẓah fī ‘Ilm Muṣṭalaḥ al-Ḥadīth (Taḥqīq ar-Rāziḥī)",
     "muallif_ar": "الحافظ الذهبي",
     "muallif_id": "الحافظ الذهبي",
     "kategori": "musthalah",
@@ -503,7 +503,7 @@
   {
     "id": "pkh_hadis_24",
     "judul_ar": "المقنع في علوم الحديث",
-    "judul_id": "'Ulūm al-Ḥadīth (Muqaddimah Ibn aṣ-Ṣalāḥ)",
+    "judul_id": "Al-Muqni‘ fī ‘Ulūm al-Ḥadīth",
     "muallif_ar": "الحافظ ابن الملقن",
     "muallif_id": "الحافظ ابن الملقن",
     "kategori": "musthalah",
@@ -530,7 +530,7 @@
   {
     "id": "pkh_hadis_25",
     "judul_ar": "المنهل الروي في مختصر علوم الحديث النبوي (ت: محي الدين)",
-    "judul_id": "'Ulūm al-Ḥadīth (Muqaddimah Ibn aṣ-Ṣalāḥ)",
+    "judul_id": "Al-Manhal ar-Rawī fī Mukhtaṣar ‘Ulūm al-Ḥadīth an-Nabawī",
     "muallif_ar": "الإمام بدر الدين ابن جماعة",
     "muallif_id": "الإمام بدر الدين ابن جماعة",
     "kategori": "musthalah",
@@ -593,7 +593,7 @@
   {
     "id": "pkh_hadis_28",
     "judul_ar": "التذكرة في علوم الحديث",
-    "judul_id": "'Ulūm al-Ḥadīth (Muqaddimah Ibn aṣ-Ṣalāḥ)",
+    "judul_id": "At-Tadzkirah fī ‘Ulūm al-Ḥadīth",
     "muallif_ar": "ابن الملقن",
     "muallif_id": "ابن الملقن",
     "kategori": "musthalah",
@@ -614,7 +614,7 @@
   {
     "id": "pkh_hadis_29",
     "judul_ar": "الكافي في علوم الحديث",
-    "judul_id": "'Ulūm al-Ḥadīth (Muqaddimah Ibn aṣ-Ṣalāḥ)",
+    "judul_id": "Al-Kāfī fī ‘Ulūm al-Ḥadīth",
     "muallif_ar": "علي بن أبي محمد عبد الله بن الحسن الأردبيلي التبريزي",
     "muallif_id": "علي بن أبي محمد عبد الله بن الحسن الأردبيلي التبريزي",
     "kategori": "musthalah",
@@ -635,7 +635,7 @@
   {
     "id": "pkh_hadis_30",
     "judul_ar": "اختصار علوم الحديث (ت: الفحل)",
-    "judul_id": "'Ulūm al-Ḥadīth (Muqaddimah Ibn aṣ-Ṣalāḥ)",
+    "judul_id": "Ikhtiṣār ‘Ulūm al-Ḥadīth (Taḥqīq al-Faḥl)",
     "muallif_ar": "إسماعيل بن عمر بن كثير القرشي الدمشقي أبو الفداء عماد الدين",
     "muallif_id": "إسماعيل بن عمر بن كثير القرشي الدمشقي أبو الفداء عماد الدين",
     "kategori": "musthalah",
@@ -761,7 +761,7 @@
   {
     "id": "pkh_hadis_36",
     "judul_ar": "علوم الحديث وشرحه التقييد والإيضاح، والمصباح على مقدمة ابن الصلاح",
-    "judul_id": "'Ulūm al-Ḥadīth (Muqaddimah Ibn aṣ-Ṣalāḥ)",
+    "judul_id": "‘Ulūm al-Ḥadīth wa Syarḥuhu at-Taqyīd wal-Īḍāḥ",
     "muallif_ar": "الإمام ابن الصلاح",
     "muallif_id": "الإمام ابن الصلاح",
     "kategori": "syarah",
@@ -782,7 +782,7 @@
   {
     "id": "pkh_hadis_37",
     "judul_ar": "نزهة النظر في توضيح نخبة الفكر في مصطلح أهل الأثر(ت: الرحيلي) (ط)",
-    "judul_id": "Nukhbat al-Fikar",
+    "judul_id": "Nuzhat an-Naẓar fī Tawḍīḥ Nukhbat al-Fikar (Taḥqīq ar-Ruḥaylī)",
     "muallif_ar": "أحمد بن علي بن حجر العسقلاني أبو الفضل شهاب الدين",
     "muallif_id": "أحمد بن علي بن حجر العسقلاني أبو الفضل شهاب الدين",
     "kategori": "syarah",
@@ -803,7 +803,7 @@
   {
     "id": "pkh_hadis_38",
     "judul_ar": "نزهة النظر في توضيح نخبة الفكر في مصطلح أهل الأثر",
-    "judul_id": "Nukhbat al-Fikar",
+    "judul_id": "Nuzhat an-Naẓar fī Tawḍīḥ Nukhbat al-Fikar",
     "muallif_ar": "الحافظ ابن حجر العسقلاني",
     "muallif_id": "الحافظ ابن حجر العسقلاني",
     "kategori": "syarah",
@@ -914,7 +914,7 @@
   {
     "id": "pkh_hadis_43",
     "judul_ar": "الباعث الحثيث شرح اختصار علوم الحديث",
-    "judul_id": "'Ulūm al-Ḥadīth (Muqaddimah Ibn aṣ-Ṣalāḥ)",
+    "judul_id": "Al-Bā‘its al-Ḥatsīts Syarḥ Ikhtiṣār ‘Ulūm al-Ḥadīth",
     "muallif_ar": "أحمد شاكر",
     "muallif_id": "أحمد شاكر",
     "kategori": "syarah",
@@ -935,7 +935,7 @@
   {
     "id": "pkh_hadis_44",
     "judul_ar": "الباعث الحثيث شرح اختصار علوم الحديث (تعليقات الألباني)",
-    "judul_id": "'Ulūm al-Ḥadīth (Muqaddimah Ibn aṣ-Ṣalāḥ)",
+    "judul_id": "Al-Bā‘its al-Ḥatsīts Syarḥ Ikhtiṣār ‘Ulūm al-Ḥadīth (Ta‘līqāt al-Albānī)",
     "muallif_ar": "أحمد شاكر",
     "muallif_id": "أحمد شاكر",
     "kategori": "syarah",
@@ -1163,7 +1163,7 @@
   {
     "id": "pkh_hadis_54",
     "judul_ar": "الشرح الحثيث لتذكرة ابن الملقن في علوم الحديث",
-    "judul_id": "'Ulūm al-Ḥadīth (Muqaddimah Ibn aṣ-Ṣalāḥ)",
+    "judul_id": "Asy-Syarḥ al-Ḥatsīts li-Tadzkirah Ibn al-Mulaqqin",
     "muallif_ar": "عبدالقادر أحمد سليماني أبو الزهراء",
     "muallif_id": "عبدالقادر أحمد سليماني أبو الزهراء",
     "kategori": "syarah",
@@ -1268,7 +1268,7 @@
   {
     "id": "pkh_hadis_59",
     "judul_ar": "نخبة الفكر في مصطلح أهل الأثر",
-    "judul_id": "Nukhbat al-Fikar",
+    "judul_id": "Nukhbat al-Fikar fī Muṣṭalaḥ Ahl al-Atsar",
     "muallif_ar": "الحافظ ابن حجر العسقلاني",
     "muallif_id": "الحافظ ابن حجر العسقلاني",
     "kategori": "musthalah",
@@ -1352,7 +1352,7 @@
   {
     "id": "pkh_hadis_63",
     "judul_ar": "المنظومة البيقونية ويليها متن نخبة الفكر",
-    "judul_id": "Al-Manẓūmah al-Bayqūniyyah",
+    "judul_id": "Al-Manẓūmah al-Bayqūniyyah wa Yalīhā Matn Nukhbat al-Fikar",
     "muallif_ar": "طه بن محمد البيقوني",
     "muallif_id": "طه بن محمد البيقوني",
     "kategori": "musthalah",
@@ -1622,7 +1622,7 @@
   {
     "id": "pkh_hadis_73",
     "judul_ar": "المنظومة البيقونية بشرح الزرقاني مع حاشية الأجهوري",
-    "judul_id": "Al-Manẓūmah al-Bayqūniyyah",
+    "judul_id": "Al-Manẓūmah al-Bayqūniyyah bi-Syarḥ az-Zarqānī",
     "muallif_ar": "البيقوني",
     "muallif_id": "البيقوني",
     "kategori": "syarah",
@@ -1643,7 +1643,7 @@
   {
     "id": "pkh_hadis_74",
     "judul_ar": "شرح المنظومة البيقونية في علم مصطلح الحديث",
-    "judul_id": "Al-Manẓūmah al-Bayqūniyyah",
+    "judul_id": "Syarḥ al-Manẓūmah al-Bayqūniyyah fī ‘Ilm Muṣṭalaḥ al-Ḥadīth",
     "muallif_ar": "يوسف بن جودة الداودي أبو عبد الرحمن",
     "muallif_id": "يوسف بن جودة الداودي أبو عبد الرحمن",
     "kategori": "syarah",
@@ -1664,7 +1664,7 @@
   {
     "id": "pkh_hadis_75",
     "judul_ar": "التقريرات السنية في شرح المنظومة البيقونية ويليها منظومة أبي إسحاق الألبيري",
-    "judul_id": "Al-Manẓūmah al-Bayqūniyyah",
+    "judul_id": "At-Taqrīrāt as-Saniyyah fī Syarḥ al-Manẓūmah al-Bayqūniyyah",
     "muallif_ar": "حسن محمد المشاط",
     "muallif_id": "حسن محمد المشاط",
     "kategori": "syarah",
@@ -1991,7 +1991,7 @@
   {
     "id": "pkh_hadis_80",
     "judul_ar": "مسند الإمام أحمد بن حنبل (ط بيت الأفكار)",
-    "judul_id": "Musnad al-Imām Aḥmad",
+    "judul_id": "Musnad al-Imām Aḥmad bin Ḥanbal (Cet. Bayt al-Afkār)",
     "muallif_ar": "الإمام أحمد بن حنبل",
     "muallif_id": "الإمام أحمد بن حنبل",
     "kategori": "matan",
@@ -2012,7 +2012,7 @@
   {
     "id": "pkh_hadis_81",
     "judul_ar": "مسند الإمام أحمد بن حنبل فهارس (ط بيت الأفكار)",
-    "judul_id": "Musnad al-Imām Aḥmad",
+    "judul_id": "Fahāris (Indeks) Musnad al-Imām Aḥmad (Cet. Bayt al-Afkār)",
     "muallif_ar": "الإمام أحمد بن حنبل",
     "muallif_id": "الإمام أحمد بن حنبل",
     "kategori": "matan",
@@ -2033,7 +2033,7 @@
   {
     "id": "pkh_hadis_82",
     "judul_ar": "مسند أبي داود الطيالسي",
-    "judul_id": "Musnad Abī Dāwūd aṭ-Ṭayālisī",
+    "judul_id": "Musnad Abī Dāwūd aṭ-Ṭayālisī (4 Jilid)",
     "muallif_ar": "الإمام أبو داود الطيالسي",
     "muallif_id": "الإمام أبو داود الطيالسي",
     "kategori": "matan",
@@ -2072,7 +2072,7 @@
   {
     "id": "pkh_hadis_83",
     "judul_ar": "مسند أبي داود الطيالسي (ط. النظامية)",
-    "judul_id": "Musnad Abī Dāwūd aṭ-Ṭayālisī",
+    "judul_id": "Musnad Abī Dāwūd aṭ-Ṭayālisī (Cet. an-Niẓāmiyyah)",
     "muallif_ar": "أبو داود الطيالسي",
     "muallif_id": "أبو داود الطيالسي",
     "kategori": "matan",
@@ -2093,7 +2093,7 @@
   {
     "id": "pkh_hadis_84",
     "judul_ar": "مسند أبي يعلى الموصلي ت حسين سليم",
-    "judul_id": "Musnad Abī Ya'lā al-Mawṣilī",
+    "judul_id": "Musnad Abī Ya‘lā al-Mawṣilī (Taḥqīq Ḥusayn Salīm, 15 Jilid)",
     "muallif_ar": "الإمام أبو يعلى الموصلي",
     "muallif_id": "الإمام أبو يعلى الموصلي",
     "kategori": "matan",
@@ -2198,7 +2198,7 @@
   {
     "id": "pkh_hadis_85",
     "judul_ar": "مسند أبي يعلى الموصلي (ط. المعرفة)",
-    "judul_id": "Musnad Abī Ya'lā al-Mawṣilī",
+    "judul_id": "Musnad Abī Ya‘lā al-Mawṣilī (Cet. al-Ma‘rifah)",
     "muallif_ar": "أبو يعلى الموصلي",
     "muallif_id": "أبو يعلى الموصلي",
     "kategori": "matan",
@@ -2219,7 +2219,7 @@
   {
     "id": "pkh_hadis_86",
     "judul_ar": "مسند أبي يعلى الموصلي (ت: إرشاد الحق)",
-    "judul_id": "Musnad Abī Ya'lā al-Mawṣilī",
+    "judul_id": "Musnad Abī Ya‘lā al-Mawṣilī (Taḥqīq Irsyād al-Ḥaqq, 6 Jilid)",
     "muallif_ar": "أحمد بن علي بن المثني الموصلي أبو يعلي",
     "muallif_id": "أحمد بن علي بن المثني الموصلي أبو يعلي",
     "kategori": "matan",
@@ -3056,7 +3056,7 @@
   {
     "id": "pkh_hadis_113",
     "judul_ar": "تهذيب التهذيب (ت: الزبيق ومرشد)",
-    "judul_id": "Tahdhīb at-Tahdhīb",
+    "judul_id": "Tahdzīb at-Tahdzīb (Taḥqīq az-Zībaq & Mursyid)",
     "muallif_ar": "الحافظ ابن حجر",
     "muallif_id": "الحافظ ابن حجر",
     "kategori": "rijal",
@@ -3095,7 +3095,7 @@
   {
     "id": "pkh_hadis_114",
     "judul_ar": "تهذيب التهذيب (ط. الأوقاف السعودية)",
-    "judul_id": "Tahdhīb at-Tahdhīb",
+    "judul_id": "Tahdzīb at-Tahdzīb (Cet. al-Awqāf as-Su‘ūdiyyah)",
     "muallif_ar": "ابن حجر العسقلاني",
     "muallif_id": "ابن حجر العسقلاني",
     "kategori": "rijal",
@@ -3152,7 +3152,7 @@
   {
     "id": "pkh_hadis_115",
     "judul_ar": "تهذيب التهذيب (ط. الهند)",
-    "judul_id": "Tahdhīb at-Tahdhīb",
+    "judul_id": "Tahdzīb at-Tahdzīb (Cet. India, 11 Jilid)",
     "muallif_ar": "الحافظ ابن حجر",
     "muallif_id": "الحافظ ابن حجر",
     "kategori": "rijal",
@@ -3233,7 +3233,7 @@
   {
     "id": "pkh_hadis_116",
     "judul_ar": "التذييل على كتاب تهذيب التهذيب",
-    "judul_id": "Tahdhīb at-Tahdhīb",
+    "judul_id": "At-Tadzyīl ‘alā Kitāb Tahdzīb at-Tahdzīb",
     "muallif_ar": "محمد بن طلعت",
     "muallif_id": "محمد بن طلعت",
     "kategori": "rijal",
@@ -3254,7 +3254,7 @@
   {
     "id": "pkh_hadis_117",
     "judul_ar": "تهذيب التهذيب (ط. المعارف)",
-    "judul_id": "Tahdhīb at-Tahdhīb",
+    "judul_id": "Tahdzīb at-Tahdzīb (Cet. al-Ma‘ārif, 12 Jilid)",
     "muallif_ar": "أحمد بن علي بن محمد بن حجر العسقلاني شهاب الدين أبو الفضل",
     "muallif_id": "أحمد بن علي بن محمد بن حجر العسقلاني شهاب الدين أبو الفضل",
     "kategori": "rijal",
@@ -3341,7 +3341,7 @@
   {
     "id": "pkh_hadis_118",
     "judul_ar": "تهذيب التهذيب (ط. المعارف) 13-15",
-    "judul_id": "Tahdhīb at-Tahdhīb",
+    "judul_id": "Tahdzīb at-Tahdzīb (Cet. al-Ma‘ārif, Jilid 13–15)",
     "muallif_ar": "أحمد بن علي بن محمد بن حجر العسقلاني شهاب الدين أبو الفضل",
     "muallif_id": "أحمد بن علي بن محمد بن حجر العسقلاني شهاب الدين أبو الفضل",
     "kategori": "rijal",
@@ -3362,7 +3362,7 @@
   {
     "id": "pkh_hadis_119",
     "judul_ar": "تهذيب التهذيب (ت: الزبيق ومرشد) (ط. الرسالة)",
-    "judul_id": "Tahdhīb at-Tahdhīb",
+    "judul_id": "Tahdzīb at-Tahdzīb (Cet. ar-Risālah)",
     "muallif_ar": "أحمد بن علي بن حجر العسقلاني أبو الفضل شهاب الدين",
     "muallif_id": "أحمد بن علي بن حجر العسقلاني أبو الفضل شهاب الدين",
     "kategori": "rijal",
@@ -3401,7 +3401,7 @@
   {
     "id": "pkh_hadis_120",
     "judul_ar": "التذييل على كتاب تهذيب التهذيب لابن حجر العسقلاني",
-    "judul_id": "Tahdhīb at-Tahdhīb",
+    "judul_id": "At-Tadzyīl ‘alā Kitāb Tahdzīb at-Tahdzīb li-Ibn Ḥajar",
     "muallif_ar": "محمد بن طلعت",
     "muallif_id": "محمد بن طلعت",
     "kategori": "rijal",
@@ -3422,7 +3422,7 @@
   {
     "id": "pkh_hadis_121",
     "judul_ar": "تقريب التهذيب مجموعا إلى الكاشف ومراتب المدلسين ومقدمة الفتح وشرح العلل والكواكب النيرات ورواة المراسيل",
-    "judul_id": "Taqrīb at-Tahdhīb",
+    "judul_id": "Taqrīb at-Tahdzīb Majmū‘an ilā al-Kāsyif wa Marātib al-Mudallisīn",
     "muallif_ar": "ابن حجر العسقلاني وغيره",
     "muallif_id": "ابن حجر العسقلاني وغيره",
     "kategori": "rijal",
@@ -3443,7 +3443,7 @@
   {
     "id": "pkh_hadis_122",
     "judul_ar": "تقريب التهذيب (ت: شاغف)",
-    "judul_id": "Taqrīb at-Tahdhīb",
+    "judul_id": "Taqrīb at-Tahdzīb (Taḥqīq Syāghaf)",
     "muallif_ar": "أحمد بن علي بن حجر العسقلاني أبو الفضل شهاب الدين",
     "muallif_id": "أحمد بن علي بن حجر العسقلاني أبو الفضل شهاب الدين",
     "kategori": "rijal",
@@ -3593,7 +3593,7 @@
   {
     "id": "pkh_hadis_128",
     "judul_ar": "الكامل في ضعفاء الرجال",
-    "judul_id": "Al-Kāmil fī Ḍu'afā' ar-Rijāl",
+    "judul_id": "Al-Kāmil fī Ḍu‘afā’ ar-Rijāl (10 Jilid)",
     "muallif_ar": "الإمام ابن عدي",
     "muallif_id": "الإمام ابن عدي",
     "kategori": "rijal",
@@ -3668,7 +3668,7 @@
   {
     "id": "pkh_hadis_129",
     "judul_ar": "الكامل في ضعفاء الرجال (ط دار الفكر)",
-    "judul_id": "Al-Kāmil fī Ḍu'afā' ar-Rijāl",
+    "judul_id": "Al-Kāmil fī Ḍu‘afā’ ar-Rijāl (Cet. Dār al-Fikr)",
     "muallif_ar": "الإمام ابن عدي",
     "muallif_id": "الإمام ابن عدي",
     "kategori": "rijal",
@@ -3839,7 +3839,7 @@
   {
     "id": "pkh_hadis_134",
     "judul_ar": "لسان الميزان (ت أبو غدة)",
-    "judul_id": "Lisān al-Mīzān",
+    "judul_id": "Lisān al-Mīzān (Taḥqīq Abū Ghuddah, 11 Jilid)",
     "muallif_ar": "الحافظ ابن حجر العسقلاني",
     "muallif_id": "الحافظ ابن حجر العسقلاني",
     "kategori": "rijal",
@@ -3920,7 +3920,7 @@
   {
     "id": "pkh_hadis_135",
     "judul_ar": "ذيل لسان الميزان «رواة ضعفاء أو تكلم فيهم، لم يذكروا في كتب الضعفاء والمتكلم فيهم»",
-    "judul_id": "Lisān al-Mīzān",
+    "judul_id": "Dzayl Lisān al-Mīzān (Ruwāt Ḍu‘afā’)",
     "muallif_ar": "حاتم بن عارف العوني",
     "muallif_id": "حاتم بن عارف العوني",
     "kategori": "rijal",

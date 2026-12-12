@@ -6571,12 +6571,21 @@ html.anim-js .orb-node.orb-enter-css {
   .action-sheet-item { padding: 10px; min-height: 44px; }
 
   /* Pencegahan Teks & Elemen Keluar dari Card/Frame di Layar Mobile (< 480px) */
+  .card-header {
+    padding: 16px;
+  }
   .card-detail {
-    padding: 12px;
+    padding: 16px;
   }
   .tahqiq-hero-well {
-    padding: 12px;
-    margin-bottom: 12px;
+    padding: 16px;
+    margin-bottom: 14px;
+  }
+  .about-card, .istilah-card, .maktabah-home-banner {
+    padding: 16px;
+  }
+  .perpustakaan-wrap {
+    padding: 16px 16px 92px;
   }
   .tahqiq-hero-header {
     flex-direction: column;
@@ -7364,7 +7373,9 @@ html.light-theme .maktabah-home-banner {
   display: flex;
   align-items: center;
   justify-content: space-between;
-  margin-bottom: 10px;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-bottom: 12px;
 }
 
 .kitab-category-badge {
@@ -7417,49 +7428,55 @@ html.light-theme .maktabah-home-banner {
   color: var(--studio-primary);
   direction: rtl;
   text-align: right;
-  line-height: 1.6;
-  margin-bottom: 6px;
-  word-break: break-word;
+  line-height: 1.7;
+  margin-bottom: 8px;
+  overflow-wrap: break-word;
+  word-break: normal;
 }
 
 .kitab-title-id {
-  font-size: clamp(0.92rem, 3.5vw, 1.05rem);
+  font-size: clamp(0.94rem, 3.5vw, 1.05rem);
   font-weight: 700;
   color: var(--studio-primary);
-  margin-bottom: 4px;
-  word-break: break-word;
-  line-height: 1.35;
+  margin-bottom: 6px;
+  overflow-wrap: break-word;
+  word-break: normal;
+  line-height: 1.4;
 }
 
 .kitab-author {
   font-size: 0.825rem;
   color: var(--studio-secondary);
   display: flex;
-  align-items: center;
+  align-items: flex-start;
   gap: 6px;
-  margin-bottom: 8px;
-  word-break: break-word;
+  margin-bottom: 10px;
+  line-height: 1.45;
+  overflow-wrap: break-word;
+  word-break: normal;
 }
 
 .kitab-desc {
-  font-size: 0.8rem;
+  font-size: 0.825rem;
   color: var(--studio-muted);
-  line-height: 1.5;
+  line-height: 1.55;
   margin-bottom: 12px;
   flex-grow: 1;
-  word-break: break-word;
+  overflow-wrap: break-word;
+  word-break: normal;
 }
 
 .kitab-tahqiq-box {
-  font-size: 0.75rem;
+  font-size: 0.78rem;
   color: var(--studio-muted);
   background: var(--studio-bg);
   border: 1px dashed var(--studio-border);
-  padding: 6px 10px;
-  border-radius: 6px;
+  padding: 8px 12px;
+  border-radius: 8px;
   margin-bottom: 14px;
-  line-height: 1.4;
-  word-break: break-word;
+  line-height: 1.45;
+  overflow-wrap: break-word;
+  word-break: normal;
 }
 
 .kitab-card-actions {
