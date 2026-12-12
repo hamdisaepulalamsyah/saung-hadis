@@ -2819,6 +2819,29 @@ html.light-theme .kutub-card.kutub-compact .kutub-count {
   color: var(--studio-accent);
   background: var(--studio-accent-subtle);
 }
+.book-grade-filter-row {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin-top: 10px;
+}
+.book-grade-chip {
+  padding: 5px 12px;
+  border-radius: 999px;
+  border: 1px solid var(--studio-border);
+  background: var(--studio-surface);
+  color: var(--studio-secondary);
+  font-size: 12px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: border-color 0.15s ease, color 0.15s ease, background 0.15s ease;
+}
+.book-grade-chip.active {
+  border-color: var(--studio-accent);
+  background: var(--studio-accent-subtle);
+  color: var(--studio-accent);
+}
 @media (max-width: 400px) {
   .tahqiq-hero-well {
     padding: 14px 12px;
