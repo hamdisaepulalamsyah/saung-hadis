@@ -895,7 +895,7 @@ async function ensureBabDbLoaded() {
       console.warn('[ensureBabDbLoaded] IndexedDB read err:', cErr);
     }
     try {
-      const res = await fetch(getAppRoot() + 'etalase/bab.json?v=314');
+      const res = await fetch(getAppRoot() + 'etalase/bab.json?v=315');
       if (res.ok) {
         BAB_DB = await res.json();
         try { saveBabDbToIndexedDB(BAB_DB); } catch (sErr) {}
@@ -984,7 +984,7 @@ function initSearchWorker() {
   if (typeof Worker === 'undefined') return;
   try {
     if (searchWorker) return;
-    searchWorker = new Worker(getAppRoot() + 'searchWorker.js?v=314');
+    searchWorker = new Worker(getAppRoot() + 'searchWorker.js?v=315');
     searchWorker.onmessage = function(event) {
       const data = event.data;
       if (!data) return;
@@ -1936,7 +1936,7 @@ function loadChunkScript(chunkIdx) {
       return;
     }
     const script = document.createElement('script');
-    script.src = `${getAppRoot()}chunks/chunk_${chunkIdx}.js?v=314`;
+    script.src = `${getAppRoot()}chunks/chunk_${chunkIdx}.js?v=315`;
     
     const timeoutId = setTimeout(() => {
       script.onload = null;
@@ -2016,7 +2016,7 @@ async function ensureHadithDetails(h) {
         // tidak boleh langsung digugurkan (dulu 1,5s → sering "Gagal memuat detail")
         const controller = new AbortController();
         const timeoutId = setTimeout(() => controller.abort(), 10000);
-        const response = await fetch(`${getAppRoot()}chunks/chunk_${chunkIdx}.json?v=314`, {
+        const response = await fetch(`${getAppRoot()}chunks/chunk_${chunkIdx}.json?v=315`, {
           signal: controller.signal
         });
         clearTimeout(timeoutId);
@@ -2176,7 +2176,7 @@ function ensureFtsIndexLoaded() {
   if (HADIS_FTS_LOADING) return HADIS_FTS_LOADING;
   HADIS_FTS_LOADING = new Promise((resolve) => {
     const script = document.createElement('script');
-    script.src = getAppRoot() + 'hadis_search_fts.js?v=314';
+    script.src = getAppRoot() + 'hadis_search_fts.js?v=315';
     script.onload = () => {
       HADIS_FTS = (typeof window !== 'undefined' && window.HADIS_FTS) ? window.HADIS_FTS : null;
       console.log('Index teks-penuh dimuat:', HADIS_FTS ? Object.keys(HADIS_FTS).length : 0, 'hadits');
@@ -2979,7 +2979,7 @@ let currentRawiModalReq = 0;
 function ensureJarhPetaLoaded() {
   if (JARH_PETA) return Promise.resolve(JARH_PETA);
   if (JARH_PETA_LOADING) return JARH_PETA_LOADING;
-  JARH_PETA_LOADING = fetch(`${getAppRoot()}chunks/jarh_peta.json?v=314`)
+  JARH_PETA_LOADING = fetch(`${getAppRoot()}chunks/jarh_peta.json?v=315`)
     .then(r => {
       if (!r.ok) throw new Error("Gagal mengunduh peta Jarh");
       return r.json();
@@ -6802,7 +6802,7 @@ function ensureRawiBiosLoaded() {
   if (RAWI_BIOS_LOADING) return RAWI_BIOS_LOADING;
   RAWI_BIOS_LOADING = new Promise((resolve) => {
     const s = document.createElement('script');
-    s.src = getAppRoot() + 'rawi_bios.js?v=314';
+    s.src = getAppRoot() + 'rawi_bios.js?v=315';
     s.onload = () => {
       RAWI_BIOS = (typeof window !== 'undefined' && (window.RAWI_BIOS || window.RAWI_BIOS_DATA))
         ? (window.RAWI_BIOS || window.RAWI_BIOS_DATA) : null;
@@ -6848,7 +6848,7 @@ function ensureRawiIndexLoaded() {
   if (RAWI_INDEX) return Promise.resolve();
   return new Promise((resolve, reject) => {
     const s = document.createElement('script');
-    s.src = getAppRoot() + 'rawi_index_compact.js?v=314';
+    s.src = getAppRoot() + 'rawi_index_compact.js?v=315';
     s.onload = () => {
       RAWI_INDEX = (typeof RAWI_INDEX_COMPACT !== 'undefined')
         ? RAWI_INDEX_COMPACT
@@ -7409,7 +7409,7 @@ function loadRawiProfileHadiths(ids, rawiName) {
   loadingEl.style.display = 'block';
   const chunkPromises = ids.slice(0, 40).map(id => {
     const ci = Math.floor((id - 1) / 500);
-    const url = `${getAppRoot()}chunks/chunk_${ci}.json?v=314`;
+    const url = `${getAppRoot()}chunks/chunk_${ci}.json?v=315`;
     return fetch(url).then(r => r.json()).then(arr => {
       const found = arr.find(x => x.id === id);
       if (!found) return null;
@@ -7442,15 +7442,15 @@ function loadRawiProfileHadiths(ids, rawiName) {
 
 function getBookCoverUrl(bookName) {
   const map = {
-    "Ṣaḥīḥ al-Bukhārī": "assets/covers/bukhari.jpg?v=314",
-    "Ṣaḥīḥ Muslim": "assets/covers/muslim.jpg?v=314",
-    "Sunan Abī Dāwud": "assets/covers/abidawud.jpg?v=314",
-    "Jāmi‘ at-Tirmidhī": "assets/covers/tirmidzi.jpg?v=314",
-    "Sunan an-Nasā’ī": "assets/covers/nasai.jpg?v=314",
-    "Sunan Ibn Mājah": "assets/covers/ibnumajah.jpg?v=314",
-    "Muwaṭṭa’ Mālik": "assets/covers/muwatta.jpg?v=314",
-    "Musnad Aḥmad": "assets/covers/ahmad.jpg?v=314",
-    "Sunan ad-Dārimī": "assets/covers/darimi.jpg?v=314"
+    "Ṣaḥīḥ al-Bukhārī": "assets/covers/bukhari.jpg?v=315",
+    "Ṣaḥīḥ Muslim": "assets/covers/muslim.jpg?v=315",
+    "Sunan Abī Dāwud": "assets/covers/abidawud.jpg?v=315",
+    "Jāmi‘ at-Tirmidhī": "assets/covers/tirmidzi.jpg?v=315",
+    "Sunan an-Nasā’ī": "assets/covers/nasai.jpg?v=315",
+    "Sunan Ibn Mājah": "assets/covers/ibnumajah.jpg?v=315",
+    "Muwaṭṭa’ Mālik": "assets/covers/muwatta.jpg?v=315",
+    "Musnad Aḥmad": "assets/covers/ahmad.jpg?v=315",
+    "Sunan ad-Dārimī": "assets/covers/darimi.jpg?v=315"
   };
   return map[bookName] || "";
 }
@@ -11365,7 +11365,7 @@ function groupHadithsByBook() {
 // INDEXEDDB DATABASE CACHING & PROGRESSIVE LOADING LOGIC
 // ==========================================================================
 const DB_NAME = 'saung_hadis_offline_db';
-const DB_VERSION = 91;
+const DB_VERSION = 92;
 const STORE_NAME = 'hadis_store';
 
 function openIndexedDB() {
@@ -11663,7 +11663,7 @@ async function loadHadisDatabase() {
   try {
     setLoadProgress(15, "Menghubungkan ke server database...");
     setLoadProgress(40, "Mengambil database hadis (versi ringan)...");
-    const response = await fetch(getAppRoot() + 'hadis_search_index_slim.json?v=314');
+    const response = await fetch(getAppRoot() + 'hadis_search_index_slim.json?v=315');
     if (response.ok) {
       // Use ReadableStream to monitor progress
       const reader = response.body.getReader();
@@ -11753,7 +11753,7 @@ async function loadHadisDatabase() {
   
   setLoadProgress(90, "Memuat berkas cadangan lokal (versi ringan)...");
   const script = document.createElement('script');
-  script.src = getAppRoot() + "hadis_search_index_slim.js?v=314";
+  script.src = getAppRoot() + "hadis_search_index_slim.js?v=315";
   script.onload = () => {
     if (typeof DYNAMIC_HADIS_INDEX !== 'undefined' && Array.isArray(DYNAMIC_HADIS_INDEX) && DYNAMIC_HADIS_INDEX.length > 0) {
       processSearchIndex(DYNAMIC_HADIS_INDEX);
