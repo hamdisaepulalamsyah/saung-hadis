@@ -3355,6 +3355,7 @@ html.light-theme .kutub-card.kutub-compact .kutub-count {
   letter-spacing: 0;
   color: var(--studio-primary);
   unicode-bidi: isolate;
+  text-align: left;
 }
 .bab-latin {
   display: block;
@@ -8989,7 +8990,18 @@ html.light-theme .maktabah-home-banner {
   }
   .perpustakaan-filter-bar,
   .rawi-filter-row {
-    scrollbar-width: none !important;
+    flex-wrap: wrap !important;
+    overflow-x: visible !important;
+    gap: 6px !important;
+  }
+  .rawi-search-box select {
+    height: 40px !important;
+    min-height: 40px !important;
+    max-height: 42px !important;
+    padding: 0 10px !important;
+    line-height: 1.2 !important;
+    flex: 1 1 calc(50% - 4px) !important;
+    min-width: 0 !important;
   }
   .perpustakaan-filter-bar::-webkit-scrollbar,
   .rawi-filter-row::-webkit-scrollbar {

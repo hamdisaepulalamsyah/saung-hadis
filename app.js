@@ -892,7 +892,7 @@ async function ensureBabDbLoaded() {
       console.warn('[ensureBabDbLoaded] IndexedDB read err:', cErr);
     }
     try {
-      const res = await fetch(getAppRoot() + 'etalase/bab.json?v=342');
+      const res = await fetch(getAppRoot() + 'etalase/bab.json?v=343');
       if (res.ok) {
         BAB_DB = await res.json();
         try { saveBabDbToIndexedDB(BAB_DB); } catch (sErr) {}
@@ -981,7 +981,7 @@ function initSearchWorker() {
   if (typeof Worker === 'undefined') return;
   try {
     if (searchWorker) return;
-    searchWorker = new Worker(getAppRoot() + 'searchWorker.js?v=342');
+    searchWorker = new Worker(getAppRoot() + 'searchWorker.js?v=343');
     searchWorker.onmessage = function(event) {
       const data = event.data;
       if (!data) return;
@@ -1948,7 +1948,7 @@ function loadChunkScript(chunkIdx) {
       return;
     }
     const script = document.createElement('script');
-    script.src = `${getAppRoot()}chunks/chunk_${chunkIdx}.js?v=342`;
+    script.src = `${getAppRoot()}chunks/chunk_${chunkIdx}.js?v=343`;
     
     const timeoutId = setTimeout(() => {
       script.onload = null;
@@ -2028,7 +2028,7 @@ async function ensureHadithDetails(h) {
         // tidak boleh langsung digugurkan (dulu 1,5s → sering "Gagal memuat detail")
         const controller = new AbortController();
         const timeoutId = setTimeout(() => controller.abort(), 10000);
-        const response = await fetch(`${getAppRoot()}chunks/chunk_${chunkIdx}.json?v=342`, {
+        const response = await fetch(`${getAppRoot()}chunks/chunk_${chunkIdx}.json?v=343`, {
           signal: controller.signal
         });
         clearTimeout(timeoutId);
@@ -2188,7 +2188,7 @@ function ensureFtsIndexLoaded() {
   if (HADIS_FTS_LOADING) return HADIS_FTS_LOADING;
   HADIS_FTS_LOADING = new Promise((resolve) => {
     const script = document.createElement('script');
-    script.src = getAppRoot() + 'hadis_search_fts.js?v=342';
+    script.src = getAppRoot() + 'hadis_search_fts.js?v=343';
     script.onload = () => {
       HADIS_FTS = (typeof window !== 'undefined' && window.HADIS_FTS) ? window.HADIS_FTS : null;
       console.log('Index teks-penuh dimuat:', HADIS_FTS ? Object.keys(HADIS_FTS).length : 0, 'hadits');
@@ -3057,7 +3057,7 @@ let currentRawiModalReq = 0;
 function ensureJarhPetaLoaded() {
   if (JARH_PETA) return Promise.resolve(JARH_PETA);
   if (JARH_PETA_LOADING) return JARH_PETA_LOADING;
-  JARH_PETA_LOADING = fetch(`${getAppRoot()}chunks/jarh_peta.json?v=342`)
+  JARH_PETA_LOADING = fetch(`${getAppRoot()}chunks/jarh_peta.json?v=343`)
     .then(r => {
       if (!r.ok) throw new Error("Gagal mengunduh peta Jarh");
       return r.json();
@@ -4076,7 +4076,7 @@ function getBadgeWithTooltip(status, withArabic = false) {
   const label = getBadgeTranslitLabel(status, withArabic);
   const def = info.definition || 'Derajat hadis menurut penilaian para ulama hadis.';
   const searchTerm = norm === 'muttafaq' ? 'muttafaqun' : (norm === 'dhaif' ? 'daif' : (norm || 'shahih'));
-  return `<span class="badge ${getBadgeClass(status)}" onclick="event.stopPropagation(); bukaIstilahGlosarium('${escapeJsString(searchTerm)}')" style="cursor: pointer;" title="${escapeHtml(def)} &middot; Ketuk untuk pelajari di Glosarium" data-tooltip="${escapeHtml(def)}">${escapeHtml(label)}</span>`;
+  return `<span class="badge ${getBadgeClass(status)}" onclick="event.stopPropagation(); bukaIstilahGlosarium('${escapeJsString(searchTerm)}')" style="cursor: pointer;" title="Ketuk untuk pelajari di Glosarium" data-tooltip="${escapeHtml(def)}">${escapeHtml(label)}</span>`;
 }
 
 function getCredLabel(status) {
@@ -5801,11 +5801,12 @@ function buildCardDetailContent(h, q = "") {
 
   const rawFawaidData = (h._eta && Array.isArray(h._eta.f) && h._eta.f.length) ? h._eta.f : (h.fawaid || []);
   const fawaidPointCount = countFawaidPoints(rawFawaidData);
-  const hasGenuineFawaid = fawaidPointCount > 0 && !isGenericFawaidList(rawFawaidData);
+  const hasGenuineBase = fawaidPointCount > 0 && !isGenericFawaidList(rawFawaidData);
+  const formattedFawaid = hasGenuineBase ? formatFawaidHTML(rawFawaidData) : '';
+  const hasGenuineFawaid = Boolean(hasGenuineBase && formattedFawaid && formattedFawaid.trim());
 
   let faidahHtml = "";
   if (hasGenuineFawaid) {
-    const formattedFawaid = formatFawaidHTML(rawFawaidData);
     faidahHtml = `
       <div class="fawaid-card-container" style="border: 1px solid var(--studio-border); border-radius: var(--radius-lg); overflow: hidden; background: var(--studio-surface); box-shadow: var(--shadow-xs);">
         <div class="fawaid-card-header" style="padding: 12px 18px; background: var(--studio-deck); border-bottom: 1px solid var(--studio-border); display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 8px;">
@@ -5872,10 +5873,11 @@ function buildCardDetailContent(h, q = "") {
   const adjNext = (Number(h.id) > 0 && typeof findHadith === 'function') ? findHadith(Number(h.id) + 1) : null;
   const sameBookPrev = (adjPrev && (!primaryBook || getPrimaryBookKey(adjPrev) === primaryBook)) ? adjPrev : null;
   const sameBookNext = (adjNext && (!primaryBook || getPrimaryBookKey(adjNext) === primaryBook)) ? adjNext : null;
+  const getBookNo = (item) => item && (item.no || (item.sources && item.sources[0] && (item.sources[0].match(/No\.?\s*(\d+)/i) || [])[1]) || item.id);
   const adjNavHtml = (sameBookPrev || sameBookNext)
     ? `<div class="tahqiq-adj-nav">
-         ${sameBookPrev ? `<button type="button" class="tahqiq-adj-btn" onclick="openHadithFromJelajah('${sameBookPrev.id}')">← Hadis No. ${escapeHtml(String(sameBookPrev.no || sameBookPrev.id))}</button>` : '<span></span>'}
-         ${sameBookNext ? `<button type="button" class="tahqiq-adj-btn" onclick="openHadithFromJelajah('${sameBookNext.id}')">Hadis No. ${escapeHtml(String(sameBookNext.no || sameBookNext.id))} →</button>` : ''}
+         ${sameBookPrev ? `<button type="button" class="tahqiq-adj-btn" onclick="openHadithFromJelajah('${sameBookPrev.id}')">← Hadis No. ${escapeHtml(String(getBookNo(sameBookPrev)))}</button>` : '<span></span>'}
+         ${sameBookNext ? `<button type="button" class="tahqiq-adj-btn" onclick="openHadithFromJelajah('${sameBookNext.id}')">Hadis No. ${escapeHtml(String(getBookNo(sameBookNext)))} →</button>` : ''}
        </div>`
     : '';
 
@@ -6887,7 +6889,7 @@ function ensureRawiBiosLoaded() {
   if (RAWI_BIOS_LOADING) return RAWI_BIOS_LOADING;
   RAWI_BIOS_LOADING = new Promise((resolve) => {
     const s = document.createElement('script');
-    s.src = getAppRoot() + 'rawi_bios.js?v=342';
+    s.src = getAppRoot() + 'rawi_bios.js?v=343';
     s.onload = () => {
       RAWI_BIOS = (typeof window !== 'undefined' && (window.RAWI_BIOS || window.RAWI_BIOS_DATA))
         ? (window.RAWI_BIOS || window.RAWI_BIOS_DATA) : null;
@@ -6933,7 +6935,7 @@ function ensureRawiIndexLoaded() {
   if (RAWI_INDEX) return Promise.resolve();
   return new Promise((resolve, reject) => {
     const s = document.createElement('script');
-    s.src = getAppRoot() + 'rawi_index_compact.js?v=342';
+    s.src = getAppRoot() + 'rawi_index_compact.js?v=343';
     s.onload = () => {
       RAWI_INDEX = (typeof RAWI_INDEX_COMPACT !== 'undefined')
         ? RAWI_INDEX_COMPACT
@@ -7184,7 +7186,7 @@ function openRawiProfile(keyEnc) {
   window._pendingRawiIds = ids;
   window._pendingRawiName = name;
   const overlay = document.getElementById('rawi-profile-overlay');
-  overlay.innerHTML = `<div class="modal-backdrop" onclick="closeRawiProfile()" style="position:fixed; inset:0; background:rgba(0,0,0,0.45); z-index:9998;"></div><div class="rawi-profile-modal" style="position:fixed; top:50%; left:50%; transform:translate(-50%,-50%); z-index:9999; width:min(640px,92vw); max-height:82vh; overflow-y:auto; background:var(--studio-surface); border-radius: var(--radius-xl); padding:20px; box-shadow:0 12px 40px rgba(0,0,0,.3); border:1px solid var(--studio-border);">${html}</div>`;
+  overlay.innerHTML = `<div class="modal-backdrop" onclick="closeRawiProfile()" style="position:fixed; inset:0; background:rgba(0,0,0,0.45); z-index:9998;"></div><div class="rawi-profile-modal" role="dialog" aria-modal="true" aria-label="Profil Perawi" style="position:fixed; top:50%; left:50%; transform:translate(-50%,-50%); z-index:9999; width:min(640px,92vw); max-height:82vh; overflow-y:auto; background:var(--studio-surface); border-radius: var(--radius-xl); padding:20px; box-shadow:0 12px 40px rgba(0,0,0,.3); border:1px solid var(--studio-border);">${html}</div>`;
   overlay.style.display = 'block';
   renderRawiBio(name);
   const bioMatch = (typeof findBio === 'function') ? findBio(name) : null;
@@ -7521,7 +7523,7 @@ function loadRawiProfileHadiths(ids, rawiName) {
   loadingEl.style.display = 'block';
   const chunkPromises = ids.slice(0, 40).map(id => {
     const ci = Math.floor((id - 1) / 500);
-    const url = `${getAppRoot()}chunks/chunk_${ci}.json?v=342`;
+    const url = `${getAppRoot()}chunks/chunk_${ci}.json?v=343`;
     return fetch(url).then(r => r.json()).then(arr => {
       const found = arr.find(x => x.id === id);
       if (!found) return null;
@@ -7554,15 +7556,15 @@ function loadRawiProfileHadiths(ids, rawiName) {
 
 function getBookCoverUrl(bookName) {
   const map = {
-    "Ṣaḥīḥ al-Bukhārī": "assets/covers/bukhari.jpg?v=342",
-    "Ṣaḥīḥ Muslim": "assets/covers/muslim.jpg?v=342",
-    "Sunan Abī Dāwud": "assets/covers/abidawud.jpg?v=342",
-    "Jāmi‘ at-Tirmidhī": "assets/covers/tirmidzi.jpg?v=342",
-    "Sunan an-Nasā’ī": "assets/covers/nasai.jpg?v=342",
-    "Sunan Ibn Mājah": "assets/covers/ibnumajah.jpg?v=342",
-    "Muwaṭṭa’ Mālik": "assets/covers/muwatta.jpg?v=342",
-    "Musnad Aḥmad": "assets/covers/ahmad.jpg?v=342",
-    "Sunan ad-Dārimī": "assets/covers/darimi.jpg?v=342"
+    "Ṣaḥīḥ al-Bukhārī": "assets/covers/bukhari.jpg?v=343",
+    "Ṣaḥīḥ Muslim": "assets/covers/muslim.jpg?v=343",
+    "Sunan Abī Dāwud": "assets/covers/abidawud.jpg?v=343",
+    "Jāmi‘ at-Tirmidhī": "assets/covers/tirmidzi.jpg?v=343",
+    "Sunan an-Nasā’ī": "assets/covers/nasai.jpg?v=343",
+    "Sunan Ibn Mājah": "assets/covers/ibnumajah.jpg?v=343",
+    "Muwaṭṭa’ Mālik": "assets/covers/muwatta.jpg?v=343",
+    "Musnad Aḥmad": "assets/covers/ahmad.jpg?v=343",
+    "Sunan ad-Dārimī": "assets/covers/darimi.jpg?v=343"
   };
   return map[bookName] || "";
 }
@@ -11535,7 +11537,7 @@ function groupHadithsByBook() {
 // INDEXEDDB DATABASE CACHING & PROGRESSIVE LOADING LOGIC
 // ==========================================================================
 const DB_NAME = 'saung_hadis_offline_db';
-const DB_VERSION = 119;
+const DB_VERSION = 120;
 const STORE_NAME = 'hadis_store';
 
 function openIndexedDB() {
@@ -11833,7 +11835,7 @@ async function loadHadisDatabase() {
   try {
     setLoadProgress(15, "Menghubungkan ke server database...");
     setLoadProgress(40, "Mengambil database hadis (versi ringan)...");
-    const response = await fetch(getAppRoot() + 'hadis_search_index_slim.json?v=342');
+    const response = await fetch(getAppRoot() + 'hadis_search_index_slim.json?v=343');
     if (response.ok) {
       // Use ReadableStream to monitor progress
       const reader = response.body.getReader();
@@ -11923,7 +11925,7 @@ async function loadHadisDatabase() {
   
   setLoadProgress(90, "Memuat berkas cadangan lokal (versi ringan)...");
   const script = document.createElement('script');
-  script.src = getAppRoot() + "hadis_search_index_slim.js?v=342";
+  script.src = getAppRoot() + "hadis_search_index_slim.js?v=343";
   script.onload = () => {
     if (typeof DYNAMIC_HADIS_INDEX !== 'undefined' && Array.isArray(DYNAMIC_HADIS_INDEX) && DYNAMIC_HADIS_INDEX.length > 0) {
       processSearchIndex(DYNAMIC_HADIS_INDEX);
@@ -12943,7 +12945,7 @@ function renderPerpustakaanGrid() {
             <div class="kitab-mini-cover ${catClass}" aria-hidden="true">
               <div class="kitab-mini-cover-frame">
                 <span class="kitab-mini-cover-ar arabic" dir="rtl">${shortAr}</span>
-                <span class="kitab-mini-cover-cat">${escapeHtml(item.kategori_label || item.kategori)}</span>
+                <span class="kitab-mini-cover-cat">${escapeHtml(({ musthalah: 'Musthalah', matan: 'Matan', syarah: 'Syarah', rijal: 'Rijāl' }[item.kategori] || item.kategori_label || item.kategori))}</span>
               </div>
             </div>
             <div class="kitab-header-titles">
