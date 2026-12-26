@@ -892,7 +892,7 @@ async function ensureBabDbLoaded() {
       console.warn('[ensureBabDbLoaded] IndexedDB read err:', cErr);
     }
     try {
-      const res = await fetch(getAppRoot() + 'etalase/bab.json?v=349');
+      const res = await fetch(getAppRoot() + 'etalase/bab.json?v=350');
       if (res.ok) {
         BAB_DB = await res.json();
         try { saveBabDbToIndexedDB(BAB_DB); } catch (sErr) {}
@@ -981,7 +981,7 @@ function initSearchWorker() {
   if (typeof Worker === 'undefined') return;
   try {
     if (searchWorker) return;
-    searchWorker = new Worker(getAppRoot() + 'searchWorker.js?v=349');
+    searchWorker = new Worker(getAppRoot() + 'searchWorker.js?v=350');
     searchWorker.onmessage = function(event) {
       const data = event.data;
       if (!data) return;
@@ -1947,7 +1947,7 @@ function loadChunkScript(chunkIdx) {
       return;
     }
     const script = document.createElement('script');
-    script.src = `${getAppRoot()}chunks/chunk_${chunkIdx}.js?v=349`;
+    script.src = `${getAppRoot()}chunks/chunk_${chunkIdx}.js?v=350`;
     
     const timeoutId = setTimeout(() => {
       script.onload = null;
@@ -2027,7 +2027,7 @@ async function ensureHadithDetails(h) {
         // tidak boleh langsung digugurkan (dulu 1,5s → sering "Gagal memuat detail")
         const controller = new AbortController();
         const timeoutId = setTimeout(() => controller.abort(), 10000);
-        const response = await fetch(`${getAppRoot()}chunks/chunk_${chunkIdx}.json?v=349`, {
+        const response = await fetch(`${getAppRoot()}chunks/chunk_${chunkIdx}.json?v=350`, {
           signal: controller.signal
         });
         clearTimeout(timeoutId);
@@ -2187,7 +2187,7 @@ function ensureFtsIndexLoaded() {
   if (HADIS_FTS_LOADING) return HADIS_FTS_LOADING;
   HADIS_FTS_LOADING = new Promise((resolve) => {
     const script = document.createElement('script');
-    script.src = getAppRoot() + 'hadis_search_fts.js?v=349';
+    script.src = getAppRoot() + 'hadis_search_fts.js?v=350';
     script.onload = () => {
       HADIS_FTS = (typeof window !== 'undefined' && window.HADIS_FTS) ? window.HADIS_FTS : null;
       console.log('Index teks-penuh dimuat:', HADIS_FTS ? Object.keys(HADIS_FTS).length : 0, 'hadits');
@@ -3066,7 +3066,7 @@ let currentRawiModalReq = 0;
 function ensureJarhPetaLoaded() {
   if (JARH_PETA) return Promise.resolve(JARH_PETA);
   if (JARH_PETA_LOADING) return JARH_PETA_LOADING;
-  JARH_PETA_LOADING = fetch(`${getAppRoot()}chunks/jarh_peta.json?v=349`)
+  JARH_PETA_LOADING = fetch(`${getAppRoot()}chunks/jarh_peta.json?v=350`)
     .then(r => {
       if (!r.ok) throw new Error("Gagal mengunduh peta Jarh");
       return r.json();
@@ -6898,7 +6898,7 @@ function ensureRawiBiosLoaded() {
   if (RAWI_BIOS_LOADING) return RAWI_BIOS_LOADING;
   RAWI_BIOS_LOADING = new Promise((resolve) => {
     const s = document.createElement('script');
-    s.src = getAppRoot() + 'rawi_bios.js?v=349';
+    s.src = getAppRoot() + 'rawi_bios.js?v=350';
     s.onload = () => {
       RAWI_BIOS = (typeof window !== 'undefined' && (window.RAWI_BIOS || window.RAWI_BIOS_DATA))
         ? (window.RAWI_BIOS || window.RAWI_BIOS_DATA) : null;
@@ -6944,7 +6944,7 @@ function ensureRawiIndexLoaded() {
   if (RAWI_INDEX) return Promise.resolve();
   return new Promise((resolve, reject) => {
     const s = document.createElement('script');
-    s.src = getAppRoot() + 'rawi_index_compact.js?v=349';
+    s.src = getAppRoot() + 'rawi_index_compact.js?v=350';
     s.onload = () => {
       RAWI_INDEX = (typeof RAWI_INDEX_COMPACT !== 'undefined')
         ? RAWI_INDEX_COMPACT
@@ -7535,7 +7535,7 @@ function loadRawiProfileHadiths(ids, rawiName) {
   loadingEl.style.display = 'block';
   const chunkPromises = ids.slice(0, 40).map(id => {
     const ci = Math.floor((id - 1) / 500);
-    const url = `${getAppRoot()}chunks/chunk_${ci}.json?v=349`;
+    const url = `${getAppRoot()}chunks/chunk_${ci}.json?v=350`;
     return fetch(url).then(r => r.json()).then(arr => {
       const found = arr.find(x => x.id === id);
       if (!found) return null;
@@ -7568,15 +7568,15 @@ function loadRawiProfileHadiths(ids, rawiName) {
 
 function getBookCoverUrl(bookName) {
   const map = {
-    "Ṣaḥīḥ al-Bukhārī": "assets/covers/bukhari.jpg?v=349",
-    "Ṣaḥīḥ Muslim": "assets/covers/muslim.jpg?v=349",
-    "Sunan Abī Dāwud": "assets/covers/abidawud.jpg?v=349",
-    "Jāmi‘ at-Tirmidhī": "assets/covers/tirmidzi.jpg?v=349",
-    "Sunan an-Nasā’ī": "assets/covers/nasai.jpg?v=349",
-    "Sunan Ibn Mājah": "assets/covers/ibnumajah.jpg?v=349",
-    "Muwaṭṭa’ Mālik": "assets/covers/muwatta.jpg?v=349",
-    "Musnad Aḥmad": "assets/covers/ahmad.jpg?v=349",
-    "Sunan ad-Dārimī": "assets/covers/darimi.jpg?v=349"
+    "Ṣaḥīḥ al-Bukhārī": "assets/covers/bukhari.jpg?v=350",
+    "Ṣaḥīḥ Muslim": "assets/covers/muslim.jpg?v=350",
+    "Sunan Abī Dāwud": "assets/covers/abidawud.jpg?v=350",
+    "Jāmi‘ at-Tirmidhī": "assets/covers/tirmidzi.jpg?v=350",
+    "Sunan an-Nasā’ī": "assets/covers/nasai.jpg?v=350",
+    "Sunan Ibn Mājah": "assets/covers/ibnumajah.jpg?v=350",
+    "Muwaṭṭa’ Mālik": "assets/covers/muwatta.jpg?v=350",
+    "Musnad Aḥmad": "assets/covers/ahmad.jpg?v=350",
+    "Sunan ad-Dārimī": "assets/covers/darimi.jpg?v=350"
   };
   return map[bookName] || "";
 }
@@ -11847,7 +11847,7 @@ async function loadHadisDatabase() {
   try {
     setLoadProgress(15, "Menghubungkan ke server database...");
     setLoadProgress(40, "Mengambil database hadis (versi ringan)...");
-    const response = await fetch(getAppRoot() + 'hadis_search_index_slim.json?v=349');
+    const response = await fetch(getAppRoot() + 'hadis_search_index_slim.json?v=350');
     if (response.ok) {
       // Use ReadableStream to monitor progress
       const reader = response.body.getReader();
@@ -11937,7 +11937,7 @@ async function loadHadisDatabase() {
   
   setLoadProgress(90, "Memuat berkas cadangan lokal (versi ringan)...");
   const script = document.createElement('script');
-  script.src = getAppRoot() + "hadis_search_index_slim.js?v=349";
+  script.src = getAppRoot() + "hadis_search_index_slim.js?v=350";
   script.onload = () => {
     if (typeof DYNAMIC_HADIS_INDEX !== 'undefined' && Array.isArray(DYNAMIC_HADIS_INDEX) && DYNAMIC_HADIS_INDEX.length > 0) {
       processSearchIndex(DYNAMIC_HADIS_INDEX);
@@ -13146,6 +13146,22 @@ function updateReaderFrame() {
 
   // Pilih target embed: PDF native viewer same-origin atau flipbook asli
   const targetSrc = (currentReaderMode === 'pdfnative') ? directViewUrl : (origFlipUrl || directViewUrl);
+  const backupWrap = document.getElementById('reader-backup-links');
+  const backupCustom = document.getElementById('reader-backup-custom');
+  const backupArchive = document.getElementById('reader-backup-archive');
+  const backupShamela = document.getElementById('reader-backup-shamela');
+  const searchQueryAr = (book.judul_ar || book.judul_id || '').replace(/\([^)]*\)/g, '').trim();
+  if (backupWrap) backupWrap.style.display = 'none';
+  if (backupCustom) {
+    if (activeJilidObj.url_cadangan) {
+      backupCustom.href = activeJilidObj.url_cadangan;
+      backupCustom.style.display = 'inline-flex';
+    } else {
+      backupCustom.style.display = 'none';
+    }
+  }
+  if (backupArchive) backupArchive.href = `https://archive.org/search?query=${encodeURIComponent(searchQueryAr)}`;
+  if (backupShamela) backupShamela.href = `https://shamela.ws/search?q=${encodeURIComponent(searchQueryAr)}`;
   if (iframe) {
     if (loading) {
       loading.style.display = 'flex';
@@ -13157,7 +13173,10 @@ function updateReaderFrame() {
     window._readerFallbackTimer = setTimeout(() => {
       const subEl = document.getElementById('reader-loading-sub');
       if (subEl && loading && loading.style.display !== 'none') {
-        subEl.innerHTML = 'Pratinjau Flipbook/PDF eksternal lambat atau dibatasi peramban. Klik <strong>Tab Baru</strong> atau <strong>Unduh PDF</strong> di atas.';
+        subEl.innerHTML = 'Pratinjau Flipbook/PDF eksternal lambat atau dibatasi peramban. Klik <strong>Tab Baru</strong>, <strong>Unduh PDF</strong>, atau cari di sumber cadangan di bawah.';
+      }
+      if (backupWrap && loading && loading.style.display !== 'none') {
+        backupWrap.style.display = 'flex';
       }
     }, 3500);
   }
@@ -13194,6 +13213,7 @@ function gantiJilidReaderSelect(jilidVal) {
 }
 
 function tutupReaderKitab() {
+  clearTimeout(window._readerFallbackTimer);
   const modal = document.getElementById('kitab-reader-modal');
   const iframe = document.getElementById('reader-iframe');
   if (modal) {
