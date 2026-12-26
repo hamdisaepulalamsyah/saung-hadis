@@ -190,7 +190,7 @@
   </style>
 
   <link rel="stylesheet" href="/tokens.css?v=207">
-  <link rel="stylesheet" href="/index.css?v=348">
+  <link rel="stylesheet" href="/index.css?v=349">
   
   <!-- PWA & Apple Web App support -->
   <link rel="manifest" href="/manifest.json">
@@ -284,7 +284,7 @@
       <a href="#" data-page="tentang" onclick="showPage('tentang'); return false;">Tentang</a>
     </nav>
     <div class="header-actions">
-      <button class="theme-toggle-btn" onclick="toggleTheme(event)" aria-label="Ubah Tema" title="Ubah Tema (Siang/Malam)">
+      <button type="button" class="theme-toggle-btn" onclick="toggleTheme(event)" aria-label="Ubah Tema" title="Ubah Tema (Siang/Malam)">
         <!-- Sun Icon (visible in dark mode) -->
         <svg class="sun-icon" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
           <circle cx="12" cy="12" r="5"></circle>
@@ -318,8 +318,8 @@
       <div class="search-box">
         <svg class="search-icon" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><circle cx="11" cy="11" r="8"/><path d="M21 21l-4.35-4.35"/></svg>
         <input class="search-input" id="q-home" placeholder="Cari lafal Arab, terjemahan, atau sahabat..." autocomplete="off">
-        <button class="clear-btn" id="q-home-clear" onclick="clearSearchInput('q-home')" style="display: none;" title="Bersihkan" aria-label="Bersihkan pencarian">✕</button>
-        <button class="kb-trigger-btn" onclick="toggleArabicKeyboard('q-home', event)" title="Keyboard Arab">
+        <button type="button" class="clear-btn" id="q-home-clear" onclick="clearSearchInput('q-home')" style="display: none;" title="Bersihkan" aria-label="Bersihkan pencarian">✕</button>
+        <button type="button" class="kb-trigger-btn" onclick="toggleArabicKeyboard('q-home', event)" title="Keyboard Arab">
           <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
             <rect x="2" y="4" width="20" height="16" rx="2" ry="2"></rect>
             <line x1="6" y1="8" x2="6.01" y2="8"></line>
@@ -332,7 +332,7 @@
             <line x1="10" y1="12" x2="14" y2="12"></line>
           </svg>
         </button>
-        <button class="kb-trigger-btn root-trigger-btn" onclick="toggleRootSearch(event)" title="Pencarian Akar Kata Arab (Tasyrīf / Jadzr)" aria-label="Mode Pencarian Akar Kata Arab">
+        <button type="button" class="kb-trigger-btn root-trigger-btn" onclick="toggleRootSearch(event)" title="Pencarian Akar Kata Arab (Tasyrīf / Jadzr)" aria-label="Mode Pencarian Akar Kata Arab">
           <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
             <path d="M12 2L12 15"></path>
             <path d="M12 15C9 15 5 18 5 22"></path>
@@ -340,7 +340,7 @@
             <circle cx="12" cy="5" r="3"></circle>
           </svg>
         </button>
-        <button class="search-btn" onclick="doSearch()">Cari Hadis</button>
+        <button type="button" class="search-btn" onclick="doSearch()">Cari Hadis</button>
       </div>
     </div>
   </div>
@@ -374,7 +374,7 @@
                   <p class="kcard-author-line">Al-Imām al-Bukhārī <span class="kcard-wafat-tag">(w. 256 H)</span></p>
                 </div>
                 <div class="kcard-cover-wrap">
-                  <img class="kcard-cover-img" src="assets/covers/bukhari.jpg?v=348" alt="Sampul Ṣaḥīḥ al-Bukhārī" loading="lazy" width="78" height="104">
+                  <img class="kcard-cover-img" src="assets/covers/bukhari.jpg?v=349" alt="Sampul Ṣaḥīḥ al-Bukhārī" loading="lazy" width="78" height="104">
                 </div>
               </div>
               <div class="kcard-footer-row">
@@ -398,7 +398,7 @@
                   <p class="kcard-author-line">Al-Imām Muslim an-Naisābūrī <span class="kcard-wafat-tag">(w. 261 H)</span></p>
                 </div>
                 <div class="kcard-cover-wrap">
-                  <img class="kcard-cover-img" src="assets/covers/muslim.jpg?v=348" alt="Sampul Ṣaḥīḥ Muslim" loading="lazy" width="78" height="104">
+                  <img class="kcard-cover-img" src="assets/covers/muslim.jpg?v=349" alt="Sampul Ṣaḥīḥ Muslim" loading="lazy" width="78" height="104">
                 </div>
               </div>
               <div class="kcard-footer-row">
@@ -422,7 +422,7 @@
                   <p class="kcard-author-line">Al-Imām Abū Dāwud as-Sijistānī <span class="kcard-wafat-tag">(w. 275 H)</span></p>
                 </div>
                 <div class="kcard-cover-wrap">
-                  <img class="kcard-cover-img" src="assets/covers/abidawud.jpg?v=348" alt="Sampul Sunan Abī Dāwud" loading="lazy" width="78" height="104">
+                  <img class="kcard-cover-img" src="assets/covers/abidawud.jpg?v=349" alt="Sampul Sunan Abī Dāwud" loading="lazy" width="78" height="104">
                 </div>
               </div>
               <div class="kcard-footer-row">
@@ -446,7 +446,7 @@
                   <p class="kcard-author-line">Al-Imām at-Tirmidhī <span class="kcard-wafat-tag">(w. 279 H)</span></p>
                 </div>
                 <div class="kcard-cover-wrap">
-                  <img class="kcard-cover-img" src="assets/covers/tirmidzi.jpg?v=348" alt="Sampul Jāmi‘ at-Tirmidhī" loading="lazy" width="78" height="104">
+                  <img class="kcard-cover-img" src="assets/covers/tirmidzi.jpg?v=349" alt="Sampul Jāmi‘ at-Tirmidhī" loading="lazy" width="78" height="104">
                 </div>
               </div>
               <div class="kcard-footer-row">
@@ -470,7 +470,7 @@
                   <p class="kcard-author-line">Al-Imām an-Nasā’ī <span class="kcard-wafat-tag">(w. 303 H)</span></p>
                 </div>
                 <div class="kcard-cover-wrap">
-                  <img class="kcard-cover-img" src="assets/covers/nasai.jpg?v=348" alt="Sampul Sunan an-Nasā’ī" loading="lazy" width="78" height="104">
+                  <img class="kcard-cover-img" src="assets/covers/nasai.jpg?v=349" alt="Sampul Sunan an-Nasā’ī" loading="lazy" width="78" height="104">
                 </div>
               </div>
               <div class="kcard-footer-row">
@@ -494,7 +494,7 @@
                   <p class="kcard-author-line">Al-Imām Ibn Mājah al-Qazwīnī <span class="kcard-wafat-tag">(w. 273 H)</span></p>
                 </div>
                 <div class="kcard-cover-wrap">
-                  <img class="kcard-cover-img" src="assets/covers/ibnumajah.jpg?v=348" alt="Sampul Sunan Ibn Mājah" loading="lazy" width="78" height="104">
+                  <img class="kcard-cover-img" src="assets/covers/ibnumajah.jpg?v=349" alt="Sampul Sunan Ibn Mājah" loading="lazy" width="78" height="104">
                 </div>
               </div>
               <div class="kcard-footer-row">
@@ -518,7 +518,7 @@
                   <p class="kcard-author-line">Al-Imām Mālik bin Anas <span class="kcard-wafat-tag">(w. 179 H)</span></p>
                 </div>
                 <div class="kcard-cover-wrap">
-                  <img class="kcard-cover-img" src="assets/covers/muwatta.jpg?v=348" alt="Sampul Muwaṭṭa’ Mālik" loading="lazy" width="78" height="104">
+                  <img class="kcard-cover-img" src="assets/covers/muwatta.jpg?v=349" alt="Sampul Muwaṭṭa’ Mālik" loading="lazy" width="78" height="104">
                 </div>
               </div>
               <div class="kcard-footer-row">
@@ -542,7 +542,7 @@
                   <p class="kcard-author-line">Al-Imām Aḥmad bin Ḥanbal <span class="kcard-wafat-tag">(w. 241 H)</span></p>
                 </div>
                 <div class="kcard-cover-wrap">
-                  <img class="kcard-cover-img" src="assets/covers/ahmad.jpg?v=348" alt="Sampul Musnad Aḥmad" loading="lazy" width="78" height="104">
+                  <img class="kcard-cover-img" src="assets/covers/ahmad.jpg?v=349" alt="Sampul Musnad Aḥmad" loading="lazy" width="78" height="104">
                 </div>
               </div>
               <div class="kcard-footer-row">
@@ -566,7 +566,7 @@
                   <p class="kcard-author-line">Al-Imām ad-Dārimī <span class="kcard-wafat-tag">(w. 255 H)</span></p>
                 </div>
                 <div class="kcard-cover-wrap">
-                  <img class="kcard-cover-img" src="assets/covers/darimi.jpg?v=348" alt="Sampul Sunan ad-Dārimī" loading="lazy" width="78" height="104">
+                  <img class="kcard-cover-img" src="assets/covers/darimi.jpg?v=349" alt="Sampul Sunan ad-Dārimī" loading="lazy" width="78" height="104">
                 </div>
               </div>
               <div class="kcard-footer-row">
@@ -649,15 +649,15 @@
       <div class="perpustakaan-search-box">
         <svg class="search-icon" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><circle cx="11" cy="11" r="8"></circle><path d="M21 21l-4.35-4.35"></path></svg>
         <input type="text" id="perpustakaan-search-input" placeholder="Cari kitab atau pengarang…" oninput="searchPerpustakaan(this.value)" autocomplete="off">
-        <button class="clear-btn" id="perpustakaan-search-clear" onclick="clearSearchPerpustakaan()" style="display:none;" title="Bersihkan">✕</button>
+        <button type="button" class="clear-btn" id="perpustakaan-search-clear" onclick="clearSearchPerpustakaan()" style="display:none;" title="Bersihkan">✕</button>
       </div>
 
       <div class="perpustakaan-filter-bar" id="perpustakaan-filter-bar">
-        <button class="perpustakaan-chip active" data-filter="all" onclick="filterPerpustakaan('all', this)">Semua (135)</button>
-        <button class="perpustakaan-chip" data-filter="matan" onclick="filterPerpustakaan('matan', this)">Matan Hadis (34)</button>
-        <button class="perpustakaan-chip" data-filter="syarah" onclick="filterPerpustakaan('syarah', this)">Syarah Hadis (40)</button>
-        <button class="perpustakaan-chip" data-filter="musthalah" onclick="filterPerpustakaan('musthalah', this)">Musthalah Hadis (36)</button>
-        <button class="perpustakaan-chip" data-filter="rijal" onclick="filterPerpustakaan('rijal', this)">Rijal &amp; Jarh wa Ta'dil (25)</button>
+        <button type="button" class="perpustakaan-chip active" data-filter="all" onclick="filterPerpustakaan('all', this)">Semua (135)</button>
+        <button type="button" class="perpustakaan-chip" data-filter="matan" onclick="filterPerpustakaan('matan', this)">Matan Hadis (34)</button>
+        <button type="button" class="perpustakaan-chip" data-filter="syarah" onclick="filterPerpustakaan('syarah', this)">Syarah Hadis (40)</button>
+        <button type="button" class="perpustakaan-chip" data-filter="musthalah" onclick="filterPerpustakaan('musthalah', this)">Musthalah Hadis (36)</button>
+        <button type="button" class="perpustakaan-chip" data-filter="rijal" onclick="filterPerpustakaan('rijal', this)">Rijal &amp; Jarh wa Ta'dil (25)</button>
       </div>
 
       <div class="perpustakaan-meta-bar">
@@ -705,13 +705,13 @@
         </select>
       </div>
       <div class="rawi-filter-row" id="rawi-filter-row">
-        <button class="rawi-filter-chip active" data-filter="all" onclick="filterRawiExplorer('all', this)">Semua</button>
-        <button class="rawi-filter-chip" data-filter="Nabi" onclick="filterRawiExplorer('Nabi', this)">Nabi</button>
-        <button class="rawi-filter-chip" data-filter="Sahabat" onclick="filterRawiExplorer('Sahabat', this)">Sahabat</button>
-        <button class="rawi-filter-chip" data-filter="Tabi'in" onclick="filterRawiExplorer('Tabi\'in', this)">Tabi'in</button>
-        <button class="rawi-filter-chip" data-filter="Tabi'ut Tabi'in" onclick="filterRawiExplorer('Tabi\'ut Tabi\'in', this)">Tabi'ut Tabi'in</button>
-        <button class="rawi-filter-chip" data-filter="Rawi" onclick="filterRawiExplorer('Rawi', this)">Rawi</button>
-        <button class="rawi-filter-chip" data-filter="Mukhrij" onclick="filterRawiExplorer('Mukhrij', this)">Mukhrij</button>
+        <button type="button" class="rawi-filter-chip active" data-filter="all" onclick="filterRawiExplorer('all', this)">Semua</button>
+        <button type="button" class="rawi-filter-chip" data-filter="Nabi" onclick="filterRawiExplorer('Nabi', this)">Nabi</button>
+        <button type="button" class="rawi-filter-chip" data-filter="Sahabat" onclick="filterRawiExplorer('Sahabat', this)">Sahabat</button>
+        <button type="button" class="rawi-filter-chip" data-filter="Tabi'in" onclick="filterRawiExplorer('Tabi\'in', this)">Tabi'in</button>
+        <button type="button" class="rawi-filter-chip" data-filter="Tabi'ut Tabi'in" onclick="filterRawiExplorer('Tabi\'ut Tabi\'in', this)">Tabi'ut Tabi'in</button>
+        <button type="button" class="rawi-filter-chip" data-filter="Rawi" onclick="filterRawiExplorer('Rawi', this)">Rawi</button>
+        <button type="button" class="rawi-filter-chip" data-filter="Mukhrij" onclick="filterRawiExplorer('Mukhrij', this)">Mukhrij</button>
       </div>
       <div id="rawi-explorer-container">
         <!-- rendered by JS -->
@@ -729,8 +729,8 @@
         <div class="search-box">
           <svg class="search-icon" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><circle cx="11" cy="11" r="8"/><path d="M21 21l-4.35-4.35"/></svg>
           <input class="search-input" id="q-search" placeholder="Ketik topik, lafal Arab, atau perawi..." autocomplete="off">
-          <button class="clear-btn" id="q-search-clear" onclick="clearSearchInput('q-search')" style="display: none;" title="Bersihkan" aria-label="Bersihkan pencarian">✕</button>
-          <button class="kb-trigger-btn" onclick="toggleArabicKeyboard('q-search', event)" title="Keyboard Arab">
+          <button type="button" class="clear-btn" id="q-search-clear" onclick="clearSearchInput('q-search')" style="display: none;" title="Bersihkan" aria-label="Bersihkan pencarian">✕</button>
+          <button type="button" class="kb-trigger-btn" onclick="toggleArabicKeyboard('q-search', event)" title="Keyboard Arab">
             <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
               <rect x="2" y="4" width="20" height="16" rx="2" ry="2"></rect>
               <line x1="6" y1="8" x2="6.01" y2="8"></line>
@@ -743,7 +743,7 @@
               <line x1="10" y1="12" x2="14" y2="12"></line>
             </svg>
           </button>
-          <button class="kb-trigger-btn root-trigger-btn" onclick="toggleRootSearch(event)" title="Pencarian Akar Kata Arab (Tasyrīf / Jadzr)" aria-label="Mode Pencarian Akar Kata Arab">
+          <button type="button" class="kb-trigger-btn root-trigger-btn" onclick="toggleRootSearch(event)" title="Pencarian Akar Kata Arab (Tasyrīf / Jadzr)" aria-label="Mode Pencarian Akar Kata Arab">
             <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
               <path d="M12 2L12 15"></path>
               <path d="M12 15C9 15 5 18 5 22"></path>
@@ -751,7 +751,7 @@
               <circle cx="12" cy="5" r="3"></circle>
             </svg>
           </button>
-          <button class="search-btn" onclick="doSearchPage()">Cari</button>
+          <button type="button" class="search-btn" onclick="doSearchPage()">Cari</button>
         </div>
       </div>
     </div>
@@ -834,7 +834,7 @@
       <p>Tempat bernaung digital yang sejuk, bersahabat, dan berpegang teguh pada amanah ilmiah sabda Rasulullah ﷺ.</p>
       <!-- PWA Install Banner -->
       <div id="pwa-install-container" style="display: none; justify-content: center; margin-top: 1.5rem;">
-        <button id="pwa-install-btn" class="ui-btn-quiet" style="display: inline-flex; align-items: center; gap: 8px; padding: 10px 20px; font-weight: 600; background: var(--accent-gold); color: white; border: none; border-radius: 8px; cursor: pointer; transition: all 0.2s ease;" onclick="installPWA()">
+        <button type="button" id="pwa-install-btn" class="ui-btn-quiet" style="display: inline-flex; align-items: center; gap: 8px; padding: 10px 20px; font-weight: 600; background: var(--accent-gold); color: white; border: none; border-radius: 8px; cursor: pointer; transition: all 0.2s ease;" onclick="installPWA()">
           <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
             <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path>
             <polyline points="7 10 12 15 17 10"></polyline>
@@ -1201,8 +1201,8 @@
 
 <script src="/anim.js?v=200" defer></script>
 <script src="/saranEjaan.js?v=200" defer></script>
-<script src="/perpustakaan_db.js?v=348" defer></script>
-<script src="/app.js?v=348" defer></script>
+<script src="/perpustakaan_db.js?v=349" defer></script>
+<script src="/app.js?v=349" defer></script>
 
 <!-- Mobile Bottom Navigation (Streamlined 5 Core Tabs) -->
 <nav class="mobile-bottom-nav">
@@ -1270,7 +1270,7 @@
   </div>
   <div class="bottom-sheet-header">
     <div id="bottom-sheet-title" class="bottom-sheet-title">Detail</div>
-    <button class="bottom-sheet-close-btn" onclick="closeBottomSheet()" aria-label="Tutup">
+    <button type="button" class="bottom-sheet-close-btn" onclick="closeBottomSheet()" aria-label="Tutup">
       <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="18" y1="6" x2="6" y2="18"></line><line x1="6" y1="6" x2="18" y2="18"></line></svg>
     </button>
   </div>
@@ -1282,9 +1282,9 @@
   <div class="focus-mode-header">
     <div class="focus-mode-meta" id="focus-mode-meta">Sahih al-Bukhari · No. 1</div>
     <div class="focus-mode-actions">
-      <button class="focus-mode-btn" onclick="adjustFocusModeFontSize(-2)" title="Perkecil Font Arab">A−</button>
-      <button class="focus-mode-btn" onclick="adjustFocusModeFontSize(2)" title="Perbesar Font Arab">A+</button>
-      <button class="focus-mode-btn focus-mode-close" onclick="closeFocusMode()" title="Keluar Mode Fokus (Esc)">
+      <button type="button" class="focus-mode-btn" onclick="adjustFocusModeFontSize(-2)" title="Perkecil Font Arab">A−</button>
+      <button type="button" class="focus-mode-btn" onclick="adjustFocusModeFontSize(2)" title="Perbesar Font Arab">A+</button>
+      <button type="button" class="focus-mode-btn focus-mode-close" onclick="closeFocusMode()" title="Keluar Mode Fokus (Esc)">
         <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="18" y1="6" x2="6" y2="18"></line><line x1="6" y1="6" x2="18" y2="18"></line></svg>
         <span class="focus-btn-label">Tutup</span>
       </button>
@@ -1325,7 +1325,7 @@
         <div style="font-size:11px; font-weight:700; text-transform:uppercase; letter-spacing:0.5px; color:var(--studio-accent);">Komparasi Takhrij Riwayat</div>
         <h3 style="font-size:17px; font-weight:700; color:var(--studio-primary); margin:2px 0 0 0;" id="riwayat-compare-title">Bandingkan Lafaz Riwayat</h3>
       </div>
-      <button class="modal-close-btn" onclick="closeRiwayatComparison()">&times;</button>
+      <button type="button" class="modal-close-btn" onclick="closeRiwayatComparison()">&times;</button>
     </div>
     <div class="riwayat-compare-body" id="riwayat-compare-body">
       <!-- Dynamic comparison table injected here -->
@@ -1347,7 +1347,7 @@
           <div class="kitab-reader-kicker" id="reader-kicker">Pratinjau Naskah Digital</div>
           <h3 class="kitab-reader-title" id="reader-title">Nama Kitab</h3>
         </div>
-        <button class="modal-close-btn kitab-reader-close-btn" onclick="tutupReaderKitab()" aria-label="Tutup Pratinjau">&times;</button>
+        <button type="button" class="modal-close-btn kitab-reader-close-btn" onclick="tutupReaderKitab()" aria-label="Tutup Pratinjau">&times;</button>
       </div>
       <div class="kitab-reader-bottom-row">
         <div class="kitab-reader-author" id="reader-author">Nama Pengarang</div>
@@ -1391,7 +1391,7 @@
         <div style="font-size:11px; font-weight:700; text-transform:uppercase; letter-spacing:0.5px; color:var(--studio-accent);">Unduh Berkas PDF Resmi</div>
         <h3 style="font-size:17px; font-weight:700; color:var(--studio-primary); margin:2px 0 0 0;" id="download-modal-title">Pilih Jilid Kitab</h3>
       </div>
-      <button class="modal-close-btn" onclick="tutupDownloadKitab()" aria-label="Tutup Dialog">&times;</button>
+      <button type="button" class="modal-close-btn" onclick="tutupDownloadKitab()" aria-label="Tutup Dialog">&times;</button>
     </div>
     <p style="font-size:13px; color:var(--studio-muted); margin:12px 0 16px;">Tersedia berkas naskah PDF lengkap per-jilid dari repositori arsip turats terbuka:</p>
     <div class="kitab-download-list" id="kitab-download-list">
@@ -1408,7 +1408,7 @@
         <div style="font-size:11px; font-weight:700; text-transform:uppercase; letter-spacing:0.5px; color:var(--studio-accent);">Bagikan Kutipan Estetik</div>
         <h3 style="font-size:17px; font-weight:700; color:var(--studio-primary); margin:2px 0 0 0;" id="hadis-card-modal-title">Kartu Hadis</h3>
       </div>
-      <button class="modal-close-btn" onclick="closeHadithCardModal()" aria-label="Tutup Dialog">&times;</button>
+      <button type="button" class="modal-close-btn" onclick="closeHadithCardModal()" aria-label="Tutup Dialog">&times;</button>
     </div>
 
     <!-- Opsi Kostumisasi Kartu -->

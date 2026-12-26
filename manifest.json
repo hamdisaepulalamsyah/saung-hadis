@@ -10,7 +10,11 @@
   "background_color": "#0e1015",
   "theme_color": "#f59e0b",
   "orientation": "portrait-primary",
-  "categories": ["education", "reference", "books"],
+  "categories": [
+    "education",
+    "reference",
+    "books"
+  ],
   "icons": [
     {
       "src": "brand/favicon.svg",
@@ -29,6 +33,56 @@
       "sizes": "1024x1024",
       "type": "image/jpeg",
       "purpose": "any maskable"
+    }
+  ],
+  "shortcuts": [
+    {
+      "name": "Cari Hadis",
+      "short_name": "Cari",
+      "description": "Cari matan, terjemahan, atau topik hadis",
+      "url": "./index.html?tab=cari",
+      "icons": [
+        {
+          "src": "brand/favicon.svg",
+          "sizes": "any"
+        }
+      ]
+    },
+    {
+      "name": "Jelajah Kitab",
+      "short_name": "Kitab",
+      "description": "Telusuri 9 kitab hadis berdasarkan bab",
+      "url": "./index.html?tab=jelajah",
+      "icons": [
+        {
+          "src": "brand/favicon.svg",
+          "sizes": "any"
+        }
+      ]
+    },
+    {
+      "name": "Direktori Perawi",
+      "short_name": "Perawi",
+      "description": "Profil rijal & jarh wa ta'dil 20.402 perawi",
+      "url": "./index.html?tab=perawi",
+      "icons": [
+        {
+          "src": "brand/favicon.svg",
+          "sizes": "any"
+        }
+      ]
+    },
+    {
+      "name": "Maktabah Digital",
+      "short_name": "Maktabah",
+      "description": "Koleksi 135 kitab rujukan hadis",
+      "url": "./index.html?tab=perpustakaan",
+      "icons": [
+        {
+          "src": "brand/favicon.svg",
+          "sizes": "any"
+        }
+      ]
     }
   ]
 }

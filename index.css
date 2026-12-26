@@ -321,7 +321,7 @@ html.light-theme .logo-mark {
 }
 
 .nav a {
-  padding: 7px 16px;
+  padding: 8px 16px;
   border-radius: var(--radius-md);
   text-decoration: none;
   font-size: 13px;
@@ -674,7 +674,7 @@ html.light-theme .logo-mark {
   background: var(--studio-surface);
   border: 2px solid var(--studio-border);
   border-radius: var(--radius-lg);
-  padding: 5px 6px 5px 16px;
+  padding: 4px 6px 4px 16px;
   gap: 8px;
   box-shadow: var(--shadow-sm);
   transition: border-color var(--dur-base), box-shadow var(--dur-base);
@@ -729,7 +729,7 @@ html.light-theme .logo-mark {
 
 @media (max-width: 520px) {
   .search-box {
-    padding: 4px 5px 4px 10px;
+    padding: 4px 4px 4px 10px;
     gap: 4px;
   }
   .search-input {
@@ -742,7 +742,7 @@ html.light-theme .logo-mark {
   }
   .search-btn {
     min-height: 36px;
-    padding: 8px 11px;
+    padding: 8px 12px;
     font-size: 12.5px;
   }
 }
@@ -775,7 +775,7 @@ html.light-theme .logo-mark {
 .root-badge {
   display: inline-flex;
   align-items: center;
-  gap: 5px;
+  gap: 4px;
   font-size: 11.5px;
   font-weight: 600;
   padding: 2px 10px;
@@ -874,7 +874,7 @@ html.light-theme .sticky-search-container {
   font-weight: 700;
   color: var(--studio-accent);
   background: var(--studio-accent-subtle);
-  padding: 5px 8px;
+  padding: 4px 8px;
   border-radius: var(--radius-xs);
   flex-shrink: 0;
   line-height: 1;
@@ -1018,7 +1018,7 @@ html.light-theme .kutub-card.kutub-compact .kutub-count {
   background: transparent !important;
   border: none;
   border-radius: var(--radius-full);
-  padding: 7px 14px;
+  padding: 8px 14px;
   font-size: 12.5px;
   font-weight: 600;
   color: var(--studio-muted);
@@ -1108,7 +1108,7 @@ html.light-theme .kutub-card.kutub-compact .kutub-count {
   color: var(--studio-accent);
   background: var(--studio-accent-subtle);
   border: 1px solid var(--studio-accent-border);
-  padding: 3px 9px;
+  padding: 3px 8px;
   border-radius: var(--radius-full);
   letter-spacing: 0.04em;
   display: inline-flex;
@@ -1227,11 +1227,11 @@ html.light-theme .kutub-card.kutub-compact .kutub-count {
   color: var(--studio-accent);
   border: 1px solid var(--studio-accent-border);
   border-radius: var(--radius-md);
-  padding: 7px 14px;
+  padding: 8px 14px;
   font-size: 12px;
   font-weight: 700;
   flex-shrink: 0;
-  transition: all var(--dur-fast) ease;
+  transition: color var(--dur-fast) ease, background-color var(--dur-fast) ease, border-color var(--dur-fast) ease, box-shadow var(--dur-fast) ease, transform var(--dur-fast) ease, opacity var(--dur-fast) ease;
 }
 
 .kshowcase-card:hover .kcard-open-btn {
@@ -1259,7 +1259,7 @@ html.light-theme .kutub-card.kutub-compact .kutub-count {
   align-items: center;
   justify-content: center;
   cursor: pointer;
-  transition: all var(--dur-fast) ease;
+  transition: color var(--dur-fast) ease, background-color var(--dur-fast) ease, border-color var(--dur-fast) ease, box-shadow var(--dur-fast) ease, transform var(--dur-fast) ease, opacity var(--dur-fast) ease;
 }
 
 .kctrl-nav-btn:hover {
@@ -1326,7 +1326,7 @@ html.light-theme .kutub-card.kutub-compact .kutub-count {
   .kcard-open-btn {
     align-self: stretch;
     justify-content: center;
-    padding: 9px 14px;
+    padding: 8px 14px;
     border-radius: var(--radius-md, 10px);
     font-size: 13px;
   }
@@ -1460,7 +1460,7 @@ html.light-theme .kutub-card.kutub-compact .kutub-count {
     box-shadow: 0 4px 16px rgba(0, 0, 0, 0.25);
     cursor: pointer;
     z-index: 10;
-    transition: all var(--dur-fast) ease;
+    transition: color var(--dur-fast) ease, background-color var(--dur-fast) ease, border-color var(--dur-fast) ease, box-shadow var(--dur-fast) ease, transform var(--dur-fast) ease, opacity var(--dur-fast) ease;
   }
 
   .kctrl-side-btn:hover {
@@ -1904,8 +1904,8 @@ html.light-theme .kutub-card.kutub-compact .kutub-count {
 .card-open-btn-pill {
   display: inline-flex;
   align-items: center;
-  gap: 5px;
-  padding: 5px 12px;
+  gap: 4px;
+  padding: 4px 12px;
   margin-inline-start: 4px;
   border-radius: var(--radius-full);
   font-size: 12px;
@@ -1914,7 +1914,7 @@ html.light-theme .kutub-card.kutub-compact .kutub-count {
   background: var(--studio-accent-subtle);
   color: var(--studio-accent);
   border: 1px solid var(--studio-accent-border);
-  transition: all var(--dur-fast, 0.15s) ease;
+  transition: color var(--dur-fast, 0.15s) ease, background-color var(--dur-fast, 0.15s) ease, border-color var(--dur-fast, 0.15s) ease, box-shadow var(--dur-fast, 0.15s) ease, transform var(--dur-fast, 0.15s) ease, opacity var(--dur-fast, 0.15s) ease;
   user-select: none;
   line-height: 1;
   cursor: pointer;
@@ -1995,7 +1995,7 @@ html.light-theme .kutub-card.kutub-compact .kutub-count {
   border-radius: 4px;
   background: var(--studio-surface);
   border: 1px solid var(--studio-border);
-  font-size: 10px;
+  font-size: 11px;
   font-weight: 700;
   text-transform: uppercase;
   letter-spacing: 0.05em;
@@ -2051,7 +2051,7 @@ html.light-theme .kutub-card.kutub-compact .kutub-count {
 .tahqiq-btn-action {
   display: inline-flex;
   align-items: center;
-  gap: 5px;
+  gap: 4px;
   background: var(--studio-surface);
   border: 1px solid var(--studio-border);
   color: var(--studio-secondary);
@@ -2152,7 +2152,7 @@ html.light-theme .kutub-card.kutub-compact .kutub-count {
   cursor: pointer;
   padding: 2px 6px;
   border-radius: var(--radius-sm);
-  transition: all 0.15s ease;
+  transition: color 0.15s ease, background-color 0.15s ease, border-color 0.15s ease, box-shadow 0.15s ease, transform 0.15s ease, opacity 0.15s ease;
 }
 
 .sanad-breadcrumb-link:hover {
@@ -2180,7 +2180,7 @@ html.light-theme .kutub-card.kutub-compact .kutub-count {
   font-size: 12px;
   font-weight: 500;
   color: var(--studio-secondary);
-  transition: all 0.15s ease;
+  transition: color 0.15s ease, background-color 0.15s ease, border-color 0.15s ease, box-shadow 0.15s ease, transform 0.15s ease, opacity 0.15s ease;
   user-select: none;
 }
 
@@ -2556,7 +2556,7 @@ html.light-theme .kutub-card.kutub-compact .kutub-count {
 .tasyjir-zoom-controls {
   display: inline-flex;
   align-items: center;
-  gap: 5px;
+  gap: 4px;
 }
 .tasyjir-action-controls {
   display: inline-flex;
@@ -2579,7 +2579,7 @@ html.light-theme .kutub-card.kutub-compact .kutub-count {
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  transition: all 0.15s ease;
+  transition: color 0.15s ease, background-color 0.15s ease, border-color 0.15s ease, box-shadow 0.15s ease, transform 0.15s ease, opacity 0.15s ease;
   box-sizing: border-box;
 }
 .tasyjir-zoom-btn:hover {
@@ -2602,12 +2602,12 @@ html.light-theme .kutub-card.kutub-compact .kutub-count {
   color: var(--studio-primary);
   cursor: pointer;
   border-radius: var(--radius-sm);
-  transition: all 0.15s ease;
+  transition: color 0.15s ease, background-color 0.15s ease, border-color 0.15s ease, box-shadow 0.15s ease, transform 0.15s ease, opacity 0.15s ease;
   user-select: none;
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  gap: 5px;
+  gap: 4px;
 }
 .tasyjir-lang-icon {
   color: var(--studio-accent);
@@ -2724,7 +2724,7 @@ html.light-theme .kutub-card.kutub-compact .kutub-count {
   color: var(--studio-muted);
   line-height: 1.65;
   margin-top: 14px;
-  padding: 9px 11px;
+  padding: 8px 12px;
   border: 1px dashed var(--studio-border);
   border-radius: var(--radius-sm);
   background: var(--studio-deck);
@@ -2776,7 +2776,7 @@ html.light-theme .kutub-card.kutub-compact .kutub-count {
   line-height: 1.5;
 }
 .tasyjir-single-btn {
-  padding: 7px 14px;
+  padding: 8px 14px;
   border-radius: 999px;
   border: 1px solid var(--studio-accent);
   background: var(--studio-accent-subtle);
@@ -2804,7 +2804,7 @@ html.light-theme .kutub-card.kutub-compact .kutub-count {
   display: inline-flex;
   align-items: center;
   gap: 6px;
-  padding: 7px 12px;
+  padding: 8px 12px;
   border-radius: var(--radius-sm);
   border: 1px solid var(--studio-border);
   background: var(--studio-surface);
@@ -2827,7 +2827,7 @@ html.light-theme .kutub-card.kutub-compact .kutub-count {
   margin-top: 10px;
 }
 .book-grade-chip {
-  padding: 5px 12px;
+  padding: 4px 12px;
   border-radius: 999px;
   border: 1px solid var(--studio-border);
   background: var(--studio-surface);
@@ -2847,7 +2847,7 @@ html.light-theme .kutub-card.kutub-compact .kutub-count {
     padding: 14px 12px;
   }
   .tahqiq-adj-btn {
-    padding: 7px 10px;
+    padding: 8px 10px;
     font-size: 12px;
   }
 }
@@ -2864,7 +2864,7 @@ html.light-theme .kutub-card.kutub-compact .kutub-count {
   justify-content: space-between;
   gap: 8px;
   flex-wrap: wrap;
-  margin-bottom: 9px;
+  margin-bottom: 8px;
 }
 .tasyjir-madar-title {
   font-size: 12px;
@@ -2879,13 +2879,13 @@ html.light-theme .kutub-card.kutub-compact .kutub-count {
 .tasyjir-madar-pills {
   display: flex;
   flex-wrap: wrap;
-  gap: 7px;
+  gap: 8px;
 }
 .tasyjir-madar-pill {
   display: inline-flex;
   align-items: center;
   gap: 6px;
-  padding: 5px 10px;
+  padding: 4px 10px;
   border-radius: 999px;
   border: 1px solid var(--studio-border);
   background: var(--studio-deck);
@@ -2910,7 +2910,7 @@ html.light-theme .kutub-card.kutub-compact .kutub-count {
   flex-shrink: 0;
 }
 .tasyjir-madar-pill .madar-count {
-  font-size: 10.5px;
+  font-size: 11px;
   color: var(--studio-muted);
   font-weight: 500;
 }
@@ -2922,7 +2922,7 @@ html.light-theme .kutub-card.kutub-compact .kutub-count {
   margin-bottom: 12px;
 }
 .takhrij-filter-chip {
-  padding: 5px 11px;
+  padding: 4px 12px;
   border-radius: 999px;
   border: 1px solid var(--studio-border);
   background: var(--studio-surface);
@@ -2930,7 +2930,7 @@ html.light-theme .kutub-card.kutub-compact .kutub-count {
   font-size: 11.5px;
   font-weight: 600;
   cursor: pointer;
-  transition: all 0.15s ease;
+  transition: color 0.15s ease, background-color 0.15s ease, border-color 0.15s ease, box-shadow 0.15s ease, transform 0.15s ease, opacity 0.15s ease;
 }
 .takhrij-filter-chip:hover {
   border-color: var(--studio-accent);
@@ -2954,7 +2954,7 @@ html.light-theme .kutub-card.kutub-compact .kutub-count {
   color: var(--studio-muted);
   line-height: 1.65;
   margin-top: 12px;
-  padding: 11px 14px;
+  padding: 12px 14px;
   border: 1px solid var(--studio-border);
   border-radius: var(--radius-md);
   background: var(--studio-deck);
@@ -2963,7 +2963,7 @@ html.light-theme .kutub-card.kutub-compact .kutub-count {
   display: inline-flex;
   align-items: center;
   gap: 6px;
-  font-size: 10.5px;
+  font-size: 11px;
   color: var(--studio-muted);
 }
 .tasyjir-dot {
@@ -2986,7 +2986,7 @@ html.light-theme .kutub-card.kutub-compact .kutub-count {
 }
 
 .tasyjir-catatan {
-  font-size: 10.5px;
+  font-size: 11px;
   color: var(--studio-muted);
   line-height: 1.55;
   margin-top: 8px;
@@ -3113,7 +3113,7 @@ html.light-theme .kutub-card.kutub-compact .kutub-count {
 .badge-takhrij-tag {
   background: var(--studio-accent);
   color: var(--studio-bg);
-  font-size: 10px;
+  font-size: 11px;
   font-weight: 700;
   padding: 2px 8px;
   border-radius: var(--radius-sm);
@@ -3156,7 +3156,7 @@ html.light-theme .kutub-card.kutub-compact .kutub-count {
   flex-wrap: wrap;
 }
 .takhrij-verif-tag {
-  font-size: 10px;
+  font-size: 11px;
   opacity: 0.75;
 }
 
@@ -3178,7 +3178,7 @@ html.light-theme .kutub-card.kutub-compact .kutub-count {
   background: var(--studio-surface);
   color: var(--studio-secondary);
   border: 1px solid var(--studio-border);
-  font-size: 10px;
+  font-size: 11px;
   font-weight: 700;
   padding: 3px 8px;
   white-space: nowrap;
@@ -3193,7 +3193,7 @@ html.light-theme .kutub-card.kutub-compact .kutub-count {
   font-size: 11.5px;
   font-weight: 600;
   cursor: pointer;
-  transition: all 0.15s ease;
+  transition: color 0.15s ease, background-color 0.15s ease, border-color 0.15s ease, box-shadow 0.15s ease, transform 0.15s ease, opacity 0.15s ease;
   white-space: nowrap;
 }
 .btn-takhrij-banding:hover {
@@ -3233,7 +3233,7 @@ html.light-theme .kutub-card.kutub-compact .kutub-count {
   background: var(--studio-deck);
   border: 1px solid var(--studio-border);
   color: var(--studio-secondary);
-  font-size: 10px;
+  font-size: 11px;
   font-weight: 700;
   padding: 2px 8px;
 }
@@ -3287,7 +3287,7 @@ html.light-theme .kutub-card.kutub-compact .kutub-count {
   padding: 12px 14px;
   display: flex;
   flex-direction: column;
-  gap: 9px;
+  gap: 8px;
   box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.05), 0 2px 6px rgba(0, 0, 0, 0.10);
   transition: border-color 0.2s ease, box-shadow 0.2s ease;
 }
@@ -3423,11 +3423,11 @@ html.light-theme .kutub-card.kutub-compact .kutub-count {
 
 /* --- Lencana asal-usul & status kualitas --- */
 .prov-badge {
-  font-size: 10px;
+  font-size: 11px;
   font-weight: 600;
   text-transform: none;
   letter-spacing: 0;
-  padding: 3px 9px;
+  padding: 3px 8px;
   border-radius: var(--radius-2xl);
   border: 1px solid var(--studio-border);
   background: var(--studio-deck);
@@ -3437,7 +3437,7 @@ html.light-theme .kutub-card.kutub-compact .kutub-count {
   min-height: 32px;
   display: inline-flex;
   align-items: center;
-  gap: 5px;
+  gap: 4px;
 }
 .prov-badge:hover { border-color: var(--studio-accent); color: var(--studio-accent); }
 .prov-badge:focus-visible {
@@ -3447,12 +3447,12 @@ html.light-theme .kutub-card.kutub-compact .kutub-count {
 .prov-inline {
   display: flex;
   flex-wrap: wrap;
-  gap: 5px;
+  gap: 4px;
 }
 .prov-chip {
-  font-size: 9.5px;
+  font-size: 11px;
   font-weight: 600;
-  padding: 2px 7px;
+  padding: 2px 8px;
   border-radius: var(--radius-2xl);
   border: 1px solid var(--studio-border);
   color: var(--studio-muted);
@@ -3839,13 +3839,13 @@ html.light-theme .kutub-card.kutub-compact .kutub-count {
 }
 
 .hero-badge-gold {
-  font-size: 10.5px;
+  font-size: 11px;
   font-weight: 700;
   text-transform: uppercase;
   letter-spacing: 0.04em;
   color: var(--studio-accent);
   background: var(--studio-accent-subtle);
-  padding: 3px 9px;
+  padding: 3px 8px;
   border-radius: var(--radius-xs);
   border: 1px solid var(--studio-accent-border);
 }
@@ -4061,7 +4061,7 @@ html.light-theme .kutub-card.kutub-compact .kutub-count {
   cursor: pointer;
   display: inline-flex;
   align-items: center;
-  gap: 5px;
+  gap: 4px;
 }
 
 .bab-action-btn:hover {
@@ -4172,7 +4172,7 @@ html.light-theme .kutub-card.kutub-compact .kutub-count {
   border: 1px solid var(--studio-border);
   display: flex;
   align-items: center;
-  gap: 5px;
+  gap: 4px;
   white-space: nowrap;
 }
 
@@ -4221,7 +4221,7 @@ html.light-theme .kutub-card.kutub-compact .kutub-count {
 .bab-hadith-chip {
   background: var(--studio-surface);
   border: 1px solid var(--studio-border);
-  padding: 5px 10px;
+  padding: 4px 10px;
   min-height: 44px;
   border-radius: var(--radius-sm);
   font-size: 12px;
@@ -5194,7 +5194,7 @@ html.light-theme .kutub-card.kutub-compact .kutub-count {
   .bookmark-btn > svg {
     width: 28px;
     height: 28px;
-    padding: 5px;
+    padding: 4px;
   }
 
   .search-box {
@@ -5226,7 +5226,7 @@ html.light-theme .kutub-card.kutub-compact .kutub-count {
   /* Keyboard Arab: tata letak rapi tanpa meluber ke bawah di mobile (v293) */
   .arabic-keyboard-panel {
     padding: 8px 6px;
-    gap: 5px;
+    gap: 4px;
     border-radius: var(--radius-md);
   }
   .arabic-keyboard-panel .kb-row:not(.kb-row-actions) {
@@ -5574,7 +5574,7 @@ html.light-theme .kutub-card.kutub-compact .kutub-count {
   background: var(--studio-accent-subtle);
   color: var(--studio-accent);
   border-bottom: 1px solid var(--studio-accent);
-  padding: 1px 5px;
+  padding: 1px 4px;
   border-radius: var(--radius-xs);
   font-weight: 700;
 }
@@ -5821,7 +5821,7 @@ html.light-theme .kutub-card.kutub-compact .kutub-count {
   background: var(--studio-deck);
   color: var(--studio-muted);
   cursor: pointer;
-  transition: all var(--dur-fast, 0.15s) ease;
+  transition: color var(--dur-fast, 0.15s) ease, background-color var(--dur-fast, 0.15s) ease, border-color var(--dur-fast, 0.15s) ease, box-shadow var(--dur-fast, 0.15s) ease, transform var(--dur-fast, 0.15s) ease, opacity var(--dur-fast, 0.15s) ease;
   user-select: none;
 }
 
@@ -5846,7 +5846,7 @@ html.light-theme .kutub-card.kutub-compact .kutub-count {
   background: var(--studio-surface);
   color: var(--studio-secondary);
   cursor: pointer;
-  transition: all var(--dur-fast, 0.15s) ease;
+  transition: color var(--dur-fast, 0.15s) ease, background-color var(--dur-fast, 0.15s) ease, border-color var(--dur-fast, 0.15s) ease, box-shadow var(--dur-fast, 0.15s) ease, transform var(--dur-fast, 0.15s) ease, opacity var(--dur-fast, 0.15s) ease;
   user-select: none;
 }
 
@@ -5864,11 +5864,11 @@ html.light-theme .kutub-card.kutub-compact .kutub-count {
 }
 
 .glos-level-pill {
-  font-size: 9.5px;
+  font-size: 11px;
   font-weight: 700;
   text-transform: uppercase;
   letter-spacing: 0.04em;
-  padding: 2px 7px;
+  padding: 2px 8px;
   border-radius: var(--radius-sm);
   display: inline-flex;
   align-items: center;
@@ -5924,7 +5924,7 @@ html.light-theme .kutub-card.kutub-compact .kutub-count {
 }
 
 .glos-badge {
-  font-size: 10px;
+  font-size: 11px;
   font-weight: 700;
   text-transform: uppercase;
   letter-spacing: 0.04em;
@@ -6709,7 +6709,7 @@ html.light-theme .kutub-card.kutub-compact .kutub-count {
 .sanad-graph-title {
   display: inline-flex;
   align-items: center;
-  gap: 7px;
+  gap: 8px;
   font-size: 13px;
   font-weight: 700;
   text-transform: uppercase;
@@ -6907,7 +6907,7 @@ html.anim-js .orb-node.orb-enter-css {
   display: inline-flex;
   align-items: center;
   gap: 3px;
-  padding: 1px 7px;
+  padding: 1px 8px;
   border-radius: var(--radius-sm);
   background: var(--studio-surface);
   border: 1px solid var(--studio-border);
@@ -6965,7 +6965,7 @@ html.anim-js .orb-node.orb-enter-css {
   .orb-node {
     grid-template-columns: 20px 34px minmax(0, 1fr);
     column-gap: 8px;
-    padding: 7px 10px;
+    padding: 8px 10px;
     width: 100%;
   }
   .orb { width: 34px; height: 34px; }
@@ -7190,7 +7190,7 @@ html.anim-js .orb-node.orb-enter-css {
     min-height: 30px;
   }
   .badge-kemiripan {
-    font-size: 9.5px;
+    font-size: 11px;
     padding: 2px 6px;
   }
 }
@@ -7508,7 +7508,7 @@ button svg,
   font-size: 13px;
   font-weight: 600;
   cursor: pointer;
-  transition: all 0.15s ease;
+  transition: color 0.15s ease, background-color 0.15s ease, border-color 0.15s ease, box-shadow 0.15s ease, transform 0.15s ease, opacity 0.15s ease;
   white-space: nowrap;
   min-height: 40px;
 }
@@ -7525,7 +7525,7 @@ button svg,
 .rawi-tab-count {
   font-size: 11px;
   font-weight: 700;
-  padding: 1px 7px;
+  padding: 1px 8px;
   border-radius: var(--radius-full);
   background: var(--studio-surface);
   border: 1px solid var(--studio-border);
@@ -7584,7 +7584,7 @@ button svg,
   justify-content: space-between;
   gap: 20px;
   cursor: pointer;
-  transition: all 0.25s ease;
+  transition: color 0.25s ease, background-color 0.25s ease, border-color 0.25s ease, box-shadow 0.25s ease, transform 0.25s ease, opacity 0.25s ease;
 }
 
 html.light-theme .maktabah-home-banner {
@@ -7774,7 +7774,7 @@ html.light-theme .maktabah-home-banner {
   font-size: 12.5px;
   font-weight: 600;
   cursor: pointer;
-  transition: all 0.2s ease;
+  transition: color 0.2s ease, background-color 0.2s ease, border-color 0.2s ease, box-shadow 0.2s ease, transform 0.2s ease, opacity 0.2s ease;
   min-height: 38px;
   display: inline-flex;
   align-items: center;
@@ -7915,7 +7915,7 @@ html.light-theme .maktabah-home-banner {
   width: 58px;
   height: 78px;
   border-radius: 7px;
-  padding: 4px 4px 4px 7px;
+  padding: 4px 4px 4px 8px;
   flex-shrink: 0;
   display: flex;
   align-items: stretch;
@@ -8093,7 +8093,7 @@ html.light-theme .maktabah-home-banner {
   font-weight: 600;
   cursor: pointer;
   text-decoration: none;
-  transition: all 0.2s;
+  transition: color 0.2s, background-color 0.2s, border-color 0.2s, box-shadow 0.2s, transform 0.2s, opacity 0.2s;
   padding: 6px 10px;
 }
 
@@ -8131,7 +8131,7 @@ html.light-theme .maktabah-home-banner {
 
 .reader-jilid-pill {
   flex-shrink: 0;
-  padding: 5px 11px;
+  padding: 4px 12px;
   border-radius: 999px;
   font-size: 11.5px;
   font-weight: 600;
@@ -8139,7 +8139,7 @@ html.light-theme .maktabah-home-banner {
   background: var(--studio-bg);
   color: var(--studio-secondary);
   cursor: pointer;
-  transition: all 0.16s ease;
+  transition: color 0.16s ease, background-color 0.16s ease, border-color 0.16s ease, box-shadow 0.16s ease, transform 0.16s ease, opacity 0.16s ease;
   white-space: nowrap;
 }
 
@@ -8226,7 +8226,7 @@ html.light-theme .maktabah-home-banner {
   font-size: 20px;
   cursor: pointer;
   flex-shrink: 0;
-  transition: all 0.2s;
+  transition: color 0.2s, background-color 0.2s, border-color 0.2s, box-shadow 0.2s, transform 0.2s, opacity 0.2s;
 }
 
 .kitab-reader-close-btn:hover {
@@ -8327,7 +8327,7 @@ html.light-theme .maktabah-home-banner {
   gap: 4px;
   text-decoration: none;
   cursor: pointer;
-  transition: all 0.2s;
+  transition: color 0.2s, background-color 0.2s, border-color 0.2s, box-shadow 0.2s, transform 0.2s, opacity 0.2s;
   box-sizing: border-box;
 }
 
@@ -8538,7 +8538,7 @@ html.light-theme .maktabah-home-banner {
   padding: 4px 10px;
   border-radius: 4px;
   cursor: pointer;
-  transition: all 0.15s ease;
+  transition: color 0.15s ease, background-color 0.15s ease, border-color 0.15s ease, box-shadow 0.15s ease, transform 0.15s ease, opacity 0.15s ease;
 }
 
 .card-pill.active {
@@ -8563,7 +8563,7 @@ html.light-theme .maktabah-home-banner {
 .hadis-card-preview-container {
   width: 100%;
   max-width: 380px;
-  transition: all 0.25s ease;
+  transition: color 0.25s ease, background-color 0.25s ease, border-color 0.25s ease, box-shadow 0.25s ease, transform 0.25s ease, opacity 0.25s ease;
   border-radius: 12px;
   box-shadow: 0 10px 25px -5px rgba(0, 0, 0, 0.35);
   box-sizing: border-box;
@@ -8695,7 +8695,7 @@ html.light-theme .maktabah-home-banner {
 }
 
 .hcard-grade {
-  font-size: 10px;
+  font-size: 11px;
   font-weight: 700;
   padding: 2px 8px;
   border-radius: 4px;
@@ -8732,7 +8732,7 @@ html.light-theme .maktabah-home-banner {
   justify-content: space-between;
   align-items: flex-end;
   padding-top: 10px;
-  font-size: 10px;
+  font-size: 11px;
 }
 
 .hcard-rawi {
@@ -8778,7 +8778,7 @@ html.light-theme .maktabah-home-banner {
   justify-content: center;
   gap: 6px;
   cursor: pointer;
-  transition: all 0.15s ease;
+  transition: color 0.15s ease, background-color 0.15s ease, border-color 0.15s ease, box-shadow 0.15s ease, transform 0.15s ease, opacity 0.15s ease;
   white-space: nowrap;
 }
 
@@ -8832,7 +8832,7 @@ html.light-theme .maktabah-home-banner {
   height: auto !important;
   padding: 6px 12px !important;
   box-sizing: border-box !important;
-  gap: 5px !important;
+  gap: 4px !important;
   border-radius: var(--radius-sm, 6px) !important;
 }
 
