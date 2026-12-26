@@ -892,7 +892,7 @@ async function ensureBabDbLoaded() {
       console.warn('[ensureBabDbLoaded] IndexedDB read err:', cErr);
     }
     try {
-      const res = await fetch(getAppRoot() + 'etalase/bab.json?v=353');
+      const res = await fetch(getAppRoot() + 'etalase/bab.json?v=354');
       if (res.ok) {
         BAB_DB = await res.json();
         try { saveBabDbToIndexedDB(BAB_DB); } catch (sErr) {}
@@ -981,7 +981,7 @@ function initSearchWorker() {
   if (typeof Worker === 'undefined') return;
   try {
     if (searchWorker) return;
-    searchWorker = new Worker(getAppRoot() + 'searchWorker.js?v=353');
+    searchWorker = new Worker(getAppRoot() + 'searchWorker.js?v=354');
     searchWorker.onmessage = function(event) {
       const data = event.data;
       if (!data) return;
@@ -1947,7 +1947,7 @@ function loadChunkScript(chunkIdx) {
       return;
     }
     const script = document.createElement('script');
-    script.src = `${getAppRoot()}chunks/chunk_${chunkIdx}.js?v=353`;
+    script.src = `${getAppRoot()}chunks/chunk_${chunkIdx}.js?v=354`;
     
     const timeoutId = setTimeout(() => {
       script.onload = null;
@@ -2027,7 +2027,7 @@ async function ensureHadithDetails(h) {
         // tidak boleh langsung digugurkan (dulu 1,5s → sering "Gagal memuat detail")
         const controller = new AbortController();
         const timeoutId = setTimeout(() => controller.abort(), 10000);
-        const response = await fetch(`${getAppRoot()}chunks/chunk_${chunkIdx}.json?v=353`, {
+        const response = await fetch(`${getAppRoot()}chunks/chunk_${chunkIdx}.json?v=354`, {
           signal: controller.signal
         });
         clearTimeout(timeoutId);
@@ -2187,7 +2187,7 @@ function ensureFtsIndexLoaded() {
   if (HADIS_FTS_LOADING) return HADIS_FTS_LOADING;
   HADIS_FTS_LOADING = new Promise((resolve) => {
     const script = document.createElement('script');
-    script.src = getAppRoot() + 'hadis_search_fts.js?v=353';
+    script.src = getAppRoot() + 'hadis_search_fts.js?v=354';
     script.onload = () => {
       HADIS_FTS = (typeof window !== 'undefined' && window.HADIS_FTS) ? window.HADIS_FTS : null;
       console.log('Index teks-penuh dimuat:', HADIS_FTS ? Object.keys(HADIS_FTS).length : 0, 'hadits');
@@ -3066,7 +3066,7 @@ let currentRawiModalReq = 0;
 function ensureJarhPetaLoaded() {
   if (JARH_PETA) return Promise.resolve(JARH_PETA);
   if (JARH_PETA_LOADING) return JARH_PETA_LOADING;
-  JARH_PETA_LOADING = fetch(`${getAppRoot()}chunks/jarh_peta.json?v=353`)
+  JARH_PETA_LOADING = fetch(`${getAppRoot()}chunks/jarh_peta.json?v=354`)
     .then(r => {
       if (!r.ok) throw new Error("Gagal mengunduh peta Jarh");
       return r.json();
@@ -6898,7 +6898,7 @@ function ensureRawiBiosLoaded() {
   if (RAWI_BIOS_LOADING) return RAWI_BIOS_LOADING;
   RAWI_BIOS_LOADING = new Promise((resolve) => {
     const s = document.createElement('script');
-    s.src = getAppRoot() + 'rawi_bios.js?v=353';
+    s.src = getAppRoot() + 'rawi_bios.js?v=354';
     s.onload = () => {
       RAWI_BIOS = (typeof window !== 'undefined' && (window.RAWI_BIOS || window.RAWI_BIOS_DATA))
         ? (window.RAWI_BIOS || window.RAWI_BIOS_DATA) : null;
@@ -6944,7 +6944,7 @@ function ensureRawiIndexLoaded() {
   if (RAWI_INDEX) return Promise.resolve();
   return new Promise((resolve, reject) => {
     const s = document.createElement('script');
-    s.src = getAppRoot() + 'rawi_index_compact.js?v=353';
+    s.src = getAppRoot() + 'rawi_index_compact.js?v=354';
     s.onload = () => {
       RAWI_INDEX = (typeof RAWI_INDEX_COMPACT !== 'undefined')
         ? RAWI_INDEX_COMPACT
@@ -7535,7 +7535,7 @@ function loadRawiProfileHadiths(ids, rawiName) {
   loadingEl.style.display = 'block';
   const chunkPromises = ids.slice(0, 40).map(id => {
     const ci = Math.floor((id - 1) / 500);
-    const url = `${getAppRoot()}chunks/chunk_${ci}.json?v=353`;
+    const url = `${getAppRoot()}chunks/chunk_${ci}.json?v=354`;
     return fetch(url).then(r => r.json()).then(arr => {
       const found = arr.find(x => x.id === id);
       if (!found) return null;
@@ -7568,15 +7568,15 @@ function loadRawiProfileHadiths(ids, rawiName) {
 
 function getBookCoverUrl(bookName) {
   const map = {
-    "Ṣaḥīḥ al-Bukhārī": "assets/covers/bukhari.jpg?v=353",
-    "Ṣaḥīḥ Muslim": "assets/covers/muslim.jpg?v=353",
-    "Sunan Abī Dāwud": "assets/covers/abidawud.jpg?v=353",
-    "Jāmi‘ at-Tirmidhī": "assets/covers/tirmidzi.jpg?v=353",
-    "Sunan an-Nasā’ī": "assets/covers/nasai.jpg?v=353",
-    "Sunan Ibn Mājah": "assets/covers/ibnumajah.jpg?v=353",
-    "Muwaṭṭa’ Mālik": "assets/covers/muwatta.jpg?v=353",
-    "Musnad Aḥmad": "assets/covers/ahmad.jpg?v=353",
-    "Sunan ad-Dārimī": "assets/covers/darimi.jpg?v=353"
+    "Ṣaḥīḥ al-Bukhārī": "assets/covers/bukhari.jpg?v=354",
+    "Ṣaḥīḥ Muslim": "assets/covers/muslim.jpg?v=354",
+    "Sunan Abī Dāwud": "assets/covers/abidawud.jpg?v=354",
+    "Jāmi‘ at-Tirmidhī": "assets/covers/tirmidzi.jpg?v=354",
+    "Sunan an-Nasā’ī": "assets/covers/nasai.jpg?v=354",
+    "Sunan Ibn Mājah": "assets/covers/ibnumajah.jpg?v=354",
+    "Muwaṭṭa’ Mālik": "assets/covers/muwatta.jpg?v=354",
+    "Musnad Aḥmad": "assets/covers/ahmad.jpg?v=354",
+    "Sunan ad-Dārimī": "assets/covers/darimi.jpg?v=354"
   };
   return map[bookName] || "";
 }
@@ -9516,14 +9516,61 @@ function translateGradeIndo(arGrade) {
     { ar: 'وثقه النسائي', id: 'Watsaqahu an-Nasā’ī — Dinilai tsiqah (terpercaya) oleh Imam an-Nasā’ī' },
     { ar: 'وثقه ابن معين', id: 'Watsaqahu Ibn Ma‘īn — Dinilai tsiqah (terpercaya) oleh Imam Yaḥyā ibn Ma‘īn' },
     { ar: 'قال أبو حاتم : صدوق', id: 'Qāla Abū Ḥātim: Ṣadūq — Imam Abū Ḥātim ar-Rāzī menilainya jujur (ṣadūq)' },
+    { ar: 'قال أبو حاتم : صالح الحديث', id: 'Qāla Abū Ḥātim: Ṣāliḥ al-Ḥadīts — Imam Abū Ḥātim menilai hadisnya layak diterima/i‘tibār' },
+    { ar: 'قال أبو حاتم : يكتب حديثه', id: 'Qāla Abū Ḥātim: Yuktabu Ḥadītsuh — Imam Abū Ḥātim menilai hadisnya ditulis untuk penguat/i‘tibār' },
+    { ar: 'قال البخاري : منكر الحديث', id: 'Qāla al-Bukhārī: Munkar al-Ḥadīts — Imam al-Bukhārī menilai hadisnya munkar (ditolak)' },
+    { ar: 'قال البخاري : لم يصح حديثه', id: 'Qāla al-Bukhārī: Lam Yaṣiḥḥ Ḥadītsuh — Imam al-Bukhārī menilai hadisnya tidak sahih' },
+    { ar: 'قال البخاري : فيه نظر', id: 'Qāla al-Bukhārī: Fīhi Naẓar — Imam al-Bukhārī menilainya perlu ditinjau / tergolong kritik keras' },
+    { ar: 'قال النسائي : ليس بالقوي', id: 'Qāla an-Nasā’ī: Laisa bil-Qawī — Imam an-Nasā’ī menilai hafalannya tidak kuat' },
+    { ar: 'قال النسائي : ليس به بأس', id: 'Qāla an-Nasā’ī: Laisa Bihi Ba’s — Imam an-Nasā’ī menilainya kredibel/tidak bermasalah' },
+    { ar: 'قال النسائي : لا بأس به', id: 'Qāla an-Nasā’ī: Lā Ba’sa Bihi — Imam an-Nasā’ī menilainya kredibel/layak diterima' },
+    { ar: 'قال ابن معين : صالح', id: 'Qāla Ibn Ma‘īn: Ṣāliḥ — Imam Yaḥyā ibn Ma‘īn menilai hadisnya cukup baik/layak diterima' },
+    { ar: 'وثقه النسائي', id: 'Watsaqahu an-Nasā’ī — Dinilai tsiqah (terpercaya) oleh Imam an-Nasā’ī' },
+    { ar: 'وثقه ابن معين', id: 'Watsaqahu Ibn Ma‘īn — Dinilai tsiqah (terpercaya) oleh Imam Yaḥyā ibn Ma‘īn' },
+    { ar: 'وثقه ابن حبان', id: 'Watsaqahu Ibn Ḥibbān — Dinilai tsiqah (terpercaya) oleh Imam Ibnu Ḥibbān' },
+    { ar: 'وثقه أبو حاتم', id: 'Watsaqahu Abū Ḥātim — Dinilai tsiqah (terpercaya) oleh Imam Abū Ḥātim ar-Rāzī' },
+    { ar: 'وثقه أبو زرعة', id: 'Watsaqahu Abū Zur‘ah — Dinilai tsiqah (terpercaya) oleh Imam Abū Zur‘ah ar-Rāzī' },
+    { ar: 'وثقه أبو داود', id: 'Watsaqahu Abū Dāwūd — Dinilai tsiqah (terpercaya) oleh Imam Abū Dāwūd' },
+    { ar: 'وثقه العجلي', id: 'Watsaqahu al-‘Ijlī — Dinilai tsiqah (terpercaya) oleh Imam al-‘Ijlī' },
+    { ar: 'وثقه أحمد', id: 'Watsaqahu Aḥmad — Dinilai tsiqah (terpercaya) oleh Imam Aḥmad ibn Ḥanbal' },
+    { ar: 'ضعفه أبو حاتم', id: 'Ḍa‘‘afahu Abū Ḥātim — Dinilai lemah (ḍa‘īf) oleh Imam Abū Ḥātim ar-Rāzī' },
+    { ar: 'ضعفه أحمد', id: 'Ḍa‘‘afahu Aḥmad — Dinilai lemah (ḍa‘īf) oleh Imam Aḥmad ibn Ḥanbal' },
+    { ar: 'مختلف في صحبته', id: 'Mukhtalaf fī Ṣuḥbatih — Diperselisihkan apakah ia termasuk Sahabat Nabi ﷺ atau bukan' },
+    { ar: 'يقال : له صحبة', id: 'Yuqālu: Lahu Ṣuḥbah — Disebutkan memiliki kedudukan sebagai Sahabat Nabi ﷺ' },
+    { ar: 'قيل : له صحبة', id: 'Qīla: Lahu Ṣuḥbah — Menurut sebagian ulama memiliki kedudukan sebagai Sahabat Nabi ﷺ' },
+    { ar: 'له ولأبيه صحبة', id: 'Lahu wa li-Abīhi Ṣuḥbah — Ia dan ayahnya keduanya adalah Sahabat Nabi ﷺ' },
+    { ar: 'لها صحبة', id: 'Lahā Ṣuḥbah — Perawi perempuan yang memiliki kedudukan sebagai Sahabat Nabi ﷺ' },
+    { ar: 'أم المؤمنين', id: 'Ummul Mu’minīn — Istri Nabi ﷺ (ibunda kaum mukminin, Sahabat mulia)' },
+    { ar: 'من المهاجرات', id: 'Minal Muhājirāt — Termasuk golongan wanita yang berhijrah (Sahabat mulia)' },
+    { ar: 'من الطلقاء', id: 'Minaṭ-Ṭulaqā’ — Masuk Islam saat Fatḥu Makkah (Sahabat Nabi ﷺ)' },
+    { ar: 'أحد الأعلام', id: 'Aḥadul A‘lām — Salah satu tokoh ulama besar yang termasyhur' },
+    { ar: 'لا يعرف حالها', id: 'Lā Yu‘rafu Ḥāluhā — Perawi perempuan yang belum dikenal keadaannya secara rinci' },
+    { ar: 'لا يعرف', id: 'Lā Yu‘raf — Identitas atau keadaannya tidak dikenal (majhūl)' },
+    { ar: 'لا تعرف', id: 'Lā Tu‘raf — Perawi perempuan yang tidak dikenal (majhūlah)' },
+    { ar: 'ليس به بأس', id: 'Laisa Bihi Ba’s — Kredibel dan riwayatnya tidak bermasalah (layak diterima)' },
+    { ar: 'ليس بحجة', id: 'Laisa bi-Ḥujjah — Tidak cukup kuat untuk dijadikan hujah bila menyendiri' },
+    { ar: 'مختلف فيه', id: 'Mukhtalaf fīh — Diperselisihkan derajat keperawiannya di kalangan ulama' },
+    { ar: 'فيه ضعف', id: 'Fīhi Ḍa‘f — Terdapat kelemahan pada hafalan atau periwayatannya' },
+    { ar: 'فيه لين', id: 'Fīhi Līn — Terdapat sedikit kelemahan ringan (layyin)' },
+    { ar: 'له رؤية', id: 'Lahu Ru’yah — Pernah melihat Nabi ﷺ (sebagian ulama memasukkannya dalam jajaran Sahabat)' },
     { ar: 'وثقوه', id: 'Watstsaqūhu — Para ulama kritikus hadis menilainya tsiqah (terpercaya)' },
+    { ar: 'وثقت', id: 'Wutstsiqat — Perawi perempuan yang dinilai tsiqah (terpercaya)' },
     { ar: 'وثق', id: 'Wutstsiqa — Dinilai tsiqah (terpercaya) oleh ulama rijāl' },
     { ar: 'ضعفوه', id: 'Ḍa‘‘afūhu — Para ulama kritikus hadis menilainya ḍa‘īf (lemah)' },
     { ar: 'ضعف', id: 'Ḍu‘‘ifa — Dinilai lemah (ḍa‘īf) oleh ulama rijāl' },
     { ar: 'تركوه', id: 'Tarakūhu — Para ulama meninggalkan periwayatannya (matrūk)' },
+    { ar: 'كذبوه', id: 'Kadzdzabūhu — Para ulama menuduhnya berdusta dalam hadis' },
+    { ar: 'يجهل', id: 'Yujhal — Tidak dikenal identitas atau keadaannya (majhūl)' },
+    { ar: 'نكرة', id: 'Nakirah — Tidak dikenal (majhūl)' },
+    { ar: 'حجة', id: 'Ḥujjah — Sangat kuat dan riwayatnya menjadi hujah yang dipegang' },
+    { ar: 'صالح', id: 'Ṣāliḥ — Cukup baik / layak dijadikan penguat (i‘tibār)' },
+    { ar: 'لين', id: 'Layyin — Hafalannya agak lemah ringan' },
+    { ar: 'بدري', id: 'Badrī — Sahabat Nabi ﷺ yang ikut serta dalam Perang Badar' },
     { ar: 'واه', id: 'Wāh — Sangat lemah riwayatnya' },
     { ar: 'له صحبة', id: 'Lahu Ṣuḥbah — Memiliki kedudukan sebagai Sahabat Nabi ﷺ (dinilai ‘udūl)' },
     { ar: 'الحافظ', id: 'Al-Ḥāfiẓ — Penghafal hadis ulung' },
+    { ar: 'الصحابي', id: 'Aṣ-Ṣaḥābī — Sahabat Nabi ﷺ (dinilai ‘udūl menurut ijma‘ ulama)' },
+    { ar: 'صحابى', id: 'Ṣaḥābī — Sahabat Nabi ﷺ (dinilai ‘udūl menurut ijma‘ ulama)' },
     { ar: 'شيخ', id: 'Syaikh — Guru/perawi senior yang dikenal (tingkatan tengah dalam al-Kāsyif)' },
     { ar: 'ثقة', id: 'Thiqah — Perawi terpercaya dan dapat diandalkan riwayatnya' },
     { ar: 'ثبت', id: 'Tsabat — Sangat kuat dan kokoh periwayatannya' },
@@ -11860,7 +11907,7 @@ async function loadHadisDatabase() {
   try {
     setLoadProgress(15, "Menghubungkan ke server database...");
     setLoadProgress(40, "Mengambil database hadis (versi ringan)...");
-    const response = await fetch(getAppRoot() + 'hadis_search_index_slim.json?v=353');
+    const response = await fetch(getAppRoot() + 'hadis_search_index_slim.json?v=354');
     if (response.ok) {
       // Use ReadableStream to monitor progress
       const reader = response.body.getReader();
@@ -11950,7 +11997,7 @@ async function loadHadisDatabase() {
   
   setLoadProgress(90, "Memuat berkas cadangan lokal (versi ringan)...");
   const script = document.createElement('script');
-  script.src = getAppRoot() + "hadis_search_index_slim.js?v=353";
+  script.src = getAppRoot() + "hadis_search_index_slim.js?v=354";
   script.onload = () => {
     if (typeof DYNAMIC_HADIS_INDEX !== 'undefined' && Array.isArray(DYNAMIC_HADIS_INDEX) && DYNAMIC_HADIS_INDEX.length > 0) {
       processSearchIndex(DYNAMIC_HADIS_INDEX);
